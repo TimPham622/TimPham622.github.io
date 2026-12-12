@@ -68,6 +68,15 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     const page = await readFile(path.join(site, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     const chapter = await readFile(path.join(site, 'DSA-Guide/Heaps/index.html'), 'utf8');
     assert.match(page, /id="a-build"/);
+    const header = page.match(/<header class="guide-header">[\s\S]*?<\/header>/)[0];
+    assert.match(header, /class="guide-brand" href="\/DSA-Guide\/">DSA Guide/);
+    assert.match(header, /href="\/DSA-Guide\/">Contents/);
+    assert.match(header, /href="https:\/\/github\.com\/TimPham622\/TimPham622\.github\.io">GitHub/);
+    assert.match(header, /href="\/">Home/);
+    assert.match(header, /class="header-toggle" aria-controls="guide-navigation"/);
+    assert.ok(page.indexOf(header) < page.indexOf('<div class="shell">'));
+    assert.doesNotMatch(page, /class="site-name"/);
+    assert.match(chapter, /class="guide-header"/);
     const top = page.match(/<nav class="pager pager-top"[\s\S]*?<\/nav>/)[0];
     assert.match(top, /rel="prev" href="\/DSA-Guide\/Heaps\/"/);
     assert.match(top, /rel="next" href="\/DSA-Guide\/Heaps\/Insertion\/"/);

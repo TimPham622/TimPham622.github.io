@@ -53,3 +53,17 @@ img{max-width:100%;height:auto}
 .pager span:last-child{text-align:right}
 @media(max-width:740px){.sidebar .nav-group>summary{margin-top:12px}.sidebar-collapsed .paper{padding-left:30px}}
 @media print{.sidebar-toggle,.sidebar-collapsed .sidebar{display:none!important}.sidebar-collapsed article{max-width:none}}
+
+/* Shared academic header: normal document flow, not sticky. */
+.guide-header{background:#fff;border-top:5px solid #862633;border-bottom:1px solid #862633}
+.guide-header-inner{max-width:1440px;margin:0 auto;padding:12px clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.guide-brand{font:bold 30px/1.2 Georgia,"Times New Roman",serif;color:#862633!important;text-decoration:none}
+.guide-header-links{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font:14px/1.5 Arial,sans-serif}
+.guide-header-links a{color:#0645ad}
+.header-toggle{font:inherit;color:#862633;background:#fff;border:1px solid #b9a3a7;padding:5px 9px;cursor:pointer}
+.header-toggle[hidden]{display:none!important}
+.header-toggle:focus-visible{outline:2px solid #862633;outline-offset:3px}
+.guide-header + .shell{min-height:calc(100vh - 72px)}
+.sidebar .nav-group:first-child>summary{margin-top:0}
+@media(max-width:740px){.guide-header-inner{padding:10px 16px;gap:8px 14px}.guide-brand{font-size:25px}.guide-header-links{gap:8px 14px}}
+@media print{.guide-header{display:none}.guide-header + .shell{min-height:0}}

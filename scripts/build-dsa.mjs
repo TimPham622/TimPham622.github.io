@@ -173,6 +173,12 @@ function navGroup(name, key, content) {
   return '<details class="nav-group" open data-nav-key="' + escape(key) + '"><summary>' +
     escape(name) + '</summary><ul>' + content + '</ul></details>';
 }
+function guideHeader() {
+  return '<header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="' + prefix + '">DSA Guide</a>' +
+    '<nav aria-label="Guide header" class="guide-header-links"><a href="' + prefix + '">Contents</a>' +
+    '<a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a>' +
+    '<button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header>';
+}
 function sidebar(pages, current) {
   const groups = new Map();
   for (const chapter of childrenOf(pages, '')) {
@@ -181,8 +187,7 @@ function sidebar(pages, current) {
     groups.get(group).push(chapter);
   }
   return '<aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button>' +
-    '<nav id="guide-navigation" aria-label="Guide navigation"><a class="site-name" href="' + prefix + '">DSA Guide</a><ul><li>' +
-    pageLink(pages.find(p => p.key === ''), current) + '</li></ul>' +
+    '<nav id="guide-navigation" aria-label="Guide navigation">' +
     [...groups].map(([group, chapters]) => navGroup(group, 'group:' + group, chapters.map(chapter => navBranch(chapter, pages, current)).join(''))).join('') +
     navGroup('Elsewhere', 'elsewhere', '<li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li>') +
     '</nav></aside>';
@@ -245,7 +250,7 @@ function htmlPage(page, pages) {
     '<title>' + escape(title) + '</title><link rel="canonical" href="' + canonical + '">' +
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
     '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
-    '<body><a class="skip" href="#main-content">Skip to content</a><div class="shell">' + sidebar(pages, page.key) +
+    '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader() + '<div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
