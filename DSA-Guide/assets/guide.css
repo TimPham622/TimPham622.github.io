@@ -25,7 +25,7 @@ p{margin:12px 0 16px}li{margin:4px 0}
 .callout.note{background:#fbf1d6;border-color:#b6a066}.callout.note>header{background:#ebdab1;color:#4d3e1f;border-color:#b6a066}
 .callout.why{background:#eef3f8;border-color:#91a5bd}.callout.why>header{background:#dce7f1;color:#294968;border-color:#91a5bd}
 .callout .inside>p:has(>strong:only-child){border-top:1px solid #c8c9b7;padding-top:10px}
-figure{margin:22px 0;text-align:center;break-inside:avoid}figure svg{display:block;width:100%;max-width:690px;height:auto;margin:auto}
+figure{margin:22px 0;text-align:center;break-inside:avoid}figure.tikz-figure img{display:block;width:auto;max-width:min(100%,690px);height:auto;margin:auto}
 figcaption{font:italic 15px/1.4 Georgia,serif;color:#555;margin-top:8px}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.07em}
 .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:17px}th,td{border:1px solid #a8a8a8;text-align:left;padding:7px 10px}th{background:#eee8e8}tr:nth-child(even){background:#fafafa}
