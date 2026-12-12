@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildGuide, renderMarkdown, heapDiagram } from './build-dsa.mjs';
+import { buildGuide, renderMarkdown } from './build-dsa.mjs';
+import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
 
 test('renders mathematics, headings, numbered callouts, safe HTML and highlighted code', () => {
   const source = [
@@ -24,9 +25,34 @@ test('renders mathematics, headings, numbered callouts, safe HTML and highlighte
   assert.equal(headings[0].id, 'a-heap');
 });
 
-test('heap diagrams describe values and reject invalid indices', () => {
-  assert.match(heapDiagram({ values: [4, 2, 1], highlight: [0], caption: 'Example' }), /role="img"/);
-  assert.throws(() => heapDiagram({ values: [4], highlight: [1] }), /Invalid heap diagram/);
+test('structured and raw diagrams produce TikZ sources, not handwritten SVG', () => {
+  const diagram = heapTikz({ values: [4, 2, 1], highlight: [0], caption: 'Example' });
+  assert.match(diagram.source, /\\begin\{tikzpicture\}/);
+  assert.match(diagram.source, /dsa highlight/);
+  assert.match(diagram.source, /\\draw\[dsa edge\] \(n0\) -- \(n2\)/);
+  assert.match(diagram.alt, /4, 2, 1/);
+  assert.doesNotMatch(diagram.source, /<svg/);
+  assert.throws(() => heapTikz({ values: [4], highlight: [1] }), /Invalid heap diagram/);
+  const raw = '\\begin{tikzpicture}\\node[dsa node] {A};\\end{tikzpicture}';
+  const result = renderMarkdown('~~~tikz Single node\n' + raw + '\n~~~');
+  assert.match(result.html, /alt="Single node"/);
+  assert.match(result.html, /assets\/diagrams\/[a-f0-9]+\.svg/);
+  assert.equal(result.diagrams.get(diagramId(raw)), raw);
+  assert.throws(() => rawTikz(raw, ''), /alt text/);
+  assert.throws(() => renderMarkdown('![diagram](tree.svg)'), /TikZ/);
+  assert.throws(() => renderMarkdown('<svg></svg>'), /TikZ/);
+});
+
+test('compiles a custom TikZ diagram with real TeX and PDF conversion', async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-tikz-test-'));
+  try {
+    const source = '\\begin{tikzpicture}\\node[dsa node] {A};\\end{tikzpicture}';
+    const id = await compileDiagram(source, temp);
+    assert.match(await readFile(path.join(temp, id + '.svg'), 'utf8'), /<svg\b/);
+    assert.match(await readFile(path.join(temp, id + '.tex'), 'utf8'), /\\begin\{tikzpicture\}/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });
 
 test('builds static routes and discovers a new Markdown lesson without routing changes', async () => {
@@ -60,7 +86,12 @@ test('builds the actual heap chapter and all lesson diagrams', async () => {
     assert.match(html, /Step 5/);
     assert.match(html, /Example 3 — Bottom-up heap construction/);
     assert.match(html, /katex-display/);
-    assert.match(html, /<svg/);
+    assert.doesNotMatch(html, /<svg/);
+    const images = [...html.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)];
+    assert.ok(images.length > 0);
+    for (const [, id] of images) {
+      assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
+    }
     assert.match(html, /C\+\+ implementation/);
     assert.match(html, /Python implementation/);
   } finally {

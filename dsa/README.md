@@ -1,6 +1,6 @@
 # Adding a DSA guide
 
-Run npm ci once, then npm run build:dsa. Serve build/ locally, e.g. python3 -m http.server 8000 --directory build, and open http://localhost:8000/DSA-Guide/.
+Install a TeX distribution with TikZ and standalone, plus Poppler (pdftocairo), and run npm ci once, then npm run build:dsa. Serve build/ locally, e.g. python3 -m http.server 8000 --directory build, and open http://localhost:8000/DSA-Guide/.
 
 - Add a chapter at dsa/content/Chapter/index.md.
 - Add a lesson at dsa/content/Chapter/Lesson.md. It becomes /DSA-Guide/Chapter/Lesson/.
@@ -9,8 +9,24 @@ Run npm ci once, then npm run build:dsa. Serve build/ locally, e.g. python3 -m h
 - Use Markdown headings, tables, links, fenced cpp/python code, inline $...$ and display $$...$$ (on separate lines). Code is highlighted at build time. Raw HTML is escaped.
 - Use lettered level-two headings, e.g. ## A. Introduction, and level-three subheadings.
 - Callouts begin with ::: example Title, ::: definition Title, ::: rule Title, ::: note Title or ::: why Title and end with ::: on its own line. Examples are numbered automatically.
-- Static tree and array diagrams use a fenced heap block containing JSON: {"values":[9,5,7],"highlight":[0],"caption":"A max-heap."}. Optional arrayOnly: true draws only the array. Highlight indices refer to zero-based array positions. Values must be finite numbers; diagrams support 1–15 nodes.
+- Static tree and array diagrams compile through TikZ. Use a fenced heap block containing JSON: {"values":[9,5,7],"highlight":[0],"caption":"A max-heap."}. Optional arrayOnly: true draws only the array. Highlight indices refer to zero-based array positions. Values must be finite numbers; diagrams support 1–15 nodes.
 - Only actual Markdown pages appear in navigation. Chapter and guide contents lists are generated automatically. No placeholder or broken links.
 - Content and illustrations should be original. Start with the problem or concept, derive the mechanism, use worked examples, and introduce mathematical notation when it helps. No exercises or generic prologues.
 
 The guide is generated independently of React and the CMS. npm run build includes it automatically. Do not edit generated files in build/ or gh-pages.
+
+## Mandatory TikZ diagrams
+
+Every DSA diagram must be authored in TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. No hand-authored SVG, HTML image tags or Markdown image embeds. SVG is permitted solely as the compiled output of TikZ. Use a heap or array JSON fence for repeated numeric structures (array fences draw only the array), or a raw TikZ fence for custom diagrams. Raw fences require descriptive alt text on the opening line. For example:
+
+~~~tikz A directed edge from A to B
+\begin{tikzpicture}
+  \node[dsa node] (a) {A};
+  \node[dsa node, right=of a] (b) {B};
+  \draw[dsa arrow] (a) -- (b);
+\end{tikzpicture}
+~~~
+
+The shared preamble defines dsa node, dsa cell, dsa highlight, dsa index, dsa edge and dsa arrow. All diagrams compile at build time using pdflatex with shell escape disabled and pdftocairo. Generated SVG and TeX are written to assets/diagrams; no browser JavaScript is needed. Only compile trusted repository-authored TeX. Identical diagrams are compiled once per build. On Ubuntu install texlive-latex-extra, texlive-pictures and poppler-utils. On macOS install MacTeX and Poppler (brew install poppler); ensure pdflatex is on PATH.
+
+GitHub Actions builds and tests the guide on main pushes that affect it, then publishes only DSA-Guide/ to gh-pages and requests a Pages build. If the Pages request or branch update is denied, inspect the workflow and configure WEBSITE_PUBLISH_TOKEN in this repository (fine-grained token with Contents and Pages write access). Existing portfolio and CMS blog files are preserved.

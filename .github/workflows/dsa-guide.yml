@@ -1,25 +1,43 @@
-name: DSA Guide checks
+name: DSA Guide checks and publish
 
 on:
   pull_request:
     paths:
       - 'dsa/**'
       - 'scripts/build-dsa*'
+      - 'scripts/dsa-tikz.mjs'
       - 'package*.json'
+      - '.github/workflows/dsa-guide.yml'
       - 'src/components/Navigation.tsx'
+  push:
+    branches: [main]
+    paths:
+      - 'dsa/**'
+      - 'scripts/build-dsa*'
+      - 'scripts/dsa-tikz.mjs'
+      - 'package*.json'
+      - '.github/workflows/dsa-guide.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: dsa-guide-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   guide:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
       - run: npm ci
       - run: npm run test:dsa
       - run: npm run build:dsa
@@ -28,3 +46,37 @@ jobs:
         with:
           name: dsa-guide-preview
           path: build/DSA-Guide/
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: guide
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          token: ${{ secrets.WEBSITE_PUBLISH_TOKEN || github.token }}
+          path: deployed
+      - uses: actions/download-artifact@v4
+        with:
+          name: dsa-guide-preview
+          path: guide
+      - name: Update only the DSA Guide
+        run: |
+          rsync -a --delete guide/ deployed/DSA-Guide/
+          touch deployed/.nojekyll
+          git -C deployed config user.name 'github-actions[bot]'
+          git -C deployed config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C deployed add -A DSA-Guide .nojekyll
+          if ! git -C deployed diff --cached --quiet; then
+            git -C deployed commit -m "Publish DSA Guide from $GITHUB_SHA"
+            git -C deployed pull --rebase origin gh-pages
+            git -C deployed push origin HEAD:gh-pages
+          fi
+      - name: Request GitHub Pages build
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_PUBLISH_TOKEN || github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

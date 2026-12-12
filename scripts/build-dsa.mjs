@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import katex from 'katex';
+import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
 import python from 'highlight.js/lib/languages/python';
@@ -26,52 +27,16 @@ function safeUrl(value) {
   return href;
 }
 
-export function heapDiagram(spec) {
-  const { values, highlight = [], caption = '', arrayOnly = false } = spec;
-  if (!Array.isArray(values) || values.length < 1 || values.length > 15 ||
-      values.some(v => typeof v !== 'number' || !Number.isFinite(v)) ||
-      !Array.isArray(highlight) || highlight.some(i => !Number.isInteger(i) || i < 0 || i >= values.length)) {
-    throw new Error('Invalid heap diagram: use 1–15 numeric values and valid highlight indices');
-  }
-  const n = values.length, width = 690;
-  const levels = Math.floor(Math.log2(n)) + 1;
-  const nodes = values.map((value, i) => {
-    const level = Math.floor(Math.log2(i + 1));
-    const first = 2 ** level - 1;
-    return { value, x: width * (i - first + 0.5) / 2 ** level, y: 38 + level * 65 };
-  });
-  const arrayY = arrayOnly ? 32 : 38 + (levels - 1) * 65 + 63;
-  const height = arrayY + 48;
-  const cell = Math.min(68, 640 / n);
-  const left = (width - n * cell) / 2;
-  const selected = i => highlight.includes(i);
-  const paint = i => selected(i) ? '#f3dfaa' : '#e2edf2';
-  const outline = i => selected(i) ? '#a37c2c' : '#517487';
-  const label = (x, y, v, size = 16, color = '#253744') =>
-    '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Arial, sans-serif" font-size="' + size + '" fill="' + color + '">' + escape(v) + '</text>';
-  const edges = nodes.slice(1).map((p, i) => {
-    const q = nodes[Math.floor(i / 2)];
-    return '<line x1="' + q.x + '" y1="' + q.y + '" x2="' + p.x + '" y2="' + p.y + '" stroke="#70838b" stroke-width="1.5"/>';
-  }).join('');
-  const circles = nodes.map((p, i) =>
-    '<circle cx="' + p.x + '" cy="' + p.y + '" r="21" fill="' + paint(i) + '" stroke="' + outline(i) + '" stroke-width="1.4"/>' +
-    label(p.x, p.y + 5, p.value, String(p.value).length > 4 ? 10 : 16) +
-    label(p.x + 27, p.y - 16, i, 11, '#666')).join('');
-  const cells = values.map((v, i) => {
-    const x = left + i * cell;
-    return '<rect x="' + x + '" y="' + arrayY + '" width="' + cell + '" height="35" fill="' + paint(i) + '" stroke="' + outline(i) + '"/>' +
-      label(x + cell / 2, arrayY - 7, i, 12, '#666') +
-      label(x + cell / 2, arrayY + 23, v, String(v).length > 4 ? 10 : 16);
-  }).join('');
-  const description = (arrayOnly ? 'Array' : 'Binary tree in level order and corresponding array') +
-    ': ' + values.join(', ') + (highlight.length ? '. Highlighted indices: ' + highlight.join(', ') : '');
-  return '<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escape(description) + '">' +
-    '<title>' + escape(description) + '</title>' + (arrayOnly ? '' : edges + circles) + cells +
-    '</svg>' + (caption ? '<figcaption>' + escape(caption) + '</figcaption>' : '') + '</figure>';
+function diagramMarkup(diagram, diagrams) {
+  const id = diagramId(diagram.source);
+  diagrams.set(id, diagram.source);
+  return '<figure class="tikz-figure"><img src="' + prefix + 'assets/diagrams/' + id +
+    '.svg" alt="' + escape(diagram.alt) + '" loading="lazy">' +
+    (diagram.caption ? '<figcaption>' + escape(diagram.caption) + '</figcaption>' : '') + '</figure>';
 }
 
 export function renderMarkdown(source) {
-  const headings = [], used = new Set();
+  const headings = [], used = new Set(), diagrams = new Map();
   let examples = 0;
   const math = (value, displayMode) => katex.renderToString(value, { displayMode, throwOnError: true, trust: false });
   const md = new Marked();
@@ -89,19 +54,26 @@ export function renderMarkdown(source) {
         if (letter) return '<h2 id="' + id + '" class="section-heading"><span class="letter">' + letter[1] + '</span><span>' + content.slice(letter[0].length) + '</span></h2>';
         return '<h' + depth + ' id="' + id + '">' + content + '</h' + depth + '>';
       },
-      html({ text }) { return escape(text); },
+      html({ text }) {
+        if (/<\s*(svg|img)\b/i.test(text)) throw new Error('DSA diagrams must use TikZ fences, not raw SVG or image tags');
+        return escape(text);
+      },
       link({ href, title, tokens }) {
         const content = this.parser.parseInline(tokens);
         const target = safeUrl(href);
         return target ? '<a href="' + escape(target) + '"' + (title ? ' title="' + escape(title) + '"' : '') + '>' + content + '</a>' : content;
       },
       image({ href, title, text }) {
-        const target = safeUrl(href);
-        return target ? '<img src="' + escape(target) + '" alt="' + escape(text) + '"' + (title ? ' title="' + escape(title) + '"' : '') + ' loading="lazy">' : escape(text);
+        throw new Error('DSA diagrams must use TikZ fences, not Markdown image embeds: ' + href);
       },
       code({ text, lang }) {
         const language = (lang || 'text').trim().split(/\s+/)[0];
-        if (language === 'heap') return heapDiagram(JSON.parse(text));
+        if (language === 'heap' || language === 'array') {
+          const spec = JSON.parse(text);
+          return diagramMarkup(heapTikz(language === 'array' ? { ...spec, arrayOnly: true } : spec), diagrams);
+        }
+        if (language === 'tikz') return diagramMarkup(rawTikz(text, (lang || '').trim().slice(4).trim()), diagrams);
+        if (language === 'svg') throw new Error('Use TikZ for diagrams, not SVG fences');
         const canonical = language === 'c++' ? 'cpp' : language === 'py' ? 'python' : language;
         const highlighted = hljs.getLanguage(canonical)
           ? hljs.highlight(text, { language: canonical, ignoreIllegals: true }).value : escape(text);
@@ -147,7 +119,7 @@ export function renderMarkdown(source) {
     ],
   });
   const html = md.parse(source);
-  return { html, headings };
+  return { html, headings, diagrams };
 }
 
 function parsePage(content, key, sourcePath) {
@@ -287,6 +259,8 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   const katexDist = path.join(root, 'node_modules/katex/dist');
   await copyFile(path.join(katexDist, 'katex.min.css'), path.join(assets, 'katex.min.css'));
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });
+  const diagrams = new Map(pages.flatMap(page => [...page.diagrams]));
+  for (const source of diagrams.values()) await compileDiagram(source, path.join(assets, 'diagrams'));
   for (const page of pages) {
     const directory = path.join(output, page.key);
     await mkdir(directory, { recursive: true });

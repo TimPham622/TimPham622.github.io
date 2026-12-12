@@ -42,3 +42,5 @@ The website build uses `gh-pages` to publish the `build/` directory. The CMS wor
 ## DSA Guide
 
 The static Markdown guide lives in `dsa/content/`. Run `npm run build:dsa` to build it independently or `npm run test:dsa` to run its tests. A full website build generates `/DSA-Guide/` before the blog sync. See [the authoring guide](dsa/README.md) for adding a chapter, lesson, mathematical expressions, diagrams and worked examples. The guide has its own sitemap at `/DSA-Guide/sitemap.xml` so the separate CMS blog sitemap can continue to be regenerated independently.
+
+DSA diagrams now require a local TeX distribution (pdflatex, TikZ, standalone) and Poppler (pdftocairo). The DSA workflow installs these automatically and publishes the guide to the existing gh-pages branch without replacing the portfolio or blog. See dsa/README.md for authoring and deployment details.
