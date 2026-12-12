@@ -103,7 +103,7 @@ test('builds static routes and discovers a new Markdown lesson without routing c
   }
 });
 
-test('builds the actual heap chapter and all lesson diagrams', async () => {
+test('builds the actual guide including foundational analysis and all lesson diagrams', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-content-'));
   try {
     const generated = await buildGuide({ site: temp });
@@ -111,6 +111,28 @@ test('builds the actual heap chapter and all lesson diagrams', async () => {
       const rendered = await readFile(path.join(temp, 'DSA-Guide', route.key, 'index.html'), 'utf8');
       assertSharedHeader(rendered, route.key);
       assert.ok(rendered.includes(guideHeader));
+    }
+    const overview = await readFile(path.join(temp, 'DSA-Guide/Algorithm-Analysis/index.html'), 'utf8');
+    const time = await readFile(path.join(temp, 'DSA-Guide/Algorithm-Analysis/Time-Complexity/index.html'), 'utf8');
+    const space = await readFile(path.join(temp, 'DSA-Guide/Algorithm-Analysis/Space-Complexity/index.html'), 'utf8');
+    const home = await readFile(path.join(temp, 'DSA-Guide/index.html'), 'utf8');
+    assert.ok(home.indexOf('data-nav-key="group:Foundations"') < home.indexOf('data-nav-key="group:Data structures"'));
+    assert.match(overview, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Time-Complexity\/"/);
+    assert.match(time, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
+    assert.match(space, /rel="next" href="\/DSA-Guide\/Heaps\/"/);
+    assert.match(time, /Big Omega/);
+    assert.match(time, /Big Theta/);
+    assert.match(time, /Average: target exists once/);
+    assert.match(space, /Total and auxiliary space/);
+    assert.match(space, /call stack/);
+    for (const article of [time, space]) {
+      assert.match(article, /class="tikz-figure"/);
+      assert.match(article, /C\+\+/);
+      assert.match(article, /Python/);
+      assert.doesNotMatch(article, /leetcode\.com/);
+      for (const [, id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
+        assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
+      }
     }
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);

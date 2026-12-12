@@ -12,3 +12,5 @@
 - Every HTML page under /DSA-Guide/ must use the identical shared academic header in dsa/templates/header.html, including the guide index, chapter indexes and all current or future articles. Create articles as Markdown in dsa/content/ and let scripts/build-dsa.mjs generate them; never create independent HTML pages or duplicate the header in article source. The build must verify the shared header appears exactly once before the layout on every route.
 
 - When a lesson explicitly calls for linked LeetCode worked problems, use original summaries and examples, link official problems, and put complete solutions inside closed-by-default `::: solution Show worked solution` blocks. Keep the general no-exercises rule for other lessons unless explicitly requested.
+
+- Foundations precede Data Structures. Algorithm analysis must assume no prior knowledge of named algorithms or data structures, introduce input size and operation counts before asymptotic notation, derive growth from code, distinguish bounds from input-dependent cases, and state total/auxiliary/output space conventions. Do not add practice problems unless explicitly requested.
