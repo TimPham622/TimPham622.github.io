@@ -56,3 +56,7 @@ Photos retain their individual licences (not the repository's code licence).
 ## Shared header (all pages)
 
 The single header template is `dsa/templates/header.html`. The generator inserts it automatically into every route derived from `dsa/content/`, including the guide homepage, chapter indexes and all future lessons. Do not add header markup or separate HTML files to an article. Edit the template once to change every page. Each build validates that every generated page has exactly one identical header before the sidebar/article layout; tests also check newly discovered lessons. Existing design, links and navigation behaviour are unchanged.
+
+## Collapsible worked solutions
+
+Use `::: solution Show worked solution — Problem title` followed by Markdown explanation, TikZ diagram fences, and language code fences, then close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.

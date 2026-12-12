@@ -114,9 +114,16 @@ test('builds the actual heap chapter and all lesson diagrams', async () => {
     }
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);
-    assert.match(html, /Simulating an airport/);
+    const pq = await readFile(path.join(temp, 'DSA-Guide/Heaps/Priority-Queues/index.html'), 'utf8');
+    assert.match(pq, /Simulating an airport/);
+    assert.match(html, /rel="next" href="\/DSA-Guide\/Heaps\/Priority-Queues\/"/);
+    assert.equal((pq.match(/<details class="worked-solution">/g) || []).length, 3);
+    assert.match(pq, /Last Stone Weight/);
+    assert.match(pq, /Take Gifts From the Richest Pile/);
+    assert.match(pq, /Kth Largest Element in a Stream/);
+    assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
     assert.match(html, /A faster way to build the heap/);
-    assert.match(html, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);
+    assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/kansas-city-control-tower.jpg'))).length > 0);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/edsger-dijkstra.jpg'))).length > 0);
     assert.match(html, /Example 3 — Bottom-up heap construction/);
@@ -157,4 +164,14 @@ test('shared header invariant rejects missing, duplicated and misplaced headers'
   assert.throws(() => assertSharedHeader(shell, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
   assert.throws(() => assertSharedHeader(guideHeader + guideHeader + shell, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
   assert.throws(() => assertSharedHeader(shell + guideHeader, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
+});
+
+test('worked solutions are closed by default and render math, code and diagrams', () => {
+  const source = ['::: solution Show solution', '', 'A result $x^2$.', '', '~~~cpp', 'int x = 2;', '~~~', '', '~~~heap', '{"values":[2,1]}', '~~~', '', ':::'].join('\n');
+  const { html, diagrams } = renderMarkdown(source);
+  assert.match(html, /<details class="worked-solution"><summary>Show solution<\/summary>/);
+  assert.match(html, /katex/);
+  assert.match(html, /hljs-/);
+  assert.equal(diagrams.size, 1);
+  assert.doesNotMatch(html, /<details[^>]*\bopen\b/);
 });

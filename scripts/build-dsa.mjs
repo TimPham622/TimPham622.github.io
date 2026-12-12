@@ -108,12 +108,16 @@ export function renderMarkdown(source) {
       },
       {
         name: 'callout', level: 'block',
-        start(src) { return src.search(/(?:^|\n):::[ \t]+(?:example|definition|rule|note|why)\b/); },
+        start(src) { return src.search(/(?:^|\n):::[ \t]+(?:example|definition|rule|note|why|solution)\b/); },
         tokenizer(src) {
-          const match = /^:::[ \t]+(example|definition|rule|note|why)(?:[ \t]+([^\n]+))?\n([\s\S]*?)\n:::[ \t]*(?:\n|$)/.exec(src);
+          const match = /^:::[ \t]+(example|definition|rule|note|why|solution)(?:[ \t]+([^\n]+))?\n([\s\S]*?)\n:::[ \t]*(?:\n|$)/.exec(src);
           if (match) return { type: 'callout', raw: match[0], kind: match[1], title: (match[2] || '').trim(), tokens: this.lexer.blockTokens(match[3]) };
         },
         renderer(token) {
+          if (token.kind === 'solution') {
+            return '<details class="worked-solution"><summary>' + escape(token.title || 'Show worked solution') +
+              '</summary><div class="solution-body">' + this.parser.parse(token.tokens) + '</div></details>';
+          }
           const name = { example: 'Example ' + (token.kind === 'example' ? ++examples : examples), definition: 'Definition', rule: 'Rule', note: 'Note', why: 'Why does this work?' }[token.kind];
           return '<section class="callout ' + token.kind + '"><header>' + name + (token.title ? ' — ' + escape(token.title) : '') +
             '</header><div class="inside">' + this.parser.parse(token.tokens) + '</div></section>';

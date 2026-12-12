@@ -36,18 +36,6 @@ The important observation is that we don't need the entire array to be sorted. W
 A heap gives us a useful compromise. Instead of sorting every pair of elements, we arrange them in a tree and impose a much weaker ordering.
 
 
-~~~context
-{
-  "title": "Simulating an airport",
-  "image": "kci-tower",
-  "caption": "Air traffic control tower at Kansas City International Airport, photographed in July 2008.",
-  "paragraphs": [
-    "Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.",
-    "A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower."
-  ]
-}
-~~~
-
 ## B. The shape and ordering of a heap
 
 A **binary tree** is a tree in which each node has at most two children. The top node is the root. A node without children is a leaf.
@@ -416,4 +404,4 @@ a = [4, 10, 3, 5, 1, 8, 2]
 heapq.heapify_max(a)
 ~~~
 
-A heap gives us fast access to one extreme value without sorting everything. Building the initial heap is the first step; maintaining the heap as values arrive or leave uses related operations, sift up and sift down.
+A heap gives us fast access to one extreme value without sorting everything. Building the initial heap is the first step; maintaining the heap as values arrive or leave uses related operations, sift up and sift down. The [next lesson, Priority queues](/DSA-Guide/Heaps/Priority-Queues/), derives these operations and shows how to use them in programs.
