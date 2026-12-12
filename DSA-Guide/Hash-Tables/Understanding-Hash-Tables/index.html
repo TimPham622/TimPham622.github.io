@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Understanding hash tables | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/"><meta name="description" content="Derive key-value lookup, direct addressing, hashing and the basic map and set operations."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/" aria-current="page">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/">« Hash tables</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Hash-Tables/">Hash tables</a> › Understanding hash tables</nav><h1>Understanding hash tables</h1><nav class="toc" aria-label="On this page"><strong>Contents</strong><ol><li><a href="#a-looking-up-information">A. Looking up information</a></li><li><a href="#b-maps-and-sets">B. Maps and sets</a><ol><li><a href="#a-simple-api">A simple API</a></li></ol></li><li><a href="#c-direct-addressing">C. Direct addressing</a></li><li><a href="#d-compressing-keys-into-indices">D. Compressing keys into indices</a><ol><li><a href="#what-is-a-hash-function">What is a hash function?</a></li></ol></li><li><a href="#e-hashing-strings">E. Hashing strings</a></li><li><a href="#f-from-a-key-to-a-value">F. From a key to a value</a></li></ol></nav><h2 id="a-looking-up-information" class="section-heading"><span class="letter">A</span><span>Looking up information</span></h2><p>A school stores the locker assigned to each student.</p>
+<table>
+<thead>
+<tr>
+<th>Student ID</th>
+<th>Locker</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td>31</td>
+</tr>
+<tr>
+<td>19</td>
+<td>42</td>
+</tr>
+<tr>
+<td>26</td>
+<td>17</td>
+</tr>
+</tbody></table>
+<p>The student ID is the <strong>key</strong> and the locker is the <strong>value</strong>. Keys identify entries; different keys may have the same value.</p>
+<p>If we store the records consecutively in an array, the following procedure can find a locker.</p>
+<div class="code-block"><div class="code-label">Pseudocode</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION lookup(records, key)
+    FOR EACH (id, locker) IN records
+        IF id = key
+            RETURN locker
+    RETURN NOT_FOUND</code></pre></div></div><p>If the ID is absent, we inspect all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> records. The worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>. Can we use the key to decide where to look instead?</p>
+<h2 id="b-maps-and-sets" class="section-heading"><span class="letter">B</span><span>Maps and sets</span></h2><section class="callout definition"><header>Definition — Map</header><div class="inside"><p>A map associates each distinct key with one value. Adding an already present key updates its value rather than adding a second entry for that key.</p>
+</div></section><p>A <strong>set</strong> stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.</p>
+<p>A map and a set describe operations (abstract data types). A hash table is one possible implementation. Other implementations can have different costs or preserve an ordering of the keys.</p>
+<h3 id="a-simple-api">A simple API</h3><p>Here is the interface we will use throughout the chapter. The notation is independent of any language.</p>
+<table>
+<thead>
+<tr>
+<th>Map operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CREATE()</td>
+<td>Make an empty map</td>
+</tr>
+<tr>
+<td>PUT(key, value)</td>
+<td>Insert a new key or replace its value</td>
+</tr>
+<tr>
+<td>GET(key)</td>
+<td>Retrieve the associated value, or NOT_FOUND</td>
+</tr>
+<tr>
+<td>CONTAINS(key)</td>
+<td>Test whether the key exists</td>
+</tr>
+<tr>
+<td>REMOVE(key)</td>
+<td>Remove the entry; return whether it was present</td>
+</tr>
+<tr>
+<td>SIZE()</td>
+<td>Return the number of distinct keys</td>
+</tr>
+<tr>
+<td>ITERATE()</td>
+<td>Visit each key-value association once</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CREATE()</td>
+<td>Make an empty set</td>
+</tr>
+<tr>
+<td>ADD(key)</td>
+<td>Store the key if absent</td>
+</tr>
+<tr>
+<td>CONTAINS(key)</td>
+<td>Test membership</td>
+</tr>
+<tr>
+<td>REMOVE(key)</td>
+<td>Remove the key if present</td>
+</tr>
+<tr>
+<td>SIZE()</td>
+<td>Count distinct keys</td>
+</tr>
+<tr>
+<td>ITERATE()</td>
+<td>Visit the keys</td>
+</tr>
+</tbody></table>
+<p>We use NOT_FOUND as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.</p>
+<section class="callout example"><header>Example 1 — A locker map</header><div class="inside"><p>Start with an empty map. Execute these operations in order.</p>
+<div class="code-block"><div class="code-label">Pseudocode</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>lockers ← CREATE()
+lockers.PUT(12, 31)
+lockers.PUT(19, 42)
+lockers.PUT(12, 50)
+lockers.GET(12)
+lockers.CONTAINS(26)
+lockers.REMOVE(19)</code></pre></div></div><p><strong>Solution</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Resulting associations or returned value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PUT(12, 31)</td>
+<td>12 maps to 31</td>
+</tr>
+<tr>
+<td>PUT(19, 42)</td>
+<td>12 maps to 31; 19 maps to 42</td>
+</tr>
+<tr>
+<td>PUT(12, 50)</td>
+<td>12 maps to 50; 19 maps to 42</td>
+</tr>
+<tr>
+<td>GET(12)</td>
+<td>50</td>
+</tr>
+<tr>
+<td>CONTAINS(26)</td>
+<td>false</td>
+</tr>
+<tr>
+<td>REMOVE(19)</td>
+<td>true; only 12 maps to 50</td>
+</tr>
+</tbody></table>
+<p>The final size is 1. Updating key 12 did not create a second entry.</p>
+</div></section><h2 id="c-direct-addressing" class="section-heading"><span class="letter">C</span><span>Direct addressing</span></h2><p>Imagine a different school where student IDs are consecutive integers from 0 to 7. We could create eight array cells, one for each possible ID. The ID itself is the index.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/875d029f4c43d7d48c782846.svg" alt="Direct addressing uses a student ID as the array index; a dash denotes an unused cell." loading="lazy"><figcaption>Direct addressing uses a student ID as the array index; a dash denotes an unused cell.</figcaption></figure><p>Reading one indexed cell takes constant time. Inserting or removing a value also changes just one cell.</p>
+<p>But suppose IDs can be any integer from 0 to 999,999, even if the school has only a small number of students. We would need a million positions regardless of how many are used.</p>
+<p>For a key universe of size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span>, direct addressing uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(U)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mclose">)</span></span></span></span> space. That can be wasteful when the number of entries <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> is much smaller than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span>. It also does not directly accommodate arbitrary strings such as student names.</p>
+<h2 id="d-compressing-keys-into-indices" class="section-heading"><span class="letter">D</span><span>Compressing keys into indices</span></h2><p>Instead of reserving a slot for every possible key, we choose an array of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> positions (the <strong>capacity</strong>) and calculate a position from each key.</p>
+<p>For integer keys, a simple teaching function is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>m</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">h(k)=k\bmod m.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord">.</span></span></span></span></span><p>Here the modulo operation returns the nonnegative remainder in the interval from 0 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<section class="callout example"><header>Example 2 — Mapping keys into seven slots</header><div class="inside"><p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">m=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>. Find the home indices for keys 12, 19 and 26.</p>
+<p><strong>Solution</strong></p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mn>12</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>7</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mn>5</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mn>19</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>7</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>5</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mn>26</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>7</mn><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mn>5.</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+12&amp;=7(1)+5\\
+19&amp;=7(2)+5\\
+26&amp;=7(3)+5.
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.2em;vertical-align:-1.85em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">12</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">19</span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">26</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">7</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">7</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5</span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">7</span><span class="mopen">(</span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span></span></span></span></span></span><p>All three have home index 5.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/2a8c56713472bcc196cc8d94.svg" alt="Three distinct keys map to the same home index, 5, in an array of capacity seven." loading="lazy"><figcaption>Three distinct keys map to the same home index, 5, in an array of capacity seven.</figcaption></figure></div></section><p>We have compressed a large key universe into a small array. The price is that different keys can produce the same index. This is a <strong>collision</strong>.</p>
+<p>A collision is not evidence that the hash function is broken. Whenever the number of possible keys exceeds the number of slots, some keys must share an index. A hash table must deal with this correctly.</p>
+<h3 id="what-is-a-hash-function">What is a hash function?</h3><p>A hash function transforms a key into a numeric hash code. A table then maps that code to a valid index, often with a remainder operation. In the simple integer examples, we combine these steps into <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>m</mi></mrow><annotation encoding="application/x-tex">h(k)=k\bmod m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>.</p>
+<p>For a fixed table configuration, equal keys must produce equal hash codes. Unequal keys may have equal codes. The actual key is retained so we can compare it when checking an entry.</p>
+<p>A useful hash function spreads typical keys across the available positions. Modulo alone may distribute some data poorly: a sequence of keys that differ by multiples of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> maps to a single position.</p>
+<h2 id="e-hashing-strings" class="section-heading"><span class="letter">E</span><span>Hashing strings</span></h2><p>We can turn characters into numbers using their character codes. Simply adding the codes ignores order: CAT and ACT contain the same characters and therefore have the same sum.</p>
+<p>A simple order-sensitive alternative repeatedly multiplies the accumulated value by a base before adding the next code.</p>
+<div class="code-block"><div class="code-label">Pseudocode</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION home_index(word, m)
+    h ← 0
+    FOR EACH character c IN word
+        h ← (31 × h + CODE(c)) MOD m
+    RETURN h</code></pre></div></div><p>For a teaching example, use ASCII character codes A = 65, C = 67 and T = 84 with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.</p>
+<section class="callout example"><header>Example 3 — Hashing CAT and ACT</header><div class="inside"><p>Using the recurrence above, calculate the indices of CAT and ACT.</p>
+<p><strong>Solution</strong></p>
+<table>
+<thead>
+<tr>
+<th>Character processed</th>
+<th>CAT running remainder</th>
+<th>ACT running remainder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initial value</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>First</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Third</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>The words reach different indices in this example. They are not guaranteed to reach different indices in every table.</p>
+</div></section><p>If a string has length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span>, reading its characters takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(L)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">L</span><span class="mclose">)</span></span></span></span> time in this model. Consequently, the usual expected constant-time claim for hash table operations assumes fixed-size keys or separately accounts for hashing and comparing longer keys.</p>
+<aside class="context-box" aria-label="Finding words without scanning a dictionary"><p class="context-title">Finding words without scanning a dictionary</p><p>Imagine a spelling checker with a collection of accepted words. It needs to answer whether a typed word belongs to that collection, rather than list the words in alphabetical order.</p><p>A hash set is a natural way to represent that membership question. If the checker also stores a definition or a count beside each word, it can use a map instead. The data structure is chosen to suit the operation the program performs most often.</p></aside><h2 id="f-from-a-key-to-a-value" class="section-heading"><span class="letter">F</span><span>From a key to a value</span></h2><p>The conceptual lookup procedure consists of computing a home index, locating an entry with the same key among the candidates allowed by the collision strategy, and returning its value.</p>
+<div class="code-block"><div class="code-label">Pseudocode</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre><code>FUNCTION GET(key)
+    i ← home_index(key, capacity)
+    entry ← find_matching_entry(i, key)
+    IF entry exists
+        RETURN entry.value
+    RETURN NOT_FOUND</code></pre></div></div><p>We have not yet defined how find_matching_entry works. That is the problem solved by the collision strategies in the <a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">next lesson</a>.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/">« Hash tables</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Hash-Tables/Understanding-Hash-Tables.md">View Markdown source</a></footer></article></main></div></body></html>

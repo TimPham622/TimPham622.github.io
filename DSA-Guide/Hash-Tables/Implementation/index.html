@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Implementing hash tables | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Hash-Tables/Implementation/"><meta name="description" content="Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/" aria-current="page">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">« Collisions and efficiency</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Hash-Tables/">Hash tables</a> › Implementing hash tables</nav><h1>Implementing hash tables</h1><nav class="toc" aria-label="On this page"><strong>Contents</strong><ol><li><a href="#a-the-implementation-contract">A. The implementation contract</a><ol><li><a href="#checking-behaviour-before-writing-code">Checking behaviour before writing code</a></li></ol></li><li><a href="#b-standard-library-api-at-a-glance">B. Standard library API at a glance</a></li><li><a href="#c-c-implementations">C. C++ implementations</a><ol><li><a href="#separate-chaining">Separate chaining</a></li><li><a href="#linear-probing">Linear probing</a></li><li><a href="#using-the-standard-library">Using the standard library</a></li></ol></li><li><a href="#d-python-implementations">D. Python implementations</a><ol><li><a href="#separate-chaining-2">Separate chaining</a></li><li><a href="#linear-probing-2">Linear probing</a></li><li><a href="#using-the-standard-library-2">Using the standard library</a></li></ol></li></ol></nav><h2 id="a-the-implementation-contract" class="section-heading"><span class="letter">A</span><span>The implementation contract</span></h2><p>Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.</p>
+<p>The collision lesson derived all operations in pseudocode. The implementations below preserve the same decisions, including checking for an existing key before inserting, treating deletion correctly and recalculating indices when capacity changes.</p>
+<p>We use the simple modulo hash from the earlier lesson. It is easy to inspect but does not provide a random or adversarially resistant hash distribution. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.</p>
+<h3 id="checking-behaviour-before-writing-code">Checking behaviour before writing code</h3><p>A useful test sequence is to insert colliding keys, update an existing key, remove a key that lies on a probe path, and check that the other keys can still be found.</p>
+<div class="code-block"><div class="code-label">Pseudocode</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre><code>table ← CREATE()
+table.PUT(4, 31)
+table.PUT(12, 42)
+table.PUT(20, 17)
+table.PUT(12, 0)
+ASSERT table.SIZE() = 3
+ASSERT table.GET(12) = 0
+ASSERT table.REMOVE(4) = true
+ASSERT table.GET(20) = 17
+ASSERT table.REMOVE(4) = false
+ASSERT table.CONTAINS(4) = false</code></pre></div></div><p>With the initial capacities used below, these keys collide in both implementations. The test also distinguishes a stored zero from a missing key.</p>
+<h2 id="b-standard-library-api-at-a-glance" class="section-heading"><span class="letter">B</span><span>Standard library API at a glance</span></h2><p>For interview problems, use the existing library unless asked to build the data structure itself. The following is a quick reference rather than a new derivation. The C++ examples target C++17.</p>
+<table>
+<thead>
+<tr>
+<th>Map operation</th>
+<th>C++ unordered_map</th>
+<th>Python dict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create</td>
+<td>unordered_map&lt;K,V&gt; m;</td>
+<td>m = {}</td>
+</tr>
+<tr>
+<td>Insert or update</td>
+<td>m[k] = v;</td>
+<td>m[k] = v</td>
+</tr>
+<tr>
+<td>Test membership</td>
+<td>m.find(k) != m.end()</td>
+<td>k in m</td>
+</tr>
+<tr>
+<td>Read known key</td>
+<td>m.at(k)</td>
+<td>m[k]</td>
+</tr>
+<tr>
+<td>Read with default</td>
+<td>find, then choose default</td>
+<td>m.get(k, default)</td>
+</tr>
+<tr>
+<td>Remove if present</td>
+<td>m.erase(k)</td>
+<td>m.pop(k, default)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>m.size()</td>
+<td>len(m)</td>
+</tr>
+<tr>
+<td>Visit pairs</td>
+<td>for (const auto&amp; [k,v] : m)</td>
+<td>for k,v in m.items():</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>C++ unordered_set</th>
+<th>Python set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create</td>
+<td>unordered_set&lt;K&gt; s;</td>
+<td>s = set()</td>
+</tr>
+<tr>
+<td>Add</td>
+<td>s.insert(k)</td>
+<td>s.add(k)</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>s.count(k) != 0</td>
+<td>k in s</td>
+</tr>
+<tr>
+<td>Remove if present</td>
+<td>s.erase(k)</td>
+<td>s.discard(k)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>s.size()</td>
+<td>len(s)</td>
+</tr>
+<tr>
+<td>Visit keys</td>
+<td>for (const auto&amp; k : s)</td>
+<td>for k in s:</td>
+</tr>
+</tbody></table>
+<section class="callout note"><header>Note — Missing keys and ordering</header><div class="inside"><p>C++ unordered_map&#39;s square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises KeyError; get permits a default. A default may also be a stored value, so use membership when that distinction matters.</p>
+<p>C++ unordered_map and unordered_set have no guaranteed sorted or insertion iteration order. Python dict preserves insertion order, while set does not promise an iteration order. None of these hash containers automatically sorts keys.</p>
+</div></section><p>Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys.</p>
+<p>C++ std::map is a different, ordered associative container. Do not confuse it with std::unordered_map. In this chapter we discuss the hash-table-backed types.</p>
+<p>Reference: <a href="https://en.cppreference.com/w/cpp/container/unordered_map">C++ unordered_map</a>, <a href="https://en.cppreference.com/w/cpp/container/unordered_set">C++ unordered_set</a>, <a href="https://docs.python.org/3/library/stdtypes.html">Python dictionary and set documentation</a>.</p>
+<h2 id="c-c-implementations" class="section-heading"><span class="letter">C</span><span>C++ implementations</span></h2><h3 id="separate-chaining">Separate chaining</h3><p>Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ChainedMap</span> {
+    <span class="hljs-keyword">using</span> Entry = std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
+    std::vector&lt;std::vector&lt;Entry&gt;&gt; buckets =
+        std::vector&lt;std::vector&lt;Entry&gt;&gt;(<span class="hljs-number">4</span>);
+    std::<span class="hljs-type">size_t</span> n = <span class="hljs-number">0</span>;
+
+    <span class="hljs-function"><span class="hljs-type">static</span> std::<span class="hljs-type">size_t</span> <span class="hljs-title">home</span><span class="hljs-params">(<span class="hljs-type">int</span> key, std::<span class="hljs-type">size_t</span> m)</span> </span>{
+        <span class="hljs-comment">// Avoid overflow even for INT_MIN.</span>
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> r = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(key)
+                    % <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(m);
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(r &lt; <span class="hljs-number">0</span> ? r + <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(m) : r);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">grow</span><span class="hljs-params">()</span> </span>{
+        std::vector&lt;std::vector&lt;Entry&gt;&gt; <span class="hljs-built_in">fresh</span>(buckets.<span class="hljs-built_in">size</span>() * <span class="hljs-number">2</span>);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; bucket : buckets) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; e : bucket)
+                fresh[<span class="hljs-built_in">home</span>(e.first, fresh.<span class="hljs-built_in">size</span>())].<span class="hljs-built_in">push_back</span>(e);
+        }
+        buckets.<span class="hljs-built_in">swap</span>(fresh);
+    }
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">std::<span class="hljs-type">size_t</span> <span class="hljs-title">size</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> n; }
+
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; e : buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())])
+            <span class="hljs-keyword">if</span> (e.first == key) <span class="hljs-keyword">return</span> e.second;
+        <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(key).<span class="hljs-built_in">has_value</span>(); }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; e : buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())]) {
+            <span class="hljs-keyword">if</span> (e.first == key) {
+                e.second = value;
+                <span class="hljs-keyword">return</span>;
+            }
+        }
+        <span class="hljs-keyword">if</span> (n == buckets.<span class="hljs-built_in">size</span>()) <span class="hljs-built_in">grow</span>();
+        buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())].<span class="hljs-built_in">emplace_back</span>(key, value);
+        ++n;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">remove</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
+        <span class="hljs-keyword">auto</span>&amp; b = buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())];
+        <span class="hljs-keyword">for</span> (std::<span class="hljs-type">size_t</span> j = <span class="hljs-number">0</span>; j &lt; b.<span class="hljs-built_in">size</span>(); ++j) {
+            <span class="hljs-keyword">if</span> (b[j].first == key) {
+                b[j] = b.<span class="hljs-built_in">back</span>();
+                b.<span class="hljs-built_in">pop_back</span>();
+                --n;
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+            }
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+};</code></pre></div></div><h3 id="linear-probing">Linear probing</h3><p>A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ProbingMap</span> {
+    <span class="hljs-keyword">enum</span> <span class="hljs-title class_">State</span> { EMPTY, LIVE, DELETED };
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Slot</span> {
+        State state = EMPTY;
+        <span class="hljs-type">int</span> key = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> value = <span class="hljs-number">0</span>;
+    };
+
+    std::vector&lt;Slot&gt; slots = std::<span class="hljs-built_in">vector</span>&lt;Slot&gt;(<span class="hljs-number">8</span>);
+    std::<span class="hljs-type">size_t</span> n = <span class="hljs-number">0</span>;     <span class="hljs-comment">// Live entries</span>
+    std::<span class="hljs-type">size_t</span> used = <span class="hljs-number">0</span>;  <span class="hljs-comment">// Live entries plus tombstones</span>
+
+    <span class="hljs-function"><span class="hljs-type">static</span> std::<span class="hljs-type">size_t</span> <span class="hljs-title">home</span><span class="hljs-params">(<span class="hljs-type">int</span> key, std::<span class="hljs-type">size_t</span> m)</span> </span>{
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> r = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(key)
+                    % <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(m);
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(r &lt; <span class="hljs-number">0</span> ? r + <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(m) : r);
+    }
+
+    <span class="hljs-comment">// Returns (found, index). The table always has EMPTY slots.</span>
+    <span class="hljs-function">std::pair&lt;<span class="hljs-type">bool</span>, std::<span class="hljs-type">size_t</span>&gt; <span class="hljs-title">locate</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{
+        std::<span class="hljs-type">size_t</span> m = slots.<span class="hljs-built_in">size</span>();
+        std::<span class="hljs-type">size_t</span> first_deleted = m;
+        std::<span class="hljs-type">size_t</span> start = <span class="hljs-built_in">home</span>(key, m);
+
+        <span class="hljs-keyword">for</span> (std::<span class="hljs-type">size_t</span> t = <span class="hljs-number">0</span>; t &lt; m; ++t) {
+            std::<span class="hljs-type">size_t</span> i = (start + t) % m;
+            <span class="hljs-type">const</span> Slot&amp; s = slots[i];
+            <span class="hljs-keyword">if</span> (s.state == LIVE &amp;&amp; s.key == key)
+                <span class="hljs-keyword">return</span> {<span class="hljs-literal">true</span>, i};
+            <span class="hljs-keyword">if</span> (s.state == DELETED &amp;&amp; first_deleted == m)
+                first_deleted = i;
+            <span class="hljs-keyword">if</span> (s.state == EMPTY)
+                <span class="hljs-keyword">return</span> {<span class="hljs-literal">false</span>, first_deleted == m ? i : first_deleted};
+        }
+        <span class="hljs-keyword">return</span> {<span class="hljs-literal">false</span>, first_deleted};
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert_at</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> i, <span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-keyword">if</span> (slots[i].state == EMPTY) ++used;
+        slots[i] = {LIVE, key, value};
+        ++n;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">rebuild</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> capacity)</span> </span>{
+        <span class="hljs-keyword">auto</span> old = std::<span class="hljs-built_in">move</span>(slots);
+        slots = std::<span class="hljs-built_in">vector</span>&lt;Slot&gt;(capacity);
+        n = used = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; s : old) {
+            <span class="hljs-keyword">if</span> (s.state == LIVE)
+                <span class="hljs-built_in">insert_at</span>(<span class="hljs-built_in">locate</span>(s.key).second, s.key, s.value);
+        }
+    }
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">std::<span class="hljs-type">size_t</span> <span class="hljs-title">size</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> n; }
+
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
+        <span class="hljs-keyword">if</span> (found) <span class="hljs-keyword">return</span> slots[i].value;
+        <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(key).<span class="hljs-built_in">has_value</span>(); }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
+        <span class="hljs-keyword">if</span> (found) {
+            slots[i].value = value;
+            <span class="hljs-keyword">return</span>;
+        }
+
+        std::<span class="hljs-type">size_t</span> m = slots.<span class="hljs-built_in">size</span>();
+        <span class="hljs-keyword">if</span> (slots[i].state == EMPTY &amp;&amp; used &gt;= m / <span class="hljs-number">2</span>) {
+            <span class="hljs-built_in">rebuild</span>(n + <span class="hljs-number">1</span> &lt;= m / <span class="hljs-number">4</span> ? m : m * <span class="hljs-number">2</span>);
+            i = <span class="hljs-built_in">locate</span>(key).second;
+        }
+        <span class="hljs-built_in">insert_at</span>(i, key, value);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">remove</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
+        <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
+        <span class="hljs-keyword">if</span> (!found) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        slots[i].state = DELETED;
+        --n;
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+};</code></pre></div></div><h3 id="using-the-standard-library">Using the standard library</h3><p>Here is a complete program demonstrating the practical API.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_set&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::unordered_map&lt;<span class="hljs-type">int</span>, std::string&gt; lockers;
+    lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>;
+    lockers.<span class="hljs-built_in">insert_or_assign</span>(<span class="hljs-number">12</span>, <span class="hljs-string">&quot;A50&quot;</span>);
+
+    <span class="hljs-keyword">auto</span> it = lockers.<span class="hljs-built_in">find</span>(<span class="hljs-number">12</span>);
+    <span class="hljs-built_in">assert</span>(it != lockers.<span class="hljs-built_in">end</span>() &amp;&amp; it-&gt;second == <span class="hljs-string">&quot;A50&quot;</span>);
+    <span class="hljs-built_in">assert</span>(lockers.<span class="hljs-built_in">find</span>(<span class="hljs-number">19</span>) == lockers.<span class="hljs-built_in">end</span>());
+    <span class="hljs-built_in">assert</span>(lockers.<span class="hljs-built_in">size</span>() == <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; [key, value] : lockers) {
+        <span class="hljs-built_in">assert</span>(key == <span class="hljs-number">12</span> &amp;&amp; value == <span class="hljs-string">&quot;A50&quot;</span>);
+    }
+    lockers.<span class="hljs-built_in">erase</span>(<span class="hljs-number">12</span>);
+
+    std::unordered_set&lt;<span class="hljs-type">int</span>&gt; seen;
+    seen.<span class="hljs-built_in">insert</span>(<span class="hljs-number">12</span>);
+    seen.<span class="hljs-built_in">insert</span>(<span class="hljs-number">12</span>);
+    <span class="hljs-built_in">assert</span>(seen.<span class="hljs-built_in">size</span>() == <span class="hljs-number">1</span>);
+    <span class="hljs-built_in">assert</span>(seen.<span class="hljs-built_in">count</span>(<span class="hljs-number">12</span>) != <span class="hljs-number">0</span>);
+    seen.<span class="hljs-built_in">erase</span>(<span class="hljs-number">12</span>);
+    <span class="hljs-built_in">assert</span>(seen.<span class="hljs-built_in">empty</span>());
+}</code></pre></div></div><h2 id="d-python-implementations" class="section-heading"><span class="letter">D</span><span>Python implementations</span></h2><h3 id="separate-chaining-2">Separate chaining</h3><p>Each bucket must be a separate list. A list comprehension creates independent buckets. Do not repeat one mutable empty list to make all buckets share it.</p>
+<div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">ChainedMap</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.buckets = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)]
+        <span class="hljs-variable language_">self</span>.n = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">size</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.n
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_home</span>(<span class="hljs-params">self, key</span>):
+        <span class="hljs-keyword">return</span> key % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.buckets)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_grow</span>(<span class="hljs-params">self</span>):
+        old = <span class="hljs-variable language_">self</span>.buckets
+        <span class="hljs-variable language_">self</span>.buckets = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span> * <span class="hljs-built_in">len</span>(old))]
+        <span class="hljs-keyword">for</span> bucket <span class="hljs-keyword">in</span> old:
+            <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> bucket:
+                <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)].append((key, value))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
+        <span class="hljs-keyword">for</span> k, value <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]:
+            <span class="hljs-keyword">if</span> k == key:
+                <span class="hljs-keyword">return</span> value
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, key</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(key) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
+        b = <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]
+        <span class="hljs-keyword">for</span> j, (k, _) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(b):
+            <span class="hljs-keyword">if</span> k == key:
+                b[j] = (key, value)
+                <span class="hljs-keyword">return</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.n == <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.buckets):
+            <span class="hljs-variable language_">self</span>._grow()
+        <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)].append((key, value))
+        <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, key</span>):
+        b = <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]
+        <span class="hljs-keyword">for</span> j, (k, _) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(b):
+            <span class="hljs-keyword">if</span> k == key:
+                b[j] = b[-<span class="hljs-number">1</span>]
+                b.pop()
+                <span class="hljs-variable language_">self</span>.n -= <span class="hljs-number">1</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre></div></div><h3 id="linear-probing-2">Linear probing</h3><p>Two unique objects distinguish the empty and deleted states from a live tuple. Python&#39;s modulo with a positive divisor already returns a nonnegative remainder.</p>
+<div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">ProbingMap</span>:
+    EMPTY = <span class="hljs-built_in">object</span>()
+    DELETED = <span class="hljs-built_in">object</span>()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.slots = [<span class="hljs-variable language_">self</span>.EMPTY] * <span class="hljs-number">8</span>
+        <span class="hljs-variable language_">self</span>.n = <span class="hljs-number">0</span>
+        <span class="hljs-variable language_">self</span>.used = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">size</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.n
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_locate</span>(<span class="hljs-params">self, key</span>):
+        m = <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.slots)
+        first_deleted = <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m):
+            i = (key % m + t) % m
+            s = <span class="hljs-variable language_">self</span>.slots[i]
+            <span class="hljs-keyword">if</span> s <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.EMPTY:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>, i <span class="hljs-keyword">if</span> first_deleted <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> first_deleted
+            <span class="hljs-keyword">if</span> s <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.DELETED:
+                <span class="hljs-keyword">if</span> first_deleted <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                    first_deleted = i
+            <span class="hljs-keyword">elif</span> s[<span class="hljs-number">0</span>] == key:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>, i
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>, first_deleted
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_insert_at</span>(<span class="hljs-params">self, i, key, value</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.slots[i] <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.EMPTY:
+            <span class="hljs-variable language_">self</span>.used += <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>.slots[i] = (key, value)
+        <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_rebuild</span>(<span class="hljs-params">self, capacity</span>):
+        old = <span class="hljs-variable language_">self</span>.slots
+        <span class="hljs-variable language_">self</span>.slots = [<span class="hljs-variable language_">self</span>.EMPTY] * capacity
+        <span class="hljs-variable language_">self</span>.n = <span class="hljs-variable language_">self</span>.used = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> old:
+            <span class="hljs-keyword">if</span> s <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.EMPTY <span class="hljs-keyword">and</span> s <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.DELETED:
+                _, i = <span class="hljs-variable language_">self</span>._locate(s[<span class="hljs-number">0</span>])
+                <span class="hljs-variable language_">self</span>._insert_at(i, s[<span class="hljs-number">0</span>], s[<span class="hljs-number">1</span>])
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
+        found, i = <span class="hljs-variable language_">self</span>._locate(key)
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.slots[i][<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> found <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, key</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(key) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
+        found, i = <span class="hljs-variable language_">self</span>._locate(key)
+        <span class="hljs-keyword">if</span> found:
+            <span class="hljs-variable language_">self</span>.slots[i] = (key, value)
+            <span class="hljs-keyword">return</span>
+        m = <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.slots)
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.slots[i] <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.EMPTY <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.used &gt;= m // <span class="hljs-number">2</span>:
+            <span class="hljs-variable language_">self</span>._rebuild(m <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.n + <span class="hljs-number">1</span> &lt;= m // <span class="hljs-number">4</span> <span class="hljs-keyword">else</span> <span class="hljs-number">2</span> * m)
+            _, i = <span class="hljs-variable language_">self</span>._locate(key)
+        <span class="hljs-variable language_">self</span>._insert_at(i, key, value)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, key</span>):
+        found, i = <span class="hljs-variable language_">self</span>._locate(key)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> found:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-variable language_">self</span>.slots[i] = <span class="hljs-variable language_">self</span>.DELETED
+        <span class="hljs-variable language_">self</span>.n -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div></div><h3 id="using-the-standard-library-2">Using the standard library</h3><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre><code>lockers = {}
+lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>
+lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A50&quot;</span>
+<span class="hljs-keyword">assert</span> lockers.get(<span class="hljs-number">12</span>) == <span class="hljs-string">&quot;A50&quot;</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-number">19</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> lockers
+<span class="hljs-keyword">assert</span> lockers.get(<span class="hljs-number">19</span>, <span class="hljs-string">&quot;missing&quot;</span>) == <span class="hljs-string">&quot;missing&quot;</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(lockers) == <span class="hljs-number">1</span>
+<span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> lockers.items():
+    <span class="hljs-keyword">assert</span> (key, value) == (<span class="hljs-number">12</span>, <span class="hljs-string">&quot;A50&quot;</span>)
+lockers.pop(<span class="hljs-number">12</span>, <span class="hljs-literal">None</span>)
+
+seen = <span class="hljs-built_in">set</span>()
+seen.add(<span class="hljs-number">12</span>)
+seen.add(<span class="hljs-number">12</span>)
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(seen) == <span class="hljs-number">1</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-number">12</span> <span class="hljs-keyword">in</span> seen
+seen.discard(<span class="hljs-number">12</span>)
+<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> seen</code></pre></div></div><p>You will rarely need to build a hash table yourself in an interview unless implementation is the question. Once the underlying operations are familiar, you can concentrate on choosing the right keys and values. The <a href="/DSA-Guide/Hash-Tables/Interview-Applications/">next lesson</a> develops that skill.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">« Collisions and efficiency</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Hash-Tables/Implementation.md">View Markdown source</a></footer></article></main></div></body></html>
