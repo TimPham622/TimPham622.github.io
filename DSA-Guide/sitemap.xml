@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://timpham622.github.io/DSA-Guide/Algorithm-Analysis/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Algorithm-Analysis/Space-Complexity/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Algorithm-Analysis/Time-Complexity/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/Construction/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/Priority-Queues/</loc></url>
