@@ -38,3 +38,7 @@ npm run deploy
 ```
 
 The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
+
+## DSA Guide
+
+The static Markdown guide lives in `dsa/content/`. Run `npm run build:dsa` to build it independently or `npm run test:dsa` to run its tests. A full website build generates `/DSA-Guide/` before the blog sync. See [the authoring guide](dsa/README.md) for adding a chapter, lesson, mathematical expressions, diagrams and worked examples. The guide has its own sitemap at `/DSA-Guide/sitemap.xml` so the separate CMS blog sitemap can continue to be regenerated independently.

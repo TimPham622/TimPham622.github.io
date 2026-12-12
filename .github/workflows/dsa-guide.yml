@@ -1,0 +1,30 @@
+name: DSA Guide checks
+
+on:
+  pull_request:
+    paths:
+      - 'dsa/**'
+      - 'scripts/build-dsa*'
+      - 'package*.json'
+      - 'src/components/Navigation.tsx'
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:dsa
+      - run: npm run build:dsa
+      - run: npx tsc --noEmit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsa-guide-preview
+          path: build/DSA-Guide/

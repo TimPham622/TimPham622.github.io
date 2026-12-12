@@ -22,7 +22,9 @@ const NAV_OFFSET = 78;
 
 function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
   const { content } = useContent();
-  const navItems = content.navigation.items;
+  const navItems = content.navigation.items.some(item => item.section === 'dsa-guide')
+    ? content.navigation.items
+    : [...content.navigation.items, { section: 'dsa-guide', label: 'DSA Guide' }];
   const siteBase = process.env.PUBLIC_URL || '';
 
   const {mode} = parentToChild;
@@ -60,12 +62,14 @@ function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
     }
   };
 
-  const navHref = (section: string) => section === 'blog'
+  const navHref = (section: string) => section === 'dsa-guide'
+    ? `${siteBase}/DSA-Guide/`
+    : section === 'blog'
     ? `${siteBase}/blog/`
     : isBlogPage ? `${siteBase}/#${section}` : `#${section}`;
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, section: string) => {
-    if (section === 'blog' || isBlogPage) return;
+    if (section === 'blog' || section === 'dsa-guide' || isBlogPage) return;
     event.preventDefault();
     scrollToSection(section);
   };
