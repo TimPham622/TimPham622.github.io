@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Priority queues | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Heaps/Priority-Queues/"><meta name="description" content="Apply binary heaps to priority queues, implement their operations, and solve introductory heap problems."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/" aria-current="page">Priority queues</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Heaps/Construction/">« Constructing a binary heap</a></span><span></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Heaps/">Heaps</a> › Priority queues</nav><h1>Priority queues</h1><nav class="toc" aria-label="On this page"><strong>Contents</strong><ol><li><a href="#a-what-is-a-priority-queue">A. What is a priority queue?</a></li><li><a href="#b-using-a-binary-heap">B. Using a binary heap</a><ol><li><a href="#inspecting-the-root">Inspecting the root</a></li></ol></li><li><a href="#c-inserting-an-item-sift-up">C. Inserting an item: sift up</a></li><li><a href="#d-removing-the-highest-priority-item-sift-down">D. Removing the highest-priority item: sift down</a></li><li><a href="#e-implementing-a-priority-queue-from-scratch">E. Implementing a priority queue from scratch</a><ol><li><a href="#c-implementation">C++ implementation</a></li><li><a href="#python-implementation">Python implementation</a></li><li><a href="#how-much-work-does-a-priority-queue-perform">How much work does a priority queue perform?</a></li></ol></li><li><a href="#f-standard-library-priority-queues">F. Standard library priority queues</a><ol><li><a href="#c-standard-library">C++ standard library</a></li><li><a href="#python-standard-library">Python standard library</a></li></ol></li><li><a href="#g-application-scheduling-named-jobs">G. Application: scheduling named jobs</a></li><li><a href="#h-three-introductory-leetcode-problems">H. Three introductory LeetCode problems</a><ol><li><a href="#1046-last-stone-weight">1046. Last Stone Weight</a></li><li><a href="#2558-take-gifts-from-the-richest-pile">2558. Take Gifts From the Richest Pile</a></li><li><a href="#703-kth-largest-element-in-a-stream">703. Kth Largest Element in a Stream</a></li></ol></li></ol></nav><h2 id="a-what-is-a-priority-queue" class="section-heading"><span class="letter">A</span><span>What is a priority queue?</span></h2><p>Imagine three jobs waiting to run on a computer. A backup arrives first, a file download arrives next, and an urgent user request arrives last. If all three have the same importance, processing them in arrival order is reasonable. But if the user request is more urgent, we want to process it first.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Arrival order</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Backup</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>File download</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>User request</td>
+<td>3</td>
+<td>9</td>
+</tr>
+</tbody></table>
+<p>An ordinary queue follows <strong>first in, first out (FIFO)</strong>. A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.</p>
+<section class="callout definition"><header>Definition — Priority queue</header><div class="inside"><p>A priority queue is an abstract data type that stores items with priorities and supports inserting an item, inspecting the highest-priority item, and removing that item.</p>
+<p>A max-priority queue selects the largest key; a min-priority queue selects the smallest key.</p>
+</div></section><p>An abstract data type describes what operations are available, not how they are implemented. A binary heap is one way to implement a priority queue. A sorted array or a balanced search tree could also be used.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/8d85efaaab9a90da17882559.svg" alt="Binary tree in level order and corresponding array: 9, 2, 5. Highlighted indices: 0" loading="lazy"><figcaption>The heap stores the three priorities, with the most urgent job at the root.</figcaption></figure><p>If two jobs have the same priority, a heap does not automatically return them in arrival order. We can add an arrival number to the key if FIFO tie-breaking is required.</p>
+<aside class="context-box" aria-label="A simplified task scheduler"><p class="context-title">A simplified task scheduler</p><p>A scheduler makes choices about work waiting to run. If an urgent job arrives while other jobs are waiting, a priority queue can select it without sorting the entire waiting list.</p><p>Real operating-system schedulers have other concerns, such as fairness and deadlines. A heap-based scheduler is a useful model of the selection operation, rather than a complete description of an operating system.</p></aside><h2 id="b-using-a-binary-heap" class="section-heading"><span class="letter">B</span><span>Using a binary heap</span></h2><p>In the <a href="/DSA-Guide/Heaps/Construction/">previous lesson</a>, we constructed the max-heap below. Each parent is at least as large as its children, so the root is the largest value.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/7d0b2a4e5c2fab509678131d.svg" alt="Binary tree in level order and corresponding array: 10, 5, 8, 4, 1, 3, 2. Highlighted indices: 0" loading="lazy"><figcaption>Inspecting the most urgent value means reading array index 0.</figcaption></figure><p>We will use the array representation and its zero-based indexing rules:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">parent</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">⌊</mo><mfrac><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo fence="true">⌋</mo></mrow><mo separator="true">,</mo><mspace width="1em"/><mi>i</mi><mo>&gt;</mo><mn>0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">left</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">right</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>2.</mn></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+\operatorname{parent}(i)&amp;=\left\lfloor\frac{i-1}{2}\right\rfloor,\quad i&gt;0\\
+\operatorname{left}(i)&amp;=2i+1\\
+\operatorname{right}(i)&amp;=2i+2.
+\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:5.4em;vertical-align:-2.45em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-4.95em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">parent</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span><span style="top:-2.86em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">left</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span><span style="top:-1.36em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mop"><span class="mord mathrm">right</span></span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-4.95em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3365em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌋</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.86em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-1.36em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span></span></span></span></span></span></span><p>There are two conditions to preserve after every operation: the tree must remain complete, and every parent must satisfy the heap ordering rule. We can repair these conditions locally instead of sorting the array.</p>
+<h3 id="inspecting-the-root">Inspecting the root</h3><p>For a nonempty max-heap, the highest-priority value is simply <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">A_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Reading it does not change the heap.</p>
+<h2 id="c-inserting-an-item-sift-up" class="section-heading"><span class="letter">C</span><span>Inserting an item: sift up</span></h2><p>If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.</p>
+<section class="callout example"><header>Example 1 — Insert priority 12</header><div class="inside"><p>Start with the heap from Section B.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4489612cabae097b8a382d40.svg" alt="Binary tree in level order and corresponding array: 10, 5, 8, 4, 1, 3, 2, 12. Highlighted indices: 3, 7" loading="lazy"><figcaption>Append 12 at index 7. Its parent, 4, is smaller.</figcaption></figure><p>Swap it with its parent. The old parent moves down to the leaf position, and the only possible violation is now between 12 and its new parent.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/ab8196d489356a0da2e9385d.svg" alt="Binary tree in level order and corresponding array: 10, 5, 8, 12, 1, 3, 2, 4. Highlighted indices: 1, 3" loading="lazy"><figcaption>The violation moves up to index 3.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4db05957d8cdfccbe0a2d724.svg" alt="Binary tree in level order and corresponding array: 10, 12, 8, 5, 1, 3, 2, 4. Highlighted indices: 0, 1" loading="lazy"><figcaption>Swap with 5, then compare with 10.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a7f1ec8df82bd66c0a925acd.svg" alt="Binary tree in level order and corresponding array: 12, 10, 8, 5, 1, 3, 2, 4. Highlighted indices: 0" loading="lazy"><figcaption>The new value reaches the root. The max-heap property is restored.</figcaption></figure></div></section><section class="callout rule"><header>Rule — Sift up</header><div class="inside"><p>Append the new value. While it has a parent and is larger than that parent, swap them and continue at the parent&#39;s index. Stop at the root or when the ordering is correct.</p>
+</div></section><p>Only the path from the inserted node to the root can require repair. Other subtrees have not changed.</p>
+<h2 id="d-removing-the-highest-priority-item-sift-down" class="section-heading"><span class="letter">D</span><span>Removing the highest-priority item: sift down</span></h2><p>Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root&#39;s position and delete its old position. This preserves completeness.</p>
+<section class="callout example"><header>Example 2 — Remove priority 12</header><div class="inside"><p>Use the heap produced by the previous example. Save 12 as the value to return and replace it with the last element, 4.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/43bd3cc4bbf33d2fec6b4a4d.svg" alt="Binary tree in level order and corresponding array: 4, 10, 8, 5, 1, 3, 2. Highlighted indices: 0, 1, 2" loading="lazy"><figcaption>After moving 4 to the root, compare it with both children.</figcaption></figure><p>The larger child is 10. Moving 8 up instead would leave the root smaller than its other child.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/89756c7717fbfa5458865da9.svg" alt="Binary tree in level order and corresponding array: 10, 4, 8, 5, 1, 3, 2. Highlighted indices: 1, 3" loading="lazy"><figcaption>Swap 4 with 10. The displaced value is still smaller than 5.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/1d24eea3eb3e92b12c35142e.svg" alt="Binary tree in level order and corresponding array: 10, 5, 8, 4, 1, 3, 2. Highlighted indices: 3" loading="lazy"><figcaption>Swap 4 with 5. Return the removed value 12.</figcaption></figure></div></section><p>This is the same sift-down operation used in bottom-up heap construction. If the heap contained just one item, deleting it makes the queue empty; no sift is needed.</p>
+<h2 id="e-implementing-a-priority-queue-from-scratch" class="section-heading"><span class="letter">E</span><span>Implementing a priority queue from scratch</span></h2><p>We will implement a max-priority queue of integer keys. For a queue of records, the same operations compare the records&#39; priority keys rather than their entire contents.</p>
+<p>The public operations are push, top, pop and empty. Here pop returns the removed value. Calling top or pop on an empty queue is an error.</p>
+<h3 id="c-implementation">C++ implementation</h3><div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MaxPriorityQueue</span> {
+    std::vector&lt;<span class="hljs-type">int</span>&gt; a;
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">empty</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">return</span> a.<span class="hljs-built_in">empty</span>();
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">top</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">empty</span>()) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">out_of_range</span>(<span class="hljs-string">&quot;empty queue&quot;</span>);
+        <span class="hljs-keyword">return</span> a[<span class="hljs-number">0</span>];
+    }
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">int</span> value)</span> </span>{
+        a.<span class="hljs-built_in">push_back</span>(value);
+        std::<span class="hljs-type">size_t</span> i = a.<span class="hljs-built_in">size</span>() - <span class="hljs-number">1</span>;
+
+        <span class="hljs-keyword">while</span> (i &gt; <span class="hljs-number">0</span>) {
+            std::<span class="hljs-type">size_t</span> p = (i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>;
+            <span class="hljs-keyword">if</span> (a[p] &gt;= a[i]) <span class="hljs-keyword">break</span>;
+            std::<span class="hljs-built_in">swap</span>(a[p], a[i]);
+            i = p;
+        }
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">pop</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-type">int</span> result = <span class="hljs-built_in">top</span>();
+        a[<span class="hljs-number">0</span>] = a.<span class="hljs-built_in">back</span>();
+        a.<span class="hljs-built_in">pop_back</span>();
+
+        std::<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">while</span> (i &lt; a.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>) {
+            std::<span class="hljs-type">size_t</span> child = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>;
+            std::<span class="hljs-type">size_t</span> right = child + <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">if</span> (right &lt; a.<span class="hljs-built_in">size</span>() &amp;&amp; a[right] &gt; a[child]) {
+                child = right;
+            }
+            <span class="hljs-keyword">if</span> (a[i] &gt;= a[child]) <span class="hljs-keyword">break</span>;
+            std::<span class="hljs-built_in">swap</span>(a[i], a[child]);
+            i = child;
+        }
+        <span class="hljs-keyword">return</span> result;
+    }
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    MaxPriorityQueue q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : {<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">12</span>}) q.<span class="hljs-built_in">push</span>(x);
+    <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">12</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : {<span class="hljs-number">12</span>, <span class="hljs-number">10</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>}) {
+        <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">pop</span>() == x);
+    }
+    <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">empty</span>());
+}</code></pre></div></div><p>The division in the parent formula is integer division. The condition that the left child exists is equivalent to i &lt; a.size() / 2. The code never reads a child outside the array.</p>
+<h3 id="python-implementation">Python implementation</h3><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">MaxPriorityQueue</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.a = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">empty</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.a
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">top</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.empty():
+            <span class="hljs-keyword">raise</span> IndexError(<span class="hljs-string">&quot;empty queue&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.a[<span class="hljs-number">0</span>]
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, value</span>):
+        <span class="hljs-variable language_">self</span>.a.append(value)
+        i = <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.a) - <span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">while</span> i &gt; <span class="hljs-number">0</span>:
+            p = (i - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.a[p] &gt;= <span class="hljs-variable language_">self</span>.a[i]:
+                <span class="hljs-keyword">break</span>
+            <span class="hljs-variable language_">self</span>.a[p], <span class="hljs-variable language_">self</span>.a[i] = <span class="hljs-variable language_">self</span>.a[i], <span class="hljs-variable language_">self</span>.a[p]
+            i = p
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>(<span class="hljs-params">self</span>):
+        result = <span class="hljs-variable language_">self</span>.top()
+        <span class="hljs-variable language_">self</span>.a[<span class="hljs-number">0</span>] = <span class="hljs-variable language_">self</span>.a[-<span class="hljs-number">1</span>]
+        <span class="hljs-variable language_">self</span>.a.pop()
+
+        i = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.a) // <span class="hljs-number">2</span>:
+            child = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>
+            right = child + <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> right &lt; <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.a) <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.a[right] &gt; <span class="hljs-variable language_">self</span>.a[child]:
+                child = right
+            <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.a[i] &gt;= <span class="hljs-variable language_">self</span>.a[child]:
+                <span class="hljs-keyword">break</span>
+            <span class="hljs-variable language_">self</span>.a[i], <span class="hljs-variable language_">self</span>.a[child] = <span class="hljs-variable language_">self</span>.a[child], <span class="hljs-variable language_">self</span>.a[i]
+            i = child
+        <span class="hljs-keyword">return</span> result
+
+
+q = MaxPriorityQueue()
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">12</span>]:
+    q.push(x)
+
+<span class="hljs-keyword">assert</span> q.top() == <span class="hljs-number">12</span>
+<span class="hljs-keyword">assert</span> [q.pop() <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>)] == [<span class="hljs-number">12</span>, <span class="hljs-number">10</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>]
+<span class="hljs-keyword">assert</span> q.empty()</code></pre></div></div><h3 id="how-much-work-does-a-priority-queue-perform">How much work does a priority queue perform?</h3><p>A complete binary tree containing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> elements has height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\log_2 n\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">⌋</span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\geq 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. A sift moves at most one level per iteration.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Worst-case time (heap work)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inspect root</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insert</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove root</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Build from existing values (bottom-up)</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Search for an arbitrary value</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>Appending to a dynamic array may occasionally require copying its elements; the insertion bound refers to heap work and the amortised append cost. The heap uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage and iterative operations require <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space. If all initial priorities are already available, bottom-up construction is preferable to inserting them one by one.</p>
+<h2 id="f-standard-library-priority-queues" class="section-heading"><span class="letter">F</span><span>Standard library priority queues</span></h2><p>In most programs we do not need to write sift up or sift down ourselves. The library does this for us.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>C++ std::priority_queue</th>
+<th>Python heapq</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Default ordering</td>
+<td>Max-heap</td>
+<td>Min-heap</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td>push(x)</td>
+<td>heappush(h, x)</td>
+</tr>
+<tr>
+<td>Inspect</td>
+<td>top()</td>
+<td>h[0]</td>
+</tr>
+<tr>
+<td>Remove root</td>
+<td>pop() (returns no value)</td>
+<td>heappop(h) (returns value)</td>
+</tr>
+<tr>
+<td>Test empty</td>
+<td>empty()</td>
+<td>not h</td>
+</tr>
+<tr>
+<td>Build from existing values</td>
+<td>Range constructor</td>
+<td>heapify(h)</td>
+</tr>
+</tbody></table>
+<p>C++ requires reading top before calling pop if we need the removed value. Python&#39;s heapq works directly on a list; do not use ordinary append or remove on a nonempty heap unless you restore the heap property.</p>
+<h3 id="c-standard-library">C++ standard library</h3><div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::priority_queue&lt;<span class="hljs-type">int</span>&gt; max_q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) max_q.<span class="hljs-built_in">push</span>(p);
+    <span class="hljs-built_in">assert</span>(max_q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">9</span>);
+    max_q.<span class="hljs-built_in">pop</span>();
+
+    std::priority_queue&lt;<span class="hljs-type">int</span>, std::vector&lt;<span class="hljs-type">int</span>&gt;, std::greater&lt;<span class="hljs-type">int</span>&gt;&gt; min_q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) min_q.<span class="hljs-built_in">push</span>(p);
+    <span class="hljs-built_in">assert</span>(min_q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">2</span>);
+}</code></pre></div></div><p>The second declaration specifies the stored type, underlying container, and comparison function. std::greater gives a min-priority queue.</p>
+<h3 id="python-standard-library">Python standard library</h3><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">import</span> heapq
+
+min_q = [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]
+heapq.heapify(min_q)
+<span class="hljs-keyword">assert</span> heapq.heappop(min_q) == <span class="hljs-number">2</span>
+
+<span class="hljs-comment"># Negate integer priorities to simulate a max-heap.</span>
+max_q = []
+<span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]:
+    heapq.heappush(max_q, -p)
+
+<span class="hljs-keyword">assert</span> -heapq.heappop(max_q) == <span class="hljs-number">9</span></code></pre></div></div><p>Why negate the priorities? If <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&gt;b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>a</mi><mo>&lt;</mo><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">-a&lt;-b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">b</span></span></span></span>. The smallest stored negative key corresponds to the largest original key. Python 3.14 and later also provide heapify_max, heappush_max and heappop_max. Negation works with older Python versions and is useful for coding platforms.</p>
+<h2 id="g-application-scheduling-named-jobs" class="section-heading"><span class="letter">G</span><span>Application: scheduling named jobs</span></h2><p>So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.</p>
+<p>If two jobs have equal priority, the job with the smaller arrival number should be processed first. The standard libraries compare tuples lexicographically, meaning that they compare the first component, then the second if the first is equal.</p>
+<section class="callout example"><header>Example 3 — Scheduling with ties</header><div class="inside"><p>Four jobs arrive in the following order.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Priority</th>
+<th>Arrival number</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Backup</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Download</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>User request</td>
+<td>9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Print report</td>
+<td>5</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p><strong>Solution</strong></p>
+<p>The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first.</p>
+<p>For C++&#39;s max-heap, store (priority, -arrival, name). For Python&#39;s min-heap, store (-priority, arrival, name). This makes the earlier arrival win a tie in both languages.</p>
+</div></section><div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;tuple&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">using</span> Job = std::tuple&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>, std::string&gt;;
+    std::priority_queue&lt;Job&gt; jobs;
+    <span class="hljs-type">int</span> arrival = <span class="hljs-number">0</span>;
+
+    jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">2</span>, -arrival++, <span class="hljs-string">&quot;Backup&quot;</span>);
+    jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">5</span>, -arrival++, <span class="hljs-string">&quot;Download&quot;</span>);
+    jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">9</span>, -arrival++, <span class="hljs-string">&quot;User request&quot;</span>);
+    jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">5</span>, -arrival++, <span class="hljs-string">&quot;Print report&quot;</span>);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> std::string name :
+         {<span class="hljs-string">&quot;User request&quot;</span>, <span class="hljs-string">&quot;Download&quot;</span>, <span class="hljs-string">&quot;Print report&quot;</span>, <span class="hljs-string">&quot;Backup&quot;</span>}) {
+        <span class="hljs-built_in">assert</span>(std::<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">2</span>&gt;(jobs.<span class="hljs-built_in">top</span>()) == name);
+        jobs.<span class="hljs-built_in">pop</span>();
+    }
+}</code></pre></div></div><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-keyword">import</span> heapq
+
+jobs = []
+<span class="hljs-keyword">for</span> arrival, (priority, name) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([
+    (<span class="hljs-number">2</span>, <span class="hljs-string">&quot;Backup&quot;</span>), (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Download&quot;</span>),
+    (<span class="hljs-number">9</span>, <span class="hljs-string">&quot;User request&quot;</span>), (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Print report&quot;</span>),
+]):
+    heapq.heappush(jobs, (-priority, arrival, name))
+
+order = []
+<span class="hljs-keyword">while</span> jobs:
+    _, _, name = heapq.heappop(jobs)
+    order.append(name)
+
+<span class="hljs-keyword">assert</span> order == [<span class="hljs-string">&quot;User request&quot;</span>, <span class="hljs-string">&quot;Download&quot;</span>, <span class="hljs-string">&quot;Print report&quot;</span>, <span class="hljs-string">&quot;Backup&quot;</span>]</code></pre></div></div><p>The arrival number is unique, so the name never needs to break a tie. The priority queue selects the next waiting job; it does not by itself decide whether to interrupt a job already running.</p>
+<aside class="context-box" aria-label="Simulating an airport"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/kansas-city-control-tower.jpg"><img src="/DSA-Guide/assets/photos/kansas-city-control-tower.jpg" alt="Air traffic control tower at Kansas City International Airport" width="535" height="858" loading="lazy" decoding="async"></a><figcaption>Air traffic control tower at Kansas City International Airport, photographed in July 2008.<small class="photo-credit">Photo: Charvex · <a href="https://commons.wikimedia.org/wiki/File:Air_Traffic_Control_Tower_KCI.jpg">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Air_Traffic_Control_Tower_KCI.jpg#Licensing">Public domain</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Simulating an airport</p><p>Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.</p><p>A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower.</p></aside><h2 id="h-three-introductory-leetcode-problems" class="section-heading"><span class="letter">H</span><span>Three introductory LeetCode problems</span></h2><p>These are three Easy problems in which a heap is a natural fit. Try each problem before opening its worked solution. The examples below are original, small inputs; follow the links for the official statements and constraints.</p>
+<h3 id="1046-last-stone-weight">1046. Last Stone Weight</h3><p><a href="https://leetcode.com/problems/last-stone-weight/">Open problem on LeetCode</a></p>
+<p>Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.</p>
+<details class="worked-solution"><summary>Show worked solution — Last Stone Weight</summary><div class="solution-body"><p><strong>Idea.</strong> A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive.</p>
+<p>Take stones of weights 9, 6, 4 and 3.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/609fdeafc2d4b800299b0ac6.svg" alt="Binary tree in level order and corresponding array: 9, 6, 4, 3. Highlighted indices: 0" loading="lazy"><figcaption>The first maximum is 9. After removing it, the next maximum is 6.</figcaption></figure><table>
+<thead>
+<tr>
+<th>Removed weights</th>
+<th>Returned weight</th>
+<th>Remaining weights (listed in descending order)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9, 6</td>
+<td>3</td>
+<td>4, 3, 3</td>
+</tr>
+<tr>
+<td>4, 3</td>
+<td>1</td>
+<td>3, 1</td>
+</tr>
+<tr>
+<td>3, 1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p>The answer is 2. Each round reduces the number of stones by at least one, so at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> rounds occur. At every step the heap represents exactly the stones still present, so the two removed weights are the required ones.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lastStoneWeight</span><span class="hljs-params">(std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; stones)</span> </span>{
+        <span class="hljs-function">std::priority_queue&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">q</span><span class="hljs-params">(stones.begin(), stones.end())</span></span>;
+        <span class="hljs-keyword">while</span> (q.<span class="hljs-built_in">size</span>() &gt; <span class="hljs-number">1</span>) {
+            <span class="hljs-type">int</span> a = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-type">int</span> b = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-keyword">if</span> (a != b) q.<span class="hljs-built_in">push</span>(a - b);
+        }
+        <span class="hljs-keyword">return</span> q.<span class="hljs-built_in">empty</span>() ? <span class="hljs-number">0</span> : q.<span class="hljs-built_in">top</span>();
+    }
+};</code></pre></div></div><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">lastStoneWeight</span>(<span class="hljs-params">self, stones: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+        q = [-x <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> stones]
+        heapq.heapify(q)
+        <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(q) &gt; <span class="hljs-number">1</span>:
+            a = -heapq.heappop(q)
+            b = -heapq.heappop(q)
+            <span class="hljs-keyword">if</span> a != b:
+                heapq.heappush(q, -(a - b))
+        <span class="hljs-keyword">return</span> -q[<span class="hljs-number">0</span>] <span class="hljs-keyword">if</span> q <span class="hljs-keyword">else</span> <span class="hljs-number">0</span></code></pre></div></div><p><strong>Complexity:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> time, including linear heap construction, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> extra storage.</p>
+</div></details><h3 id="2558-take-gifts-from-the-richest-pile">2558. Take Gifts From the Richest Pile</h3><p><a href="https://leetcode.com/problems/take-gifts-from-the-richest-pile/">Open problem on LeetCode</a></p>
+<p>For each of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> operations, replace a largest pile of gifts with the integer part of its square root. Return the total number of gifts left.</p>
+<details class="worked-solution"><summary>Show worked solution — Take Gifts From the Richest Pile</summary><div class="solution-body"><p><strong>Idea.</strong> The next pile to update is always the largest. Remove the root, replace its value with the floor of its square root, and put the result back into the max-heap.</p>
+<p>For piles 16, 9 and 4 with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>:</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/dbf7b135284efeeca3367407.svg" alt="Binary tree in level order and corresponding array: 16, 9, 4. Highlighted indices: 0" loading="lazy"><figcaption>The richest pile contains 16 gifts, so its replacement is 4.</figcaption></figure><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Removed pile</th>
+<th>Replacement</th>
+<th>Remaining piles (descending)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>16</td>
+<td>4</td>
+<td>9, 4, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>3</td>
+<td>4, 4, 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>4, 3, 2</td>
+</tr>
+</tbody></table>
+<p>The total is 9. Maintain a running sum: when a pile changes from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span>, the total changes by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>. The heap always contains exactly the current piles, so its root is the required maximum.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">pickGifts</span><span class="hljs-params">(std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; gifts, <span class="hljs-type">int</span> k)</span> </span>{
+        <span class="hljs-function">std::priority_queue&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">q</span><span class="hljs-params">(gifts.begin(), gifts.end())</span></span>;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> total = std::<span class="hljs-built_in">accumulate</span>(gifts.<span class="hljs-built_in">begin</span>(), gifts.<span class="hljs-built_in">end</span>(), <span class="hljs-number">0LL</span>);
+        <span class="hljs-keyword">while</span> (k--) {
+            <span class="hljs-type">int</span> x = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-type">int</span> y = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(std::<span class="hljs-built_in">sqrt</span>(x));
+            <span class="hljs-comment">// Correct any floating-point rounding at the boundary.</span>
+            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * (y + <span class="hljs-number">1</span>) * (y + <span class="hljs-number">1</span>) &lt;= x) ++y;
+            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * y * y &gt; x) --y;
+            total += y - x;
+            q.<span class="hljs-built_in">push</span>(y);
+        }
+        <span class="hljs-keyword">return</span> total;
+    }
+};</code></pre></div></div><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> isqrt
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pickGifts</span>(<span class="hljs-params">self, gifts: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        q = [-x <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> gifts]
+        heapq.heapify(q)
+        total = <span class="hljs-built_in">sum</span>(gifts)
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k):
+            x = -heapq.heappop(q)
+            y = isqrt(x)
+            total += y - x
+            heapq.heappush(q, -y)
+        <span class="hljs-keyword">return</span> total</code></pre></div></div><p>The running total may exceed the range of a C++ int, so use long long. Python&#39;s isqrt returns the exact integer square root.</p>
+<p><strong>Complexity:</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mi>k</mi><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n+k\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> extra storage for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> piles. The heap size stays constant.</p>
+</div></details><h3 id="703-kth-largest-element-in-a-stream">703. Kth Largest Element in a Stream</h3><p><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/">Open problem on LeetCode</a></p>
+<p>Maintain a collection of scores arriving over time. After each new score, report the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th largest score among all those seen so far, counting duplicates.</p>
+<details class="worked-solution"><summary>Show worked solution — Kth Largest Element in a Stream</summary><div class="solution-body"><p><strong>Idea.</strong> Keep only the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> largest scores seen so far in a min-heap. The smallest of these is the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th largest overall. This is why we use a min-heap even though the problem asks for a large value.</p>
+<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> and start with scores 2, 5 and 8.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/587521b2922fdd7832df832f.svg" alt="Binary tree in level order and corresponding array: 2, 5, 8. Highlighted indices: 0" loading="lazy"><figcaption>The smallest of the three retained scores is 2, the third largest overall.</figcaption></figure><p>Insert 4. Temporarily there are four scores, so remove the smallest, 2.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/38ee25b8d8353906bb16a49c.svg" alt="Binary tree in level order and corresponding array: 4, 5, 8. Highlighted indices: 0" loading="lazy"><figcaption>The three largest scores are now 4, 5 and 8. The answer is 4.</figcaption></figure><table>
+<thead>
+<tr>
+<th>New score</th>
+<th>Retained scores (ascending)</th>
+<th>Third largest</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4</td>
+<td>4, 5, 8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5, 8, 10</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5, 8, 10</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p>Why can discarded scores be forgotten? Once at least <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> scores are greater than or equal to a discarded score, future insertions cannot make that discarded score necessary to determine the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th largest value. Duplicates are retained separately when needed.</p>
+<p>During construction, fewer than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> scores may exist. Keep all of them until the heap fills. The problem guarantees that there are enough scores when an add result is requested.</p>
+<div class="code-block"><div class="code-label">C++</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">KthLargest</span> {
+    <span class="hljs-type">int</span> k;
+    std::priority_queue&lt;<span class="hljs-type">int</span>, std::vector&lt;<span class="hljs-type">int</span>&gt;, std::greater&lt;<span class="hljs-type">int</span>&gt;&gt; q;
+
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> val)</span> </span>{
+        q.<span class="hljs-built_in">push</span>(val);
+        <span class="hljs-keyword">if</span> (q.<span class="hljs-built_in">size</span>() &gt; <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(k)) q.<span class="hljs-built_in">pop</span>();
+    }
+
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">KthLargest</span>(<span class="hljs-type">int</span> k, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums) : <span class="hljs-built_in">k</span>(k) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : nums) <span class="hljs-built_in">insert</span>(x);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> val)</span> </span>{
+        <span class="hljs-built_in">insert</span>(val);
+        <span class="hljs-keyword">return</span> q.<span class="hljs-built_in">top</span>();
+    }
+};</code></pre></div></div><div class="code-block"><div class="code-label">Python</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">KthLargest</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, k: <span class="hljs-built_in">int</span>, nums: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>):
+        <span class="hljs-variable language_">self</span>.k = k
+        <span class="hljs-variable language_">self</span>.q = []
+        <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+            <span class="hljs-variable language_">self</span>._insert(x)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_insert</span>(<span class="hljs-params">self, val: <span class="hljs-built_in">int</span></span>):
+        heapq.heappush(<span class="hljs-variable language_">self</span>.q, val)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.q) &gt; <span class="hljs-variable language_">self</span>.k:
+            heapq.heappop(<span class="hljs-variable language_">self</span>.q)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, val: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-variable language_">self</span>._insert(val)
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.q[<span class="hljs-number">0</span>]</code></pre></div></div><p><strong>Complexity:</strong> For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> initial scores, construction takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log(k+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> time. Each add takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(k+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> time, and the queue stores <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span> scores. We use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log(k+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> to include the constant-time case <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+</div></details><p>The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Heaps/Construction/">« Constructing a binary heap</a></span><span></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Heaps/Priority-Queues.md">View Markdown source</a></footer></article></main></div></body></html>

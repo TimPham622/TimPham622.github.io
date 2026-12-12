@@ -79,3 +79,10 @@ img{max-width:100%;height:auto}
 .context-reference{font:12px/1.5 Arial,sans-serif;color:#555}
 @media(max-width:520px){.context-box .context-thumb{float:none;width:min(100%,235px);margin:0 auto 14px}.context-box{padding:12px}}
 @media print{.context-box{break-inside:avoid}.context-box .context-thumb{max-width:180px}}
+
+/* Native, keyboard-accessible closed-by-default worked solutions. */
+.worked-solution{margin:16px 0 28px;border:1px solid #57806b;background:#fff8e7}
+.worked-solution>summary{cursor:pointer;background:#e0ebe0;color:#214c37;font:bold 15px/1.5 Arial,sans-serif;padding:10px 14px}
+.worked-solution>summary:focus-visible{outline:2px solid #862633;outline-offset:2px}
+.worked-solution[open]>summary{background:#28604b;color:white}
+.solution-body{padding:4px 16px 14px;min-width:0}
