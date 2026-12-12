@@ -80,7 +80,7 @@ export function renderMarkdown(source) {
         const canonical = language === 'c++' ? 'cpp' : language === 'py' ? 'python' : language;
         const highlighted = hljs.getLanguage(canonical)
           ? hljs.highlight(text, { language: canonical, ignoreIllegals: true }).value : escape(text);
-        const name = ({ cpp: 'C++', python: 'Python', text: 'Output' })[canonical] || canonical;
+        const name = ({ cpp: 'C++', python: 'Python', pseudocode: 'Pseudocode', text: 'Output' })[canonical] || canonical;
         const lines = text.split('\n').map((_, i) => i + 1).join('\n');
         return '<div class="code-block"><div class="code-label">' + escape(name) +
           '</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">' + lines +

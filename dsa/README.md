@@ -60,3 +60,7 @@ The single header template is `dsa/templates/header.html`. The generator inserts
 ## Collapsible worked solutions
 
 Use `::: solution Show worked solution — Problem title` followed by Markdown explanation, TikZ diagram fences, and language code fences, then close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.
+
+## Pseudocode-first lessons
+
+New lessons use `~~~pseudocode` fences for conceptual explanations and worked examples. The code label is Pseudocode; use consistent uppercase control keywords and the assignment arrow. Group language-specific implementations at the end of the implementation lesson, rather than alternating C++ and Python during the derivation. Collapsible external problem solutions may contain their own final C++ and Python code. Concise API comparison tables are permitted. The hash-table snippet tests require g++ (C++17) and python3 in addition to the existing build dependencies.

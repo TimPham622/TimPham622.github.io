@@ -1,0 +1,437 @@
+---
+title: Implementing hash tables
+order: 30
+description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
+---
+
+## A. The implementation contract
+
+Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.
+
+The collision lesson derived all operations in pseudocode. The implementations below preserve the same decisions, including checking for an existing key before inserting, treating deletion correctly and recalculating indices when capacity changes.
+
+We use the simple modulo hash from the earlier lesson. It is easy to inspect but does not provide a random or adversarially resistant hash distribution. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.
+
+### Checking behaviour before writing code
+
+A useful test sequence is to insert colliding keys, update an existing key, remove a key that lies on a probe path, and check that the other keys can still be found.
+
+~~~pseudocode
+table ← CREATE()
+table.PUT(4, 31)
+table.PUT(12, 42)
+table.PUT(20, 17)
+table.PUT(12, 0)
+ASSERT table.SIZE() = 3
+ASSERT table.GET(12) = 0
+ASSERT table.REMOVE(4) = true
+ASSERT table.GET(20) = 17
+ASSERT table.REMOVE(4) = false
+ASSERT table.CONTAINS(4) = false
+~~~
+
+With the initial capacities used below, these keys collide in both implementations. The test also distinguishes a stored zero from a missing key.
+
+## B. Standard library API at a glance
+
+For interview problems, use the existing library unless asked to build the data structure itself. The following is a quick reference rather than a new derivation. The C++ examples target C++17.
+
+| Map operation | C++ unordered_map | Python dict |
+| --- | --- | --- |
+| Create | unordered_map&lt;K,V&gt; m; | m = {} |
+| Insert or update | m[k] = v; | m[k] = v |
+| Test membership | m.find(k) != m.end() | k in m |
+| Read known key | m.at(k) | m[k] |
+| Read with default | find, then choose default | m.get(k, default) |
+| Remove if present | m.erase(k) | m.pop(k, default) |
+| Size | m.size() | len(m) |
+| Visit pairs | for (const auto& [k,v] : m) | for k,v in m.items(): |
+
+| Set operation | C++ unordered_set | Python set |
+| --- | --- | --- |
+| Create | unordered_set&lt;K&gt; s; | s = set() |
+| Add | s.insert(k) | s.add(k) |
+| Membership | s.count(k) != 0 | k in s |
+| Remove if present | s.erase(k) | s.discard(k) |
+| Size | s.size() | len(s) |
+| Visit keys | for (const auto& k : s) | for k in s: |
+
+::: note Missing keys and ordering
+C++ unordered_map's square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises KeyError; get permits a default. A default may also be a stored value, so use membership when that distinction matters.
+
+C++ unordered_map and unordered_set have no guaranteed sorted or insertion iteration order. Python dict preserves insertion order, while set does not promise an iteration order. None of these hash containers automatically sorts keys.
+:::
+
+Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys.
+
+C++ std::map is a different, ordered associative container. Do not confuse it with std::unordered_map. In this chapter we discuss the hash-table-backed types.
+
+Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
+
+## C. C++ implementations
+
+### Separate chaining
+
+Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.
+
+
+~~~cpp
+#include <cassert>
+#include <cstddef>
+#include <optional>
+#include <utility>
+#include <vector>
+
+class ChainedMap {
+    using Entry = std::pair<int, int>;
+    std::vector<std::vector<Entry>> buckets =
+        std::vector<std::vector<Entry>>(4);
+    std::size_t n = 0;
+
+    static std::size_t home(int key, std::size_t m) {
+        // Avoid overflow even for INT_MIN.
+        long long r = static_cast<long long>(key)
+                    % static_cast<long long>(m);
+        return static_cast<std::size_t>(r < 0 ? r + static_cast<long long>(m) : r);
+    }
+
+    void grow() {
+        std::vector<std::vector<Entry>> fresh(buckets.size() * 2);
+        for (const auto& bucket : buckets) {
+            for (const auto& e : bucket)
+                fresh[home(e.first, fresh.size())].push_back(e);
+        }
+        buckets.swap(fresh);
+    }
+
+public:
+    std::size_t size() const { return n; }
+
+    std::optional<int> get(int key) const {
+        for (const auto& e : buckets[home(key, buckets.size())])
+            if (e.first == key) return e.second;
+        return std::nullopt;
+    }
+
+    bool contains(int key) const { return get(key).has_value(); }
+
+    void put(int key, int value) {
+        for (auto& e : buckets[home(key, buckets.size())]) {
+            if (e.first == key) {
+                e.second = value;
+                return;
+            }
+        }
+        if (n == buckets.size()) grow();
+        buckets[home(key, buckets.size())].emplace_back(key, value);
+        ++n;
+    }
+
+    bool remove(int key) {
+        auto& b = buckets[home(key, buckets.size())];
+        for (std::size_t j = 0; j < b.size(); ++j) {
+            if (b[j].first == key) {
+                b[j] = b.back();
+                b.pop_back();
+                --n;
+                return true;
+            }
+        }
+        return false;
+    }
+};
+~~~
+
+### Linear probing
+
+A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.
+
+
+~~~cpp
+#include <cassert>
+#include <cstddef>
+#include <optional>
+#include <utility>
+#include <vector>
+
+class ProbingMap {
+    enum State { EMPTY, LIVE, DELETED };
+    struct Slot {
+        State state = EMPTY;
+        int key = 0;
+        int value = 0;
+    };
+
+    std::vector<Slot> slots = std::vector<Slot>(8);
+    std::size_t n = 0;     // Live entries
+    std::size_t used = 0;  // Live entries plus tombstones
+
+    static std::size_t home(int key, std::size_t m) {
+        long long r = static_cast<long long>(key)
+                    % static_cast<long long>(m);
+        return static_cast<std::size_t>(r < 0 ? r + static_cast<long long>(m) : r);
+    }
+
+    // Returns (found, index). The table always has EMPTY slots.
+    std::pair<bool, std::size_t> locate(int key) const {
+        std::size_t m = slots.size();
+        std::size_t first_deleted = m;
+        std::size_t start = home(key, m);
+
+        for (std::size_t t = 0; t < m; ++t) {
+            std::size_t i = (start + t) % m;
+            const Slot& s = slots[i];
+            if (s.state == LIVE && s.key == key)
+                return {true, i};
+            if (s.state == DELETED && first_deleted == m)
+                first_deleted = i;
+            if (s.state == EMPTY)
+                return {false, first_deleted == m ? i : first_deleted};
+        }
+        return {false, first_deleted};
+    }
+
+    void insert_at(std::size_t i, int key, int value) {
+        if (slots[i].state == EMPTY) ++used;
+        slots[i] = {LIVE, key, value};
+        ++n;
+    }
+
+    void rebuild(std::size_t capacity) {
+        auto old = std::move(slots);
+        slots = std::vector<Slot>(capacity);
+        n = used = 0;
+        for (const auto& s : old) {
+            if (s.state == LIVE)
+                insert_at(locate(s.key).second, s.key, s.value);
+        }
+    }
+
+public:
+    std::size_t size() const { return n; }
+
+    std::optional<int> get(int key) const {
+        auto [found, i] = locate(key);
+        if (found) return slots[i].value;
+        return std::nullopt;
+    }
+
+    bool contains(int key) const { return get(key).has_value(); }
+
+    void put(int key, int value) {
+        auto [found, i] = locate(key);
+        if (found) {
+            slots[i].value = value;
+            return;
+        }
+
+        std::size_t m = slots.size();
+        if (slots[i].state == EMPTY && used >= m / 2) {
+            rebuild(n + 1 <= m / 4 ? m : m * 2);
+            i = locate(key).second;
+        }
+        insert_at(i, key, value);
+    }
+
+    bool remove(int key) {
+        auto [found, i] = locate(key);
+        if (!found) return false;
+        slots[i].state = DELETED;
+        --n;
+        return true;
+    }
+};
+~~~
+
+### Using the standard library
+
+Here is a complete program demonstrating the practical API.
+
+
+~~~cpp
+#include <cassert>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+
+int main() {
+    std::unordered_map<int, std::string> lockers;
+    lockers[12] = "A31";
+    lockers.insert_or_assign(12, "A50");
+
+    auto it = lockers.find(12);
+    assert(it != lockers.end() && it->second == "A50");
+    assert(lockers.find(19) == lockers.end());
+    assert(lockers.size() == 1);
+    for (const auto& [key, value] : lockers) {
+        assert(key == 12 && value == "A50");
+    }
+    lockers.erase(12);
+
+    std::unordered_set<int> seen;
+    seen.insert(12);
+    seen.insert(12);
+    assert(seen.size() == 1);
+    assert(seen.count(12) != 0);
+    seen.erase(12);
+    assert(seen.empty());
+}
+~~~
+
+## D. Python implementations
+
+### Separate chaining
+
+Each bucket must be a separate list. A list comprehension creates independent buckets. Do not repeat one mutable empty list to make all buckets share it.
+
+
+~~~python
+class ChainedMap:
+    def __init__(self):
+        self.buckets = [[] for _ in range(4)]
+        self.n = 0
+
+    def size(self):
+        return self.n
+
+    def _home(self, key):
+        return key % len(self.buckets)
+
+    def _grow(self):
+        old = self.buckets
+        self.buckets = [[] for _ in range(2 * len(old))]
+        for bucket in old:
+            for key, value in bucket:
+                self.buckets[self._home(key)].append((key, value))
+
+    def get(self, key):
+        for k, value in self.buckets[self._home(key)]:
+            if k == key:
+                return value
+        return None
+
+    def contains(self, key):
+        return self.get(key) is not None
+
+    def put(self, key, value):
+        b = self.buckets[self._home(key)]
+        for j, (k, _) in enumerate(b):
+            if k == key:
+                b[j] = (key, value)
+                return
+        if self.n == len(self.buckets):
+            self._grow()
+        self.buckets[self._home(key)].append((key, value))
+        self.n += 1
+
+    def remove(self, key):
+        b = self.buckets[self._home(key)]
+        for j, (k, _) in enumerate(b):
+            if k == key:
+                b[j] = b[-1]
+                b.pop()
+                self.n -= 1
+                return True
+        return False
+~~~
+
+### Linear probing
+
+Two unique objects distinguish the empty and deleted states from a live tuple. Python's modulo with a positive divisor already returns a nonnegative remainder.
+
+
+~~~python
+class ProbingMap:
+    EMPTY = object()
+    DELETED = object()
+
+    def __init__(self):
+        self.slots = [self.EMPTY] * 8
+        self.n = 0
+        self.used = 0
+
+    def size(self):
+        return self.n
+
+    def _locate(self, key):
+        m = len(self.slots)
+        first_deleted = None
+        for t in range(m):
+            i = (key % m + t) % m
+            s = self.slots[i]
+            if s is self.EMPTY:
+                return False, i if first_deleted is None else first_deleted
+            if s is self.DELETED:
+                if first_deleted is None:
+                    first_deleted = i
+            elif s[0] == key:
+                return True, i
+        return False, first_deleted
+
+    def _insert_at(self, i, key, value):
+        if self.slots[i] is self.EMPTY:
+            self.used += 1
+        self.slots[i] = (key, value)
+        self.n += 1
+
+    def _rebuild(self, capacity):
+        old = self.slots
+        self.slots = [self.EMPTY] * capacity
+        self.n = self.used = 0
+        for s in old:
+            if s is not self.EMPTY and s is not self.DELETED:
+                _, i = self._locate(s[0])
+                self._insert_at(i, s[0], s[1])
+
+    def get(self, key):
+        found, i = self._locate(key)
+        return self.slots[i][1] if found else None
+
+    def contains(self, key):
+        return self.get(key) is not None
+
+    def put(self, key, value):
+        found, i = self._locate(key)
+        if found:
+            self.slots[i] = (key, value)
+            return
+        m = len(self.slots)
+        if self.slots[i] is self.EMPTY and self.used >= m // 2:
+            self._rebuild(m if self.n + 1 <= m // 4 else 2 * m)
+            _, i = self._locate(key)
+        self._insert_at(i, key, value)
+
+    def remove(self, key):
+        found, i = self._locate(key)
+        if not found:
+            return False
+        self.slots[i] = self.DELETED
+        self.n -= 1
+        return True
+~~~
+
+### Using the standard library
+
+
+~~~python
+lockers = {}
+lockers[12] = "A31"
+lockers[12] = "A50"
+assert lockers.get(12) == "A50"
+assert 19 not in lockers
+assert lockers.get(19, "missing") == "missing"
+assert len(lockers) == 1
+for key, value in lockers.items():
+    assert (key, value) == (12, "A50")
+lockers.pop(12, None)
+
+seen = set()
+seen.add(12)
+seen.add(12)
+assert len(seen) == 1
+assert 12 in seen
+seen.discard(12)
+assert not seen
+~~~
+
+You will rarely need to build a hash table yourself in an interview unless implementation is the question. Once the underlying operations are familiar, you can concentrate on choosing the right keys and values. The [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/) develops that skill.

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -119,7 +120,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.ok(home.indexOf('data-nav-key="group:Foundations"') < home.indexOf('data-nav-key="group:Data structures"'));
     assert.match(overview, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Time-Complexity\/"/);
     assert.match(time, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
-    assert.match(space, /rel="next" href="\/DSA-Guide\/Heaps\/"/);
+    assert.match(space, /rel="next" href="\/DSA-Guide\/Hash-Tables\/"/);
     assert.match(time, /Big Omega/);
     assert.match(time, /Big Theta/);
     assert.match(time, /Average: target exists once/);
@@ -133,6 +134,24 @@ test('builds the actual guide including foundational analysis and all lesson dia
       for (const [, id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
         assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
       }
+    }
+    const hashRoutes = ['','Understanding-Hash-Tables','Collisions-and-Efficiency','Implementation','Interview-Applications'];
+    const hashPages = await Promise.all(hashRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Hash-Tables', key, 'index.html'), 'utf8')));
+    assert.match(hashPages[0], /rel="next" href="\/DSA-Guide\/Hash-Tables\/Understanding-Hash-Tables\/"/);
+    assert.match(hashPages[4], /rel="next" href="\/DSA-Guide\/Heaps\/"/);
+    assert.match(hashPages[1], /A simple API/);
+    assert.match(hashPages[1], /<div class="code-label">Pseudocode/);
+    assert.match(hashPages[2], /tombstone/);
+    assert.match(hashPages[3], /Standard library API at a glance/);
+    assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 3);
+    for (const article of hashPages) {
+      assertSharedHeader(article, '/DSA-Guide/Hash-Tables/');
+      for (const [, id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
+        assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
+      }
+    }
+    for (const article of hashPages.slice(1,3)) {
+      assert.doesNotMatch(article, /class="code-label">(?:C\+\+|Python)</);
     }
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);
@@ -196,4 +215,34 @@ test('worked solutions are closed by default and render math, code and diagrams'
   assert.match(html, /hljs-/);
   assert.equal(diagrams.size, 1);
   assert.doesNotMatch(html, /<details[^>]*\bopen\b/);
+});
+
+test('hash table implementation snippets handle collisions, updates, deletion, negative keys and resizing', async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-hash-code-'));
+  try {
+    const source = await readFile(new URL('../dsa/content/Hash-Tables/Implementation.md', import.meta.url), 'utf8');
+    const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~/gm)].map(m => m[1]);
+    const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~/gm)].map(m => m[1]);
+    assert.equal(cpp.length, 3);
+    assert.equal(py.length, 3);
+    for (const [i, name] of ['ChainedMap', 'ProbingMap'].entries()) {
+      const check = '\n#include <unordered_map>\n#include <random>\n#include <limits>\nint main(){ ' + name + ' m; std::unordered_map<int,int> oracle; std::mt19937 rng(42); m.put(4,31); m.put(12,42); m.put(20,17); m.put(12,0); assert(m.size()==3 && m.get(12)==0); assert(m.remove(4) && m.get(20)==17 && !m.remove(4)); m.remove(12); m.remove(20); m.put(std::numeric_limits<int>::min(),0); assert(m.get(std::numeric_limits<int>::min())==0); m.remove(std::numeric_limits<int>::min()); for(int i=0;i<4000;++i){ int k=int(rng()%201)-100; int v=int(rng()%51)-25; switch(rng()%3){case 0: m.put(k,v); oracle[k]=v; break; case 1: assert(m.remove(k)==(oracle.erase(k)!=0)); break; default: {auto it=oracle.find(k); auto result=m.get(k); assert(result.has_value()==(it!=oracle.end())); if(result) assert(*result==it->second); break;}} assert(m.size()==oracle.size()); for(auto [k,v]:oracle) assert(m.contains(k) && m.get(k)==v); } }\n';
+      const filename = path.join(temp, name + '.cpp'), binary = path.join(temp, name);
+      await writeFile(filename, cpp[i] + check);
+      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', '-pedantic', filename, '-o', binary], { timeout: 30000 });
+      execFileSync(binary, [], { timeout: 30000 });
+      const pyCheck = '\nimport random\nm = ' + name + '()\nm.put(4,31)\nm.put(12,42)\nm.put(20,17)\nm.put(12,0)\nassert m.size()==3 and m.get(12)==0\nassert m.remove(4) and m.get(20)==17 and not m.remove(4)\nm.remove(12)\nm.remove(20)\nref = {}\nrng = random.Random(42)\nfor _ in range(4000):\n    k = rng.randrange(-100,101)\n    v = rng.randrange(-25,26)\n    op = rng.randrange(3)\n    if op == 0:\n        m.put(k,v)\n        ref[k]=v\n    elif op == 1:\n        assert m.remove(k)==(k in ref)\n        ref.pop(k,None)\n    else:\n        assert m.get(k)==ref.get(k)\n    assert m.size()==len(ref)\n    assert all(m.contains(k) and m.get(k)==v for k,v in ref.items())\n';
+      const pyFile = path.join(temp, name + '.py');
+      await writeFile(pyFile, py[i] + pyCheck);
+      execFileSync('python3', [pyFile], { timeout: 30000 });
+    }
+    const stdFile = path.join(temp, 'standard.cpp'), stdBin = path.join(temp, 'standard');
+    await writeFile(stdFile, cpp[2]);
+    execFileSync('g++', ['-std=c++17', stdFile, '-o', stdBin], { timeout: 30000 });
+    execFileSync(stdBin, [], { timeout: 30000 });
+    await writeFile(path.join(temp, 'standard.py'), py[2]);
+    execFileSync('python3', [path.join(temp, 'standard.py')], { timeout: 30000 });
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });
