@@ -34,7 +34,7 @@
     "test": "node --test scripts/*.test.mjs && react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "deploy": "gh-pages -d build --nojekyll",
     "build:dsa": "node scripts/build-dsa.mjs",
     "test:dsa": "node --test scripts/build-dsa.test.mjs"
   },

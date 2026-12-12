@@ -262,7 +262,7 @@ function htmlPage(page, pages) {
   return '<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + escape(title) + '</title><link rel="canonical" href="' + canonical + '">' +
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
-    '<link rel="stylesheet" href="' + prefix + '_assets/katex.min.css"><link rel="stylesheet" href="' + prefix + '_assets/guide.css"></head>' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"></head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a><div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
@@ -280,7 +280,7 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   for (const page of pages) {
     if (page.key && !keys.has(page.parent)) throw new Error('Missing parent index for ' + page.key);
   }
-  const output = path.resolve(site, 'DSA-Guide'), assets = path.join(output, '_assets');
+  const output = path.resolve(site, 'DSA-Guide'), assets = path.join(output, 'assets');
   await rm(output, { recursive: true, force: true });
   await mkdir(assets, { recursive: true });
   await copyFile(path.join(root, 'dsa/guide.css'), path.join(assets, 'guide.css'));
