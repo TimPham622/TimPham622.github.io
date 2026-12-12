@@ -128,8 +128,8 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(space, /call stack/);
     for (const article of [time, space]) {
       assert.match(article, /class="tikz-figure"/);
-      assert.match(article, /C\+\+/);
-      assert.match(article, /Python/);
+      assert.match(article, /class="code-label">Pseudocode</);
+      assert.doesNotMatch(article, /class="code-label">(?:C\+\+|Python)</);
       assert.doesNotMatch(article, /leetcode\.com/);
       for (const [, id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
         assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
