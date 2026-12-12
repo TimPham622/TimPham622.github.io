@@ -58,9 +58,11 @@
   },
   "devDependencies": {
     "@types/react-vertical-timeline-component": "^3.3.6",
+    "browser-sync": "^3.0.4",
     "fast-xml-parser": "^5.11.2",
     "gh-pages": "^6.3.0",
     "highlight.js": "11.11.2",
-    "marked": "15.0.12"
+    "marked": "15.0.12",
+    "nodemon": "^3.1.14"
   }
 }

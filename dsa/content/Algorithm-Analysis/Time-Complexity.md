@@ -8,21 +8,11 @@ description: Derive common growth rates from operation counts, including asympto
 
 Imagine that a teacher wants the sum of the marks in a class. The marks are already stored in an array. To add them, we begin at zero and visit one mark at a time.
 
-C++ (assume marks is a vector of integers):
-
-~~~cpp
-long long total = 0;
-for (int mark : marks) {
-    total += mark;
-}
-~~~
-
-Python (assume marks is a list of integers):
-
-~~~python
-total = 0
-for mark in marks:
-    total += mark
+~~~pseudocode
+total ← 0
+FOR EACH mark IN marks
+    total ← total + mark
+END FOR
 ~~~
 
 Let $n$ be the number of marks. For the small input $[7,4,9,6]$, trace the running total.
@@ -48,7 +38,7 @@ We do not need to decide exactly how many machine instructions each addition tak
 The input size is a quantity that measures the amount of input. Here $n$ is the number of marks. In another problem it might count characters, rows, or some other clearly specified quantity.
 :::
 
-For this chapter we assume that arithmetic on fixed-size numbers, comparing two such numbers, reading one array element by index and assigning a variable each take constant work. C++ integer types have fixed ranges; Python integers can grow in size. The model applies to numbers small enough to treat their arithmetic as fixed-size. We analyse source-level work, not compiler optimisations or exact CPU instructions.
+For this chapter we assume that arithmetic on fixed-size numbers, comparing two such numbers, reading one array element by index and assigning a variable each take constant work. We assume that all numbers are small enough for their arithmetic to be treated as fixed-size. We analyse operations expressed in pseudocode, not compiler optimisations or exact CPU instructions.
 
 ~~~context
 {"title":"Why not just measure seconds?","paragraphs":["Two computers can take different amounts of time to add the same marks. Running the same code twice may also give different timings because other programs are using the processor.","Counting work lets us compare how programs scale independently of those particular conditions. Timing actual programs is still useful when constant factors, memory access and hardware matter. The two methods answer different questions."]}
@@ -144,12 +134,8 @@ Big O is not a synonym for worst case. Big Omega is not a synonym for best case.
 
 Sometimes a program needs just the first mark, rather than every mark. Assuming the array is not empty:
 
-~~~cpp
-int first = marks[0];
-~~~
-
-~~~python
-first = marks[0]
+~~~pseudocode
+first ← marks[0]
 ~~~
 
 This reads one item no matter how many marks are stored. It has $\Theta(1)$ time.
@@ -166,23 +152,17 @@ Add the costs of consecutive operations. For a fixed number of terms, the fastes
 
 Suppose we want to count pairs of different students whose marks have the same value. We can compare every student with every student after them in the array, so each unordered pair is examined once.
 
-~~~cpp
-long long pairs = 0;
-std::size_t n = marks.size();
-for (std::size_t i = 0; i < n; ++i) {
-    for (std::size_t j = i + 1; j < n; ++j) {
-        if (marks[i] == marks[j]) ++pairs;
-    }
-}
-~~~
+~~~pseudocode
+pairs ← 0
+n ← LENGTH(marks)
 
-~~~python
-pairs = 0
-n = len(marks)
-for i in range(n):
-    for j in range(i + 1, n):
-        if marks[i] == marks[j]:
-            pairs += 1
+FOR i ← 0 TO n - 1
+    FOR j ← i + 1 TO n - 1
+        IF marks[i] = marks[j] THEN
+            pairs ← pairs + 1
+        END IF
+    END FOR
+END FOR
 ~~~
 
 For five students, the first student has four others after them, the next has three, and so on.
@@ -233,21 +213,14 @@ Nested loops are not automatically quadratic. Their actual iteration counts dete
 
 Suppose we are planning how many times a collection of $n$ records can be divided into roughly equal halves before only one record remains. We need only update a number representing the remaining size; we do not actually copy or split the records.
 
-~~~cpp
-// Assume n >= 1.
-int steps = 0;
-while (n > 1) {
-    n /= 2;
-    ++steps;
-}
-~~~
+~~~pseudocode
+// Assume n ≥ 1
+steps ← 0
 
-~~~python
-# Assume n >= 1.
-steps = 0
-while n > 1:
-    n //= 2
-    steps += 1
+WHILE n > 1
+    n ← FLOOR(n / 2)
+    steps ← steps + 1
+END WHILE
 ~~~
 
 ~~~tikz Starting at 16, the remaining size halves four times until it reaches one.
@@ -301,25 +274,17 @@ For an arbitrary positive limit $n$, this pattern takes $\lceil\log_2 n\rceil$ i
 
 What happens if we need to process every one of $n$ records at each level of a repeated halving process? We can model this with an outer loop that counts levels and an inner loop that visits all records.
 
-~~~cpp
-std::size_t n = marks.size();
-long long visits = 0;
-for (std::size_t remaining = n; remaining > 1; remaining /= 2) {
-    for (int mark : marks) {
-        (void)mark;
-        ++visits;
-    }
-}
-~~~
+~~~pseudocode
+n ← LENGTH(marks)
+visits ← 0
+remaining ← n
 
-~~~python
-n = len(marks)
-visits = 0
-remaining = n
-while remaining > 1:
-    for mark in marks:
-        visits += 1
-    remaining //= 2
+WHILE remaining > 1
+    FOR EACH mark IN marks
+        visits ← visits + 1
+    END FOR
+    remaining ← FLOOR(remaining / 2)
+END WHILE
 ~~~
 
 The outer loop runs $\lfloor\log_2 n\rfloor$ times for $n\geq 1$. Each time, the inner loop visits $n$ items. Thus
@@ -359,19 +324,14 @@ By the multiplication principle, there are $2^n$ possible plans. If an algorithm
 
 For a small demonstration we can count them by a function that calls itself. A **recursive function** is a function that calls itself on a smaller problem until a stopping condition is reached.
 
-~~~cpp
-// For small nonnegative n, where the result fits in long long.
-long long count_plans(int n) {
-    if (n == 0) return 1;
-    return count_plans(n - 1) + count_plans(n - 1);
-}
-~~~
+~~~pseudocode
+FUNCTION count_plans(n)
+    IF n = 0 THEN
+        RETURN 1
+    END IF
 
-~~~python
-def count_plans(n):
-    if n == 0:
-        return 1
-    return count_plans(n - 1) + count_plans(n - 1)
+    RETURN count_plans(n - 1) + count_plans(n - 1)
+END FUNCTION
 ~~~
 
 In this deliberately inefficient example, each call branches into two smaller calls. The base case counts one completed plan. Count the calls at each depth:
@@ -435,21 +395,16 @@ The order need not describe small inputs. A linear program with a large constant
 
 Sometimes two inputs of the same size cause different amounts of work. Consider checking whether a particular mark is present. We stop as soon as we find it.
 
-~~~cpp
-bool contains(const std::vector<int>& marks, int target) {
-    for (int mark : marks) {
-        if (mark == target) return true;
-    }
-    return false;
-}
-~~~
+~~~pseudocode
+FUNCTION contains(marks, target)
+    FOR EACH mark IN marks
+        IF mark = target THEN
+            RETURN TRUE
+        END IF
+    END FOR
 
-~~~python
-def contains(marks, target):
-    for mark in marks:
-        if mark == target:
-            return True
-    return False
+    RETURN FALSE
+END FUNCTION
 ~~~
 
 Count comparisons with the target. Assume $n\geq 1$.
@@ -493,22 +448,16 @@ We cannot infer an average-case bound from best and worst cases alone. When no c
 ::: example Analysing a dependent inner loop
 Find the growth of this code, where $n$ is a positive integer and visits is a counter.
 
-~~~cpp
-long long visits = 0;
-for (int i = 1; i <= n; ++i) {
-    for (int j = i; j > 1; j /= 2) {
-        ++visits;
-    }
-}
-~~~
+~~~pseudocode
+visits ← 0
 
-~~~python
-visits = 0
-for i in range(1, n + 1):
-    j = i
-    while j > 1:
-        visits += 1
-        j //= 2
+FOR i ← 1 TO n
+    j ← i
+    WHILE j > 1
+        visits ← visits + 1
+        j ← FLOOR(j / 2)
+    END WHILE
+END FOR
 ~~~
 
 **Solution**

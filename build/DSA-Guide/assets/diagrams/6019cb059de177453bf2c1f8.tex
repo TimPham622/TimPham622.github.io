@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}[x=0.82cm,y=0.092cm]
+  \draw[gray!25] (0,0) grid[xstep=1,ystep=16] (8,64);
+  \draw[dsa arrow] (0,0)--(8.5,0) node[right] {$n$};
+  \draw[dsa arrow] (0,0)--(0,68) node[above] {Work};
+  \foreach \x in {2,4,6,8}{\node[below,font=\scriptsize] at (\x,0) {\x};}
+  \foreach \y in {16,32,48,64}{\node[left,font=\scriptsize] at (0,\y) {\y};}
+  \begin{scope}
+    \clip (0,0) rectangle (8,64);
+    \draw[gray,thick,domain=1:8,samples=60] plot (\x,{1});
+    \draw[dsablueedge,thick,dashed,domain=1:8,samples=60] plot (\x,{ln(\x)/ln(2)});
+    \draw[teal!70!black,thick,domain=1:8,samples=60] plot (\x,{\x});
+    \draw[dsaamberedge,thick,domain=1:8,samples=60] plot (\x,{\x*ln(\x)/ln(2)});
+    \draw[blue!65!black,thick,domain=1:8,samples=60] plot (\x,{\x*\x});
+    \draw[red!60!black,thick,domain=1:6,samples=60] plot (\x,{pow(2,\x)});
+  \end{scope}
+  \foreach \yy/\col/\lab in {60/gray/$1$,53/dsablueedge/$\log_2 n$,46/teal!70!black/$n$,39/dsaamberedge/$n\log_2 n$,32/blue!65!black/$n^2$,25/red!60!black/$2^n$}{
+    \draw[\col,thick] (9,\yy)--(9.6,\yy);
+    \node[right,font=\small] at (9.7,\yy) {\lab};
+  }
+\end{tikzpicture}
+\end{document}

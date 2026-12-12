@@ -8,17 +8,11 @@ description: Derive total and auxiliary memory requirements, including temporary
 
 Return to the problem of adding a class's marks. The marks are already in an array of length $n$. The program needs the array and a variable for the running total.
 
-~~~cpp
-long long total = 0;
-for (int mark : marks) {
-    total += mark;
-}
-~~~
-
-~~~python
-total = 0
-for mark in marks:
-    total += mark
+~~~pseudocode
+total ← 0
+FOR EACH mark IN marks
+    total ← total + mark
+END FOR
 ~~~
 
 The loop runs $n$ times, but it does not create $n$ separate totals. The old value of total is replaced each time. The current mark and loop state also require only a fixed amount of storage in our model.
@@ -51,36 +45,23 @@ Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space
 
 A variable declared inside a loop may be created many times during execution, but if only one instance exists at any moment, its peak space is constant.
 
-~~~cpp
-for (int mark : marks) {
-    int adjusted = mark + 1;
+~~~pseudocode
+FOR EACH mark IN marks
+    adjusted ← mark + 1
     // Use adjusted, then discard it.
-    (void)adjusted;
-}
+END FOR
 ~~~
 
-~~~python
-for mark in marks:
-    adjusted = mark + 1
-    # Use adjusted, then replace it on the next iteration.
-~~~
-
-Both loops perform linear work. Neither retains all the adjusted marks.
+The loop performs linear work. It does not retain all the adjusted marks.
 
 Now suppose we actually want to retain all the adjusted values for later processing, without changing the original array.
 
-~~~cpp
-std::vector<int> adjusted;
-adjusted.reserve(marks.size());
-for (int mark : marks) {
-    adjusted.push_back(mark + 1);
-}
-~~~
+~~~pseudocode
+adjusted ← EMPTY ARRAY
 
-~~~python
-adjusted = []
-for mark in marks:
-    adjusted.append(mark + 1)
+FOR EACH mark IN marks
+    APPEND mark + 1 TO adjusted
+END FOR
 ~~~
 
 ~~~tikz The input array and a retained adjusted array have the same number of elements.
@@ -97,13 +78,13 @@ for mark in marks:
 
 The newly allocated array grows to $n$ elements. If the array is the required output, it needs $\Theta(n)$ output space and the algorithm uses $\Theta(1)$ auxiliary space (excluding that output). If it is merely a temporary array used to compute a scalar answer, it requires $\Theta(n)$ auxiliary space.
 
-The time is $\Theta(n)$ under the usual amortised constant-time append model; C++ reserve prevents repeated growth in the example. The total space is $\Theta(n)$ in either case.
+The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
 
 ::: rule Counting storage
 Count values that are simultaneously retained. Do not add the storage used by every iteration unless those values all remain in memory.
 :::
 
-Our counts use logical cells rather than exact bytes. Python lists hold references to objects; C++ vectors store elements of their declared type. Real memory usage also includes metadata, allocator overhead and capacity. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
+Our counts use logical cells rather than exact bytes. Different implementations may store values directly or store references to them. Real memory usage also includes metadata, allocator overhead and capacity. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
 
 ## C. Constant, linear and quadratic storage
 
@@ -111,25 +92,20 @@ We have seen constant extra storage for a running total and linear storage for a
 
 Suppose we want to record whether every pair of students has matching marks. Instead of returning one count as in the time lesson, we retain a square table in which row $i$ and column $j$ refer to students $i$ and $j$.
 
-~~~cpp
-std::size_t n = marks.size();
-std::vector<std::vector<int>> same(n, std::vector<int>(n, 0));
-for (std::size_t i = 0; i < n; ++i) {
-    for (std::size_t j = 0; j < n; ++j) {
-        same[i][j] = (marks[i] == marks[j]);
-    }
-}
-~~~
+~~~pseudocode
+n ← LENGTH(marks)
+same ← NEW ARRAY[n][n] FILLED WITH 0
 
-~~~python
-n = len(marks)
-same = [[0 for _ in range(n)] for _ in range(n)]
-for i in range(n):
-    for j in range(n):
-        same[i][j] = int(marks[i] == marks[j])
+FOR i ← 0 TO n - 1
+    FOR j ← 0 TO n - 1
+        IF marks[i] = marks[j] THEN
+            same[i][j] ← 1
+        ELSE
+            same[i][j] ← 0
+        END IF
+    END FOR
+END FOR
 ~~~
-
-The Python comprehension creates a separate list for each row. This avoids accidentally sharing a single mutable row across all rows.
 
 ~~~tikz A four-by-four table retains one value for every ordered pair of students.
 \begin{tikzpicture}[x=.8cm,y=.8cm]
@@ -167,20 +143,15 @@ The first retains a scalar count, so its auxiliary space is $\Theta(1)$ and tota
 
 If the caller permits changing the original marks, there may be no need to allocate a second array at all.
 
-~~~cpp
-for (int& mark : marks) {
-    ++mark;
-}
+~~~pseudocode
+FOR i ← 0 TO LENGTH(marks) - 1
+    marks[i] ← marks[i] + 1
+END FOR
 ~~~
 
-~~~python
-for i in range(len(marks)):
-    marks[i] += 1
-~~~
+The assignment by index replaces each element in the existing array rather than creating a separate copy.
 
-In C++, the ampersand makes mark a reference to the actual element rather than a copy. In Python, the assignment by index replaces the element in the existing list.
-
-The original array is updated in place. Both versions take $\Theta(n)$ time and use $\Theta(1)$ auxiliary space. This solution is not appropriate if the caller needs the original marks unchanged.
+The original array is updated in place. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. This solution is not appropriate if the caller needs the original marks unchanged.
 
 Temporary storage can also be reused. If we create a temporary array, finish using it, discard it, and then create another of the same size, their peak combined requirement is not the sum of both allocations, provided the first is no longer live. Actual runtimes may retain released memory internally; the model counts live storage.
 
@@ -196,21 +167,17 @@ A call stack records the function calls that have started but not yet finished. 
 
 Consider counting down recursively. The function returns the number of positive integers from $n$ down to 1.
 
-~~~cpp
-int count_down(int n) {
-    if (n == 0) return 0;
-    return 1 + count_down(n - 1);
-}
+~~~pseudocode
+FUNCTION count_down(n)
+    IF n = 0 THEN
+        RETURN 0
+    END IF
+
+    RETURN 1 + count_down(n - 1)
+END FUNCTION
 ~~~
 
-~~~python
-def count_down(n):
-    if n == 0:
-        return 0
-    return 1 + count_down(n - 1)
-~~~
-
-Assume $n$ is nonnegative and small enough for the language's integer and recursion limits. The call with $n=3$ cannot finish until the call with $n=2$ returns, and so on.
+Assume $n$ is nonnegative and that sufficient storage is available for the recursive calls. The call with $n=3$ cannot finish until the call with $n=2$ returns, and so on.
 
 ~~~tikz At the deepest point of count_down(3), four active call frames are retained.
 \begin{tikzpicture}
@@ -229,25 +196,21 @@ There are $n+1$ active frames at the deepest point, each containing a fixed amou
 The same result can be computed with an iterative loop using constant extra storage, or simply returned directly as $n$. The purpose of the recursive code is to see why unfinished calls occupy memory.
 
 ::: note A recursion model
-Compiler transformations may eliminate or change calls. Python also limits recursion depth in ordinary execution. We are analysing the source-level call structure assuming each unfinished call has a frame; we are not predicting the exact memory of a particular compiler or interpreter.
+Some implementations may eliminate or change function calls through optimisation. Others impose limits on recursion depth. We are analysing the call structure expressed in pseudocode, assuming each unfinished call has a frame. We are not predicting the exact memory usage of a particular implementation.
 :::
 
 ## F. Logarithmic and branching recursion
 
 What if a function divides its argument by two on each call?
 
-~~~cpp
-int levels(int n) {
-    if (n <= 1) return 0;
-    return 1 + levels(n / 2);
-}
-~~~
+~~~pseudocode
+FUNCTION levels(n)
+    IF n ≤ 1 THEN
+        RETURN 0
+    END IF
 
-~~~python
-def levels(n):
-    if n <= 1:
-        return 0
-    return 1 + levels(n // 2)
+    RETURN 1 + levels(FLOOR(n / 2))
+END FUNCTION
 ~~~
 
 For $n=16$, the arguments are 16, 8, 4, 2 and 1. There are five active frames at the deepest point.
@@ -256,11 +219,14 @@ In general, for $n\geq1$ the peak number of frames is $\lfloor\log_2 n\rfloor+1$
 
 Now return to the two-branch counting function from the time lesson.
 
-~~~python
-def count_plans(n):
-    if n == 0:
-        return 1
-    return count_plans(n - 1) + count_plans(n - 1)
+~~~pseudocode
+FUNCTION count_plans(n)
+    IF n = 0 THEN
+        RETURN 1
+    END IF
+
+    RETURN count_plans(n - 1) + count_plans(n - 1)
+END FUNCTION
 ~~~
 
 It makes $2^{n+1}-1$ calls, but it does not keep all these calls active at the same time. The first recursive call finishes before the second starts. Each completed branch releases its frames.
