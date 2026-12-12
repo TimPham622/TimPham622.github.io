@@ -30,3 +30,7 @@ Every DSA diagram must be authored in TikZ, including trees, arrays, graphs, lin
 The shared preamble defines dsa node, dsa cell, dsa highlight, dsa index, dsa edge and dsa arrow. All diagrams compile at build time using pdflatex with shell escape disabled and pdftocairo. Generated SVG and TeX are written to assets/diagrams; no browser JavaScript is needed. Only compile trusted repository-authored TeX. Identical diagrams are compiled once per build. On Ubuntu install texlive-latex-extra, texlive-pictures and poppler-utils. On macOS install MacTeX and Poppler (brew install poppler); ensure pdflatex is on PATH.
 
 GitHub Actions builds and tests the guide on main pushes that affect it, then publishes only DSA-Guide/ to gh-pages and requests a Pages build. If the Pages request or branch update is denied, inspect the workflow and configure WEBSITE_PUBLISH_TOKEN in this repository (fine-grained token with Contents and Pages write access). Existing portfolio and CMS blog files are preserved.
+
+## Navigation
+
+The sidebar and chapter/group sections start expanded. Readers can collapse them independently; preferences are saved locally in their browser across guide pages. Native details controls work without JavaScript; the full sidebar toggle and persistence use the small navigation.js asset. The guide remains static.

@@ -162,12 +162,16 @@ const childrenOf = (pages, key) => pages.filter(p => p.key && p.parent === key).
 function pageLink(page, current) {
   return '<a href="' + urlFor(page.key) + '"' + (page.key === current ? ' aria-current="page"' : '') + '>' + escape(page.title) + '</a>';
 }
-function treeList(pages, current, parent) {
-  return '<ul>' + childrenOf(pages, parent).map(page => {
-    const hasChildren = childrenOf(pages, page.key).length;
-    const expanded = current === page.key || current.startsWith(page.key + '/');
-    return '<li>' + pageLink(page, current) + (hasChildren && expanded ? treeList(pages, current, page.key) : '') + '</li>';
-  }).join('') + '</ul>';
+function navBranch(page, pages, current) {
+  const children = childrenOf(pages, page.key);
+  if (!children.length) return '<li>' + pageLink(page, current) + '</li>';
+  return '<li><details open data-nav-key="' + escape('chapter:' + page.key) + '"><summary>' +
+    escape(page.title) + '</summary><ul><li>' + pageLink(page, current) + '</li>' +
+    children.map(child => navBranch(child, pages, current)).join('') + '</ul></details></li>';
+}
+function navGroup(name, key, content) {
+  return '<details class="nav-group" open data-nav-key="' + escape(key) + '"><summary>' +
+    escape(name) + '</summary><ul>' + content + '</ul></details>';
 }
 function sidebar(pages, current) {
   const groups = new Map();
@@ -176,13 +180,14 @@ function sidebar(pages, current) {
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(chapter);
   }
-  return '<nav class="sidebar" aria-label="Guide navigation"><a class="site-name" href="' + prefix + '">DSA Guide</a><ul><li>' +
+  return '<aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button>' +
+    '<nav id="guide-navigation" aria-label="Guide navigation"><a class="site-name" href="' + prefix + '">DSA Guide</a><ul><li>' +
     pageLink(pages.find(p => p.key === ''), current) + '</li></ul>' +
-    [...groups].map(([group, chapters]) => '<h2>' + escape(group) + '</h2><ul>' + chapters.map(chapter =>
-      '<li>' + pageLink(chapter, current) + ((current === chapter.key || current.startsWith(chapter.key + '/')) && childrenOf(pages, chapter.key).length
-        ? treeList(pages, current, chapter.key) : '') + '</li>').join('') + '</ul>').join('') +
-    '<h2>Elsewhere</h2><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></nav>';
+    [...groups].map(([group, chapters]) => navGroup(group, 'group:' + group, chapters.map(chapter => navBranch(chapter, pages, current)).join(''))).join('') +
+    navGroup('Elsewhere', 'elsewhere', '<li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li>') +
+    '</nav></aside>';
 }
+
 function toc(headings) {
   if (!headings.length) return '';
   const groups = [];
@@ -234,7 +239,7 @@ function htmlPage(page, pages) {
   return '<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + escape(title) + '</title><link rel="canonical" href="' + canonical + '">' +
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
-    '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"></head>' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a><div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
@@ -256,6 +261,7 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   await rm(output, { recursive: true, force: true });
   await mkdir(assets, { recursive: true });
   await copyFile(path.join(root, 'dsa/guide.css'), path.join(assets, 'guide.css'));
+  await copyFile(path.join(root, 'dsa/navigation.js'), path.join(assets, 'navigation.js'));
   const katexDist = path.join(root, 'node_modules/katex/dist');
   await copyFile(path.join(katexDist, 'katex.min.css'), path.join(assets, 'katex.min.css'));
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });

@@ -72,7 +72,11 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     assert.match(page, /\/DSA-Guide\/Heaps\/Insertion\//);
     assert.match(chapter, /\/DSA-Guide\/Heaps\/Construction\//);
     assert.match(chapter, /\/DSA-Guide\/Heaps\/Insertion\//);
-    assert.doesNotMatch(page, /<script/);
+    assert.match(page, /<script defer src="\/DSA-Guide\/assets\/navigation.js"><\/script>/);
+    assert.match(page, /aria-controls="guide-navigation" aria-expanded="true"/);
+    assert.match(page, /<details open data-nav-key="chapter:Heaps">/);
+    assert.match(page, /data-nav-key="group:Data structures"/);
+    assert.match(await readFile(path.join(site, 'DSA-Guide/assets/navigation.js'), 'utf8'), /localStorage/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
