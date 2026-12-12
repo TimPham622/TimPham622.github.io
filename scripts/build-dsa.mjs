@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import katex from 'katex';
+import { contextMarkup, publishPhotos } from './dsa-context.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
@@ -36,7 +37,7 @@ function diagramMarkup(diagram, diagrams) {
 }
 
 export function renderMarkdown(source) {
-  const headings = [], used = new Set(), diagrams = new Map();
+  const headings = [], used = new Set(), diagrams = new Map(), photos = new Set();
   let examples = 0;
   const math = (value, displayMode) => katex.renderToString(value, { displayMode, throwOnError: true, trust: false });
   const md = new Marked();
@@ -72,6 +73,7 @@ export function renderMarkdown(source) {
           const spec = JSON.parse(text);
           return diagramMarkup(heapTikz(language === 'array' ? { ...spec, arrayOnly: true } : spec), diagrams);
         }
+        if (language === 'context') return contextMarkup(JSON.parse(text), photos, prefix);
         if (language === 'tikz') return diagramMarkup(rawTikz(text, (lang || '').trim().slice(4).trim()), diagrams);
         if (language === 'svg') throw new Error('Use TikZ for diagrams, not SVG fences');
         const canonical = language === 'c++' ? 'cpp' : language === 'py' ? 'python' : language;
@@ -119,7 +121,7 @@ export function renderMarkdown(source) {
     ],
   });
   const html = md.parse(source);
-  return { html, headings, diagrams };
+  return { html, headings, diagrams, photos };
 }
 
 function parsePage(content, key, sourcePath) {
@@ -275,6 +277,8 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   const katexDist = path.join(root, 'node_modules/katex/dist');
   await copyFile(path.join(katexDist, 'katex.min.css'), path.join(assets, 'katex.min.css'));
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });
+  const photos = new Set(pages.flatMap(page => [...page.photos]));
+  await publishPhotos(photos, path.join(assets, 'photos'));
   const diagrams = new Map(pages.flatMap(page => [...page.diagrams]));
   for (const source of diagrams.values()) await compileDiagram(source, path.join(assets, 'diagrams'));
   for (const page of pages) {

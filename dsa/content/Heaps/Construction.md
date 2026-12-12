@@ -35,6 +35,19 @@ The important observation is that we don't need the entire array to be sorted. W
 
 A heap gives us a useful compromise. Instead of sorting every pair of elements, we arrange them in a tree and impose a much weaker ordering.
 
+
+~~~context
+{
+  "title": "Simulating an airport",
+  "image": "kci-tower",
+  "caption": "Air traffic control tower at Kansas City International Airport, photographed in July 2008.",
+  "paragraphs": [
+    "Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.",
+    "A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower."
+  ]
+}
+~~~
+
 ## B. The shape and ordering of a heap
 
 A **binary tree** is a tree in which each node has at most two children. The top node is the root. A node without children is a leaf.
@@ -226,6 +239,21 @@ The final array is $[10,5,8,4,1,3,2]$.
 :::
 
 Each time we inspect a parent, its children have greater array indices and have already been processed (or are leaves). This is why walking backwards establishes the heap property for larger and larger subtrees until it holds for the whole tree.
+
+
+~~~context
+{
+  "title": "A faster way to build the heap",
+  "paragraphs": [
+    "The binary heap appeared in J. W. J. Williams's 1964 heapsort algorithm. Later that year Robert W. Floyd published a bottom-up construction method that builds a heap in linear time.",
+    "This is the method we have just developed. The useful insight is that a node near the bottom of the tree has very little distance to travel, so charging every node for the full height of the tree overestimates the work."
+  ],
+  "reference": {
+    "label": "Further reading: Functional correctness of C implementations of Dijkstra’s, Kruskal’s and Prim’s algorithms (section 5.4)",
+    "url": "https://link.springer.com/chapter/10.1007/978-3-030-81688-9_37"
+  }
+}
+~~~
 
 ## F. How much work does construction take?
 

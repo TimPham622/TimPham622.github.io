@@ -1,0 +1,26 @@
+{
+  "dijkstra": {
+    "filename": "edsger-dijkstra.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Edsger_Wybe_Dijkstra.jpg",
+    "sha1": "745403893387d8178aa066406602cbc34eb0730a",
+    "source": "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg",
+    "creator": "Hamilton Richards",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Portrait of Edsger Dijkstra wearing glasses and a red sweater",
+    "width": 1200,
+    "height": 1600
+  },
+  "kci-tower": {
+    "filename": "kansas-city-control-tower.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Air_Traffic_Control_Tower_KCI.jpg",
+    "sha1": "51444f57fc4707d451c03f51def01c2f80ad1a91",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_Traffic_Control_Tower_KCI.jpg",
+    "creator": "Charvex",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Air_Traffic_Control_Tower_KCI.jpg#Licensing",
+    "alt": "Air traffic control tower at Kansas City International Airport",
+    "width": 535,
+    "height": 858
+  }
+}

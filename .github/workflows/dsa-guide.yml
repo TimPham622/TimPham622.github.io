@@ -6,6 +6,7 @@ on:
       - 'dsa/**'
       - 'scripts/build-dsa*'
       - 'scripts/dsa-tikz.mjs'
+      - 'scripts/dsa-context.mjs'
       - 'package*.json'
       - '.github/workflows/dsa-guide.yml'
       - 'src/components/Navigation.tsx'
@@ -15,6 +16,7 @@ on:
       - 'dsa/**'
       - 'scripts/build-dsa*'
       - 'scripts/dsa-tikz.mjs'
+      - 'scripts/dsa-context.mjs'
       - 'package*.json'
       - '.github/workflows/dsa-guide.yml'
   workflow_dispatch:

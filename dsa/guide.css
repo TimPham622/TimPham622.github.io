@@ -67,3 +67,15 @@ img{max-width:100%;height:auto}
 .sidebar .nav-group:first-child>summary{margin-top:0}
 @media(max-width:740px){.guide-header-inner{padding:10px 16px;gap:8px 14px}.guide-brand{font-size:25px}.guide-header-links{gap:8px 14px}}
 @media print{.guide-header{display:none}.guide-header + .shell{min-height:0}}
+
+/* Contextual commentary: Wikipedia-style right-floating photograph and caption. */
+.context-box{display:flow-root;margin:24px 0;padding:13px 16px 10px;border:1px solid #c5c8cc;background:#fff}
+.context-title{font:bold 19px/1.3 Georgia,"Times New Roman",serif;color:#862633;margin:0 0 10px}
+.context-box p{margin:0 0 12px}
+.context-box .context-thumb{float:right;width:clamp(155px,32%,235px);margin:0 0 12px 20px;padding:4px;background:#f8f9fa;border:1px solid #a2a9b1;break-inside:avoid;text-align:left}
+.context-thumb img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;background:#f8f9fa}
+.context-thumb figcaption{font:13px/1.42 Arial,sans-serif;color:#222;margin:5px 3px 2px;text-align:left}
+.photo-credit{display:block;font:11px/1.4 Arial,sans-serif;color:#555;margin-top:6px;overflow-wrap:anywhere}
+.context-reference{font:12px/1.5 Arial,sans-serif;color:#555}
+@media(max-width:520px){.context-box .context-thumb{float:none;width:min(100%,235px);margin:0 auto 14px}.context-box{padding:12px}}
+@media print{.context-box{break-inside:avoid}.context-box .context-thumb{max-width:180px}}

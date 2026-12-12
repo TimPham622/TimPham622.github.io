@@ -23,3 +23,20 @@ A heap is not necessarily sorted. Its ordering is just strong enough to make one
 | Search for an arbitrary value | $O(n)$ in the worst case |
 
 Here $n$ is the number of elements.
+
+~~~context
+{
+  "title": "From heaps to shortest paths",
+  "image": "dijkstra",
+  "caption": "Edsger W. Dijkstra, Dutch computer scientist and originator of the shortest-path algorithm that bears his name.",
+  "paragraphs": [
+    "Imagine a navigation program that is exploring possible routes through a city. It must repeatedly select the unprocessed location with the smallest known distance from its starting point.",
+    "A min-heap can provide this operation efficiently in modern implementations of Dijkstra's algorithm. The heap does not need to sort all locations; it only needs to make the smallest tentative distance accessible. Dijkstra's original algorithm predates the binary heap."
+  ],
+  "reference": {
+    "label": "Further reading: Dijkstra’s algorithm",
+    "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+  }
+}
+~~~
+

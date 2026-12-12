@@ -38,3 +38,17 @@ The sidebar and chapter/group sections start expanded. Readers can collapse them
 When the full sidebar is hidden, its entire layout column disappears; a small fixed arrow at the left edge restores it. Individual section preferences are retained when reopening. Previous and next page links appear above and below the article, in depth-first chapter/lesson order. The first and last pages omit unavailable links.
 
 The shared academic header appears on every guide page, scrolls normally, and links to the guide contents, GitHub repository and portfolio home. Its navigation toggle shares the saved sidebar state with the left-edge arrow. The sidebar no longer repeats the guide title.
+
+## Contextual commentary and photographs
+
+Use a fenced context block with JSON. The title and paragraphs are required, while image, caption and reference are optional (caption is required when image is present). All text is escaped. Example:
+
+~~~context
+{"title":"A practical connection","image":"dijkstra","caption":"Edsger W. Dijkstra, Dutch computer scientist.","paragraphs":["A min-heap can help select the next vertex in Dijkstra's shortest-path algorithm."],"reference":{"label":"Further reading","url":"https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"}}
+~~~
+
+Use original, concise captions and explanatory paragraphs. Verify the factual context independently; distinguish illustrative applications from claims about actual systems. Add commentary only where it helps. Photographs float to the right on wide screens, stack on small screens and include visible creator, Commons file and licence links.
+
+Every photo must be a reviewed entry in dsa/media/manifest.json with its original Commons download URL, SHA-1, dimensions, alt text, filename, file page, creator and licence. The builder uses a local source photo if available, otherwise downloads and verifies the original JPEG at build time, caches it in dsa/media and copies it into the generated assets/photos directory. Commit the original JPEG to the source repository when convenient; the deployed gh-pages branch always includes the verified local copy. Browser requests never contact Wikimedia for photographs. The build fails if a required photo cannot be verified. Technical diagrams still require TikZ; no generic Markdown image embeds or raw SVG.
+
+Photos retain their individual licences (not the repository's code licence).

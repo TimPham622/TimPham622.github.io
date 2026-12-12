@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { buildGuide, renderMarkdown } from './build-dsa.mjs';
+import { contextMarkup, verifyPhoto } from './dsa-context.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
 
 test('renders mathematics, headings, numbered callouts, safe HTML and highlighted code', () => {
@@ -102,6 +103,11 @@ test('builds the actual heap chapter and all lesson diagrams', async () => {
     await buildGuide({ site: temp });
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);
+    assert.match(html, /Simulating an airport/);
+    assert.match(html, /A faster way to build the heap/);
+    assert.match(html, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);
+    assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/kansas-city-control-tower.jpg'))).length > 0);
+    assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/edsger-dijkstra.jpg'))).length > 0);
     assert.match(html, /Example 3 — Bottom-up heap construction/);
     assert.match(html, /katex-display/);
     assert.doesNotMatch(html, /<svg/);
@@ -115,4 +121,20 @@ test('builds the actual heap chapter and all lesson diagrams', async () => {
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+test('context photos use local assets, original captions and visible licence attribution', () => {
+  const spec = { title: 'A connection', image: 'dijkstra', caption: 'A portrait.', paragraphs: ['An original explanation.'] };
+  const { html, photos, diagrams } = renderMarkdown('~~~context\n' + JSON.stringify(spec) + '\n~~~');
+  assert.match(html, /class="context-thumb"/);
+  assert.match(html, /src="\/DSA-Guide\/assets\/photos\/edsger-dijkstra.jpg"/);
+  assert.match(html, /Hamilton Richards/);
+  assert.match(html, /CC BY-SA 3.0/);
+  assert.match(html, /A portrait\./);
+  assert.ok(photos.has('dijkstra'));
+  assert.equal(diagrams.size, 0);
+  assert.throws(() => contextMarkup({ ...spec, image: 'unknown' }, new Set(), '/DSA-Guide/'), /Unknown Commons/);
+  assert.throws(() => contextMarkup({ ...spec, caption: '' }, new Set(), '/DSA-Guide/'), /caption/);
+  assert.throws(() => verifyPhoto(Buffer.from('not a JPEG'), { filename: 'test.jpg', sha1: 'invalid' }), /verification/);
+  assert.doesNotMatch(contextMarkup({ title: '<script>', paragraphs: ['<img>'] }, new Set(), '/DSA-Guide/'), /<script|<img/);
 });
