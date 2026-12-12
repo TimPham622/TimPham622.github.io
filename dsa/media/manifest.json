@@ -22,5 +22,29 @@
     "alt": "Air traffic control tower at Kansas City International Airport",
     "width": 535,
     "height": 858
+  },
+  "copyright-catalogue": {
+    "filename": "copyright-card-catalogue.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Copyright_Card_Catalog_Drawer.jpg",
+    "sha1": "24112e91ededacb5100adf187b5f575adb8eabcf",
+    "source": "https://commons.wikimedia.org/wiki/File:Copyright_Card_Catalog_Drawer.jpg",
+    "creator": "Michael Holley (Swtpc6800)",
+    "license": "Public domain (author dedication)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Copyright_Card_Catalog_Drawer.jpg#Licensing",
+    "alt": "An open drawer containing paper index cards and dividers",
+    "width": 1800,
+    "height": 1200
+  },
+  "postal-sorting": {
+    "filename": "postal-sorting-tubs.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/USPS_sorting_tubs.jpg",
+    "sha1": "3861660643c5dde6d7c4a4b834f55a0a9b2f61b7",
+    "source": "https://commons.wikimedia.org/wiki/File:USPS_sorting_tubs.jpg",
+    "creator": "U.S. Air Force / Tech. Sgt. Shane A. Cuomo",
+    "license": "Public domain (U.S. government work)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:USPS_sorting_tubs.jpg#Licensing",
+    "alt": "A postal clerk working beside several white postal sorting tubs",
+    "width": 2925,
+    "height": 2032
   }
 }

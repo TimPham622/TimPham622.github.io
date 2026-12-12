@@ -75,6 +75,18 @@ In bucket 5, the entries appear in the order (12,31), (19,42), (26,17). Find key
 Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, replaces its entry with the final entry (26,17), then deletes the last position. The bucket now contains (26,17) and (19,42). Both remaining keys are still accessible.
 :::
 
+~~~context
+{
+  "title": "Why a bucket can hold more than one entry",
+  "image": "postal-sorting",
+  "caption": "Postal clerk Enrique Garza handling mail-related documents in Christchurch, New Zealand, during Operation Deep Freeze, August 2007.",
+  "paragraphs": [
+    "Imagine a mailroom with a limited number of sorting tubs. A rule based on a destination assigns each incoming letter to a tub. Different addresses can share a tub, and the original address remains on each envelope so that the letters can be distinguished later.",
+    "Separate chaining works in a similar way: the hash index selects a bucket, but the original key identifies the entry inside it. A bucket containing many entries is slower to search than a short bucket. This is an analogy for grouping, not a claim that the postal service uses the hash function described in this lesson."
+  ]
+}
+~~~
+
 ## C. Linear probing
 
 Instead of keeping a collection inside every bucket, we can use one entry per array cell. This family of strategies is called **open addressing**.

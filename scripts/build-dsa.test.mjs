@@ -142,6 +142,18 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(hashPages[1], /A simple API/);
     assert.match(hashPages[1], /<div class="code-label">Pseudocode/);
     assert.match(hashPages[2], /tombstone/);
+    for (const [article, filename, creator] of [
+      [hashPages[1], 'copyright-card-catalogue.jpg', 'Michael Holley'],
+      [hashPages[2], 'postal-sorting-tubs.jpg', 'Shane A. Cuomo'],
+    ]) {
+      assert.ok(article.includes('src="/DSA-Guide/assets/photos/' + filename + '"'));
+      assert.ok(article.includes(creator));
+      assert.match(article, /class="context-thumb"/);
+      assert.match(article, /Public domain/);
+      const bytes = await readFile(path.join(temp, 'DSA-Guide/assets/photos', filename));
+      assert.equal(bytes[0], 0xff);
+      assert.equal(bytes[1], 0xd8);
+    }
     assert.match(hashPages[3], /Standard library API at a glance/);
     assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 3);
     for (const article of hashPages) {

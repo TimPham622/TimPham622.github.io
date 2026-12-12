@@ -28,6 +28,22 @@ FUNCTION lookup(records, key)
 
 If the ID is absent, we inspect all $n$ records. The worst-case time is $\Theta(n)$. Can we use the key to decide where to look instead?
 
+~~~context
+{
+  "title": "Before digital lookup: the card catalogue",
+  "image": "copyright-catalogue",
+  "caption": "A drawer of copyright index cards at the Library of Congress, Washington, D.C., photographed in 2009. Records dating from before 1978 were indexed on paper cards.",
+  "paragraphs": [
+    "Before computerised catalogues, a reader could use a card index to locate information without reading every document in a collection. The cards were organised so that a person could narrow the search to a smaller set of records.",
+    "Imagine looking up an author. The author's name is a search key; the corresponding catalogue record contains information about a work. A hash table addresses a related problem in software, but calculates a bucket index from a key rather than relying on alphabetical order. Several works may share an author, so a map could associate that author with a collection of records."
+  ],
+  "reference": {
+    "label": "Further reading: U.S. Copyright Office — Virtual Card Catalog",
+    "url": "https://www.copyright.gov/vcc/"
+  }
+}
+~~~
+
 ## B. Maps and sets
 
 ::: definition Map
