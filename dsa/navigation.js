@@ -10,7 +10,8 @@
     shell.classList.toggle('sidebar-collapsed', collapsed);
     nav.hidden = collapsed;
     button.setAttribute('aria-expanded', String(!collapsed));
-    button.textContent = collapsed ? '» Show navigation' : '« Hide navigation';
+    button.textContent = collapsed ? '»' : '« Hide navigation';
+    button.setAttribute('aria-label', collapsed ? 'Show navigation' : 'Hide navigation');
     button.title = collapsed ? 'Show navigation' : 'Hide navigation';
   }
   setCollapsed(read('sidebar') === 'closed');

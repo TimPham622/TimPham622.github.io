@@ -223,14 +223,19 @@ function breadcrumbs(page, pages) {
   links.push(escape(page.title));
   return '<nav class="breadcrumbs" aria-label="Breadcrumb">' + links.join(' › ') + '</nav>';
 }
-function pager(page, pages) {
-  if (!page.key) return '';
-  const siblings = childrenOf(pages, page.parent);
-  const index = siblings.findIndex(p => p.key === page.key);
-  const parent = pages.find(p => p.key === page.parent);
-  return '<nav class="pager" aria-label="Other lessons"><span>' +
-    (index > 0 ? '« ' + pageLink(siblings[index - 1], page.key) : '« ' + pageLink(parent, page.key)) +
-    '</span><span>' + (index + 1 < siblings.length ? pageLink(siblings[index + 1], page.key) + ' »' : '') + '</span></nav>';
+function pager(page, pages, position = 'bottom') {
+  const ordered = [];
+  function visit(current) {
+    ordered.push(current);
+    for (const child of childrenOf(pages, current.key)) visit(child);
+  }
+  visit(pages.find(p => p.key === ''));
+  const index = ordered.findIndex(p => p.key === page.key);
+  const previous = ordered[index - 1], next = ordered[index + 1];
+  if (!previous && !next) return '';
+  return '<nav class="pager pager-' + position + '" aria-label="' + (position === 'top' ? 'Top' : 'Bottom') + ' page navigation">' +
+    '<span>' + (previous ? '<a rel="prev" href="' + urlFor(previous.key) + '">« ' + escape(previous.title) + '</a>' : '') +
+    '</span><span>' + (next ? '<a rel="next" href="' + urlFor(next.key) + '">' + escape(next.title) + ' »</a>' : '') + '</span></nav>';
 }
 function htmlPage(page, pages) {
   const title = page.key ? page.title + ' | DSA Guide' : 'DSA Guide';
@@ -241,7 +246,7 @@ function htmlPage(page, pages) {
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
     '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a><div class="shell">' + sidebar(pages, page.key) +
-    '<main class="paper" id="main-content"><article>' + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
+    '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
 }

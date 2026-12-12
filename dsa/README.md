@@ -34,3 +34,5 @@ GitHub Actions builds and tests the guide on main pushes that affect it, then pu
 ## Navigation
 
 The sidebar and chapter/group sections start expanded. Readers can collapse them independently; preferences are saved locally in their browser across guide pages. Native details controls work without JavaScript; the full sidebar toggle and persistence use the small navigation.js asset. The guide remains static.
+
+When the full sidebar is hidden, its entire layout column disappears; a small fixed arrow at the left edge restores it. Individual section preferences are retained when reopening. Previous and next page links appear above and below the article, in depth-first chapter/lesson order. The first and last pages omit unavailable links.
