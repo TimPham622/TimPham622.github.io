@@ -52,3 +52,7 @@ Use original, concise captions and explanatory paragraphs. Verify the factual co
 Every photo must be a reviewed entry in dsa/media/manifest.json with its original Commons download URL, SHA-1, dimensions, alt text, filename, file page, creator and licence. The builder uses a local source photo if available, otherwise downloads and verifies the original JPEG at build time, caches it in dsa/media and copies it into the generated assets/photos directory. Commit the original JPEG to the source repository when convenient; the deployed gh-pages branch always includes the verified local copy. Browser requests never contact Wikimedia for photographs. The build fails if a required photo cannot be verified. Technical diagrams still require TikZ; no generic Markdown image embeds or raw SVG.
 
 Photos retain their individual licences (not the repository's code licence).
+
+## Shared header (all pages)
+
+The single header template is `dsa/templates/header.html`. The generator inserts it automatically into every route derived from `dsa/content/`, including the guide homepage, chapter indexes and all future lessons. Do not add header markup or separate HTML files to an article. Edit the template once to change every page. Each build validates that every generated page has exactly one identical header before the sidebar/article layout; tests also check newly discovered lessons. Existing design, links and navigation behaviour are unchanged.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildGuide, renderMarkdown } from './build-dsa.mjs';
+import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa-context.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
 
@@ -65,7 +65,13 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     await writeFile(path.join(source, 'Heaps/index.md'), '---\ntitle: Heaps\ngroup: Data structures\n---\n');
     await writeFile(path.join(source, 'Heaps/Construction.md'), '---\ntitle: Construction\norder: 1\n---\n## A. Build\n\n$O(n)$\n');
     await writeFile(path.join(source, 'Heaps/Insertion.md'), '---\ntitle: Insertion\norder: 2\n---\n## A. Insert\n');
-    await buildGuide({ source, site });
+    const generated = await buildGuide({ source, site });
+    for (const route of generated) {
+      const html = await readFile(path.join(site, 'DSA-Guide', route.key, 'index.html'), 'utf8');
+      assertSharedHeader(html, route.key);
+      assert.ok(html.includes(guideHeader));
+    }
+    assert.equal(generated.length, 4);
     const page = await readFile(path.join(site, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     const chapter = await readFile(path.join(site, 'DSA-Guide/Heaps/index.html'), 'utf8');
     assert.match(page, /id="a-build"/);
@@ -100,7 +106,12 @@ test('builds static routes and discovers a new Markdown lesson without routing c
 test('builds the actual heap chapter and all lesson diagrams', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-content-'));
   try {
-    await buildGuide({ site: temp });
+    const generated = await buildGuide({ site: temp });
+    for (const route of generated) {
+      const rendered = await readFile(path.join(temp, 'DSA-Guide', route.key, 'index.html'), 'utf8');
+      assertSharedHeader(rendered, route.key);
+      assert.ok(rendered.includes(guideHeader));
+    }
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);
     assert.match(html, /Simulating an airport/);
@@ -137,4 +148,13 @@ test('context photos use local assets, original captions and visible licence att
   assert.throws(() => contextMarkup({ ...spec, caption: '' }, new Set(), '/DSA-Guide/'), /caption/);
   assert.throws(() => verifyPhoto(Buffer.from('not a JPEG'), { filename: 'test.jpg', sha1: 'invalid' }), /verification/);
   assert.doesNotMatch(contextMarkup({ title: '<script>', paragraphs: ['<img>'] }, new Set(), '/DSA-Guide/'), /<script|<img/);
+});
+
+
+test('shared header invariant rejects missing, duplicated and misplaced headers', () => {
+  const shell = '<div class="shell"></div>';
+  assert.doesNotThrow(() => assertSharedHeader(guideHeader + shell, '/DSA-Guide/'));
+  assert.throws(() => assertSharedHeader(shell, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
+  assert.throws(() => assertSharedHeader(guideHeader + guideHeader + shell, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
+  assert.throws(() => assertSharedHeader(shell + guideHeader, '/DSA-Guide/New/'), /Missing, duplicated or misplaced/);
 });

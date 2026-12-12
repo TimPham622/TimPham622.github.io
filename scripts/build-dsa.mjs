@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { readFile, writeFile, readdir, mkdir, rm, cp, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -175,12 +176,21 @@ function navGroup(name, key, content) {
   return '<details class="nav-group" open data-nav-key="' + escape(key) + '"><summary>' +
     escape(name) + '</summary><ul>' + content + '</ul></details>';
 }
-function guideHeader() {
-  return '<header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="' + prefix + '">DSA Guide</a>' +
-    '<nav aria-label="Guide header" class="guide-header-links"><a href="' + prefix + '">Contents</a>' +
-    '<a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a>' +
-    '<button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header>';
+// All routes use this single shared header, including the guide index and new lessons.
+export const guideHeader = readFileSync(path.join(root, 'dsa/templates/header.html'), 'utf8').trim();
+
+export function assertSharedHeader(html, route) {
+  const headerStart = html.indexOf(guideHeader);
+  const shellStart = html.indexOf('<div class="shell">');
+  if (!guideHeader.startsWith('<header class="guide-header">') ||
+      !guideHeader.endsWith('</header>') ||
+      headerStart < 0 || shellStart < 0 || headerStart >= shellStart ||
+      html.indexOf(guideHeader, headerStart + guideHeader.length) !== -1 ||
+      (html.match(/<header class="guide-header">/g) || []).length !== 1) {
+    throw new Error('Missing, duplicated or misplaced shared DSA header: ' + route);
+  }
 }
+
 function sidebar(pages, current) {
   const groups = new Map();
   for (const chapter of childrenOf(pages, '')) {
@@ -252,7 +262,7 @@ function htmlPage(page, pages) {
     '<title>' + escape(title) + '</title><link rel="canonical" href="' + canonical + '">' +
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
     '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
-    '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader() + '<div class="shell">' + sidebar(pages, page.key) +
+    '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader + '<div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
@@ -284,7 +294,9 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   for (const page of pages) {
     const directory = path.join(output, page.key);
     await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, 'index.html'), htmlPage(page, pages));
+    const html = htmlPage(page, pages);
+    assertSharedHeader(html, urlFor(page.key));
+    await writeFile(path.join(directory, 'index.html'), html);
   }
   const urls = pages.map(page => origin + urlFor(page.key));
   await writeFile(path.join(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
