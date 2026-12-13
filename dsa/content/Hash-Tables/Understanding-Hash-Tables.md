@@ -16,6 +16,10 @@ A school stores the locker assigned to each student.
 
 The student ID is the **key** and the locker is the **value**. Keys identify entries; different keys may have the same value.
 
+A key is the piece of information we already know. A value is the information we want to retrieve. If the input is student ID 19, the answer should be locker 42. If the input is 35, which is not in the list, the program should report that it did not find a record.
+
+The term **lookup** simply means finding the value for a given key. It does not refer to a particular algorithm.
+
 If we store the records consecutively in an array, the following procedure can find a locker.
 
 ~~~pseudocode
@@ -52,11 +56,13 @@ A map associates each distinct key with one value. Adding an already present key
 
 A **set** stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.
 
-A map and a set describe operations (abstract data types). A hash table is one possible implementation. Other implementations can have different costs or preserve an ordering of the keys.
+A map and a set describe what a collection lets us do. They do not tell us how the collection is stored in memory. This distinction is useful: we can learn to use maps and sets before learning how to build them. The technical term for an interface described this way is an abstract data type. A hash table is one way to build a map or a set.
 
 ### A simple API
 
 Here is the interface we will use throughout the chapter. The notation is independent of any language.
+
+An API is a list of operations that a program makes available to other code. Here, PUT means "store this value under this key", and GET means "give me the value for this key". These names are pseudocode; the real library names are introduced in the implementation lesson.
 
 | Map operation | Meaning |
 | --- | --- |
@@ -123,9 +129,13 @@ Imagine a different school where student IDs are consecutive integers from 0 to 
 
 Reading one indexed cell takes constant time. Inserting or removing a value also changes just one cell.
 
+For ID 4, read cell 4 and return 42. There is no need to compare the ID with the keys in cells 0, 1, 2 or 3. To change the locker for ID 4, replace the contents of cell 4. If ID 3 has no locker, its cell needs a special marker for an unused position.
+
+This approach is called **direct addressing**: the key itself gives the address (array index) of the value.
+
 But suppose IDs can be any integer from 0 to 999,999, even if the school has only a small number of students. We would need a million positions regardless of how many are used.
 
-For a key universe of size $U$, direct addressing uses $\Theta(U)$ space. That can be wasteful when the number of entries $n$ is much smaller than $U$. It also does not directly accommodate arbitrary strings such as student names.
+Let $U$ be the number of possible keys and $n$ be the number of keys actually stored. Direct addressing uses $\Theta(U)$ space, not $\Theta(n)$. For the school with a million possible IDs, the same million cells are needed whether 10 students or 1,000 students attend. Most cells would be empty. This is wasteful when $n$ is much smaller than $U$. It also does not directly accommodate arbitrary strings such as student names.
 
 ## D. Compressing keys into indices
 
@@ -138,6 +148,10 @@ h(k)=k\bmod m.
 $$
 
 Here the modulo operation returns the nonnegative remainder in the interval from 0 to $m-1$.
+
+The symbol mod means "the remainder after dividing". For example, $10=7(1)+3$, so $10\bmod7=3$. Dividing by 7 can only give remainders 0, 1, 2, 3, 4, 5 or 6. Those are exactly the valid indices for an array of length 7. This is why the modulo operation is useful here.
+
+Even negative keys can be assigned a nonnegative remainder: $-1=7(-1)+6$, so the mathematical remainder is 6. The implementation lesson explains how to handle this consistently in both languages.
 
 ::: example Mapping keys into seven slots
 Let $m=7$. Find the home indices for keys 12, 19 and 26.
@@ -174,9 +188,13 @@ We have compressed a large key universe into a small array. The price is that di
 
 A collision is not evidence that the hash function is broken. Whenever the number of possible keys exceeds the number of slots, some keys must share an index. A hash table must deal with this correctly.
 
+Imagine eight different keys and only seven positions. Even if the first seven keys all map to different positions, the eighth has to share one. This is the pigeonhole principle. The hash function can reduce how often collisions happen for typical inputs, but it cannot promise a different position for every possible key when there are too few positions.
+
 ### What is a hash function?
 
-A hash function transforms a key into a numeric hash code. A table then maps that code to a valid index, often with a remainder operation. In the simple integer examples, we combine these steps into $h(k)=k\bmod m$.
+A hash function transforms a key into a numeric hash code. A table then maps that code to a valid index, often with a remainder operation.
+
+The hash code and the array index are not necessarily the same thing. A real library may compute a large integer from a string, then reduce that integer to an index for the current table size. In this lesson we sometimes call the combined calculation the home index: the first position we would like to use for the key. In the simple integer examples, we combine these steps into $h(k)=k\bmod m$.
 
 For a fixed table configuration, equal keys must produce equal hash codes. Unequal keys may have equal codes. The actual key is retained so we can compare it when checking an entry.
 
@@ -211,6 +229,12 @@ Using the recurrence above, calculate the indices of CAT and ACT.
 | Third | 2 | 1 |
 
 The words reach different indices in this example. They are not guaranteed to reach different indices in every table.
+
+For CAT, the first step gives $67\bmod11=1$. The next step gives $(31\times1+65)\bmod11=96\bmod11=8$. The final step gives $(31\times8+84)\bmod11=332\bmod11=2$.
+
+For ACT, the first step gives $65\bmod11=10$, then $(31\times10+67)\bmod11=377\bmod11=3$, and finally $(31\times3+84)\bmod11=177\bmod11=1$.
+
+Multiplication makes the earlier characters affect the later result. The base 31 is simply a choice for this teaching function, not a guarantee of good hashing for all words.
 :::
 
 If a string has length $L$, reading its characters takes $\Theta(L)$ time in this model. Consequently, the usual expected constant-time claim for hash table operations assumes fixed-size keys or separately accounts for hashing and comparing longer keys.

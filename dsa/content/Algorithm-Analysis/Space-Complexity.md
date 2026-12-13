@@ -17,6 +17,8 @@ END FOR
 
 The loop runs $n$ times, but it does not create $n$ separate totals. The old value of total is replaced each time. The current mark and loop state also require only a fixed amount of storage in our model.
 
+Think of total as one small box. When we add the first mark, the box contains 7. After the next mark it contains 11. The number 7 is no longer needed, so it does not occupy another box. Eventually the same box contains 26. Counting every value that ever appeared in that box would incorrectly measure work rather than memory.
+
 ~~~tikz Four input values and a separate running total occupy a fixed number of extra storage cells.
 \begin{tikzpicture}
   \foreach \i/\v in {0/7,1/4,2/9,3/6}{
@@ -40,6 +42,22 @@ Auxiliary space measures the peak additional working storage needed by the algor
 Some references count newly allocated output as auxiliary space. In this chapter we separate required output from working storage and state its size explicitly. When a problem uses a different convention, follow that convention.
 
 Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space. The summation program has $\Theta(n)$ total space and $\Theta(1)$ auxiliary space. Its scalar result also occupies $\Theta(1)$ space.
+
+The word **scalar** means a single value, such as a number, rather than an array of values.
+
+::: example Separate the three kinds of space
+Suppose the input contains 100 marks and the program keeps a running total. For illustration, count one storage cell per mark and one for the total, ignoring a few fixed-size loop variables.
+
+**Solution**
+
+| Kind of storage | Number of cells |
+| --- | --- |
+| Input | 100 |
+| Working storage and result | 1 |
+| Total | 101 |
+
+The running total is also the final answer, so it is not necessary to count it twice. If the input has 1,000 marks instead, the total becomes 1,001 cells, but the additional storage is still fixed. In general, total space grows as $\Theta(n)$ and working space is bounded by $O(1)$.
+:::
 
 ## B. Why we count the peak
 
@@ -80,11 +98,13 @@ The newly allocated array grows to $n$ elements. If the array is the required ou
 
 The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
 
+An append adds an item at the end of an array that can grow. Occasionally the array needs a larger allocation and the old values must be copied. When capacity grows by a fixed factor, these occasional costs spread over many appends, giving constant average cost per append over the sequence. We call this **amortised** constant time. It is different from averaging over random inputs. The hash table lesson will explain this idea using a concrete doubling example.
+
 ::: rule Counting storage
 Count values that are simultaneously retained. Do not add the storage used by every iteration unless those values all remain in memory.
 :::
 
-Our counts use logical cells rather than exact bytes. Different implementations may store values directly or store references to them. Real memory usage also includes metadata, allocator overhead and capacity. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
+We count storage cells rather than exact bytes. An implementation may store a number directly, or store a reference that tells it where to find the number. A growing array may also reserve extra positions for future additions. These details affect the number of bytes, but a fixed-size value still contributes a fixed amount of storage in our model. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
 
 ## C. Constant, linear and quadratic storage
 
@@ -139,6 +159,22 @@ Both make $n^2$ comparisons and take $\Theta(n^2)$ time.
 The first retains a scalar count, so its auxiliary space is $\Theta(1)$ and total space is $\Theta(n)$ including the input. The second retains an $n$ by $n$ table. Its output and total space are $\Theta(n^2)$, while its additional working storage outside the table is constant.
 :::
 
+The diagram above assumes four distinct marks, so only comparisons of a student with themselves produce 1. If two students share a mark, the corresponding off-diagonal cells are also 1. The number of cells does not change.
+
+::: example Reading a table entry
+For marks [7, 4, 7], construct the comparison table.
+
+**Solution**
+
+| Row / column | 0 | 1 | 2 |
+| --- | --- | --- | --- |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 2 | 1 | 0 | 1 |
+
+For example, row 0 column 2 is 1 because the marks at positions 0 and 2 are both 7. Even though only five cells contain 1, all nine cells are stored. The space depends on the number of positions, not the number of matches.
+:::
+
 ## D. Reusing storage and modifying an input
 
 If the caller permits changing the original marks, there may be no need to allocate a second array at all.
@@ -165,6 +201,8 @@ A function call needs enough information to continue after the function returns.
 
 A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
 
+Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack.
+
 Consider counting down recursively. The function returns the number of positive integers from $n$ down to 1.
 
 ~~~pseudocode
@@ -178,6 +216,21 @@ END FUNCTION
 ~~~
 
 Assume $n$ is nonnegative and that sufficient storage is available for the recursive calls. The call with $n=3$ cannot finish until the call with $n=2$ returns, and so on.
+
+Follow the calls in order:
+
+| Event | Unfinished calls, oldest first |
+| --- | --- |
+| Start count_down(3) | 3 |
+| Call count_down(2) | 3, 2 |
+| Call count_down(1) | 3, 2, 1 |
+| Call count_down(0) | 3, 2, 1, 0 |
+| Return 0 | 3, 2, 1 |
+| Return 1 | 3, 2 |
+| Return 2 | 3 |
+| Return 3 | None |
+
+Each waiting call needs to remember that it must add one to the result of the next call. The maximum storage occurs just before the first return.
 
 ~~~tikz At the deepest point of count_down(3), four active call frames are retained.
 \begin{tikzpicture}
@@ -250,6 +303,10 @@ It makes $2^{n+1}-1$ calls, but it does not keep all these calls active at the s
 ~~~
 
 There are at most $n+1$ active calls on any path. Under the fixed-size arithmetic and sequential execution model, the auxiliary space is $\Theta(n)$ even though the time is $\Theta(2^n)$.
+
+For $n=3$, the call tree contains $1+2+4+8=15$ calls. At the deepest moment, only 4 calls are waiting or running. When the left branch finishes, those calls are removed before the right branch begins. This is the difference between counting all visits in a tree and counting the longest chain of unfinished calls.
+
+The deepest chain has $n$ edges and $n+1$ nodes. Each node represents a call with fixed-size information in our model, so the maximum memory grows with $n$, not with the total number of branches.
 
 If the program instead stored all $2^n$ plans, it would have exponential output space. Storing each plan explicitly as a length-$n$ sequence of choices would require $\Theta(n2^n)$ output cells.
 

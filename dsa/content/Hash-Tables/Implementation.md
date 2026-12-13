@@ -4,13 +4,15 @@ order: 30
 description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
 ---
 
-## A. The implementation contract
+## A. What our map must do
 
 Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.
 
+An optional result is a result that may contain an integer or may say "no value". This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.
+
 The collision lesson derived all operations in pseudocode. The implementations below preserve the same decisions, including checking for an existing key before inserting, treating deletion correctly and recalculating indices when capacity changes.
 
-We use the simple modulo hash from the earlier lesson. It is easy to inspect but does not provide a random or adversarially resistant hash distribution. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.
+We use the simple modulo hash from the earlier lesson. It is easy to calculate by hand, but certain input patterns can make many keys land in the same bucket. It is a teaching function, not a guarantee of fast lookup for every input. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.
 
 ### Checking behaviour before writing code
 
@@ -31,6 +33,8 @@ ASSERT table.CONTAINS(4) = false
 ~~~
 
 With the initial capacities used below, these keys collide in both implementations. The test also distinguishes a stored zero from a missing key.
+
+The word ASSERT means "check that this condition is true". If the condition is false, the test should fail. The first three insertions store three different keys. The next insertion changes the value of key 12 to zero without changing the number of keys. Removing key 4 must not prevent us from finding key 20, which is another key with the same starting position. Finally, trying to remove key 4 again should report that it is absent.
 
 ## B. Standard library API at a glance
 
@@ -66,13 +70,21 @@ Python keys must be hashable; for example, integers, strings and tuples of hasha
 
 C++ std::map is a different, ordered associative container. Do not confuse it with std::unordered_map. In this chapter we discuss the hash-table-backed types.
 
+For example, a C++ map may list numeric keys in increasing order. An unordered_map does not promise that order. A Python dict remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.
+
 Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
+
+Before reading the code, connect the fields in both classes to the earlier diagrams. The chaining map stores a list of buckets and a count of keys. The probing map stores an array of slots, a count of live entries and a count of used positions. Both calculate the home index from the key and current capacity; both calculate it again after a rebuild. The methods named get and remove use the same search rules as put.
+
+The C++ and Python sections are independent implementations of the same design. You can read just the one that matches your preferred language.
 
 ## C. C++ implementations
 
 ### Separate chaining
 
 Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.
+
+A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable n counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.
 
 
 ~~~cpp
@@ -145,6 +157,8 @@ public:
 ### Linear probing
 
 A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.
+
+A boolean is a value that is either true or false. The first part of locate's result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper insert_at updates the two counters: reusing a deleted slot increases n but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.
 
 
 ~~~cpp

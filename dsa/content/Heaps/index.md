@@ -4,7 +4,9 @@ group: Data structures
 order: 10
 ---
 
-A binary heap is a complete binary tree whose values obey a local ordering rule. It is commonly used to implement a priority queue.
+Imagine that a computer has several jobs waiting to run, and each job has an urgency score. It needs to select the most urgent job, then select the next most urgent job after new jobs arrive. Sorting the entire waiting list after every change would do more work than necessary.
+
+A **heap** is a way to organise values so that the largest or smallest is always easy to find. A binary heap can be drawn as a tree of nodes, where each node has up to two children below it. The top node is called the root. The tree has a particular shape and ordering rule, which we derive in the construction lesson.
 
 ~~~heap
 {"values":[18,12,7,5,9,2],"highlight":[0],"caption":"A max-heap. The largest value is stored at the root."}
@@ -13,6 +15,10 @@ A binary heap is a complete binary tree whose values obey a local ordering rule.
 In a **max-heap**, a parent is at least as large as either of its children. In a **min-heap**, a parent is at most as large as either child.
 
 A heap is not necessarily sorted. Its ordering is just strong enough to make one extreme value immediately available.
+
+For example, in the pictured max-heap, 18 is at the top. The 7 on the right is smaller than the 9 elsewhere in the tree. That is allowed: the rule compares a parent with its own children, not every possible pair. We only need the rule to ensure that the top value is the largest.
+
+The construction lesson shows how to create this arrangement in an array. The priority queue lesson shows how to add and remove items without rebuilding the entire heap.
 
 | Operation | Binary heap time |
 | --- | --- |

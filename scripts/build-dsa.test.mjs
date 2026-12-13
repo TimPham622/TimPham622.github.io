@@ -174,6 +174,12 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(pq, /Last Stone Weight/);
     assert.match(pq, /Take Gifts From the Richest Pile/);
     assert.match(pq, /Kth Largest Element in a Stream/);
+    assert.match(html, /class="code-label">Pseudocode</);
+    assert.match(pq, /class="code-label">Pseudocode</);
+    assert.ok(pq.indexOf('Application: scheduling named jobs') < pq.indexOf('C++ implementation'));
+    assert.ok(pq.indexOf('C++ implementation') < pq.indexOf('Python implementation'));
+    assert.match(home, /Start with <a href="\/DSA-Guide\/Algorithm-Analysis\/">Algorithm analysis<\/a>/);
+
     assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
     assert.match(html, /A faster way to build the heap/);
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);

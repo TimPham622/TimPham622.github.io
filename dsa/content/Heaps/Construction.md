@@ -15,6 +15,8 @@ Let's represent seven tasks by their priorities:
 
 We could search through the entire array each time we want the most urgent task. For $n$ tasks, finding the largest value takes $O(n)$ time.
 
+We cannot stop just because we see a large number. If the first two priorities are 4 and 10, the 10 may still be smaller than a value later in the array. To guarantee that we found the largest, we need to compare every remaining value. Once the largest has been found, however, removing it can be done by replacing it with the last value and shortening the array, if order does not matter.
+
 What if we keep the tasks sorted?
 
 ~~~heap
@@ -22,6 +24,8 @@ What if we keep the tasks sorted?
 ~~~
 
 Now the largest value is at the end. We can inspect it in constant time, and we can remove it from the end without shifting the other tasks. But when a new task arrives, inserting it in the correct position can require shifting many elements.
+
+For instance, a new priority of 6 belongs between 5 and 8. To keep the array sorted, the values 8 and 10 need to move right to make space. Inserting a new smallest value could require moving every existing value. We would like a representation that avoids this full shift while still making the largest value available.
 
 The important observation is that we don't need the entire array to be sorted. We only need to know where the largest value is, and we need to maintain that information efficiently as tasks arrive and leave.
 
@@ -42,6 +46,10 @@ A **binary tree** is a tree in which each node has at most two children. The top
 
 A **complete binary tree** has every level filled except possibly the last, which is filled from left to right.
 
+A node is one position holding a value. Two nodes connected by a line are related as parent and child; the parent is the one closer to the top. Nodes with the same distance from the root are on the same level. A subtree means a node together with all the nodes below it.
+
+Complete does not mean that every node has two children. The last level may be partly filled, but there cannot be a gap before an existing node in that level.
+
 ~~~heap
 {"values":[10,5,8,4,1,3],"highlight":[5],"caption":"A complete tree with six nodes. The last level need not be full."}
 ~~~
@@ -59,6 +67,8 @@ A binary max-heap is a complete binary tree in which every parent is greater tha
 ~~~
 
 Follow a path from the root to any leaf. Each step can only decrease the value or leave it unchanged. Therefore the root is at least as large as every other value in the tree.
+
+For example, follow the path 10 → 8 → 3. We know 10 ≥ 8 and 8 ≥ 3, so 10 ≥ 3. The same argument works for any node, including one that is not a leaf. This is how a rule involving only nearby nodes gives us a guarantee about the largest value in the entire tree.
 
 Notice that 5 is to the left of 8. That is perfectly legal: the heap property says nothing about the relative order of siblings.
 
@@ -94,6 +104,17 @@ We could allocate a separate object for every node and store pointers to its chi
 
 Consider the nodes at index 1 and index 2. Their children occupy positions 3 and 4, then positions 5 and 6. Each new parent accounts for two more child positions.
 
+Write the child positions in a table:
+
+| Parent index | Left child index | Right child index |
+| --- | --- | --- |
+| 0 | 1 | 2 |
+| 1 | 3 | 4 |
+| 2 | 5 | 6 |
+| 3 | 7 | 8 |
+
+The left column starts at 1 and increases by 2 for every new parent. The right child is always one position after the left child. These formulas identify potential children; the child actually exists only if its index is inside the array.
+
 There are $i$ parent positions before index $i$, and each accounts for two child positions. Since index 0 is reserved for the root, the first child position for parent $i$ is $2i+1$. The next position is $2i+2$.
 
 ::: rule Zero-based indexing
@@ -109,6 +130,8 @@ A child exists only when its index is less than the array length $n$. The root h
 :::
 
 To see where the parent formula comes from, solve the two child equations for $i$. If a child index is $j$, the parent is either $(j-1)/2$ or $(j-2)/2$. Taking the floor of $(j-1)/2$ gives the correct integer in both cases.
+
+The floor symbol $\lfloor x\rfloor$ means round down to the nearest integer. For left children, $j=2i+1$, so $(j-1)/2=i$ exactly. For right children, $j=2i+2$, so $(j-1)/2=i+\frac12$. Rounding that down also gives $i$. This lets us use a single formula for either type of child.
 
 ::: example Finding relatives
 In a heap of seven elements, find the children of index 2 and the parent of index 4.
@@ -168,6 +191,22 @@ Why does this work? When the larger child moves up, it is at least as large as t
 
 A leaf needs no repair because it has no children. If a node has just one child, compare only with that child. Equal values need no swap.
 
+~~~pseudocode
+PROCEDURE SIFT_DOWN(A, i)
+    n ← LENGTH(A)
+    WHILE 2 × i + 1 < n
+        child ← 2 × i + 1
+        right ← child + 1
+        IF right < n AND A[right] > A[child]
+            child ← right
+        IF A[i] ≥ A[child]
+            STOP
+        SWAP A[i], A[child]
+        i ← child
+~~~
+
+The variable child holds the index of the larger existing child. It starts at the left child, because the loop condition guarantees that this child exists. Only read the right child if its index is inside the array. After a swap, i changes to the position of the value that moved down. We repeat from there, not from the root.
+
 ## E. Building an entire heap
 
 We started with an arbitrary array. Sift down assumes that the child subtrees are already heaps, so calling it on the root alone is not enough.
@@ -189,6 +228,10 @@ $$
 $$
 
 Every index after this belongs to a leaf.
+
+Here is why the floor formula works. The existence condition is $2i+1<n$. Since indices are integers, this means $2i\leq n-2$, or $i\leq\lfloor(n-2)/2\rfloor$. For integer $n\geq2$, that equals $\lfloor n/2\rfloor-1$.
+
+For an array with 7 values, the parents have indices 0, 1 and 2. The leaves have indices 3 through 6. For an array with 6 values, the same parent indices exist, but parent 2 has only its left child.
 
 ::: example Bottom-up heap construction
 Build a max-heap from the original priorities $[4,10,3,5,1,8,2]$.
@@ -228,6 +271,14 @@ The final array is $[10,5,8,4,1,3,2]$.
 
 Each time we inspect a parent, its children have greater array indices and have already been processed (or are leaves). This is why walking backwards establishes the heap property for larger and larger subtrees until it holds for the whole tree.
 
+~~~pseudocode
+PROCEDURE BUILD_MAX_HEAP(A)
+    FOR i FROM FLOOR(LENGTH(A) / 2) - 1 DOWN TO 0
+        SIFT_DOWN(A, i)
+~~~
+
+If the array is empty or contains only one item, the starting index is negative, so the loop has no iterations. Otherwise we start at the last parent and finish at the root. After each iteration the part of the tree below that parent is a heap. By the time we process index 0, both child subtrees already obey the rule.
+
 
 ~~~context
 {
@@ -249,7 +300,9 @@ A complete tree of height $h$ has between $2^h$ and $2^{h+1}-1$ nodes, where hei
 
 $$
 h=\lfloor\log_2 n\rfloor\qquad(n\geq 1).
-$$
+$
+
+To derive this formula, count the nodes level by level. Level 0 has one node, level 1 has at most two, and level 2 has at most four. A full tree through level $h-1$ has $1+2+\cdots+2^{h-1}=2^h-1$ nodes. To reach level $h$, we need at least one more node. A full tree through level $h$ has $2^{h+1}-1$ nodes. Thus $2^h\leq n<2^{h+1}$. Taking logarithms gives $h\leq\log_2 n<h+1$, which is exactly the floor formula.
 
 Sifting down a single node takes at most $O(\log n)$ time. Repeated insertion therefore gives an $O(n\log n)$ upper bound for constructing a heap.
 
@@ -268,7 +321,11 @@ In a perfect binary tree, about half the nodes have height 0, a quarter have hei
 | 2 | $1/8$ | 2 |
 | 3 | $1/16$ | 3 |
 
-A useful way to bound the work in any complete tree is to count nodes that can move down at least one level, at least two levels, and so on. At most $\lfloor n/2^k\rfloor$ nodes can move down $k$ levels.
+Instead of charging every parent for the full height of the tree, count one unit for every node that can move down at least one level, another for every node that can move down at least two levels, and so on.
+
+For example, in the seven-node tree, there are three parents that can move down at least one level, and only the root can move down two levels. Counting the possible downward moves in this way gives $3+1=4$. This is an upper bound: a particular value may stop earlier.
+
+For the general count, consider a node at index $i$. Following the left child $k$ times reaches index $2^k(i+1)-1$. This is the leftmost possible descendant at that distance, so if it does not exist then no descendant $k$ levels below exists. For it to exist we need $2^k(i+1)-1<n$, or $i+1\leq n/2^k$. Thus at most $\lfloor n/2^k\rfloor$ nodes can move down $k$ levels.
 
 The total number of downward steps is therefore bounded by
 
@@ -281,6 +338,10 @@ $$
 $$
 
 The infinite geometric series has sum 1. There are also at most $n/2$ initial parent inspections, each with constant overhead. Hence bottom-up construction takes $O(n)$ time.
+
+The sum is a geometric series with first term $1/2$ and ratio $1/2$. Its infinite sum is $(1/2)/(1-1/2)=1$. We use it as an upper bound because the actual tree has only finitely many levels.
+
+The outer loop still checks every parent, even if no swaps are required. There are $\lfloor n/2\rfloor$ parents, so for large $n$ this alone requires work proportional to $n$. Together with the upper bound, the running time of this particular bottom-up algorithm is $\Theta(n)$.
 
 The worst-case number of operations grows linearly with the array length. Using iterative sift down, the algorithm also requires only $O(1)$ auxiliary space: it rearranges the given array in place.
 

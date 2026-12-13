@@ -8,6 +8,10 @@ description: Derive common growth rates from operation counts, including asympto
 
 Imagine that a teacher wants the sum of the marks in a class. The marks are already stored in an array. To add them, we begin at zero and visit one mark at a time.
 
+An array stores values in a row of numbered positions. The number of values is its length. Positions usually start at 0 in programming, but here we do not need their numbers because we visit every value in order.
+
+In pseudocode, the arrow ← means assign a new value to a variable. The instruction FOR EACH repeats the indented instructions once for each item. The instruction total ← total + mark reads the old total, adds the current mark and replaces the old total with the result.
+
 ~~~pseudocode
 total ← 0
 FOR EACH mark IN marks
@@ -26,6 +30,8 @@ Let $n$ be the number of marks. For the small input $[7,4,9,6]$, trace the runni
 
 The statement that adds a mark runs exactly $n$ times. If we double the number of marks, we double the number of additions.
 
+There is one addition for the first mark, one for the second and so on. If there are four marks, there are four additions; if there are forty marks, there are forty additions. We count the additions because their number changes as the input changes. We do not count the value of the sum itself: a mark of 90 does not require ninety visits to the array.
+
 There is also other work: initialising the total, moving through the array and testing whether another item exists. In a simplified model where each of these operations takes a fixed amount of work, the total count has the form
 
 $$
@@ -33,6 +39,8 @@ T(n)=an+b,\qquad a>0,\ b\geq 0.
 $$
 
 We do not need to decide exactly how many machine instructions each addition takes. The constant $a$ accounts for the work per item; $b$ accounts for fixed overhead.
+
+For instance, imagine that our counting model charges three units of work for each mark and two units to set up and finish the loop. Then $T(n)=3n+2$. When the input increases by one mark, the count increases by three. The choice of three and two is illustrative; the useful conclusion is that the work grows in direct proportion to the number of marks.
 
 ::: definition Input size
 The input size is a quantity that measures the amount of input. Here $n$ is the number of marks. In another problem it might count characters, rows, or some other clearly specified quantity.
@@ -56,6 +64,10 @@ $$
 
 As $n$ increases, the two fractions approach zero. The $n^2$ term determines the eventual growth. The same reasoning shows why constant multipliers do not change a growth class.
 
+The next three symbols give us precise ways to describe that growth. Think of a graph where the horizontal axis is input size and the vertical axis is work. We want to compare the shape of the work curve with a simpler function, such as $n$ or $n^2$. We are allowed to multiply the simpler function by a constant and ignore a finite number of small inputs.
+
+The word **asymptotic** means that we are interested in how functions behave as the input becomes large. It does not mean that small inputs do not matter in practice.
+
 ### Big O: an eventual upper bound
 
 ::: definition Big O
@@ -70,6 +82,10 @@ In words, a fixed multiple of $g(n)$ eventually bounds the work from above.
 
 The multiple $c$ and threshold $n_0$ are fixed; neither is allowed to grow with $n$. The notation does not mean that the two functions are equal.
 
+For example, let $T(n)=3n+5$. Choose $c=4$ and $n_0=5$. For every $n\geq5$, the extra 5 is no larger than $n$, so $3n+5\leq4n$. This proves $T(n)=O(n)$. We did not have to find the smallest possible constant; any fixed constant that works is enough.
+
+Choosing $c=n$ would not prove a linear upper bound, because the multiplier would then change whenever the input size changed.
+
 ### Big Omega: an eventual lower bound
 
 ::: definition Big Omega
@@ -81,6 +97,8 @@ $$
 
 A fixed positive multiple of $g(n)$ eventually bounds the work from below.
 :::
+
+For the same $T(n)=3n+5$, we have $T(n)\geq 3n$ for every positive $n$. Therefore $T(n)=\Omega(n)$. A lower bound says the work cannot grow more slowly than this comparison function, apart from constant factors.
 
 ### Big Theta: a tight growth bound
 
@@ -126,6 +144,16 @@ We can choose $c_1=1$, $c_2=4$ and $n_0=2$. This establishes both an upper and a
 
 The same function is also $O(n^2)$, since a quadratic eventually bounds a linear function. That upper bound is valid but less informative. Programmers often say "Big O of $n$" when they mean a tight upper bound. In this guide we use $\Theta$ when we have established matching upper and lower bounds.
 
+Here is how to read the three conclusions for $T(n)=2n+3$:
+
+| Statement | What it says |
+| --- | --- |
+| $O(n)$ | For sufficiently large inputs, the work is no more than a fixed multiple of $n$. |
+| $\Omega(n)$ | For sufficiently large inputs, the work is at least a fixed multiple of $n$. |
+| $\Theta(n)$ | Both statements hold; the work grows linearly. |
+
+An upper bound may be loose. For example, saying a trip takes at most a day might be true when the trip actually takes an hour. Big Theta is useful when we want to describe the growth more closely.
+
 ::: note Bounds and cases are different ideas
 Big O is not a synonym for worst case. Big Omega is not a synonym for best case. Each is a type of mathematical bound. We can describe the growth of a best-case, worst-case or average-case function using any of these notations.
 :::
@@ -146,6 +174,16 @@ What if we need two passes, one to compute the total and another to count the ma
 
 ::: rule Consecutive operations
 Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall asymptotic growth.
+:::
+
+::: example Two different input sizes
+A program reads every item in an array of length $n$, then every item in a second array of length $m$. It performs one operation per item. Find the time complexity.
+
+**Solution**
+
+The first loop does $n$ operations. The second does $m$. The total is $n+m$, so the work is $\Theta(n+m)$.
+
+We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $n$. For example, if the second array always has the same length as the first, $m=n$ and the answer becomes $\Theta(2n)=\Theta(n)$. Keeping both variables is more informative when the arrays can have independent lengths.
 :::
 
 ## D. Quadratic time
@@ -196,6 +234,19 @@ T(n)&=(n-1)+(n-2)+\cdots+1\\
 $$
 
 The leading term is quadratic, so the number of comparisons is $\Theta(n^2)$. The condition inside the loop changes the number of increments, but all pairs must still be examined.
+
+Notice that the inner loop becomes shorter each time the outer loop moves forward. To see why the arithmetic series formula applies, write the counts forwards and backwards:
+
+$
+\begin{aligned}
+S&=1+2+\cdots+(n-1),\\
+S&=(n-1)+(n-2)+\cdots+1.
+\end{aligned}
+$
+
+Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, and dividing by two gives the formula above.
+
+For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
 
 ::: example Comparing two loop patterns
 Compare the work of two independent loops of length $n$ with two nested loops, each of length $n$.
@@ -270,6 +321,23 @@ The values at the beginning of the iterations are 1, 2, 4, 8 and 16. When the co
 For an arbitrary positive limit $n$, this pattern takes $\lceil\log_2 n\rceil$ iterations, so it has logarithmic growth.
 :::
 
+::: example Halving an odd number
+Start with 13 records. Each step divides the remaining number by 2 and rounds down. How many steps are needed to reach 1?
+
+**Solution**
+
+~~~pseudocode
+remaining ← 13
+remaining ← FLOOR(remaining / 2)  // 6
+remaining ← FLOOR(remaining / 2)  // 3
+remaining ← FLOOR(remaining / 2)  // 1
+~~~
+
+There are three steps. Since $2^3=8\leq13<16=2^4$, we have $3\leq\log_2 13<4$. The floor of the logarithm is 3, just as the trace shows.
+
+More generally, after $k$ steps the remaining size is $\lfloor n/2^k\rfloor$. The first time this equals 1 is when $2^k\leq n<2^{k+1}$. Taking logarithms gives $k\leq\log_2 n<k+1$, so $k=\lfloor\log_2 n\rfloor$.
+:::
+
 ## F. Linearithmic time
 
 What happens if we need to process every one of $n$ records at each level of a repeated halving process? We can model this with an outer loop that counts levels and an inner loop that visits all records.
@@ -293,9 +361,13 @@ $$
 T(n)=n\lfloor\log_2 n\rfloor=\Theta(n\log n).
 $$
 
-For eight records there are three levels, so 24 visits occur. The expression is not $\Theta(n^2)$ because the outer loop does not run $n$ times.
+For eight records there are three levels, so 24 visits occur. The expression is not$\Theta(n^2)$ because the outer loop does not run $n$ times.
 
 This is a simple counting model for work spread over levels. It is not necessary to know any particular algorithm that uses this pattern.
+
+To read $n\log n$, say "n times log n". The logarithm tells us how many rounds occur; $n$ tells us how much work occurs in one round. The technical name for this growth is **linearithmic** time, but the expression itself is more useful than memorising the name.
+
+If we instead processed only the remaining half at each round, the total would be $n+n/2+n/4+\cdots$, which is less than $2n$ for powers of two. That is linear, not $n\log n$. The difference is how much work we perform inside each round.
 
 ## G. Exponential time
 
@@ -343,6 +415,8 @@ $$
 So the source-level work in this model has $\Theta(2^n)$ growth. We assume that each call's arithmetic is constant work for the relevant range of values and ignore compiler transformations.
 
 If we only want the number of plans, we should calculate $2^n$ directly instead of visiting every branch. The point of the example is to see how repeated branching produces exponential work, not to recommend this implementation.
+
+A single recursive call does not automatically mean exponential work. Exponential work in this example comes from making two calls at every non-final step. If we made only one smaller call each time, there would be just one chain of calls of length $n+1$. In the space lesson we will see why the branching tree is important for counting time but does not directly tell us the memory needed.
 
 ## H. Comparing growth rates
 
@@ -415,7 +489,9 @@ Count comparisons with the target. Assume $n\geq 1$.
 | Worst: target is last or absent | $n$ | $\Theta(n)$ |
 | Average: target exists once, all positions equally likely | $(n+1)/2$ | $\Theta(n)$ |
 
-The average-case row assumes a particular probability distribution. Under that assumption each of the comparison counts $1,2,\ldots,n$ occurs with probability $1/n$. The expected count is
+The average-case row assumes a particular probability distribution.
+
+This means we must say how likely each input is. For example, if the target is always the first mark, the average number of comparisons is one. The average is not automatically halfway between the best and worst cases. Under that assumption each of the comparison counts $1,2,\ldots,n$ occurs with probability $1/n$. The expected count is
 
 $$
 \begin{aligned}
@@ -470,7 +546,13 @@ $$
 
 Every term is at most $\log_2 n$, giving $O(n\log n)$.
 
-For a lower bound, consider only the last half of the terms. Their indices are at least $n/2$, so each of those terms is at least $\log_2(n/2)-1=\log_2 n-2$. For sufficiently large $n$, this is a fixed positive multiple of $\log_2 n$. There are at least a fixed positive fraction of $n$ such terms, giving $\Omega(n\log n)$.
+For a lower bound, consider only the last half of the terms. Their indices are at least $n/2$, so each of those terms is at least $\log_2(n/2)-1=\log_2 n-2$. To make the lower bound explicit, take $n\geq16$. Then $\log_2 n\geq4$, so $\log_2 n-2\geq\frac12\log_2 n$. At least $n/2$ indices are at least $n/2$. Their contribution alone is therefore at least
+
+$
+\frac n2\cdot\frac12\log_2 n=\frac14n\log_2 n.
+$
+
+This is a fixed positive multiple of $n\log_2 n$, giving $\Omega(n\log n)$.
 
 Combining the bounds, the result is $\Theta(n\log n)$.
 :::

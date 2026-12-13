@@ -14,9 +14,9 @@ Many interview problems ask whether something has appeared before, how often it 
 | How often does each item occur? | Map | Item | Count |
 | Where did I see the required item? | Map | Item | Index |
 
-The important decision is what information must be retained. We do not need to hash every attribute of an input record.
+Start by asking what information from the earlier part of the input might help with the current item. A set is enough when the only question is whether something exists. A map is needed when the answer must include information such as a count or position. Avoid storing information the problem never uses.
 
-Each worked solution below has one pseudocode derivation, then complete C++ and Python implementations at the end of the solution. Complexity statements use the assumptions from the collision lesson; a pathological hash distribution can cause worse performance.
+Each worked solution below has one pseudocode derivation, then complete C++ and Python implementations at the end of the solution. Complexity statements use the assumptions from the collision lesson; many keys mapping to the same positions can cause worse performance.
 
 ## B. Membership: Contains Duplicate
 
@@ -26,6 +26,8 @@ Determine whether a sequence of integers contains a repeated value.
 
 ::: solution Show worked solution — Contains Duplicate
 A direct method compares pairs of entries. That can require quadratic work. Instead, keep the values we have already inspected in a set.
+
+The direct approach might compare the first value with every later value, then the second with every later value, and so on. This gives up to $n(n-1)/2$ comparisons, just as in the [time complexity lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/). Instead, after reading a value, record it in a set so that the next value can be checked against everything already seen using one membership operation.
 
 When reading a new value, check whether it is present. If it is present, we have found a duplicate. Otherwise add it and continue.
 
@@ -50,7 +52,7 @@ FUNCTION contains_duplicate(nums)
     RETURN false
 ~~~
 
-Before each iteration, seen contains precisely the distinct values in the previously inspected portion. Therefore a membership hit proves that two different positions hold the same value. If no hit occurs, all values are distinct.
+Before each iteration, seen contains precisely the distinct values in the previously inspected portion. Therefore, finding the current value in the set proves that it appeared at an earlier position. If we finish the whole loop without finding any repeated value, all values are different.
 
 **Complexity:** Expected $O(n)$ total time and $O(n)$ auxiliary space in the worst case for the number of stored keys. With severe collisions, the worst-case time can be $O(n^2)$. Early termination is possible.
 
@@ -95,6 +97,8 @@ class Solution:
 
 Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order.
 
+In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and b.
+
 ::: solution Show worked solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
 
@@ -109,6 +113,8 @@ For the strings "baba" and "abba":
 | Read a | 0 | 0 |
 
 If a requested character is absent or its count is already zero, the second string contains too many copies of it. With equal lengths, successfully subtracting every character leaves every count at zero.
+
+For example, if we compare "aab" with "abb", the first string produces counts a: 2 and b: 1. The second string uses one a and one b. When we encounter its second b, the count for b is already zero. We can return false immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.
 
 ~~~pseudocode
 FUNCTION is_anagram(s, t)
@@ -182,7 +188,9 @@ Suppose the current value is $x$ and the target is $T$. The other value must be
 
 $$
 y=T-x.
-$$
+$
+
+This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the **complement**: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier.
 
 Instead of scanning the previous values to find $y$, store each previous value as a key and its index as the associated value.
 
@@ -221,6 +229,8 @@ FUNCTION two_sum(nums, target)
 ~~~
 
 Lookup occurs before insertion. This ensures that the returned indices are distinct, even when the answer uses two equal values. For example, with [5,5] and target 10, the first 5 is stored and the second finds it.
+
+If we inserted before looking up the complement, the first 5 could incorrectly find itself and return the same position twice. Checking first prevents this. We store positions rather than just using a set because the problem asks for the indices, not only whether a pair exists.
 
 Before each iteration the map records indices of values from the earlier portion of the array. If a valid pair exists, its later index will eventually be examined while the earlier value is present. Returning the stored index and the current index is therefore correct.
 

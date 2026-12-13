@@ -10,6 +10,8 @@ In the previous lesson, the keys 12, 19 and 26 all mapped to index 5 when the ca
 
 There are two common approaches. We can store several entries at a position, or look for another position in the same array.
 
+Both approaches must preserve the same map behaviour: each key has at most one value. Finding a matching index is only the beginning of the search, because the index may belong to several different keys. We need to compare the original keys to tell them apart.
+
 ## B. Separate chaining
 
 Each array position is a **bucket** containing a collection of entries. Here we use a short resizable list inside each bucket, rather than assuming knowledge of linked lists. Keys mapping to the same position are stored together.
@@ -41,7 +43,9 @@ FUNCTION GET(key)
     RETURN NOT_FOUND
 ~~~
 
-Insertion uses the same search. If the key is present, update its value; otherwise append a new entry. In our bucket-list implementation, deletion can replace a found entry with the last entry in the bucket and remove the last position. Bucket order does not matter.
+To insert an entry, first search its bucket. If we find the same key, replace the old value. Otherwise add a new entry at the end of the bucket.
+
+To delete an entry, find its position inside the bucket. We could shift every later entry left by one, but we do not care about the order of entries in a bucket. Instead, copy the last entry into the position being deleted, and remove the final cell. This avoids moving all the intervening entries. The search still costs time, but removing the found entry takes constant work in this model.
 
 ~~~pseudocode
 FUNCTION PUT(key, value)
@@ -116,9 +120,21 @@ Key 4 occupies slot 4. Key 9 tries slot 4, then wraps to slot 0. Key 14 tries 4,
 ~~~
 
 The order is determined by the probe sequence, not the numeric order of the keys.
+
+The word **probe** means one attempt to check a position. The first probe checks $h(k)$; the second checks $(h(k)+1)\bmod m$; the third checks $(h(k)+2)\bmod m$.
+
+For key 14 and capacity 5, those positions are 4, 0 and 1. They are not positions 14 or 15; modulo keeps the position within the array.
+
+| Probe | Calculation | Position |
+| --- | --- | --- |
+| First | $(4+0)\bmod5$ | 4 |
+| Second | $(4+1)\bmod5$ | 0 |
+| Third | $(4+2)\bmod5$ | 1 |
 :::
 
-A lookup follows exactly the same sequence used for insertion. It stops when it finds the matching key or reaches a slot that has never been occupied. An empty slot proves that the sought key could not have been inserted farther along that sequence, provided deletion is handled correctly.
+To find a key, repeat the same steps that would be used to insert it. If the cell contains the matching key, return its value. If it contains a different key, try the next cell. If it has never held an entry since the last rebuild, stop.
+
+Why can we stop there? When that key was inserted, it would have used the first available position. It could not have passed a position that was empty at the time and remained empty. This reasoning breaks if we erase a previously used position without remembering that it was used.
 
 ## D. Deletion and tombstones
 
@@ -147,7 +163,9 @@ The DELETED marker is commonly called a **tombstone**.
 \end{tikzpicture}
 ~~~
 
-Insertion may reuse a tombstone, but must continue searching for an existing copy of the key before doing so. Otherwise an update might create a duplicate entry.
+A deleted position is available for a future insertion, but we cannot immediately put a key there. Suppose slot 0 is marked DELETED and slot 1 still contains key 14. If we want to change the value of key 14, the search begins at slot 4, then reaches the deleted position at slot 0. If we stop here and insert a new entry, key 14 will appear twice.
+
+Instead, remember the first deleted position and continue the search. If we find the key, update its existing entry. If we reach an EMPTY position without finding the key, we know it is absent and can reuse the remembered deleted position.
 
 ~~~pseudocode
 FUNCTION LOCATE(key)
@@ -167,6 +185,10 @@ FUNCTION LOCATE(key)
 
 GET uses LOCATE and returns the value only when FOUND. PUT updates a found entry, or inserts into the returned available position after any necessary rebuild. REMOVE marks a found entry DELETED and reduces the live entry count. In our implementation we maintain spare EMPTY positions, so a lookup always has somewhere to stop; the loop bound is a defensive limit.
 
+The result from LOCATE has two parts. The first tells us whether the key was found. The second gives the position of the matching entry, or the position we could use to insert a new entry. GET ignores the position when the key is absent. PUT may use it after checking whether the table needs to grow.
+
+The upper limit of capacity checks ensures that the search cannot go around the array forever. Our implementation keeps unused positions available, so a full circuit is not normally needed.
+
 ## E. Load factor
 
 Let $n$ be the number of live entries and $m$ the number of buckets or slots. The **load factor** is
@@ -175,7 +197,11 @@ $$
 \alpha=\frac{n}{m}.
 $$
 
-In separate chaining, the average number of entries per bucket is exactly $n/m$. If the keys are spread roughly uniformly, a typical lookup examines a small number of entries. With a suitable random-hashing model the expected work is $O(1+\alpha)$ for fixed-size keys. This is not a guarantee for every particular input.
+In separate chaining, the average number of entries per bucket is exactly $n/m$.
+
+For instance, with 12 entries and 8 buckets, the average is $12/8=1.5$ entries per bucket. This does not mean every bucket has one and a half entries. It means the lengths of all eight buckets add up to 12.
+
+The distribution matters. One arrangement might have bucket lengths $2,1,2,1,2,1,2,1$. Another might have lengths $12,0,0,0,0,0,0,0$. The average is the same in both arrangements, but looking up a key in the long bucket of the second arrangement takes much more work. This is why we need a separate assumption about how keys spread across buckets. If the keys are spread roughly uniformly, a typical lookup examines a small number of entries. With a suitable random-hashing model the expected work is $O(1+\alpha)$ for fixed-size keys. This is not a guarantee for every particular input.
 
 Chaining can have $\alpha>1$ because a bucket can store several entries. Linear probing cannot have more live entries than slots, and performance deteriorates as slots fill. It also needs to account for tombstones.
 
@@ -221,13 +247,21 @@ For our chaining implementation, double the capacity when a new entry would take
 
 A rebuild removes all tombstones. We do not shrink either teaching table after deletion. Consequently, capacity depends on the largest size previously reached, not just the current number of keys.
 
+There are two counts in linear probing: the number of keys actually present and the number of positions that have been used since the last rebuild. Deleting a key reduces the first count but leaves the second unchanged.
+
+For example, with capacity 8, two live entries and two deleted positions, the live load is 2/8, but 4/8 of the positions are used. A missing-key search may have to pass both deleted positions. Rebuilding moves only the live entries into a fresh array, so the deleted positions disappear.
+
 ### Why growing by a factor matters
 
 If we double a table from capacity 4 to 8, 16 and so on, the total number of slots allocated across those growth steps is bounded by a geometric series. In terms of the final capacity $M$,
 
 $$
 4+8+\cdots+M < 2M.
-$$
+$
+
+For example, when the final capacity is 32, the capacities are 4, 8, 16 and 32. Their sum is 60, less than twice 32. The same argument works for larger capacities because each previous capacity is half the next one.
+
+Dividing the whole sum by $M$ gives $1+\frac12+\frac14+\cdots$, which is less than 2. Multiplying by $M$ gives the bound above.
 
 Under good hashing, reinserting the live entries takes expected linear work in the capacity at each rebuild. Across a growing sequence of insertions the expected total rebuilding work is linear in the final number of entries. The cost spread over the sequence is expected amortised constant time per insertion. This does not mean that an individual insertion that triggers rebuilding takes constant time.
 
@@ -241,13 +275,13 @@ The following bounds assume constant-time hashing and equality for fixed-size ke
 | --- | --- | --- |
 | Lookup or membership | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
 | Update existing key | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
-| Insert new key | Expected amortised $O(1)$ | A rebuild can be expensive |
+| Insert new key | Expected amortised $O(1)$ | $O(m+n)$ chaining; $O(m+n^2)$ probing if a rebuild is needed |
 | Remove key | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
 | Read size | $O(1)$ | $O(1)$ |
 | Iterate all entries | $O(m+n)$ | $O(m+n)$ |
 
 Chaining needs $\Theta(m+n)$ storage; probing needs $\Theta(m)$ storage. With capacity proportional to the number of entries, both are linear in $n$. Because our examples do not shrink, a formerly large table may retain much more storage than its current entry count.
 
-A chaining rebuild can append existing distinct entries directly to fresh buckets in $O(m+n)$ time. Linear probing must find free slots for every live entry; with pathological collisions, a rebuild may take quadratic work in the number of entries. Expected amortised constant time depends on the hashing model and resize policy, not on the use of the word hash alone.
+A chaining rebuild can append existing distinct entries directly to fresh buckets in $O(m+n)$ time. Linear probing must find free slots for every live entry; when many keys map to the same positions, a rebuild may take quadratic work in the number of entries. Expected amortised constant time depends on the hashing model and resize policy, not on the use of the word hash alone.
 
 The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements these two strategies and introduces their practical library equivalents.

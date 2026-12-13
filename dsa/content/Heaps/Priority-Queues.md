@@ -16,13 +16,15 @@ Imagine three jobs waiting to run on a computer. A backup arrives first, a file 
 
 An ordinary queue follows **first in, first out (FIFO)**. A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
 
+Think of the ordinary queue as a line at a checkout. A person joins the back of the line and waits for everyone ahead. A priority queue uses a different rule: a more urgent item can move ahead of earlier arrivals. For our three jobs, an ordinary queue selects Backup first, whereas the max-priority queue selects User request first. The first job does not need to have the largest number merely because it arrived first.
+
 ::: definition Priority queue
 A priority queue is an abstract data type that stores items with priorities and supports inserting an item, inspecting the highest-priority item, and removing that item.
 
 A max-priority queue selects the largest key; a min-priority queue selects the smallest key.
 :::
 
-An abstract data type describes what operations are available, not how they are implemented. A binary heap is one way to implement a priority queue. A sorted array or a balanced search tree could also be used.
+A priority queue describes the operations we want. A heap describes how we arrange the values to carry out those operations. We could also keep the values in a sorted array, but as we saw in the construction lesson, inserting a new value could require shifting many existing ones. A heap gives us a way to keep the highest-priority value accessible while repairing only a small part of the arrangement after a change.
 
 ~~~heap
 {"values":[9,2,5],"highlight":[0],"caption":"The heap stores the three priorities, with the most urgent job at the root."}
@@ -58,6 +60,8 @@ There are two conditions to preserve after every operation: the tree must remain
 
 For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it does not change the heap.
 
+In the example above, reading the top returns 10. If we read the top again without making any changes, it returns 10 again. This operation is different from removing the top value, which changes what the next call returns.
+
 ## C. Inserting an item: sift up
 
 If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
@@ -90,6 +94,8 @@ Append the new value. While it has a parent and is larger than that parent, swap
 
 Only the path from the inserted node to the root can require repair. Other subtrees have not changed.
 
+At every swap the inserted value is larger than its old parent. Moving the larger value upward preserves its relationship with the other child of that parent: the other child was no larger than the old parent, so it cannot be larger than the new one. The old parent also remains at least as large as the nodes below its new position, because they were below it before the insertion. The only possible remaining problem is with the new value's next parent. That is why we do not need to check unrelated parts of the tree.
+
 ## D. Removing the highest-priority item: sift down
 
 Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root's position and delete its old position. This preserves completeness.
@@ -114,13 +120,123 @@ The larger child is 10. Moving 8 up instead would leave the root smaller than it
 
 This is the same sift-down operation used in bottom-up heap construction. If the heap contained just one item, deleting it makes the queue empty; no sift is needed.
 
-## E. Implementing a priority queue from scratch
+The two operations repair the tree in opposite directions. Inserting a value starts at the bottom, where the only possible problem is with a parent above it. Removing the top moves a value into the root, where the possible problem is with a child below it. Both operations follow one path. Neither needs to sort the whole array.
 
-We will implement a max-priority queue of integer keys. For a queue of records, the same operations compare the records' priority keys rather than their entire contents.
+## E. Putting the operations together
 
-The public operations are push, top, pop and empty. Here pop returns the removed value. Calling top or pop on an empty queue is an error.
+We now know how to read, insert and remove the largest value. To build a priority queue, keep an array A that obeys the max-heap rule. The operations below describe what the queue does. The language-specific code comes after the application example.
+
+| Operation | Meaning |
+| --- | --- |
+| EMPTY() | Return true if no values are stored |
+| TOP() | Return the highest-priority value without removing it |
+| PUSH(value) | Add a value, then restore the heap rule |
+| POP() | Remove and return the highest-priority value |
+
+TOP and POP require a nonempty queue. If the queue is empty, there is no value at position 0, so the implementation reports an error instead of reading an invalid position.
+
+~~~pseudocode
+FUNCTION TOP()
+    IF LENGTH(A) = 0
+        REPORT EMPTY QUEUE ERROR
+    RETURN A[0]
+
+PROCEDURE PUSH(value)
+    APPEND value TO A
+    i ← LENGTH(A) - 1
+    WHILE i > 0
+        parent ← FLOOR((i - 1) / 2)
+        IF A[parent] ≥ A[i]
+            STOP
+        SWAP A[parent], A[i]
+        i ← parent
+
+FUNCTION POP()
+    result ← TOP()
+    A[0] ← LAST(A)
+    REMOVE_LAST(A)
+    IF LENGTH(A) > 0
+        SIFT_DOWN(A, 0)
+    RETURN result
+~~~
+
+In PUSH, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In POP, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.
+
+### How much work does a priority queue perform?
+
+A complete binary tree containing $n$ elements has height $\lfloor\log_2 n\rfloor$ for $n\geq 1$. A sift moves at most one level per iteration.
+
+| Operation | Worst-case time (heap work) |
+| --- | --- |
+| Read the top value | $O(1)$ |
+| Insert | $O(\log n)$ |
+| Remove root | $O(\log n)$ |
+| Build from existing values (bottom-up) | $O(n)$ |
+| Find a particular value | $O(n)$ |
+
+An array that grows may occasionally need to copy all its values into a larger allocation. The insertion bound describes the work of moving through the heap plus the cost of appending spread over many insertions (amortised cost). The heap uses $O(n)$ storage and iterative operations require $O(1)$ auxiliary space. If all initial priorities are already available, bottom-up construction is preferable to inserting them one by one.
+
+## F. Standard library priority queues
+
+In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
+
+| Operation | C++ std::priority_queue | Python heapq |
+| --- | --- | --- |
+| Default ordering | Max-heap | Min-heap |
+| Insert | push(x) | heappush(h, x) |
+| Inspect | top() | h[0] |
+| Remove root | pop() (returns no value) | heappop(h) (returns value) |
+| Test empty | empty() | not h |
+| Build from existing values | Range constructor | heapify(h) |
+
+C++ requires reading top before calling pop if we need the removed value. Python's heapq works directly on a list; do not use ordinary append or remove on a nonempty heap unless you restore the heap property.
+
+The difference between the two default orderings matters. A min-heap can be used for maximum priorities by storing the negative of each priority. If $a>b$, then $-a<-b$, so the smallest negative number represents the largest original number. Convert back by negating again when reading it. Newer Python versions also have explicit max-heap operations.
+
+## G. Application: scheduling named jobs
+
+So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.
+
+If two jobs have equal priority, the job with the smaller arrival number should be processed first. A tuple is a group of values stored together. Compare the priority first. If the priorities are equal, compare the arrival numbers so that the earlier job wins. Comparing a group of values from first to last is called lexicographic comparison.
+
+::: example Scheduling with ties
+Four jobs arrive in the following order.
+
+| Job | Priority | Arrival number |
+| --- | --- | --- |
+| Backup | 2 | 0 |
+| Download | 5 | 1 |
+| User request | 9 | 2 |
+| Print report | 5 | 3 |
+
+**Solution**
+
+The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first.
+
+We can express the rule without choosing a language: the job with the larger priority wins; if priorities are equal, the job with the smaller arrival number wins. The implementations below translate this ordering into their library's comparison rule.
+:::
+
+The arrival number is unique, so the name never needs to break a tie. The priority queue selects the next waiting job; it does not by itself decide whether to interrupt a job already running.
+
+~~~context
+{
+  "title": "Simulating an airport",
+  "image": "kci-tower",
+  "caption": "Air traffic control tower at Kansas City International Airport, photographed in July 2008.",
+  "paragraphs": [
+    "Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.",
+    "A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower."
+  ]
+}
+~~~
+
+## H. Implementations in C++ and Python
+
+The following code implements the same ideas from Sections B to G. Read the section for the language you use; there is no need to read both to understand the data structure.
 
 ### C++ implementation
+
+**From scratch.** The parent index is calculated with integer division. The condition that the left child exists is equivalent to i being less than half the array length, rounded down. Check whether the right child exists before reading it.
 
 ~~~cpp
 #include <cassert>
@@ -185,9 +301,55 @@ int main() {
 }
 ~~~
 
-The division in the parent formula is integer division. The condition that the left child exists is equivalent to i < a.size() / 2. The code never reads a child outside the array.
+**Standard library.** The default priority_queue selects the largest value. To select the smallest, specify greater as the comparison function.
+
+~~~cpp
+#include <cassert>
+#include <functional>
+#include <queue>
+#include <vector>
+
+int main() {
+    std::priority_queue<int> max_q;
+    for (int p : {2, 5, 9}) max_q.push(p);
+    assert(max_q.top() == 9);
+    max_q.pop();
+
+    std::priority_queue<int, std::vector<int>, std::greater<int>> min_q;
+    for (int p : {2, 5, 9}) min_q.push(p);
+    assert(min_q.top() == 2);
+}
+~~~
+
+**Named jobs.** Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.
+
+~~~cpp
+#include <cassert>
+#include <queue>
+#include <string>
+#include <tuple>
+
+int main() {
+    using Job = std::tuple<int, int, std::string>;
+    std::priority_queue<Job> jobs;
+    int arrival = 0;
+
+    jobs.emplace(2, -arrival++, "Backup");
+    jobs.emplace(5, -arrival++, "Download");
+    jobs.emplace(9, -arrival++, "User request");
+    jobs.emplace(5, -arrival++, "Print report");
+
+    for (const std::string name :
+         {"User request", "Download", "Print report", "Backup"}) {
+        assert(std::get<2>(jobs.top()) == name);
+        jobs.pop();
+    }
+}
+~~~
 
 ### Python implementation
+
+**From scratch.** The double slash operator performs floor division for the indices.
 
 ~~~python
 class MaxPriorityQueue:
@@ -240,58 +402,7 @@ assert [q.pop() for _ in range(8)] == [12, 10, 8, 5, 4, 3, 2, 1]
 assert q.empty()
 ~~~
 
-### How much work does a priority queue perform?
-
-A complete binary tree containing $n$ elements has height $\lfloor\log_2 n\rfloor$ for $n\geq 1$. A sift moves at most one level per iteration.
-
-| Operation | Worst-case time (heap work) |
-| --- | --- |
-| Inspect root | $O(1)$ |
-| Insert | $O(\log n)$ |
-| Remove root | $O(\log n)$ |
-| Build from existing values (bottom-up) | $O(n)$ |
-| Search for an arbitrary value | $O(n)$ |
-
-Appending to a dynamic array may occasionally require copying its elements; the insertion bound refers to heap work and the amortised append cost. The heap uses $O(n)$ storage and iterative operations require $O(1)$ auxiliary space. If all initial priorities are already available, bottom-up construction is preferable to inserting them one by one.
-
-## F. Standard library priority queues
-
-In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
-
-| Operation | C++ std::priority_queue | Python heapq |
-| --- | --- | --- |
-| Default ordering | Max-heap | Min-heap |
-| Insert | push(x) | heappush(h, x) |
-| Inspect | top() | h[0] |
-| Remove root | pop() (returns no value) | heappop(h) (returns value) |
-| Test empty | empty() | not h |
-| Build from existing values | Range constructor | heapify(h) |
-
-C++ requires reading top before calling pop if we need the removed value. Python's heapq works directly on a list; do not use ordinary append or remove on a nonempty heap unless you restore the heap property.
-
-### C++ standard library
-
-~~~cpp
-#include <cassert>
-#include <functional>
-#include <queue>
-#include <vector>
-
-int main() {
-    std::priority_queue<int> max_q;
-    for (int p : {2, 5, 9}) max_q.push(p);
-    assert(max_q.top() == 9);
-    max_q.pop();
-
-    std::priority_queue<int, std::vector<int>, std::greater<int>> min_q;
-    for (int p : {2, 5, 9}) min_q.push(p);
-    assert(min_q.top() == 2);
-}
-~~~
-
-The second declaration specifies the stored type, underlying container, and comparison function. std::greater gives a min-priority queue.
-
-### Python standard library
+**Standard library.** heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide heapify_max, heappush_max and heappop_max.
 
 ~~~python
 import heapq
@@ -308,54 +419,7 @@ for p in [2, 5, 9]:
 assert -heapq.heappop(max_q) == 9
 ~~~
 
-Why negate the priorities? If $a>b$, then $-a<-b$. The smallest stored negative key corresponds to the largest original key. Python 3.14 and later also provide heapify_max, heappush_max and heappop_max. Negation works with older Python versions and is useful for coding platforms.
-
-## G. Application: scheduling named jobs
-
-So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.
-
-If two jobs have equal priority, the job with the smaller arrival number should be processed first. The standard libraries compare tuples lexicographically, meaning that they compare the first component, then the second if the first is equal.
-
-::: example Scheduling with ties
-Four jobs arrive in the following order.
-
-| Job | Priority | Arrival number |
-| --- | --- | --- |
-| Backup | 2 | 0 |
-| Download | 5 | 1 |
-| User request | 9 | 2 |
-| Print report | 5 | 3 |
-
-**Solution**
-
-The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first.
-
-For C++'s max-heap, store (priority, -arrival, name). For Python's min-heap, store (-priority, arrival, name). This makes the earlier arrival win a tie in both languages.
-:::
-
-~~~cpp
-#include <cassert>
-#include <queue>
-#include <string>
-#include <tuple>
-
-int main() {
-    using Job = std::tuple<int, int, std::string>;
-    std::priority_queue<Job> jobs;
-    int arrival = 0;
-
-    jobs.emplace(2, -arrival++, "Backup");
-    jobs.emplace(5, -arrival++, "Download");
-    jobs.emplace(9, -arrival++, "User request");
-    jobs.emplace(5, -arrival++, "Print report");
-
-    for (const std::string name :
-         {"User request", "Download", "Print report", "Backup"}) {
-        assert(std::get<2>(jobs.top()) == name);
-        jobs.pop();
-    }
-}
-~~~
+**Named jobs.** Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.
 
 ~~~python
 import heapq
@@ -375,21 +439,9 @@ while jobs:
 assert order == ["User request", "Download", "Print report", "Backup"]
 ~~~
 
-The arrival number is unique, so the name never needs to break a tie. The priority queue selects the next waiting job; it does not by itself decide whether to interrupt a job already running.
+The arrival number is unique in both implementations, so the job name is never needed to break a tie. These examples choose the next waiting job; deciding whether to interrupt a job that is already running is a separate scheduling decision.
 
-~~~context
-{
-  "title": "Simulating an airport",
-  "image": "kci-tower",
-  "caption": "Air traffic control tower at Kansas City International Airport, photographed in July 2008.",
-  "paragraphs": [
-    "Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.",
-    "A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower."
-  ]
-}
-~~~
-
-## H. Three introductory LeetCode problems
+## I. Three introductory LeetCode problems
 
 These are three Easy problems in which a heap is a natural fit. Try each problem before opening its worked solution. The examples below are original, small inputs; follow the links for the official statements and constraints.
 
@@ -415,6 +467,21 @@ Take stones of weights 9, 6, 4 and 3.
 | 3, 1 | 2 | 2 |
 
 The answer is 2. Each round reduces the number of stones by at least one, so at most $n-1$ rounds occur. At every step the heap represents exactly the stones still present, so the two removed weights are the required ones.
+
+~~~pseudocode
+FUNCTION last_stone_weight(stones)
+    q ← MAX_HEAP(stones)
+    WHILE q.SIZE() > 1
+        a ← q.POP()
+        b ← q.POP()
+        IF a ≠ b
+            q.PUSH(a - b)
+    IF q.EMPTY()
+        RETURN 0
+    RETURN q.TOP()
+~~~
+
+The first removal must happen before we read the second stone. Otherwise we would read the same maximum twice. Each round removes two stones and adds back at most one, so it always makes progress.
 
 ~~~cpp
 #include <queue>
@@ -476,6 +543,20 @@ For piles 16, 9 and 4 with $k=3$:
 
 The total is 9. Maintain a running sum: when a pile changes from $x$ to $y$, the total changes by $y-x$. The heap always contains exactly the current piles, so its root is the required maximum.
 
+~~~pseudocode
+FUNCTION pick_gifts(gifts, k)
+    q ← MAX_HEAP(gifts)
+    total ← SUM(gifts)
+    REPEAT k TIMES
+        x ← q.POP()
+        y ← FLOOR(SQUARE_ROOT(x))
+        total ← total - x + y
+        q.PUSH(y)
+    RETURN total
+~~~
+
+For example, replacing 16 with 4 decreases the total by 12. There is no need to add every pile again after each change. Unlike the stone problem, one pile is always put back, so the number of piles stays the same.
+
 ~~~cpp
 #include <cmath>
 #include <numeric>
@@ -531,7 +612,7 @@ The running total may exceed the range of a C++ int, so use long long. Python's 
 Maintain a collection of scores arriving over time. After each new score, report the $k$th largest score among all those seen so far, counting duplicates.
 
 ::: solution Show worked solution — Kth Largest Element in a Stream
-**Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. This is why we use a min-heap even though the problem asks for a large value.
+**Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first k scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
 
 Let $k=3$ and start with scores 2, 5 and 8.
 
@@ -554,6 +635,19 @@ Insert 4. Temporarily there are four scores, so remove the smallest, 2.
 Why can discarded scores be forgotten? Once at least $k$ scores are greater than or equal to a discarded score, future insertions cannot make that discarded score necessary to determine the $k$th largest value. Duplicates are retained separately when needed.
 
 During construction, fewer than $k$ scores may exist. Keep all of them until the heap fills. The problem guarantees that there are enough scores when an add result is requested.
+
+~~~pseudocode
+PROCEDURE INSERT_SCORE(value)
+    q.PUSH(value)
+    IF q.SIZE() > k
+        q.POP()  // Remove smallest of the kept values
+
+FUNCTION ADD(value)
+    INSERT_SCORE(value)
+    RETURN q.TOP()
+~~~
+
+Start with an empty min-heap and call INSERT_SCORE for every initial score. Once it contains k scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
 
 ~~~cpp
 #include <functional>
