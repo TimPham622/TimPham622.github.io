@@ -65,7 +65,7 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     await mkdir(path.join(source, 'Heaps'), { recursive: true });
     await writeFile(path.join(source, 'index.md'), '---\ntitle: DSA Guide\n---\n');
     await writeFile(path.join(source, 'Heaps/index.md'), '---\ntitle: Heaps\ngroup: Data structures\n---\n');
-    await writeFile(path.join(source, 'Heaps/Construction.md'), '---\ntitle: Construction\norder: 1\n---\n## A. Build\n\n$O(n)$\n');
+    await writeFile(path.join(source, 'Heaps/Construction.md'), '---\ntitle: Construction\norder: 1\n---\nA short introduction.\n\n## A. Build\n\n$O(n)$\n');
     await writeFile(path.join(source, 'Heaps/Insertion.md'), '---\ntitle: Insertion\norder: 2\n---\n## A. Insert\n');
     const generated = await buildGuide({ source, site });
     for (const route of generated) {
@@ -77,6 +77,12 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     const page = await readFile(path.join(site, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     const chapter = await readFile(path.join(site, 'DSA-Guide/Heaps/index.html'), 'utf8');
     assert.match(page, /id="a-build"/);
+    assert.match(page, /<details class="toc" open><summary>Contents /);
+    assert.match(page, /<nav aria-label="On this page"><ol><li><a href="#a-build">A. Build<\/a>/);
+    assert.ok(page.indexOf('A short introduction.') < page.indexOf('<details class="toc"'));
+    assert.ok(page.indexOf('<details class="toc"') < page.indexOf('<h2 id="a-build"'));
+    assert.equal((page.match(/A short introduction\./g) || []).length, 1);
+    assert.doesNotMatch(chapter, /<details class="toc"/);
     const header = page.match(/<header class="guide-header">[\s\S]*?<\/header>/)[0];
     assert.match(header, /class="guide-brand" href="\/DSA-Guide\/">DSA Guide/);
     assert.match(header, /href="\/DSA-Guide\/">Contents/);
@@ -333,21 +339,21 @@ test('page-wide code controls only toggle code, do not save preferences and rese
   assert.equal(solution.open, false);
 });
 
-test('long-form reading typography is scoped to prose and retains technical layout', async () => {
+test('Vector-inspired compact typography retains technical layout and full reading width', async () => {
   const css = await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8');
   const rule = css.match(/article > :is\(p,ul,ol,blockquote\),\s*article \.callout > \.inside > :is\(p,ul,ol,blockquote\),\s*article \.solution-body > :is\(p,ul,ol,blockquote\),\s*article \.context-box\s*\{([^}]+)\}/);
   assert.ok(rule, 'Shared prose rule must cover ordinary, worked and contextual prose only');
   for (const declaration of [
     'font-family:Georgia,"Times New Roman",serif',
-    'font-size:19px', 'font-weight:400', 'line-height:1.7',
+    'font-size:16px', 'font-weight:400', 'line-height:1.6',
     'letter-spacing:normal', 'color:#222222', 'max-width:none',
     'margin-inline:0'
   ]) {
     assert.ok(rule[1].includes(declaration + ';'), 'Missing reading style: ' + declaration);
   }
-  assert.match(css, /\.paper\{background:#fff;padding:24px 24px 50px;min-width:0\}/);
-  assert.match(css, /\.paper\{padding:22px 16px 40px\}/);
-  assert.match(css, /\.shell\{display:grid;grid-template-columns:220px minmax\(0,1fr\);width:100%;min-height:100vh\}/);
+  assert.match(css, /\.paper\{background:#fff;padding:16px 24px 32px;min-width:0\}/);
+  assert.match(css, /\.paper\{padding:14px 16px 28px\}/);
+  assert.match(css, /\.shell\{display:grid;grid-template-columns:176px minmax\(0,1fr\);width:100%;min-height:100vh\}/);
   assert.match(css, /article\{width:100%;min-width:0;max-width:none;margin:0\}/);
   assert.match(css, /\.shell\.sidebar-collapsed\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(css, /\.sidebar-collapsed \.paper\{padding-left:32px\}/);
@@ -355,10 +361,13 @@ test('long-form reading typography is scoped to prose and retains technical layo
   assert.match(css, /\.guide-header-inner\{width:100%;margin:0;/);
   assert.match(css, /@media\(max-width:740px\)\{\.shell\{display:block\}/);
   assert.doesNotMatch(css, /max-width:(?:70ch|900px|1100px|1440px)/);
-  assert.match(css, /\.sidebar\{[^}]*font:14px\/1\.55 Arial,sans-serif/);
+  assert.match(css, /\.sidebar\{[^}]*font:13px\/1\.5 Arial,sans-serif/);
   assert.match(css, /\.code-scroll\{display:flex;overflow:auto;font:14px\/1\.55 Consolas,"Courier New",monospace\}/);
-  assert.match(css, /table\{border-collapse:collapse;width:100%;margin:18px 0;font-size:17px\}/);
-  assert.match(css, /\.context-box \.context-thumb\{float:right/);
+  assert.match(css, /table\{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px\}/);
+  assert.match(css, /\.context-box \.context-thumb\{float:right;width:clamp\(180px,25%,280px\);margin:0 0 8px 16px/);
+  assert.match(css, /figure\.tikz-figure img\{display:block;width:auto;max-width:min\(100%,690px\);height:auto;margin:auto\}/);
+  assert.match(css, /\.toc\{display:block;width:fit-content;max-width:100%/);
+  assert.match(css, /h1\{font:normal 32px\/1\.2 Georgia,serif/);
   assert.match(css, /\.context-thumb figcaption\{font:13px\/1\.42 Arial,sans-serif/);
   assert.match(css, /\.section-heading\{border-bottom:1px solid #862633/);
 });

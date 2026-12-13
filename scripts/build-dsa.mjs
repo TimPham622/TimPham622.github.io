@@ -127,8 +127,13 @@ export function renderMarkdown(source) {
       },
     ],
   });
-  const html = md.parse(source);
-  return { html, headings, diagrams, photos };
+  // Split only at a top-level heading token, never inside a code fence or callout.
+  // Rendering the two parts in order preserves heading IDs and example numbering.
+  const tokens = md.lexer(source);
+  const firstSection = tokens.findIndex(token => token.type === 'heading' && (token.depth === 2 || token.depth === 3));
+  const leadHtml = firstSection > 0 ? md.parser(tokens.slice(0, firstSection)) : '';
+  const sectionHtml = md.parser(firstSection > 0 ? tokens.slice(firstSection) : tokens);
+  return { html: leadHtml + sectionHtml, leadHtml, sectionHtml, headings, diagrams, photos };
 }
 
 function parsePage(content, key, sourcePath) {
@@ -219,8 +224,8 @@ function toc(headings) {
     else groups.at(-1).children.push(heading);
   }
   const link = h => '<a href="#' + h.id + '">' + escape(h.text) + '</a>';
-  return '<nav class="toc" aria-label="On this page"><strong>Contents</strong><ol>' +
-    groups.map(h => '<li>' + link(h) + (h.children.length ? '<ol>' + h.children.map(c => '<li>' + link(c) + '</li>').join('') + '</ol>' : '') + '</li>').join('') + '</ol></nav>';
+  return '<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol>' +
+    groups.map(h => '<li>' + link(h) + (h.children.length ? '<ol>' + h.children.map(c => '<li>' + link(c) + '</li>').join('') + '</ol>' : '') + '</li>').join('') + '</ol></nav></details>';
 }
 function directory(page, pages) {
   const children = childrenOf(pages, page.key);
@@ -270,11 +275,11 @@ function htmlPage(page, pages) {
     '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader + '<div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
-    toc(page.headings) + (page.html.includes('<details class="code-block"') ?
+    (page.html.includes('<details class="code-block"') ?
       '<div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span>' +
       '<button type="button" data-code-action="expand">Expand all</button>' +
       '<button type="button" data-code-action="collapse">Collapse all</button></div>' : '') +
-    page.html + directory(page, pages) + pager(page, pages) +
+    page.leadHtml + toc(page.headings) + page.sectionHtml + directory(page, pages) + pager(page, pages) +
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
 }
 
