@@ -340,15 +340,21 @@ test('long-form reading typography is scoped to prose and retains technical layo
   for (const declaration of [
     'font-family:Georgia,"Times New Roman",serif',
     'font-size:19px', 'font-weight:400', 'line-height:1.7',
-    'letter-spacing:normal', 'color:#222222', 'max-width:70ch',
-    'margin-inline:auto'
+    'letter-spacing:normal', 'color:#222222', 'max-width:none',
+    'margin-inline:0'
   ]) {
     assert.ok(rule[1].includes(declaration + ';'), 'Missing reading style: ' + declaration);
   }
   assert.match(css, /\.paper\{background:#fff;padding:24px 24px 50px;min-width:0\}/);
   assert.match(css, /\.paper\{padding:22px 16px 40px\}/);
-  assert.match(css, /article\{max-width:900px;margin:0 auto\}/);
-  assert.match(css, /\.sidebar-collapsed article\{max-width:1100px\}/);
+  assert.match(css, /\.shell\{display:grid;grid-template-columns:220px minmax\(0,1fr\);width:100%;min-height:100vh\}/);
+  assert.match(css, /article\{width:100%;min-width:0;max-width:none;margin:0\}/);
+  assert.match(css, /\.shell\.sidebar-collapsed\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /\.sidebar-collapsed \.paper\{padding-left:32px\}/);
+  assert.match(css, /\.sidebar-collapsed \.paper\{padding-left:30px\}/);
+  assert.match(css, /\.guide-header-inner\{width:100%;margin:0;/);
+  assert.match(css, /@media\(max-width:740px\)\{\.shell\{display:block\}/);
+  assert.doesNotMatch(css, /max-width:(?:70ch|900px|1100px|1440px)/);
   assert.match(css, /\.sidebar\{[^}]*font:14px\/1\.55 Arial,sans-serif/);
   assert.match(css, /\.code-scroll\{display:flex;overflow:auto;font:14px\/1\.55 Consolas,"Courier New",monospace\}/);
   assert.match(css, /table\{border-collapse:collapse;width:100%;margin:18px 0;font-size:17px\}/);
