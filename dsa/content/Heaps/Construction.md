@@ -300,7 +300,7 @@ A complete tree of height $h$ has between $2^h$ and $2^{h+1}-1$ nodes, where hei
 
 $$
 h=\lfloor\log_2 n\rfloor\qquad(n\geq 1).
-$
+$$
 
 To derive this formula, count the nodes level by level. Level 0 has one node, level 1 has at most two, and level 2 has at most four. A full tree through level $h-1$ has $1+2+\cdots+2^{h-1}=2^h-1$ nodes. To reach level $h$, we need at least one more node. A full tree through level $h$ has $2^{h+1}-1$ nodes. Thus $2^h\leq n<2^{h+1}$. Taking logarithms gives $h\leq\log_2 n<h+1$, which is exactly the floor formula.
 

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
@@ -112,6 +113,14 @@ test('builds the actual guide including foundational analysis and all lesson dia
       const rendered = await readFile(path.join(temp, 'DSA-Guide', route.key, 'index.html'), 'utf8');
       assertSharedHeader(rendered, route.key);
       assert.ok(rendered.includes(guideHeader));
+      const disclosures = [...rendered.matchAll(/<details class="code-block" data-code-default="(open|closed)"( open)?><summary class="code-label">([^<]+)<\/summary>/g)];
+      assert.equal(disclosures.length, (rendered.match(/class="code-scroll"/g) || []).length);
+      assert.equal(rendered.includes('class="code-controls"'), disclosures.length > 0);
+      for (const [, state, openAttr, label] of disclosures) {
+        const expected = label === 'Pseudocode' || label === 'Output';
+        assert.equal(state, expected ? 'open' : 'closed');
+        assert.equal(Boolean(openAttr), expected);
+      }
     }
     const overview = await readFile(path.join(temp, 'DSA-Guide/Algorithm-Analysis/index.html'), 'utf8');
     const time = await readFile(path.join(temp, 'DSA-Guide/Algorithm-Analysis/Time-Complexity/index.html'), 'utf8');
@@ -140,7 +149,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(hashPages[0], /rel="next" href="\/DSA-Guide\/Hash-Tables\/Understanding-Hash-Tables\/"/);
     assert.match(hashPages[4], /rel="next" href="\/DSA-Guide\/Heaps\/"/);
     assert.match(hashPages[1], /A simple API/);
-    assert.match(hashPages[1], /<div class="code-label">Pseudocode/);
+    assert.match(hashPages[1], /<summary class="code-label">Pseudocode/);
     assert.match(hashPages[2], /tombstone/);
     for (const [article, filename, creator] of [
       [hashPages[1], 'copyright-card-catalogue.jpg', 'Michael Holley'],
@@ -263,4 +272,62 @@ test('hash table implementation snippets handle collisions, updates, deletion, n
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+test('every ordinary fenced code block is independently collapsible with mixed defaults', () => {
+  const source = ['~~~pseudocode', 'x ← 1', 'x ← x + 1', '~~~', '',
+    '~~~cpp', 'int x = 1;', '~~~', '', '~~~python', 'x = 1', '~~~', '',
+    '~~~text', '1', '~~~', '', '~~~javascript', 'const x = 1;', '~~~', '',
+    '~~~heap', '{"values":[2,1]}', '~~~', '',
+    '::: solution Show solution', '', '~~~pseudocode', 'RETURN 1', '~~~', '',
+    '~~~cpp', 'return 1;', '~~~', '', ':::'].join('\n');
+  const { html, diagrams } = renderMarkdown(source);
+  assert.match(html, /<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode<\/summary>/);
+  assert.match(html, /<details class="code-block" data-code-default="open" open><summary class="code-label">Output<\/summary>/);
+  for (const name of ['C++','Python','javascript']) {
+    assert.ok(html.includes('<details class="code-block" data-code-default="closed"><summary class="code-label">' + name + '</summary>'));
+  }
+  assert.equal((html.match(/<details class="code-block"/g) || []).length, 7);
+  assert.equal((html.match(/class="line-numbers"/g) || []).length, 7);
+  assert.match(html, /aria-hidden="true">1\n2<\/pre>/);
+  assert.match(html, /hljs-/);
+  assert.match(html, /<details class="worked-solution"><summary>Show solution<\/summary>/);
+  assert.equal(diagrams.size, 1);
+});
+
+test('page-wide code controls only toggle code, do not save preferences and reset on history restoration', async () => {
+  const script = await readFile(new URL('../dsa/navigation.js', import.meta.url), 'utf8');
+  const blocks = [{ open: true, dataset: { codeDefault: 'open' } },
+    { open: false, dataset: { codeDefault: 'closed' } },
+    { open: true, dataset: { codeDefault: 'open' } }];
+  const solution = { open: false };
+  const listeners = {};
+  const controls = {
+    hidden: true,
+    querySelector(selector) {
+      return { addEventListener(event, fn) { listeners[selector + ':' + event] = fn; } };
+    }
+  };
+  const article = {
+    querySelector(selector) { assert.equal(selector, '.code-controls'); return controls; },
+    querySelectorAll(selector) { assert.equal(selector, 'details.code-block'); return blocks; }
+  };
+  const document = {
+    querySelector(selector) { return selector === '.paper article' ? article : null; },
+    getElementById() { return null; }
+  };
+  const window = { addEventListener(event, fn) { listeners[event] = fn; } };
+  const localStorage = { getItem() { assert.fail('Code controls should not read storage'); },
+    setItem() { assert.fail('Code controls should not write storage'); } };
+  runInNewContext(script, { document, window, localStorage });
+  assert.equal(controls.hidden, false);
+  assert.deepEqual(blocks.map(b => b.open), [true, false, true]);
+  listeners['[data-code-action="expand"]:click']();
+  assert.ok(blocks.every(b => b.open));
+  assert.equal(solution.open, false);
+  listeners['[data-code-action="collapse"]:click']();
+  assert.ok(blocks.every(b => !b.open));
+  listeners.pageshow({ persisted: true });
+  assert.deepEqual(blocks.map(b => b.open), [true, false, true]);
+  assert.equal(solution.open, false);
 });

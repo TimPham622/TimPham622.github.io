@@ -188,7 +188,7 @@ Suppose the current value is $x$ and the target is $T$. The other value must be
 
 $$
 y=T-x.
-$
+$$
 
 This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the **complement**: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier.
 

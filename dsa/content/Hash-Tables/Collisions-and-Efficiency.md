@@ -257,7 +257,7 @@ If we double a table from capacity 4 to 8, 16 and so on, the total number of slo
 
 $$
 4+8+\cdots+M < 2M.
-$
+$$
 
 For example, when the final capacity is 32, the capacities are 4, 8, 16 and 32. Their sum is 60, less than twice 32. The same argument works for larger capacities because each previous capacity is half the next one.
 

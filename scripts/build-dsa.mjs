@@ -82,9 +82,11 @@ export function renderMarkdown(source) {
           ? hljs.highlight(text, { language: canonical, ignoreIllegals: true }).value : escape(text);
         const name = ({ cpp: 'C++', python: 'Python', pseudocode: 'Pseudocode', text: 'Output' })[canonical] || canonical;
         const lines = text.split('\n').map((_, i) => i + 1).join('\n');
-        return '<div class="code-block"><div class="code-label">' + escape(name) +
-          '</div><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">' + lines +
-          '</pre><pre><code>' + highlighted + '</code></pre></div></div>';
+        const defaultOpen = canonical === 'pseudocode' || canonical === 'text';
+        return '<details class="code-block" data-code-default="' + (defaultOpen ? 'open' : 'closed') + '"' + (defaultOpen ? ' open' : '') +
+          '><summary class="code-label">' + escape(name) +
+          '</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">' + lines +
+          '</pre><pre><code>' + highlighted + '</code></pre></div></details>';
       },
     },
     extensions: [
@@ -268,7 +270,11 @@ function htmlPage(page, pages) {
     '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader + '<div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
-    toc(page.headings) + page.html + directory(page, pages) + pager(page, pages) +
+    toc(page.headings) + (page.html.includes('<details class="code-block"') ?
+      '<div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span>' +
+      '<button type="button" data-code-action="expand">Expand all</button>' +
+      '<button type="button" data-code-action="collapse">Collapse all</button></div>' : '') +
+    page.html + directory(page, pages) + pager(page, pages) +
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
 }
 

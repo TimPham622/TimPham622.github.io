@@ -70,3 +70,7 @@ When planning a new chapter, actively seek relevant Commons photographs for natu
 ## Clarity audit for new and revised lessons
 
 Use ordinary wording before introducing technical terms. Explain the problem, derive a simple solution, trace its behaviour on a small input, show why a faster method is needed, and introduce the faster method in pseudocode before language-specific code. Define mathematical symbols before using them; show intermediate steps, conditions, and boundary cases. A clear longer explanation is preferred to skipping reasoning. Check that diagrams, example tables, pseudocode and implementations agree. Keep the existing URLs and contextual Commons photographs; no fixed image quota or new exercises. The detailed permanent requirements are in AGENTS.md.
+
+## Collapsible code blocks (all lessons)
+
+The shared Markdown renderer automatically wraps ordinary fenced code and output in native details/summary elements. Pseudocode and output start open; C++, Python and other programming-language blocks start closed. Readers can toggle each block using its label, or use the page-wide Expand all / Collapse all controls. The controls affect code inside worked solutions as well, but never reveal a closed worked solution or change the sidebar. No code visibility preference is stored, and a history-restored page returns to its original defaults. Syntax highlighting, line numbers and horizontal scrolling remain unchanged. Pages without code have no code toolbar. No manual markup or lesson changes are required for new chapters.

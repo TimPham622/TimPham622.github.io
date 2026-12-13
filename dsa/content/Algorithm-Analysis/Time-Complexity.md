@@ -237,12 +237,12 @@ The leading term is quadratic, so the number of comparisons is $\Theta(n^2)$. Th
 
 Notice that the inner loop becomes shorter each time the outer loop moves forward. To see why the arithmetic series formula applies, write the counts forwards and backwards:
 
-$
+$$
 \begin{aligned}
 S&=1+2+\cdots+(n-1),\\
 S&=(n-1)+(n-2)+\cdots+1.
 \end{aligned}
-$
+$$
 
 Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, and dividing by two gives the formula above.
 
@@ -548,9 +548,9 @@ Every term is at most $\log_2 n$, giving $O(n\log n)$.
 
 For a lower bound, consider only the last half of the terms. Their indices are at least $n/2$, so each of those terms is at least $\log_2(n/2)-1=\log_2 n-2$. To make the lower bound explicit, take $n\geq16$. Then $\log_2 n\geq4$, so $\log_2 n-2\geq\frac12\log_2 n$. At least $n/2$ indices are at least $n/2$. Their contribution alone is therefore at least
 
-$
+$$
 \frac n2\cdot\frac12\log_2 n=\frac14n\log_2 n.
-$
+$$
 
 This is a fixed positive multiple of $n\log_2 n$, giving $\Omega(n\log n)$.
 
