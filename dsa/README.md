@@ -74,3 +74,9 @@ Use ordinary wording before introducing technical terms. Explain the problem, de
 ## Collapsible code blocks (all lessons)
 
 The shared Markdown renderer automatically wraps ordinary fenced code and output in native details/summary elements. Pseudocode and output start open; C++, Python and other programming-language blocks start closed. Readers can toggle each block using its label, or use the page-wide Expand all / Collapse all controls. The controls affect code inside worked solutions as well, but never reveal a closed worked solution or change the sidebar. No code visibility preference is stored, and a history-restored page returns to its original defaults. Syntax highlighting, line numbers and horizontal scrolling remain unchanged. Pages without code have no code toolbar. No manual markup or lesson changes are required for new chapters.
+
+## Long-form reading typography
+
+The shared stylesheet applies Georgia, "Times New Roman", serif at 19px, font weight 400, line height 1.7, normal letter spacing and #222222 to lesson prose, including lists, worked explanations and contextual commentary. Paragraphs, lists and blockquotes have a centred maximum width of 70ch. Contextual boxes follow the reading width and retain the floating photograph, caption and attribution styles. The reading surface stays white; instructional callout colours, headings and burgundy accents are unchanged. Desktop reading-area padding is 24px and reduces on smaller screens.
+
+The width limit applies to prose, not the entire article. Code blocks, diagrams, tables and display mathematics retain their existing width and styling, as do navigation and headings. No changes are required to existing or future Markdown lessons.

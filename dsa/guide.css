@@ -9,7 +9,7 @@ a{color:#0645ad;text-decoration:underline;text-underline-offset:2px}a:visited{co
 .sidebar h2{font:bold 12px Arial,sans-serif;text-transform:uppercase;color:#555;border-bottom:1px solid #b8b8b8;padding-bottom:5px;margin:26px 0 8px}
 .sidebar ul{list-style:none;margin:0;padding:0}.sidebar li{margin:7px 0}.sidebar ul ul{padding-left:13px;border-left:1px solid #ccc;margin:7px 0}
 .sidebar a[aria-current="page"]{font-weight:bold;color:#862633;background:#eadddf;display:block;padding:3px 5px}
-.paper{background:#fff;padding:24px clamp(20px,4vw,66px) 50px;min-width:0}
+.paper{background:#fff;padding:24px 24px 50px;min-width:0}
 article{max-width:900px;margin:0 auto}
 .breadcrumbs,.pager,.source,.toc,.directory{font:14px/1.55 Arial,sans-serif}.breadcrumbs{margin-bottom:16px}
 h1{font:normal 38px/1.17 Georgia,serif;color:#272727;border-bottom:2px solid #862633;padding-bottom:12px;margin:0 0 22px}
@@ -97,3 +97,20 @@ img{max-width:100%;height:auto}
 .code-controls button{font:inherit;color:#444;background:#eaeaea;border:1px solid #b9b9b9;padding:5px 10px;cursor:pointer}
 .code-controls button:hover{background:#e2e2e2}
 @media print{.code-controls{display:none!important}}
+
+/* Long-form reading: narrow only prose, not the article or technical blocks.
+   The contextual box contains prose and its existing floating photograph. */
+article > :is(p,ul,ol,blockquote),
+article .callout > .inside > :is(p,ul,ol,blockquote),
+article .solution-body > :is(p,ul,ol,blockquote),
+article .context-box {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:19px;
+  font-weight:400;
+  line-height:1.7;
+  letter-spacing:normal;
+  color:#222222;
+  max-width:70ch;
+  margin-inline:auto;
+  overflow-wrap:break-word;
+}
