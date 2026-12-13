@@ -14,7 +14,7 @@ Imagine three jobs waiting to run on a computer. A backup arrives first, a file 
 | File download | 2 | 5 |
 | User request | 3 | 9 |
 
-An ordinary queue follows **first in, first out (FIFO)**. A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
+An ordinary [queue](/DSA-Guide/Stacks-and-Queues/) follows **first in, first out (FIFO)**. A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
 
 Think of the ordinary queue as a line at a checkout. A person joins the back of the line and waits for everyone ahead. A priority queue uses a different rule: a more urgent item can move ahead of earlier arrivals. For our three jobs, an ordinary queue selects Backup first, whereas the max-priority queue selects User request first. The first job does not need to have the largest number merely because it arrived first.
 
@@ -24,7 +24,7 @@ A priority queue is an abstract data type that stores items with priorities and 
 A max-priority queue selects the largest key; a min-priority queue selects the smallest key.
 :::
 
-A priority queue describes the operations we want. A heap describes how we arrange the values to carry out those operations. We could also keep the values in a sorted array, but as we saw in the construction lesson, inserting a new value could require shifting many existing ones. A heap gives us a way to keep the highest-priority value accessible while repairing only a small part of the arrangement after a change.
+As in the [ADT introduction](/DSA-Guide/Stacks-and-Queues/#a-abstract-data-types), a priority queue describes the operations and their behaviour. A heap is one possible implementation. We could also keep the values in a sorted array, but as we saw in the construction lesson, inserting a new value could require shifting many existing ones. A heap gives us a way to keep the highest-priority value accessible while repairing only a small part of the arrangement after a change.
 
 ~~~heap
 {"values":[9,2,5],"highlight":[0],"caption":"The heap stores the three priorities, with the most urgent job at the root."}

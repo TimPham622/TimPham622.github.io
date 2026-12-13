@@ -130,4 +130,4 @@ grid[0][1]=7
 assert grid[1][1]==0
 ~~~
 
-Arrays give us fast access when we know the position. In [Hash Tables](/DSA-Guide/Hash-Tables/), we will work towards fast access when we know a key instead.
+Arrays give us fast access when we know the position. Next, [Stacks, queues and abstract data types](/DSA-Guide/Stacks-and-Queues/) shows how choosing a restricted set of operations helps us organise work. Later, Hash Tables explains fast access by key.

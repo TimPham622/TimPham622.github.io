@@ -56,7 +56,7 @@ A map associates each distinct key with one value. Adding an already present key
 
 A **set** stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.
 
-A map and a set describe what a collection lets us do. They do not tell us how the collection is stored in memory. This distinction is useful: we can learn to use maps and sets before learning how to build them. The technical term for an interface described this way is an abstract data type. A hash table is one way to build a map or a set.
+Recall from [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/) that an abstract data type (ADT) describes the operations and their behaviour, rather than the storage. Maps and sets are ADTs too. Unlike stacks and queues, they select entries by key rather than arrival order. A hash table is one way to implement a map or a set.
 
 ### A simple API
 

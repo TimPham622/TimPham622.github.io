@@ -21,4 +21,4 @@ We use the word array for the common indexed-sequence idea. C++ vectors and Pyth
 | [Array patterns](/DSA-Guide/Arrays/Patterns/) | Two pointers, sliding windows and prefix sums |
 | [Two-dimensional arrays](/DSA-Guide/Arrays/Two-Dimensional/) | Rows, columns and nested collections |
 
-The [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/) explains the complexity notation. This chapter focuses on using arrays, not managing memory manually. [Hash Tables](/DSA-Guide/Hash-Tables/) and [Heaps](/DSA-Guide/Heaps/) build on these operations.
+The [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/) explains the complexity notation. This chapter focuses on using arrays, not managing memory manually. The next lesson, [Stacks, queues and abstract data types](/DSA-Guide/Stacks-and-Queues/), builds on these operations. Hash Tables and Heaps use indexed storage too.

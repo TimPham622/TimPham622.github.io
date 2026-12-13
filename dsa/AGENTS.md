@@ -49,3 +49,7 @@
 ## Arrays chapter scope
 
 - Arrays precede Hash Tables and Heaps. Teach the common indexed-sequence model using C++ vectors and Python lists with language-neutral pseudocode, concise library APIs, and practical worked examples. Briefly distinguish fixed and dynamic arrays, length and capacity, contiguous C++ element storage and CPython list references; do not require pointer arithmetic, manual allocation or implementation from scratch. Cover basic operations, two pointers, fixed-size sliding windows, prefix sums and rectangular/nested arrays. State conditions and edge cases. Keep language-specific code after the derivation and omit LeetCode exercises unless requested.
+
+## Stacks, queues and ADTs
+
+- Place the combined introductory lesson after Arrays and before Hash Tables. Explain ADTs as values, operations and behaviour distinct from implementation. Teach LIFO stacks, FIFO queues and deques using practical examples, pseudocode, TikZ and concise standard library APIs. Prefer C++ stack/queue/deque and Python list/deque; do not teach manual storage or circular-buffer implementation here. Explain empty-container behaviour, return-value differences and the cost of removing the first entry of a Python list. Link back to this introduction from maps, sets and priority queues. Include the three explicitly requested worked LeetCode problems with closed solutions; keep other examples original.

@@ -91,4 +91,8 @@ Choose a short, plain topic label, preferably one to four words (up to five when
 
 ## Arrays
 
-The Arrays chapter follows Algorithm Analysis and precedes Hash Tables. It uses the common indexed-sequence model for Python list and C++ vector, with brief memory theory, basic operations, two pointers, fixed-size sliding windows, prefix sums and two-dimensional arrays. It contains worked examples but no LeetCode tasks. Language-specific examples are grouped after the pseudocode in each lesson. The tests compile and execute the complete C++17 and Python examples.
+The Arrays chapter follows Algorithm Analysis and precedes Stacks and Queues. It uses the common indexed-sequence model for Python list and C++ vector, with brief memory theory, basic operations, two pointers, fixed-size sliding windows, prefix sums and two-dimensional arrays. It contains worked examples but no LeetCode tasks. Language-specific examples are grouped after the pseudocode in each lesson. The tests compile and execute the complete C++17 and Python examples.
+
+## Stacks, queues and ADTs
+
+The single lesson at /DSA-Guide/Stacks-and-Queues/ introduces the ADT/implementation distinction before maps, sets and priority queues. It covers stack and queue ordering, undo, bracket matching, print-job scheduling, deques, operation costs and concise C++17/Python library APIs. The three linked worked problems are Valid Parentheses, Baseball Game and Number of Recent Calls. The build tests execute the library examples and both language solutions.

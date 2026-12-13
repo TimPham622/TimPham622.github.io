@@ -140,7 +140,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional'];
     const arrayPages = await Promise.all(arrayRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Arrays', key, 'index.html'), 'utf8')));
     for (let i = 0; i < arrayPages.length; i++) {
-      const next = i + 1 < arrayPages.length ? '/DSA-Guide/Arrays/' + arrayRoutes[i+1] + '/' : '/DSA-Guide/Hash-Tables/';
+      const next = i + 1 < arrayPages.length ? '/DSA-Guide/Arrays/' + arrayRoutes[i+1] + '/' : '/DSA-Guide/Stacks-and-Queues/';
       assert.ok(arrayPages[i].includes('rel="next" href="' + next + '"'));
       assert.doesNotMatch(arrayPages[i], /leetcode\.com/);
       assert.match(arrayPages[i], /class="tikz-figure"/);
@@ -169,6 +169,19 @@ test('builds the actual guide including foundational analysis and all lesson dia
       for (const [, id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
         assert.match(await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id + '.svg'), 'utf8'), /<svg\b/);
       }
+    }
+    const sq = await readFile(path.join(temp, 'DSA-Guide/Stacks-and-Queues/index.html'), 'utf8');
+    assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Two-Dimensional\/"/);
+    assert.match(sq, /rel="next" href="\/DSA-Guide\/Hash-Tables\/"/);
+    assert.match(sq, /Abstract data type/);
+    assert.match(sq, /last in, first out/);
+    assert.match(sq, /first in, first out/);
+    assert.match(sq, /Double-ended queues/);
+    assert.match(sq, /class="context-thumb"/);
+    assert.match(sq, /class="tikz-figure"/);
+    assert.equal((sq.match(/<details class="worked-solution">/g) || []).length, 3);
+    for (const slug of ['valid-parentheses','baseball-game','number-of-recent-calls']) {
+      assert.ok(sq.includes('https://leetcode.com/problems/' + slug + '/'));
     }
     const hashRoutes = ['','Understanding-Hash-Tables','Collisions-and-Efficiency','Implementation','Interview-Applications'];
     const hashPages = await Promise.all(hashRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Hash-Tables', key, 'index.html'), 'utf8')));
@@ -422,6 +435,41 @@ test('array examples compile and run in C++17 and Python', async () => {
       const pyFile = path.join(temp, name + '.py');
       await writeFile(pyFile, py[0][1]);
       execFileSync('python3', [pyFile], {timeout:30000});
+    }
+  } finally {
+    await rm(temp, {recursive:true, force:true});
+  }
+});
+
+test('stack and queue library examples and worked solutions execute in both languages', async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-stacks-queues-'));
+  try {
+    const src = await readFile(new URL('../dsa/content/Stacks-and-Queues/index.md', import.meta.url), 'utf8');
+    const cpp = [...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m => m[1]);
+    const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m => m[1]);
+    assert.equal(cpp.length, 4);
+    assert.equal(py.length, 4);
+    const cppChecks = [
+      '',
+      '\n#include <cassert>\nint main(){ Solution s; assert(s.isValid("{([])}")); assert(!s.isValid("([)]")); assert(!s.isValid("]")); assert(!s.isValid("(")); assert(s.isValid("")); }\n',
+      '\n#include <cassert>\nint main(){ Solution s; std::vector<std::string> a{"4","3","+","C","D"}; assert(s.calPoints(a)==13); std::vector<std::string> b{"-3","D","+"}; assert(s.calPoints(b)==-18); std::vector<std::string> c{"4","C"}; assert(s.calPoints(c)==0); }\n',
+      '\n#include <cassert>\nint main(){ RecentCounter r; assert(r.ping(100)==1); assert(r.ping(200)==2); assert(r.ping(3100)==3); assert(r.ping(3201)==2); assert(r.ping(10000)==1); }\n'
+    ];
+    const pyChecks = [
+      '',
+      '\ns = Solution()\nassert s.isValid("{([])}")\nassert not s.isValid("([)]")\nassert not s.isValid("]")\nassert not s.isValid("(")\nassert s.isValid("")\n',
+      '\ns = Solution()\nassert s.calPoints(["4","3","+","C","D"]) == 13\nassert s.calPoints(["-3","D","+"]) == -18\nassert s.calPoints(["4","C"]) == 0\n',
+      '\nr = RecentCounter()\nassert [r.ping(t) for t in [100,200,3100,3201,10000]] == [1,2,3,2,1]\n'
+    ];
+    for (let i=0; i<cpp.length; ++i) {
+      const cppFile = path.join(temp, 'example'+i+'.cpp');
+      const bin = path.join(temp, 'example'+i);
+      await writeFile(cppFile, cpp[i]+cppChecks[i]);
+      execFileSync('g++', ['-std=c++17','-Wall','-Wextra',cppFile,'-o',bin], {timeout:30000});
+      execFileSync(bin, [], {timeout:30000});
+      const pyFile = path.join(temp,'example'+i+'.py');
+      await writeFile(pyFile, py[i]+pyChecks[i]);
+      execFileSync('python3',[pyFile],{timeout:30000});
     }
   } finally {
     await rm(temp, {recursive:true, force:true});
