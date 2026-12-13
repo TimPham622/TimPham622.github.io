@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Array operations | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Arrays/Operations/"><meta name="description" content="Understand array access, changes, searching, growing storage and the vector and list APIs."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/" aria-current="page">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/">« Arrays</a></span><span><a rel="next" href="/DSA-Guide/Arrays/Patterns/">Array patterns »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Arrays/">Arrays</a> › Array operations</nav><h1>Array operations</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-positions-and-values">A. Positions and values</a></li><li><a href="#b-reading-every-value">B. Reading every value</a></li><li><a href="#c-searching">C. Searching</a></li><li><a href="#d-inserting-and-removing">D. Inserting and removing</a></li><li><a href="#e-length-and-capacity">E. Length and capacity</a></li><li><a href="#f-operation-costs">F. Operation costs</a></li><li><a href="#g-standard-library-api">G. Standard library API</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-positions-and-values" class="section-heading"><span class="letter">A</span><span>Positions and values</span></h2><p>Store five daily temperatures in an array called A.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/e436c449894f3d775cd36de3.svg" alt="Array: 18, 21, 19, 24, 22. Highlighted indices: 2" loading="lazy"><figcaption>The highlighted value is 19 at index 2.</figcaption></figure><p>An <strong>index</strong> is the number of a position. Both C++ and Python start counting positions at 0. If there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> values, the valid nonnegative indices run from 0 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4</pre><pre><code>A ← [18, 21, 19, 24, 22]
+n ← LENGTH(A)
+temperature ← A[2]
+A[2] ← 20</code></pre></div></details><p>Reading A[2] gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.</p>
+<section class="callout note"><header>Note — Valid indices</header><div class="inside"><p>An empty array has no valid positions. The last position of a nonempty array is LENGTH(A) - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.</p>
+</div></section><h2 id="b-reading-every-value" class="section-heading"><span class="letter">B</span><span>Reading every value</span></h2><p>To add all readings, visit every value. This is called traversal.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION total(A)
+    result ← 0
+    FOR EACH x IN A
+        result ← result + x
+    RETURN result</code></pre></div></details><p>If we need the positions as well as the values, use an index.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2</pre><pre><code>FOR i FROM 0 TO LENGTH(A) - 1
+    READ A[i]</code></pre></div></details><p>Each loop visits <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> values. The time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and the extra working space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<h2 id="c-searching" class="section-heading"><span class="letter">C</span><span>Searching</span></h2><p>Knowing a value is different from knowing its position. Unless we have more information about the array, we must check entries until we find a match.</p>
+<section class="callout example"><header>Example 1 — Linear search</header><div class="inside"><p>Find 24 in [18, 21, 19, 24, 22].</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION find(A, target)
+    FOR i FROM 0 TO LENGTH(A) - 1
+        IF A[i] = target
+            RETURN i
+    RETURN NOT_FOUND</code></pre></div></details><p>The first three values do not match; index 3 contains 24. Return 3.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a23b506aaeea9f8d140b119d.svg" alt="Array: 18, 21, 19, 24, 22. Highlighted indices: 3" loading="lazy"><figcaption>The search stops at index 3.</figcaption></figure><p>Repeated values are allowed. The procedure returns the first match or a separate missing-result marker. An absent target requires checking all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> positions, so worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+</div></section><h2 id="d-inserting-and-removing" class="section-heading"><span class="letter">D</span><span>Inserting and removing</span></h2><p>Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.</p>
+<section class="callout example"><header>Example 2 — Insertion</header><div class="inside"><p>Insert 9 at index 1 in [4, 7, 2].</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4e125891b760c39622c7a289.svg" alt="Array: 4, 7, 2. Highlighted indices: 1, 2" loading="lazy"><figcaption>Move 7 and 2 one place right.</figcaption></figure><p>Make room for a new entry, move 2 to index 3, move 7 to index 2, then write 9 at index 1. Moving rightmost values first avoids overwriting them.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/af5c02a333ac5cfe2e6cc5ae.svg" alt="Array: 4, 9, 7, 2. Highlighted indices: 1" loading="lazy"><figcaption>After insertion.</figcaption></figure><p>Removing index 1 reverses the process: move later values left.</p>
+</div></section><p>With length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, inserting at index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> moves <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">n-i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> existing entries if space is available. Removing index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> moves <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-i-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> entries. Near the beginning this work grows with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>; at the end no existing entries need to shift.</p>
+<p>If order is unimportant, replace a value at a known index with the last value and remove the last position. Hash table buckets use this idea.</p>
+<h2 id="e-length-and-capacity" class="section-heading"><span class="letter">E</span><span>Length and capacity</span></h2><p>A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ vector and Python list provide growing-sequence behaviour.</p>
+<p>Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/12d170f13f19f071bc2cb6f3.svg" alt="Three stored entries and two spare positions" loading="lazy"><figcaption>Three stored entries and two spare positions</figcaption></figure><p>When space runs out, a larger allocation may be needed and existing entries may need moving. One append can cost <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, but suitable capacity growth spreads that expense across many appends. This gives amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.</p>
+<p>C++ vectors of ordinary element types store elements next to each other. In CPython, lists store adjacent references to objects; the objects themselves need not be adjacent. Both support fast indexed access. We do not need to calculate memory addresses or implement allocation ourselves.</p>
+<h2 id="f-operation-costs" class="section-heading"><span class="letter">F</span><span>Operation costs</span></h2><p>Assume fixed-cost values or references and comparisons. Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> be the length.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Length, read or replace a valid index</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Visit every value</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Search for a value</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> worst case</td>
+</tr>
+<tr>
+<td>Append</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Insert or remove near the beginning</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> worst case</td>
+</tr>
+<tr>
+<td>Remove the last entry</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Copy the sequence</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>The sequence uses storage proportional to its allocated capacity. Under ordinary growth policies, append-only construction uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage. Deletions may leave spare room; Python objects referenced by the list can require additional storage.</p>
+<h2 id="g-standard-library-api" class="section-heading"><span class="letter">G</span><span>Standard library API</span></h2><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>C++17 vector</th>
+<th>Python list</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create</td>
+<td>std::vector&lt;int&gt; a{4,7,2};</td>
+<td>a = [4,7,2]</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>a.size()</td>
+<td>len(a)</td>
+</tr>
+<tr>
+<td>Empty?</td>
+<td>a.empty()</td>
+<td>not a</td>
+</tr>
+<tr>
+<td>Read / replace</td>
+<td>a[i] / a[i] = x</td>
+<td>a[i] / a[i] = x</td>
+</tr>
+<tr>
+<td>Append</td>
+<td>a.push_back(x)</td>
+<td>a.append(x)</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td>a.insert(a.begin()+i,x)</td>
+<td>a.insert(i,x)</td>
+</tr>
+<tr>
+<td>Remove position</td>
+<td>a.erase(a.begin()+i)</td>
+<td>a.pop(i)</td>
+</tr>
+<tr>
+<td>Remove last</td>
+<td>a.pop_back()</td>
+<td>a.pop()</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>auto b = a;</td>
+<td>b = a.copy()</td>
+</tr>
+</tbody></table>
+<p>Assume valid indices and a nonempty sequence before removal. Python pop returns the removed value; C++ pop_back does not. C++ at(i) checks bounds, unlike operator []; Python indexed access raises IndexError when out of range.</p>
+<p>Python assignment b = a makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ vector assignment copies its elements according to their type.</p>
+<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    std::vector&lt;<span class="hljs-type">int</span>&gt; a{<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>};
+    a.<span class="hljs-built_in">insert</span>(a.<span class="hljs-built_in">begin</span>()<span class="hljs-number">+1</span>,<span class="hljs-number">9</span>);
+    <span class="hljs-built_in">assert</span>((a == std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">4</span>,<span class="hljs-number">9</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>}));
+    a.<span class="hljs-built_in">erase</span>(a.<span class="hljs-built_in">begin</span>()<span class="hljs-number">+1</span>);
+    a.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">8</span>);
+    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">size</span>()==<span class="hljs-number">4</span> &amp;&amp; a.<span class="hljs-built_in">back</span>()==<span class="hljs-number">8</span>);
+    a.<span class="hljs-built_in">pop_back</span>();
+    <span class="hljs-keyword">auto</span> b = a;
+    b.<span class="hljs-built_in">at</span>(<span class="hljs-number">0</span>) = <span class="hljs-number">10</span>;
+    <span class="hljs-built_in">assert</span>(a[<span class="hljs-number">0</span>]==<span class="hljs-number">4</span>);
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>a = [<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>]
+a.insert(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>)
+<span class="hljs-keyword">assert</span> a == [<span class="hljs-number">4</span>,<span class="hljs-number">9</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>]
+<span class="hljs-keyword">assert</span> a.pop(<span class="hljs-number">1</span>) == <span class="hljs-number">9</span>
+a.append(<span class="hljs-number">8</span>)
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(a) == <span class="hljs-number">4</span> <span class="hljs-keyword">and</span> a[-<span class="hljs-number">1</span>] == <span class="hljs-number">8</span>
+a.pop()
+b = a.copy()
+b[<span class="hljs-number">0</span>] = <span class="hljs-number">10</span>
+<span class="hljs-keyword">assert</span> a[<span class="hljs-number">0</span>] == <span class="hljs-number">4</span></code></pre></div></details><p>The <a href="/DSA-Guide/Arrays/Patterns/">next lesson</a> uses positions to avoid repeating work.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/">« Arrays</a></span><span><a rel="next" href="/DSA-Guide/Arrays/Patterns/">Array patterns »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Operations.md">View Markdown source</a></footer></article></main></div></body></html>

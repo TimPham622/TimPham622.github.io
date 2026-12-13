@@ -6,11 +6,7 @@ description: Derive common growth rates from operation counts, including asympto
 
 ## A. Counting the work
 
-Imagine that a teacher wants the sum of the marks in a class. The marks are already stored in an array. To add them, we begin at zero and visit one mark at a time.
-
-An array stores values in a row of numbered positions. The number of values is its length. Positions usually start at 0 in programming, but here we do not need their numbers because we visit every value in order.
-
-In pseudocode, the arrow ← means assign a new value to a variable. The instruction FOR EACH repeats the indented instructions once for each item. The instruction total ← total + mark reads the old total, adds the current mark and replaces the old total with the result.
+Imagine that a teacher wants the sum of the marks in a class. The marks are already stored in an array. 
 
 ~~~pseudocode
 total ← 0
@@ -19,7 +15,7 @@ FOR EACH mark IN marks
 END FOR
 ~~~
 
-Let $n$ be the number of marks. For the small input $[7,4,9,6]$, trace the running total.
+Let $n$ be the number of marks. For the small input $[7,4,9,6]$,
 
 | Mark read | Total after addition |
 | --- | --- |
@@ -28,31 +24,38 @@ Let $n$ be the number of marks. For the small input $[7,4,9,6]$, trace the runni
 | 9 | 20 |
 | 6 | 26 |
 
-The statement that adds a mark runs exactly $n$ times. If we double the number of marks, we double the number of additions.
+The statement that adds a mark runs exactly $n$ times. If we double the number of marks, we double the number of additions. For this example, we essentially had to 'look' at the table 4 times for each cell, and then another process of adding. So doubling would have to give this teacher to read it 8 times! 
 
-There is one addition for the first mark, one for the second and so on. If there are four marks, there are four additions; if there are forty marks, there are forty additions. We count the additions because their number changes as the input changes. We do not count the value of the sum itself: a mark of 90 does not require ninety visits to the array.
+We count the additions because their number changes as the input changes.
 
-There is also other work: initialising the total, moving through the array and testing whether another item exists. In a simplified model where each of these operations takes a fixed amount of work, the total count has the form
+There is also other work: initialising the total, moving through the array and testing whether another item exists, and perhaps a weird operation where the teacher just writes a comment at the end. I don't know. In a simplified model where each of these operations takes a fixed amount of work, the total count has the form
 
 $$
 T(n)=an+b,\qquad a>0,\ b\geq 0.
 $$
 
-We do not need to decide exactly how many machine instructions each addition takes. The constant $a$ accounts for the work per item; $b$ accounts for fixed overhead.
+Reminder that constant $a$ would just be like if the unfortunate teacher was given double the work. Or triple. Or quadruple! I feel sorry for this teacher. $b$ would just be some nonsense overhead like initialisation as stated.
 
-For instance, imagine that our counting model charges three units of work for each mark and two units to set up and finish the loop. Then $T(n)=3n+2$. When the input increases by one mark, the count increases by three. The choice of three and two is illustrative; the useful conclusion is that the work grows in direct proportion to the number of marks.
+So imagine:
+
+$$
+T(n)=3n+2
+$$
+
+There will be three units of work for each mark and two units to set up and finish the loop. When the input increases by one mark, the count increases by three. What we have learned in calculus is that the work grows in direct proportion to the number of marks. 
 
 ::: definition Input size
 The input size is a quantity that measures the amount of input. Here $n$ is the number of marks. In another problem it might count characters, rows, or some other clearly specified quantity.
 :::
 
-For this chapter we assume that arithmetic on fixed-size numbers, comparing two such numbers, reading one array element by index and assigning a variable each take constant work. We assume that all numbers are small enough for their arithmetic to be treated as fixed-size. We analyse operations expressed in pseudocode, not compiler optimisations or exact CPU instructions.
 
 ~~~context
 {"title":"Why not just measure seconds?","paragraphs":["Two computers can take different amounts of time to add the same marks. Running the same code twice may also give different timings because other programs are using the processor.","Counting work lets us compare how programs scale independently of those particular conditions. Timing actual programs is still useful when constant factors, memory access and hardware matter. The two methods answer different questions."]}
 ~~~
 
-## B. From operation counts to growth rates
+This will be important especially when we compare different algorithms even if they are the same time complexity.
+
+## B. Growth rates
 
 Suppose two implementations have operation counts $3n+5$ and $20n+100$. One performs more work in this model, but both grow proportionally to $n$ as the input becomes large.
 
@@ -62,7 +65,7 @@ $$
 \frac{n^2+3n+5}{n^2}=1+\frac{3}{n}+\frac{5}{n^2}.
 $$
 
-As $n$ increases, the two fractions approach zero. The $n^2$ term determines the eventual growth. The same reasoning shows why constant multipliers do not change a growth class.
+As $n$ increases, the two fractions approach zero. The $n^2$ term determines the eventual growth. The same reasoning shows why constant multipliers do not change a growth class. Remember when doing calculus, the constant fizzles out. Same goes for here, because remember, calculus studies rate of change. 
 
 The next three symbols give us precise ways to describe that growth. Think of a graph where the horizontal axis is input size and the vertical axis is work. We want to compare the shape of the work curve with a simpler function, such as $n$ or $n^2$. We are allowed to multiply the simpler function by a constant and ignore a finite number of small inputs.
 
@@ -148,15 +151,21 @@ Here is how to read the three conclusions for $T(n)=2n+3$:
 
 | Statement | What it says |
 | --- | --- |
-| $O(n)$ | For sufficiently large inputs, the work is no more than a fixed multiple of $n$. |
-| $\Omega(n)$ | For sufficiently large inputs, the work is at least a fixed multiple of $n$. |
-| $\Theta(n)$ | Both statements hold; the work grows linearly. |
+| $O(n)$ | Grows no faster than $n$. |
+| $\Omega(n)$ | Grows no slower than $n$. |
+| $\Theta(n)$ | Grows at the same rate as $n$. |
 
-An upper bound may be loose. For example, saying a trip takes at most a day might be true when the trip actually takes an hour. Big Theta is useful when we want to describe the growth more closely.
+Going back to the marking total analogy, where there are $n$ marks, $O(n)$ would be that each calculation will take at most 2 minutes to finish. $\Omega(n)$ is that it takes at least 1 minute to finish, and $\Theta(n)$ is that the marking will take between 1 and 2 minutes to finish. 
 
 ::: note Bounds vs cases
 Big O is not a synonym for worst case. Big Omega is not a synonym for best case. Each is a type of mathematical bound. We can describe the growth of a best-case, worst-case or average-case function using any of these notations.
 :::
+
+You often hear Big O more than Omega and Theta, and the answer is simple. We care more about how bad an algorithm's performance can get than how good it can get. 
+
+If I was that teacher's boss, I would play devil's advocate and blame their inefficiency on her worst performance and not their best. For a better analogy, you can describe it as periods of their rate of working, and not necessarily if they just had a hard time thinking about one time they took a while. Perhaps the calculator app was down for like 4 seconds. 
+
+We will now explain the types of time complexity there will be. 
 
 ## C. Constant and linear time
 
@@ -173,8 +182,24 @@ When the entire array must be processed, the loop in Section A performs $n$ addi
 What if we need two passes, one to compute the total and another to count the marks above a threshold? The two loops run one after the other. For one unit of work per iteration, the count is $n+n=2n$. Both passes together still have $\Theta(n)$ time.
 
 ::: rule Consecutive operations
-Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall asymptotic growth.
+Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall growth.
 :::
+
+Think of limits going to infinity in calculus. If you don't know limits, they can start quite intuitive, so I will assume you already know it. When evaluating a polynomial as $n \rightarrow \infty$, the highest degree term eventually dominates everything else. 
+
+Suppose 3 consectuive operations have a combined cost of:
+
+$$
+T(n) = n^2 + 5n+10
+$$
+
+Dividing by the fastest growing term:
+
+$$
+\lim_{n\to\infty}{\frac{n^2+5n+10}{n^2}} = \lim_{n\to\infty}{(1 + \frac{5}{n} + \frac{10}{n^2})} = 1
+$$
+
+So as $n$ increases, the contribution of $5n$ and 10 becomes negligible relative to $n^2$ as we do *asymptomatic* analysis (hence the $\infty$ in the limit).
 
 ::: example Two input sizes
 A program reads every item in an array of length $n$, then every item in a second array of length $m$. It performs one operation per item. Find the time complexity.
@@ -188,7 +213,7 @@ We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $
 
 ## D. Quadratic time
 
-Suppose we want to count pairs of different students whose marks have the same value. We can compare every student with every student after them in the array, so each unordered pair is examined once.
+Suppose we want to count how many pairs of students received identical marks. For each student, we compare their mark with every subsequent student's mark in the array. This avoids counting the same pair twice or comparing a student with themselves.
 
 ~~~pseudocode
 pairs ← 0
@@ -248,6 +273,26 @@ Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, 
 
 For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
 
+A more familiar way of thinking about what a $O(n^2)$ operation may be like is by bringing in your best friend in year 11: matrices and matrix addition! Suppose we want to add two $n \times n$ matrices. we must add every element in the first matrix to its corresponding element in the second matrix.
+
+$$
+\begin{bmatrix}
+a & b \\
+c & d
+\end{bmatrix}
++ 
+\begin{bmatrix}
+e & f \\
+g & h
+\end{bmatrix}
+=
+\begin{bmatrix}
+a+e & b+f \\
+c+g & d+h
+\end{bmatrix}
+$$
+Since there are $n$ rows and $n$ columns, we perform $n^2$ additions. Therefore, matrix addition has a time complexity of $\Theta(n^2)$, where $n$ is the number of rows or columns. 
+
 ::: example Loop counts
 Compare the work of two independent loops of length $n$ with two nested loops, each of length $n$.
 
@@ -292,16 +337,31 @@ END WHILE
   \node[dsa index,below=2mm of e] {4};
 \end{tikzpicture}
 ~~~
+It may be far-fetched that multiplication/division is related to logarithms in algorithm analysis. Logarithms naturally arise when we repeatedly multiply or divide by a constant, because a logarithm tells us how many times a base must be multiplied to reach a particular value.
 
+For example, repeatedly dividing 16 by 2 gives:
+$$
+16\xrightarrow{\div 2}8\xrightarrow{\div 2}4 \xrightarrow{\div 2}2\xrightarrow{\div 2}1
+$$
+We can also think of this in reverse: how many times must we multiply 1 by 2 to reach 16? This is precisely what $\log_2 16$ asks.
+\\
+More generally, after $k$ divisions by 2, the remaining size is:
+
+$$
+\frac{n}{2^k}
+$$
+
+Assuming $n = 2^k$, we reach 1 when:
+$$
+\frac{n}{2^k} = 1
+\\
+n= 2^k
+\\
+k = \log_{2}{n}
+$$
 If $n=2^k$, then after $k$ halvings the remaining size is 1:
 
-$$
-\frac{n}{2^k}=1
-\quad\Longrightarrow\quad
-k=\log_2 n.
-$$
-
-With integer division, for every integer $n\geq 1$ the loop runs exactly $\lfloor\log_2 n\rfloor$ times. Including the initialisation and final condition, its growth for large $n$ is $\Theta(\log n)$.
+With integer division, a loop that repeatedly halves $n$ until it reaches 1 runs exactly $\lfloor\log_2 n\rfloor$ times. Its asymptotic time complexity is therefore $\Theta(\log{n})$, assuming constant work per iteration.
 
 Changing the base of a logarithm multiplies it by a constant:
 
@@ -309,7 +369,7 @@ $$
 \log_b n=\frac{\log_2 n}{\log_2 b},\qquad b>1.
 $$
 
-That is why the base is normally omitted in asymptotic notation.
+Since asymptotic notation ignores constant factors, we normally omit the logarithmic base.
 
 ::: example Doubling
 How many iterations occur when a counter starts at 1 and doubles while it is less than 32?
@@ -342,6 +402,8 @@ More generally, after $k$ steps the remaining size is $\lfloor n/2^k\rfloor$. Th
 
 What happens if we need to process every one of $n$ records at each level of a repeated halving process? We can model this with an outer loop that counts levels and an inner loop that visits all records.
 
+Linearithmic time can very much be boiled down to either 'doing a logarithmic operation when a passthrough requires linear time' or 'doing a linear time operation when a passthrough is in logarithmic time'
+
 ~~~pseudocode
 n ← LENGTH(marks)
 visits ← 0
@@ -362,10 +424,6 @@ T(n)=n\lfloor\log_2 n\rfloor=\Theta(n\log n).
 $$
 
 For eight records there are three levels, so 24 visits occur. The expression is not$\Theta(n^2)$ because the outer loop does not run $n$ times.
-
-This is a simple counting model for work spread over levels. It is not necessary to know any particular algorithm that uses this pattern.
-
-To read $n\log n$, say "n times log n". The logarithm tells us how many rounds occur; $n$ tells us how much work occurs in one round. The technical name for this growth is **linearithmic** time, but the expression itself is more useful than memorising the name.
 
 If we instead processed only the remaining half at each round, the total would be $n+n/2+n/4+\cdots$, which is less than $2n$ for powers of two. That is linear, not $n\log n$. The difference is how much work we perform inside each round.
 
@@ -416,7 +474,6 @@ So the source-level work in this model has $\Theta(2^n)$ growth. We assume that 
 
 If we only want the number of plans, we should calculate $2^n$ directly instead of visiting every branch. The point of the example is to see how repeated branching produces exponential work, not to recommend this implementation.
 
-A single recursive call does not automatically mean exponential work. Exponential work in this example comes from making two calls at every non-final step. If we made only one smaller call each time, there would be just one chain of calls of length $n+1$. In the space lesson we will see why the branching tree is important for counting time but does not directly tell us the memory needed.
 
 ## H. Comparing growth rates
 
@@ -465,6 +522,25 @@ The order need not describe small inputs. A linear program with a large constant
 {"title":"A programme that works on a classroom may fail at scale","paragraphs":["The quadratic pair-comparison program may be entirely adequate for a single class. If we use the same approach for a large school system, the work increases much faster than the number of records.","The purpose of comparing growth rates is to recognise when a working program will become impractical as its input increases. We can then investigate a more efficient method rather than simply using a faster computer."]}
 ~~~
 
+This can lead to some changes in expectations regarding algorithm analysis.
+\\
+Suppose we have two algorithms that solve the same problem:
+* Algorithm A: $T(n) = 100n$
+* Algorithm B: $T(n) = n^2$
+
+Although algorithm A has a better growth rate, its large constant factor makes it slower for smaller input
+
+| Input size $n$ | Linear $100n$ | Quadratic $n^2$ | Faster Algorithm | 
+| --- | --- | --- | --- |
+| 10 | 1,000 | 100 | Quadratic | 
+| 50 | 5,000 | 2,500 | Quadratic | 
+| 100 | 10,000 | 10,000 | Equal | 
+| 1,000 | 100,000 | 1,000,000 | Linear | 
+
+Real-world example: Insertion sort, which has quadratic worst-case time complexity, can outperform merge sort, which has linearithmic time complexity, on small arrays because insertion sort has less overhead.
+
+This is why a better time complexity does not necessarily mean a faster algorithm. Asymptotic complexity describes how performance scales, rather than actual execution speed.
+
 ## I. Best, average and worst cases
 
 Sometimes two inputs of the same size cause different amounts of work. Consider checking whether a particular mark is present. We stop as soon as we find it.
@@ -488,8 +564,6 @@ Count comparisons with the target. Assume $n\geq 1$.
 | Best: target is first | 1 | $\Theta(1)$ |
 | Worst: target is last or absent | $n$ | $\Theta(n)$ |
 | Average: target exists once, all positions equally likely | $(n+1)/2$ | $\Theta(n)$ |
-
-The average-case row assumes a particular probability distribution.
 
 This means we must say how likely each input is. For example, if the target is always the first mark, the average number of comparisons is one. The average is not automatically halfway between the best and worst cases. Under that assumption each of the comparison counts $1,2,\ldots,n$ occurs with probability $1/n$. The expected count is
 

@@ -37,3 +37,24 @@
     section.addEventListener('toggle', () => save(key, section.open ? 'open' : 'closed'));
   }
 })();
+
+/* Page-wide code controls are independent of persistent sidebar preferences. */
+(() => {
+  const article = document.querySelector('.paper article');
+  const controls = article?.querySelector('.code-controls');
+  if (!controls) return;
+  const blocks = [...article.querySelectorAll('details.code-block')];
+  if (!blocks.length) return;
+  function setAll(open) {
+    for (const block of blocks) block.open = open;
+  }
+  controls.querySelector('[data-code-action="expand"]').addEventListener('click', () => setAll(true));
+  controls.querySelector('[data-code-action="collapse"]').addEventListener('click', () => setAll(false));
+  controls.hidden = false;
+  // A history-restored page should use the original defaults too.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      for (const block of blocks) block.open = block.dataset.codeDefault === 'open';
+    }
+  });
+})();
