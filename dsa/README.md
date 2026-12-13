@@ -88,3 +88,7 @@ Contextual Commons photographs float right within their commentary boxes at resp
 Notes, definitions, rules, explanations, numbered examples and worked solutions share compact content-width boxes (maximum 100% of the article), thin borders and pale semantic tints. Georgia is used for instructional titles and ordinary box content; no solid header bands. Keep the existing code fonts, syntax highlighting, equations and technical blocks. Native worked-solution disclosure remains closed by default.
 
 Choose a short, plain topic label, preferably one to four words (up to five when needed), after the callout type. The generator supplies the type and example numbering. For example, `::: example Rehashing` renders as "Example — Rehashing" with its number automatically added. Use "Solution" or a short problem name after "Solution —" for collapsible answers. Keep the official problem title in its existing heading. The full explanation belongs in the body, not the title. These rules apply to existing and future lessons through the shared stylesheet and authoring conventions.
+
+## Arrays
+
+The Arrays chapter follows Algorithm Analysis and precedes Hash Tables. It uses the common indexed-sequence model for Python list and C++ vector, with brief memory theory, basic operations, two pointers, fixed-size sliding windows, prefix sums and two-dimensional arrays. It contains worked examples but no LeetCode tasks. Language-specific examples are grouped after the pseudocode in each lesson. The tests compile and execute the complete C++17 and Python examples.

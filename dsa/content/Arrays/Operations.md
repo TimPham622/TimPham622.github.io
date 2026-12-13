@@ -1,0 +1,190 @@
+---
+title: Array operations
+order: 10
+description: Understand array access, changes, searching, growing storage and the vector and list APIs.
+---
+
+## A. Positions and values
+
+Store five daily temperatures in an array called A.
+
+~~~array
+{"values":[18,21,19,24,22],"highlight":[2],"caption":"The highlighted value is 19 at index 2."}
+~~~
+
+An **index** is the number of a position. Both C++ and Python start counting positions at 0. If there are $n$ values, the valid nonnegative indices run from 0 to $n-1$.
+
+~~~pseudocode
+A ← [18, 21, 19, 24, 22]
+n ← LENGTH(A)
+temperature ← A[2]
+A[2] ← 20
+~~~
+
+Reading A[2] gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.
+
+::: note Valid indices
+An empty array has no valid positions. The last position of a nonempty array is LENGTH(A) - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
+:::
+
+## B. Reading every value
+
+To add all readings, visit every value. This is called traversal.
+
+~~~pseudocode
+FUNCTION total(A)
+    result ← 0
+    FOR EACH x IN A
+        result ← result + x
+    RETURN result
+~~~
+
+If we need the positions as well as the values, use an index.
+
+~~~pseudocode
+FOR i FROM 0 TO LENGTH(A) - 1
+    READ A[i]
+~~~
+
+Each loop visits $n$ values. The time is $\Theta(n)$ and the extra working space is $\Theta(1)$.
+
+## C. Searching
+
+Knowing a value is different from knowing its position. Unless we have more information about the array, we must check entries until we find a match.
+
+::: example Linear search
+Find 24 in [18, 21, 19, 24, 22].
+
+~~~pseudocode
+FUNCTION find(A, target)
+    FOR i FROM 0 TO LENGTH(A) - 1
+        IF A[i] = target
+            RETURN i
+    RETURN NOT_FOUND
+~~~
+
+The first three values do not match; index 3 contains 24. Return 3.
+
+~~~array
+{"values":[18,21,19,24,22],"highlight":[3],"caption":"The search stops at index 3."}
+~~~
+
+Repeated values are allowed. The procedure returns the first match or a separate missing-result marker. An absent target requires checking all $n$ positions, so worst-case time is $\Theta(n)$.
+:::
+
+## D. Inserting and removing
+
+Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
+
+::: example Insertion
+Insert 9 at index 1 in [4, 7, 2].
+
+~~~array
+{"values":[4,7,2],"highlight":[1,2],"caption":"Move 7 and 2 one place right."}
+~~~
+
+Make room for a new entry, move 2 to index 3, move 7 to index 2, then write 9 at index 1. Moving rightmost values first avoids overwriting them.
+
+~~~array
+{"values":[4,9,7,2],"highlight":[1],"caption":"After insertion."}
+~~~
+
+Removing index 1 reverses the process: move later values left.
+:::
+
+With length $n$, inserting at index $i$ moves $n-i$ existing entries if space is available. Removing index $i$ moves $n-i-1$ entries. Near the beginning this work grows with $n$; at the end no existing entries need to shift.
+
+If order is unimportant, replace a value at a known index with the last value and remove the last position. Hash table buckets use this idea.
+
+## E. Length and capacity
+
+A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ vector and Python list provide growing-sequence behaviour.
+
+Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.
+
+~~~tikz Three stored entries and two spare positions
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] at (0,0) {4};
+\node[dsa cell,minimum width=1cm] at (1,0) {7};
+\node[dsa cell,minimum width=1cm] at (2,0) {2};
+\node[dsa cell,minimum width=1cm,dashed,fill=white] at (3,0) {};
+\node[dsa cell,minimum width=1cm,dashed,fill=white] at (4,0) {};
+\node[dsa index] at (1,.65) {stored entries};
+\node[dsa index] at (3.5,.65) {spare room};
+\node[dsa index] at (2,-.65) {capacity 5};
+\end{tikzpicture}
+~~~
+
+When space runs out, a larger allocation may be needed and existing entries may need moving. One append can cost $\Theta(n)$, but suitable capacity growth spreads that expense across many appends. This gives amortised $O(1)$ append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.
+
+C++ vectors of ordinary element types store elements next to each other. In CPython, lists store adjacent references to objects; the objects themselves need not be adjacent. Both support fast indexed access. We do not need to calculate memory addresses or implement allocation ourselves.
+
+## F. Operation costs
+
+Assume fixed-cost values or references and comparisons. Let $n$ be the length.
+
+| Operation | Time |
+| --- | --- |
+| Length, read or replace a valid index | $\Theta(1)$ |
+| Visit every value | $\Theta(n)$ |
+| Search for a value | $O(n)$ worst case |
+| Append | $O(1)$ amortised |
+| Insert or remove near the beginning | $\Theta(n)$ worst case |
+| Remove the last entry | $O(1)$ amortised |
+| Copy the sequence | $\Theta(n)$ |
+
+The sequence uses storage proportional to its allocated capacity. Under ordinary growth policies, append-only construction uses $O(n)$ storage. Deletions may leave spare room; Python objects referenced by the list can require additional storage.
+
+## G. Standard library API
+
+| Operation | C++17 vector | Python list |
+| --- | --- | --- |
+| Create | std::vector&lt;int&gt; a{4,7,2}; | a = [4,7,2] |
+| Length | a.size() | len(a) |
+| Empty? | a.empty() | not a |
+| Read / replace | a[i] / a[i] = x | a[i] / a[i] = x |
+| Append | a.push_back(x) | a.append(x) |
+| Insert | a.insert(a.begin()+i,x) | a.insert(i,x) |
+| Remove position | a.erase(a.begin()+i) | a.pop(i) |
+| Remove last | a.pop_back() | a.pop() |
+| Copy | auto b = a; | b = a.copy() |
+
+Assume valid indices and a nonempty sequence before removal. Python pop returns the removed value; C++ pop_back does not. C++ at(i) checks bounds, unlike operator []; Python indexed access raises IndexError when out of range.
+
+Python assignment b = a makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ vector assignment copies its elements according to their type.
+
+### C++17
+
+~~~cpp
+#include <cassert>
+#include <vector>
+int main() {
+    std::vector<int> a{4,7,2};
+    a.insert(a.begin()+1,9);
+    assert((a == std::vector<int>{4,9,7,2}));
+    a.erase(a.begin()+1);
+    a.push_back(8);
+    assert(a.size()==4 && a.back()==8);
+    a.pop_back();
+    auto b = a;
+    b.at(0) = 10;
+    assert(a[0]==4);
+}
+~~~
+
+### Python
+
+~~~python
+a = [4,7,2]
+a.insert(1,9)
+assert a == [4,9,7,2]
+assert a.pop(1) == 9
+a.append(8)
+assert len(a) == 4 and a[-1] == 8
+a.pop()
+b = a.copy()
+b[0] = 10
+assert a[0] == 4
+~~~
+
+The [next lesson](/DSA-Guide/Arrays/Patterns/) uses positions to avoid repeating work.

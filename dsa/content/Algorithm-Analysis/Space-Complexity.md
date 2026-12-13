@@ -348,4 +348,4 @@ The same number of allocations over the whole run does not imply the same space 
 
 When analysing a new program, first decide what $n$ measures and what operations you are counting. Derive the time bound from their repetitions. Then identify what remains in memory at the same moment, including temporary storage and call frames. State whether the bound is total or auxiliary space, and whether it includes the output.
 
-These ideas will let us compare implementations of data structures and algorithms in later chapters.
+These ideas will let us compare implementations of data structures and algorithms. The [Arrays chapter](/DSA-Guide/Arrays/) begins with indexed sequences and uses these costs to compare practical operations.

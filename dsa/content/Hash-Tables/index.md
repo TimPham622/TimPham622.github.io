@@ -22,6 +22,6 @@ Expected constant time means that, under the assumptions we will explain, the av
 | Implementing hash tables | Write both strategies, then use the standard library API |
 | Interview applications | Recognise three common patterns and solve three Easy problems |
 
-We assume familiarity with indexed arrays and the [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/). An array is a sequence of indexed positions; with zero-based indexing, an array of length $m$ has positions 0 through $m-1$. No prior knowledge of linked lists, trees or probability beyond an intuitive idea of an average is required.
+We assume familiarity with the [Arrays chapter](/DSA-Guide/Arrays/) and the [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/). An array is a sequence of indexed positions; with zero-based indexing, an array of length $m$ has positions 0 through $m-1$. No prior knowledge of linked lists, trees or probability beyond an intuitive idea of an average is required.
 
 We will use pseudocode for the derivations. The complete language-specific implementations appear together after the concepts have been established. Detailed probabilistic hashing and specialised techniques are outside this introductory chapter.

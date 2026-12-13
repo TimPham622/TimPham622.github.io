@@ -136,7 +136,26 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.ok(home.indexOf('data-nav-key="group:Foundations"') < home.indexOf('data-nav-key="group:Data structures"'));
     assert.match(overview, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Time-Complexity\/"/);
     assert.match(time, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
-    assert.match(space, /rel="next" href="\/DSA-Guide\/Hash-Tables\/"/);
+    assert.match(space, /rel="next" href="\/DSA-Guide\/Arrays\/"/);
+    const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional'];
+    const arrayPages = await Promise.all(arrayRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Arrays', key, 'index.html'), 'utf8')));
+    for (let i = 0; i < arrayPages.length; i++) {
+      const next = i + 1 < arrayPages.length ? '/DSA-Guide/Arrays/' + arrayRoutes[i+1] + '/' : '/DSA-Guide/Hash-Tables/';
+      assert.ok(arrayPages[i].includes('rel="next" href="' + next + '"'));
+      assert.doesNotMatch(arrayPages[i], /leetcode\.com/);
+      assert.match(arrayPages[i], /class="tikz-figure"/);
+    }
+    assert.match(arrayPages[1], /Length and capacity/);
+    assert.match(arrayPages[2], /Two pointers/);
+    assert.match(arrayPages[2], /Sliding windows/);
+    assert.match(arrayPages[2], /Prefix sums/);
+    assert.match(arrayPages[3], /Independent rows/);
+    assert.match(arrayPages[3], /class="context-thumb"/);
+    for (const article of arrayPages.slice(1)) {
+      assert.match(article, /data-code-default="open" open><summary class="code-label">Pseudocode/);
+      assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
+      assert.match(article, /data-code-default="closed"><summary class="code-label">Python/);
+    }
     assert.match(time, /Big Omega/);
     assert.match(time, /Big Theta/);
     assert.match(time, /Average: target exists once/);
@@ -385,4 +404,26 @@ test('instructional boxes use subtle serif titles, content width and native solu
   assert.match(html, /<header>Note — Bounds vs cases<\/header>/);
   assert.match(html, /<header>Example 1 — Rehashing<\/header>/);
   assert.match(html, /<details class="worked-solution"><summary>Solution — Two Sum<\/summary>/);
+});
+
+test('array examples compile and run in C++17 and Python', async () => {
+  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-arrays-'));
+  try {
+    for (const name of ['Operations', 'Patterns', 'Two-Dimensional']) {
+      const src = await readFile(new URL('../dsa/content/Arrays/' + name + '.md', import.meta.url), 'utf8');
+      const cpp = [...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)];
+      const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)];
+      assert.equal(cpp.length, 1);
+      assert.equal(py.length, 1);
+      const cppFile = path.join(temp, name + '.cpp'), bin = path.join(temp, name);
+      await writeFile(cppFile, cpp[0][1]);
+      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cppFile, '-o', bin], {timeout:30000});
+      execFileSync(bin, [], {timeout:30000});
+      const pyFile = path.join(temp, name + '.py');
+      await writeFile(pyFile, py[0][1]);
+      execFileSync('python3', [pyFile], {timeout:30000});
+    }
+  } finally {
+    await rm(temp, {recursive:true, force:true});
+  }
 });

@@ -18,7 +18,7 @@ A heap is not necessarily sorted. Its ordering is just strong enough to make one
 
 For example, in the pictured max-heap, 18 is at the top. The 7 on the right is smaller than the 9 elsewhere in the tree. That is allowed: the rule compares a parent with its own children, not every possible pair. We only need the rule to ensure that the top value is the largest.
 
-The construction lesson shows how to create this arrangement in an array. The priority queue lesson shows how to add and remove items without rebuilding the entire heap.
+The [Arrays chapter](/DSA-Guide/Arrays/) explains indexed access, appending and removing the last value. The construction lesson shows how to create this arrangement in an array. The priority queue lesson shows how to add and remove items without rebuilding the entire heap.
 
 | Operation | Binary heap time |
 | --- | --- |

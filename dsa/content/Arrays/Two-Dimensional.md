@@ -1,0 +1,133 @@
+---
+title: Two-dimensional arrays
+order: 30
+description: Represent rows and columns, visit grid values, and create independent rows.
+---
+
+## A. Rows and columns
+
+A shop records the number of items sold in three categories over two days. Arrange the numbers in two rows and three columns.
+
+~~~tikz Two rows and three columns, with row 1 column 2 highlighted
+\begin{tikzpicture}
+\node[dsa index] at (0,.7) {column 0};
+\node[dsa index] at (1.5,.7) {column 1};
+\node[dsa index] at (3,.7) {column 2};
+\node[dsa index] at (-1.15,0) {row 0};
+\node[dsa index] at (-1.15,-.9) {row 1};
+\node[dsa cell,minimum width=1.5cm] at (0,0) {2};
+\node[dsa cell,minimum width=1.5cm] at (1.5,0) {4};
+\node[dsa cell,minimum width=1.5cm] at (3,0) {1};
+\node[dsa cell,minimum width=1.5cm] at (0,-.9) {3};
+\node[dsa cell,minimum width=1.5cm] at (1.5,-.9) {0};
+\node[dsa cell,dsa highlight,minimum width=1.5cm] at (3,-.9) {5};
+\end{tikzpicture}
+~~~
+
+A two-dimensional array can be represented by an array of rows, where each row is itself an array.
+
+~~~pseudocode
+A ← [[2,4,1],
+     [3,0,5]]
+x ← A[1][2]
+~~~
+
+The first index selects row 1, the second selects column 2. The value is 5. For a rectangular grid of $R$ rows and $C$ columns, row indices run from 0 to $R-1$, and column indices from 0 to $C-1$.
+
+Nested lists and nested vectors can also have different row lengths. This is sometimes called a jagged array. We use rectangular grids unless stated otherwise.
+
+## B. Visiting a grid
+
+The outer loop selects each row; the inner loop visits its entries.
+
+~~~pseudocode
+FUNCTION grid_sum(A)
+    total ← 0
+    FOR EACH row IN A
+        FOR EACH x IN row
+            total ← total + x
+    RETURN total
+~~~
+
+::: example Grid total
+The first row sums to 7, the second to 8. The total is $7+8=15$. All six cells are visited.
+:::
+
+For positive dimensions there are $RC$ entries, so traversal takes $\Theta(RC)$ time and $\Theta(1)$ auxiliary space. For independently allocated rows, the grid requires $O(RC+R)$ entry and row storage, or $O(RC)$ if each row is nonempty. With varying row lengths, count all entries plus the rows visited.
+
+~~~context
+{"title":"Digital images","image":"kci-tower","caption":"Air traffic control tower at Kansas City International Airport, photographed in July 2008.","paragraphs":["A digital photograph can be viewed as a rectangular grid of pixels. Each pixel has a row and column position and stores colour information, often as several numbers.","This photograph is an example of an image that can be represented in this way. Image-processing programs visit such grids to adjust colours or measure brightness. A decoded grid of pixels differs from the compressed JPEG file on disk."]}
+~~~
+
+## C. Independent rows
+
+Create a new row for each row index. Otherwise a change in one row may accidentally change another.
+
+~~~pseudocode
+FUNCTION make_grid(R, C)
+    A ← []
+    REPEAT R TIMES
+        row ← NEW ARRAY OF C ZEROS
+        APPEND row TO A
+    RETURN A
+~~~
+
+After construction, changing A[0][1] should not affect A[1][1]. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.
+
+## D. Standard library API
+
+| Operation | C++17 nested vector | Python nested list |
+| --- | --- | --- |
+| R rows of C zeros | vector&lt;vector&lt;int&gt;&gt; a(R, vector&lt;int&gt;(C,0)); | a = [[0]*C for _ in range(R)] |
+| Row count | a.size() | len(a) |
+| First row length, if nonempty | a[0].size() | len(a[0]) |
+| Read or replace | a[r][c] | a[r][c] |
+| Append a row | a.push_back(row) | a.append(row) |
+
+Appending an existing Python row stores a reference to it; append a copy if an independent row is required. C++ nested vectors store row vectors as elements, but numbers in different rows need not occupy the same contiguous block.
+
+### C++17
+
+~~~cpp
+#include <cassert>
+#include <vector>
+using namespace std;
+
+long long grid_sum(const vector<vector<int>>& a) {
+    long long total = 0;
+    for (const auto& row : a)
+        for (int x : row) total += x;
+    return total;
+}
+
+int main() {
+    vector<vector<int>> a{{2,4,1},{3,0,5}};
+    assert(a[1][2]==5);
+    assert(grid_sum(a)==15);
+    assert(grid_sum({})==0);
+    vector<vector<int>> grid(2,vector<int>(3,0));
+    grid[0][1]=7;
+    assert(grid[1][1]==0);
+}
+~~~
+
+### Python
+
+~~~python
+def grid_sum(a):
+    total = 0
+    for row in a:
+        for x in row:
+            total += x
+    return total
+
+a = [[2,4,1],[3,0,5]]
+assert a[1][2]==5
+assert grid_sum(a)==15
+assert grid_sum([])==0
+grid = [[0]*3 for _ in range(2)]
+grid[0][1]=7
+assert grid[1][1]==0
+~~~
+
+Arrays give us fast access when we know the position. In [Hash Tables](/DSA-Guide/Hash-Tables/), we will work towards fast access when we know a key instead.

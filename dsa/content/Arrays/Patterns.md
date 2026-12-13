@@ -1,0 +1,258 @@
+---
+title: Array patterns
+order: 20
+description: Learn two pointers, fixed-size sliding windows and prefix sums.
+---
+
+## A. Two pointers
+
+Suppose an array is sorted from smallest to largest and we want two different positions whose values add to a target. Checking every pair may take quadratic time.
+
+Start at opposite ends. The variables left and right hold the two indices. They are often called pointers, but here they are ordinary integer positions, not C++ memory addresses.
+
+::: example Target sum
+Find two values that add to 11 in [1, 3, 4, 7, 9].
+
+~~~array
+{"values":[1,3,4,7,9],"highlight":[0,4],"caption":"Start at the two ends."}
+~~~
+
+If the sum is too small, the left value cannot form the target with any remaining value: even its largest available partner is too small. Move left one place right. If the sum is too large, even the smallest available partner of the right value is too large. Move right one place left.
+
+| Left index | Right index | Sum | Action |
+| --- | --- | --- | --- |
+| 0 | 4 | 10 | Move left |
+| 1 | 4 | 12 | Move right |
+| 1 | 3 | 10 | Move left |
+| 2 | 3 | 11 | Found |
+
+~~~array
+{"values":[1,3,4,7,9],"highlight":[2,3],"caption":"4 and 7 form the required sum."}
+~~~
+:::
+
+~~~pseudocode
+FUNCTION pair_sum(A, target)
+    left ← 0
+    right ← LENGTH(A) - 1
+    WHILE left < right
+        s ← A[left] + A[right]
+        IF s = target
+            RETURN (left, right)
+        IF s < target
+            left ← left + 1
+        ELSE
+            right ← right - 1
+    RETURN NOT_FOUND
+~~~
+
+Each unsuccessful comparison reduces the distance between the indices by one. Neither moves back outward. Time is $O(n)$ and auxiliary space is $O(1)$. The condition left < right prevents using the same position twice and handles empty arrays.
+
+::: note Sorted input
+This reasoning requires sorted values. Sorting an unsorted array adds its own time cost and changes positions unless original indices are kept. Hash tables offer another approach for unsorted input.
+:::
+
+## B. Sliding windows
+
+Find the largest sum of three consecutive values in [2, 1, 5, 3, 4]. A group of consecutive entries is called a window. Adjacent windows share most of their entries.
+
+~~~array
+{"values":[2,1,5,3,4],"highlight":[0,1,2],"caption":"First window: 2 + 1 + 5."}
+~~~
+
+~~~array
+{"values":[2,1,5,3,4],"highlight":[1,2,3],"caption":"Remove 2 from the sum and add 3."}
+~~~
+
+Rather than add the entire group again, subtract the value leaving the window and add the value entering it.
+
+::: example Window sums
+
+| Indices | Calculation | Sum |
+| --- | --- | --- |
+| 0–2 | 2 + 1 + 5 | 8 |
+| 1–3 | 8 - 2 + 3 | 9 |
+| 2–4 | 9 - 1 + 4 | 12 |
+
+The largest sum is 12.
+:::
+
+~~~pseudocode
+FUNCTION max_window_sum(A, k)
+    n ← LENGTH(A)
+    IF k < 1 OR k > n
+        RETURN NOT_FOUND
+    current ← 0
+    FOR i FROM 0 TO k - 1
+        current ← current + A[i]
+    best ← current
+    FOR i FROM k TO n - 1
+        current ← current - A[i-k] + A[i]
+        best ← MAX(best, current)
+    RETURN best
+~~~
+
+The first loop adds $k$ values and the second moves the window $n-k$ times. Since $k+(n-k)=n$, time is $\Theta(n)$ and auxiliary space is $\Theta(1)$. Recomputing each sum would cost $\Theta(k(n-k+1))$.
+
+Initialise best with the first actual sum rather than zero, since every window could have a negative sum. This fixed-size method works with negative numbers. A variable-size window requires separate reasoning.
+
+## C. Prefix sums
+
+Suppose we need to answer many questions about the sum of different ranges in the same array. We can build an extra array P of running totals.
+
+Let $P[i]$ be the sum of the first $i$ entries of A. Set $P[0]=0$, then
+
+$$
+P[i+1]=P[i]+A[i].
+$$
+
+~~~array
+{"values":[0,2,3,8,11,15],"highlight":[1,4],"caption":"Prefix sums for A = [2, 1, 5, 3, 4]."}
+~~~
+
+To find the sum from index $l$ up to, but not including, index $r$, subtract the part before the range.
+
+$$
+\operatorname{sum}(l,r)=P[r]-P[l].
+$$
+
+::: example Range sum
+Find the sum of indices 1 through 3 inclusive. The exclusive end is 4. P[4] counts the first four entries; P[1] counts only the first. The answer is $11-2=9$, the sum of 1, 5 and 3.
+:::
+
+~~~pseudocode
+FUNCTION build_prefix(A)
+    P ← [0]
+    FOR EACH x IN A
+        APPEND LAST(P) + x TO P
+    RETURN P
+
+FUNCTION range_sum(P, l, r)
+    RETURN P[r] - P[l]
+~~~
+
+Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building P takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If A changes, P may need rebuilding.
+
+~~~context
+{"title":"Running totals","paragraphs":["Cumulative rainfall and electricity meter readings store totals up to particular times. Subtracting the earlier reading from the later reading gives the amount during that period.","Prefix sums apply the same idea to a fixed collection of values. They are useful when many different intervals need to be queried."]}
+~~~
+
+## D. Choosing a method
+
+| Problem | Method | Condition |
+| --- | --- | --- |
+| Find a pair with a target sum | Two pointers | Sorted values |
+| Largest sum of consecutive k entries | Sliding window | Fixed window size |
+| Repeated range sums | Prefix sums | Unchanged values |
+
+These methods work when the problem has the corresponding structure. They are not universal replacements for ordinary traversal.
+
+## E. C++ and Python
+
+The examples assume array lengths fit ordinary signed indices and sums fit the numeric type. C++ uses long long for sums.
+
+### C++17
+
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <optional>
+#include <utility>
+#include <vector>
+using namespace std;
+
+optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
+    int l = 0, r = static_cast<int>(a.size()) - 1;
+    while (l < r) {
+        long long s = static_cast<long long>(a[l]) + a[r];
+        if (s == target) return pair<int,int>{l,r};
+        if (s < target) ++l;
+        else --r;
+    }
+    return nullopt;
+}
+
+optional<long long> max_window_sum(const vector<int>& a, int k) {
+    int n = static_cast<int>(a.size());
+    if (k < 1 || k > n) return nullopt;
+    long long current = 0;
+    for (int i=0; i<k; ++i) current += a[i];
+    long long best = current;
+    for (int i=k; i<n; ++i) {
+        current -= a[i-k];
+        current += a[i];
+        best = max(best,current);
+    }
+    return best;
+}
+
+vector<long long> build_prefix(const vector<int>& a) {
+    vector<long long> p{0};
+    for (int x : a) p.push_back(p.back()+x);
+    return p;
+}
+
+long long range_sum(const vector<long long>& p, int l, int r) {
+    return p[r]-p[l];
+}
+
+int main() {
+    auto result = pair_sum({1,3,4,7,9},11);
+    assert(result && result->first==2 && result->second==3);
+    assert(!pair_sum({},11));
+    assert(max_window_sum({2,1,5,3,4},3)==12);
+    assert(max_window_sum({-5,-2,-7},2)==-7);
+    assert(!max_window_sum({1},2));
+    auto p = build_prefix({2,1,5,3,4});
+    assert(range_sum(p,1,4)==9);
+    assert(range_sum(p,2,2)==0);
+}
+~~~
+
+### Python
+
+~~~python
+def pair_sum(a, target):
+    left, right = 0, len(a)-1
+    while left < right:
+        s = a[left]+a[right]
+        if s == target:
+            return left, right
+        if s < target:
+            left += 1
+        else:
+            right -= 1
+    return None
+
+def max_window_sum(a, k):
+    if not 1 <= k <= len(a):
+        return None
+    current = 0
+    for i in range(k):
+        current += a[i]
+    best = current
+    for i in range(k, len(a)):
+        current = current-a[i-k]+a[i]
+        best = max(best,current)
+    return best
+
+def build_prefix(a):
+    p = [0]
+    for x in a:
+        p.append(p[-1]+x)
+    return p
+
+def range_sum(p,l,r):
+    return p[r]-p[l]
+
+assert pair_sum([1,3,4,7,9],11)==(2,3)
+assert pair_sum([],11) is None
+assert max_window_sum([2,1,5,3,4],3)==12
+assert max_window_sum([-5,-2,-7],2)==-7
+assert max_window_sum([1],2) is None
+p = build_prefix([2,1,5,3,4])
+assert range_sum(p,1,4)==9
+assert range_sum(p,2,2)==0
+~~~
+
+The [next lesson](/DSA-Guide/Arrays/Two-Dimensional/) extends indexed access to rows and columns.
