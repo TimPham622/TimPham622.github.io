@@ -71,7 +71,7 @@ FUNCTION REMOVE(key)
     RETURN false
 ~~~
 
-::: example Looking up a colliding key
+::: example Bucket lookup
 In bucket 5, the entries appear in the order (12,31), (19,42), (26,17). Find key 19 and then remove key 12.
 
 **Solution**
@@ -101,7 +101,7 @@ $$
 i_t=(h(k)+t)\bmod m.
 $$
 
-::: example Inserting three colliding keys
+::: example Linear probing
 Use capacity 5 and the keys 4, 9 and 14, all with home index 4. Ignore resizing for this illustrative table.
 
 **Solution**
@@ -213,7 +213,7 @@ Chaining can have $\alpha>1$ because a bucket can store several entries. Linear 
 
 If a table becomes too crowded, allocate a larger array and insert every live entry again using the new capacity.
 
-::: example Why copying slots is not enough
+::: example Rehashing
 A key 12 has index 5 in a table of capacity 7. If the capacity doubles to 14, its new home index is 12.
 
 **Solution**

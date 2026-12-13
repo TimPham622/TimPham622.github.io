@@ -128,7 +128,7 @@ This means that $T(n)$ has the same asymptotic order of growth as $g(n)$.
 \end{tikzpicture}
 ~~~
 
-::: example Establishing a tight bound
+::: example Tight bounds
 Show that $T(n)=2n+3$ is $\Theta(n)$.
 
 **Solution**
@@ -154,7 +154,7 @@ Here is how to read the three conclusions for $T(n)=2n+3$:
 
 An upper bound may be loose. For example, saying a trip takes at most a day might be true when the trip actually takes an hour. Big Theta is useful when we want to describe the growth more closely.
 
-::: note Bounds and cases are different ideas
+::: note Bounds vs cases
 Big O is not a synonym for worst case. Big Omega is not a synonym for best case. Each is a type of mathematical bound. We can describe the growth of a best-case, worst-case or average-case function using any of these notations.
 :::
 
@@ -176,7 +176,7 @@ What if we need two passes, one to compute the total and another to count the ma
 Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall asymptotic growth.
 :::
 
-::: example Two different input sizes
+::: example Two input sizes
 A program reads every item in an array of length $n$, then every item in a second array of length $m$. It performs one operation per item. Find the time complexity.
 
 **Solution**
@@ -248,7 +248,7 @@ Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, 
 
 For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
 
-::: example Comparing two loop patterns
+::: example Loop counts
 Compare the work of two independent loops of length $n$ with two nested loops, each of length $n$.
 
 **Solution**
@@ -311,7 +311,7 @@ $$
 
 That is why the base is normally omitted in asymptotic notation.
 
-::: example A doubling loop
+::: example Doubling
 How many iterations occur when a counter starts at 1 and doubles while it is less than 32?
 
 **Solution**
@@ -501,7 +501,7 @@ E[T]&=\frac{1+2+\cdots+n}{n}\\
 \end{aligned}
 $$
 
-::: example An array of eight marks
+::: example Average comparisons
 Under the equally likely successful-position assumption, find the average number of comparisons.
 
 **Solution**
@@ -521,7 +521,7 @@ We cannot infer an average-case bound from best and worst cases alone. When no c
 
 ## J. Putting the method together
 
-::: example Analysing a dependent inner loop
+::: example Dependent loops
 Find the growth of this code, where $n$ is a positive integer and visits is a counter.
 
 ~~~pseudocode

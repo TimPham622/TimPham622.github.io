@@ -85,7 +85,7 @@ An API is a list of operations that a program makes available to other code. Her
 
 We use NOT_FOUND as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.
 
-::: example A locker map
+::: example Locker map
 Start with an empty map. Execute these operations in order.
 
 ~~~pseudocode
@@ -153,7 +153,7 @@ The symbol mod means "the remainder after dividing". For example, $10=7(1)+3$, s
 
 Even negative keys can be assigned a nonnegative remainder: $-1=7(-1)+6$, so the mathematical remainder is 6. The implementation lesson explains how to handle this consistently in both languages.
 
-::: example Mapping keys into seven slots
+::: example Hash indices
 Let $m=7$. Find the home indices for keys 12, 19 and 26.
 
 **Solution**

@@ -201,7 +201,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/kansas-city-control-tower.jpg'))).length > 0);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/edsger-dijkstra.jpg'))).length > 0);
-    assert.match(html, /Example 3 — Bottom-up heap construction/);
+    assert.match(html, /Example 3 — Bottom-up construction/);
     assert.match(html, /katex-display/);
     assert.doesNotMatch(html, /<svg/);
     const images = [...html.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)];
@@ -370,4 +370,19 @@ test('Vector-inspired compact typography retains technical layout and full readi
   assert.match(css, /h1\{font:normal 32px\/1\.2 Georgia,serif/);
   assert.match(css, /\.context-thumb figcaption\{font:13px\/1\.42 Arial,sans-serif/);
   assert.match(css, /\.section-heading\{border-bottom:1px solid #862633/);
+});
+
+test('instructional boxes use subtle serif titles, content width and native solution disclosure', async () => {
+  const css = await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8');
+  assert.match(css, /\.callout,\.worked-solution\{width:fit-content;max-width:100%;min-width:0;[^}]*font:400 16px\/1\.6 Georgia,"Times New Roman",serif/);
+  assert.match(css, /\.callout>header\{font:700 16px\/1\.4 Georgia,"Times New Roman",serif;[^}]*background:transparent;[^}]*border:0/);
+  assert.match(css, /\.worked-solution>summary\{cursor:pointer;background:transparent;[^}]*font:700 16px\/1\.4 Georgia,"Times New Roman",serif/);
+  assert.match(css, /\.callout\.note\{background:#faf6e9;border-color:#b6a066\}/);
+  assert.match(css, /\.callout\.example\{background:#fffaf0;border-color:#57806b\}/);
+  assert.match(css, /\.worked-solution\{border:1px solid #57806b;background:#fffaf0\}/);
+  assert.doesNotMatch(css, /\.worked-solution\[open\]>summary\{[^}]*background:/);
+  const { html } = renderMarkdown('::: note Bounds vs cases\n\nAn explanation.\n\n:::\n\n::: example Rehashing\n\nA worked example.\n\n:::\n\n::: solution Solution — Two Sum\n\nA solution.\n\n:::');
+  assert.match(html, /<header>Note — Bounds vs cases<\/header>/);
+  assert.match(html, /<header>Example 1 — Rehashing<\/header>/);
+  assert.match(html, /<details class="worked-solution"><summary>Solution — Two Sum<\/summary>/);
 });

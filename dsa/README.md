@@ -59,7 +59,7 @@ The single header template is `dsa/templates/header.html`. The generator inserts
 
 ## Collapsible worked solutions
 
-Use `::: solution Show worked solution — Problem title` followed by Markdown explanation, TikZ diagram fences, and language code fences, then close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.
+Use `::: solution Solution — Short problem name` (or `::: solution Solution`) followed by Markdown explanation, TikZ diagram fences, and language code fences, then close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.
 
 ## Pseudocode-first lessons
 
@@ -82,3 +82,9 @@ The guide adopts compact legacy Vector proportions while keeping its own Georgia
 A native open-by-default contents disclosure appears after the introductory material and before the first top-level section, or at the start of the article if there is no introduction. The existing heading links remain valid; pages without section headings omit the contents box. Code and worked-solution disclosure controls are separate and unchanged.
 
 Contextual Commons photographs float right within their commentary boxes at responsive widths of 180–280px, with a 16px gap from prose, natural aspect ratio, and existing attribution and caption treatments. On narrow screens they stack. Technical TikZ diagrams remain centred and responsive, with their 690px maximum image width. Existing content, code formatting, equations and tables remain intact; the stylesheet only compacts spacing and presentation. No Markdown lesson changes are needed, and the portfolio and blog are unaffected.
+
+## Instructional boxes
+
+Notes, definitions, rules, explanations, numbered examples and worked solutions share compact content-width boxes (maximum 100% of the article), thin borders and pale semantic tints. Georgia is used for instructional titles and ordinary box content; no solid header bands. Keep the existing code fonts, syntax highlighting, equations and technical blocks. Native worked-solution disclosure remains closed by default.
+
+Choose a short, plain topic label, preferably one to four words (up to five when needed), after the callout type. The generator supplies the type and example numbering. For example, `::: example Rehashing` renders as "Example — Rehashing" with its number automatically added. Use "Solution" or a short problem name after "Solution —" for collapsible answers. Keep the official problem title in its existing heading. The full explanation belongs in the body, not the title. These rules apply to existing and future lessons through the shared stylesheet and authoring conventions.

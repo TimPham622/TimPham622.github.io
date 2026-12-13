@@ -22,7 +22,7 @@ We could time a program using a clock, but this would tell us how it performed o
 
 We will begin with small programs that read numbers, repeat instructions and store results. There is no need to know any particular searching or sorting algorithm. We assume only basic familiarity with variables, lists or arrays, conditions, loops and the mathematics of functions, sequences and logarithms.
 
-::: note A model, not a stopwatch
+::: note Complexity and runtime
 Complexity describes growth under stated assumptions. It is not a prediction of an exact runtime in seconds or an exact number of bytes on a particular computer.
 :::
 

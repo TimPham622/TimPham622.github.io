@@ -45,7 +45,7 @@ Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space
 
 The word **scalar** means a single value, such as a number, rather than an array of values.
 
-::: example Separate the three kinds of space
+::: example Input, working and output space
 Suppose the input contains 100 marks and the program keeps a running total. For illustration, count one storage cell per mark and one for the total, ignoring a few fixed-size loop variables.
 
 **Solution**
@@ -149,7 +149,7 @@ There are $n$ rows, each with $n$ entries, so there are $n^2$ entries. The outpu
 
 If we only want a count of matching pairs, keeping the entire table is unnecessary. The count can be updated in a single variable. The same nested-loop pattern can require quadratic time and constant auxiliary space.
 
-::: example Comparing two programs
+::: example Time and space
 One program compares every ordered pair of marks and counts equal pairs. Another stores the result of every comparison in a table. Compare the time and space requirements.
 
 **Solution**
@@ -161,7 +161,7 @@ The first retains a scalar count, so its auxiliary space is $\Theta(1)$ and tota
 
 The diagram above assumes four distinct marks, so only comparisons of a student with themselves produce 1. If two students share a mark, the corresponding off-diagonal cells are also 1. The number of cells does not change.
 
-::: example Reading a table entry
+::: example Comparison table
 For marks [7, 4, 7], construct the comparison table.
 
 **Solution**
@@ -248,7 +248,7 @@ There are $n+1$ active frames at the deepest point, each containing a fixed amou
 
 The same result can be computed with an iterative loop using constant extra storage, or simply returned directly as $n$. The purpose of the recursive code is to see why unfinished calls occupy memory.
 
-::: note A recursion model
+::: note Recursion assumptions
 Some implementations may eliminate or change function calls through optimisation. Others impose limits on recursion depth. We are analysing the call structure expressed in pseudocode, assuming each unfinished call has a frame. We are not predicting the exact memory usage of a particular implementation.
 :::
 
@@ -310,7 +310,7 @@ The deepest chain has $n$ edges and $n+1$ nodes. Each node represents a call wit
 
 If the program instead stored all $2^n$ plans, it would have exponential output space. Storing each plan explicitly as a length-$n$ sequence of choices would require $\Theta(n2^n)$ output cells.
 
-::: rule Analysing recursive space
+::: rule Recursive space
 For sequential recursion, count the maximum number of simultaneously active calls and the storage retained by each. The total number of calls measures work, not necessarily peak memory.
 :::
 
@@ -332,7 +332,7 @@ For the two scalar recursion examples, the input itself occupies a constant numb
 
 ### A final worked example
 
-::: example Repeated temporary arrays
+::: example Temporary arrays
 Suppose a program builds a temporary array of $n$ values for each of $n$ passes, using it and discarding it before the next pass. Compare this with keeping every array until all passes finish.
 
 **Solution**

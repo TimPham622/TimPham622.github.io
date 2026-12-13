@@ -72,7 +72,7 @@ For example, follow the path 10 → 8 → 3. We know 10 ≥ 8 and 8 ≥ 3, so 10
 
 Notice that 5 is to the left of 8. That is perfectly legal: the heap property says nothing about the relative order of siblings.
 
-::: example Recognising a heap
+::: example Heap check
 Consider these two complete binary trees.
 
 ~~~heap
@@ -133,7 +133,7 @@ To see where the parent formula comes from, solve the two child equations for $i
 
 The floor symbol $\lfloor x\rfloor$ means round down to the nearest integer. For left children, $j=2i+1$, so $(j-1)/2=i$ exactly. For right children, $j=2i+2$, so $(j-1)/2=i+\frac12$. Rounding that down also gives $i$. This lets us use a single formula for either type of child.
 
-::: example Finding relatives
+::: example Parent and child indices
 In a heap of seven elements, find the children of index 2 and the parent of index 4.
 
 **Solution**
@@ -233,7 +233,7 @@ Here is why the floor formula works. The existence condition is $2i+1<n$. Since 
 
 For an array with 7 values, the parents have indices 0, 1 and 2. The leaves have indices 3 through 6. For an array with 6 values, the same parent indices exist, but parent 2 has only its left child.
 
-::: example Bottom-up heap construction
+::: example Bottom-up construction
 Build a max-heap from the original priorities $[4,10,3,5,1,8,2]$.
 
 **Solution**

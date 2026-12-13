@@ -24,7 +24,7 @@ Each worked solution below has one pseudocode derivation, then complete C++ and 
 
 Determine whether a sequence of integers contains a repeated value.
 
-::: solution Show worked solution — Contains Duplicate
+::: solution Solution — Contains Duplicate
 A direct method compares pairs of entries. That can require quadratic work. Instead, keep the values we have already inspected in a set.
 
 The direct approach might compare the first value with every later value, then the second with every later value, and so on. This gives up to $n(n-1)/2$ comparisons, just as in the [time complexity lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/). Instead, after reading a value, record it in a set so that the next value can be checked against everything already seen using one membership operation.
@@ -99,7 +99,7 @@ Determine whether two strings consist of the same characters with the same multi
 
 In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and b.
 
-::: solution Show worked solution — Valid Anagram
+::: solution Solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
 
 For the strings "baba" and "abba":
@@ -183,7 +183,7 @@ class Solution:
 
 Find two different positions whose values sum to a given target. The official problem guarantees one valid answer.
 
-::: solution Show worked solution — Two Sum
+::: solution Solution — Two Sum
 Suppose the current value is $x$ and the target is $T$. The other value must be
 
 $$

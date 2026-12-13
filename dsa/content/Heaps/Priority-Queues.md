@@ -66,7 +66,7 @@ In the example above, reading the top returns 10. If we read the top again witho
 
 If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
 
-::: example Insert priority 12
+::: example Insert 12
 Start with the heap from Section B.
 
 ~~~heap
@@ -100,7 +100,7 @@ At every swap the inserted value is larger than its old parent. Moving the large
 
 Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root's position and delete its old position. This preserves completeness.
 
-::: example Remove priority 12
+::: example Remove 12
 Use the heap produced by the previous example. Save 12 as the value to return and replace it with the last element, 4.
 
 ~~~heap
@@ -199,7 +199,7 @@ So far we have only stored integer priorities. In a real program we want the job
 
 If two jobs have equal priority, the job with the smaller arrival number should be processed first. A tuple is a group of values stored together. Compare the priority first. If the priorities are equal, compare the arrival numbers so that the earlier job wins. Comparing a group of values from first to last is called lexicographic comparison.
 
-::: example Scheduling with ties
+::: example Equal priorities
 Four jobs arrive in the following order.
 
 | Job | Priority | Arrival number |
@@ -451,7 +451,7 @@ These are three Easy problems in which a heap is a natural fit. Try each problem
 
 Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.
 
-::: solution Show worked solution — Last Stone Weight
+::: solution Solution — Last Stone Weight
 **Idea.** A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive.
 
 Take stones of weights 9, 6, 4 and 3.
@@ -526,7 +526,7 @@ class Solution:
 
 For each of $k$ operations, replace a largest pile of gifts with the integer part of its square root. Return the total number of gifts left.
 
-::: solution Show worked solution — Take Gifts From the Richest Pile
+::: solution Solution — Take Gifts
 **Idea.** The next pile to update is always the largest. Remove the root, replace its value with the floor of its square root, and put the result back into the max-heap.
 
 For piles 16, 9 and 4 with $k=3$:
@@ -611,7 +611,7 @@ The running total may exceed the range of a C++ int, so use long long. Python's 
 
 Maintain a collection of scores arriving over time. After each new score, report the $k$th largest score among all those seen so far, counting duplicates.
 
-::: solution Show worked solution — Kth Largest Element in a Stream
+::: solution Solution — Kth Largest
 **Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first k scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
 
 Let $k=3$ and start with scores 2, 5 and 8.
