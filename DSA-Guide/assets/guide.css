@@ -24,12 +24,20 @@ p{margin:7px 0 10px}li{margin:3px 0}
 .toc[open] summary .toc-hide{display:inline}
 .toc summary .toc-hide,.toc summary .toc-show{font-weight:normal;color:#0645ad}
 .toc ol{padding-left:0;margin:6px 0 0;list-style:none}.toc ol ol{padding-left:18px;margin:0}.toc li{margin:2px 0}
-.callout{margin:14px 0;border:1px solid #86a48d;background:#edf4ea;break-inside:avoid}
-.callout>header{font:bold 14px Arial,sans-serif;padding:6px 10px;background:#d4e6d2;color:#214c37;border-bottom:1px solid #86a48d}
-.callout>.inside{padding:3px 12px 8px}.callout.example{background:#fff8e7;border-color:#57806b}.callout.example>header{background:#28604b;color:#fff;border-bottom:0}
-.callout.note{background:#fbf1d6;border-color:#b6a066}.callout.note>header{background:#ebdab1;color:#4d3e1f;border-color:#b6a066}
-.callout.why{background:#eef3f8;border-color:#91a5bd}.callout.why>header{background:#dce7f1;color:#294968;border-color:#91a5bd}
-.callout .inside>p:has(>strong:only-child){border-top:1px solid #c8c9b7;padding-top:10px}
+/* Subtle, content-width instructional boxes; no separate coloured header bands. */
+.callout,.worked-solution{width:fit-content;max-width:100%;min-width:0;margin:12px 0;padding:8px 12px;font:400 16px/1.6 Georgia,"Times New Roman",serif;color:#222222;overflow-wrap:break-word}
+.callout{border:1px solid #86a48d;background:#f2f6ef;break-inside:avoid}
+.callout>header{font:700 16px/1.4 Georgia,"Times New Roman",serif;padding:0;background:transparent;color:#214c37;border:0;margin:0 0 4px}
+.callout>.inside{padding:0;min-width:0;max-width:100%}
+.callout.example{background:#fffaf0;border-color:#57806b}
+.callout.example>header{color:#28604b}
+.callout.note{background:#faf6e9;border-color:#b6a066}
+.callout.note>header{color:#655126}
+.callout.why{background:#f1f5f9;border-color:#91a5bd}
+.callout.why>header{color:#294968}
+.callout .inside>p:has(>strong:only-child){border:0;padding-top:0}
+.callout .inside>:first-child,.solution-body>:first-child{margin-top:0}
+.callout .inside>:last-child,.solution-body>:last-child{margin-bottom:0}
 figure{margin:14px 0;text-align:center;break-inside:avoid}figure.tikz-figure img{display:block;width:auto;max-width:min(100%,690px);height:auto;margin:auto}
 figcaption{font:italic 13px/1.4 Georgia,serif;color:#555;margin-top:5px}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.07em}
@@ -86,11 +94,12 @@ img{max-width:100%;height:auto}
 @media print{.context-box{break-inside:avoid}.context-box .context-thumb{max-width:180px}}
 
 /* Native, keyboard-accessible closed-by-default worked solutions. */
-.worked-solution{margin:12px 0 18px;border:1px solid #57806b;background:#fff8e7}
-.worked-solution>summary{cursor:pointer;background:#e0ebe0;color:#214c37;font:bold 14px/1.5 Arial,sans-serif;padding:7px 10px}
+.worked-solution{border:1px solid #57806b;background:#fffaf0}
+.worked-solution>summary{cursor:pointer;background:transparent;color:#214c37;font:700 16px/1.4 Georgia,"Times New Roman",serif;padding:0;list-style-position:inside}
 .worked-solution>summary:focus-visible{outline:2px solid #862633;outline-offset:2px}
-.worked-solution[open]>summary{background:#28604b;color:white}
-.solution-body{padding:3px 12px 9px;min-width:0}
+.worked-solution[open]>summary{margin-bottom:6px}
+.solution-body{padding:0;min-width:0;max-width:100%}
+@media(max-width:520px){.callout,.worked-solution{padding:8px 10px}}
 
 /* Code disclosure uses native details/summary; the old code layout is unchanged. */
 .code-block>summary.code-label{cursor:pointer;list-style-position:inside}
