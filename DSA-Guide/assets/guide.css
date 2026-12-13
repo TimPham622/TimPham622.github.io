@@ -86,3 +86,14 @@ img{max-width:100%;height:auto}
 .worked-solution>summary:focus-visible{outline:2px solid #862633;outline-offset:2px}
 .worked-solution[open]>summary{background:#28604b;color:white}
 .solution-body{padding:4px 16px 14px;min-width:0}
+
+/* Code disclosure uses native details/summary; the old code layout is unchanged. */
+.code-block>summary.code-label{cursor:pointer;list-style-position:inside}
+.code-block:not([open])>summary.code-label{border-bottom:0}
+.code-block>summary.code-label:hover{background:#e2e2e2}
+.code-block>summary.code-label:focus-visible,.code-controls button:focus-visible{outline:2px solid #862633;outline-offset:2px}
+.code-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:16px 0;font:12px Arial,sans-serif;color:#444}
+.code-controls[hidden]{display:none}
+.code-controls button{font:inherit;color:#444;background:#eaeaea;border:1px solid #b9b9b9;padding:5px 10px;cursor:pointer}
+.code-controls button:hover{background:#e2e2e2}
+@media print{.code-controls{display:none!important}}
