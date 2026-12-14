@@ -17,7 +17,7 @@ The guide is generated independently of React and the CMS. npm run build include
 
 ## Mandatory TikZ diagrams
 
-Every DSA diagram must be authored in TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. No hand-authored SVG, HTML image tags or Markdown image embeds. SVG is permitted solely as the compiled output of TikZ. Use a heap or array JSON fence for repeated numeric structures (array fences draw only the array), or a raw TikZ fence for custom diagrams. Raw fences require descriptive alt text on the opening line. For example:
+Every static DSA diagram must be authored in TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. No hand-authored SVG, HTML image tags or Markdown image embeds. SVG is permitted solely as the compiled output of TikZ. Use a heap or array JSON fence for repeated numeric structures (array fences draw only the array), or a raw TikZ fence for custom diagrams. Raw fences require descriptive alt text on the opening line. For example:
 
 ~~~tikz A directed edge from A to B
 \begin{tikzpicture}
@@ -96,3 +96,13 @@ The Arrays chapter follows Algorithm Analysis and precedes Stacks and Queues. It
 ## Stacks, queues and ADTs
 
 The single lesson at /DSA-Guide/Stacks-and-Queues/ introduces the ADT/implementation distinction before maps, sets and priority queues. It covers stack and queue ordering, undo, bracket matching, print-job scheduling, deques, operation costs and concise C++17/Python library APIs. The three linked worked problems are Valid Parentheses, Baseball Game and Number of Recent Calls. The build tests execute the library examples and both language solutions.
+
+## Interactive visualisers
+
+The narrow exception to TikZ-only static diagrams is a live teaching component explicitly requested for demonstrating operations. Insert a fenced block such as:
+
+~~~visualiser
+stack
+~~~
+
+Use `stack`, `queue` or `deque` as the entire block body. The generator creates a trusted, fixed interface and includes the local `visualisers.js` script only on pages with visualisers. Other values fail the build. No arbitrary HTML or scripts are accepted in lesson Markdown. Each widget starts empty, accepts safe integers, updates instantly, highlights additions and peeks, reports empty or invalid operations, and records operation results and snapshots in a scrollable history. Size and Empty? are explicit operations. Reset clears previous history and state. The display limit is 12 values per widget, not a limit of the real data structure. All three use independent state and native controls, with a static fallback when JavaScript is unavailable. The original TikZ diagrams remain mandatory.

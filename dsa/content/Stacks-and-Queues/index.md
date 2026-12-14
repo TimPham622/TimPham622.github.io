@@ -48,6 +48,10 @@ Imagine placing books in a pile. The newest book sits at the top and can be remo
 
 In pseudocode we use POP to return the removed item. Some libraries separate reading from removal. TOP and POP require a nonempty stack; check EMPTY first when the stack might be empty.
 
+~~~visualiser
+stack
+~~~
+
 ::: example Stack order
 Start with an empty stack, push 4, then 7, then 2. Read the top, remove one item, then read the top again.
 
@@ -130,6 +134,10 @@ A queue follows **first in, first out (FIFO)**. Add new items at the back, and r
 
 The queue is empty when there are no waiting items. FRONT and DEQUEUE require a nonempty queue.
 
+~~~visualiser
+queue
+~~~
+
 ::: example Print jobs
 Documents arrive in the order A, B, C. The printer finishes A while document D arrives.
 
@@ -168,6 +176,10 @@ Sometimes we want to add or remove an item at either end. A **deque**, pronounce
 ~~~
 
 A deque can act as a stack if we use only its back. It can act as a queue if we add at the back and remove at the front. In an algorithm, choose the smaller interface when it is enough; that makes the intended removal order easier to recognise.
+
+~~~visualiser
+deque
+~~~
 
 ## E. Storage and operation costs
 

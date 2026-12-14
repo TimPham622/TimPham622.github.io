@@ -1,6 +1,6 @@
 # DSA Guide authoring rules
 
-- All technical DSA diagrams MUST originate in PGF/TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. Never hand-author SVG, use Mermaid, draw with HTML/CSS/canvas, or substitute raster diagrams.
+- All static technical DSA diagrams MUST originate in PGF/TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. Never hand-author SVG, use Mermaid, draw with HTML/CSS/canvas, or substitute raster diagrams.
 - Use heap or array JSON fences for repetitive numeric structures; these must generate TikZ. Use raw tikz fences with descriptive alt text for custom diagrams. Use the shared muted blue/amber palette, annotated indices and styles in scripts/dsa-tikz.mjs.
 - Compile diagrams at build time. SVG is allowed only as an output of the TeX compilation pipeline. Never edit generated SVG or gh-pages files as source.
 - Use Markdown, KaTeX, lettered sections, worked examples and original problem-driven explanations. No exercises or generic prologues. Assume SACE Stage 2 Methods and Specialist Mathematics but no university mathematics.
@@ -53,3 +53,8 @@
 ## Stacks, queues and ADTs
 
 - Place the combined introductory lesson after Arrays and before Hash Tables. Explain ADTs as values, operations and behaviour distinct from implementation. Teach LIFO stacks, FIFO queues and deques using practical examples, pseudocode, TikZ and concise standard library APIs. Prefer C++ stack/queue/deque and Python list/deque; do not teach manual storage or circular-buffer implementation here. Explain empty-container behaviour, return-value differences and the cost of removing the first entry of a Python list. Link back to this introduction from maps, sets and priority queues. Include the three explicitly requested worked LeetCode problems with closed solutions; keep other examples original.
+
+## Interactive teaching visualisers
+
+- Narrow exception to the static TikZ-only rule: explicitly requested interactive teaching components may render their changing state with lightweight local vanilla JavaScript and semantic HTML/CSS. Keep all static technical diagrams in TikZ; never allow arbitrary HTML, SVG or JavaScript in Markdown, and do not replace static illustrations with the widgets. Use an allowlisted `visualiser` fence containing only `stack`, `queue` or `deque`; load the shared script on pages that need it. Keep the existing Vector palette and shared blue/amber diagram colours.
+- Each stack, queue and deque visualiser starts empty, has independent state, accepts safe integers, updates instantly, records operations and results in order, exposes insertion/removal/peek/size/empty/reset, and explains invalid input and empty operations. Reset clears the collection and previous history. Cap the displayed collection at 12 items for readability; this is a demonstration limit, not an ADT restriction. Use keyboard-accessible controls and a no-JavaScript explanation; preserve the static lesson and code examples.

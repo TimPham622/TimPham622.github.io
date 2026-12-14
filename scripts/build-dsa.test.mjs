@@ -179,6 +179,17 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(sq, /Double-ended queues/);
     assert.match(sq, /class="context-thumb"/);
     assert.match(sq, /class="tikz-figure"/);
+    assert.deepEqual([...sq.matchAll(/data-dsa-visualiser="([^"]+)"/g)].map(m=>m[1]), ['stack','queue','deque']);
+    assert.match(sq, /<script defer src="\/DSA-Guide\/assets\/visualisers\.js"><\/script>/);
+    assert.doesNotMatch(home, /assets\/visualisers\.js/);
+    assert.ok(sq.indexOf('id="b-stacks"') < sq.indexOf('data-dsa-visualiser="stack"'));
+    assert.ok(sq.indexOf('data-dsa-visualiser="stack"') < sq.indexOf('id="c-queues"'));
+    assert.ok(sq.indexOf('id="c-queues"') < sq.indexOf('data-dsa-visualiser="queue"'));
+    assert.ok(sq.indexOf('data-dsa-visualiser="queue"') < sq.indexOf('id="d-double-ended-queues"'));
+    assert.ok(sq.indexOf('id="d-double-ended-queues"') < sq.indexOf('data-dsa-visualiser="deque"'));
+    assert.ok(sq.indexOf('data-dsa-visualiser="deque"') < sq.indexOf('id="e-storage-and-operation-costs"'));
+    assert.equal(await readFile(path.join(temp, 'DSA-Guide/assets/visualisers.js'), 'utf8'),
+      await readFile(new URL('../dsa/visualisers.js', import.meta.url), 'utf8'));
     assert.equal((sq.match(/<details class="worked-solution">/g) || []).length, 3);
     for (const slug of ['valid-parentheses','baseball-game','number-of-recent-calls']) {
       assert.ok(sq.includes('https://leetcode.com/problems/' + slug + '/'));
@@ -474,4 +485,120 @@ test('stack and queue library examples and worked solutions execute in both lang
   } finally {
     await rm(temp, {recursive:true, force:true});
   }
+});
+
+test('interactive visualiser fences are allowlisted, separate from ordinary code and TikZ', () => {
+  for (const kind of ['stack','queue','deque']) {
+    const { html, diagrams } = renderMarkdown('~~~visualiser\n' + kind + '\n~~~');
+    assert.ok(html.includes('data-dsa-visualiser="' + kind + '"'));
+    assert.match(html, /data-viz-controls hidden/);
+    assert.match(html, /data-viz-fallback/);
+    assert.match(html, /data-viz-value type="number"/);
+    assert.match(html, /data-viz-status role="status"/);
+    assert.match(html, /data-viz-history/);
+    for (const action of ['size','empty','reset']) assert.ok(html.includes('data-viz-action="' + action + '"'));
+    assert.doesNotMatch(html, /class="code-block"/);
+    assert.equal(diagrams.size, 0);
+  }
+  assert.throws(() => renderMarkdown('~~~visualiser\n<script>alert(1)</script>\n~~~'), /Unknown interactive visualiser/);
+  assert.throws(() => renderMarkdown('~~~visualiser\nheap\n~~~'), /Unknown interactive visualiser/);
+  assert.throws(() => renderMarkdown('~~~visualiser\nconstructor\n~~~'), /Unknown interactive visualiser/);
+});
+
+test('interactive visualisers handle actual button events, ordering, errors and independent history', async () => {
+  const script = await readFile(new URL('../dsa/visualisers.js', import.meta.url), 'utf8');
+  function node(text = '') {
+    return {
+      textContent: text, className: '', value: '', hidden: true, children: [], listeners: {},
+      append(child) { this.children.push(child); },
+      replaceChildren() { this.children = []; },
+      addEventListener(event, callback) { this.listeners[event] = callback; },
+    };
+  }
+  function makeWidget(kind, actions) {
+    const { html } = renderMarkdown('~~~visualiser\n' + kind + '\n~~~');
+    const fields = Object.fromEntries(['value','items','size','status','history','controls','fallback'].map(k => [k,node()]));
+    const buttons = [...html.matchAll(/data-viz-action="([^"]+)">([^<]+)<\/button>/g)].map(([,action,label]) => {
+      const b = node(label); b.dataset = {vizAction:action}; return b;
+    });
+    assert.deepEqual(buttons.map(b=>b.dataset.vizAction), [...actions,'size','empty','reset']);
+    return {
+      dataset:{dsaVisualiser:kind}, fields,
+      querySelector(selector) { return fields[selector.slice(10,-1)]; },
+      querySelectorAll(selector) { assert.equal(selector,'[data-viz-action]'); return buttons; },
+      click(action, value) {
+        if (value !== undefined) fields.value.value = String(value);
+        const button = buttons.find(b=>b.dataset.vizAction===action);
+        assert.ok(button, action); button.listeners.click();
+      },
+      values() {
+        return fields.items.children.filter(c=>c.className.startsWith('viz-cell')).map(c=>c.children[0].textContent);
+      },
+      highlighted() {
+        return fields.items.children.filter(c=>c.className.includes('is-highlighted')).map(c=>c.children[0].textContent);
+      }
+    };
+  }
+  const stack = makeWidget('stack',['push','pop','top']);
+  const queue = makeWidget('queue',['enqueue','dequeue','front']);
+  const deque = makeWidget('deque',['push-front','push-back','pop-front','pop-back','front','back']);
+  const document = {
+    querySelectorAll(selector) { assert.equal(selector,'[data-dsa-visualiser]'); return [stack,queue,deque]; },
+    createElement() { return node(); },
+  };
+  runInNewContext(script,{document});
+  for (const w of [stack,queue,deque]) {
+    assert.deepEqual(w.values(), []);
+    assert.equal(w.fields.controls.hidden,false);
+    assert.equal(w.fields.fallback.hidden,true);
+    assert.equal(w.fields.size.textContent,'Size: 0 · Empty: true');
+  }
+  stack.click('pop');
+  assert.match(stack.fields.status.textContent,/empty/);
+  stack.click('top');
+  assert.match(stack.fields.status.textContent,/no value to read/);
+  stack.click('push','');
+  assert.match(stack.fields.status.textContent,/whole number/);
+  stack.click('push','1.5');
+  assert.match(stack.fields.status.textContent,/whole number/);
+  stack.click('push','9007199254740992');
+  assert.match(stack.fields.status.textContent,/whole number/);
+  stack.click('push',4); stack.click('push',7); stack.click('push',-2);
+  assert.deepEqual(stack.values(),['-2','7','4']);
+  assert.deepEqual(stack.highlighted(),['-2']);
+  stack.click('top');
+  assert.match(stack.fields.status.textContent,/Read -2/);
+  assert.deepEqual(stack.values(),['-2','7','4']);
+  stack.click('pop');
+  assert.match(stack.fields.status.textContent,/Removed -2/);
+  assert.deepEqual(stack.values(),['7','4']);
+  stack.click('size'); assert.equal(stack.fields.status.textContent,'Size: 2');
+  stack.click('empty'); assert.equal(stack.fields.status.textContent,'Empty?: false');
+  assert.deepEqual(queue.values(),[]);
+  queue.click('enqueue',4); queue.click('enqueue',7); queue.click('enqueue',2);
+  queue.click('front'); assert.deepEqual(queue.highlighted(),['4']);
+  queue.click('dequeue'); assert.deepEqual(queue.values(),['7','2']);
+  assert.match(queue.fields.status.textContent,/Removed 4/);
+  assert.deepEqual(stack.values(),['7','4']);
+  deque.click('push-back',7); deque.click('push-front',4); deque.click('push-back',2);
+  assert.deepEqual(deque.values(),['4','7','2']);
+  deque.click('front'); assert.deepEqual(deque.highlighted(),['4']);
+  deque.click('back'); assert.deepEqual(deque.highlighted(),['2']);
+  deque.click('pop-front'); deque.click('pop-back'); assert.deepEqual(deque.values(),['7']);
+  deque.click('push-back',7); assert.deepEqual(deque.values(),['7','7']);
+  assert.match(deque.fields.history.children.at(-1).textContent,/Front to back: \[7, 7\]/);
+  assert.ok(stack.fields.history.children.length > 5);
+  assert.match(stack.fields.history.children.at(-1).textContent,/Bottom to top: \[4, 7\]/);
+  stack.click('reset'); assert.deepEqual(stack.values(),[]);
+  assert.equal(stack.fields.history.children.length,1);
+  assert.match(stack.fields.history.children[0].textContent,/Reset/);
+  assert.deepEqual(queue.values(),['7','2']);
+  for(let i=0;i<12;i++) stack.click('push',i);
+  stack.click('push',99); assert.equal(stack.values().length,12);
+  assert.match(stack.fields.status.textContent,/Display limit/);
+  stack.click('reset');
+  stack.fields.value.value = '5';
+  let prevented = false;
+  stack.fields.value.listeners.keydown({key:'Enter',preventDefault(){prevented=true;}});
+  assert.equal(prevented,true); assert.deepEqual(stack.values(),['5']);
 });

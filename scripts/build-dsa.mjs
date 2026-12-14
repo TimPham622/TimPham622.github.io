@@ -37,6 +37,29 @@ function diagramMarkup(diagram, diagrams) {
     (diagram.caption ? '<figcaption>' + escape(diagram.caption) + '</figcaption>' : '') + '</figure>';
 }
 
+function visualiserMarkup(value) {
+  const kind = value.trim();
+  const specs = {
+    stack: { title: 'Stack', order: 'Top to bottom', actions: [['push','Push'],['pop','Pop'],['top','Peek (top)']] },
+    queue: { title: 'Queue', order: 'Front to back', actions: [['enqueue','Enqueue'],['dequeue','Dequeue'],['front','Peek (front)']] },
+    deque: { title: 'Deque', order: 'Front to back', actions: [['push-front','Push front'],['push-back','Push back'],['pop-front','Pop front'],['pop-back','Pop back'],['front','Peek front'],['back','Peek back']] },
+  };
+  if (!Object.hasOwn(specs, kind)) throw new Error('Unknown interactive visualiser: ' + kind);
+  const spec = specs[kind];
+  const buttons = [...spec.actions, ['size','Size'], ['empty','Empty?'], ['reset','Reset']]
+    .map(([action, label]) => '<button type="button" data-viz-action="' + action + '">' + label + '</button>').join('');
+  return '<section class="dsa-visualiser viz-' + kind + '" data-dsa-visualiser="' + kind + '" aria-label="' + spec.title + ' visualiser">' +
+    '<div class="viz-title">' + spec.title + ' visualiser</div>' +
+    '<p data-viz-fallback>Enable JavaScript to try the interactive operations. The static diagram and explanation above show the same ordering rule.</p>' +
+    '<div data-viz-controls hidden><p>Enter an integer, then choose an operation. The display starts empty and updates immediately. Up to 12 items can be displayed.</p>' +
+    '<div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label>' + buttons + '</div>' +
+    '<div class="viz-view"><ol class="viz-items" data-viz-items aria-label="' + spec.order + '"></ol></div>' +
+    '<div class="viz-size" data-viz-size>Size: 0 · Empty: true</div>' +
+    '<p class="viz-status" data-viz-status role="status">The collection is empty.</p>' +
+    '<div class="viz-history-title">Operation history</div><ol class="viz-history" data-viz-history aria-label="Operation history"><li>No operations yet.</li></ol>' +
+    '<p class="viz-hint">Reset clears the collection and history. The boxes show the logical order, not how the library stores or moves items in memory.</p></div></section>';
+}
+
 export function renderMarkdown(source) {
   const headings = [], used = new Set(), diagrams = new Map(), photos = new Set();
   let examples = 0;
@@ -74,6 +97,7 @@ export function renderMarkdown(source) {
           const spec = JSON.parse(text);
           return diagramMarkup(heapTikz(language === 'array' ? { ...spec, arrayOnly: true } : spec), diagrams);
         }
+        if (language === 'visualiser') return visualiserMarkup(text);
         if (language === 'context') return contextMarkup(JSON.parse(text), photos, prefix);
         if (language === 'tikz') return diagramMarkup(rawTikz(text, (lang || '').trim().slice(4).trim()), diagrams);
         if (language === 'svg') throw new Error('Use TikZ for diagrams, not SVG fences');
@@ -272,7 +296,8 @@ function htmlPage(page, pages) {
   return '<!doctype html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + escape(title) + '</title><link rel="canonical" href="' + canonical + '">' +
     '<meta name="description" content="' + escape(page.description || page.title) + '">' +
-    '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script></head>' +
+    '<link rel="stylesheet" href="' + prefix + 'assets/katex.min.css"><link rel="stylesheet" href="' + prefix + 'assets/guide.css"><script defer src="' + prefix + 'assets/navigation.js"></script>' +
+    (page.html.includes('data-dsa-visualiser=') ? '<script defer src="' + prefix + 'assets/visualisers.js"></script>' : '') + '</head>' +
     '<body><a class="skip" href="#main-content">Skip to content</a>' + guideHeader + '<div class="shell">' + sidebar(pages, page.key) +
     '<main class="paper" id="main-content"><article>' + pager(page, pages, 'top') + breadcrumbs(page, pages) + '<h1>' + escape(page.title) + '</h1>' +
     (page.html.includes('<details class="code-block"') ?
@@ -299,6 +324,7 @@ export async function buildGuide({ source = path.join(root, 'dsa/content'), site
   await mkdir(assets, { recursive: true });
   await copyFile(path.join(root, 'dsa/guide.css'), path.join(assets, 'guide.css'));
   await copyFile(path.join(root, 'dsa/navigation.js'), path.join(assets, 'navigation.js'));
+  await copyFile(path.join(root, 'dsa/visualisers.js'), path.join(assets, 'visualisers.js'));
   const katexDist = path.join(root, 'node_modules/katex/dist');
   await copyFile(path.join(katexDist, 'katex.min.css'), path.join(assets, 'katex.min.css'));
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });
