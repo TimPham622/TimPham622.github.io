@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doubly linked lists | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/"><meta name="description" content="Link nodes in both directions, implement stacks and queues, and practise common linked-list techniques."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script><script defer src="/DSA-Guide/assets/visualisers.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/" aria-current="page">Doubly linked lists</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">« Singly linked lists</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/">Hash tables »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a> › Doubly linked lists</nav><h1>Doubly linked lists</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-connections-in-both-directions">A. Connections in both directions</a></li><li><a href="#b-insertion-and-deletion">B. Insertion and deletion</a></li><li><a href="#c-interactive-list">C. Interactive list</a></li><li><a href="#d-stacks-and-queues-using-nodes">D. Stacks and queues using nodes</a></li><li><a href="#e-comparing-costs">E. Comparing costs</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li><li><a href="#g-worked-problems">G. Worked problems</a><ol><li><a href="#206-reverse-linked-list">206. Reverse Linked List</a></li><li><a href="#21-merge-two-sorted-lists">21. Merge Two Sorted Lists</a></li><li><a href="#876-middle-of-the-linked-list">876. Middle of the Linked List</a></li></ol></li></ol></nav></details><h2 id="a-connections-in-both-directions" class="section-heading"><span class="letter">A</span><span>Connections in both directions</span></h2><p>Suppose we know the last node of a singly linked list and want to remove it. We cannot follow next to find the preceding node. We must start at head and search until we reach it.</p>
+<p>A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node&#39;s prev and the last node&#39;s next are NONE.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4875dbe49d52e06007d86775.svg" alt="Three doubly linked nodes with forward and backward arrows" loading="lazy"><figcaption>Three doubly linked nodes with forward and backward arrows</figcaption></figure><p>If a.next refers to b, then b.prev must refer to a. Both connections must agree. This lets us move forwards from head or backwards from tail.</p>
+<h2 id="b-insertion-and-deletion" class="section-heading"><span class="letter">B</span><span>Insertion and deletion</span></h2><p>To insert a new node before an existing node q, let p be the node before q. When inserting at the end, q is NONE and p is tail.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre><code>PROCEDURE insert_between(p, q, x)
+    new ← NEW NODE(x)
+    new.prev ← p
+    new.next ← q
+    IF p = NONE
+        head ← new
+    ELSE
+        p.next ← new
+    IF q = NONE
+        tail ← new
+    ELSE
+        q.prev ← new
+    n ← n + 1</code></pre></div></details><p>The caller supplies two neighbouring nodes, or NONE at an end. For an empty list both are NONE. The procedure changes head or tail when the new node is at an end. Otherwise it changes the adjacent nodes&#39; connections.</p>
+<section class="callout example"><header>Example 1 — Remove 7</header><div class="inside"><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/8fd10929358785aef86cda40.svg" alt="Remove 7 and reconnect 4 and 2 in both directions" loading="lazy"><figcaption>Remove 7 and reconnect 4 and 2 in both directions</figcaption></figure><p>Set 4.next to 2 and 2.prev to 4. The remaining nodes can now find each other in either direction. No other nodes need to move.</p>
+</div></section><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre><code>FUNCTION remove(q)
+    p ← q.prev
+    r ← q.next
+    IF p = NONE
+        head ← r
+    ELSE
+        p.next ← r
+    IF r = NONE
+        tail ← p
+    ELSE
+        r.prev ← p
+    n ← n - 1
+    RETURN q.value</code></pre></div></details><p>This procedure assumes q belongs to the list. When q is the only node, both head and tail become NONE. Removing a known node takes constant work because both neighbours are available. Finding that node by value or position may still take linear time.</p>
+<h2 id="c-interactive-list" class="section-heading"><span class="letter">C</span><span>Interactive list</span></h2><p>The display includes forward and backward links. Insert at index 0 or at the current size to change the head or tail. Read an index near the end to see how starting at tail can reduce the number of visited nodes.</p>
+<section class="dsa-visualiser viz-doubly-linked" data-dsa-visualiser="doubly-linked" aria-label="Doubly linked list visualiser"><div class="viz-title">Doubly linked list visualiser</div><p data-viz-fallback>Enable JavaScript to try the interactive operations. The static diagram and explanation above show the same ordering rule.</p><div data-viz-controls hidden><p>Enter an integer, then choose an operation. The display starts empty and updates immediately. Up to 12 items can be displayed.</p><p>Indices start at 0. Insert accepts indices 0 through Size; delete and read require an existing index. Search uses the value only. Amber marks visited nodes; burgundy outlines the result or new node. Each node has a stable demonstration ID, not a memory address.</p><div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label><label>Index <input data-viz-index type="number" min="0" step="1" inputmode="numeric" value="0"></label><button type="button" data-viz-action="insert">Insert at index</button><button type="button" data-viz-action="erase">Delete at index</button><button type="button" data-viz-action="read">Read index</button><button type="button" data-viz-action="find">Search value</button><button type="button" data-viz-action="size">Size</button><button type="button" data-viz-action="empty">Empty?</button><button type="button" data-viz-action="reset">Reset</button></div><div class="viz-view"><ol class="viz-items" data-viz-items aria-label="Head to tail"></ol></div><div class="viz-size" data-viz-size>Size: 0 · Empty: true</div><p class="viz-status" data-viz-status role="status">The collection is empty.</p><div class="viz-history-title">Operation history</div><ol class="viz-history" data-viz-history aria-label="Operation history"><li>No operations yet.</li></ol><p class="viz-hint">Reset clears the collection and history. The boxes show the logical order, not how the library stores or moves items in memory.</p></div></section><h2 id="d-stacks-and-queues-using-nodes" class="section-heading"><span class="letter">D</span><span>Stacks and queues using nodes</span></h2><p>The <a href="/DSA-Guide/Stacks-and-Queues/">container lesson</a> defined a stack by LIFO behaviour and a queue by FIFO behaviour. Neither definition requires an array or a particular library container. A singly linked list with both head and tail is already enough to implement both efficiently.</p>
+<table>
+<thead>
+<tr>
+<th>ADT operation</th>
+<th>Linked-list operation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stack PUSH(x)</td>
+<td>Insert at head</td>
+</tr>
+<tr>
+<td>Stack POP()</td>
+<td>Remove head</td>
+</tr>
+<tr>
+<td>Stack TOP()</td>
+<td>Read head</td>
+</tr>
+<tr>
+<td>Queue ENQUEUE(x)</td>
+<td>Append at tail</td>
+</tr>
+<tr>
+<td>Queue DEQUEUE()</td>
+<td>Remove head</td>
+</tr>
+<tr>
+<td>Queue FRONT()</td>
+<td>Read head</td>
+</tr>
+</tbody></table>
+<p>For example, a queue containing 4 → 7 → 2 can remove 4 by changing head to the node containing 7. It does not shift 7 or 2. Enqueueing 9 connects the old tail to 9 and updates tail.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>PROCEDURE enqueue(x)
+    PUSH_BACK(x)
+
+FUNCTION dequeue()
+    IF EMPTY()
+        RETURN NOT_FOUND
+    RETURN POP_FRONT()</code></pre></div></details><p>The doubly linked list also supports removing the tail in constant time, so it can implement a deque. It stores an extra reference per node to make this possible.</p>
+<aside class="context-box" aria-label="Queues in practice"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/postal-sorting-tubs.jpg"><img src="/DSA-Guide/assets/photos/postal-sorting-tubs.jpg" alt="A postal clerk working beside several white postal sorting tubs" width="2925" height="2032" loading="lazy" decoding="async"></a><figcaption>Postal sorting tubs and a clerk in Christchurch, New Zealand, August 2007.<small class="photo-credit">Photo: U.S. Air Force / Tech. Sgt. Shane A. Cuomo · <a href="https://commons.wikimedia.org/wiki/File:USPS_sorting_tubs.jpg">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:USPS_sorting_tubs.jpg#Licensing">Public domain (U.S. government work)</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Queues in practice</p><p>Waiting tasks can be represented as a sequence in software, whether they are documents, messages or jobs. A linked queue lets a program add new work at one end and take older work from the other without shifting every waiting item.</p><p>This is a model for managing a collection of waiting work, not a claim that postal sorting uses a particular software representation. The choice between a linked queue and an array-based deque depends on the implementation&#39;s costs.</p></aside><h2 id="e-comparing-costs" class="section-heading"><span class="letter">E</span><span>Comparing costs</span></h2><p>Here n is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Dynamic array</th>
+<th>Singly linked</th>
+<th>Doubly linked</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read by index</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Find a value</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insert at front</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove front</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Append</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> amortised</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove last</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> amortised</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insert after known position/node</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> worst case</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove known node</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> worst case</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> without predecessor</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>These are worst-case time bounds except where marked amortised, under the stated model. A doubly linked list can start a read from the nearer end, but a middle position still requires work proportional to n in the worst case.</p>
+<p>All three use linear entry storage under ordinary growth assumptions. Linked lists also store references and allocation overhead per node. Arrays often use memory more efficiently and can be faster to traverse because nearby entries are accessed together. A linked list is not automatically faster: it helps when the required nodes or ends are already known.</p>
+<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>The list below owns integer nodes, supports read, search, insertion and removal at valid indices, and exposes stack, queue and deque operations through small methods. The C++ class disables copying and releases every owned node. Python uses object references and automatic memory management. The standard C++ std::list already provides a doubly linked sequence; Python has no equivalent general-purpose linked-list container in its standard library. Use collections.deque for ordinary queue operations.</p>
+<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">List</span> {
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> value; Node* prev; Node* next; };
+    Node* head=<span class="hljs-literal">nullptr</span>;
+    Node* tail=<span class="hljs-literal">nullptr</span>;
+    <span class="hljs-type">int</span> n=<span class="hljs-number">0</span>;
+    <span class="hljs-function">Node* <span class="hljs-title">at</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-keyword">if</span> (i&lt;<span class="hljs-number">0</span> || i&gt;=n) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
+        <span class="hljs-keyword">if</span> (i&lt;=n<span class="hljs-number">-1</span>-i) {
+            Node* p=head;
+            <span class="hljs-keyword">while</span> (i--) p=p-&gt;next;
+            <span class="hljs-keyword">return</span> p;
+        }
+        Node* p=tail;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=n<span class="hljs-number">-1</span>; j&gt;i; --j) p=p-&gt;prev;
+        <span class="hljs-keyword">return</span> p;
+    }
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-built_in">List</span>()=<span class="hljs-keyword">default</span>;
+    <span class="hljs-built_in">List</span>(<span class="hljs-type">const</span> List&amp;)=<span class="hljs-keyword">delete</span>;
+    List&amp; <span class="hljs-keyword">operator</span>=(<span class="hljs-type">const</span> List&amp;)=<span class="hljs-keyword">delete</span>;
+    ~<span class="hljs-built_in">List</span>(){ <span class="hljs-keyword">while</span>(head) <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">size</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> n; }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> <span class="hljs-type">const</span> </span>{
+        Node* p=<span class="hljs-built_in">at</span>(i);
+        <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+        <span class="hljs-keyword">return</span> p-&gt;value;
+    }
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> <span class="hljs-type">const</span> </span>{
+        <span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(Node* p=head;p;p=p-&gt;next,++i)
+            <span class="hljs-keyword">if</span>(p-&gt;value==x) <span class="hljs-keyword">return</span> i;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    }
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> x)</span> </span>{
+        <span class="hljs-keyword">if</span>(i&lt;<span class="hljs-number">0</span> || i&gt;n) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        Node* q=i==n ? <span class="hljs-literal">nullptr</span> : <span class="hljs-built_in">at</span>(i);
+        Node* p=q ? q-&gt;prev : tail;
+        Node* fresh=<span class="hljs-keyword">new</span> Node{x,p,q};
+        <span class="hljs-keyword">if</span>(p) p-&gt;next=fresh; <span class="hljs-keyword">else</span> head=fresh;
+        <span class="hljs-keyword">if</span>(q) q-&gt;prev=fresh; <span class="hljs-keyword">else</span> tail=fresh;
+        ++n;
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">erase</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
+        Node* q=<span class="hljs-built_in">at</span>(i);
+        <span class="hljs-keyword">if</span>(!q) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+        <span class="hljs-keyword">if</span>(q-&gt;prev) q-&gt;prev-&gt;next=q-&gt;next; <span class="hljs-keyword">else</span> head=q-&gt;next;
+        <span class="hljs-keyword">if</span>(q-&gt;next) q-&gt;next-&gt;prev=q-&gt;prev; <span class="hljs-keyword">else</span> tail=q-&gt;prev;
+        <span class="hljs-type">int</span> x=q-&gt;value;
+        <span class="hljs-keyword">delete</span> q;
+        --n;
+        <span class="hljs-keyword">return</span> x;
+    }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ <span class="hljs-built_in">insert</span>(<span class="hljs-number">0</span>,x); }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">pop</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">top</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">enqueue</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ <span class="hljs-built_in">insert</span>(n,x); }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">dequeue</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">front</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">pop_back</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(n<span class="hljs-number">-1</span>); }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    List s;
+    s.<span class="hljs-built_in">push</span>(<span class="hljs-number">4</span>); s.<span class="hljs-built_in">push</span>(<span class="hljs-number">7</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">top</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">pop</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">pop</span>()==<span class="hljs-number">4</span>);
+    <span class="hljs-built_in">assert</span>(!s.<span class="hljs-built_in">pop</span>());
+    s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">4</span>); s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">7</span>); s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">2</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">front</span>()==<span class="hljs-number">4</span> &amp;&amp; s.<span class="hljs-built_in">dequeue</span>()==<span class="hljs-number">4</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">pop_back</span>()==<span class="hljs-number">2</span> &amp;&amp; s.<span class="hljs-built_in">front</span>()==<span class="hljs-number">7</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) &amp;&amp; s.<span class="hljs-built_in">find</span>(<span class="hljs-number">9</span>)==<span class="hljs-number">1</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">8</span>) &amp;&amp; s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">8</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span> &amp;&amp; s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>);
+    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">dequeue</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">size</span>()==<span class="hljs-number">0</span>);
+    s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">6</span>); <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">pop_back</span>()==<span class="hljs-number">6</span>);
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, prev=<span class="hljs-literal">None</span>, <span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span></span>):
+        <span class="hljs-variable language_">self</span>.value, <span class="hljs-variable language_">self</span>.prev, <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">next</span> = value, prev, <span class="hljs-built_in">next</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LinkedList</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.head = <span class="hljs-variable language_">self</span>.tail = <span class="hljs-literal">None</span>
+        <span class="hljs-variable language_">self</span>.n = <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">at</span>(<span class="hljs-params">self, i</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt;= i &lt; <span class="hljs-variable language_">self</span>.n:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">if</span> i &lt;= <span class="hljs-variable language_">self</span>.n-<span class="hljs-number">1</span>-i:
+            p = <span class="hljs-variable language_">self</span>.head
+            <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i):
+                p = p.<span class="hljs-built_in">next</span>
+        <span class="hljs-keyword">else</span>:
+            p = <span class="hljs-variable language_">self</span>.tail
+            <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>.n-<span class="hljs-number">1</span>-i):
+                p = p.prev
+        <span class="hljs-keyword">return</span> p
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, i</span>):
+        p = <span class="hljs-variable language_">self</span>.at(i)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> p.value
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">self, x</span>):
+        p, i = <span class="hljs-variable language_">self</span>.head, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">if</span> p.value == x:
+                <span class="hljs-keyword">return</span> i
+            p, i = p.<span class="hljs-built_in">next</span>, i+<span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, i, x</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt;= i &lt;= <span class="hljs-variable language_">self</span>.n:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        q = <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> i == <span class="hljs-variable language_">self</span>.n <span class="hljs-keyword">else</span> <span class="hljs-variable language_">self</span>.at(i)
+        p = <span class="hljs-variable language_">self</span>.tail <span class="hljs-keyword">if</span> q <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> q.prev
+        fresh = Node(x, p, q)
+        <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-variable language_">self</span>.head = fresh
+        <span class="hljs-keyword">else</span>:
+            p.<span class="hljs-built_in">next</span> = fresh
+        <span class="hljs-keyword">if</span> q <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-variable language_">self</span>.tail = fresh
+        <span class="hljs-keyword">else</span>:
+            q.prev = fresh
+        <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self, i</span>):
+        q = <span class="hljs-variable language_">self</span>.at(i)
+        <span class="hljs-keyword">if</span> q <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">if</span> q.prev <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-variable language_">self</span>.head = q.<span class="hljs-built_in">next</span>
+        <span class="hljs-keyword">else</span>:
+            q.prev.<span class="hljs-built_in">next</span> = q.<span class="hljs-built_in">next</span>
+        <span class="hljs-keyword">if</span> q.<span class="hljs-built_in">next</span> <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-variable language_">self</span>.tail = q.prev
+        <span class="hljs-keyword">else</span>:
+            q.<span class="hljs-built_in">next</span>.prev = q.prev
+        <span class="hljs-variable language_">self</span>.n -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> q.value
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.insert(<span class="hljs-number">0</span>,x)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.erase(<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">top</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">enqueue</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-variable language_">self</span>.insert(<span class="hljs-variable language_">self</span>.n,x)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dequeue</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.erase(<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">front</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(<span class="hljs-number">0</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop_back</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.erase(<span class="hljs-variable language_">self</span>.n-<span class="hljs-number">1</span>)
+
+s = LinkedList()
+s.push(<span class="hljs-number">4</span>)
+s.push(<span class="hljs-number">7</span>)
+<span class="hljs-keyword">assert</span> s.top()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.pop()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.pop()==<span class="hljs-number">4</span>
+<span class="hljs-keyword">assert</span> s.pop() <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
+s.enqueue(<span class="hljs-number">4</span>)
+s.enqueue(<span class="hljs-number">7</span>)
+s.enqueue(<span class="hljs-number">2</span>)
+<span class="hljs-keyword">assert</span> s.front()==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> s.dequeue()==<span class="hljs-number">4</span>
+<span class="hljs-keyword">assert</span> s.pop_back()==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> s.front()==<span class="hljs-number">7</span>
+<span class="hljs-keyword">assert</span> s.insert(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) <span class="hljs-keyword">and</span> s.find(<span class="hljs-number">9</span>)==<span class="hljs-number">1</span>
+<span class="hljs-keyword">assert</span> s.insert(<span class="hljs-number">1</span>,<span class="hljs-number">8</span>) <span class="hljs-keyword">and</span> s.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">8</span>
+<span class="hljs-keyword">assert</span> s.get(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span> <span class="hljs-keyword">and</span> s.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>
+<span class="hljs-keyword">assert</span> s.dequeue()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.n==<span class="hljs-number">0</span>
+s.enqueue(<span class="hljs-number">6</span>)
+<span class="hljs-keyword">assert</span> s.pop_back()==<span class="hljs-number">6</span></code></pre></div></details><p>The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.</p>
+<h2 id="g-worked-problems" class="section-heading"><span class="letter">G</span><span>Worked problems</span></h2><p>LeetCode supplies a ListNode type with a val field and a next reference. Unlike our owning C++ classes, these solutions operate on nodes supplied by the problem&#39;s caller. They rearrange references without deleting the supplied nodes.</p>
+<h3 id="206-reverse-linked-list">206. Reverse Linked List</h3><p><a href="https://leetcode.com/problems/reverse-linked-list/">LeetCode 206 — Easy</a></p>
+<p>Given the head of a singly linked list, reverse its order and return the new head.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>For 3 → 8 → 5, keep a reference to the reversed portion and one to the current node. Save the next reference before turning the current arrow around.</p>
+<table>
+<thead>
+<tr>
+<th>Current</th>
+<th>Reversed portion after step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>3 → NONE</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8 → 3 → NONE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5 → 8 → 3 → NONE</td>
+</tr>
+</tbody></table>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code>FUNCTION reverse(head)
+    previous ← NONE
+    current ← head
+    WHILE current ≠ NONE
+        following ← current.next
+        current.next ← previous
+        previous ← current
+        current ← following
+    RETURN previous</code></pre></div></details><p>An empty list returns NONE. Each of n nodes is visited once: time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, auxiliary space <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">ListNode* <span class="hljs-title">reverseList</span><span class="hljs-params">(ListNode* head)</span> </span>{
+        ListNode* prev=<span class="hljs-literal">nullptr</span>;
+        <span class="hljs-keyword">while</span>(head){
+            ListNode* next=head-&gt;next;
+            head-&gt;next=prev;
+            prev=head;
+            head=next;
+        }
+        <span class="hljs-keyword">return</span> prev;
+    }
+};</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">reverseList</span>(<span class="hljs-params">self, head</span>):
+        prev = <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">while</span> head <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            following = head.<span class="hljs-built_in">next</span>
+            head.<span class="hljs-built_in">next</span> = prev
+            prev, head = head, following
+        <span class="hljs-keyword">return</span> prev</code></pre></div></details></div></details><h3 id="21-merge-two-sorted-lists">21. Merge Two Sorted Lists</h3><p><a href="https://leetcode.com/problems/merge-two-sorted-lists/">LeetCode 21 — Easy</a></p>
+<p>Combine two ascending singly linked lists into one ascending list by reusing their nodes.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>For 2 → 6 and 1 → 4 → 8, compare the two first remaining values. Choose 1, then 2, then 4, then 6. The first list is now empty, so connect the remaining 8. A temporary dummy node gives us a starting point without a special case for the first selected node.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre><code>FUNCTION merge(a,b)
+    dummy ← NEW NODE(0)
+    tail ← dummy
+    WHILE a ≠ NONE AND b ≠ NONE
+        IF a.value ≤ b.value
+            tail.next ← a
+            a ← a.next
+        ELSE
+            tail.next ← b
+            b ← b.next
+        tail ← tail.next
+    IF a ≠ NONE
+        tail.next ← a
+    ELSE
+        tail.next ← b
+    RETURN dummy.next</code></pre></div></details><p>The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths m and n the time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(m+n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">ListNode* <span class="hljs-title">mergeTwoLists</span><span class="hljs-params">(ListNode* a,ListNode* b)</span></span>{
+        <span class="hljs-function">ListNode <span class="hljs-title">dummy</span><span class="hljs-params">(<span class="hljs-number">0</span>)</span></span>;
+        ListNode* tail=&amp;dummy;
+        <span class="hljs-keyword">while</span>(a &amp;&amp; b){
+            <span class="hljs-keyword">if</span>(a-&gt;val&lt;=b-&gt;val){
+                tail-&gt;next=a;
+                a=a-&gt;next;
+            }<span class="hljs-keyword">else</span>{
+                tail-&gt;next=b;
+                b=b-&gt;next;
+            }
+            tail=tail-&gt;next;
+        }
+        tail-&gt;next=a ? a : b;
+        <span class="hljs-keyword">return</span> dummy.next;
+    }
+};</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">mergeTwoLists</span>(<span class="hljs-params">self, a, b</span>):
+        dummy = tail = ListNode(<span class="hljs-number">0</span>)
+        <span class="hljs-keyword">while</span> a <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> b <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">if</span> a.val &lt;= b.val:
+                tail.<span class="hljs-built_in">next</span>, a = a, a.<span class="hljs-built_in">next</span>
+            <span class="hljs-keyword">else</span>:
+                tail.<span class="hljs-built_in">next</span>, b = b, b.<span class="hljs-built_in">next</span>
+            tail = tail.<span class="hljs-built_in">next</span>
+        tail.<span class="hljs-built_in">next</span> = a <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> b
+        <span class="hljs-keyword">return</span> dummy.<span class="hljs-built_in">next</span></code></pre></div></details></div></details><h3 id="876-middle-of-the-linked-list">876. Middle of the Linked List</h3><p><a href="https://leetcode.com/problems/middle-of-the-linked-list/">LeetCode 876 — Easy</a></p>
+<p>Return the middle node. If there are two middle nodes, return the second.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>We could count the nodes, then start again to reach the middle. Instead use two references, slow and fast. Move slow one node and fast two nodes in each round.</p>
+<p>For six nodes with indices 0 through 5:</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Slow index</th>
+<th>Fast index</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>NONE</td>
+</tr>
+</tbody></table>
+<p>The slow reference reaches index 3, the second middle. For an odd length, fast stops on the last node and slow reaches the single middle. The test for both fast and fast.next prevents following a missing reference.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>FUNCTION middle(head)
+    slow ← head
+    fast ← head
+    WHILE fast ≠ NONE AND fast.next ≠ NONE
+        slow ← slow.next
+        fast ← fast.next.next
+    RETURN slow</code></pre></div></details><p>After k rounds slow has moved k positions and fast has moved 2k. For n nodes, there are floor(n/2) rounds. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">ListNode* <span class="hljs-title">middleNode</span><span class="hljs-params">(ListNode* head)</span></span>{
+        ListNode* slow=head;
+        ListNode* fast=head;
+        <span class="hljs-keyword">while</span>(fast &amp;&amp; fast-&gt;next){
+            slow=slow-&gt;next;
+            fast=fast-&gt;next-&gt;next;
+        }
+        <span class="hljs-keyword">return</span> slow;
+    }
+};</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">middleNode</span>(<span class="hljs-params">self, head</span>):
+        slow = fast = head
+        <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> fast.<span class="hljs-built_in">next</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            slow = slow.<span class="hljs-built_in">next</span>
+            fast = fast.<span class="hljs-built_in">next</span>.<span class="hljs-built_in">next</span>
+        <span class="hljs-keyword">return</span> slow</code></pre></div></details></div></details><p>The <a href="/DSA-Guide/Hash-Tables/">Hash Tables chapter</a> now combines indexed storage with collections of entries. Separate chaining can use linked lists as buckets, although our teaching implementation uses resizable arrays inside each bucket.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">« Singly linked lists</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/">Hash tables »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/Doubly-Linked-Lists.md">View Markdown source</a></footer></article></main></div></body></html>
