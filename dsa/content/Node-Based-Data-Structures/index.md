@@ -1,0 +1,75 @@
+---
+title: Node-based data structures
+group: Data structures
+order: 5
+description: Understand linked storage, references and singly and doubly linked lists.
+---
+
+An array gives us numbered positions. Reading a known position is fast, but inserting near the beginning may mean moving many existing entries. Can we keep a sequence without requiring its entries to occupy neighbouring positions?
+
+A **node** is a record that stores a value and one or more connections to other nodes. A linked list uses these connections to determine the order of its entries.
+
+## A. Contiguous and linked storage
+
+In the [Arrays chapter](/DSA-Guide/Arrays/) we saw that a C++ vector normally stores its elements next to each other in memory. A CPython list stores neighbouring references to objects instead. Both give direct access by index.
+
+~~~array
+{"values":[12,7,19,4],"highlight":[2],"caption":"An indexed sequence. Index 2 identifies the value 19 directly."}
+~~~
+
+With linked storage, each node can be allocated separately. Instead of calculating the position of the next entry, we follow a connection stored in the current node.
+
+~~~tikz Four linked nodes at separate positions, with arrows showing their logical order
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1.3cm] (a) at (0,0) {12};
+\node[dsa cell,minimum width=1.3cm] (b) at (2,-1.2) {7};
+\node[dsa cell,minimum width=1.3cm] (c) at (4,0) {19};
+\node[dsa cell,minimum width=1.3cm] (d) at (6,-1.2) {4};
+\node[dsa index,above=4mm of a] {head};
+\node[dsa index,right=6mm of d] (end) {NONE};
+\draw[dsa arrow] (a) -- (b);
+\draw[dsa arrow] (b) -- (c);
+\draw[dsa arrow] (c) -- (d);
+\draw[dsa arrow] (d) -- (end);
+\end{tikzpicture}
+~~~
+
+The order is still 12, 7, 19, 4, regardless of where the nodes happen to be stored. The picture is a logical illustration, not a map of real memory addresses.
+
+## B. References
+
+A reference lets a program locate an existing object. In our pseudocode, a variable holding a node refers to that node, rather than containing a separate copy.
+
+~~~pseudocode
+a ← NEW NODE(12)
+b ← NEW NODE(7)
+a.next ← b
+head ← a
+~~~
+
+The first two instructions create separate nodes. The third connects the first node to the second. The last instruction remembers where the list starts.
+
+If we later write a.next.value ← 9, the value in b changes too, because a.next and b refer to the same node.
+
+In C++, a pointer can store the address of a node; nullptr means it points to no object. In Python, an ordinary variable or attribute can refer to a node object; None means there is no next node. We use NONE in shared pseudocode. Neither memory-address arithmetic nor a detailed understanding of allocation is required here.
+
+::: note Node identity
+Two nodes may contain the same value. They remain separate nodes. Comparing the identity of two nodes is different from comparing their stored values.
+:::
+
+## C. Following connections
+
+The **head** identifies the first node. If we also store a **tail**, it identifies the last node. A singly linked list has a next connection in each node; a doubly linked list also has a previous connection.
+
+To read the third node from the head, follow two next connections. We cannot jump to an arbitrary position using an index alone. This is the main trade-off: changing a few connections can be cheap, but finding the right node can be slow.
+
+~~~context
+{"title":"From sequences to networks","paragraphs":["A route can be represented as a sequence of locations, each connected to the next. Changing one part of the route does not require renumbering every location. This is a useful mental model for linked storage, although an actual road network permits many connections rather than just one next location.","Later, trees and graphs will extend the same idea of storing connections between nodes. A linked list is a simple place to learn how those connections work."]}
+~~~
+
+| Lesson | Purpose |
+| --- | --- |
+| [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Read, search, insert, remove, reverse and implement a list |
+| [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Connect both directions; build stacks and queues; compare operation costs |
+
+The chapter builds on [Stacks, queues and ADTs](/DSA-Guide/Stacks-and-Queues/). A stack or queue describes the order of operations; a linked list is one way to implement that behaviour. We will use the same interfaces with different storage.

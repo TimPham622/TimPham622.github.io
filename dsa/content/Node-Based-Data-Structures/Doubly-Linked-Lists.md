@@ -1,0 +1,543 @@
+---
+title: Doubly linked lists
+order: 20
+description: Link nodes in both directions, implement stacks and queues, and practise common linked-list techniques.
+---
+
+## A. Connections in both directions
+
+Suppose we know the last node of a singly linked list and want to remove it. We cannot follow next to find the preceding node. We must start at head and search until we reach it.
+
+A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node's prev and the last node's next are NONE.
+
+~~~tikz Three doubly linked nodes with forward and backward arrows
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index,above=5mm of a] {head};
+\node[dsa index,above=5mm of c] {tail};
+\node[dsa index,left=7mm of a] (l) {NONE};
+\node[dsa index,right=7mm of c] (r) {NONE};
+\draw[dsa arrow] (a) to[bend left=22] (b);
+\draw[dsa arrow] (b) to[bend left=22] (a);
+\draw[dsa arrow] (b) to[bend left=22] (c);
+\draw[dsa arrow] (c) to[bend left=22] (b);
+\draw[dsa arrow] (a)--(l);
+\draw[dsa arrow] (c)--(r);
+\end{tikzpicture}
+~~~
+
+If a.next refers to b, then b.prev must refer to a. Both connections must agree. This lets us move forwards from head or backwards from tail.
+
+## B. Insertion and deletion
+
+To insert a new node before an existing node q, let p be the node before q. When inserting at the end, q is NONE and p is tail.
+
+~~~pseudocode
+PROCEDURE insert_between(p, q, x)
+    new ← NEW NODE(x)
+    new.prev ← p
+    new.next ← q
+    IF p = NONE
+        head ← new
+    ELSE
+        p.next ← new
+    IF q = NONE
+        tail ← new
+    ELSE
+        q.prev ← new
+    n ← n + 1
+~~~
+
+The caller supplies two neighbouring nodes, or NONE at an end. For an empty list both are NONE. The procedure changes head or tail when the new node is at an end. Otherwise it changes the adjacent nodes' connections.
+
+::: example Remove 7
+
+~~~tikz Remove 7 and reconnect 4 and 2 in both directions
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,-1) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\draw[dsa edge,dashed] (a)--(b);
+\draw[dsa edge,dashed] (b)--(c);
+\draw[dsa arrow] (a) to[bend left=18] (c);
+\draw[dsa arrow] (c) to[bend left=18] (a);
+\node[dsa index,below=3mm of b] {removed};
+\end{tikzpicture}
+~~~
+
+Set 4.next to 2 and 2.prev to 4. The remaining nodes can now find each other in either direction. No other nodes need to move.
+:::
+
+~~~pseudocode
+FUNCTION remove(q)
+    p ← q.prev
+    r ← q.next
+    IF p = NONE
+        head ← r
+    ELSE
+        p.next ← r
+    IF r = NONE
+        tail ← p
+    ELSE
+        r.prev ← p
+    n ← n - 1
+    RETURN q.value
+~~~
+
+This procedure assumes q belongs to the list. When q is the only node, both head and tail become NONE. Removing a known node takes constant work because both neighbours are available. Finding that node by value or position may still take linear time.
+
+## C. Interactive list
+
+The display includes forward and backward links. Insert at index 0 or at the current size to change the head or tail. Read an index near the end to see how starting at tail can reduce the number of visited nodes.
+
+~~~visualiser
+doubly-linked
+~~~
+
+## D. Stacks and queues using nodes
+
+The [container lesson](/DSA-Guide/Stacks-and-Queues/) defined a stack by LIFO behaviour and a queue by FIFO behaviour. Neither definition requires an array or a particular library container. A singly linked list with both head and tail is already enough to implement both efficiently.
+
+| ADT operation | Linked-list operation |
+| --- | --- |
+| Stack PUSH(x) | Insert at head |
+| Stack POP() | Remove head |
+| Stack TOP() | Read head |
+| Queue ENQUEUE(x) | Append at tail |
+| Queue DEQUEUE() | Remove head |
+| Queue FRONT() | Read head |
+
+For example, a queue containing 4 → 7 → 2 can remove 4 by changing head to the node containing 7. It does not shift 7 or 2. Enqueueing 9 connects the old tail to 9 and updates tail.
+
+~~~pseudocode
+PROCEDURE enqueue(x)
+    PUSH_BACK(x)
+
+FUNCTION dequeue()
+    IF EMPTY()
+        RETURN NOT_FOUND
+    RETURN POP_FRONT()
+~~~
+
+The doubly linked list also supports removing the tail in constant time, so it can implement a deque. It stores an extra reference per node to make this possible.
+
+~~~context
+{"title":"Queues in practice","image":"postal-sorting","caption":"Postal sorting tubs and a clerk in Christchurch, New Zealand, August 2007.","paragraphs":["Waiting tasks can be represented as a sequence in software, whether they are documents, messages or jobs. A linked queue lets a program add new work at one end and take older work from the other without shifting every waiting item.","This is a model for managing a collection of waiting work, not a claim that postal sorting uses a particular software representation. The choice between a linked queue and an array-based deque depends on the implementation's costs."]}
+~~~
+
+## E. Comparing costs
+
+Here n is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.
+
+| Operation | Dynamic array | Singly linked | Doubly linked |
+| --- | --- | --- | --- |
+| Read by index | $O(1)$ | $O(n)$ | $O(n)$ |
+| Find a value | $O(n)$ | $O(n)$ | $O(n)$ |
+| Insert at front | $O(n)$ | $O(1)$ | $O(1)$ |
+| Remove front | $O(n)$ | $O(1)$ | $O(1)$ |
+| Append | $O(1)$ amortised | $O(1)$ | $O(1)$ |
+| Remove last | $O(1)$ amortised | $O(n)$ | $O(1)$ |
+| Insert after known position/node | $O(n)$ worst case | $O(1)$ | $O(1)$ |
+| Remove known node | $O(n)$ worst case | $O(n)$ without predecessor | $O(1)$ |
+
+These are worst-case time bounds except where marked amortised, under the stated model. A doubly linked list can start a read from the nearer end, but a middle position still requires work proportional to n in the worst case.
+
+All three use linear entry storage under ordinary growth assumptions. Linked lists also store references and allocation overhead per node. Arrays often use memory more efficiently and can be faster to traverse because nearby entries are accessed together. A linked list is not automatically faster: it helps when the required nodes or ends are already known.
+
+## F. Implementations
+
+The list below owns integer nodes, supports read, search, insertion and removal at valid indices, and exposes stack, queue and deque operations through small methods. The C++ class disables copying and releases every owned node. Python uses object references and automatic memory management. The standard C++ std::list already provides a doubly linked sequence; Python has no equivalent general-purpose linked-list container in its standard library. Use collections.deque for ordinary queue operations.
+
+### C++17
+
+~~~cpp
+#include <cassert>
+#include <optional>
+class List {
+    struct Node { int value; Node* prev; Node* next; };
+    Node* head=nullptr;
+    Node* tail=nullptr;
+    int n=0;
+    Node* at(int i) const {
+        if (i<0 || i>=n) return nullptr;
+        if (i<=n-1-i) {
+            Node* p=head;
+            while (i--) p=p->next;
+            return p;
+        }
+        Node* p=tail;
+        for (int j=n-1; j>i; --j) p=p->prev;
+        return p;
+    }
+public:
+    List()=default;
+    List(const List&)=delete;
+    List& operator=(const List&)=delete;
+    ~List(){ while(head) erase(0); }
+    int size() const { return n; }
+    std::optional<int> get(int i) const {
+        Node* p=at(i);
+        if (!p) return std::nullopt;
+        return p->value;
+    }
+    int find(int x) const {
+        int i=0;
+        for(Node* p=head;p;p=p->next,++i)
+            if(p->value==x) return i;
+        return -1;
+    }
+    bool insert(int i,int x) {
+        if(i<0 || i>n) return false;
+        Node* q=i==n ? nullptr : at(i);
+        Node* p=q ? q->prev : tail;
+        Node* fresh=new Node{x,p,q};
+        if(p) p->next=fresh; else head=fresh;
+        if(q) q->prev=fresh; else tail=fresh;
+        ++n;
+        return true;
+    }
+    std::optional<int> erase(int i) {
+        Node* q=at(i);
+        if(!q) return std::nullopt;
+        if(q->prev) q->prev->next=q->next; else head=q->next;
+        if(q->next) q->next->prev=q->prev; else tail=q->prev;
+        int x=q->value;
+        delete q;
+        --n;
+        return x;
+    }
+    void push(int x){ insert(0,x); }
+    std::optional<int> pop(){ return erase(0); }
+    std::optional<int> top() const { return get(0); }
+    void enqueue(int x){ insert(n,x); }
+    std::optional<int> dequeue(){ return erase(0); }
+    std::optional<int> front() const { return get(0); }
+    std::optional<int> pop_back(){ return erase(n-1); }
+};
+int main(){
+    List s;
+    s.push(4); s.push(7);
+    assert(s.top()==7 && s.pop()==7 && s.pop()==4);
+    assert(!s.pop());
+    s.enqueue(4); s.enqueue(7); s.enqueue(2);
+    assert(s.front()==4 && s.dequeue()==4);
+    assert(s.pop_back()==2 && s.front()==7);
+    assert(s.insert(1,9) && s.find(9)==1);
+    assert(s.insert(1,8) && s.erase(1)==8);
+    assert(s.get(1)==9 && s.erase(1)==9);
+    assert(s.dequeue()==7 && s.size()==0);
+    s.enqueue(6); assert(s.pop_back()==6);
+}
+~~~
+
+### Python
+
+~~~python
+class Node:
+    def __init__(self, value, prev=None, next=None):
+        self.value, self.prev, self.next = value, prev, next
+
+class LinkedList:
+    def __init__(self):
+        self.head = self.tail = None
+        self.n = 0
+
+    def at(self, i):
+        if not 0 <= i < self.n:
+            return None
+        if i <= self.n-1-i:
+            p = self.head
+            for _ in range(i):
+                p = p.next
+        else:
+            p = self.tail
+            for _ in range(self.n-1-i):
+                p = p.prev
+        return p
+
+    def get(self, i):
+        p = self.at(i)
+        return None if p is None else p.value
+
+    def find(self, x):
+        p, i = self.head, 0
+        while p is not None:
+            if p.value == x:
+                return i
+            p, i = p.next, i+1
+        return -1
+
+    def insert(self, i, x):
+        if not 0 <= i <= self.n:
+            return False
+        q = None if i == self.n else self.at(i)
+        p = self.tail if q is None else q.prev
+        fresh = Node(x, p, q)
+        if p is None:
+            self.head = fresh
+        else:
+            p.next = fresh
+        if q is None:
+            self.tail = fresh
+        else:
+            q.prev = fresh
+        self.n += 1
+        return True
+
+    def erase(self, i):
+        q = self.at(i)
+        if q is None:
+            return None
+        if q.prev is None:
+            self.head = q.next
+        else:
+            q.prev.next = q.next
+        if q.next is None:
+            self.tail = q.prev
+        else:
+            q.next.prev = q.prev
+        self.n -= 1
+        return q.value
+
+    def push(self, x):
+        self.insert(0,x)
+
+    def pop(self):
+        return self.erase(0)
+
+    def top(self):
+        return self.get(0)
+
+    def enqueue(self, x):
+        self.insert(self.n,x)
+
+    def dequeue(self):
+        return self.erase(0)
+
+    def front(self):
+        return self.get(0)
+
+    def pop_back(self):
+        return self.erase(self.n-1)
+
+s = LinkedList()
+s.push(4)
+s.push(7)
+assert s.top()==7 and s.pop()==7 and s.pop()==4
+assert s.pop() is None
+s.enqueue(4)
+s.enqueue(7)
+s.enqueue(2)
+assert s.front()==4 and s.dequeue()==4
+assert s.pop_back()==2 and s.front()==7
+assert s.insert(1,9) and s.find(9)==1
+assert s.insert(1,8) and s.erase(1)==8
+assert s.get(1)==9 and s.erase(1)==9
+assert s.dequeue()==7 and s.n==0
+s.enqueue(6)
+assert s.pop_back()==6
+~~~
+
+The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.
+
+## G. Worked problems
+
+LeetCode supplies a ListNode type with a val field and a next reference. Unlike our owning C++ classes, these solutions operate on nodes supplied by the problem's caller. They rearrange references without deleting the supplied nodes.
+
+### 206. Reverse Linked List
+
+[LeetCode 206 — Easy](https://leetcode.com/problems/reverse-linked-list/)
+
+Given the head of a singly linked list, reverse its order and return the new head.
+
+::: solution Solution
+For 3 → 8 → 5, keep a reference to the reversed portion and one to the current node. Save the next reference before turning the current arrow around.
+
+| Current | Reversed portion after step |
+| --- | --- |
+| 3 | 3 → NONE |
+| 8 | 8 → 3 → NONE |
+| 5 | 5 → 8 → 3 → NONE |
+
+~~~pseudocode
+FUNCTION reverse(head)
+    previous ← NONE
+    current ← head
+    WHILE current ≠ NONE
+        following ← current.next
+        current.next ← previous
+        previous ← current
+        current ← following
+    RETURN previous
+~~~
+
+An empty list returns NONE. Each of n nodes is visited once: time $O(n)$, auxiliary space $O(1)$.
+
+**C++17**
+
+~~~cpp
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+        ListNode* prev=nullptr;
+        while(head){
+            ListNode* next=head->next;
+            head->next=prev;
+            prev=head;
+            head=next;
+        }
+        return prev;
+    }
+};
+~~~
+
+**Python**
+
+~~~python
+class Solution:
+    def reverseList(self, head):
+        prev = None
+        while head is not None:
+            following = head.next
+            head.next = prev
+            prev, head = head, following
+        return prev
+~~~
+:::
+
+### 21. Merge Two Sorted Lists
+
+[LeetCode 21 — Easy](https://leetcode.com/problems/merge-two-sorted-lists/)
+
+Combine two ascending singly linked lists into one ascending list by reusing their nodes.
+
+::: solution Solution
+For 2 → 6 and 1 → 4 → 8, compare the two first remaining values. Choose 1, then 2, then 4, then 6. The first list is now empty, so connect the remaining 8. A temporary dummy node gives us a starting point without a special case for the first selected node.
+
+~~~pseudocode
+FUNCTION merge(a,b)
+    dummy ← NEW NODE(0)
+    tail ← dummy
+    WHILE a ≠ NONE AND b ≠ NONE
+        IF a.value ≤ b.value
+            tail.next ← a
+            a ← a.next
+        ELSE
+            tail.next ← b
+            b ← b.next
+        tail ← tail.next
+    IF a ≠ NONE
+        tail.next ← a
+    ELSE
+        tail.next ← b
+    RETURN dummy.next
+~~~
+
+The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths m and n the time is $O(m+n)$ and auxiliary space is $O(1)$.
+
+**C++17**
+
+~~~cpp
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* a,ListNode* b){
+        ListNode dummy(0);
+        ListNode* tail=&dummy;
+        while(a && b){
+            if(a->val<=b->val){
+                tail->next=a;
+                a=a->next;
+            }else{
+                tail->next=b;
+                b=b->next;
+            }
+            tail=tail->next;
+        }
+        tail->next=a ? a : b;
+        return dummy.next;
+    }
+};
+~~~
+
+**Python**
+
+~~~python
+class Solution:
+    def mergeTwoLists(self, a, b):
+        dummy = tail = ListNode(0)
+        while a is not None and b is not None:
+            if a.val <= b.val:
+                tail.next, a = a, a.next
+            else:
+                tail.next, b = b, b.next
+            tail = tail.next
+        tail.next = a if a is not None else b
+        return dummy.next
+~~~
+:::
+
+### 876. Middle of the Linked List
+
+[LeetCode 876 — Easy](https://leetcode.com/problems/middle-of-the-linked-list/)
+
+Return the middle node. If there are two middle nodes, return the second.
+
+::: solution Solution
+We could count the nodes, then start again to reach the middle. Instead use two references, slow and fast. Move slow one node and fast two nodes in each round.
+
+For six nodes with indices 0 through 5:
+
+| Round | Slow index | Fast index |
+| --- | --- | --- |
+| Start | 0 | 0 |
+| 1 | 1 | 2 |
+| 2 | 2 | 4 |
+| 3 | 3 | NONE |
+
+The slow reference reaches index 3, the second middle. For an odd length, fast stops on the last node and slow reaches the single middle. The test for both fast and fast.next prevents following a missing reference.
+
+~~~pseudocode
+FUNCTION middle(head)
+    slow ← head
+    fast ← head
+    WHILE fast ≠ NONE AND fast.next ≠ NONE
+        slow ← slow.next
+        fast ← fast.next.next
+    RETURN slow
+~~~
+
+After k rounds slow has moved k positions and fast has moved 2k. For n nodes, there are floor(n/2) rounds. Time is $O(n)$ and auxiliary space is $O(1)$.
+
+**C++17**
+
+~~~cpp
+class Solution {
+public:
+    ListNode* middleNode(ListNode* head){
+        ListNode* slow=head;
+        ListNode* fast=head;
+        while(fast && fast->next){
+            slow=slow->next;
+            fast=fast->next->next;
+        }
+        return slow;
+    }
+};
+~~~
+
+**Python**
+
+~~~python
+class Solution:
+    def middleNode(self, head):
+        slow = fast = head
+        while fast is not None and fast.next is not None:
+            slow = slow.next
+            fast = fast.next.next
+        return slow
+~~~
+:::
+
+The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) now combines indexed storage with collections of entries. Separate chaining can use linked lists as buckets, although our teaching implementation uses resizable arrays inside each bucket.

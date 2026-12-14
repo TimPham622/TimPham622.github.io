@@ -191,7 +191,7 @@ $$
 (n-1)+(n-2)+\cdots+1+0=\frac{n(n-1)}2
 $$
 
-moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries rather than implement the underlying storage here.
+moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries here. In the [next chapter](/DSA-Guide/Node-Based-Data-Structures/), we will see how connecting separate nodes allows a queue to add at one end and remove at the other without shifting entries. The ADT operations and FIFO behaviour will remain the same.
 
 | Operation | C++ default stack/queue or deque | Python list stack or deque |
 | --- | --- | --- |
@@ -519,4 +519,4 @@ class RecentCounter:
 ~~~
 :::
 
-Stacks and queues select an item by its arrival order. In [Hash Tables](/DSA-Guide/Hash-Tables/) we introduce maps and sets, whose operations select entries by their keys. Later, [priority queues](/DSA-Guide/Heaps/Priority-Queues/) select an item by its priority.
+Stacks and queues select an item by its arrival order. Next, [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) shows an alternative way to implement those same operations using linked nodes. In [Hash Tables](/DSA-Guide/Hash-Tables/) we introduce maps and sets, whose operations select entries by their keys. Later, [priority queues](/DSA-Guide/Heaps/Priority-Queues/) select an item by its priority.

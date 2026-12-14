@@ -163,3 +163,10 @@ figure.tikz-figure{margin-inline:auto}
 .viz-hint{font-size:13px;color:#555}
 @media(max-width:520px){.dsa-visualiser{padding:8px}.viz-toolbar label{width:100%}}
 @media print{.dsa-visualiser{display:none}}
+
+/* Live linked chains; the arrows represent references, not physical adjacency. */
+.viz-singly-linked .viz-items,.viz-doubly-linked .viz-items{align-items:flex-start;gap:4px}
+.viz-link,.viz-null{padding:6px 3px;margin:0;white-space:nowrap;color:#253744}
+.viz-node-id{font:12px/1.4 Arial,sans-serif;color:#555;padding:3px}
+.viz-cell.viz-selected .viz-number{outline:2px solid #862633;outline-offset:1px}
+[data-viz-index]{width:5em!important}

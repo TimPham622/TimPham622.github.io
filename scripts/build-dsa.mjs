@@ -39,20 +39,26 @@ function diagramMarkup(diagram, diagrams) {
 
 function visualiserMarkup(value) {
   const kind = value.trim();
+  const linkedActions = [['insert','Insert at index'],['erase','Delete at index'],['read','Read index'],['find','Search value']];
   const specs = {
+    'singly-linked': { title: 'Singly linked list', order: 'Head to tail', actions: linkedActions },
+    'doubly-linked': { title: 'Doubly linked list', order: 'Head to tail', actions: linkedActions },
     stack: { title: 'Stack', order: 'Top to bottom', actions: [['push','Push'],['pop','Pop'],['top','Peek (top)']] },
     queue: { title: 'Queue', order: 'Front to back', actions: [['enqueue','Enqueue'],['dequeue','Dequeue'],['front','Peek (front)']] },
     deque: { title: 'Deque', order: 'Front to back', actions: [['push-front','Push front'],['push-back','Push back'],['pop-front','Pop front'],['pop-back','Pop back'],['front','Peek front'],['back','Peek back']] },
   };
   if (!Object.hasOwn(specs, kind)) throw new Error('Unknown interactive visualiser: ' + kind);
   const spec = specs[kind];
+  const linked = kind === 'singly-linked' || kind === 'doubly-linked';
   const buttons = [...spec.actions, ['size','Size'], ['empty','Empty?'], ['reset','Reset']]
     .map(([action, label]) => '<button type="button" data-viz-action="' + action + '">' + label + '</button>').join('');
   return '<section class="dsa-visualiser viz-' + kind + '" data-dsa-visualiser="' + kind + '" aria-label="' + spec.title + ' visualiser">' +
     '<div class="viz-title">' + spec.title + ' visualiser</div>' +
     '<p data-viz-fallback>Enable JavaScript to try the interactive operations. The static diagram and explanation above show the same ordering rule.</p>' +
     '<div data-viz-controls hidden><p>Enter an integer, then choose an operation. The display starts empty and updates immediately. Up to 12 items can be displayed.</p>' +
-    '<div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label>' + buttons + '</div>' +
+    (linked ? '<p>Indices start at 0. Insert accepts indices 0 through Size; delete and read require an existing index. Search uses the value only. Amber marks visited nodes; burgundy outlines the result or new node. Each node has a stable demonstration ID, not a memory address.</p>' : '') +
+    '<div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label>' +
+    (linked ? '<label>Index <input data-viz-index type="number" min="0" step="1" inputmode="numeric" value="0"></label>' : '') + buttons + '</div>' +
     '<div class="viz-view"><ol class="viz-items" data-viz-items aria-label="' + spec.order + '"></ol></div>' +
     '<div class="viz-size" data-viz-size>Size: 0 · Empty: true</div>' +
     '<p class="viz-status" data-viz-status role="status">The collection is empty.</p>' +

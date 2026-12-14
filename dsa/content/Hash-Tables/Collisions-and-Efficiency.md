@@ -14,7 +14,7 @@ Both approaches must preserve the same map behaviour: each key has at most one v
 
 ## B. Separate chaining
 
-Each array position is a **bucket** containing a collection of entries. Here we use a short resizable list inside each bucket, rather than assuming knowledge of linked lists. Keys mapping to the same position are stored together.
+Each array position is a **bucket** containing a collection of entries. A bucket can use a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a short resizable array. Both let us store multiple keys at one index. Our teaching implementation uses resizable arrays, so its deletion method below uses replacement by the last entry rather than changing node references. Keys mapping to the same position are stored together.
 
 ~~~tikz Separate chaining stores keys 12, 19 and 26 in bucket 5 without overwriting any record.
 \begin{tikzpicture}

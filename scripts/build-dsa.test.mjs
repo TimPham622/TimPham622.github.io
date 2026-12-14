@@ -172,7 +172,23 @@ test('builds the actual guide including foundational analysis and all lesson dia
     }
     const sq = await readFile(path.join(temp, 'DSA-Guide/Stacks-and-Queues/index.html'), 'utf8');
     assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Two-Dimensional\/"/);
-    assert.match(sq, /rel="next" href="\/DSA-Guide\/Hash-Tables\/"/);
+    assert.match(sq, /rel="next" href="\/DSA-Guide\/Node-Based-Data-Structures\/"/);
+    const nodeBase = '/DSA-Guide/Node-Based-Data-Structures/';
+    const nodeRoutes = ['', 'Singly-Linked-Lists/', 'Doubly-Linked-Lists/'];
+    const nodePages = await Promise.all(nodeRoutes.map(key=>readFile(path.join(temp,nodeBase,key,'index.html'),'utf8')));
+    for (let i=0; i<nodePages.length; ++i) {
+      assertSharedHeader(nodePages[i],nodeBase+nodeRoutes[i]);
+      assert.match(nodePages[i], /class="tikz-figure"/);
+      const next = i<2 ? nodeBase+nodeRoutes[i+1] : '/DSA-Guide/Hash-Tables/';
+      assert.ok(nodePages[i].includes('rel="next" href="'+next+'"'));
+    }
+    assert.match(nodePages[1], /data-dsa-visualiser="singly-linked"/);
+    assert.match(nodePages[2], /data-dsa-visualiser="doubly-linked"/);
+    assert.match(nodePages[2], /class="context-thumb"/);
+    assert.equal((nodePages[2].match(/<details class="worked-solution">/g)||[]).length,3);
+    for (const slug of ['reverse-linked-list','merge-two-sorted-lists','middle-of-the-linked-list'])
+      assert.ok(nodePages[2].includes('https://leetcode.com/problems/'+slug+'/'));
+
     assert.match(sq, /Abstract data type/);
     assert.match(sq, /last in, first out/);
     assert.match(sq, /first in, first out/);
@@ -601,4 +617,82 @@ test('interactive visualisers handle actual button events, ordering, errors and 
   let prevented = false;
   stack.fields.value.listeners.keydown({key:'Enter',preventDefault(){prevented=true;}});
   assert.equal(prevented,true); assert.deepEqual(stack.values(),['5']);
+});
+
+test('linked list code and three solutions execute in C++17 and Python', async () => {
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-linked-'));
+  try {
+    const pages=await Promise.all(['Singly-Linked-Lists','Doubly-Linked-Lists'].map(name=>readFile(new URL('../dsa/content/Node-Based-Data-Structures/'+name+'.md',import.meta.url),'utf8')));
+    const cpp=pages.flatMap(s=>[...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    const py=pages.flatMap(s=>[...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    assert.equal(cpp.length,5); assert.equal(py.length,5);
+    const preCpp='#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n';
+    const prePy='class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n';
+    const cppChecks=[
+      '', '',
+      'int main(){ ListNode c(5),b(8,&c),a(3,&b); Solution s; assert(s.reverseList(&a)==&c); assert(c.next==&b && b.next==&a && !a.next); assert(!s.reverseList(nullptr)); }',
+      'int main(){ ListNode b(6),a(2,&b),e(8),d(4,&e),c(1,&d); Solution s; assert(s.mergeTwoLists(&a,&c)==&c); assert(c.next==&a && a.next==&d && d.next==&b && b.next==&e && !e.next); assert(s.mergeTwoLists(nullptr,&e)==&e); }',
+      'int main(){ ListNode d(4),c(3,&d),b(2,&c),a(1,&b); Solution s; assert(s.middleNode(&a)==&c); assert(s.middleNode(&b)==&c); assert(!s.middleNode(nullptr)); }'
+    ];
+    const pyChecks=[
+      '', '',
+      'c=ListNode(5)\nb=ListNode(8,c)\na=ListNode(3,b)\ns=Solution()\nassert s.reverseList(a) is c and c.next is b and b.next is a and a.next is None\nassert s.reverseList(None) is None',
+      'b=ListNode(6)\na=ListNode(2,b)\ne=ListNode(8)\nd=ListNode(4,e)\nc=ListNode(1,d)\ns=Solution()\nassert s.mergeTwoLists(a,c) is c\nassert c.next is a and a.next is d and d.next is b and b.next is e and e.next is None\nassert s.mergeTwoLists(None,e) is e',
+      'd=ListNode(4)\nc=ListNode(3,d)\nb=ListNode(2,c)\na=ListNode(1,b)\ns=Solution()\nassert s.middleNode(a) is c and s.middleNode(b) is c and s.middleNode(None) is None'
+    ];
+    for (let i=0;i<5;i++) {
+      const cf=path.join(temp,'example'+i+'.cpp'),bin=path.join(temp,'example'+i);
+      await writeFile(cf,(i>=2?preCpp:'')+cpp[i]+'\n'+cppChecks[i]);
+      execFileSync('g++',['-std=c++17','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+      execFileSync(bin,[],{timeout:30000});
+      const pf=path.join(temp,'example'+i+'.py');
+      await writeFile(pf,(i>=2?prePy:'')+py[i]+'\n'+pyChecks[i]);
+      execFileSync('python3',[pf],{timeout:30000});
+    }
+  } finally {await rm(temp,{recursive:true,force:true});}
+});
+
+test('linked visualisers preserve node identity and follow forward/backward references',async()=>{
+  const script=await readFile(new URL('../dsa/visualisers.js',import.meta.url),'utf8');
+  function node(text=''){return {textContent:text,className:'',value:'',hidden:true,children:[],listeners:{},
+    append(child){this.children.push(child)},replaceChildren(){this.children=[]},addEventListener(e,f){this.listeners[e]=f}}}
+  function widget(kind){
+    const {html,diagrams}=renderMarkdown('~~~visualiser\n'+kind+'\n~~~');
+    assert.equal(diagrams.size,0);
+    assert.match(html,/data-viz-index type="number"/);
+    const fields=Object.fromEntries(['value','index','items','size','status','history','controls','fallback'].map(k=>[k,node()]));
+    const buttons=[...html.matchAll(/data-viz-action="([^"]+)">([^<]+)<\/button>/g)].map(([,action,label])=>{const b=node(label);b.dataset={vizAction:action};return b;});
+    return {dataset:{dsaVisualiser:kind},fields,querySelector(s){return fields[s.slice(10,-1)]},querySelectorAll(){return buttons},
+      click(action,i,x){if(i!==undefined)fields.index.value=String(i);if(x!==undefined)fields.value.value=String(x);buttons.find(b=>b.dataset.vizAction===action).listeners.click()},
+      cells(){return fields.items.children.filter(c=>c.className.startsWith('viz-cell'))},
+      values(){return this.cells().map(c=>c.children[0].textContent)},
+      ids(){return this.cells().map(c=>c.children[1].textContent.split(' ')[0])}
+    };
+  }
+  const single=widget('singly-linked'),double=widget('doubly-linked');
+  runInNewContext(script,{document:{querySelectorAll(){return [single,double]},createElement(){return node()}}});
+  for(const w of [single,double]){
+    assert.deepEqual(w.values(),[]);
+    w.click('erase',0);assert.match(w.fields.status.textContent,/Invalid index/);
+    w.click('insert',0,4);w.click('insert',1,7);w.click('insert',1,9);w.click('insert',3,7);
+    assert.deepEqual(w.values(),['4','9','7','7']);
+    assert.deepEqual(w.ids(),['#1','#3','#2','#4']);
+    w.click('find',0,7);assert.match(w.fields.status.textContent,/index 2/);
+    assert.match(w.fields.status.textContent,/#1 → #3 → #2/);
+    w.click('find',0,99);assert.match(w.fields.status.textContent,/Not found/);
+    w.click('read',3);assert.match(w.fields.status.textContent,/Read 7/);
+    if(w===single)assert.match(w.fields.status.textContent,/#1 → #3 → #2 → #4/);
+    else assert.match(w.fields.status.textContent,/Visited: #4\./);
+    w.click('erase',1);assert.deepEqual(w.ids(),['#1','#2','#4']);
+    w.click('erase',2);w.click('erase',0);w.click('erase',0);
+    assert.deepEqual(w.values(),[]);
+    w.click('insert',0,-2);assert.deepEqual(w.values(),['-2']);
+    w.click('insert',1,1.5);assert.match(w.fields.status.textContent,/whole number/);
+    w.click('insert',-1,2);assert.match(w.fields.status.textContent,/Invalid index/);
+    w.click('size');assert.equal(w.fields.status.textContent,'Size: 1');
+  }
+  single.click('reset');assert.deepEqual(single.values(),[]);
+  assert.deepEqual(double.values(),['-2']);assert.equal(single.fields.history.children.length,1);
+  for(let i=0;i<12;i++)single.click('insert',i,i);
+  single.click('insert',12,12);assert.equal(single.values().length,12);assert.match(single.fields.status.textContent,/Display limit/);
 });

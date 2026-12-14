@@ -1,7 +1,7 @@
 ---
 title: Hash tables
 group: Data structures
-order: 5
+order: 6
 description: Use maps and sets to find information quickly, understand collisions, and solve introductory interview problems.
 ---
 
@@ -22,6 +22,6 @@ Expected constant time means that, under the assumptions we will explain, the av
 | Implementing hash tables | Write both strategies, then use the standard library API |
 | Interview applications | Recognise three common patterns and solve three Easy problems |
 
-We assume familiarity with [Arrays](/DSA-Guide/Arrays/), [Algorithm Analysis](/DSA-Guide/Algorithm-Analysis/) and the distinction between an ADT and its implementation introduced in [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/). An array is a sequence of indexed positions; with zero-based indexing, an array of length $m$ has positions 0 through $m-1$. No prior knowledge of linked lists, trees or probability beyond an intuitive idea of an average is required.
+We assume familiarity with [Arrays](/DSA-Guide/Arrays/), [Algorithm Analysis](/DSA-Guide/Algorithm-Analysis/) and the distinction between an ADT and its implementation introduced in [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/). An array is a sequence of indexed positions; with zero-based indexing, an array of length $m$ has positions 0 through $m-1$. The [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/) introduces linked lists, which are one possible way to store colliding keys. Our implementation uses resizable array buckets. No knowledge of trees or advanced probability is required.
 
 We will use pseudocode for the derivations. The complete language-specific implementations appear together after the concepts have been established. Detailed probabilistic hashing and specialised techniques are outside this introductory chapter.
