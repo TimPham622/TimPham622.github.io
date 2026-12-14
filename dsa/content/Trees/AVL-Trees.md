@@ -1,0 +1,435 @@
+---
+title: AVL trees
+order: 40
+description: Derive balancing, rotations and logarithmic height; implement AVL insertion and deletion.
+---
+
+## A. Keeping paths short
+
+An ordinary BST can become a chain. An AVL tree is a BST that repairs its shape after insertions and deletions. It is named after G. M. Adelson-Velsky and E. M. Landis, who introduced the structure in 1962.
+
+We use edge-based height: height(NONE) = -1, and a leaf has height 0.
+
+$$
+h(p)=1+\max(h(p.left),h(p.right)).
+$$
+
+Define the balance factor of p as
+
+$$
+b(p)=h(p.left)-h(p.right).
+$$
+
+::: definition AVL rule
+At every node, the balance factor must be -1, 0 or 1. The two child subtrees may differ in height by at most one.
+:::
+
+This rule is about heights, not numbers of nodes. The tree need not be complete. Store the height in each node so that checking its balance does not require traversing both subtrees. After a change, update a node's height from its children's stored heights.
+
+## B. Rotations
+
+Insert 30, 20 and 10 into an empty BST. Node 30 has left height 1 and right height -1, giving balance factor 2. We need to shorten the left path without losing the BST order.
+
+~~~tikz Right rotation turns the chain 30,20,10 into a balanced tree
+\begin{tikzpicture}
+\node[dsa node,dsa highlight] (a) at (0,0) {30};
+\node[dsa node] (b) at (-.9,-1.1) {20};
+\node[dsa node] (c) at (-1.8,-2.2) {10};
+\draw[dsa edge] (a)--(b) (b)--(c);
+\draw[dsa arrow] (.8,-1)--(2,-1);
+\node[dsa node,dsa highlight] (d) at (4,0) {20};
+\node[dsa node] (e) at (2.8,-1.2) {10};
+\node[dsa node] (f) at (5.2,-1.2) {30};
+\draw[dsa edge] (d)--(e) (d)--(f);
+\end{tikzpicture}
+~~~
+
+A right rotation makes the left child the new root of the affected subtree. If that child already has a right subtree, move it to the old root's left position.
+
+~~~tikz A right rotation transfers the middle subtree B without changing the sorted order
+\begin{tikzpicture}
+\node[dsa node] (p) at (0,0) {$p$};
+\node[dsa node] (q) at (-1.3,-1.2) {$q$};
+\node[dsa cell] (a) at (-2.1,-2.4) {$A$};
+\node[dsa cell,dsa highlight] (b) at (-.5,-2.4) {$B$};
+\node[dsa cell] (c) at (1.3,-1.2) {$C$};
+\foreach \x/\y in {p/q,p/c,q/a,q/b}{\draw[dsa edge] (\x)--(\y);}
+\draw[dsa arrow] (1.8,-.6)--(3,-.6);
+\node[dsa node] (r) at (5,0) {$q$};
+\node[dsa cell] (d) at (3.7,-1.2) {$A$};
+\node[dsa node] (s) at (6.3,-1.2) {$p$};
+\node[dsa cell,dsa highlight] (e) at (5.5,-2.4) {$B$};
+\node[dsa cell] (f) at (7.1,-2.4) {$C$};
+\foreach \x/\y in {r/d,r/s,s/e,s/f}{\draw[dsa edge] (\x)--(\y);}
+\end{tikzpicture}
+~~~
+
+Before and after rotation, every key in A is less than q, every key in B is between q and p, and every key in C exceeds p. The inorder sequence is unchanged. A left rotation reverses the direction of this operation.
+
+~~~pseudocode
+FUNCTION rotate_right(p)
+    q ← p.left
+    p.left ← q.right
+    q.right ← p
+    UPDATE_HEIGHT(p)
+    UPDATE_HEIGHT(q)
+    RETURN q
+
+FUNCTION rotate_left(p)
+    q ← p.right
+    p.right ← q.left
+    q.left ← p
+    UPDATE_HEIGHT(p)
+    UPDATE_HEIGHT(q)
+    RETURN q
+~~~
+
+Update p first because q's height now depends on p. Each rotation changes only a fixed number of references and heights, so it takes constant time.
+
+## C. Four cases
+
+If p is left-heavy, its left child may lean left or right. If the left child leans right, first rotate that child left. This converts the problem into the ordinary right-rotation case. The other side is symmetric.
+
+~~~tikz Left-right case: rotate the child left and then the root right
+\begin{tikzpicture}
+\node[dsa node] (a) at (0,0) {30};
+\node[dsa node] (b) at (-.8,-1) {10};
+\node[dsa node,dsa highlight] (c) at (0,-2) {20};
+\draw[dsa edge] (a)--(b) (b)--(c);
+\draw[dsa arrow] (.6,-.7)--(1.4,-.7);
+\node[dsa node] (d) at (2.5,0) {30};
+\node[dsa node,dsa highlight] (e) at (1.8,-1) {20};
+\node[dsa node] (f) at (1.1,-2) {10};
+\draw[dsa edge] (d)--(e) (e)--(f);
+\draw[dsa arrow] (3,-.7)--(3.8,-.7);
+\node[dsa node,dsa highlight] (g) at (5,0) {20};
+\node[dsa node] (h) at (4.3,-1) {10};
+\node[dsa node] (i) at (5.7,-1) {30};
+\draw[dsa edge] (g)--(h) (g)--(i);
+\end{tikzpicture}
+~~~
+
+| Shape | Condition at p | Repair |
+| --- | --- | --- |
+| Left-left | b(p)>1, b(p.left)≥0 | Right rotation at p |
+| Left-right | b(p)>1, b(p.left)<0 | Left rotation at child, right at p |
+| Right-right | b(p)<-1, b(p.right)≤0 | Left rotation at p |
+| Right-left | b(p)<-1, b(p.right)>0 | Right rotation at child, left at p |
+
+The equality cases are important during deletion. The heavy child can have balance factor zero.
+
+~~~pseudocode
+FUNCTION repair(p)
+    UPDATE_HEIGHT(p)
+    IF BALANCE(p) > 1
+        IF BALANCE(p.left) < 0
+            p.left ← rotate_left(p.left)
+        RETURN rotate_right(p)
+    IF BALANCE(p) < -1
+        IF BALANCE(p.right) > 0
+            p.right ← rotate_right(p.right)
+        RETURN rotate_left(p)
+    RETURN p
+~~~
+
+## D. Insertion and deletion
+
+Start with the ordinary BST algorithms. On returning from each recursive call, repair the affected subtree and return its new root. A rotation may change the overall root, so the caller must assign the returned reference.
+
+~~~pseudocode
+FUNCTION insert(p, x)
+    IF p = NONE
+        RETURN NEW NODE(x, height=0)
+    IF x < p.key
+        p.left ← insert(p.left, x)
+    ELSE IF x > p.key
+        p.right ← insert(p.right, x)
+    RETURN repair(p)
+
+FUNCTION erase(p, x)
+    IF p = NONE
+        RETURN NONE
+    IF x < p.key
+        p.left ← erase(p.left, x)
+    ELSE IF x > p.key
+        p.right ← erase(p.right, x)
+    ELSE
+        IF p.left = NONE
+            RETURN p.right
+        IF p.right = NONE
+            RETURN p.left
+        s ← MINIMUM(p.right)
+        p.key ← s.key
+        p.right ← erase(p.right, s.key)
+    RETURN repair(p)
+~~~
+
+The replacement child in a zero- or one-child deletion is already balanced. All ancestors must still be checked, because the shorter subtree can make its parent unbalanced. Insertion may need one single or double rotation at the first unbalanced ancestor; deletion can require repairs at several ancestors. The same repair function handles both.
+
+## E. Why height stays logarithmic
+
+Let N(h) be the smallest number of nodes in an AVL tree of height h. An empty tree has N(-1)=0 and a leaf has N(0)=1. To reach height h, one child must have height h-1. The other must be at least h-2; otherwise the heights differ by more than one.
+
+$$
+N(h)=1+N(h-1)+N(h-2).
+$$
+
+| Height | Minimum nodes |
+| --- | --- |
+| -1 | 0 |
+| 0 | 1 |
+| 1 | 2 |
+| 2 | 4 |
+| 3 | 7 |
+| 4 | 12 |
+
+For h≥2, N(h-1)≥N(h-2). Therefore N(h)+1≥2(N(h-2)+1). Applying this inequality repeatedly reduces the height by two each time while multiplying the lower bound by two. Starting from the leaf or height-one case gives
+
+$$
+n+1\ge N(h)+1\ge 2^{\lfloor h/2\rfloor}.
+$$
+
+Taking logarithms shows that h grows at most proportionally to $\log_2(n+1)$. Thus for nonempty trees, search, insertion and deletion take $O(\log(n+1))$ time, and recursive updates need $O(\log(n+1))$ working memory. The stored nodes occupy $O(n)$ space. This bound depends on maintaining the AVL rule at every node, not just at the root.
+
+Use [VisuAlgo AVL](https://visualgo.net/en/avl) or [David Galles' AVL visualiser](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html) to try inserting 30, 10, 20 and compare it with ordinary BST insertion. The guide itself uses static diagrams.
+
+## F. Implementations
+
+These owning set implementations maintain stored heights and expose insertion, deletion, membership and sorted keys. The check method is only for testing: it independently checks the stored height, ordering and balance throughout the tree. It is not part of the fast update path.
+
+### C++17
+
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+#include <set>
+#include <random>
+#include <climits>
+class AVL {
+    struct Node { int key; Node* left=nullptr; Node* right=nullptr; int height=0; };
+    Node* root=nullptr;
+    static int h(Node* p){ return p ? p->height : -1; }
+    static int b(Node* p){ return h(p->left)-h(p->right); }
+    static void update(Node* p){ p->height=1+std::max(h(p->left),h(p->right)); }
+    static Node* right(Node* p){
+        Node* q=p->left; p->left=q->right; q->right=p;
+        update(p); update(q); return q;
+    }
+    static Node* left(Node* p){
+        Node* q=p->right; p->right=q->left; q->left=p;
+        update(p); update(q); return q;
+    }
+    static Node* repair(Node* p){
+        update(p);
+        if(b(p)>1){
+            if(b(p->left)<0) p->left=left(p->left);
+            return right(p);
+        }
+        if(b(p)<-1){
+            if(b(p->right)>0) p->right=right(p->right);
+            return left(p);
+        }
+        return p;
+    }
+    static Node* add(Node* p,int x){
+        if(!p) return new Node{x};
+        if(x<p->key) p->left=add(p->left,x);
+        else if(x>p->key) p->right=add(p->right,x);
+        return repair(p);
+    }
+    static Node* remove(Node* p,int x){
+        if(!p) return nullptr;
+        if(x<p->key) p->left=remove(p->left,x);
+        else if(x>p->key) p->right=remove(p->right,x);
+        else{
+            if(!p->left || !p->right){
+                Node* child=p->left ? p->left : p->right;
+                delete p; return child;
+            }
+            Node* s=p->right;
+            while(s->left) s=s->left;
+            p->key=s->key; p->right=remove(p->right,p->key);
+        }
+        return repair(p);
+    }
+    static void collect(Node* p,std::vector<int>& out){
+        if(!p) return;
+        collect(p->left,out); out.push_back(p->key); collect(p->right,out);
+    }
+    static void clear(Node* p){
+        if(!p) return;
+        clear(p->left); clear(p->right); delete p;
+    }
+    static int check(Node* p,long long low,long long high){
+        if(!p) return -1;
+        assert(low<p->key && p->key<high);
+        int l=check(p->left,low,p->key), r=check(p->right,p->key,high);
+        assert(l-r>=-1 && l-r<=1 && p->height==1+std::max(l,r));
+        return p->height;
+    }
+public:
+    AVL()=default;
+    AVL(const AVL&)=delete;
+    AVL& operator=(const AVL&)=delete;
+    ~AVL(){ clear(root); }
+    void insert(int x){ root=add(root,x); }
+    void erase(int x){ root=remove(root,x); }
+    bool contains(int x) const{
+        Node* p=root;
+        while(p){
+            if(x==p->key) return true;
+            p=x<p->key ? p->left : p->right;
+        }
+        return false;
+    }
+    std::vector<int> keys() const{
+        std::vector<int> out; collect(root,out); return out;
+    }
+    void validate() const { check(root,LLONG_MIN,LLONG_MAX); }
+};
+int main(){
+    AVL t; std::set<int> expected; std::mt19937 rng(23);
+    for(int i=0;i<1000;++i){
+        int x=static_cast<int>(rng()%101)-50;
+        if(rng()%2){t.insert(x); expected.insert(x);}
+        else{t.erase(x); expected.erase(x);}
+        t.validate();
+        assert(t.keys()==std::vector<int>(expected.begin(),expected.end()));
+        assert(t.contains(x)==(expected.count(x)!=0));
+    }
+    for(int x:expected){t.erase(x);t.validate();}
+    assert(t.keys().empty());
+}
+~~~
+
+### Python
+
+~~~python
+class Node:
+    def __init__(self,key):
+        self.key = key
+        self.left = self.right = None
+        self.height = 0
+
+def h(p):
+    return -1 if p is None else p.height
+
+def b(p):
+    return h(p.left)-h(p.right)
+
+def update(p):
+    p.height = 1+max(h(p.left),h(p.right))
+
+def rotate_right(p):
+    q = p.left
+    p.left, q.right = q.right, p
+    update(p)
+    update(q)
+    return q
+
+def rotate_left(p):
+    q = p.right
+    p.right, q.left = q.left, p
+    update(p)
+    update(q)
+    return q
+
+def repair(p):
+    update(p)
+    if b(p)>1:
+        if b(p.left)<0:
+            p.left=rotate_left(p.left)
+        return rotate_right(p)
+    if b(p)<-1:
+        if b(p.right)>0:
+            p.right=rotate_right(p.right)
+        return rotate_left(p)
+    return p
+
+class AVL:
+    def __init__(self):
+        self.root = None
+
+    def insert(self,x):
+        def add(p):
+            if p is None:
+                return Node(x)
+            if x<p.key:
+                p.left=add(p.left)
+            elif x>p.key:
+                p.right=add(p.right)
+            return repair(p)
+        self.root=add(self.root)
+
+    def erase(self,x):
+        def remove(p,key):
+            if p is None:
+                return None
+            if key<p.key:
+                p.left=remove(p.left,key)
+            elif key>p.key:
+                p.right=remove(p.right,key)
+            else:
+                if p.left is None:
+                    return p.right
+                if p.right is None:
+                    return p.left
+                s=p.right
+                while s.left is not None:
+                    s=s.left
+                p.key=s.key
+                p.right=remove(p.right,s.key)
+            return repair(p)
+        self.root=remove(self.root,x)
+
+    def contains(self,x):
+        p=self.root
+        while p is not None:
+            if x==p.key:
+                return True
+            p=p.left if x<p.key else p.right
+        return False
+
+    def keys(self):
+        out=[]
+        def walk(p):
+            if p is not None:
+                walk(p.left)
+                out.append(p.key)
+                walk(p.right)
+        walk(self.root)
+        return out
+
+    def validate(self):
+        def check(p,low,high):
+            if p is None:
+                return -1
+            assert (low is None or low<p.key) and (high is None or p.key<high)
+            l,r=check(p.left,low,p.key),check(p.right,p.key,high)
+            assert abs(l-r)<=1 and p.height==1+max(l,r)
+            return p.height
+        check(self.root,None,None)
+
+import random
+rng=random.Random(23)
+t=AVL()
+expected=set()
+for _ in range(1000):
+    x=rng.randrange(-50,51)
+    if rng.randrange(2):
+        t.insert(x)
+        expected.add(x)
+    else:
+        t.erase(x)
+        expected.discard(x)
+    t.validate()
+    assert t.keys()==sorted(expected)
+    assert t.contains(x)==(x in expected)
+for x in expected:
+    t.erase(x)
+    t.validate()
+assert t.keys()==[]
+~~~
+
+The checks compare the tree with a standard set after every update and independently recompute heights. Testing the final sorted order alone would not catch a tree that stores all the right keys but has stopped balancing.

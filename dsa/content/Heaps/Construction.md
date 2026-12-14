@@ -42,13 +42,7 @@ A heap gives us a useful compromise. Instead of sorting every pair of elements, 
 
 ## B. The shape and ordering of a heap
 
-A **binary tree** is a tree in which each node has at most two children. The top node is the root. A node without children is a leaf.
-
-A **complete binary tree** has every level filled except possibly the last, which is filled from left to right.
-
-A node is one position holding a value. Two nodes connected by a line are related as parent and child; the parent is the one closer to the top. Nodes with the same distance from the root are on the same level. A subtree means a node together with all the nodes below it.
-
-Complete does not mean that every node has two children. The last level may be partly filled, but there cannot be a gap before an existing node in that level.
+Recall from [Tree structure](/DSA-Guide/Trees/Structure/#d-shape-matters) that a **complete binary tree** fills every level except possibly the last, which fills from left to right. Unlike an AVL tree, a heap requires this specific shape. Unlike a BST, it does not require the left and right subtrees to separate smaller and larger keys.
 
 ~~~heap
 {"values":[10,5,8,4,1,3],"highlight":[5],"caption":"A complete tree with six nodes. The last level need not be full."}

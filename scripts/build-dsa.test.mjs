@@ -213,7 +213,32 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const hashRoutes = ['','Understanding-Hash-Tables','Collisions-and-Efficiency','Implementation','Interview-Applications'];
     const hashPages = await Promise.all(hashRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Hash-Tables', key, 'index.html'), 'utf8')));
     assert.match(hashPages[0], /rel="next" href="\/DSA-Guide\/Hash-Tables\/Understanding-Hash-Tables\/"/);
-    assert.match(hashPages[4], /rel="next" href="\/DSA-Guide\/Heaps\/"/);
+    assert.match(hashPages[4], /rel="next" href="\/DSA-Guide\/Trees\/"/);
+    const treeRoutes=['','Structure','Traversal','Binary-Search-Trees','AVL-Trees','Applications'];
+    const treePages=await Promise.all(treeRoutes.map(key=>readFile(path.join(temp,'DSA-Guide/Trees',key,'index.html'),'utf8')));
+    for(let i=0;i<treePages.length;i++){
+      const page=treePages[i];
+      assertSharedHeader(page,'/DSA-Guide/Trees/');
+      assert.match(page,/class="tikz-figure"/);
+      assert.doesNotMatch(page,/data-dsa-visualiser=|assets\/visualisers\.js/);
+      const next=i+1<treePages.length?'/DSA-Guide/Trees/'+treeRoutes[i+1]+'/':'/DSA-Guide/Heaps/';
+      assert.ok(page.includes('rel="next" href="'+next+'"'));
+    }
+    assert.match(treePages[1],/Depth and height/);
+    assert.match(treePages[2],/Iterative depth-first search/);
+    assert.match(treePages[2],/Breadth-first search/);
+    assert.match(treePages[3],/https:\/\/visualgo\.net\/en\/bst/);
+    assert.match(treePages[4],/https:\/\/visualgo\.net\/en\/avl/);
+    assert.match(treePages[4],/Four cases/);
+    assert.match(treePages[5],/class="context-thumb"/);
+    assert.equal((treePages[5].match(/<details class="worked-solution">/g)||[]).length,5);
+    for(const slug of ['binary-tree-inorder-traversal','maximum-depth-of-binary-tree','search-in-a-binary-search-tree','balanced-binary-tree','range-sum-of-bst'])
+      assert.ok(treePages[5].includes('https://leetcode.com/problems/'+slug+'/'));
+    for(const article of treePages.slice(2)){
+      assert.match(article,/data-code-default="open" open><summary class="code-label">Pseudocode/);
+      assert.match(article,/data-code-default="closed"><summary class="code-label">C\+\+/);
+      assert.match(article,/data-code-default="closed"><summary class="code-label">Python/);
+    }
     assert.match(hashPages[1], /A simple API/);
     assert.match(hashPages[1], /<summary class="code-label">Pseudocode/);
     assert.match(hashPages[2], /tombstone/);
@@ -695,4 +720,39 @@ test('linked visualisers preserve node identity and follow forward/backward refe
   assert.deepEqual(double.values(),['-2']);assert.equal(single.fields.history.children.length,1);
   for(let i=0;i<12;i++)single.click('insert',i,i);
   single.click('insert',12,12);assert.equal(single.values().length,12);assert.match(single.fields.status.textContent,/Display limit/);
+});
+
+test('tree traversal, BST, AVL and all five solutions execute in C++17 and Python',async()=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-trees-'));
+  try{
+    const pages=await Promise.all(['Traversal','Binary-Search-Trees','AVL-Trees','Applications'].map(name=>readFile(new URL('../dsa/content/Trees/'+name+'.md',import.meta.url),'utf8')));
+    const cpp=pages.flatMap(s=>[...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    const py=pages.flatMap(s=>[...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    assert.equal(cpp.length,8); assert.equal(py.length,8);
+    const preCpp='#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n';
+    const prePy='class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n';
+    const cChecks=['','','',
+      'int main(){TreeNode l{9},r{2},p{5,&l,&r};Solution s;assert((s.inorderTraversal(&p)==std::vector<int>{9,5,2}));assert(s.inorderTraversal(nullptr).empty());}',
+      'int main(){TreeNode a{6},b{4,nullptr,&a},c{12},p{8,&b,&c};Solution s;assert(s.maxDepth(&p)==3);assert(s.maxDepth(nullptr)==0);}',
+      'int main(){TreeNode a{4},b{12},p{8,&a,&b};Solution s;assert(s.searchBST(&p,12)==&b);assert(!s.searchBST(&p,5));}',
+      'int main(){TreeNode a{1},b{2,&a},c{3,&b},d{4},p{5,&c,&d};Solution s;assert(!s.isBalanced(&c));assert(!s.isBalanced(&p));assert(s.isBalanced(&b));assert(s.isBalanced(nullptr));}',
+      'int main(){TreeNode a{2},b{6},c{10},d{14},e{4,&a,&b},f{12,&c,&d},p{8,&e,&f};Solution s;assert(s.rangeSumBST(&p,4,10)==28);assert(s.rangeSumBST(&p,8,8)==8);assert(s.rangeSumBST(&p,20,30)==0);}'
+    ];
+    const pChecks=['','','',
+      'p=TreeNode(5,TreeNode(9),TreeNode(2))\ns=Solution()\nassert s.inorderTraversal(p)==[9,5,2] and s.inorderTraversal(None)==[]',
+      'p=TreeNode(8,TreeNode(4,None,TreeNode(6)),TreeNode(12))\ns=Solution()\nassert s.maxDepth(p)==3 and s.maxDepth(None)==0',
+      'p=TreeNode(8,TreeNode(4),TreeNode(12))\ns=Solution()\nassert s.searchBST(p,12) is p.right and s.searchBST(p,5) is None',
+      'a=TreeNode(1)\nb=TreeNode(2,a)\nc=TreeNode(3,b)\ns=Solution()\nassert not s.isBalanced(c) and s.isBalanced(b) and s.isBalanced(None)\np=None\nfor i in range(6000): p=TreeNode(i,p)\nassert not s.isBalanced(p)',
+      'p=TreeNode(8,TreeNode(4,TreeNode(2),TreeNode(6)),TreeNode(12,TreeNode(10),TreeNode(14)))\ns=Solution()\nassert s.rangeSumBST(p,4,10)==28 and s.rangeSumBST(p,8,8)==8 and s.rangeSumBST(p,20,30)==0'
+    ];
+    for(let i=0;i<8;i++){
+      const cf=path.join(temp,'tree'+i+'.cpp'), bin=path.join(temp,'tree'+i);
+      await writeFile(cf,(i>=3?preCpp:'')+cpp[i]+'\n'+cChecks[i]);
+      execFileSync('g++',['-std=c++17','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+      execFileSync(bin,[],{timeout:30000});
+      const pf=path.join(temp,'tree'+i+'.py');
+      await writeFile(pf,(i>=3?prePy:'')+py[i]+'\n'+pChecks[i]);
+      execFileSync('python3',[pf],{timeout:30000});
+    }
+  } finally {await rm(temp,{recursive:true,force:true});}
 });

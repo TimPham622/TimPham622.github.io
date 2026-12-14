@@ -6,7 +6,7 @@ order: 10
 
 Imagine that a computer has several jobs waiting to run, and each job has an urgency score. It needs to select the most urgent job, then select the next most urgent job after new jobs arrive. Sorting the entire waiting list after every change would do more work than necessary.
 
-A **heap** is a way to organise values so that the largest or smallest is always easy to find. A binary heap can be drawn as a tree of nodes, where each node has up to two children below it. The top node is called the root. The tree has a particular shape and ordering rule, which we derive in the construction lesson.
+A **heap** is a way to organise values so that the largest or smallest is always easy to find. Recall the binary tree terminology from [Tree structure](/DSA-Guide/Trees/Structure/). A binary heap uses a complete binary tree with a weaker ordering rule than a BST: it compares parents with children, rather than placing all smaller keys in one subtree and all larger keys in the other.
 
 ~~~heap
 {"values":[18,12,7,5,9,2],"highlight":[0],"caption":"A max-heap. The largest value is stored at the root."}

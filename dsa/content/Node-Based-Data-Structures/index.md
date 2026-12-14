@@ -73,3 +73,5 @@ To read the third node from the head, follow two next connections. We cannot jum
 | [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Connect both directions; build stacks and queues; compare operation costs |
 
 The chapter builds on [Stacks, queues and ADTs](/DSA-Guide/Stacks-and-Queues/). A stack or queue describes the order of operations; a linked list is one way to implement that behaviour. We will use the same interfaces with different storage.
+
+A node can have more than one forward connection. The [Trees chapter](/DSA-Guide/Trees/) extends linked storage to branching structures after Hash Tables.

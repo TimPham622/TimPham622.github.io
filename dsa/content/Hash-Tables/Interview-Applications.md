@@ -275,3 +275,5 @@ class Solution:
 :::
 
 The three examples use the same basic lookup mechanism to answer different questions. Membership needs only keys, frequency counting stores counts, and complement lookup stores an index. Recognising what should be remembered is more useful than memorising the code of a particular problem.
+
+Hash tables help when the question is about particular keys. For operations that depend on their sorted order, such as finding every key in a range, the [Trees chapter](/DSA-Guide/Trees/) introduces another way to implement sets and maps.
