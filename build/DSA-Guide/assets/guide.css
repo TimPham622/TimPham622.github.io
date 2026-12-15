@@ -132,3 +132,41 @@ article .context-box {
 /* Keep technical blocks centred and preserve their own scroll areas. */
 figure.tikz-figure{margin-inline:auto}
 @media print{.toc summary .toc-hide,.toc summary .toc-show{display:none!important}}
+
+
+/* Interactive ADT examples: shared TikZ colours, scoped to the live widgets. */
+.dsa-visualiser{width:min(100%,760px);max-width:100%;min-width:0;margin:14px 0;padding:10px 12px;border:1px solid #a2a9b1;background:#f8f9fa;font:16px/1.6 Georgia,"Times New Roman",serif;color:#222222}
+.dsa-visualiser [hidden]{display:none!important}
+.viz-title{font-weight:bold;color:#70232d;margin-bottom:4px}
+.viz-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.viz-toolbar label{display:inline-flex;align-items:center;gap:5px}
+.viz-toolbar input{width:9em;max-width:100%;padding:4px 6px;border:1px solid #a2a9b1;background:white;font:inherit}
+.viz-toolbar button{border:1px solid #a2a9b1;background:#fff;color:#70232d;padding:5px 9px;font:inherit;cursor:pointer}
+.viz-toolbar button:hover{background:#f1e5e8}
+.viz-toolbar button:focus-visible,.viz-toolbar input:focus-visible{outline:2px solid #862633;outline-offset:2px}
+.viz-view{overflow-x:auto;min-height:76px;padding:8px;background:white;border:1px solid #c5c8cc}
+.viz-items{display:flex;gap:4px;align-items:flex-start;list-style:none;padding:0;margin:0;min-width:max-content}
+.viz-stack .viz-items{flex-direction:column;align-items:center;min-width:0}
+.viz-cell{display:flex;flex-direction:column;align-items:center;margin:0;min-width:56px}
+.viz-stack .viz-cell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,144px) minmax(0,1fr);align-items:center;width:100%}
+.viz-number{display:block;min-width:56px;padding:6px 10px;text-align:center;background:#e2edf2;border:1px solid #517487;color:#253744;font:16px/1.4 Georgia,serif;overflow-wrap:anywhere}
+.viz-stack .viz-number{grid-column:2;min-width:0;max-width:100%}
+.viz-stack .viz-end{grid-column:3;white-space:normal;overflow-wrap:anywhere}
+.viz-cell.is-highlighted .viz-number{background:#f3dfaa;border-color:#a37c2c}
+.viz-end{font:12px/1.4 Arial,sans-serif;color:#555;padding:2px 4px;white-space:nowrap}
+.viz-empty{margin:auto;padding:10px;color:#555;font-style:italic}
+.viz-size{margin:6px 0;font-weight:bold}
+.viz-status{margin:4px 0 8px}
+.viz-history-title{font-weight:bold}
+.viz-history{max-height:11em;overflow:auto;background:white;border:1px solid #c5c8cc;padding:5px 8px 5px 28px;margin:4px 0;font-size:14px;overflow-wrap:anywhere}
+.viz-history li{margin:2px 0}
+.viz-hint{font-size:13px;color:#555}
+@media(max-width:520px){.dsa-visualiser{padding:8px}.viz-toolbar label{width:100%}}
+@media print{.dsa-visualiser{display:none}}
+
+/* Live linked chains; the arrows represent references, not physical adjacency. */
+.viz-singly-linked .viz-items,.viz-doubly-linked .viz-items{align-items:flex-start;gap:4px}
+.viz-link,.viz-null{padding:6px 3px;margin:0;white-space:nowrap;color:#253744}
+.viz-node-id{font:12px/1.4 Arial,sans-serif;color:#555;padding:3px}
+.viz-cell.viz-selected .viz-number{outline:2px solid #862633;outline-offset:1px}
+[data-viz-index]{width:5em!important}
