@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prefix search worked problems | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Tries/Applications/"><meta name="description" content="Prefix search worked problems"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/" aria-current="page">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Tries/">« Tries and prefix searching</a></span><span><a rel="next" href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Tries/">Tries and prefix searching</a> › Prefix search worked problems</nav><h1>Prefix search worked problems</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>The following problems connect the algorithm to practical questions. The C++ main functions and Python assertions are local tests; submit the named class and needed imports to LeetCode.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-208-implement-trie-prefix-tree">A. 208. Implement Trie (Prefix Tree)</a></li><li><a href="#b-211-design-add-and-search-words-data-structure">B. 211. Design Add and Search Words Data Structure</a></li><li><a href="#c-648-replace-words">C. 648. Replace Words</a></li></ol></nav></details><h2 id="a-208-implement-trie-prefix-tree" class="section-heading"><span class="letter">A</span><span>208. Implement Trie (Prefix Tree)</span></h2><p><a href="https://leetcode.com/problems/implement-trie-prefix-tree/">LeetCode 208 — Medium</a></p>
+<p>Support inserting words, exact membership and prefix membership.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>A word is a path. The last node needs a terminal flag, because inserting apple also creates the path app without inserting app itself. Inserting app later sets that node&#39;s terminal flag. For this problem letters are lowercase English, so 26 child positions per node are sufficient.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3</pre><pre><code>INSERT: follow/create one child for each character; mark endpoint
+SEARCH: follow word; return endpoint exists AND terminal
+STARTS_WITH: follow prefix; return endpoint exists</code></pre></div></details><p>O(L) time for a word of length L; O(total inserted characters) nodes, each with 26 child positions.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>{
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; next{};<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){next.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
+    vector&lt;Node&gt; a{Node{}};
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">follow</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
+        <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){p=a[p].next[c-<span class="hljs-string">&#x27;a&#x27;</span>];<span class="hljs-keyword">if</span>(p&lt;<span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;}<span class="hljs-keyword">return</span> p;
+    }
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(string s)</span></span>{
+        <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){<span class="hljs-type">int</span> i=c-<span class="hljs-string">&#x27;a&#x27;</span>;<span class="hljs-keyword">if</span>(a[p].next[i]&lt;<span class="hljs-number">0</span>){a[p].next[i]=a.<span class="hljs-built_in">size</span>();a.<span class="hljs-built_in">push_back</span>(Node{});}p=a[p].next[i];}
+        a[p].end=<span class="hljs-literal">true</span>;
+    }
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">search</span><span class="hljs-params">(string s)</span></span>{<span class="hljs-type">int</span> p=<span class="hljs-built_in">follow</span>(s);<span class="hljs-keyword">return</span> p&gt;=<span class="hljs-number">0</span>&amp;&amp;a[p].end;}
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">startsWith</span><span class="hljs-params">(string s)</span></span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">follow</span>(s)&gt;=<span class="hljs-number">0</span>;}
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{Trie t;t.<span class="hljs-built_in">insert</span>(<span class="hljs-string">&quot;apple&quot;</span>);<span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">startsWith</span>(<span class="hljs-string">&quot;app&quot;</span>)&amp;&amp;!t.<span class="hljs-built_in">search</span>(<span class="hljs-string">&quot;app&quot;</span>));t.<span class="hljs-built_in">insert</span>(<span class="hljs-string">&quot;app&quot;</span>);<span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">search</span>(<span class="hljs-string">&quot;app&quot;</span>));}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<span class="hljs-variable language_">self</span>.root={}
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self,s</span>):
+        p=<span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
+        p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">follow</span>(<span class="hljs-params">self,s</span>):
+        p=<span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
+            <span class="hljs-keyword">if</span> c <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> p:<span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+            p=p[c]
+        <span class="hljs-keyword">return</span> p
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self,s</span>):
+        p=<span class="hljs-variable language_">self</span>.follow(s)
+        <span class="hljs-keyword">return</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-keyword">in</span> p
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">startsWith</span>(<span class="hljs-params">self,s</span>):<span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.follow(s) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
+t=Trie();t.insert(<span class="hljs-string">&quot;apple&quot;</span>)
+<span class="hljs-keyword">assert</span> t.startsWith(<span class="hljs-string">&quot;app&quot;</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> t.search(<span class="hljs-string">&quot;app&quot;</span>)
+t.insert(<span class="hljs-string">&quot;app&quot;</span>);<span class="hljs-keyword">assert</span> t.search(<span class="hljs-string">&quot;app&quot;</span>)</code></pre></div></details></div></details><h2 id="b-211-design-add-and-search-words-data-structure" class="section-heading"><span class="letter">B</span><span>211. Design Add and Search Words Data Structure</span></h2><p><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/">LeetCode 211 — Medium</a></p>
+<p>Insert words and search for patterns where a dot can match any single letter.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Ordinary letters follow one child. A dot means any existing child is a possible next step, so recursively try each child. Stop successfully only when the entire pattern has been consumed at a terminal node. For words bad and dad, .ad matches both; b.. matches bad, while .. does not match a three-letter word.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre><code>FUNCTION match(node,i)
+    IF i = LENGTH(pattern)
+        RETURN node.terminal
+    IF pattern[i] is a dot
+        RETURN any match(child,i+1) over children
+    RETURN matching child exists AND match(child,i+1)</code></pre></div></details><p>Insertion O(L). Search visits only matching prefixes, but with many dots may explore the entire trie up to length L. Working stack O(L).</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WordDictionary</span>{
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; ch;<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){ch.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
+    vector&lt;Node&gt;a{Node{}};
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">match</span><span class="hljs-params">(<span class="hljs-type">int</span> p,<span class="hljs-type">const</span> string&amp; s,<span class="hljs-type">int</span> i)</span></span>{
+        <span class="hljs-keyword">if</span>(i==<span class="hljs-built_in">int</span>(s.<span class="hljs-built_in">size</span>()))<span class="hljs-keyword">return</span> a[p].end;
+        <span class="hljs-keyword">if</span>(s[i]==<span class="hljs-string">&#x27;.&#x27;</span>){<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> q:a[p].ch)<span class="hljs-keyword">if</span>(q&gt;=<span class="hljs-number">0</span>&amp;&amp;<span class="hljs-built_in">match</span>(q,s,i<span class="hljs-number">+1</span>))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;}
+        <span class="hljs-type">int</span> q=a[p].ch[s[i]-<span class="hljs-string">&#x27;a&#x27;</span>];<span class="hljs-keyword">return</span> q&gt;=<span class="hljs-number">0</span>&amp;&amp;<span class="hljs-built_in">match</span>(q,s,i<span class="hljs-number">+1</span>);
+    }
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addWord</span><span class="hljs-params">(string s)</span></span>{<span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){<span class="hljs-type">int</span> i=c-<span class="hljs-string">&#x27;a&#x27;</span>;<span class="hljs-keyword">if</span>(a[p].ch[i]&lt;<span class="hljs-number">0</span>){a[p].ch[i]=a.<span class="hljs-built_in">size</span>();a.<span class="hljs-built_in">push_back</span>(Node{});}p=a[p].ch[i];}a[p].end=<span class="hljs-literal">true</span>;}
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">search</span><span class="hljs-params">(string s)</span></span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">match</span>(<span class="hljs-number">0</span>,s,<span class="hljs-number">0</span>);}
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{WordDictionary d;d.<span class="hljs-built_in">addWord</span>(<span class="hljs-string">&quot;bad&quot;</span>);d.<span class="hljs-built_in">addWord</span>(<span class="hljs-string">&quot;dad&quot;</span>);<span class="hljs-built_in">assert</span>(d.<span class="hljs-built_in">search</span>(<span class="hljs-string">&quot;.ad&quot;</span>)&amp;&amp;d.<span class="hljs-built_in">search</span>(<span class="hljs-string">&quot;b..&quot;</span>)&amp;&amp;!d.<span class="hljs-built_in">search</span>(<span class="hljs-string">&quot;..&quot;</span>));}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">WordDictionary</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<span class="hljs-variable language_">self</span>.root={}
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">addWord</span>(<span class="hljs-params">self,s</span>):
+        p=<span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
+        p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self,s</span>):
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">match</span>(<span class="hljs-params">p,i</span>):
+            <span class="hljs-keyword">if</span> i==<span class="hljs-built_in">len</span>(s):<span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-keyword">in</span> p
+            <span class="hljs-keyword">if</span> s[i]==<span class="hljs-string">&quot;.&quot;</span>:<span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(<span class="hljs-keyword">match</span>(q,i+<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> c,q <span class="hljs-keyword">in</span> p.items() <span class="hljs-keyword">if</span> c!=<span class="hljs-string">&quot;&quot;</span>)
+            <span class="hljs-keyword">return</span> s[i] <span class="hljs-keyword">in</span> p <span class="hljs-keyword">and</span> <span class="hljs-keyword">match</span>(p[s[i]],i+<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">match</span>(<span class="hljs-variable language_">self</span>.root,<span class="hljs-number">0</span>)
+d=WordDictionary();d.addWord(<span class="hljs-string">&quot;bad&quot;</span>);d.addWord(<span class="hljs-string">&quot;dad&quot;</span>)
+<span class="hljs-keyword">assert</span> d.search(<span class="hljs-string">&quot;.ad&quot;</span>) <span class="hljs-keyword">and</span> d.search(<span class="hljs-string">&quot;b..&quot;</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> d.search(<span class="hljs-string">&quot;..&quot;</span>)</code></pre></div></details></div></details><h2 id="c-648-replace-words" class="section-heading"><span class="letter">C</span><span>648. Replace Words</span></h2><p><a href="https://leetcode.com/problems/replace-words/">LeetCode 648 — Medium</a></p>
+<p>Replace each word in a sentence with the shortest dictionary root that is its prefix, if any.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Insert the dictionary roots into a trie. Read each sentence word from the root of the trie. Stop at the first terminal node, because it is the shortest matching prefix. If no terminal is found, retain the original word. With roots cat and cattle, the word cattle becomes cat.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>INSERT every dictionary root
+FOR word IN sentence
+    p ← trie root
+    FOR each character
+        IF child missing BREAK
+        p ← child
+        IF terminal
+            replace word with consumed prefix
+            BREAK
+RETURN joined words</code></pre></div></details><p>O(total characters in dictionary and sentence) time with constant-time character lookup, plus trie storage and output.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; ch;<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){ch.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">string <span class="hljs-title">replaceWords</span><span class="hljs-params">(vector&lt;string&gt;&amp; dict,string sentence)</span></span>{
+        vector&lt;Node&gt;a{Node{}};
+        <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span>&amp; s:dict){<span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){<span class="hljs-type">int</span> i=c-<span class="hljs-string">&#x27;a&#x27;</span>;<span class="hljs-keyword">if</span>(a[p].ch[i]&lt;<span class="hljs-number">0</span>){a[p].ch[i]=a.<span class="hljs-built_in">size</span>();a.<span class="hljs-built_in">push_back</span>(Node{});}p=a[p].ch[i];}a[p].end=<span class="hljs-literal">true</span>;}
+        <span class="hljs-function">istringstream <span class="hljs-title">in</span><span class="hljs-params">(sentence)</span></span>;string w,out;
+        <span class="hljs-keyword">while</span>(in&gt;&gt;w){
+            <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-built_in">int</span>(w.<span class="hljs-built_in">size</span>());++i){p=a[p].ch[w[i]-<span class="hljs-string">&#x27;a&#x27;</span>];<span class="hljs-keyword">if</span>(p&lt;<span class="hljs-number">0</span>)<span class="hljs-keyword">break</span>;<span class="hljs-keyword">if</span>(a[p].end){w.<span class="hljs-built_in">resize</span>(i<span class="hljs-number">+1</span>);<span class="hljs-keyword">break</span>;}}
+            <span class="hljs-keyword">if</span>(!out.<span class="hljs-built_in">empty</span>())out+=<span class="hljs-string">&#x27; &#x27;</span>;out+=w;
+        }
+        <span class="hljs-keyword">return</span> out;
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;string&gt;d{<span class="hljs-string">&quot;cat&quot;</span>,<span class="hljs-string">&quot;cattle&quot;</span>};<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">replaceWords</span>(d,<span class="hljs-string">&quot;cattle dog&quot;</span>)==<span class="hljs-string">&quot;cat dog&quot;</span>);}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">replaceWords</span>(<span class="hljs-params">self,dictionary,sentence</span>):
+        root={}
+        <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> dictionary:
+            p=root
+            <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
+            p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">replace</span>(<span class="hljs-params">w</span>):
+            p=root
+            <span class="hljs-keyword">for</span> i,c <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(w):
+                <span class="hljs-keyword">if</span> c <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> p:<span class="hljs-keyword">break</span>
+                p=p[c]
+                <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-keyword">in</span> p:<span class="hljs-keyword">return</span> w[:i+<span class="hljs-number">1</span>]
+            <span class="hljs-keyword">return</span> w
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot; &quot;</span>.join(replace(w) <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> sentence.split())
+<span class="hljs-keyword">assert</span> Solution().replaceWords([<span class="hljs-string">&quot;cat&quot;</span>,<span class="hljs-string">&quot;cattle&quot;</span>],<span class="hljs-string">&quot;cattle dog&quot;</span>)==<span class="hljs-string">&quot;cat dog&quot;</span></code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Tries/">« Tries and prefix searching</a></span><span><a rel="next" href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Tries/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

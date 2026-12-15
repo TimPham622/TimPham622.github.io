@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Connectivity and spanning-tree worked problems | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Minimum-Spanning-Trees/Applications/"><meta name="description" content="Connectivity and spanning-tree worked problems"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/" aria-current="page">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/">« Minimum spanning trees</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/">Dynamic programming »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a> › Connectivity and spanning-tree worked problems</nav><h1>Connectivity and spanning-tree worked problems</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>These worked problems apply the preceding algorithms. The C++ main functions and Python assertions are local tests; submit the Solution class and required imports instead.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-547-number-of-provinces">A. 547. Number of Provinces</a></li><li><a href="#b-684-redundant-connection">B. 684. Redundant Connection</a></li><li><a href="#c-1584-min-cost-to-connect-all-points">C. 1584. Min Cost to Connect All Points</a></li></ol></nav></details><h2 id="a-547-number-of-provinces" class="section-heading"><span class="letter">A</span><span>547. Number of Provinces</span></h2><p><a href="https://leetcode.com/problems/number-of-provinces/">LeetCode 547 — Medium</a></p>
+<p>Count the connected components described by a symmetric adjacency matrix.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Initially every city is its own province. For each connection above the diagonal, join the two groups. A successful union reduces the group count by one; an edge within an existing group does not. We do not need to join the reverse edge again. For three cities where only the first two connect, the answer is two.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre><code>dsu ← V separate groups
+FOR i FROM 0 TO V-1
+    FOR j FROM i+1 TO V-1
+        IF M[i][j]=1
+            dsu.UNION(i,j)
+RETURN number of groups</code></pre></div></details><p>O(V² α(V)) time as written, O(V) extra space; scanning the matrix dominates in ordinary use.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; p,<span class="hljs-type">int</span> x)</span></span>{<span class="hljs-keyword">return</span> p[x]==x?x:p[x]=<span class="hljs-built_in">find</span>(p,p[x]);}
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findCircleNum</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; a)</span></span>{
+        <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>(),count=n;vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">p</span>(n),<span class="hljs-built_in">s</span>(n,<span class="hljs-number">1</span>);<span class="hljs-built_in">iota</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0</span>);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=i<span class="hljs-number">+1</span>;j&lt;n;++j)<span class="hljs-keyword">if</span>(a[i][j]){
+            <span class="hljs-type">int</span> x=<span class="hljs-built_in">find</span>(p,i),y=<span class="hljs-built_in">find</span>(p,j);<span class="hljs-keyword">if</span>(x==y)<span class="hljs-keyword">continue</span>;
+            <span class="hljs-keyword">if</span>(s[x]&lt;s[y])<span class="hljs-built_in">swap</span>(x,y);p[y]=x;s[x]+=s[y];--count;
+        }
+        <span class="hljs-keyword">return</span> count;
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;a{{<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>}};<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">findCircleNum</span>(a)==<span class="hljs-number">2</span>);}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findCircleNum</span>(<span class="hljs-params">self,a</span>):
+        n=<span class="hljs-built_in">len</span>(a);p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n));s=[<span class="hljs-number">1</span>]*n;count=n
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
+            <span class="hljs-keyword">if</span> p[x]!=x:p[x]=find(p[x])
+            <span class="hljs-keyword">return</span> p[x]
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i+<span class="hljs-number">1</span>,n):
+                <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> a[i][j]:<span class="hljs-keyword">continue</span>
+                x,y=find(i),find(j)
+                <span class="hljs-keyword">if</span> x==y:<span class="hljs-keyword">continue</span>
+                <span class="hljs-keyword">if</span> s[x]&lt;s[y]:x,y=y,x
+                p[y]=x;s[x]+=s[y];count-=<span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> count
+<span class="hljs-keyword">assert</span> Solution().findCircleNum([[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>]])==<span class="hljs-number">2</span></code></pre></div></details></div></details><h2 id="b-684-redundant-connection" class="section-heading"><span class="letter">B</span><span>684. Redundant Connection</span></h2><p><a href="https://leetcode.com/problems/redundant-connection/">LeetCode 684 — Medium</a></p>
+<p>A tree received one extra undirected edge. Find the edge that can be removed, choosing the last such edge in input order.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Scan edges in input order using union-find. An edge whose endpoints already share a representative closes a cycle. In a tree plus one edge there is only one cycle, and the first failed union is the last edge of that cycle in input order. For [1,2], [1,3], [2,3], the third edge closes the cycle.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4</pre><pre><code>dsu ← separate groups
+FOR edge (u,v) IN input
+    IF NOT dsu.UNION(u,v)
+        RETURN edge</code></pre></div></details><p>O(n α(n)) amortised time and O(n) working storage.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; p,<span class="hljs-type">int</span> x)</span></span>{<span class="hljs-keyword">return</span> p[x]==x?x:p[x]=<span class="hljs-built_in">find</span>(p,p[x]);}
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">findRedundantConnection</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; e)</span></span>{
+        vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">p</span>(e.<span class="hljs-built_in">size</span>()<span class="hljs-number">+1</span>),<span class="hljs-built_in">s</span>(p.<span class="hljs-built_in">size</span>(),<span class="hljs-number">1</span>);<span class="hljs-built_in">iota</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0</span>);
+        <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span>&amp; a:e){<span class="hljs-type">int</span> u=<span class="hljs-built_in">find</span>(p,a[<span class="hljs-number">0</span>]),v=<span class="hljs-built_in">find</span>(p,a[<span class="hljs-number">1</span>]);<span class="hljs-keyword">if</span>(u==v)<span class="hljs-keyword">return</span> a;
+            <span class="hljs-keyword">if</span>(s[u]&lt;s[v])<span class="hljs-built_in">swap</span>(u,v);p[v]=u;s[u]+=s[v];}
+        <span class="hljs-keyword">return</span> {};
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;e{{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}};<span class="hljs-built_in">assert</span>((<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">findRedundantConnection</span>(e)==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}));}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findRedundantConnection</span>(<span class="hljs-params">self,e</span>):
+        p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(e)+<span class="hljs-number">1</span>));s=[<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(p)
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
+            <span class="hljs-keyword">if</span> p[x]!=x:p[x]=find(p[x])
+            <span class="hljs-keyword">return</span> p[x]
+        <span class="hljs-keyword">for</span> a,b <span class="hljs-keyword">in</span> e:
+            u,v=find(a),find(b)
+            <span class="hljs-keyword">if</span> u==v:<span class="hljs-keyword">return</span> [a,b]
+            <span class="hljs-keyword">if</span> s[u]&lt;s[v]:u,v=v,u
+            p[v]=u;s[u]+=s[v]
+<span class="hljs-keyword">assert</span> Solution().findRedundantConnection([[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">1</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]])==[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]</code></pre></div></details></div></details><h2 id="c-1584-min-cost-to-connect-all-points" class="section-heading"><span class="letter">C</span><span>1584. Min Cost to Connect All Points</span></h2><p><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/">LeetCode 1584 — Medium</a></p>
+<p>Connect all points at minimum total cost, where any pair may be joined at its Manhattan distance.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>This is a complete weighted graph: every pair of points has a possible edge. Building every edge explicitly costs quadratic storage. Instead use dense Prim. For each unchosen point keep the cheapest single edge from the chosen set. Select the smallest such value, add it to the total, then update every other point with the distance from the newly chosen point. This avoids materialising the edge list.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code>best ← infinity except best[0]=0
+seen ← V false values
+total ← 0
+REPEAT V TIMES
+    u ← unseen vertex with smallest best[u]
+    seen[u] ← true; total ← total+best[u]
+    FOR each unseen v
+        best[v] ← MIN(best[v],MANHATTAN(u,v))
+RETURN total</code></pre></div></details><p>O(V²) time and O(V) auxiliary space. For a dense complete graph this avoids the cost of sorting all edges.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minCostConnectPoints</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; p)</span></span>{
+        <span class="hljs-type">int</span> n=p.<span class="hljs-built_in">size</span>();<span class="hljs-keyword">if</span>(!n)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(n,<span class="hljs-number">1000000000</span>);vector&lt;<span class="hljs-type">bool</span>&gt;<span class="hljs-built_in">seen</span>(n);d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;<span class="hljs-type">int</span> total=<span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">0</span>;k&lt;n;++k){
+            <span class="hljs-type">int</span> u=<span class="hljs-number">-1</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v=<span class="hljs-number">0</span>;v&lt;n;++v)<span class="hljs-keyword">if</span>(!seen[v]&amp;&amp;(u&lt;<span class="hljs-number">0</span>||d[v]&lt;d[u]))u=v;
+            seen[u]=<span class="hljs-literal">true</span>;total+=d[u];
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v=<span class="hljs-number">0</span>;v&lt;n;++v)<span class="hljs-keyword">if</span>(!seen[v])
+                d[v]=<span class="hljs-built_in">min</span>(d[v],<span class="hljs-built_in">abs</span>(p[u][<span class="hljs-number">0</span>]-p[v][<span class="hljs-number">0</span>])+<span class="hljs-built_in">abs</span>(p[u][<span class="hljs-number">1</span>]-p[v][<span class="hljs-number">1</span>]));
+        }
+        <span class="hljs-keyword">return</span> total;
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;p{{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">1</span>}};<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">minCostConnectPoints</span>(p)==<span class="hljs-number">6</span>);}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">minCostConnectPoints</span>(<span class="hljs-params">self,p</span>):
+        n=<span class="hljs-built_in">len</span>(p)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> n:<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        d=[<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)]*n;d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;seen=[<span class="hljs-literal">False</span>]*n;total=<span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            u=<span class="hljs-built_in">min</span>((v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n) <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]),key=<span class="hljs-keyword">lambda</span> v:d[v])
+            seen[u]=<span class="hljs-literal">True</span>;total+=d[u]
+            <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+                <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]:d[v]=<span class="hljs-built_in">min</span>(d[v],<span class="hljs-built_in">abs</span>(p[u][<span class="hljs-number">0</span>]-p[v][<span class="hljs-number">0</span>])+<span class="hljs-built_in">abs</span>(p[u][<span class="hljs-number">1</span>]-p[v][<span class="hljs-number">1</span>]))
+        <span class="hljs-keyword">return</span> total
+<span class="hljs-keyword">assert</span> Solution().minCostConnectPoints([[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">2</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">1</span>]])==<span class="hljs-number">6</span></code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/">« Minimum spanning trees</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/">Dynamic programming »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Minimum-Spanning-Trees/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

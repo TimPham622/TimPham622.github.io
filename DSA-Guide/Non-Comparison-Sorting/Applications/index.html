@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sorting worked problems | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Non-Comparison-Sorting/Applications/"><meta name="description" content="Sorting worked problems"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/" aria-current="page">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Non-Comparison-Sorting/">« Non-comparison sorting</a></span><span><a rel="next" href="/DSA-Guide/Representing-Connections/">Representing connections »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a> › Sorting worked problems</nav><h1>Sorting worked problems</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>These worked problems apply the methods introduced in the preceding lesson. The C++ programs include a small main function for testing; submit only the named class and needed headers to LeetCode. The Python assertions are local tests, not part of the submission.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-88-merge-sorted-array">A. 88. Merge Sorted Array</a></li><li><a href="#b-215-kth-largest-element-in-an-array">B. 215. Kth Largest Element in an Array</a></li><li><a href="#c-75-sort-colors">C. 75. Sort Colors</a></li></ol></nav></details><h2 id="a-88-merge-sorted-array" class="section-heading"><span class="letter">A</span><span>88. Merge Sorted Array</span></h2><p><a href="https://leetcode.com/problems/merge-sorted-array/">LeetCode 88 — Easy</a></p>
+<p>Merge two sorted arrays into the first array, which has enough unused positions at the end.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Filling the front would overwrite entries we still need. Fill from the back instead. For [1,4,7,0,0,0] and [2,3,6], compare 7 with 6 and place 7 at the final position. Then place 6, 4, 3 and 2. Any first-array values left over are already in place. This is the merge idea in <a href="/DSA-Guide/Efficient-Sorting/#d-merge-sort">Efficient sorting</a>.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>i ← m-1; j ← n-1; k ← m+n-1
+WHILE j ≥ 0
+    IF i ≥ 0 AND a[i] &gt; b[j]
+        a[k] ← a[i]; i ← i-1
+    ELSE
+        a[k] ← b[j]; j ← j-1
+    k ← k-1</code></pre></div></details><p>Time O(m+n), auxiliary space O(1). The first array has already allocated the output positions.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> m,vector&lt;<span class="hljs-type">int</span>&gt;&amp; b,<span class="hljs-type">int</span> n)</span></span>{
+        <span class="hljs-type">int</span> i=m<span class="hljs-number">-1</span>,j=n<span class="hljs-number">-1</span>,k=m+n<span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">while</span>(j&gt;=<span class="hljs-number">0</span>)a[k--]=(i&gt;=<span class="hljs-number">0</span> &amp;&amp; a[i]&gt;b[j])?a[i--]:b[j--];
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    vector&lt;<span class="hljs-type">int</span>&gt;a{<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},b{<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">6</span>};<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">merge</span>(a,<span class="hljs-number">3</span>,b,<span class="hljs-number">3</span>);
+    <span class="hljs-built_in">assert</span>((a==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>}));
+}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">self,a,m,b,n</span>):
+        i,j,k=m-<span class="hljs-number">1</span>,n-<span class="hljs-number">1</span>,m+n-<span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> j&gt;=<span class="hljs-number">0</span>:
+            <span class="hljs-keyword">if</span> i&gt;=<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> a[i]&gt;b[j]:
+                a[k]=a[i];i-=<span class="hljs-number">1</span>
+            <span class="hljs-keyword">else</span>:
+                a[k]=b[j];j-=<span class="hljs-number">1</span>
+            k-=<span class="hljs-number">1</span>
+a=[<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>]
+Solution().merge(a,<span class="hljs-number">3</span>,[<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">6</span>],<span class="hljs-number">3</span>)
+<span class="hljs-keyword">assert</span> a==[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>]</code></pre></div></details></div></details><h2 id="b-215-kth-largest-element-in-an-array" class="section-heading"><span class="letter">B</span><span>215. Kth Largest Element in an Array</span></h2><p><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/">LeetCode 215 — Medium</a></p>
+<p>Find the kth largest value, counting equal occurrences separately.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>The kth largest is the element at zero-based position n-k in ascending order. Partition around a pivot and discard the region that cannot contain that position. For [4,1,4,7,2] and k=2 the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See <a href="/DSA-Guide/Efficient-Sorting/#c-quickselect">Quickselect</a>.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>target ← LENGTH(a)-k
+lo ← 0; hi ← LENGTH(a)
+WHILE true
+    (lt,gt) ← THREE_WAY_PARTITION(a,lo,hi,random pivot)
+    IF target &lt; lt
+        hi ← lt
+    ELSE IF target ≥ gt
+        lo ← gt
+    ELSE
+        RETURN a[target]</code></pre></div></details><p>Expected O(n) time with random pivots, worst O(n²), constant auxiliary working space; input is rearranged.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findKthLargest</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> k)</span></span>{
+        <span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;<span class="hljs-type">int</span> lo=<span class="hljs-number">0</span>,hi=a.<span class="hljs-built_in">size</span>(),t=hi-k;
+        <span class="hljs-keyword">while</span>(<span class="hljs-literal">true</span>){
+            <span class="hljs-type">int</span> p=a[<span class="hljs-built_in">uniform_int_distribution</span>&lt;<span class="hljs-type">int</span>&gt;(lo,hi<span class="hljs-number">-1</span>)(rng)];
+            <span class="hljs-type">int</span> l=lo,i=lo,r=hi;
+            <span class="hljs-keyword">while</span>(i&lt;r){
+                <span class="hljs-keyword">if</span>(a[i]&lt;p)<span class="hljs-built_in">swap</span>(a[l++],a[i++]);
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(a[i]&gt;p)<span class="hljs-built_in">swap</span>(a[i],a[--r]);<span class="hljs-keyword">else</span> ++i;
+            }
+            <span class="hljs-keyword">if</span>(t&lt;l)hi=l;<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(t&gt;=r)lo=r;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> a[t];
+        }
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;<span class="hljs-type">int</span>&gt;a{<span class="hljs-number">4</span>,<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>};<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">findKthLargest</span>(a,<span class="hljs-number">2</span>)==<span class="hljs-number">4</span>);}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findKthLargest</span>(<span class="hljs-params">self,a,k</span>):
+        lo,hi,t=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a),<span class="hljs-built_in">len</span>(a)-k
+        rng=random.Random(<span class="hljs-number">23</span>)
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            p=a[rng.randrange(lo,hi)]
+            l=i=lo;r=hi
+            <span class="hljs-keyword">while</span> i&lt;r:
+                <span class="hljs-keyword">if</span> a[i]&lt;p:
+                    a[l],a[i]=a[i],a[l];l+=<span class="hljs-number">1</span>;i+=<span class="hljs-number">1</span>
+                <span class="hljs-keyword">elif</span> a[i]&gt;p:
+                    r-=<span class="hljs-number">1</span>;a[i],a[r]=a[r],a[i]
+                <span class="hljs-keyword">else</span>:
+                    i+=<span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> t&lt;l:hi=l
+            <span class="hljs-keyword">elif</span> t&gt;=r:lo=r
+            <span class="hljs-keyword">else</span>:<span class="hljs-keyword">return</span> a[t]
+<span class="hljs-keyword">assert</span> Solution().findKthLargest([<span class="hljs-number">4</span>,<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>],<span class="hljs-number">2</span>)==<span class="hljs-number">4</span></code></pre></div></details></div></details><h2 id="c-75-sort-colors" class="section-heading"><span class="letter">C</span><span>75. Sort Colors</span></h2><p><a href="https://leetcode.com/problems/sort-colors/">LeetCode 75 — Medium</a></p>
+<p>Rearrange an array containing only 0, 1 and 2 in ascending order, in place.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>This is three-way partitioning with pivot 1. Keep all zeros to the left, twos to the right and ones in the middle. In [2,0,1,2,0], swapping the first 2 to the right brings an unchecked 0 into the current position. Recheck it rather than advancing the scan. See <a href="/DSA-Guide/Efficient-Sorting/#a-partitioning">Partitioning</a>.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre><code>lo ← 0; i ← 0; hi ← LENGTH(a)
+WHILE i &lt; hi
+    IF a[i] = 0
+        SWAP a[lo],a[i]; lo ← lo+1; i ← i+1
+    ELSE IF a[i] = 2
+        hi ← hi-1; SWAP a[i],a[hi]
+    ELSE
+        i ← i+1</code></pre></div></details><p>The unexamined region shrinks every iteration: O(n) time and O(1) auxiliary space.</p>
+<p><strong>C++17</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sortColors</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+        <span class="hljs-type">int</span> l=<span class="hljs-number">0</span>,i=<span class="hljs-number">0</span>,r=a.<span class="hljs-built_in">size</span>();
+        <span class="hljs-keyword">while</span>(i&lt;r){
+            <span class="hljs-keyword">if</span>(a[i]==<span class="hljs-number">0</span>)<span class="hljs-built_in">swap</span>(a[l++],a[i++]);
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(a[i]==<span class="hljs-number">2</span>)<span class="hljs-built_in">swap</span>(a[i],a[--r]);<span class="hljs-keyword">else</span> ++i;
+        }
+    }
+};
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{vector&lt;<span class="hljs-type">int</span>&gt;a{<span class="hljs-number">2</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>};<span class="hljs-built_in">Solution</span>().<span class="hljs-built_in">sortColors</span>(a);<span class="hljs-built_in">assert</span>((a==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>}));}</code></pre></div></details><p><strong>Python</strong></p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">sortColors</span>(<span class="hljs-params">self,a</span>):
+        l=i=<span class="hljs-number">0</span>;r=<span class="hljs-built_in">len</span>(a)
+        <span class="hljs-keyword">while</span> i&lt;r:
+            <span class="hljs-keyword">if</span> a[i]==<span class="hljs-number">0</span>:
+                a[l],a[i]=a[i],a[l];l+=<span class="hljs-number">1</span>;i+=<span class="hljs-number">1</span>
+            <span class="hljs-keyword">elif</span> a[i]==<span class="hljs-number">2</span>:
+                r-=<span class="hljs-number">1</span>;a[i],a[r]=a[r],a[i]
+            <span class="hljs-keyword">else</span>:i+=<span class="hljs-number">1</span>
+a=[<span class="hljs-number">2</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>]
+Solution().sortColors(a)
+<span class="hljs-keyword">assert</span> a==[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>]</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Non-Comparison-Sorting/">« Non-comparison sorting</a></span><span><a rel="next" href="/DSA-Guide/Representing-Connections/">Representing connections »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Non-Comparison-Sorting/Applications.md">View Markdown source</a></footer></article></main></div></body></html>
