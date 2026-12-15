@@ -11,6 +11,8 @@ A **node** is a record that stores a value and one or more connections to other 
 
 ## A. Contiguous and linked storage
 
+Think about a set of numbered equations on separate pages. One solution step might refer to another equation by its label rather than requiring that equation to sit on the next page. We can move the pages without changing the mathematical relationships, as long as the labels still identify the correct equations. A linked structure gives a program that kind of freedom. A node's position in the logical sequence comes from its links, not its physical location in storage.
+
 In the [Arrays chapter](/DSA-Guide/Arrays/) we saw that a C++ vector normally stores its elements next to each other in memory. A CPython list stores neighbouring references to objects instead. Both give direct access by index.
 
 ~~~array
@@ -37,6 +39,8 @@ With linked storage, each node can be allocated separately. Instead of calculati
 The order is still 12, 7, 19, 4, regardless of where the nodes happen to be stored. The picture is a logical illustration, not a map of real memory addresses.
 
 ## B. References
+
+A school may have two students with exactly the same mark. The mark is a value; the student is the record to which the value belongs. Changing one student's mark must not silently change the other. Similarly, two nodes holding the same value are distinct objects. A reference identifies a particular node, just as a student ID identifies a particular record rather than a particular mark.
 
 A reference lets a program locate an existing object. In our pseudocode, a variable holding a node refers to that node, rather than containing a separate copy.
 

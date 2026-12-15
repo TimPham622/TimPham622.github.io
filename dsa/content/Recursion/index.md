@@ -5,6 +5,10 @@ order: 5
 description: Solve smaller versions of a problem, understand call frames and analyse recursive algorithms.
 ---
 
+Consider a savings account with an initial balance $B_0$. Each month earns interest at rate $r$ and receives a deposit $d$. The next balance is $B_{n+1}=(1+r)B_n+d$. To find month three, we need month two; to find month two, we need month one. Eventually we reach the initial balance, which is already known.
+
+General Mathematics calls this a recurrence relation. Recursion in programming follows that same pattern of asking for a smaller result, with one important addition: a function call has to remember what remains to be done when the smaller result is returned. This chapter explains both the mathematical idea and what the computer does with it.
+
 Imagine searching for a file inside a folder. The folder may contain files, but it can also contain other folders. Searching each of those folders involves the same task as searching the original one.
 
 **Recursion** is a technique in which a function calls itself to solve smaller instances of the same problem. We need a stopping condition, and every chain of calls must eventually reach it.

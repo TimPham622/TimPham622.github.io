@@ -9,6 +9,11 @@ A navigation program may have several routes to a destination. Counting connecti
 
 ## A. Distances and relaxation
 
+General Mathematics network problems distinguish the fewest connections from the lowest total cost. Imagine travelling by bus. A direct service might take longer than two shorter services. Adding travel times gives the cost of a complete route; the number of services alone cannot determine it.
+
+Suppose a route to a transfer point costs $d(u)$ and another service from there costs $w(u,v)$. We can form a candidate route to the destination by joining those two pieces. If its cost $d(u)+w(u,v)$ is smaller than the best known cost $d(v)$, we should replace that earlier estimate. This simple comparison derives relaxation. There is no need to start by memorising the name.
+
+
 Let d[u] be the smallest cost of any path to u discovered so far. Initially d[start]=0 and all other distances are infinity. If we know a route to u and an edge from u to v with cost w, we have found a candidate route to v with cost d[u]+w.
 
 If this is smaller than d[v], replace d[v] and remember u as the predecessor. This update is called **relaxation**. It is a shared idea in shortest-path algorithms.
@@ -30,6 +35,21 @@ If this is smaller than d[v], replace d[v] and remember u as the predecessor. Th
 A direct edge A→B costs 5. Through C it costs 2+1=3, so relaxation changes B's distance to 3. Through B we can then reach D with cost 6.
 
 ## B. Dijkstra's algorithm
+
+Imagine a wave spreading through a transport network, where moving along each connection takes its nonnegative travel time. The first arrival at a location is the cheapest arrival. Once the next earliest arrival is chosen, continuing from a later arrival cannot go backwards in time and beat it. Dijkstra simulates this ordering with tentative distances and a priority queue. The wave is a model of accumulated cost, not physical distance.
+
+~~~tikz Two routes reach the same destination at different accumulated times
+\begin{tikzpicture}
+\node[dsa node,dsa highlight] (a) at (0,0){A};
+\node[dsa node] (b) at (2,1.2){B};
+\node[dsa node] (c) at (4,0){C};
+\draw[dsa arrow] (a)--node[above left]{2}(b);
+\draw[dsa arrow] (b)--node[above right]{3}(c);
+\draw[dsa arrow] (a)--node[below]{8}(c);
+\node[font=\small] at (2,-1){Via B: $2+3<8$};
+\end{tikzpicture}
+~~~
+
 
 If all weights are nonnegative, the cheapest currently unsettled vertex can be settled permanently. Every later route to it would have to pass through an unsettled vertex whose known cost is at least as large, and travelling further cannot reduce cost.
 
@@ -66,6 +86,11 @@ Each settled vertex scans its edges once; each successful relaxation adds an ent
 Zero-weight edges are fine. Negative weights break the argument. For example, A→B costs 2, A→C costs 5 and C→B costs -10. B appears cheapest first but the later path costs -5. Do not settle B using Dijkstra.
 
 ## C. Bellman–Ford
+
+Consider a balance that changes by additions and deductions along a sequence of transactions. A later deduction can make a route that looked expensive earlier end up cheaper. That is exactly what breaks the earliest-arrival reasoning when edges have negative weights. Instead of finalising a vertex permanently, Bellman–Ford repeatedly checks whether combining a known route with another edge improves the answer. The number of edges allowed in a route gives us a useful sequence of smaller questions.
+
+If a closed sequence of changes has a negative total, repeating it reduces the cost each time. There can be no smallest finite cost for a route that can repeat that cycle and then reach the destination. This is the mathematical reason a reachable negative cycle needs special treatment.
+
 
 When weights may be negative, use repeated relaxation over the entire edge list. After one pass, all paths of at most one edge have had a chance to improve distances. After k passes, all paths of at most k edges have had a chance. In-place updates may also discover longer paths early; that only helps.
 

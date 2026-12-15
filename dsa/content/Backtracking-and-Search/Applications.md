@@ -3,6 +3,8 @@ title: Backtracking worked problems
 order: 90
 ---
 
+A tree diagram for counting possibilities helps distinguish these tasks. For subsets each decision includes or excludes one item; for permutations each level chooses one of the unused items. Sudoku restricts which branches are legal. We can use the multiplication principle to understand why the number of leaves grows quickly, then use constraints to avoid generating impossible leaves.
+
 These worked problems apply the preceding algorithms. The C++ main functions and Python assertions are local tests; submit the Solution class and required imports instead.
 
 ## A. 78. Subsets

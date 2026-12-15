@@ -6,6 +6,8 @@ description: Represent rows and columns, visit grid values, and create independe
 
 ## A. Rows and columns
 
+General Mathematics uses matrices to organise information about connections, costs and changes between states. In a matrix of bus fares, a row may identify the starting suburb and a column the destination. The entry at their intersection gives the fare. A two-dimensional array stores such a table directly. It is a representation, not necessarily a matrix in the algebraic sense: it can contain names, pixels or any other values, and we need not multiply it by another matrix.
+
 A shop records the number of items sold in three categories over two days. Arrange the numbers in two rows and three columns.
 
 ~~~tikz Two rows and three columns, with row 1 column 2 highlighted
@@ -37,6 +39,8 @@ The first index selects row 1, the second selects column 2. The value is 5. For 
 Nested lists and nested vectors can also have different row lengths. This is sometimes called a jagged array. We use rectangular grids unless stated otherwise.
 
 ## B. Visiting a grid
+
+Imagine shading a rectangle on graph paper one square at a time. With R rows and C columns there are RC squares, because each of the R choices of row can be paired with each of the C choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.
 
 The outer loop selects each row; the inner loop visits its entries.
 

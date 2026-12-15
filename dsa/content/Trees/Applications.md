@@ -6,6 +6,8 @@ description: Choose ordered collections and practise traversal, tree height, sea
 
 ## A. Ordered collections
 
+Consider a results table where students can arrive with new marks throughout the day. If all we need is a particular student's record, a map keyed by student ID may be sufficient. If we need every mark within a range, the order itself is useful information. On a number line, a range query identifies a connected interval. An ordered tree can skip subtrees lying outside that interval and report the keys inside it. That is the reason to pay for maintaining an ordered structure.
+
 The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) introduced sets and maps. A balanced search tree can implement the same ADTs, with the extra benefit of keeping keys in sorted order. This is useful when the question involves more than a single key.
 
 Suppose a library indexes books by a catalogue number. We may want the first number at least 50, or all records numbered between 50 and 80. A hash table does not directly tell us which key comes next. A BST can follow its ordering rule to narrow the search.

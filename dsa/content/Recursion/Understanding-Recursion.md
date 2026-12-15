@@ -6,6 +6,14 @@ description: Derive base cases, recursive cases and correct termination.
 
 ## A. A smaller version of the same problem
 
+Suppose we want the total cost of a row of numbered items. If we know the cost of all except the last, we only need to add the final item. Let $S_n$ be the sum of the first $n$ costs. Then
+
+$$
+S_n=S_{n-1}+a_{n-1},\qquad S_0=0.
+$$
+
+Notice the two different roles. The first equation gives a way to reduce the task; the second gives a result that does not require another calculation. Without the second equation, asking for smaller sums would never stop. These are the recursive case and the base case, even though we have not written any code yet.
+
 Suppose we have an array of numbers and want to find its sum. A loop can add the entries one at a time. There is another way to describe the same calculation: the sum of the first n entries is the last entry plus the sum of the first n-1 entries.
 
 For the array [4, 7, 2], the sum of three entries is 2 plus the sum of the first two entries. The sum of two entries is 7 plus the sum of the first entry. The sum of an empty prefix is 0.
@@ -79,6 +87,18 @@ For n=3 the answer is 3 times the result for 2, which is 2 times the result for 
 :::
 
 ## D. Termination and correctness
+
+Mathematical induction in Specialist Mathematics provides a way to check a recursive algorithm. For a nonnegative integer input, first check the base result. Next assume the function works for the smaller size it calls. Under that assumption, show that its remaining work produces the correct larger answer. For the sum above, if $S_{n-1}$ really is the sum of the first $n-1$ values, adding the next value gives exactly the first $n$.
+
+There is a separate termination question: does the input move towards the base case on every branch? A recursive equation can be mathematically meaningful without giving a terminating implementation. We need both the induction reasoning and the decreasing measure of the remaining problem.
+
+::: why The inductive step
+
+For the recursive sum, assume the smaller call returns $a_0+\cdots+a_{n-2}$. The larger call adds $a_{n-1}$, giving $a_0+\cdots+a_{n-1}$. The empty sum is zero, so the base case is correct. Repeating the inductive argument proves the result for every nonnegative integer $n$.
+
+We did not have to expand every call to establish correctness. Induction lets us reason about the rule once.
+
+:::
 
 A recursive function is not automatically correct just because it has a base case. The recursive arguments must move towards a base case on every possible path. For our examples the nonnegative integer n decreases, so it cannot decrease forever without reaching zero.
 

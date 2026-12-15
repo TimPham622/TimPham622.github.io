@@ -24,6 +24,23 @@ A search may finish immediately, but an absent target requires n comparisons. Wo
 
 ## B. Binary search
 
+In Methods, suppose a continuously increasing function crosses a specified target value. If its value at the middle of an interval is too small, the crossing cannot be to the left. Halving the interval repeatedly approximates the crossing. This is closely related to bisection in numerical mathematics. For an ordered array we apply the idea to integer positions, so the search ends exactly when the candidate range is empty or a matching element is found. We do not need a derivative or a continuous function; the ordering is enough.
+
+~~~tikz An increasing function crosses a target between two endpoints; a middle value below target excludes the left interval
+\begin{tikzpicture}
+\draw[dsa arrow] (0,0)--(6,0) node[right]{$x$};
+\draw[dsa arrow] (0,0)--(0,3.3) node[above]{$f(x)$};
+\draw[dsablueedge,thick] (.5,.5)--(5.3,2.9);
+\draw[dsa edge,dashed] (0,2.3)--(5.5,2.3) node[right]{target};
+\draw[dsa edge,dashed] (2.9,0)--(2.9,1.7);
+\fill[dsaamberedge] (2.9,1.7) circle (2pt);
+\draw[dsa edge,very thick] (2.9,-.12)--(5.3,-.12);
+\node[below,font=\small] at (2.9,-.2){mid};
+\node[below,font=\small] at (5.3,-.2){upper};
+\node[below,font=\scriptsize] at (4.1,-.7){Remaining interval};
+\end{tikzpicture}
+~~~
+
 Now suppose the array is sorted. Compare the target with the middle entry. If the middle value is too small, every entry before it must also be too small. There is no reason to check them individually.
 
 ~~~array
@@ -110,6 +127,25 @@ Here we use inclusive endpoints because the test reads a[hi]. The interval becom
 
 ## E. Binary search on the answer
 
+In General Mathematics, a linear programming problem describes a feasible region: some choices satisfy every inequality, and others do not. Here we have only one unknown number, the capacity. For any proposed capacity, the constraints determine whether a delivery schedule is possible. If a capacity works, increasing it cannot make the old schedule invalid. This is the precise reason the feasible choices form an interval.
+
+Imagine colouring every integer capacity red for impossible and blue for possible. We are searching for the point where the colour first changes, rather than searching for a package in an array. The test may itself be an algorithm, as the delivery example shows.
+
+~~~tikz Feasible capacities form one side of an integer boundary
+\begin{tikzpicture}
+\foreach \i/\v/\lab in {0/4/no,1/5/no,2/6/yes,3/7/yes,4/8/yes}{
+\ifnum\i<2
+\node[dsa cell,minimum width=1cm] at (1.15*\i,0) {\v};
+\else
+\node[dsa cell,dsa highlight,minimum width=1cm] at (1.15*\i,0) {\v};
+\fi
+\node[dsa index] at (1.15*\i,-.65){\lab};
+}
+\draw[dsa arrow] (2.3,1)--(2.3,.43);
+\node[above,font=\small] at (2.3,1){Minimum feasible};
+\end{tikzpicture}
+~~~
+
 Binary search is not limited to an array. Suppose a delivery service has packages of weights [3,2,2,4] in a fixed order. A vehicle can make two trips, and we want the smallest capacity that works. A trip must take a consecutive group of packages; packages cannot be split.
 
 We do not know the answer, but we can check a proposed capacity. At capacity 5, the trips need groups [3,2], [2] and [4], so two trips are insufficient. At capacity 6, the groups can be [3,2] and [2,4], so it works. Any capacity greater than 6 also works: we could use the very same groups.
@@ -146,6 +182,8 @@ RETURN lo
 The feasibility test costs O(n), and the candidate interval contains at most S integers where S is the total weight. Time is O(n log(S+1)) and auxiliary space O(1), assuming positive integer weights and at least one trip. The search finds an answer without enumerating every capacity.
 
 ## F. Maximum feasible answer
+
+A maximum feasible answer reverses the boundary. Imagine a budget: if a certain number of items fits within it, fewer items also fit, assuming identical nonnegative unit prices. But buying more may fail. The truth values now go from yes to no. This explains why the update rules are reversed and why an upper midpoint is convenient when we want the last successful candidate. The monotonic condition, rather than the story about the items, determines the search method.
 
 Sometimes feasibility runs the other way. For example, we have baskets at positions [1,2,4,8,9] and want to place three balls so that the smallest distance between any two is as large as possible. If distance 3 is possible, every smaller distance is also possible. Test a distance by placing the first ball at the earliest basket, then greedily placing each later ball at the earliest basket at least that far away.
 

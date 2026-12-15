@@ -5,6 +5,8 @@ order: 8
 description: Learn tree structure, traversal, binary search trees and AVL balancing.
 ---
 
+A probability tree in Mathematical Methods helps us follow several possible outcomes of an experiment. Instead of writing one long list of possibilities, we draw a branch for each choice and attach the next choices to that branch. A computer tree organises information in much the same shape. The links need not represent probabilities; they might represent folders, ranges of keys or parts of a calculation. The useful feature is that a large problem can be separated into smaller branches.
+
 A linked list gives each node a connection to the next node. What if a node can lead to several different nodes? We can organise a collection into branches, so that choosing one branch can rule out a large part of the collection.
 
 A **tree** is a connected structure without cycles. In this chapter we use rooted trees: we choose one node as the starting point and organise the other nodes below it. Binary search trees use this structure to maintain a collection of keys in sorted order.

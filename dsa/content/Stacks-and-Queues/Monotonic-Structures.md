@@ -9,6 +9,8 @@ A normal stack remembers values in arrival order. Sometimes we can remove values
 
 ## A. Finding the next greater element
 
+Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day's future observations separately.
+
 For every position in [2,1,4,3], find the first value to its right that is strictly larger. We could scan to the right of every position, but a decreasing array would force us to look at nearly every remaining value each time.
 
 Instead, scan once from left to right. Keep a stack of indices whose answers are not yet known. When a new value is greater than the value at the top index, it is the first greater value for that index. Remove the index and record its answer. Repeat until the stack is empty or the top value is at least as large as the new value.
@@ -47,6 +49,8 @@ A single new entry can remove many indices. But no index can be removed twice: e
 To find a previous smaller value, scan in the same direction but discard candidates at least as large as the current value; then the top is the closest earlier smaller entry. Push the current index after reading its answer. Whether equal values remain depends on whether the condition is strict.
 
 ## C. Sliding-window maximum
+
+A moving maximum is similar to the moving averages used in General Mathematics, but there is no sum to subtract from. Imagine tracking the highest river level over the last week. A newer, higher observation dominates an older, lower one: while the old observation remains in the window, the newer high is present too. Keeping both as maximum candidates is unnecessary. This is the reasoning behind removing entries from the back of the deque, and expiry explains why the front can also be removed.
 
 The [fixed-size window lesson](/DSA-Guide/Arrays/Patterns/#b-sliding-windows) maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.
 

@@ -6,6 +6,10 @@ description: Understand separate chaining, linear probing, deletion, load factor
 
 ## A. Why collisions matter
 
+Imagine distributing records independently into $m$ equally likely pigeonholes. For a fixed pair of distinct records, the first chooses some hole, and the second matches it with probability $1/m$. With many records, there are many possible pairs, so some collision can be quite likely even before the average hole is full. This is a probability model for a well-distributed hash function, not an assertion that all real keys are independent random outcomes.
+
+A collision therefore cannot be treated as an error that will never occur. It is something the table must be designed to handle.
+
 In the previous lesson, the keys 12, 19 and 26 all mapped to index 5 when the capacity was 7. If we simply placed each new key in that cell, we would overwrite a different key and lose its value.
 
 There are two common approaches. We can store several entries at a position, or look for another position in the same array.
@@ -195,6 +199,8 @@ The upper limit of capacity checks ensures that the search cannot go around the 
 
 ## E. Load factor
 
+In statistics, the mean of a frequency distribution is a useful summary but does not tell us every observation. The load factor $n/m$ is the mean number of stored records per slot. A mean of one does not guarantee that every slot holds one record. Some may be empty and others crowded. The distribution of collisions, as well as the mean, matters to search time.
+
 Let $n$ be the number of live entries and $m$ the number of buckets or slots. The **load factor** is
 
 $$
@@ -214,6 +220,8 @@ Chaining can have $\alpha>1$ because a bucket can store several entries. Linear 
 ~~~
 
 ## F. Resizing and rehashing
+
+The cost of repeatedly increasing capacity by a fixed amount can be understood through an arithmetic sum. Increasing by a factor instead produces a geometric sum. Suppose capacities double. Working backwards from the largest completed copy of size $c$, the earlier copy sizes are at most $c/2,c/4,\ldots$. Their total is bounded by a constant multiple of $c$. A large individual resize is still expensive; the bound concerns the total over many insertions.
 
 If a table becomes too crowded, allocate a larger array and insert every live entry again using the new capacity.
 

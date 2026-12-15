@@ -396,6 +396,35 @@ test('builds the actual guide including foundational analysis and all lesson dia
       verifyPhoto(await readFile(path.join(temp,'DSA-Guide/assets/photos',photo.filename)),photo);
       assert.match(article,/class="tikz-figure"/,route);
     }
+    const mathematicsConnections = [
+      ['Algorithm-Analysis/Time-Complexity', 'Exponential decay of candidate count', 'Expected value'],
+      ['Arrays/Patterns', 'Four one-second speed intervals', 'Accumulated distance'],
+      ['Arrays/Advanced-Patterns', 'A temporary increase represented by two change markers', 'discrete counterpart'],
+      ['Recursion/Understanding-Recursion', null, 'The inductive step'],
+      ['Recursion/Call-Stack', 'An outer calculation waits for two inner calculations', 'composite function'],
+      ['Node-Based-Data-Structures/Fast-and-Slow-Pointers', 'Relative motion on a loop', 'relative-velocity'],
+      ['Trees/Structure', 'Success-failure experiment', 'probability experiment'],
+      ['Heaps/Construction', 'Heap construction work by level', 'triangular stack'],
+      ['Searching', 'An increasing function crosses a target', 'linear programming'],
+      ['Representing-Connections', null, 'Two-step connections'],
+      ['Graphs', 'Breadth-first layers represent increasing numbers of connections', 'critical path network'],
+      ['Shortest-Paths', 'Two routes reach the same destination', 'relaxation'],
+      ['Disjoint-Set-Union', null, 'Doubling and depth'],
+      ['Dynamic-Programming', 'The two cases for one knapsack state', 'linear programming'],
+      ['Backtracking-and-Search', 'A direct displacement vector', 'A distance lower bound'],
+      ['Probabilistic-Data-Structures', 'The probability of at least r initial tails', 'complementary probability']
+    ];
+    for (const [route, caption, phrase] of mathematicsConnections) {
+      const article = await readFile(path.join(temp, 'DSA-Guide', route, 'index.html'), 'utf8');
+      assert.ok(article.toLowerCase().includes(phrase.toLowerCase()), route + ': missing mathematical explanation');
+      if (caption) {
+        assert.ok(article.includes('alt="' + caption), route + ': missing original TikZ illustration');
+        assert.match(article, /class="tikz-figure"/);
+      }
+    }
+    assert.ok(generated.length >= 58);
+    assert.match(home,/Grokking Algorithms/);
+    assert.match(home,/General Mathematics/);
     assert.match(home,/Algorithms/);
     assert.match(home,/Advanced topics/);
     assert.match(html, /A faster way to build the heap/);

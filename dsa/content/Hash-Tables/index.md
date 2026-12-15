@@ -5,6 +5,8 @@ order: 7
 description: Use maps and sets to find information quickly, understand collisions, and solve introductory interview problems.
 ---
 
+In a statistics table we often count how many observations have a particular value. If the possible values are the integers one to ten, we can simply prepare ten labelled counters. But what if the values are student IDs, words or web addresses? Preparing one counter for every possible string would be impossible. We need a way to convert a key into a manageable storage position while still being able to recognise the original key. That is the problem hashing solves.
+
 Suppose a school wants to look up a student's locker number from their student ID. If the records are kept in an ordinary list, we might have to inspect every record before finding the right one. We want to find a record using its ID without scanning the whole list.
 
 A **hash table** helps us store and find information using a key, such as a student ID. It works by turning the key into a number that tells the program where to start looking in an array.

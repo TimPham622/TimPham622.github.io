@@ -43,6 +43,8 @@ The returned length tells us how much of the array is meaningful; the remaining 
 
 ## B. Variable-size sliding windows
 
+Suppose you are comparing stretches of a time series, but the length is not fixed. You want the longest run of observations meeting a condition. If adding a new observation breaks the rule, and removing observations from the beginning can restore it, the earlier window already contains most of the information needed for the next candidate. The important question is whether shrinking a window can actually repair the condition. Unlike a fixed moving average, a variable window chooses its own length.
+
 A fixed window has a length chosen before the scan. What if the problem asks for the longest consecutive range satisfying a rule? The right index can extend the window, and the left index can remove entries until the rule is satisfied again.
 
 Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add a, b and c. The fourth character repeats a. Remove characters from the left until that a is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
@@ -94,6 +96,8 @@ Negative numbers break that reasoning. For target 4 and array [-2,5], the total 
 
 ## D. Prefix sums and unknown endpoints
 
+A bank statement may contain both deposits and withdrawals. To find all periods in which the balance increased by exactly $k$, do not require every individual transaction to be positive. The balance at the start must be $k$ less than the balance at the end. Think of drawing the cumulative balance as a time-series plot: at each new point we are looking for earlier points on the horizontal line at height $P[r]-k$. A hash table counts how often that height has appeared. This is how an algebraic rearrangement becomes an algorithm.
+
 The earlier prefix sum formula is P[r]-P[l]. Suppose we want to count every nonempty subarray whose sum is k, including arrays containing negative values. We do not know l in advance.
 
 Rearrange the formula:
@@ -132,6 +136,20 @@ Time and extra storage are expected O(n) and O(n), respectively. The [Hash Table
 
 ## E. Difference arrays
 
+The relation between a sequence and its first differences is a discrete counterpart of differentiation and integration. If a payment rate increases at a date and returns to normal at a later date, we only need two change records. Adding the changes successively reconstructs the rate at every date. A difference array stores those changes rather than repeatedly updating every date inside each interval.
+
+~~~tikz A temporary increase represented by two change markers and its accumulated level
+\begin{tikzpicture}
+\draw[dsa arrow] (0,0)--(5.5,0) node[right]{date};
+\draw[dsa arrow] (0,-.6)--(0,2) node[above]{level};
+\draw[dsa edge,very thick] (0,.25)--(1,.25)--(1,1.4)--(4,1.4)--(4,.25)--(5,.25);
+\draw[dsa arrow] (1,-.7)--(1,.15);
+\draw[dsa arrow] (4,-.7)--(4,.15);
+\node[below,font=\small] at (1,-.7){$+v$};
+\node[below,font=\small] at (4,-.7){$-v$};
+\end{tikzpicture}
+~~~
+
 Suppose we want to increase every value between indices l and r-1 by v, and we have many such updates before reading the final array. Changing every affected entry could be expensive.
 
 Instead record two changes in an initially zero array D of length n+1. Add v at l, subtract v at r. When we take running totals of D, the extra value begins at l and stops at r.
@@ -158,6 +176,8 @@ FOR i FROM 0 TO n-1
 The two markers cost constant work per update. With q updates, the complete operation needs O(n+q) time and O(n) auxiliary space. This works when we can process all updates before answering the final values. If sums must be queried between updates, a more specialised structure such as a Fenwick tree may be appropriate.
 
 ## F. Two-dimensional prefix sums
+
+Think of the familiar area problem where a large region is trimmed by removing strips. If the strips overlap, the overlap is removed twice. Adding it back once corrects the result. In a pixel grid, a rectangular sum uses the same inclusion-exclusion idea, with discrete cells rather than continuous area. This reasoning explains the signs in the formula before we implement it.
 
 An image is a grid of pixel values. To compute the sum of a rectangle repeatedly, we can extend the running-total idea to rows and columns. Let P[r][c] be the sum of the first r rows and first c columns. Allocate an extra row and column of zeros, so the formula also works at the boundary.
 

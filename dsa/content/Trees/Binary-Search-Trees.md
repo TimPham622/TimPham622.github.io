@@ -6,6 +6,21 @@ description: Search, insert and delete distinct keys using the ordering of entir
 
 ## A. Finding a key
 
+Think of an inequality on a number line. If a chosen boundary is $b$, every number smaller than $b$ belongs on its left, and every greater number belongs on its right. A binary search tree makes that division repeatedly. At a node with key $b$, the ordering condition applies to the entire subtree, not just to its immediate children. A search for a smaller key can therefore ignore the whole right subtree.
+
+~~~tikz A key splits a number line into two possible search regions
+\begin{tikzpicture}
+\draw[dsa arrow] (-3,0)--(3.5,0);
+\draw[dsa edge,thick] (0,-.16)--(0,.16);
+\node[dsa node,dsa highlight] (b) at (0,1.15){$b$};
+\node[dsa cell] (l) at (-2.1,-.85){$x<b$};
+\node[dsa cell] (r) at (2.1,-.85){$x>b$};
+\draw[dsa arrow] (b)--(l);
+\draw[dsa arrow] (b)--(r);
+\node[below] at (0,0){$b$};
+\end{tikzpicture}
+~~~
+
 A hash table is useful when we want a particular key. But suppose we also want the keys in sorted order, or all the keys between two bounds. A binary search tree (BST) keeps the order as part of its structure.
 
 ::: definition Search tree rule
@@ -67,6 +82,8 @@ In the pictured tree, 5 is smaller than 8, larger than 4 and smaller than 6. It 
 :::
 
 ## C. Deletion
+
+Removing a boundary value must leave the lower and upper groups in order. If both groups exist, the smallest value in the upper group is the next possible boundary. Every remaining value on the left is still smaller, and every remaining value on the right is greater. That explains why the inorder successor is a valid replacement rather than an arbitrary descendant.
 
 Find the node to remove. Its number of children determines what we must reconnect.
 

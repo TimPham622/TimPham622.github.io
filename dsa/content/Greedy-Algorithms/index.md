@@ -9,6 +9,10 @@ Suppose a program must choose which requests to schedule, which item to take nex
 
 ## A. When local choices work
 
+Mathematical optimisation asks for the best answer over a set of allowed choices. In calculus we might compare stationary points and endpoints; in linear programming we might compare vertices of a feasible region. Those methods do not assume that a small improvement at the current position automatically reaches the best overall answer.
+
+Greedy algorithms make a stronger assumption about the structure of a particular problem. We want a decision that is safe to commit to now, so there is no need to reconsider it later. This is why an exchange argument matters: it links a local improvement to the best complete solution.
+
 A greedy algorithm is not simply an algorithm that finds a small or large value. The important question is whether making that choice can still lead to an optimal complete answer.
 
 Consider several bookings for a single meeting room. Each booking has a start and finish time. We want to accept as many non-overlapping bookings as possible. If we choose the earliest starting booking, it might occupy the entire day. If we choose the booking with the earliest finishing time, we leave as much time as possible for later bookings.
@@ -47,6 +51,10 @@ Sorting takes O(n log n) time; scanning takes O(n). A sorted input needs only th
 
 ## C. Fractional knapsack
 
+Consider the resource constraints in a simple linear programming model. Let $x_i$ be the amount of each item taken, bounded between zero and its available weight. If the value per unit weight is $r_i$, the total value is $\sum_i r_i x_i$ and the total weight is $\sum_i x_i$. There is a single shared capacity constraint.
+
+If capacity is being spent on a lower-value unit while a higher-value unit remains available, move a small amount of capacity from the former to the latter. The weight stays the same and the value increases. Repeating that reasoning explains why the highest value per unit weight should be filled first. It relies on being able to take fractions; if the items must be taken whole, the exchange may be impossible.
+
 An application has a capacity W and items with weights and values. In the fractional version, we may take any fraction of an item and receive the same fraction of its value.
 
 | Item | Weight | Value | Value per unit weight |
@@ -72,6 +80,8 @@ RETURN total
 Assume positive weights, nonnegative values and capacity. Time is O(n log n) for sorting and O(n) for the scan. Use cross-products to compare ratios exactly when integer arithmetic is wide enough.
 
 ## D. When greedy fails
+
+The distinction is like a non-integer vertex in a General Mathematics linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the 0/1 knapsack dynamic programming state.
 
 In 0/1 knapsack we must take each item whole or not at all. For the same table, taking A and B leaves 20 capacity, too little for C. Value is 160. Taking B and C fits exactly and gives 220. The locally best density choice blocks a better complete answer.
 

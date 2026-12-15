@@ -9,6 +9,11 @@ Some problems have a large collection of possible answers. Rather than construct
 
 ## A. Backtracking
 
+When solving simultaneous equations, we do not normally test every possible pair of values. We use constraints to eliminate choices that cannot work. Backtracking applies a related idea to problems whose unknowns have discrete possible values. Imagine choosing subjects for a timetable: after selecting a subject, discard any later choice that clashes with it. If no remaining choice is legal, undo the earlier decision and try another subject.
+
+A probability tree supplies the shape of the search. Each branch is a possible decision. We can cross out a whole branch as soon as its partial decisions make a valid solution impossible. This is pruning: we do not need to know the exact outcome of every descendant to know that the entire branch cannot work.
+
+
 Suppose a program must choose a subset of three items A,B,C. At each step either include the next item or leave it out. The choices form a decision tree. A call remembers the decisions made so far.
 
 ~~~tikz Decision tree for including or excluding the first two items
@@ -40,6 +45,9 @@ PROCEDURE subsets(i)
 There are 2^n possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
 
 ## B. Sudoku
+
+Think of each empty cell as an unknown with a small domain: the digits that are still possible. Filling one cell changes the allowed values of other cells in its row, column and box. A cell with no remaining allowed value is like an inconsistent set of equations. Rather than continuing to fill the board, return to the most recent choice that may have caused the inconsistency. The solver keeps the valid part of the working and changes only what is necessary.
+
 
 A Sudoku grid has nine rows, nine columns and nine 3×3 boxes. Each must contain digits 1 through 9 without repetition. Start with a valid partially filled grid. Find an empty cell. Try digits that are absent from that cell's row, column and box. If none work, return failure to the caller.
 
@@ -84,6 +92,29 @@ For pathfinding, we often want to choose the next location based on how promisin
 Let h(u) estimate how far a vertex u is from the goal. Greedy best-first search chooses the vertex with the smallest h. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
 
 ## D. A* search
+
+Specialist Mathematics gives us another source of useful information: the magnitude of a displacement vector. Suppose a path goes from point A to point B through several intermediate points. Adding the displacement vectors produces the direct displacement from A to B. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
+
+If edge costs represent physical lengths, straight-line distance to the goal is therefore a lower bound on the remaining cost. On a grid allowing only horizontal and vertical steps of unit cost, the sum of the absolute coordinate differences is an even more natural lower bound. Neither calculation tells us exactly how to avoid walls. They tell us how optimistic a route can be, which helps decide where to search next.
+
+::: why A distance lower bound
+
+Suppose two locations differ by three horizontal units and two vertical units. The direct distance is $\sqrt{3^2+2^2}=\sqrt{13}$. If movement is restricted to unit horizontal and vertical steps, at least $3+2=5$ moves are necessary. Obstacles can increase the required number of moves, but cannot reduce it. This explains the choice of Manhattan distance for that grid model.
+
+:::
+
+~~~tikz A direct displacement vector is no longer than the sum of the detour vectors
+\begin{tikzpicture}
+\node[dsa node] (a) at (0,0){A};
+\node[dsa node] (b) at (0,2){B};
+\node[dsa node,dsa highlight] (g) at (3,2){G};
+\draw[dsa arrow,thick] (a)--node[left]{$\mathbf u$}(b);
+\draw[dsa arrow,thick] (b)--node[above]{$\mathbf v$}(g);
+\draw[dsa arrow,very thick,dsaamberedge] (a)--node[below right]{$\mathbf u+\mathbf v$}(g);
+\node[font=\small] at (1.5,-.7){Direct distance is a lower bound};
+\end{tikzpicture}
+~~~
+
 
 A* combines the two kinds of information. Let g(u) be the best known cost from the start to u, and h(u) an estimate of the remaining cost. The priority is
 

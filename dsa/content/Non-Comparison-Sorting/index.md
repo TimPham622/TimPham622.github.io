@@ -9,6 +9,10 @@ The previous sorts learn the ordering by comparing entries. If the keys are inte
 
 ## A. Counting sort
 
+In General Mathematics and Methods, a frequency table records how many observations have each possible value. When the possible values are small integers, the row labels themselves can be used as counter indices. Reading the rows from smallest to largest and writing each value its recorded number of times reconstructs the sorted data. There is no need to compare every pair of observations. The method depends on the number of possible labels: a huge range with only a few observations may waste considerable space.
+
+For records rather than bare numbers, cumulative frequency gives the output boundaries. The cumulative count through a key tells us where that key's group ends in the sorted list. This is why the stable version uses prefix sums of frequencies.
+
 Suppose we have [3,1,2,1,0], and every number is between 0 and 3. Make four counters. Reading a 1 increments counter 1; reading a 3 increments counter 3.
 
 ~~~array
@@ -51,6 +55,8 @@ Here k is the number of possible integer values, not the number of entries. Read
 
 ## B. Radix sort
 
+Decimal place value tells us that the tens digit matters more than the units digit when comparing two-digit numbers. If two numbers have the same tens digit, their units digits decide their order. Radix sort builds that relationship one digit at a time. Sort by units first, then by tens without disturbing units order among equal tens. Each stable pass preserves the information needed to break ties in the next pass.
+
 For nonnegative integers with many digits, sorting by one digit at a time avoids a counter for every possible number. Consider [170,45,75,90,2,802]. Sort stably by the units digit, then tens, then hundreds. Missing leading digits count as zero.
 
 | Pass | Result |
@@ -71,6 +77,8 @@ WHILE maximum_key / place ≥ 1
 For d digits and base b, each stable pass takes $O(n+b)$ time. Total time is $O(d(n+b))$ with $O(n+b)$ working storage for intermediate arrays. This is useful for fixed-width integer keys. Our implementation uses decimal digits and nonnegative input only.
 
 ## C. Bucket sort
+
+Grouping continuous observations into class intervals is common when constructing a histogram. If the intervals do not overlap, every observation in an earlier class is smaller than every observation in a later class. Bucket sort uses that property to separate a large sorting task into several smaller tasks. The frequency of each class determines the remaining work. A data set concentrated in one interval does not benefit from the division.
 
 Suppose we know that n numbers lie in [0,1). Divide the interval into n equal-width buckets. A value x goes in bucket floor(nx). Sort each bucket separately, then concatenate buckets in increasing order. Values in an earlier bucket cannot be greater than values in a later bucket.
 

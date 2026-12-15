@@ -47,6 +47,23 @@ A tree of n nodes has n-1 edges: each non-root node accounts for exactly one con
 
 ## B. Binary trees
 
+Imagine a probability experiment with two possible outcomes at each stage, such as success and failure. After one stage there are two possible sequences. After two stages there are four, and after three there are eight. This geometric growth is the reason a binary tree can represent many items without being very tall. A binary tree does not require two children at every node, but it cannot have more than two.
+
+~~~tikz Success-failure experiment creates up to twice as many nodes at each successive depth
+\begin{tikzpicture}
+\node[dsa node] (r) at (0,0) {};
+\node[dsa node] (a) at (-1.6,-1.3) {S};
+\node[dsa node] (b) at (1.6,-1.3) {F};
+\foreach \x/\i/\p/\v in {-2.4/1/a/S,-.8/2/a/F,.8/3/b/S,2.4/4/b/F}{
+\node[dsa node,dsa highlight] (n\i) at (\x,-2.6) {\v};
+\draw[dsa edge] (\p)--(n\i);}
+\draw[dsa edge] (r)--(a) (r)--(b);
+\node[dsa index,right] at (3.2,0){1};
+\node[dsa index,right] at (3.2,-1.3){2};
+\node[dsa index,right] at (3.2,-2.6){4};
+\end{tikzpicture}
+~~~
+
 A binary tree has at most two children per node, called left and right. A node may have neither child, only one child, or both. The left and right positions are distinct even if there is only one child.
 
 ~~~pseudocode
@@ -88,6 +105,8 @@ We count edges rather than nodes when measuring a path. Depth is the number of e
 We define an empty subtree to have height -1, so a leaf has height 0. The whole tree's height is the root's height. Some problems count nodes instead of edges; for a nonempty tree, that count is one greater.
 
 ## D. Shape matters
+
+A complete binary tree fills levels in order. The number of available positions doubles with each new level, like a geometric sequence. A chain, on the other hand, gains only one node at each depth. For the same number of nodes, these shapes give very different distances from the root. That is why the height of a tree matters more to a search than the total number of nodes alone.
 
 ~~~tikz A wide tree and a chain with the same number of nodes
 \begin{tikzpicture}

@@ -6,6 +6,8 @@ description: Implement integer-key maps with separate chaining and linear probin
 
 ## A. What our map must do
 
+Think of the two implementations as different filing systems for the same student register. In chaining, every labelled drawer can contain several folders. In probing, a full drawer means we follow a fixed rule to inspect other drawers. In both cases we must still compare the full ID before returning a record. A matching drawer number is only a clue, never proof that we found the right student.
+
 Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.
 
 An optional result is a result that may contain an integer or may say "no value". This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.

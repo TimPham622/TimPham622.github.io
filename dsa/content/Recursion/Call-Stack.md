@@ -6,6 +6,22 @@ description: Follow call frames, suspended work, returning values and iterative 
 
 ## A. What a function call remembers
 
+Imagine evaluating a composite function on paper. To calculate f(g(h(2))), we first need h(2). Meanwhile the requests to apply g and f have not disappeared. They are unfinished work. Once h returns a value, we resume g, then f. Function calls use the same nesting order, though each frame may also hold local variables, parameters and a location in the program.
+
+~~~tikz An outer calculation waits for two inner calculations
+\begin{tikzpicture}
+\node[dsa cell,minimum width=3cm] (a) at (0,0) {$f(\phantom{00})$ waits};
+\node[dsa cell,minimum width=3cm] (b) at (0,-1.1) {$g(\phantom{00})$ waits};
+\node[dsa cell,dsa highlight,minimum width=3cm] (c) at (0,-2.2) {$h(2)$ active};
+\draw[dsa arrow] (a.west)--++(-.6,0)|-(b.west);
+\draw[dsa arrow] (b.west)--++(-.6,0)|-(c.west);
+\draw[dsa arrow] (c.east)--++(.7,0)|-(b.east);
+\draw[dsa arrow] (b.east)--++(.7,0)|-(a.east);
+\node[font=\scriptsize] at (-2.6,-1.1){calls};
+\node[font=\scriptsize] at (2.7,-1.1){returns};
+\end{tikzpicture}
+~~~
+
 When a function calls another function, the caller has to remember where to continue and the values it still needs. A **call frame** represents this information for one invocation of a function. It includes its own local variables, parameters and the information needed to resume the caller.
 
 The [stack ADT](/DSA-Guide/Stacks-and-Queues/) uses last-in, first-out ordering. Function calls follow that ordering: the most recent unfinished call returns first.
@@ -93,6 +109,8 @@ Python enforces a recursion limit and normally raises RecursionError when it is 
 ~~~
 
 ## D. Replacing recursion with iteration
+
+When a recurrence calculates a loan balance, a calculator can fill a table forwards instead of requesting month twelve, then month eleven, and so on. Both orders evaluate the same recurrence. The forwards version knows the initial balance and only needs the previous result at each step. A recursive program might have to remember many suspended requests. This is one reason a loop can be simpler for a linear sequence even when recursion is an attractive mathematical description.
 
 For factorial, all we need to remember is the product accumulated so far. A loop can multiply by each integer from 1 through n without keeping unfinished calls.
 

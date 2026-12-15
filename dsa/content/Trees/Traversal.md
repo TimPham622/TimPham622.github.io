@@ -6,6 +6,8 @@ description: Derive recursive and iterative depth-first traversal and queue-base
 
 ## A. Choosing an order
 
+When reading a probability tree, you might follow an entire sequence of outcomes to its end before returning to try another sequence. Or you might finish drawing all first-stage possibilities before starting the second stage. These are two natural ways to explore a branching structure. The first is depth-first: finish a branch before moving on. The second is breadth-first: complete one level at a time. Both can visit the same nodes, but the order affects what information is available early.
+
 Reading a linked list has an obvious order: follow next until it is NONE. At a tree node we may have two branches. A **traversal** is a procedure that visits every node in a chosen order.
 
 ~~~tikz Example tree used for all traversal orders
@@ -87,6 +89,8 @@ PROCEDURE iterative_dfs(root, order)
 For preorder, the visit action is pushed last and therefore runs first. The left expansion then runs before the right expansion. This is equivalent to the recursive order. The explicit flag lets us express all three orders with one pattern.
 
 ## D. Breadth-first search
+
+Suppose you want to find the nearest descendant in a family tree with a particular characteristic. The root's children are one edge away, grandchildren two edges away, and so on. Checking a great-grandchild before another child could return a more distant match. By visiting every level before the next, breadth-first search guarantees that the first matching level is the nearest one in edge count. This idea later extends to networks with cycles.
 
 Breadth-first search (BFS) visits a tree level by level. Use a queue so the nodes discovered earliest are processed first.
 

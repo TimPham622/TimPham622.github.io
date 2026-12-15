@@ -28,6 +28,23 @@ Unlike trees, graphs can offer several ways to reach the same vertex. If a trave
 
 ## B. Breadth-first search (BFS)
 
+Imagine drawing circles around a starting station according to the number of railway connections needed to reach each station. The first circle contains stations one connection away, the next circle stations two connections away, and so on. These are not geographical circles; they are layers in the network. Once the first layer has been explored, there cannot be an undiscovered station requiring only one connection. BFS creates these layers using a queue.
+
+~~~tikz Breadth-first layers represent increasing numbers of connections, not physical distance
+\begin{tikzpicture}
+\draw[dsa edge,dashed] (0,0) circle (1.2cm);
+\draw[dsa edge,dashed] (0,0) circle (2.4cm);
+\node[dsa node,dsa highlight] (a) at (0,0) {A};
+\node[dsa node] (b) at (30:1.2cm) {B};
+\node[dsa node] (c) at (160:1.2cm) {C};
+\node[dsa node] (d) at (45:2.4cm) {D};
+\node[dsa node] (e) at (195:2.4cm) {E};
+\draw[dsa edge] (a)--(b) (a)--(c) (b)--(d) (c)--(e);
+\node[font=\small] at (0,-1.2){1 edge};
+\node[font=\small] at (0,-2.4){2 edges};
+\end{tikzpicture}
+~~~
+
 Start at A. Visit its neighbours before moving to vertices two edges away. A queue is exactly the storage rule we need: vertices discovered first wait at the front. Mark each vertex as discovered as soon as it is added, not when it is removed. Otherwise two neighbours might add the same vertex repeatedly.
 
 | Removed from queue | New discoveries | Queue |
@@ -59,6 +76,8 @@ The first discovered path to a vertex uses the fewest edges. Why? Every vertex a
 To reconstruct a path to D, follow parent references D → B → A and reverse them. If its distance is -1 there is no path from the start.
 
 ## C. Depth-first search (DFS)
+
+Imagine exploring a maze with junctions. Follow a passage until it ends or reaches a previously visited junction. Then return to the most recent junction with an unexplored passage. This is the depth-first rule. The stack of unfinished junctions is similar to the sequence of nested calls we saw in recursion. Marking visited junctions is essential in a maze with loops, because returning to an earlier junction otherwise looks like a new passage to explore.
 
 DFS follows one branch as far as possible, then returns to try another branch. We already used recursive DFS in [Tree traversal](/DSA-Guide/Trees/Traversal/); now the visited set prevents repeated work.
 
@@ -100,6 +119,10 @@ FUNCTION cycle(u)
 Run this function from every unvisited vertex. Each vertex becomes active and finished at most once, giving O(V+E) time and O(V) working space.
 
 ## E. Directed acyclic graphs (DAGs)
+
+A critical path network in General Mathematics represents activities and their prerequisites. You cannot start painting a wall before the relevant preparation has finished. The direction of each arrow captures an ordering constraint, rather than a physical road. If the arrows form a directed cycle, each activity in the cycle would need another activity to be completed first. No valid starting order exists.
+
+Topological sorting answers which activities can be completed before their dependents. It does not by itself calculate the time needed to finish a project. With durations, a further pass through the topological order can calculate earliest finishing times.
 
 A DAG is a directed graph with no directed cycle. Suppose an app build needs to compile source code and process images before bundling the result. Edges point from prerequisite to dependent task.
 

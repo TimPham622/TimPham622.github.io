@@ -6,6 +6,8 @@ description: Analyse recursive work using recurrences, call trees and a preview 
 
 ## A. Counting recursive work
 
+A recurrence can describe the cost of an algorithm as well as its answer. Think of a sequence of tasks where each new task requires one smaller task and one extra action. If $T(n)=T(n-1)+1$, the cost increases by a fixed amount per step, like an arithmetic sequence. In contrast, when a call creates two independent smaller calls, the number of calls can grow like a branching geometric sequence. To understand the total, ask how many calls exist at each depth and how much work each does.
+
 A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A **recurrence relation** expresses a quantity in terms of its values at smaller inputs.
 
 Let T(n) be the number of calls made by sum_first(a,n), including the original call. Each call with positive n makes one smaller call, so
@@ -84,6 +86,21 @@ Thus the worst-case number of comparisons grows logarithmically. The recursive v
 
 ## C. Branching recursion and divide and conquer
 
+Suppose a long list of measurements is divided between two students. Each calculates the sum of their half and then we add the two answers. Neither student needs to know the individual values in the other's half. We can repeat this division until each person has one measurement. At each depth the halves are disjoint; their lengths add to the original length. This partition into independent tasks is why branching does not automatically imply exponential work.
+
+~~~tikz A total is assembled from disjoint groups of observations
+\begin{tikzpicture}
+\node[dsa cell] (a) at (0,0) {All observations};
+\node[dsa cell] (b) at (-2,-1.2) {First half};
+\node[dsa cell] (c) at (2,-1.2) {Second half};
+\foreach \x/\v/\p in {-3/1/b,-1/2/b,1/3/c,3/4/c}{
+\node[dsa cell,dsa highlight] (n\v) at (\x,-2.4) {Group \v};
+\draw[dsa edge] (\p)--(n\v);
+}
+\draw[dsa edge] (a)--(b) (a)--(c);
+\end{tikzpicture}
+~~~
+
 Some problems require answers from more than one smaller problem. To sum an array, we could split it into two non-overlapping ranges, sum each range and add their results.
 
 ~~~pseudocode
@@ -142,6 +159,8 @@ Each call does constant work apart from its recursive calls, so the time is $\Th
 In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain n entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
 
 ## D. Repeated subproblems
+
+Contrast that division with a recurrence where the next term uses the previous two terms. Writing the entire expression out repeatedly can ask for the same earlier term many times. A calculator's sequence table avoids that by keeping the terms it has already calculated. The computer can also keep a table of previously returned results. The distinction is not recursion versus loops; it is independent work versus repeatedly evaluating the same state.
 
 The Fibonacci sequence begins with F(0)=0 and F(1)=1. Each later term is the sum of the previous two:
 

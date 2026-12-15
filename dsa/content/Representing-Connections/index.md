@@ -5,6 +5,8 @@ order: 17
 description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
 ---
 
+General Mathematics includes networks and connectivity matrices. A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
+
 Suppose five computers, A, B, C, D and E, belong to a network. Some pairs have direct connections. We want to answer questions such as whether A is directly connected to C, which computers can receive data directly from B, and how much storage is needed to remember all the connections.
 
 ~~~tikz Five computers A through E, with connections AB, AC, BC and BD; E has no connections
@@ -62,6 +64,21 @@ Even if B has only one neighbour, we may need to read every pair to find it. Thi
 We store $E$ pairs and $V$ node records, using $O(V+E)$ space. When all node IDs are consecutive integers, we can store only the node count and the pairs.
 
 ## C. Adjacency matrices
+
+Think about a General Mathematics connectivity matrix. In an unweighted network, use a 1 if a direct connection exists and a 0 if it does not. A row represents the starting vertex and a column represents the destination. Reading one row is like reading all the possible next moves from one location.
+
+::: why Two-step connections
+
+Matrix multiplication gives a useful mathematical connection. Let $A$ be a zero-one adjacency matrix. The entry in row $i$, column $j$ of $A^2$ is
+
+$$
+(A^2)_{ij}=\sum_{k=0}^{V-1} A_{ik}A_{kj}.
+$$
+
+Here $V$ is the number of vertices. Each product equals 1 precisely when the two edges through intermediate vertex $k$ both exist. Adding the products counts the two-edge walks from $i$ to $j$. A walk may repeat vertices; it need not be a simple path. Higher powers count longer walks in the same way. This is a direct connection between matrix algebra and graph traversal, although BFS is usually a more direct way to find an unweighted shortest path.
+
+:::
+
 
 Can we check a connection without searching the edge list? Give each node an index: A is 0, B is 1, C is 2, D is 3 and E is 4. Use a two-dimensional array M with one row and one column per node.
 

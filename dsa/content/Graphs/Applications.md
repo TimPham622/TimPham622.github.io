@@ -3,6 +3,8 @@ title: Graph traversal worked problems
 order: 90
 ---
 
+Treat each of these problems as a network first. A route exists when two locations belong to the same connected group. A grid of land cells is a network even if no edges were supplied explicitly. A prerequisite pair is a directed constraint, much like the dependencies in critical path analysis. Once the vertices and edges have been identified, the same traversal ideas can be applied to seemingly different problems.
+
 These worked problems apply the methods introduced in the preceding lesson. The C++ programs include a small main function for testing; submit only the named class and needed headers to LeetCode. The Python assertions are local tests, not part of the submission.
 
 ## A. 1971. Find if Path Exists in Graph

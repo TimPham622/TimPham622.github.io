@@ -6,6 +6,8 @@ description: Understand array access, changes, searching, growing storage and th
 
 ## A. Positions and values
 
+A function table has inputs and outputs. An array can be viewed as a function from a finite set of integer indices to stored values. Unlike a formula such as $f(x)=2x+1$, the values need not follow a pattern: the computer remembers each entry separately. Knowing the index is enough to read the corresponding value. Knowing the value is not necessarily enough to recover an index, because several indices may contain equal values.
+
 Store five daily temperatures in an array called A.
 
 ~~~array
@@ -74,6 +76,8 @@ Repeated values are allowed. The procedure returns the first match or a separate
 
 ## D. Inserting and removing
 
+Think of writing a ranked results table with no blank rows. If a late result belongs near the top, all the rows below it must move down. Changing a name within an existing row is a very different operation: no other row needs to move. The same distinction explains why array updates by index can be constant time while insertion in the middle may require linear work.
+
 Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
 
 ::: example Insertion
@@ -97,6 +101,8 @@ With length $n$, inserting at index $i$ moves $n-i$ existing entries if space is
 If order is unimportant, replace a value at a known index with the last value and remove the last position. Hash table buckets use this idea.
 
 ## E. Length and capacity
+
+A spreadsheet might have room for more observations than it currently contains. The count of meaningful observations and the amount of reserved room are two different numbers. Growing a dynamic array occasionally is like expanding the sheet in blocks rather than requesting one additional row every time. Doubling capacity gives a geometric sequence of allocations; the earlier small copies do not add up to quadratic work over a long sequence of appends.
 
 A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ vector and Python list provide growing-sequence behaviour.
 

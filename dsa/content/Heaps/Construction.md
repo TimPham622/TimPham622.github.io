@@ -42,6 +42,8 @@ A heap gives us a useful compromise. Instead of sorting every pair of elements, 
 
 ## B. The shape and ordering of a heap
 
+A knockout tournament illustrates why local comparisons can identify a global winner: if a contestant beats everyone who advanced from below, the winner of the tournament is an overall winner under a consistent score ordering. A heap uses a related idea but stores every value as a node, rather than storing duplicate winners at internal tournament positions. If every parent is at least as large as its children in a max-heap, following a path away from the root can never increase the value. The root must therefore be a maximum. Siblings need not be ordered at all.
+
 Recall from [Tree structure](/DSA-Guide/Trees/Structure/#d-shape-matters) that a **complete binary tree** fills every level except possibly the last, which fills from left to right. Unlike an AVL tree, a heap requires this specific shape. Unlike a BST, it does not require the left and right subtrees to separate smaller and larger keys.
 
 ~~~heap
@@ -89,6 +91,8 @@ A **min-heap** reverses the inequality. Its root contains the smallest value. Ev
 ~~~
 
 ## C. Storing the tree in an array
+
+A complete tree numbers positions like a regular grid that changes width at every level. At level $d$, there can be $2^d$ positions; the levels before it contain $2^d-1$ positions. Numbering left to right makes each parent's two children consecutive positions. The simple index formulas below follow from that regular shape. They would not work for an arbitrary linked tree with missing interior nodes.
 
 We could allocate a separate object for every node and store pointers to its children. But because the tree is complete, there is a simpler representation: write the nodes level by level, from left to right.
 
@@ -289,6 +293,17 @@ If the array is empty or contains only one item, the starting index is negative,
 ~~~
 
 ## F. How much work does construction take?
+
+Imagine the layers of a triangular stack of boxes: many objects are near the bottom and few are near the top. For bottom-up heap construction the expensive repairs happen only at nodes with room to move down many levels. Approximately half the nodes are leaves and require no downward moves. The next group is roughly half as large and can move down at most one level. As we go up, the possible work per node grows, but the group size falls geometrically. We need to count work across all groups instead of multiplying the worst single repair by every node.
+
+~~~tikz Heap construction work by level: many leaves do no repair work
+\begin{tikzpicture}
+\foreach \y/\w/\lab in {0/4/{Leaves: no sift},1/2/{At most one level},2/1/{At most two levels},3/.5/{At most three levels}}{
+\draw[fill=dsablue,draw=dsablueedge] (0,\y*.72) rectangle (\w,\y*.72+.48);
+\node[anchor=west,font=\small] at (\w+.15,\y*.72+.24) {\lab};
+}
+\end{tikzpicture}
+~~~
 
 A complete tree of height $h$ has between $2^h$ and $2^{h+1}-1$ nodes, where height counts edges from the root to the deepest leaf. Thus its height is
 

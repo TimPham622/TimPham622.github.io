@@ -34,6 +34,22 @@ With five nodes, slow stops at index two. With six nodes, it stops at index thre
 
 ## B. Detecting a cycle
 
+The relative-velocity problems in Specialist Mathematics provide the reasoning for Floyd's algorithm. Imagine two runners on a circular track of circumference $L$, one moving one marker per step and the other two markers. Once both are on the track, the faster runner gains one marker per step. The gap, measured around the circle, eventually becomes zero. No knowledge of the circumference is necessary to detect that they have met.
+
+A list is not physically circular, but a repeated next reference creates exactly this repeated route. The runners correspond to two references, and each marker is a node identity. If there is no cycle, the faster reference eventually runs out of route.
+
+~~~tikz Relative motion on a loop with one pointer gaining one position per step
+\begin{tikzpicture}
+\draw[dsa edge] (0,0) circle (1.4cm);
+\foreach \i in {0,...,5}{\fill[dsaedge] ({60*\i}:1.4cm) circle (2pt);}
+\node[dsa node,dsa highlight] at (0:1.4cm) {S};
+\node[dsa node] at (120:1.4cm) {F};
+\draw[dsa arrow,thick] (10:1.75cm) arc (10:65:1.75cm);
+\draw[dsa arrow,thick] (130:1.75cm) arc (130:245:1.75cm);
+\node[font=\small] at (0,0) {Repeated route};
+\end{tikzpicture}
+~~~
+
 A faulty next reference might lead back to an earlier node instead of the end. A walk through that list never reaches NONE. We could store every visited node in a set and check whether we visit it again. That takes O(n) memory. Can we do better?
 
 ~~~tikz A list with a two-node prefix and a three-node cycle
@@ -72,6 +88,8 @@ FUNCTION meeting(head)
 This is Floyd's cycle detection algorithm, also called the tortoise and hare algorithm. It needs linear time in the number of distinct reachable nodes and constant extra storage. Once both pointers are inside a cycle of length L, they meet within L more iterations.
 
 ## C. Finding the cycle entry
+
+The entry calculation is a distance problem, rather than a guess about where the collision occurred. The faster pointer's extra distance must be a whole number of laps. Consequently the slower pointer's total distance must also be a whole number of laps. Split that distance into the approach to the loop and the travel around the loop. The unused part of a lap explains why restarting one pointer at the head and moving both at equal speed finds the entrance.
 
 Meeting inside the cycle does not necessarily identify where the cycle begins. In our example the meeting point is D, while the entry is C.
 

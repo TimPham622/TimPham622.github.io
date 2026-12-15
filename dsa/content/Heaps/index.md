@@ -4,6 +4,8 @@ group: Data structures
 order: 10
 ---
 
+Imagine a competition with many scores arriving at different times. We do not necessarily need a complete leaderboard after each new score; we may only need the current winner. That is a smaller question than sorting all scores. A heap is designed to maintain that answer while allowing new values and removals. The structure keeps just enough ordering to locate the extreme value quickly.
+
 Imagine that a computer has several jobs waiting to run, and each job has an urgency score. It needs to select the most urgent job, then select the next most urgent job after new jobs arrive. Sorting the entire waiting list after every change would do more work than necessary.
 
 A **heap** is a way to organise values so that the largest or smallest is always easy to find. Recall the binary tree terminology from [Tree structure](/DSA-Guide/Trees/Structure/). A binary heap uses a complete binary tree with a weaker ordering rule than a BST: it compares parents with children, rather than placing all smaller keys in one subtree and all larger keys in the other.

@@ -8,6 +8,8 @@ The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how a binary search tree ca
 
 ## A. Why colours help
 
+Imagine a road network with compulsory checkpoints. Every route from a junction to an exit must pass through the same number of checkpoints, but some routes may have an extra ordinary junction between checkpoints. If ordinary junctions cannot occur consecutively, the longest route cannot be arbitrarily longer than a short one. Black nodes are the checkpoints in this mental model; red nodes are the optional intermediate junctions. This explains the purpose of both colour restrictions before we consider the operations that enforce them.
+
 A binary search tree can have the correct key order and still look like a linked list. If every inserted key is larger than the previous one, an ordinary tree can grow a long right branch. Searches become linear in the number of keys.
 
 We want short paths, but we do not need every branch to be exactly the same length. A red-black tree gives us a little freedom while preventing any branch from becoming much longer than another.
@@ -53,6 +55,8 @@ $$
 There are at most 2b actual nodes along any path, since the root is black and consecutive red nodes are forbidden. So the height grows no faster than a constant times log₂(n+1). This is enough for logarithmic worst-case searching, insertion and deletion. It is not necessary to remember the exact numerical height bound when using a library.
 
 ## C. Rotating and recolouring
+
+Think of the ordered keys stored by a black node and its red child as a small sorted group. A rotation changes which member of the group is drawn at the top; a colour flip changes how keys are grouped across levels. Neither operation is permission to change the sorted sequence. By checking both the ordering and the black-node count after a transformation, we can understand why the operation is useful, rather than memorising colours without knowing their purpose.
 
 Rotations preserve the ordering of keys, as we saw in AVL trees. They change which node is the parent without changing the order in which an inorder traversal reads the keys.
 

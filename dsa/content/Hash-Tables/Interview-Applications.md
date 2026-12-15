@@ -6,6 +6,8 @@ description: Recognise membership, frequency counting and complement lookup thro
 
 ## A. Choosing what to remember
 
+These problems resemble three familiar operations on a data set: checking whether a value has already appeared, building a frequency table, and solving an equation for a missing term. The reason to use hashing is different in each case. We save precisely the information that will answer the next question, instead of repeatedly inspecting the entire earlier data set.
+
 Many interview problems ask whether something has appeared before, how often it occurs, or where it occurred. A hash table lets us record the relevant part of the input as we inspect it.
 
 | Question to ask | Structure | Key | Value |

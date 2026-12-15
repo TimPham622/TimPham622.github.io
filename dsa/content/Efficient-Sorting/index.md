@@ -9,6 +9,21 @@ Selection, bubble and insertion sort can all require quadratic work. Recursion a
 
 ## A. Partitioning
 
+A statistics problem may ask which observations fall below a chosen cut-off, equal it or above it. To answer that question we do not need a fully ordered data set. We need only three groups defined by an inequality. Partitioning performs that grouping in the original array. For a pivot $p$, every value belongs in exactly one of the sets $x<p$, $x=p$ or $x>p$. Once the grouping is finished, a comparison between any member of the first and last groups is unnecessary: we already know their order relative to one another.
+
+~~~tikz An inequality cut-off partitions observations into three groups
+\begin{tikzpicture}
+\draw[dsa arrow] (-3.1,0)--(3.4,0);
+\draw[dsa edge] (0,-.18)--(0,.18);
+\foreach \x in {-2.7,-1.8,-.9,.9,1.8,2.7}{\fill[dsablueedge] (\x,0) circle (2.4pt);}
+\fill[dsaamberedge] (0,0) circle (3pt);
+\node[below] at (0,-.2){$p$};
+\node[above,font=\small] at (-1.8,.4){$x<p$};
+\node[above,font=\small] at (0,.4){$x=p$};
+\node[above,font=\small] at (1.8,.4){$x>p$};
+\end{tikzpicture}
+~~~
+
 Choose a value called the pivot. Our goal is to rearrange a range so that values smaller than the pivot come first, values equal to it come next, and larger values come last. Neither the smaller nor larger region has to be sorted yet.
 
 For [6,2,8,4,2,5], choose pivot 4. One valid result is [2,2,4,8,5,6]. The middle region is final when sorting that range, because all smaller values are on its left and larger values on its right.
@@ -44,6 +59,8 @@ Each iteration shrinks the unexamined region by one, giving linear work and cons
 
 ## B. Quicksort
 
+Suppose a large batch of marked work is distributed among several graders. First divide the marks into those below, equal to and above a cut-off. The two remaining groups can be ordered independently, and we already know which group belongs first. That is the recursive step of quicksort. If a cut-off puts almost everything into one group, the next stage has nearly as much work as the first. The sizes of the groups determine whether division really saves time.
+
 After partitioning, recursively sort the smaller and larger regions. Leave the equal region alone. A range of length zero or one is already sorted.
 
 ~~~pseudocode
@@ -76,6 +93,8 @@ If every split is roughly even, each level of calls processes about n entries in
 
 ## C. Quickselect
 
+Finding a median is a rank question. If all we need is the middle observation, arranging the smallest half internally has no effect on the answer. Once a partition shows that the middle rank falls in one group, the other group can be left unordered. This is the extra saving of quickselect compared with quicksort. The argument works for any requested rank, including a quartile position.
+
 Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based k, if lt ≤ k < gt, the answer is the pivot. If k is smaller than lt, continue only on the smaller region. Otherwise continue on the larger region.
 
 ~~~pseudocode
@@ -94,6 +113,10 @@ FUNCTION quickselect(a,k)
 With balanced partitions the work is n+n/2+n/4+..., less than 2n. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.
 
 ## D. Merge sort
+
+Imagine two school classes that have already put their results in ascending order. To combine their lists, you only need to compare the first unused result from each class. All later results in each class must be at least as large as its first unused result. This establishes a very useful local decision: the smaller front value is the next overall value. Repeating it produces an ordered combination without sorting all the values again.
+
+Merge sort arranges for this situation by dividing the original data into smaller groups, sorting them independently, and then combining them. It is the sorting counterpart of adding totals from disjoint groups.
 
 Quicksort partitions first and sorts afterwards. Merge sort splits by position first, sorts the two halves, then combines them. If we have sorted halves [2,6,8] and [1,4,5], compare their first unused entries. The smaller of those entries is the smallest remaining overall. Append it and advance only that half.
 
@@ -128,6 +151,8 @@ FUNCTION merge_sort(a)
 A merge of m entries performs at most m-1 comparisons and writes m entries. At a level, all ranges together contain n entries; each level costs linear work and the number of levels grows logarithmically. Time is $\Theta(n\log n)$, auxiliary space $O(n)$ for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.
 
 ## E. Heapsort
+
+Think of selecting successive winners from a competition. Instead of rechecking every score after announcing a winner, maintain the heap property that makes the highest remaining score easy to find. Move that score to its final rank and repair only the affected path. This changes selection sort's repeated full scans into repeated logarithmic repairs.
 
 The [Heaps chapter](/DSA-Guide/Heaps/) showed how a max-heap keeps the largest value at its root. Build a max-heap inside the original array. Swap the root with the last entry. This fixes the largest value at the end. Exclude that entry from the heap and sift the new root down to restore heap order.
 

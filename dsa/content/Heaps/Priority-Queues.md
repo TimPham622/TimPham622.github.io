@@ -6,6 +6,8 @@ description: Apply binary heaps to priority queues, implement their operations, 
 
 ## A. What is a priority queue?
 
+A queue at a hospital reception might initially follow arrival order, but a triage system has a different goal: the most urgent case should be selected next. A priority queue stores items with a comparable priority. It does not need to know the complete order of every waiting item just to identify the next one. The heap is one way to implement this behaviour. Equal priorities need a tie-breaking rule if arrival order matters.
+
 Imagine three jobs waiting to run on a computer. A backup arrives first, a file download arrives next, and an urgent user request arrives last. If all three have the same importance, processing them in arrival order is reasonable. But if the user request is more urgent, we want to process it first.
 
 | Job | Arrival order | Priority |
@@ -73,6 +75,8 @@ For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it 
 In the example above, reading the top returns 10. If we read the top again without making any changes, it returns 10 again. This operation is different from removing the top value, which changes what the next call returns.
 
 ## C. Inserting an item: sift up
+
+Imagine adding a new score to the bottom of a hierarchy whose rule is that no child outranks its parent. Only the new score can have broken the rule. If it outranks its parent, exchange them and check the next ancestor. Everywhere off that path remains valid. This is a local repair: there is no reason to revisit an unrelated branch.
 
 If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
 

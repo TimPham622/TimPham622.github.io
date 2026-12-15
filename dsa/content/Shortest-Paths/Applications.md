@@ -3,6 +3,8 @@ title: Shortest-path worked problems
 order: 90
 ---
 
+Each problem changes what a route's cost means. In an ordinary network it is the sum of travel times. A flight limit adds a constraint on the number of edges, so a new state must retain that count. A maximum-effort path instead measures the largest single step. Before choosing Dijkstra or Bellman–Ford, write down how the cost of an extended route is calculated. That is the network version of choosing the correct objective function in an optimisation problem.
+
 These worked problems apply the preceding algorithms. The C++ main functions and Python assertions are local tests; submit the Solution class and required imports instead.
 
 ## A. 743. Network Delay Time

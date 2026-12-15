@@ -9,6 +9,8 @@ Imagine a text editor that must undo its most recent change, and a printer that 
 
 ## A. Abstract data types
 
+A mathematics function is described by what it accepts and what it returns. We can evaluate it using a formula, a table or a different equivalent method. A data type's public operations play a similar role: they describe the permitted behaviour. A stack can be implemented with an array or linked nodes; whichever representation we choose, removing an entry must return the most recently added one.
+
 In the [Arrays chapter](/DSA-Guide/Arrays/), we used indexed sequences. We could read or replace any position, insert an item, or remove an item. For many problems we only need a small selection of these operations.
 
 ::: definition Abstract data type
@@ -22,6 +24,8 @@ The **interface**, or API, tells us how to use the collection. The implementatio
 Restricting operations is useful because the rest of a program can rely on a clear rule. If an undo function could remove an arbitrary edit from the middle of its history, it could leave later edits referring to text that no longer exists.
 
 ## B. Stacks
+
+When working backwards through a chain of algebraic substitutions, we undo the last substitution first. The intermediate statements are nested: we cannot return to the earlier problem until the current one is resolved. A stack records that order. Imagine writing each unfinished substitution on a separate slip, placing it on top of the previous slip and removing the top one when the answer is ready. This idea will explain the call stack in Recursion.
 
 Imagine placing books in a pile. The newest book sits at the top and can be removed first. A stack follows this rule: **last in, first out (LIFO)**.
 
@@ -122,6 +126,8 @@ At each closing bracket, compare it with the stack's top and remove the matching
 ~~~
 
 ## C. Queues
+
+At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. General Mathematics time-series data can record that waiting count, but the queue itself must also remember which person is next.
 
 A printer receives document A, then B, then C. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
 

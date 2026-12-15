@@ -10,6 +10,14 @@ A program may need to remember whether a file is readable, writable or executabl
 
 ## A. Binary representation
 
+When we expand a decimal number as a polynomial in powers of ten, each digit contributes its place value. Binary uses powers of two instead. In Specialist Mathematics, polynomial notation makes the structure clear: if the digits are $b_0,b_1,\ldots,b_{w-1}$, the represented nonnegative value is
+
+$$
+x=b_0+2b_1+2^2b_2+\cdots+2^{w-1}b_{w-1}.
+$$
+
+Each coefficient is restricted to zero or one. Because the place values form a geometric sequence, the total number of possible bit patterns doubles whenever we add another position. A shift moves every coefficient to a different power; it does not change the order of the coefficients.
+
 In decimal, the digits of 507 represent 5 hundreds, zero tens and 7 ones. Binary uses powers of two instead of powers of ten. Each position contains zero or one, called a bit.
 
 ~~~array
@@ -113,6 +121,8 @@ FUNCTION count_bits(x)
 The loop runs once per set bit, at most w times for a w-bit number. A positive power of two has exactly one set bit. Therefore x is a power of two precisely when x is positive and x AND (x-1) is zero. The positivity check matters because zero also gives zero in that expression.
 
 ## F. Bitsets and subsets
+
+Think of a survey with yes/no answers for several activities. Each respondent's selections can be represented by a set, or by a row of zeroes and ones. The bit pattern is just the second representation packed into an integer. Testing whether two people both chose an activity corresponds to intersection (AND); whether either chose it corresponds to union (OR). This gives a direct computational meaning to set operations rather than treating the bitwise symbols as isolated tricks.
 
 A collection of at most w items can use one bit for each item. To represent a subset, set the bits of the included items. The OR of two masks represents their union; AND represents intersection; XOR represents items appearing in exactly one of the two sets.
 

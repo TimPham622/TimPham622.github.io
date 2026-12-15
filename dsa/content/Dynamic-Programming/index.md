@@ -9,6 +9,11 @@ Recursion lets us describe an answer using smaller answers. But what if several 
 
 ## A. The problem with repeated recursion
 
+General Mathematics uses a recurrence relation for a loan balance. Given the balance at month zero, calculate month one, then month two, and so on. We would normally keep a table of balances rather than recalculate month zero through month eleven every time we want another result.
+
+A recurrence with several possible predecessor states creates a stronger reason to keep results. Suppose each new question needs the answers to the previous two questions. Expanding every request into earlier requests may ask for the same answer in several places. But a state is a question, not a particular function invocation. If its inputs have not changed, its answer does not change. Keeping one answer per state is the first idea behind dynamic programming.
+
+
 Imagine a staircase of n steps. We can move one or two steps at a time. Let ways(n) count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of n-1 steps. If it uses two, the rest has n-2 steps. These are disjoint choices, so add the counts.
 
 There is exactly one way to finish a staircase of zero remaining steps: make no further moves. For one remaining step there is one way.
@@ -39,6 +44,9 @@ The two ways(2) calls have identical inputs and identical answers. The direct re
 
 ## B. Top-down dynamic programming
 
+Imagine a student filling in an incomplete recurrence table only when a later calculation requests an earlier cell. Once a cell is filled, it can be read by any later calculation. Top-down memoisation works in that order: start with the requested answer, discover its dependencies, and save each result when it returns. The table is not a list of function calls; it is a collection indexed by the information that determines the answer.
+
+
 A **state** is the information needed to describe a subproblem. For the staircase the state is just the number of remaining steps. If two calls have the same state, they must have the same answer. Save results in an array indexed by state.
 
 ~~~pseudocode
@@ -55,6 +63,24 @@ FUNCTION ways(n)
 This is memoisation, first introduced in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/). It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are n+1 states, so time and memory are O(n). The stack still has linear depth.
 
 ## C. Bottom-up dynamic programming
+
+A spreadsheet that calculates monthly account balances uses the opposite order. Fill the initial row, then fill rows in increasing month order. When a formula needs an earlier row, the answer already exists. In dynamic programming we can do the same whenever there is an order in which every required smaller state comes first.
+
+~~~tikz A table of recurrence states filled forwards; each new state reads earlier ones
+\begin{tikzpicture}
+\foreach \i/\lab in {0/{initial},1/{initial},2/{known},3/{known},4/{next}}{
+\ifnum\i=4
+\node[dsa cell,dsa highlight,minimum width=1.2cm] (n\i) at (1.45*\i,0){\lab};
+\else
+\node[dsa cell,minimum width=1.2cm] (n\i) at (1.45*\i,0){\lab};
+\fi
+\node[dsa index] at (1.45*\i,-.65){\i};
+}
+\draw[dsa arrow] (n2.north) to[bend left=30] (n4.north);
+\draw[dsa arrow] (n3.north) to[bend left=20] (n4.north);
+\end{tikzpicture}
+~~~
+
 
 We can also fill the answers in an order that guarantees the smaller states are ready first. This is called tabulation or bottom-up DP.
 
@@ -75,6 +101,11 @@ There are no suspended calls. Every table entry refers only to earlier entries. 
 
 ## D. Designing states and transitions
 
+In financial mathematics the current balance is sufficient to calculate the next balance if the interest rate and payment are fixed. We do not need the entire history of deposits to determine the next state. That is a good model for choosing a dynamic programming state: keep every part of the past that can affect future choices, but discard details that cannot affect the answer.
+
+If two partial solutions have the same remaining capacity and the same set of items still available, their future options are identical. We can keep the best result for that state instead of preserving every different history that reached it. Choosing a state that forgets an important constraint, however, would merge questions with different answers.
+
+
 Before choosing loops or recursion, write a sentence describing exactly what one table entry means. Then identify the possible last or first decisions and express the answer using smaller states. A transition is the rule that combines those earlier answers.
 
 For minimum coin change, dp[x] is the minimum number of coins needed to make amount x. To make x using a final coin of value c, the remaining amount is x-c. Try each valid coin and choose the smallest answer plus one. dp[0]=0; impossible states have infinity. All coins must be positive so the remaining amount is smaller.
@@ -94,6 +125,22 @@ RETURN dp[W]
 Time is O(W times the number of coins), space O(W). This is polynomial in the numerical amount, not necessarily its number of binary digits.
 
 ## E. The 0/1 knapsack problem
+
+A General Mathematics linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.
+
+Let $V(i,c)$ be the best benefit from the first $i$ purchases with budget $c$. Compare two cases. If we do not purchase item $i$, the budget is unchanged and the best result is $V(i-1,c)$. If we do purchase it, subtract its cost $w_i$ from the budget and add its benefit $v_i$ to the best result obtainable with the remaining budget. The two choices exhaust the possibilities, so the larger result must be the best one. This is how the transition formula arises from the constraints, rather than appearing as a rule to memorise.
+
+~~~tikz The two cases for one knapsack state lead to smaller item sets
+\begin{tikzpicture}
+\node[dsa cell,dsa highlight,minimum width=2cm] (a) at (0,0){$V(i,c)$};
+\node[dsa cell,minimum width=2.7cm] (b) at (-2.1,-1.5){$V(i-1,c)$};
+\node[dsa cell,minimum width=3.3cm] (d) at (2.2,-1.5){$v_i+V(i-1,c-w_i)$};
+\draw[dsa arrow] (a)--node[above left,font=\small]{skip}(b);
+\draw[dsa arrow] (a)--node[above right,font=\small]{take if it fits}(d);
+\node[font=\small] at (0,-2.3){Choose the larger feasible value};
+\end{tikzpicture}
+~~~
+
 
 Recall [fractional knapsack](/DSA-Guide/Greedy-Algorithms/). When items cannot be split, greedy value-per-weight is not guaranteed to work.
 

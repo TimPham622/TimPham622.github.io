@@ -9,6 +9,11 @@ When an online service receives millions of requests, keeping every distinct ide
 
 ## A. Hashing and randomness
 
+A probability distribution describes the possible outcomes of a random experiment and their probabilities. When analysing hashing, imagine selecting a function from a family of functions before any records are inserted. The random choice is the function, not the answer to every lookup. For a fixed pair of different keys, we can study the probability that the chosen function places them together.
+
+This distinction matters. Once the function has been selected, all later lookups must use it consistently. An algorithm can use randomness and still give exact answers, just as choosing a random order in which to inspect records does not change which records are present.
+
+
 A hash function maps a key to a number. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) used the number to choose a bucket. If many keys land in the same bucket, searching becomes slow. Choosing a hash function at random from a family makes it harder for a fixed collection of keys to consistently cause collisions.
 
 For example, let p be a prime larger than every nonnegative integer key. Choose a uniformly from 1 through p-1 and b from 0 through p-1. A hash function from this family is
@@ -22,6 +27,11 @@ Here m is the number of buckets. The first remainder spreads the keys over p pos
 Randomised algorithms can still always return correct results. Randomised quicksort is an example: random choices affect the running time, not whether the final array is sorted. Such algorithms are called Las Vegas algorithms. Monte Carlo algorithms instead allow some probability of an incorrect or approximate answer in exchange for a useful bound on time or space. A Bloom filter has a one-sided error; HyperLogLog gives an estimate. Neither is a replacement for exact storage when exact answers are required.
 
 ## B. Bloom filters
+
+The complementary probability rule from Mathematical Methods explains why we begin by counting zero bits instead of one bits. A particular bit remains zero only when none of the hash positions has selected it. If each selection independently chooses one of $m$ positions uniformly, a single selection misses the bit with probability $1-1/m$. Repeated independent misses multiply. Subtracting the resulting probability from one gives the probability that the bit has become one.
+
+When checking an absent key, a false positive needs every queried bit to be one. A single zero is enough to rule the key out. This gives us an approximate probability model for the filter's one-sided error, rather than a guarantee that a certain percentage of queries must fail.
+
 
 Suppose a browser or database has a large collection of identifiers stored somewhere slow to access. A small preliminary structure can answer "definitely absent" or "possibly present." If the answer is absent, skip the slower lookup. If possibly present, check the original store.
 
@@ -72,6 +82,23 @@ The independence approximation becomes less exact for tiny filters. Increasing m
 
 
 ## C. HyperLogLog
+
+Think about tossing a fair coin until the first heads. Getting at least one tails before heads has probability one-half; getting at least two has probability one-quarter. The chance of a longer initial run decays geometrically. If a collection of independent trials contains an unusually long run, that suggests that many trials may have occurred. It does not tell us their exact count.
+
+A uniformly distributed hash can act like such a sequence of coin tosses. The hash for a repeated identifier stays the same, so another visit does not produce another independent trial. HyperLogLog separates distinct hashes into groups and records the largest observed rank in each group. Combining many registers reduces the influence of a single unusually long run. The Methods concepts of variability and standard deviation help explain why an estimate has a typical error instead of a fixed exact error.
+
+~~~tikz The probability of at least r initial tails falls geometrically
+\begin{tikzpicture}[x=1.15cm,y=3cm]
+\draw[dsa arrow] (0,0)--(4.7,0) node[right]{$r$};
+\draw[dsa arrow] (0,0)--(0,1.15) node[above]{$P$};
+\foreach \i/\v/\lab in {1/.5/{1/2},2/.25/{1/4},3/.125/{1/8},4/.0625/{1/16}}{
+\draw[fill=dsablue,draw=dsablueedge] (\i-.25,0) rectangle (\i+.25,\v);
+\node[above,font=\small] at (\i,\v){$\lab$};
+\node[below,font=\scriptsize] at (\i,0){\i};
+}
+\end{tikzpicture}
+~~~
+
 
 An online service may want to estimate the number of different users that visited today, not the total number of visits. Keeping a set of every visitor gives an exact answer but uses storage proportional to the number of distinct visitors.
 
@@ -125,6 +152,9 @@ The implementation below is a teaching HLL for moderate cardinalities with 1024 
 
 
 ## D. Skip lists
+
+Imagine a bus route with local services that stop at every station and express services that stop at only some stations. To reach a distant station, travel on an express service until continuing would take you past your stop, then switch to a more local service. A skip list maintains several levels of forward links with a similar purpose. Random coin flips decide which entries become express stops; each further level contains about half as many entries in expectation. This geometric decrease is the source of the expected logarithmic search cost. It is not a guarantee that every realised skip list has a perfectly balanced arrangement.
+
 
 A sorted linked list can find the next element easily, but searching may require following many connections. Add higher levels of links that skip over sections of the list. Start at the highest level, move right while the next key is smaller than the target, then drop down when moving right would go too far.
 

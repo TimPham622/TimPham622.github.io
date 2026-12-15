@@ -6,6 +6,19 @@ description: Learn two pointers, fixed-size sliding windows and prefix sums.
 
 ## A. Two pointers
 
+In algebra, solving $a+b=T$ means that choosing one value determines what the other value must be. Suppose we have a sorted list of allowed values. Rather than try every ordered pair, compare the smallest and largest remaining values. If their sum is too small, even pairing the smallest with any smaller partner cannot reach the target. We can rule out the smallest value entirely. This is the same sort of inequality reasoning used to eliminate impossible solutions in a mathematics problem.
+
+~~~tikz Two endpoints in an ordered list; smaller partners cannot rescue the smallest value
+\begin{tikzpicture}
+\foreach \i/\v in {0/1,1/3,2/6,3/8}{
+\node[dsa cell,minimum width=.9cm] (n\i) at (1.1*\i,0) {\v};
+}
+\draw[dsa arrow] (n0.north)++(0,.6)--(n0.north);
+\draw[dsa arrow] (n3.north)++(0,.6)--(n3.north);
+\node[font=\small] at (1.65,-.65) {Target 10: even $1+8<10$};
+\end{tikzpicture}
+~~~
+
 Suppose an array is sorted from smallest to largest and we want two different positions whose values add to a target. Checking every pair may take quadratic time.
 
 Start at opposite ends. The variables left and right hold the two indices. They are often called pointers, but here they are ordinary integer positions, not C++ memory addresses.
@@ -54,6 +67,18 @@ This reasoning requires sorted values. Sorting an unsorted array adds its own ti
 
 ## B. Sliding windows
 
+This pattern is a moving average from General Mathematics. Imagine tracking a three-day average of daily sales. Tomorrow's average shares two observations with today's average. Recalculating all three entries ignores that overlap. Keep the total of the current window; subtract the oldest observation, add the newest, then divide by three. The division is only needed when we want the average.
+
+~~~tikz Two consecutive three-observation windows share their middle observations
+\begin{tikzpicture}
+\foreach \i/\v in {0/4,1/6,2/8,3/5}{\node[dsa cell,minimum width=.9cm] at (\i,0) {\v};}
+\draw[dsablueedge,thick] (-.45,.5)--(-.45,.7)--(2.45,.7)--(2.45,.5);
+\draw[dsaamberedge,thick] (.55,-.5)--(.55,-.7)--(3.45,-.7)--(3.45,-.5);
+\node[above,font=\small] at (1,.7) {Old window};
+\node[below,font=\small] at (2,-.7) {New window};
+\end{tikzpicture}
+~~~
+
 Find the largest sum of three consecutive values in [2, 1, 5, 3, 4]. A group of consecutive entries is called a window. Adjacent windows share most of their entries.
 
 ~~~array
@@ -97,6 +122,35 @@ The first loop adds $k$ values and the second moves the window $n-k$ times. Sinc
 Initialise best with the first actual sum rather than zero, since every window could have a negative sum. This fixed-size method works with negative numbers. A variable-size window requires separate reasoning.
 
 ## C. Prefix sums
+
+The Fundamental Theorem of Calculus gives a familiar reason for storing running totals. Suppose $v(t)$ is a car's speed and $S(t)$ is accumulated distance. We find the distance over a selected time interval by subtracting the accumulated distance at its beginning from the accumulated distance at its end:
+
+$$
+\int_a^b v(t)\,dt=S(b)-S(a).
+$$
+
+If speed is constant during each one-second interval, the areas are rectangles. Store the accumulated areas at every integer endpoint. Any interval bounded by those endpoints can then be answered using two stored totals, instead of adding its rectangles again. That is precisely a prefix sum array. We are using a discrete accumulation, so no numerical integration is needed for the array itself.
+
+::: why Accumulated distance
+
+For the four one-second intervals in the illustration below, the distances are 5, 10, 15 and 10 metres. Their running totals, including the initial zero, are 0, 5, 15, 30 and 40 metres.
+
+The distance between time 1 and time 3 is $30-5=25$ metres. The 5 metres travelled before time 1 cancel automatically. This is why a prefix sum query reads the totals at the two endpoints, rather than the values at those endpoints.
+
+:::
+
+~~~tikz Four one-second speed intervals; the middle two form a range query
+\begin{tikzpicture}[x=1cm,y=.22cm]
+\draw[dsa arrow] (0,0)--(4.7,0) node[right]{time};
+\draw[dsa arrow] (0,0)--(0,17) node[above]{speed};
+\foreach \i/\v in {0/5,1/10,2/15,3/10}{
+\ifnum\i=1 \def\shade{dsaamber}\else\ifnum\i=2 \def\shade{dsaamber}\else\def\shade{dsablue}\fi\fi
+\draw[fill=\shade,draw=dsablueedge] (\i,0) rectangle ({\i+1},\v);
+}
+\foreach \i in {0,...,4}{\node[below,font=\scriptsize] at (\i,0){\i};}
+\node[font=\small] at (2,6){range};
+\end{tikzpicture}
+~~~
 
 Suppose we need to answer many questions about the sum of different ranges in the same array. We can build an extra array P of running totals.
 

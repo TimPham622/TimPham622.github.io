@@ -9,6 +9,9 @@ We have learned algorithms that sort, search, connect networks and reuse previou
 
 ## A. Decision problems
 
+Consider the distinction between solving a constrained optimisation problem and checking a proposed answer. A General Mathematics linear programming question might ask for the maximum profit under several inequalities. A decision question instead asks whether any feasible choice achieves at least a specified profit. We can check a proposed choice by substituting it into the inequalities and objective function. Finding such a choice may require much more work. The distinction becomes especially important when choices are indivisible or combinatorial.
+
+
 A decision problem asks a yes/no question. For example: can a route visit every city exactly once, return to its starting city and cost at most 100? An optimisation problem asks for the best possible route. The decision version is useful because its answer is simply yes or no.
 
 Measure input size by the amount of information needed to describe the problem (usually bits). A numerical capacity of one million needs far fewer than one million bits to write. This distinction explains why the capacity-based knapsack algorithm is pseudo-polynomial.
@@ -16,6 +19,9 @@ Measure input size by the amount of information needed to describe the problem (
 A polynomial running time is bounded by a fixed power of input length, such as n² or n³. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
 
 ## B. P and NP
+
+A completed Sudoku board provides a familiar certificate. We can check that all clues and row, column and box constraints are satisfied by inspecting the board. Producing a solution from a partially filled board is a different task. The complexity classes are about families of inputs of increasing size, not the fixed 9-by-9 puzzle alone. Generalised Sudoku illustrates why efficient checking does not automatically give an efficient way of finding a solution.
+
 
 P is the class of decision problems that a deterministic algorithm can solve in polynomial time. For example, asking whether two vertices are connected can be answered with BFS.
 
@@ -39,6 +45,9 @@ NP does not mean "not polynomial." Every problem in P is also in NP: a polynomia
 NP-hard means at least as hard as every problem in NP under polynomial-time reductions. NP-complete means both NP-hard and in NP. An NP-hard problem need not itself be a decision problem or belong to NP.
 
 ## C. Reductions
+
+In Specialist Mathematics, substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of B in polynomial time, preserving its yes/no answer, then a solver for B also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
+
 
 Suppose problem A can be transformed into problem B in polynomial time, with the same yes/no answer. Then any fast solver for B would give a fast solver for A: transform the input, run B's solver, return its answer.
 
@@ -107,6 +116,9 @@ A related reduction explains why the clique decision problem is hard. Given a fo
 ~~~
 
 ## E. Travelling salesperson problem
+
+General Mathematics distinguishes Hamiltonian cycles from ordinary routes. A tour that visits every vertex has much more structure than a route between two chosen vertices. With $n$ distinct locations, fix one as the start. There are $n-1$ choices for the next location, then $n-2$, and so on. The multiplication principle gives $(n-1)!$ possible orders before taking account of any equivalent reversed tours. Finding a cheap edge locally does not decide which complete order gives the lowest total cost. That is why the growth in candidate tours matters.
+
 
 The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most B.
 

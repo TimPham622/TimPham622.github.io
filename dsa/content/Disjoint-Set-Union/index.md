@@ -9,6 +9,9 @@ Imagine computers being connected one cable at a time. After each addition, we w
 
 ## A. Groups and representatives
 
+Imagine a class divided into study groups. Initially every student works alone. If two groups agree to combine, everybody in either group now belongs to the same group. We do not want to rewrite every student's record each time two groups merge. Give each group a representative, and make the old representative of one group refer to the other. Each student's membership can then be found by following references. In mathematics the groups form a partition of a set: every element belongs to exactly one group.
+
+
 A disjoint-set union structure (DSU), also called union-find, maintains groups that do not overlap. Initially every element is alone. A representative identifies a group. FIND returns the representative of an element; UNION joins two groups.
 
 Store parent links. A representative points to itself. To find the group of x, follow parents until reaching such a root. The exact root label does not matter; two elements are in the same group if their roots match.
@@ -27,6 +30,15 @@ Store parent links. A representative points to itself. To find the group of x, f
 Union(2,4) must join the roots of both groups, not simply point node 2 at node 4. Otherwise part of the old group might be disconnected. If the roots already match, do nothing.
 
 ## B. Union by size and rank
+
+Think of a geometric sequence. When a small group is attached to a group at least as large, its members become part of a group at least twice their previous size. For any one member to gain another level in the representative tree, another doubling must occur. After $k$ such increases its group must contain at least $2^k$ members. Since the entire collection contains only $n$ elements, $2^k\le n$ and hence $k\le\log_2 n$. That is the reason attaching the smaller group to the larger one prevents a long chain.
+
+::: why Doubling and depth
+
+For a collection of 16 members, a member starting in a group of size 1 can experience at most four such doublings: $1,2,4,8,16$. The member's depth can therefore increase at most four times under union by size, even before applying path compression. The group sizes are lower bounds after each depth increase, not a requirement that every union doubles every group.
+
+:::
+
 
 Attaching a large tree below a small tree could make many paths longer. Store the size of each root's group and attach the smaller root to the larger root. Whenever a node's depth grows by one, its group size at least doubles. A group cannot exceed n elements. Therefore without any further optimisation, the depth is at most floor(log₂ n).
 

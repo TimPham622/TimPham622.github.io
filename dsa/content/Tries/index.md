@@ -9,6 +9,8 @@ A search box suggests words as we type. If we type "ca", we want to find words s
 
 ## A. Sharing prefixes
 
+A probability tree also shares common beginnings. The outcomes SFS and SFF have the same first two outcomes, so we draw those two edges only once. A trie uses the same principle for characters. Words beginning with the same letters can share the same path, and branch only when their next letters differ. Unlike a probability tree, not every possible sequence needs to exist, and a complete word can end at a node that still has children.
+
 A prefix is the beginning of a string. The words cat, car and care share the prefix ca. A **trie**, pronounced like "try", represents each prefix as a path from a root. Store one connection for each next character.
 
 ~~~tikz Trie containing cat, car, care and dog; amber nodes mark completed words
@@ -57,6 +59,8 @@ To test exact membership, follow the entire word and check terminal. To test whe
 To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.
 
 ## C. Autocomplete
+
+Think about narrowing down an address by entering its postcode, then its street name. Each piece of information narrows the candidates. A trie narrows a prefix one character at a time. Once we reach the node representing the typed prefix, no word outside its descendants can start with that prefix. We have turned searching a large collection into searching only the relevant branch.
 
 After following a prefix, traverse the remaining subtree. At each terminal node report the characters along the path. For ca, the subtree contains the endpoints for car, care and cat. We can visit children in character order to obtain alphabetical suggestions. A real suggestion service may rank by popularity instead; the trie helps narrow the candidates.
 

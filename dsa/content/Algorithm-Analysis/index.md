@@ -5,22 +5,20 @@ order: 1
 description: Measure how the work and memory requirements of a program grow with the size of its input.
 ---
 
-Algorithm analysis goes through the idea of how programs run. How do programs handle when there is less input? What happens when it undergoes through a crazy amount of load? Essentially, how do algorithms grow in "speed" as input increases.
+Think about two different mobile plans. One has a fixed monthly fee; another charges for each gigabyte used. In Mathematical Methods we could write a function for each plan and compare their graphs. We would not choose a plan from a single bill: the better plan depends on how much data we use.
 
-We can bring in the example of a student database. 
+Programs have costs that depend on input size too. We can treat the number of operations as a function of the amount of data. Comparing those functions tells us which method will cope better when the input grows. This is the mathematical idea behind algorithm analysis, and it applies even before we choose a programming language.
 
-If you want to find whether a particular student ID appears, you could do an approach where you read each ID until you find it. That seems quite stupid if your data is structured like that, so suppose you have found a better approach. Both methods can return the correct answer, but algorithm analysis is what what happens when the list gets larger. 
+Suppose a school has a register of student IDs. We want to check whether a particular ID exists. One method reads the IDs one at a time. Another takes advantage of their order, if they have already been sorted. Both methods can give the correct answer. To compare them, we need to ask how the amount of work changes as the register grows.
 
-Algorithm analysis can be thought of through finding a way to describe the cost of each method.....so how is that measured? 
-
-We could time a program using a clock, but this would tell us how it performed on one particular computer with one particular input. So we need to find a way to make it valid for all programs. No need for this blazingly fast program to annihilate this uni student's program in speed. Instead, we will develop a way to describe how its requirements change as the input grows.
+Timing a program on a clock is useful in practice, but the result depends on the particular computer, input and implementation. Here we count operations and storage requirements instead. The count describes the algorithm under a stated model, so we can compare growth without needing to choose one particular machine.
 
 | Quantity | What we measure |
 | --- | --- |
 | Time complexity | How the number of operations grows |
 | Space complexity | How the amount of memory needed grows |
 
-This measurement is arbitrary since we are only focusing on the 'rate' on how it grows.....just like calculus!
+The important connection to calculus is that we compare how cost grows as input size changes. We do not have to differentiate a running-time function to analyse an algorithm. Instead, we identify the terms that matter most for large inputs.
 
 The time complexity lesson introduces Big O, Big Omega and Big Theta. The space complexity lesson uses the same mathematical ideas to measure storage.
 

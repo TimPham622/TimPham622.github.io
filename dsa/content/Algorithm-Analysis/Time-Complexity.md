@@ -6,6 +6,21 @@ description: Derive common growth rates from operation counts, including asympto
 
 ## A. Counting the work
 
+Imagine a school printing certificates. One clerk takes a pile of student records and prints one certificate for each student. Another job compares every pair of students to check for duplicate registrations. Adding one student adds one certificate, but also adds a possible comparison with every student already enrolled.
+
+In General Mathematics we describe quantities that change with the number of observations. Here the independent variable is the number of input records, and the dependent variable is the amount of work. We are building a model of a program, rather than measuring a particular computer.
+
+~~~tikz One mark per student versus a grid of pair comparisons
+\begin{tikzpicture}
+\foreach \i in {0,...,3}{
+\node[dsa cell,minimum width=.55cm] at (.65*\i,0) {};
+\foreach \j in {0,...,3}{\node[dsa cell,minimum width=.55cm,minimum height=.55cm] at (4+.65*\i,-.65*\j) {};}
+}
+\node[font=\small] at (1,-.8) {One per record};
+\node[font=\small] at (5,-2.7) {One per ordered pair};
+\end{tikzpicture}
+~~~
+
 Imagine that a teacher wants the sum of the marks in a class. The marks are already stored in an array. 
 
 ~~~pseudocode
@@ -223,6 +238,14 @@ We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $
 
 ## D. Quadratic time
 
+Think of forming a round-robin tournament. Every player plays every other player once. The first player has $n-1$ opponents, the next has $n-2$ opponents whose games have not yet been counted, and so on. The pattern is an arithmetic series. Counting both directions would count each match twice, giving
+
+$$
+2M=n(n-1),\qquad M=\frac{n(n-1)}{2}.
+$$
+
+The same counting problem appears when nested loops compare each unordered pair. The factor of one-half saves work, but the dominant term is still $n^2$. It is worth deriving the count instead of assuming that every pair of nested loops is quadratic: a loop that always runs twice contributes a constant factor instead.
+
 Suppose we want to count how many pairs of students received identical marks. For each student, we compare their mark with every subsequent student's mark in the array. This avoids counting the same pair twice or comparing a student with themselves.
 
 ~~~pseudocode
@@ -316,6 +339,22 @@ Nested loops are not automatically quadratic. Their actual iteration counts dete
 :::
 
 ## E. Logarithmic time
+
+Remember the exponential decay models in Mathematical Methods. A quantity halving at each step has the form $N_k=N_0(1/2)^k$. Searching a range by repeatedly discarding half of its candidates has exactly this structure. Ask the inverse question: how many halvings are needed before the remaining quantity is at most one? Taking logarithms undoes the exponent, so the number of steps grows with $\log_2 N_0$.
+
+~~~tikz Exponential decay of candidate count over successive halvings
+\begin{tikzpicture}[x=1.1cm,y=.16cm]
+\draw[dsa arrow] (0,0)--(5.3,0) node[right]{step};
+\draw[dsa arrow] (0,0)--(0,17) node[above]{candidates};
+\foreach \x/\y in {0/16,1/8,2/4,3/2,4/1}{
+\draw[dsa edge,dashed] (\x,0)--(\x,\y);
+\fill[dsaamberedge] (\x,\y) circle (2pt);
+\node[above right,font=\scriptsize] at (\x,\y) {\y};
+\node[below,font=\scriptsize] at (\x,0) {\x};
+}
+\draw[dsa edge,thick] (0,16)--(1,8)--(2,4)--(3,2)--(4,1);
+\end{tikzpicture}
+~~~
 
 Suppose we are planning how many times a collection of $n$ records can be divided into roughly equal halves before only one record remains. We need only update a number representing the remaining size; we do not actually copy or split the records.
 
@@ -558,6 +597,14 @@ Real-world example: Insertion sort, which has quadratic worst-case time complexi
 This is why a better time complexity does not necessarily mean a faster algorithm. Asymptotic complexity describes how performance scales, rather than actual execution speed.
 
 ## I. Best, average and worst cases
+
+Expected value in Mathematical Methods gives a way to reason about an average case. Let $X$ be the number of comparisons in a search. If a sought item is equally likely to be at any one of $n$ positions, then $X$ takes values $1,2,\ldots,n$ with probability $1/n$ each. The expected count is
+
+$$
+E(X)=\sum_{i=1}^{n}i\frac1n=\frac{n+1}{2}.
+$$
+
+This is not a prediction that every search stops halfway. It describes the mean under the stated probability model. When frequently requested records cluster near the front, the distribution changes, and so does the mean. Always ask what is being treated as random.
 
 Sometimes two inputs of the same size cause different amounts of work. Consider checking whether a particular mark is present. We stop as soon as we find it.
 

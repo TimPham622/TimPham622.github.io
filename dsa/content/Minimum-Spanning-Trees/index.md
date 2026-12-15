@@ -9,6 +9,11 @@ Suppose we want to connect a collection of buildings with cables. Every building
 
 ## A. Spanning trees
 
+General Mathematics calls this a shortest connection problem. Imagine connecting several buildings with fibre-optic cables. The goal is to make the entire network connected while minimising the amount of cable installed. It is not necessary for every building to have a direct cable to every other building, and the cheapest connected network need not give the shortest route between every pair.
+
+In a connected network, an edge on a cycle can be removed without losing connectivity: the rest of the cycle still provides a route between its endpoints. If all cable costs are positive, a minimum-cost connected network therefore has no cycle. We are looking for a tree that spans every vertex. Minimum spanning tree algorithms solve that tree optimisation problem even when the edge weights are not physical cable lengths.
+
+
 A spanning tree of a connected undirected graph uses all its vertices, remains connected and contains no cycle. It has V-1 edges. A minimum spanning tree (MST) has the smallest sum of edge weights among spanning trees.
 
 ~~~tikz Four vertices with possible cable costs; chosen edges of costs 1, 2 and 3 form a minimum spanning tree
@@ -29,11 +34,32 @@ The selected costs add to 6. A shortest-path tree has a different goal: minimise
 
 ## B. The safe edge idea
 
+Suppose a group of buildings has already been connected and must now be joined to the rest. Every complete network must contain at least one edge crossing the boundary. If an expensive crossing is chosen, there is a natural question: can we replace it with a cheaper crossing while keeping the network connected? The exchange argument answers yes for the chosen cut and an appropriate tree. It is the same principle as comparing two feasible solutions with one changed decision.
+
+~~~tikz A cut divides vertices into two groups; crossing edges compete to connect them
+\begin{tikzpicture}
+\draw[dsa edge,dashed] (0,-1.5)--(0,1.8);
+\node[dsa node] (a) at (-2,1){A};
+\node[dsa node] (b) at (-1,-.8){B};
+\node[dsa node] (c) at (1,1){C};
+\node[dsa node] (d) at (2,-.8){D};
+\draw[dsa edge] (a)--(b) (c)--(d);
+\draw[dsa edge,very thick,dsaamberedge] (a)--node[above]{2}(c);
+\draw[dsa edge] (b)--node[below]{5}(d);
+\node[font=\small] at (-1.5,-1.7){One side};
+\node[font=\small] at (1.5,-1.7){Other side};
+\end{tikzpicture}
+~~~
+
+
 Divide the vertices into two groups. An edge crossing between the groups connects one side to the other. If we choose the cheapest crossing edge, there is an MST containing it (provided the cut does not split any edge we have already committed to).
 
 To see why, start with an MST not containing the chosen edge. Adding the edge creates a cycle. That cycle must cross the boundary again, so it contains another crossing edge. Remove that other edge. Connectivity is preserved, and the cost cannot increase because the new edge was cheapest. This exchange argument explains why the greedy algorithms below work.
 
 ## C. Prim's algorithm
+
+Imagine extending an existing connected cable installation one building at a time. Only cables with exactly one endpoint in the connected region can expand it. The cheapest among those cables is the next candidate. Prim remembers the expanding region, while its priority queue maintains possible additions. Kruskal takes a different approach: consider cables in cost order across the entire site and refuse a cable whose endpoints are already connected. Both approaches are justified by the same safe-edge reasoning, not by a rule that every cheapest edge is always useful.
+
 
 Start at any vertex. Keep a group of vertices already included in the tree. Choose the cheapest edge that crosses from the included group to a new vertex. A min-heap stores candidate edges.
 

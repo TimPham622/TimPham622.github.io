@@ -50,6 +50,8 @@ If the ID is absent, we inspect all $n$ records. The worst-case time is $\Theta(
 
 ## B. Maps and sets
 
+A mathematical set cares about membership: is an element present? It does not care how many times the same element was written. A map resembles a function with a finite domain. Each stored key has exactly one associated value. Several keys may have the same value, but a key must identify its own entry. That distinction guides the choice between a set for membership and a map for lookup or frequency counting.
+
 ::: definition Map
 A map associates each distinct key with one value. Adding an already present key updates its value rather than adding a second entry for that key.
 :::
@@ -139,6 +141,19 @@ Let $U$ be the number of possible keys and $n$ be the number of keys actually st
 
 ## D. Compressing keys into indices
 
+A clock illustrates the remainder operation. Adding twelve hours returns to the same numbered position on a twelve-hour clock. The hour number has not uniquely identified the original elapsed time, but it gives us a position in a fixed range. For a table with $m$ slots, taking the remainder after division by $m$ does the same thing. Keys separated by a multiple of $m$ share a slot.
+
+~~~tikz Remainders map a long sequence of keys onto a small range of slots
+\begin{tikzpicture}
+\foreach \i/\v in {0/2,1/7,2/12}{
+\node[dsa cell,minimum width=.8cm] (k\i) at (1.6*\i,1.4){\v};
+\draw[dsa arrow] (k\i)--(1.6,-.0);
+}
+\foreach \i in {0,...,4}{\node[dsa cell,minimum width=.65cm] at (.8*\i,-.4){\i};}
+\node[font=\small] at (1.6,-1.1) {Remainder modulo 5};
+\end{tikzpicture}
+~~~
+
 Instead of reserving a slot for every possible key, we choose an array of $m$ positions (the **capacity**) and calculate a position from each key.
 
 For integer keys, a simple teaching function is
@@ -201,6 +216,8 @@ For a fixed table configuration, equal keys must produce equal hash codes. Unequ
 A useful hash function spreads typical keys across the available positions. Modulo alone may distribute some data poorly: a sequence of keys that differ by multiples of $m$ maps to a single position.
 
 ## E. Hashing strings
+
+Specialist Mathematics uses polynomials and substitution. Treat a string's character codes as coefficients of a polynomial, with powers of a chosen base as place values. Instead of separately constructing every power, evaluate from left to right: multiply the accumulated value by the base, then add the next character code. This is the same place-value reasoning as reading a decimal number. Taking remainders during each step keeps the running value manageable; the hash is a storage aid, not a unique representation of the string.
 
 We can turn characters into numbers using their character codes. Simply adding the codes ignores order: CAT and ACT contain the same characters and therefore have the same sum.
 
