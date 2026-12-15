@@ -80,6 +80,8 @@ for (const [name, route, selector] of [
     await page.goto(route);
     const target = page.locator(selector);
     await expect(target).toBeVisible();
+    // This callback executes inside the browser, not the Node test runner.
+    // eslint-disable-next-line no-undef
     await page.evaluate(() => document.fonts.ready);
     const filename = `${name}.png`;
     await target.screenshot({ path: info.outputPath(filename), animations: 'disabled' });
