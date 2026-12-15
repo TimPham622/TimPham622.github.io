@@ -15,6 +15,8 @@ Use small purpose-specific modules with clear names. Keep changes that alter fun
 
 ## Checks
 
-Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test -- --watch=false`, and `npm run build` before full publication. For DSA-only changes, run `npm run test:dsa` and `npm run build:dsa`. See the [root README](README.md) for prerequisites and deployment. Report any checks that could not run.
+Use Node 22 from `.nvmrc`. Run `npm ci`, `npx playwright install chromium`, and `npm run verify` before publication. The full deploy command runs verification automatically. For focused DSA work, run `npm run test:dsa` and `npm run build:dsa`, but publication still requires the full CI gate. See the [root README](README.md) for prerequisites and deployment. Report any checks that could not run.
 
-The formatter and lint checks are opt-in during the initial cleanup; existing source may need a formatting pass before the repository-wide check is clean. Do not use blanket lint suppression to conceal problems. Prefer accessible Testing Library queries and a single assertion per retry callback. Use narrowly scoped, documented exceptions only for intentional source-level or DOM-structure assertions (such as a scroll target ID or a theme wrapper). Keep URL sanitisation checks for control characters intact.
+Formatting and zero-warning lint checks are mandatory in CI. Add or update browser coverage for changed routes, interactive behaviour and responsive layouts. Review screenshot baselines before committing them; never automatically accept visual changes. Keep fixture content in build-ci and never deploy it. Do not use blanket lint suppression to conceal problems. Prefer accessible Testing Library queries and a single assertion per retry callback. Use narrowly scoped, documented exceptions only for intentional source-level or DOM-structure assertions (such as a scroll target ID or a theme wrapper). Keep URL sanitisation checks for control characters intact.
+
+Review weekly dependency audit artifacts and Dependabot PRs before merging. Keep the lockfile current, avoid forced audit fixes, and separate infrastructure upgrades from functionality changes.

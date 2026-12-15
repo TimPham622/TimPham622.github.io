@@ -10,15 +10,17 @@ The homepage is a React and TypeScript portfolio. [Pages CMS](https://github.com
 | `public/` | Public static files and media copied into the site |
 | `dsa/` | Markdown guide, assets, browser scripts and authoring rules |
 | `scripts/` | Stable build entry points, helper modules and Node tests |
-| `.github/workflows/` | Automated DSA checks and publication |
-| `build/` | Generated local output; ignored on main |
+| `browser-tests/` | Desktop/mobile browser tests, fixture blog and reviewed screenshots |
+| `.github/workflows/` | Repository quality checks, DSA publication and dependency audits |
+| `build/` | Generated production output; ignored on main |
+| `build-ci/` | Isolated fixture build for browser tests; never published |
 | `gh-pages` branch | Published site, including the portfolio, blog and DSA guide |
 
 See [maintenance standards](CONTRIBUTING.md), [build scripts](scripts/README.md), and [DSA authoring](dsa/README.md). Update these documents whenever the corresponding structure or commands change.
 
 ## Setup
 
-Use Node.js 22 or later. Run `npm ci`, then copy `.env.example` to `.env.local` and set `REACT_APP_LASTFM_API_KEY` and `REACT_APP_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
+Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then copy `.env.example` to `.env.local` and set `REACT_APP_LASTFM_API_KEY` and `REACT_APP_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
 
 `REACT_APP_CMS_BASE_URL` defaults to `https://timpham622.github.io/cms`. The public Last.fm account and chart settings, TMDB DVD shelf, and other section content are edited in Pages CMS. Browser-side API keys are visible in the built JavaScript; treat them as public client keys and apply provider restrictions where available.
 
@@ -36,8 +38,12 @@ Use Node.js 22 or later. Run `npm ci`, then copy `.env.example` to `.env.local` 
 | `npm run build` | Build the full site |
 | `npm run test:dsa` | Test the guide |
 | `npm run build:dsa` | Generate the guide |
+| `npm run test:ci` | Run all unit and integration tests without watch mode |
+| `npm run build:ci` | Build an isolated deterministic fixture site |
+| `npm run test:browser` | Run Playwright desktop and mobile tests |
+| `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
-The formatting configuration excludes custom DSA Markdown and generated files. Existing source may still require a full formatter pass. The lint and formatting commands do not run automatically during builds.
+The formatting configuration excludes custom DSA Markdown and generated files. All quality checks run in GitHub Actions on pull requests and main pushes. See [browser testing](browser-tests/README.md) for baseline review and local setup.
 
 ## Blog build and URLs
 
@@ -63,11 +69,11 @@ The website's GitHub Pages source is the `gh-pages` branch. With the existing `.
 
 ```bash
 npm ci
-npm test -- --watch=false
+npx playwright install chromium
 npm run deploy
 ```
 
-The deploy command runs the build through predeploy. The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
+The deploy command runs `npm run verify` followed by the real production build through predeploy. The test build never replaces production output. The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
 
 ## DSA Guide
 
@@ -83,4 +89,8 @@ git pull --ff-only origin main
 gh workflow run dsa-guide.yml --ref main
 ```
 
-The workflow updates only the guide. Full deployment requires TeX, Poppler and access to the published CMS feed. Do not commit `build/` to main.
+The workflow first validates the entire repository, then updates only the guide when DSA source or build dependencies change (or a normal manual dispatch requests publication). Full deployment requires TeX, Poppler and access to the published CMS feed. Do not commit `build/` to main.
+
+## Continuous integration and dependencies
+
+The quality workflow runs on every push to main and pull request. It requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. DSA publication depends on successful validation. Full deployment remains the existing local command, which runs the same checks. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.

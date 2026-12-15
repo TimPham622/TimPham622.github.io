@@ -3,6 +3,10 @@
 
 # Generated site and test output
 /build/
+/build-ci/
+/playwright-report/
+/test-results/
+/audit-reports/
 /dist/
 /coverage/
 .cache/

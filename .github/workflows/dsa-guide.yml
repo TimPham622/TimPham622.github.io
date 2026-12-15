@@ -1,55 +1,90 @@
-name: DSA Guide checks and publish
+name: Website quality and DSA publish
 
 on:
   pull_request:
-    paths:
-      - 'dsa/**'
-      - 'scripts/build-dsa*'
-      - 'scripts/dsa/**'
-      - 'package*.json'
-      - '.github/workflows/dsa-guide.yml'
-      - 'src/components/Navigation.tsx'
   push:
     branches: [main]
-    paths:
-      - 'dsa/**'
-      - 'scripts/build-dsa*'
-      - 'scripts/dsa/**'
-      - 'package*.json'
-      - '.github/workflows/dsa-guide.yml'
   workflow_dispatch:
+    inputs:
+      update_visual_baseline:
+        description: Generate screenshot baselines for review (does not publish)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: dsa-guide-${{ github.ref }}
+  group: website-quality-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  guide:
-    runs-on: ubuntu-latest
+  quality:
+    name: Repository quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      publish: ${{ steps.scope.outputs.publish }}
+    env:
+      UPDATE_VISUAL_BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: .nvmrc
           cache: npm
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
+      - name: Install DSA build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
       - run: npm ci
-      - run: npm run test:dsa
-      - run: npm run build:dsa
-      - run: npx tsc --noEmit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - name: Determine DSA publication scope
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
+        run: |
+          publish=false
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$BASELINE" != 1 ]; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              publish=true
+            elif [ "$GITHUB_EVENT_NAME" = push ]; then
+              if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+                publish=true
+              elif ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- dsa scripts/build-dsa.mjs scripts/build-dsa.test.mjs scripts/dsa package.json package-lock.json .github/workflows/dsa-guide.yml; then
+                publish=true
+              fi
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.publish == 'true'
         with:
           name: dsa-guide-preview
-          path: build/DSA-Guide/
+          path: build-ci/DSA-Guide/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.update_visual_baseline
+        with:
+          name: browser-baselines
+          path: browser-tests/snapshots/
+          if-no-files-found: error
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: guide
+    if: needs.quality.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: quality
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,0 +1,41 @@
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: '0 23 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Record audit reports
+        run: |
+          mkdir -p audit-reports
+          set +e
+          npm audit --json > audit-reports/all.json
+          all_status=$?
+          npm audit --omit=dev --json > audit-reports/production.json
+          production_status=$?
+          printf 'All dependencies: %s\nProduction classification: %s\n' "$all_status" "$production_status" > audit-reports/status.txt
+          cat audit-reports/status.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$all_status" != 0 ] || [ "$production_status" != 0 ]; then
+            echo "::warning::Review the dependency audit artifacts. No packages were changed."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: audit-reports/
+          retention-days: 30

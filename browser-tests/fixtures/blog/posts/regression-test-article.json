@@ -1,0 +1,22 @@
+{
+  "title": "Regression test article",
+  "slug": "regression-test-article",
+  "date": "2026-01-01",
+  "updated": "2026-01-01",
+  "summary": "A deterministic article used only for automated browser tests.",
+  "tags": [
+    "Mathematics"
+  ],
+  "coverUrl": "",
+  "coverAlt": "",
+  "coverCaption": "",
+  "readingMinutes": 1,
+  "html": "<h2 id=\"proof\">Proof</h2><p>A mathematical proof.</p>",
+  "toc": [
+    {
+      "id": "proof",
+      "title": "Proof",
+      "depth": 2
+    }
+  ]
+}

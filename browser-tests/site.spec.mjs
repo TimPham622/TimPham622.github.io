@@ -1,0 +1,99 @@
+import { expect, test } from '@playwright/test';
+import { existsSync } from 'node:fs';
+
+test.beforeEach(async ({ page }) => {
+  // Keep the browser run independent of CMS availability, live APIs and remote fonts.
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== 'http://127.0.0.1:4173') return route.abort();
+    if (url.pathname === '/__fixture_cms/site.json') {
+      return route.fulfill({ status: 503, body: 'Use bundled portfolio content' });
+    }
+    return route.continue();
+  });
+});
+
+test('portfolio navigation and persistent theme', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Personal Projects' })).toBeVisible();
+  if (isMobile) await page.getByRole('button', { name: 'open drawer' }).click();
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(page.locator('.main-container')).toHaveClass(/light-mode/);
+  await page.reload();
+  await expect(page.locator('.main-container')).toHaveClass(/light-mode/);
+});
+
+test('blog index, article deep link and reload', async ({ page }) => {
+  await page.goto('/blog/');
+  await expect(page.getByRole('heading', { name: 'Writing', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Regression test article' }).click();
+  await expect(page).toHaveURL(/\/blog\/regression-test-article\/$/);
+  await expect(page.getByRole('heading', { name: 'Regression test article' })).toBeVisible();
+  await expect(page.getByText('A mathematical proof.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Proof' })).toBeVisible();
+});
+
+test('DSA guide renders math and preserves sidebar state', async ({ page }) => {
+  await page.goto('/DSA-Guide/Bit-Manipulation/');
+  await expect(page.getByRole('heading', { name: 'Bit manipulation', exact: true })).toBeVisible();
+  await expect(page.locator('.katex').first()).toBeVisible();
+  await expect(page.locator('code').filter({ hasText: 'uint32_t' }).first()).toBeVisible();
+  const toggle = page.locator('.sidebar-toggle');
+  await toggle.click();
+  await expect(page.locator('#guide-navigation')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#guide-navigation')).toBeHidden();
+  await toggle.click();
+  await expect(page.locator('#guide-navigation')).toBeVisible();
+});
+
+test('DSA code controls and stack operations', async ({ page }) => {
+  await page.goto('/DSA-Guide/Stacks-and-Queues/');
+  const blocks = page.locator('details.code-block');
+  const count = await blocks.count();
+  expect(count).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Expand all' }).click();
+  await expect(page.locator('details.code-block[open]')).toHaveCount(count);
+  await page.getByRole('button', { name: 'Collapse all' }).click();
+  await expect(page.locator('details.code-block[open]')).toHaveCount(0);
+
+  const stack = page.locator('[data-dsa-visualiser="stack"]');
+  await stack.getByLabel('Value').fill('7');
+  await stack.getByRole('button', { name: 'Push', exact: true }).click();
+  await stack.getByLabel('Value').fill('9');
+  await stack.getByRole('button', { name: 'Push', exact: true }).click();
+  await expect(stack.locator('[data-viz-size]')).toContainText('Size: 2');
+  await stack.getByRole('button', { name: 'Pop', exact: true }).click();
+  await expect(stack.getByRole('status')).toContainText('Removed 9');
+  await expect(stack.locator('[data-viz-size]')).toContainText('Size: 1');
+});
+
+for (const [name, route, selector] of [
+  ['portfolio-navigation', '/', '#navigation'],
+  ['blog-article', '/blog/regression-test-article/', '.blog-main'],
+  ['dsa-header', '/DSA-Guide/Bit-Manipulation/', '.guide-header'],
+]) {
+  test(`visual: ${name}`, async ({ page }, info) => {
+    await page.goto(route);
+    const target = page.locator(selector);
+    await expect(target).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const filename = `${name}.png`;
+    await target.screenshot({ path: info.outputPath(filename), animations: 'disabled' });
+    const baseline = new URL(
+      `./snapshots/${process.platform}/${info.project.name}/${filename}`,
+      import.meta.url,
+    );
+    if (process.env.UPDATE_VISUAL_BASELINE === '1' || existsSync(baseline)) {
+      await expect(target).toHaveScreenshot(filename, { animations: 'disabled' });
+    } else {
+      info.annotations.push({
+        type: 'visual-baseline-pending',
+        description: 'Review and commit a baseline from the CI artifact before comparisons begin.',
+      });
+    }
+  });
+}

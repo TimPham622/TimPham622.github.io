@@ -1,0 +1,21 @@
+{
+  "heading": "Writing",
+  "subtitle": "Test fixture",
+  "introductionHtml": "<p>Browser test fixture.</p>",
+  "posts": [
+    {
+      "title": "Regression test article",
+      "slug": "regression-test-article",
+      "date": "2026-01-01",
+      "updated": "2026-01-01",
+      "summary": "A deterministic article used only for automated browser tests.",
+      "tags": [
+        "Mathematics"
+      ],
+      "coverUrl": "",
+      "coverAlt": "",
+      "coverCaption": "",
+      "readingMinutes": 1
+    }
+  ]
+}
