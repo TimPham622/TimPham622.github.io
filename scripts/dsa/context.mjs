@@ -75,7 +75,11 @@ export function verifyPhoto(bytes, photo) {
   }
 }
 
-export async function publishPhotos(ids, outputDirectory, { cacheDirectory = mediaDir, fetchPhoto = fetch } = {}) {
+export async function publishPhotos(
+  ids,
+  outputDirectory,
+  { cacheDirectory = mediaDir, fetchPhoto = fetch } = {},
+) {
   if (!ids.size) return;
   await mkdir(outputDirectory, { recursive: true });
   await mkdir(cacheDirectory, { recursive: true });

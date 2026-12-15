@@ -1,7 +1,7 @@
 # DSA Guide authoring rules
 
 - All static technical DSA diagrams MUST originate in PGF/TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. Never hand-author SVG, use Mermaid, draw with HTML/CSS/canvas, or substitute raster diagrams.
-- Use heap or array JSON fences for repetitive numeric structures; these must generate TikZ. Use raw tikz fences with descriptive alt text for custom diagrams. Use the shared muted blue/amber palette, annotated indices and styles in scripts/dsa-tikz.mjs.
+- Use heap or array JSON fences for repetitive numeric structures; these must generate TikZ. Use raw tikz fences with descriptive alt text for custom diagrams. Use the shared muted blue/amber palette, annotated indices and styles in scripts/dsa/tikz.mjs.
 - Compile diagrams at build time. SVG is allowed only as an output of the TeX compilation pipeline. Never edit generated SVG or gh-pages files as source.
 - Use Markdown, KaTeX, lettered sections, worked examples and original problem-driven explanations. No exercises or generic prologues. Assume school-level mathematics, especially SACE Stage 2 Mathematical Methods, Specialist Mathematics and General Mathematics, but no university mathematics. Introduce relevant extension material when useful.
 - Run npm run test:dsa and npm run build:dsa before publishing. Fail rather than silently falling back to handwritten SVG. See README.md in this directory.

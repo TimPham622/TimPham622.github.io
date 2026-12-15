@@ -1,4 +1,10 @@
-const xmlCharacters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
+const xmlCharacters = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&apos;',
+};
 
 export function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, (character) => xmlCharacters[character]);

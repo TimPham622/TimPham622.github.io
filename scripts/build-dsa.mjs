@@ -340,7 +340,8 @@ export async function buildGuide({
   for (const page of pages) {
     if (page.key && !keys.has(page.parent)) throw new Error('Missing parent index for ' + page.key);
   }
-  const output = path.resolve(site, 'DSA-Guide'), assets = path.join(output, 'assets');
+  const output = path.resolve(site, 'DSA-Guide');
+  const assets = path.join(output, 'assets');
   await rm(output, { recursive: true, force: true });
   await mkdir(assets, { recursive: true });
   await copyFile(path.join(root, 'dsa/guide.css'), path.join(assets, 'guide.css'));
