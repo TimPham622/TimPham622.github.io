@@ -16,17 +16,27 @@ function Project() {
       <div className="projects-grid">
         {projects.items.map((project, index) => (
           <article className="project" key={`${project.title}-${project.href}`}>
-            <a className="project-icon" href={project.href} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}>
+            <a
+              className="project-icon"
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.title}`}
+            >
               <img src={image(project.image)} alt={`${project.title} thumbnail`} />
             </a>
             <div className="project-copy">
               <div className="project-meta">
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <ul aria-label={`${project.title} technologies`}>
-                  {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
                 </ul>
               </div>
-              <a href={project.href} target="_blank" rel="noreferrer"><h2>{project.title}</h2></a>
+              <a href={project.href} target="_blank" rel="noreferrer">
+                <h2>{project.title}</h2>
+              </a>
               <p>{project.description}</p>
             </div>
           </article>

@@ -1,498 +1,531 @@
 .movies-container {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 5% 10%;
-    text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 5% 10%;
+  text-align: left;
 }
 
 .movies-copy p {
-    max-width: 980px;
-    line-height: 1.8;
+  max-width: 980px;
+  line-height: 1.8;
 }
 
 .movie-rental-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
-    gap: 32px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  gap: 32px;
+  align-items: stretch;
 }
 
 .movie-shelf {
-    position: relative;
-    display: flex;
-    gap: 16px;
-    align-items: flex-end;
-    min-height: 360px;
-    border-radius: 0;
-    padding: 26px 22px 36px;
-    overflow-x: auto;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px),
-        #121014;
-    box-shadow: inset 0 -18px 0 rgba(109, 72, 39, 0.55), inset 0 -25px 0 rgba(255, 255, 255, 0.08), 0 20px 42px rgba(0, 0, 0, 0.2);
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  min-height: 360px;
+  border-radius: 0;
+  padding: 26px 22px 36px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px), #121014;
+  box-shadow:
+    inset 0 -18px 0 rgba(109, 72, 39, 0.55),
+    inset 0 -25px 0 rgba(255, 255, 255, 0.08),
+    0 20px 42px rgba(0, 0, 0, 0.2);
 }
 
 .movie-shelf::after {
-    content: "";
-    position: absolute;
-    right: 18px;
-    bottom: 24px;
-    left: 18px;
-    height: 18px;
-    border-radius: 0;
-    background: linear-gradient(90deg, rgba(84, 49, 25, 0.9), rgba(167, 113, 67, 0.72), rgba(84, 49, 25, 0.9));
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 24px;
+  left: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(84, 49, 25, 0.9),
+    rgba(167, 113, 67, 0.72),
+    rgba(84, 49, 25, 0.9)
+  );
 }
 
 .movie-shelf-card {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex: 0 0 112px;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 285px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 0;
-    padding: 16px 12px;
-    overflow: hidden;
-    background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.42), transparent 16%, rgba(255, 255, 255, 0.18) 48%, transparent 64%),
-        linear-gradient(180deg, color-mix(in srgb, var(--movie-spine), white 18%), var(--movie-spine)),
-        var(--movie-poster);
-    background-size: cover;
-    box-shadow: 10px 16px 28px rgba(0, 0, 0, 0.28);
-    cursor: pointer;
-    text-align: left;
-    transition: transform 0.24s ease, box-shadow 0.24s ease, outline-color 0.24s ease;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 112px;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 285px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  padding: 16px 12px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.42),
+      transparent 16%,
+      rgba(255, 255, 255, 0.18) 48%,
+      transparent 64%
+    ),
+    linear-gradient(180deg, color-mix(in srgb, var(--movie-spine), white 18%), var(--movie-spine)),
+    var(--movie-poster);
+  background-size: cover;
+  box-shadow: 10px 16px 28px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    outline-color 0.24s ease;
 }
 
 .movie-shelf-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.38)),
-        var(--movie-poster);
-    background-size: cover;
-    background-position: center;
-    opacity: 0.18;
-    filter: saturate(1.2) contrast(1.1);
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.38)), var(--movie-poster);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  filter: saturate(1.2) contrast(1.1);
 }
 
 .movie-shelf-card::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 8px;
-    width: 10px;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0 6px, transparent 6px 14px);
-    opacity: 0.46;
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 10px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75) 0 6px,
+    transparent 6px 14px
+  );
+  opacity: 0.46;
 }
 
 .movie-shelf-card:hover,
 .movie-shelf-card:focus-visible,
 .movie-shelf-card.is-selected {
-    transform: translateY(-18px) rotate(-2deg);
-    box-shadow: 14px 24px 38px rgba(0, 0, 0, 0.36);
-    outline: 3px solid rgba(255, 255, 255, 0.86);
-    outline-offset: 4px;
+  transform: translateY(-18px) rotate(-2deg);
+  box-shadow: 14px 24px 38px rgba(0, 0, 0, 0.36);
+  outline: 3px solid rgba(255, 255, 255, 0.86);
+  outline-offset: 4px;
 }
 
-
-
 .movie-spine-label {
-    position: relative;
-    z-index: 1;
-    writing-mode: vertical-rl;
-    color: white;
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-    text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 .movie-format {
-    position: relative;
-    z-index: 1;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .movie-detail-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 360px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 0;
-    padding: 24px;
-    background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 360px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .movie-case {
-    width: min(100%, 285px);
-    aspect-ratio: 2 / 3;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    cursor: pointer;
-    perspective: 1100px;
+  width: min(100%, 285px);
+  aspect-ratio: 2 / 3;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1100px;
 }
 
 .movie-case-inner {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.55s ease;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
 }
 
 .movie-case.is-flipped .movie-case-inner {
-    transform: rotateY(180deg);
+  transform: rotateY(180deg);
 }
 
 .movie-case-face {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    border: 10px solid rgba(9, 12, 18, 0.92);
-    border-radius: 0;
-    padding: 20px;
-    backface-visibility: hidden;
-    box-shadow: 0 28px 50px rgba(0, 0, 0, 0.36);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 10px solid rgba(9, 12, 18, 0.92);
+  border-radius: 0;
+  padding: 20px;
+  backface-visibility: hidden;
+  box-shadow: 0 28px 50px rgba(0, 0, 0, 0.36);
 }
 
 .movie-case-front {
-    background: #111111;
+  background: #111111;
 }
 
 .movie-case-front::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.76));
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.76));
 }
 
 .movie-case-front img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .movie-case-back {
-    gap: 12px;
-    justify-content: center;
-    background: linear-gradient(135deg, #111111, #2d2d2d);
-    transform: rotateY(180deg);
+  gap: 12px;
+  justify-content: center;
+  background: linear-gradient(135deg, #111111, #2d2d2d);
+  transform: rotateY(180deg);
 }
 
 .movie-case-title {
-    position: relative;
-    z-index: 1;
-    color: white;
-    font-size: 1.4rem;
-    font-weight: 900;
-    line-height: 1.05;
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1.05;
 }
 
 .movie-case-meta,
 .movie-thoughts,
 .movie-flip-hint {
-    position: relative;
-    z-index: 1;
-    color: rgba(255, 255, 255, 0.82);
-    line-height: 1.55;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
 }
 
 .movie-flip-hint {
-    margin: 0;
-    font-size: 0.92rem;
+  margin: 0;
+  font-size: 0.92rem;
 }
 
 .light-mode {
-    .movie-shelf,
-    .movie-detail-panel {
-        border-color: rgba(13, 17, 22, 0.1);
-        background: rgba(13, 17, 22, 0.04);
-    }
+  .movie-shelf,
+  .movie-detail-panel {
+    border-color: rgba(13, 17, 22, 0.1);
+    background: rgba(13, 17, 22, 0.04);
+  }
 
-    .movie-detail-panel > .movie-flip-hint {
-        color: #111111;
-    }
+  .movie-detail-panel > .movie-flip-hint {
+    color: #111111;
+  }
 }
 
 @media screen {
-    @media (max-width: 900px) {
-        .movie-rental-layout {
-            grid-template-columns: 1fr;
-        }
-
-        .movie-detail-panel {
-            order: 2;
-        }
+  @media (max-width: 900px) {
+    .movie-rental-layout {
+      grid-template-columns: 1fr;
     }
 
-    @media (max-width: 768px) {
-        .movies-container {
-            padding-right: 5%;
-            padding-left: 5%;
-        }
-
-        .movie-shelf {
-            min-height: 310px;
-            scroll-snap-type: x mandatory;
-        }
-
-        .movie-shelf-card {
-            flex-basis: 96px;
-            height: 240px;
-            scroll-snap-align: start;
-        }
+    .movie-detail-panel {
+      order: 2;
     }
+  }
+
+  @media (max-width: 768px) {
+    .movies-container {
+      padding-right: 5%;
+      padding-left: 5%;
+    }
+
+    .movie-shelf {
+      min-height: 310px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .movie-shelf-card {
+      flex-basis: 96px;
+      height: 240px;
+      scroll-snap-align: start;
+    }
+  }
 }
 
 .dvd-rack-layout {
-    display: grid;
-    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
-    gap: 28px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
 .dvd-stack {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 14px;
-    min-height: 520px;
-    padding: 34px 26px 46px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 34%),
-        linear-gradient(180deg, rgba(72, 42, 24, 0.7), rgba(34, 20, 14, 0.92));
-    box-shadow: inset 0 -26px 0 rgba(126, 78, 39, 0.75), 0 18px 38px rgba(0, 0, 0, 0.24);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 520px;
+  padding: 34px 26px 46px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 34%),
+    linear-gradient(180deg, rgba(72, 42, 24, 0.7), rgba(34, 20, 14, 0.92));
+  box-shadow:
+    inset 0 -26px 0 rgba(126, 78, 39, 0.75),
+    0 18px 38px rgba(0, 0, 0, 0.24);
 }
 
 .dvd-stack::before,
 .dvd-stack::after {
-    content: "";
-    position: absolute;
-    right: 18px;
-    left: 18px;
-    height: 16px;
-    background: linear-gradient(90deg, rgba(74, 43, 22, 0.95), rgba(179, 121, 70, 0.8), rgba(74, 43, 22, 0.95));
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+  content: '';
+  position: absolute;
+  right: 18px;
+  left: 18px;
+  height: 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(74, 43, 22, 0.95),
+    rgba(179, 121, 70, 0.8),
+    rgba(74, 43, 22, 0.95)
+  );
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
 }
 
 .dvd-stack::before {
-    top: 20px;
+  top: 20px;
 }
 
 .dvd-stack::after {
-    bottom: 26px;
+  bottom: 26px;
 }
 
 .dvd-spine {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    width: calc(100% - var(--dvd-offset));
-    min-height: 52px;
-    margin-left: var(--dvd-offset);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 3px;
-    padding: 8px 12px;
-    overflow: hidden;
-    background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 72%),
-        var(--dvd-spine);
-    box-shadow: 7px 10px 18px rgba(0, 0, 0, 0.24);
-    color: #ffffff;
-    cursor: pointer;
-    text-align: left;
-    transform: rotate(clamp(-2deg, var(--dvd-tilt), 2deg));
-    transform-origin: center center;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, margin-left 0.22s ease;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - var(--dvd-offset));
+  min-height: 52px;
+  margin-left: var(--dvd-offset);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  padding: 8px 12px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.36),
+      transparent 20%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 72%
+    ),
+    var(--dvd-spine);
+  box-shadow: 7px 10px 18px rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transform: rotate(clamp(-2deg, var(--dvd-tilt), 2deg));
+  transform-origin: center center;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    margin-left 0.22s ease;
 }
 
 .dvd-spine::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 12px;
-    width: 4px;
-    background: rgba(255, 255, 255, 0.55);
-    opacity: 0.7;
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 12px;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0.7;
 }
 
 .dvd-spine span,
 .dvd-spine small {
-    position: relative;
-    z-index: 1;
-    padding-left: 10px;
+  position: relative;
+  z-index: 1;
+  padding-left: 10px;
 }
 
 .dvd-spine span {
-    min-width: 0;
-    overflow: visible;
-    font-size: 0.84rem;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-    text-overflow: clip;
-    text-transform: uppercase;
-    white-space: normal;
-    overflow-wrap: anywhere;
+  min-width: 0;
+  overflow: visible;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-overflow: clip;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .dvd-spine small {
-    color: rgba(255, 255, 255, 0.82);
-    font-weight: 900;
-    font-size: 0.75rem;
-    white-space: nowrap;
-    padding-left: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 900;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  padding-left: 0;
 }
 
 .dvd-spine:hover,
 .dvd-spine:focus-visible,
 .dvd-spine.is-selected {
-    margin-left: var(--dvd-offset);
-    transform: translateX(3px) rotate(clamp(-2deg, var(--dvd-tilt), 2deg));
-    outline: 3px solid rgba(255, 255, 255, 0.86);
-    outline-offset: 3px;
-    box-shadow: 12px 16px 26px rgba(0, 0, 0, 0.34);
+  margin-left: var(--dvd-offset);
+  transform: translateX(3px) rotate(clamp(-2deg, var(--dvd-tilt), 2deg));
+  outline: 3px solid rgba(255, 255, 255, 0.86);
+  outline-offset: 3px;
+  box-shadow: 12px 16px 26px rgba(0, 0, 0, 0.34);
 }
 
 .dvd-side-panel {
-    display: grid;
-    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
-    min-height: 520px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 24px;
-    background:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 38%),
-        rgba(255, 255, 255, 0.05);
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  min-height: 520px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 38%),
+    rgba(255, 255, 255, 0.05);
 }
 
 .dvd-poster-frame {
-    display: grid;
-    place-items: center;
-    min-height: 360px;
-    border: 10px solid rgba(9, 12, 18, 0.94);
-    background: linear-gradient(135deg, #151515, #2d2d2d);
-    box-shadow: 0 28px 50px rgba(0, 0, 0, 0.36);
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  border: 10px solid rgba(9, 12, 18, 0.94);
+  background: linear-gradient(135deg, #151515, #2d2d2d);
+  box-shadow: 0 28px 50px rgba(0, 0, 0, 0.36);
 }
 
 .dvd-poster-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .dvd-poster-frame span {
-    padding: 20px;
-    color: #ffffff;
-    font-size: 1.35rem;
-    font-weight: 900;
-    text-align: center;
+  padding: 20px;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-align: center;
 }
 
 .dvd-panel-copy h2 {
-    margin: 0 0 22px;
-    color: var(--site-text);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 5vw, 4.4rem);
-    line-height: 0.95;
-    letter-spacing: -0.055em;
+  margin: 0 0 22px;
+  color: var(--site-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
 
 .dvd-panel-copy dl {
-    display: grid;
-    gap: 16px;
-    margin: 0;
+  display: grid;
+  gap: 16px;
+  margin: 0;
 }
 
 .dvd-panel-copy dt {
-    color: var(--site-muted);
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  color: var(--site-muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .dvd-panel-copy dd {
-    margin: 4px 0 0;
-    color: var(--site-text);
-    font-size: 1.08rem;
-    font-weight: 800;
+  margin: 4px 0 0;
+  color: var(--site-text);
+  font-size: 1.08rem;
+  font-weight: 800;
 }
 
 .light-mode {
-    .dvd-stack,
-    .dvd-side-panel {
-        border-color: rgba(13, 17, 22, 0.1);
-    }
+  .dvd-stack,
+  .dvd-side-panel {
+    border-color: rgba(13, 17, 22, 0.1);
+  }
 
-    .dvd-side-panel {
-        background: rgba(13, 17, 22, 0.04);
-    }
+  .dvd-side-panel {
+    background: rgba(13, 17, 22, 0.04);
+  }
 }
 
 @media screen {
-    @media (max-width: 900px) {
-        .dvd-rack-layout,
-        .dvd-side-panel {
-            grid-template-columns: 1fr;
-        }
-
-        .dvd-stack,
-        .dvd-side-panel {
-            min-height: auto;
-        }
+  @media (max-width: 900px) {
+    .dvd-rack-layout,
+    .dvd-side-panel {
+      grid-template-columns: 1fr;
     }
 
-    @media (max-width: 768px) {
-        .dvd-rack-layout {
-            gap: 20px;
-        }
-
-        .dvd-stack,
-        .dvd-side-panel {
-            padding-right: 16px;
-            padding-left: 16px;
-        }
-
-        .dvd-spine span {
-            font-size: 0.78rem;
-        }
+    .dvd-stack,
+    .dvd-side-panel {
+      min-height: auto;
     }
+  }
+
+  @media (max-width: 768px) {
+    .dvd-rack-layout {
+      gap: 20px;
+    }
+
+    .dvd-stack,
+    .dvd-side-panel {
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+
+    .dvd-spine span {
+      font-size: 0.78rem;
+    }
+  }
 }
 
 // Keep the DVD shelf readable before the desktop panel becomes too narrow.
 @media screen and (max-width: 1120px) {
-    .dvd-rack-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .dvd-rack-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

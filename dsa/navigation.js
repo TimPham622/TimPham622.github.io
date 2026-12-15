@@ -5,8 +5,18 @@
   const nav = document.getElementById('guide-navigation');
   if (!shell || !button || !nav) return;
   const prefix = 'dsa-guide:navigation:v1:';
-  function read(key) { try { return localStorage.getItem(prefix + key); } catch { return null; } }
-  function save(key, value) { try { localStorage.setItem(prefix + key, value); } catch {} }
+  function read(key) {
+    try {
+      return localStorage.getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+  function save(key, value) {
+    try {
+      localStorage.setItem(prefix + key, value);
+    } catch {}
+  }
   function setCollapsed(collapsed) {
     shell.classList.toggle('sidebar-collapsed', collapsed);
     nav.hidden = collapsed;
@@ -48,11 +58,15 @@
   function setAll(open) {
     for (const block of blocks) block.open = open;
   }
-  controls.querySelector('[data-code-action="expand"]').addEventListener('click', () => setAll(true));
-  controls.querySelector('[data-code-action="collapse"]').addEventListener('click', () => setAll(false));
+  controls
+    .querySelector('[data-code-action="expand"]')
+    .addEventListener('click', () => setAll(true));
+  controls
+    .querySelector('[data-code-action="collapse"]')
+    .addEventListener('click', () => setAll(false));
   controls.hidden = false;
   // A history-restored page should use the original defaults too.
-  window.addEventListener('pageshow', event => {
+  window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       for (const block of blocks) block.open = block.dataset.codeDefault === 'open';
     }

@@ -15,10 +15,15 @@ for (let index = 0; index < process.argv.length - 2; index += 2) {
   options.set(key, value);
 }
 
-const site = path.resolve(options.get('--site') || process.env.BUILD_PATH || path.join(projectRoot, 'build'));
+const site = path.resolve(
+  options.get('--site') || process.env.BUILD_PATH || path.join(projectRoot, 'build'),
+);
 const sourceDirectory = options.get('--source') || process.env.CMS_BLOG_SOURCE;
 const source = sourceDirectory ? path.resolve(sourceDirectory) : null;
-const cmsBlogUrl = (process.env.CMS_BLOG_URL || 'https://timpham622.github.io/cms/blog').replace(/\/$/, '');
+const cmsBlogUrl = (process.env.CMS_BLOG_URL || 'https://timpham622.github.io/cms/blog').replace(
+  /\/$/,
+  '',
+);
 const feedRevision = Date.now().toString();
 const siteUrl = 'https://timpham622.github.io';
 const blogPath = '/blog';
@@ -27,21 +32,37 @@ const blogUrl = `${siteUrl}/blog/`;
 
 // Static blog HTML rendering.
 function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[character]);
+  return String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[character],
+  );
 }
 
 function dateLabel(value) {
   const date = validSitemapDate(value);
   if (!date) return '';
   return new Intl.DateTimeFormat('en-AU', {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
 function tagsMarkup(tags) {
-  return tags.map((tag) => `<a class="blog-tag" href="${blogPath}/?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`).join(' ');
+  return tags
+    .map(
+      (tag) =>
+        `<a class="blog-tag" href="${blogPath}/?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`,
+    )
+    .join(' ');
 }
 
 function postHref(slug) {
@@ -63,7 +84,9 @@ function articleListing(post) {
 }
 
 function indexMarkup(index) {
-  const tags = [...new Set(index.posts.flatMap((post) => post.tags))].sort((a, b) => a.localeCompare(b));
+  const tags = [...new Set(index.posts.flatMap((post) => post.tags))].sort((a, b) =>
+    a.localeCompare(b),
+  );
   return `<main class="blog-main blog-index" id="main-content">
     <div class="blog-column">
       <header class="blog-page-header"><p class="blog-kicker">${escapeHtml(index.subtitle)}</p><h1>${escapeHtml(index.heading)}</h1><hr></header>
@@ -75,13 +98,18 @@ function indexMarkup(index) {
 }
 
 function tocItems(toc) {
-  return `<ol>${toc.map((heading) =>
-    `<li class="blog-toc-depth-${heading.depth}"><a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.title)}</a></li>`
-  ).join('')}</ol>`;
+  return `<ol>${toc
+    .map(
+      (heading) =>
+        `<li class="blog-toc-depth-${heading.depth}"><a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.title)}</a></li>`,
+    )
+    .join('')}</ol>`;
 }
 
 function articleMarkup(post, previous, next) {
-  const cover = post.coverUrl ? `<figure class="blog-cover"><img src="${escapeHtml(post.coverUrl)}" alt="${escapeHtml(post.coverAlt)}">${post.coverCaption ? `<figcaption>${escapeHtml(post.coverCaption)}</figcaption>` : ''}</figure>` : '';
+  const cover = post.coverUrl
+    ? `<figure class="blog-cover"><img src="${escapeHtml(post.coverUrl)}" alt="${escapeHtml(post.coverAlt)}">${post.coverCaption ? `<figcaption>${escapeHtml(post.coverCaption)}</figcaption>` : ''}</figure>`
+    : '';
   return `<main class="blog-main blog-article" id="main-content">
     <div class="blog-article-layout">
       <article class="blog-column">
@@ -114,19 +142,33 @@ function pageHtml(template, { title, description, url, coverUrl, body, article, 
   ];
   const withoutHomepageMetadata = template
     .replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, '')
-    .replace(/<meta\b(?=[^>]*\bproperty=["']og:(?:type|title|description|url|image)["'])[^>]*>/gi, '')
+    .replace(
+      /<meta\b(?=[^>]*\bproperty=["']og:(?:type|title|description|url|image)["'])[^>]*>/gi,
+      '',
+    )
     .replace(/<meta\b(?=[^>]*\bname=["']twitter:card["'])[^>]*>/gi, '');
-  const withTitle = withoutHomepageMetadata.replace(/<title>[^<]*<\/title>/i, `<title>${escapedTitle}</title>`);
-  const withDescription = withTitle.replace(/<meta\s+name="description"[^>]*>/i,
-    `<meta name="description" content="${escapedDescription}">`);
+  const withTitle = withoutHomepageMetadata.replace(
+    /<title>[^<]*<\/title>/i,
+    `<title>${escapedTitle}</title>`,
+  );
+  const withDescription = withTitle.replace(
+    /<meta\s+name="description"[^>]*>/i,
+    `<meta name="description" content="${escapedDescription}">`,
+  );
   const withMetadata = withDescription.replace('</head>', `${tags.join('')}\n</head>`);
   if (!withMetadata.includes('<div id="root"></div>')) {
     throw new Error('The website HTML template has no React root');
   }
   const embeddedData = JSON.stringify(data).replace(/</g, '\\u003c');
   return withMetadata
-    .replace('<div id="root"></div>', `<div id="root"><div class="blog-page dark-mode">${body}</div></div>`)
-    .replace('</body>', `<script id="blog-data" type="application/json">${embeddedData}</script></body>`);
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root"><div class="blog-page dark-mode">${body}</div></div>`,
+    )
+    .replace(
+      '</body>',
+      `<script id="blog-data" type="application/json">${embeddedData}</script></body>`,
+    );
 }
 
 // Read published CMS content and generate the site files.
@@ -140,7 +182,11 @@ async function readJson(relative) {
 }
 
 const index = await readJson('index.json');
-if (!Array.isArray(index.posts) || typeof index.heading !== 'string' || typeof index.introductionHtml !== 'string') {
+if (
+  !Array.isArray(index.posts) ||
+  typeof index.heading !== 'string' ||
+  typeof index.introductionHtml !== 'string'
+) {
   throw new Error('CMS blog index is invalid');
 }
 const posts = [];
@@ -160,25 +206,48 @@ const blogOutput = path.join(site, 'blog');
 await rm(blogOutput, { recursive: true, force: true });
 await mkdir(path.join(blogOutput, 'posts'), { recursive: true });
 await writeFile(path.join(blogOutput, 'index.json'), `${JSON.stringify(index)}\n`);
-await writeFile(path.join(blogOutput, 'index.html'), pageHtml(template, {
-  title: index.heading, description: index.posts.length ? index.posts[0].summary : index.subtitle || 'Writing by Tim Pham',
-  url: blogUrl, body: indexMarkup(index), article: false, data: { index },
-}));
+await writeFile(
+  path.join(blogOutput, 'index.html'),
+  pageHtml(template, {
+    title: index.heading,
+    description: index.posts.length
+      ? index.posts[0].summary
+      : index.subtitle || 'Writing by Tim Pham',
+    url: blogUrl,
+    body: indexMarkup(index),
+    article: false,
+    data: { index },
+  }),
+);
 
 for (const [position, post] of posts.entries()) {
   await mkdir(path.join(blogOutput, post.slug), { recursive: true });
   await writeFile(path.join(blogOutput, 'posts', `${post.slug}.json`), `${JSON.stringify(post)}\n`);
-  await writeFile(path.join(blogOutput, post.slug, 'index.html'), pageHtml(template, {
-    title: post.title, description: post.summary, url: articleUrl(post.slug),
-    coverUrl: post.coverUrl, body: articleMarkup(post, posts[position + 1], posts[position - 1]),
-    article: true, data: { index, post },
-  }));
+  await writeFile(
+    path.join(blogOutput, post.slug, 'index.html'),
+    pageHtml(template, {
+      title: post.title,
+      description: post.summary,
+      url: articleUrl(post.slug),
+      coverUrl: post.coverUrl,
+      body: articleMarkup(post, posts[position + 1], posts[position - 1]),
+      article: true,
+      data: { index, post },
+    }),
+  );
 }
 
-await writeFile(path.join(site, 'sitemap.xml'), sitemapXml({
-  homepageUrl,
-  blogUrl,
-  articles: posts.map((post) => ({ url: articleUrl(post.slug), updated: post.updated, date: post.date })),
-}));
+await writeFile(
+  path.join(site, 'sitemap.xml'),
+  sitemapXml({
+    homepageUrl,
+    blogUrl,
+    articles: posts.map((post) => ({
+      url: articleUrl(post.slug),
+      updated: post.updated,
+      date: post.date,
+    })),
+  }),
+);
 
 console.log(`Synced ${posts.length} published blog articles into ${blogOutput}`);

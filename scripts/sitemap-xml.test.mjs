@@ -29,12 +29,18 @@ test('makes valid XML with stable URLs, date fallback, no duplicates, and no inv
   const xml = sitemapXml({ homepageUrl, blogUrl, articles });
   const entries = parse(xml);
   assert.match(xml, /first\/\?source=a&amp;version=2/);
-  assert.deepEqual(entries.map((entry) => entry.loc), [homepageUrl, blogUrl, ...articles.slice(0, 3).map((entry) => entry.url)]);
+  assert.deepEqual(
+    entries.map((entry) => entry.loc),
+    [homepageUrl, blogUrl, ...articles.slice(0, 3).map((entry) => entry.url)],
+  );
   assert.equal(entries[0].lastmod, undefined);
   assert.equal(entries[1].lastmod, undefined);
   assert.equal(String(entries[2].lastmod), '2026-10-11');
   assert.equal(String(entries[3].lastmod), '2026-02-28');
   assert.equal(entries[4].lastmod, undefined);
   assert.equal(sitemapXml({ homepageUrl, blogUrl, articles }), xml);
-  assert.deepEqual(parse(sitemapXml({ homepageUrl, blogUrl, articles: [] })).map((entry) => entry.loc), [homepageUrl, blogUrl]);
+  assert.deepEqual(
+    parse(sitemapXml({ homepageUrl, blogUrl, articles: [] })).map((entry) => entry.loc),
+    [homepageUrl, blogUrl],
+  );
 });

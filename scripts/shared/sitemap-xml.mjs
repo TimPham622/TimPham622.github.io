@@ -13,7 +13,9 @@ export function escapeXml(value) {
 export function validSitemapDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const parsed = new Date(`${value}T00:00:00Z`);
-  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value ? value : null;
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
+    ? value
+    : null;
 }
 
 export function sitemapXml({ homepageUrl, blogUrl, articles }) {
@@ -27,7 +29,9 @@ export function sitemapXml({ homepageUrl, blogUrl, articles }) {
       return;
     }
     seen.add(url);
-    entries.push(`  <url>\n    <loc>${escapeXml(url)}</loc>${lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : ''}\n  </url>`);
+    entries.push(
+      `  <url>\n    <loc>${escapeXml(url)}</loc>${lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : ''}\n  </url>`,
+    );
   }
 
   add(homepageUrl);

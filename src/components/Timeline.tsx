@@ -1,10 +1,15 @@
-import React from "react";
+import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBriefcase, faCode, faGraduationCap, faUsers } from '@fortawesome/free-solid-svg-icons';
-import '../assets/styles/Timeline.scss'
+import '../assets/styles/Timeline.scss';
 import { useContent } from '../content/ContentProvider';
 
-const icons = { briefcase: faBriefcase, code: faCode, graduationCap: faGraduationCap, users: faUsers };
+const icons = {
+  briefcase: faBriefcase,
+  code: faCode,
+  graduationCap: faGraduationCap,
+  users: faUsers,
+};
 
 function Timeline() {
   const { timeline } = useContent().content;
@@ -35,7 +40,9 @@ function Timeline() {
                 <div className="event-marker">
                   <span className="event-year">{event.year}</span>
                   <span className="event-dot">
-                    <FontAwesomeIcon icon={icons[event.icon as keyof typeof icons] || faBriefcase} />
+                    <FontAwesomeIcon
+                      icon={icons[event.icon as keyof typeof icons] || faBriefcase}
+                    />
                   </span>
                 </div>
                 <div className="event-card">

@@ -57,14 +57,39 @@ test('opens a direct article route with homepage links and a persistent theme', 
   embedded.id = 'blog-data';
   embedded.type = 'application/json';
   embedded.textContent = JSON.stringify({
-    index: { heading: 'Writing', subtitle: '', introductionHtml: '<p>Welcome.</p>', posts: [
-      { title: 'Example post', slug: 'example-post', date: '2026-10-11', updated: '2026-10-11',
-        summary: 'A summary.', tags: ['Mathematics'], coverUrl: '', coverAlt: '', coverCaption: '', readingMinutes: 2 },
-    ] },
-    post: { title: 'Example post', slug: 'example-post', date: '2026-10-11', updated: '2026-10-11',
-      summary: 'A summary.', tags: ['Mathematics'], coverUrl: '', coverAlt: '', coverCaption: '', readingMinutes: 2,
+    index: {
+      heading: 'Writing',
+      subtitle: '',
+      introductionHtml: '<p>Welcome.</p>',
+      posts: [
+        {
+          title: 'Example post',
+          slug: 'example-post',
+          date: '2026-10-11',
+          updated: '2026-10-11',
+          summary: 'A summary.',
+          tags: ['Mathematics'],
+          coverUrl: '',
+          coverAlt: '',
+          coverCaption: '',
+          readingMinutes: 2,
+        },
+      ],
+    },
+    post: {
+      title: 'Example post',
+      slug: 'example-post',
+      date: '2026-10-11',
+      updated: '2026-10-11',
+      summary: 'A summary.',
+      tags: ['Mathematics'],
+      coverUrl: '',
+      coverAlt: '',
+      coverCaption: '',
+      readingMinutes: 2,
       html: '<h2 id="proof">Proof</h2><p>A mathematical proof.</p>',
-      toc: [{ id: 'proof', title: 'Proof', depth: 2 }] },
+      toc: [{ id: 'proof', title: 'Proof', depth: 2 }],
+    },
   });
   document.body.append(embedded);
   try {
@@ -73,8 +98,14 @@ test('opens a direct article route with homepage links and a persistent theme', 
     expect(screen.getByText('A mathematical proof.')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Proof' })[0]).toHaveAttribute('href', '#proof');
     const topNavigation = screen.getAllByRole('navigation')[0];
-    expect(within(topNavigation).getByRole('link', { name: 'About me' })).toHaveAttribute('href', '/#about-me');
-    expect(within(topNavigation).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
+    expect(within(topNavigation).getByRole('link', { name: 'About me' })).toHaveAttribute(
+      'href',
+      '/#about-me',
+    );
+    expect(within(topNavigation).getByRole('link', { name: 'Blog' })).toHaveAttribute(
+      'href',
+      '/blog/',
+    );
     // The theme class is applied to a non-semantic layout wrapper.
     // eslint-disable-next-line testing-library/no-node-access
     const blogPage = document.querySelector('.blog-page');

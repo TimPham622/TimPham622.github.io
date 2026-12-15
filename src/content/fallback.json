@@ -140,11 +140,7 @@
   "timeline": {
     "heading": "About my Life!",
     "intro": "A compact timeline of the moments that shaped what I am building, learning, and leading right now.",
-    "collage": [
-      "Adelaide",
-      "Code",
-      "Maths"
-    ],
+    "collage": ["Adelaide", "Code", "Maths"],
     "events": [
       {
         "year": "2026",
@@ -188,33 +184,21 @@
         "title": "Fourier Playground",
         "href": "https://github.com/TimPham622/Fourier-Transform",
         "image": "/media/images/fourier-playground.webp",
-        "tags": [
-          "C++",
-          "FFT",
-          "Audio"
-        ],
+        "tags": ["C++", "FFT", "Audio"],
         "description": "A C++ project which utilises one of my favourite concepts in mathematics, the Fourier Transform. This project implements both the Discrete Fourier Transform (DFT) for vector drawing reconstruction and the Fast Fourier Transform (FFT) for real-time audio analysis."
       },
       {
         "title": "2026 Academy Awards Predictor",
         "href": "https://github.com/TimPham622/oscars-prediction",
         "image": "/media/images/academy-awards-predictor.webp",
-        "tags": [
-          "Python",
-          "Pandas",
-          "Monte Carlo"
-        ],
+        "tags": ["Python", "Pandas", "Monte Carlo"],
         "description": "Developed a data science project to accurately predict the outcome of the 2026 Academy Awards using python and pandas, whilst also developing statistical methods such as Monte Carlo Simulations and Devigging."
       },
       {
         "title": "Susquehanna Algothon",
         "href": "https://github.com/TimPham622/algothon",
         "image": "/media/images/susquehanna-algothon.webp",
-        "tags": [
-          "Trading",
-          "Python",
-          "Sharpe"
-        ],
+        "tags": ["Trading", "Python", "Sharpe"],
         "description": "Participated to build a sophisticated trading algorithm in Python designed to maximize profits in a simulated trading environment, with the goal to have the most optimal Sharpe ratio."
       }
     ]

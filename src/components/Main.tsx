@@ -9,7 +9,7 @@ function Main() {
   const { hero } = content;
   const quote = useMemo(
     () => hero.quotes[Math.floor(Math.random() * hero.quotes.length)],
-    [hero.quotes]
+    [hero.quotes],
   );
 
   return (
@@ -26,8 +26,12 @@ function Main() {
         </div>
         <div className="content">
           <div className="social_icons">
-            <a href={hero.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon /></a>
-            <a href={hero.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+            <a href={hero.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GitHubIcon />
+            </a>
+            <a href={hero.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon />
+            </a>
           </div>
           <p className="hero-kicker">{hero.kicker}</p>
           <h1>{hero.heading}</h1>
@@ -38,8 +42,12 @@ function Main() {
             </figure>
           )}
           <div className="mobile_social_icons">
-            <a href={hero.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon /></a>
-            <a href={hero.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
+            <a href={hero.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GitHubIcon />
+            </a>
+            <a href={hero.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon />
+            </a>
           </div>
         </div>
       </div>

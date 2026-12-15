@@ -21,7 +21,9 @@ function Expertise() {
                 <img className="about-photo" src={image(photo.image)} alt={photo.label} />
               ) : (
                 <>
-                  <span className="photo-accent" aria-hidden="true">{photo.accent}</span>
+                  <span className="photo-accent" aria-hidden="true">
+                    {photo.accent}
+                  </span>
                   <span className="photo-icon" aria-hidden="true" />
                 </>
               )}

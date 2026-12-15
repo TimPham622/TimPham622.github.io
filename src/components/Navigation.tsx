@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -20,14 +20,14 @@ import { useContent } from '../content/ContentProvider';
 const drawerWidth = 240;
 const NAV_OFFSET = 78;
 
-function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
+function Navigation({ parentToChild, modeChange, isBlogPage = false }: any) {
   const { content } = useContent();
-  const navItems = content.navigation.items.some(item => item.section === 'dsa-guide')
+  const navItems = content.navigation.items.some((item) => item.section === 'dsa-guide')
     ? content.navigation.items
     : [...content.navigation.items, { section: 'dsa-guide', label: 'DSA Guide' }];
   const siteBase = process.env.PUBLIC_URL || '';
 
-  const {mode} = parentToChild;
+  const { mode } = parentToChild;
 
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -38,7 +38,7 @@ function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
 
   useEffect(() => {
     const handleScroll = () => {
-      const navbar = document.getElementById("navigation");
+      const navbar = document.getElementById('navigation');
       if (navbar) {
         const scrolled = window.scrollY > navbar.clientHeight;
         setScrolled(scrolled);
@@ -62,11 +62,14 @@ function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
     }
   };
 
-  const navHref = (section: string) => section === 'dsa-guide'
-    ? `${siteBase}/DSA-Guide/`
-    : section === 'blog'
-    ? `${siteBase}/blog/`
-    : isBlogPage ? `${siteBase}/#${section}` : `#${section}`;
+  const navHref = (section: string) =>
+    section === 'dsa-guide'
+      ? `${siteBase}/DSA-Guide/`
+      : section === 'blog'
+        ? `${siteBase}/blog/`
+        : isBlogPage
+          ? `${siteBase}/#${section}`
+          : `#${section}`;
 
   const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, section: string) => {
     if (section === 'blog' || section === 'dsa-guide' || isBlogPage) return;
@@ -75,8 +78,15 @@ function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
   };
 
   const drawer = (
-    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <p className="mobile-menu-top"><ListIcon/>Menu</p>
+    <Box
+      className="navigation-bar-responsive"
+      onClick={handleDrawerToggle}
+      sx={{ textAlign: 'center' }}
+    >
+      <p className="mobile-menu-top">
+        <ListIcon />
+        Menu
+      </p>
       <Divider />
       <List>
         {navItems.map((item) => (
@@ -98,8 +108,12 @@ function Navigation({parentToChild, modeChange, isBlogPage = false}: any) {
   return (
     <Box className="navigation-shell" sx={{ display: 'flex' }}>
       <CssBaseline />
-      <AppBar component="nav" id="navigation" className={`navbar-fixed-top${scrolled ? ' scrolled' : ''}`}>
-        <Toolbar className='navigation-bar'>
+      <AppBar
+        component="nav"
+        id="navigation"
+        className={`navbar-fixed-top${scrolled ? ' scrolled' : ''}`}
+      >
+        <Toolbar className="navigation-bar">
           <IconButton
             color="inherit"
             aria-label="open drawer"

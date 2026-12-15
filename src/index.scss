@@ -21,7 +21,7 @@ html {
 body {
   margin: 0;
   background: var(--site-bg);
-  font-family: "Avenir Next", "Inter", "Gill Sans", system-ui, sans-serif;
+  font-family: 'Avenir Next', 'Inter', 'Gill Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 1.1rem !important;
@@ -40,7 +40,7 @@ code {
 
 .main-container::before,
 .main-container::after {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -84,21 +84,34 @@ a:hover {
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 0.24em;
-  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
 }
 
-p, a, h1, h2, h3, h4, h5, label, button {
+p,
+a,
+h1,
+h2,
+h3,
+h4,
+h5,
+label,
+button {
   color: var(--site-text);
-  font-family: "Avenir Next", "Inter", "Gill Sans", system-ui, sans-serif;
+  font-family: 'Avenir Next', 'Inter', 'Gill Sans', system-ui, sans-serif;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   text-wrap: balance;
 }
 
 h1 {
   color: var(--site-text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   letter-spacing: -0.035em;
 }
 
@@ -127,7 +140,7 @@ h1 {
     z-index: 1;
     padding: 8px 12px;
     color: var(--site-nav-text) !important;
-    font-family: "Avenir Next", "Inter", system-ui, sans-serif;
+    font-family: 'Avenir Next', 'Inter', system-ui, sans-serif;
     font-size: 1.1rem;
     font-weight: 700;
     text-transform: initial;
@@ -156,9 +169,10 @@ h1 {
 .navigation-bar-responsive {
   background: #ffffff;
 
-  span, p {
+  span,
+  p {
     color: #111111;
-    font-family: "Avenir Next", "Inter", system-ui, sans-serif;
+    font-family: 'Avenir Next', 'Inter', system-ui, sans-serif;
   }
 }
 
@@ -208,7 +222,7 @@ h1 {
 .projects-container::before,
 .music-container::before,
 .movies-container::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 18px auto auto 18px;
   width: 84px;
@@ -222,7 +236,7 @@ h1 {
 .projects-container::after,
 .music-container::after,
 .movies-container::after {
-  content: "";
+  content: '';
   position: absolute;
   right: 28px;
   bottom: 24px;
@@ -238,17 +252,16 @@ h1 {
   pointer-events: none;
 }
 
-
 .projects-container::after {
-  background-image: url("./assets/images/la-haine.webp");
+  background-image: url('./assets/images/la-haine.webp');
 }
 
 .music-container::after {
-  background-image: url("./assets/images/chungking-express.webp");
+  background-image: url('./assets/images/chungking-express.webp');
 }
 
 .movies-container::after {
-  background-image: url("./assets/images/your-name-big.webp");
+  background-image: url('./assets/images/your-name-big.webp');
 }
 
 .items-container {
@@ -283,7 +296,10 @@ h1 {
 
   a:hover {
     color: #000000;
-    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;
+    transition:
+      color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      border-color 0.15s ease-in-out;
   }
 
   .skills-container svg {
@@ -303,7 +319,9 @@ h1 {
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
   }
 
-  .vertical-timeline--two-columns .vertical-timeline-element-content .vertical-timeline-element-date {
+  .vertical-timeline--two-columns
+    .vertical-timeline-element-content
+    .vertical-timeline-element-date {
     color: #555555;
   }
 

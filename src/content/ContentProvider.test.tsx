@@ -5,7 +5,12 @@ import initialContent from './fallback.json';
 
 function Probe() {
   const { content, image } = useContent();
-  return <><h1>{content.hero.heading}</h1><img src={image(content.hero.portrait)} alt="portrait" /></>;
+  return (
+    <>
+      <h1>{content.hero.heading}</h1>
+      <img src={image(content.hero.portrait)} alt="portrait" />
+    </>
+  );
 }
 
 test('loads CMS edits and resolves CMS media paths', async () => {
@@ -20,7 +25,11 @@ test('loads CMS edits and resolves CMS media paths', async () => {
   });
 
   try {
-    render(<ContentProvider><Probe /></ContentProvider>);
+    render(
+      <ContentProvider>
+        <Probe />
+      </ContentProvider>,
+    );
     expect(await screen.findByRole('heading', { name: 'Updated in CMS' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'portrait' })).toHaveAttribute(
       'src',

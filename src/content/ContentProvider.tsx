@@ -8,7 +8,9 @@ type ContentState = {
   image: (path: string) => string;
 };
 
-const cmsBaseUrl = (process.env.REACT_APP_CMS_BASE_URL || 'https://timpham622.github.io/cms').replace(/\/$/, '');
+const cmsBaseUrl = (
+  process.env.REACT_APP_CMS_BASE_URL || 'https://timpham622.github.io/cms'
+).replace(/\/$/, '');
 const fallbackBaseUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
 
 const ContentContext = createContext<ContentState>({
@@ -20,21 +22,29 @@ function hasRequiredSections(value: unknown): value is SiteContent {
   if (!value || typeof value !== 'object') return false;
   const content = value as Partial<SiteContent>;
   return Boolean(
-    Array.isArray(content.hero?.slides) && Array.isArray(content.hero?.quotes) &&
-    Array.isArray(content.about?.photos) && Array.isArray(content.timeline?.events) &&
-    Array.isArray(content.projects?.items) && Array.isArray(content.music?.favorites) &&
-    Array.isArray(content.music?.recommendations) &&
-    typeof content.music?.lastFm?.username === 'string' &&
-    Number.isInteger(content.music.lastFm.chartDays) &&
-    Number.isInteger(content.music.lastFm.topTracksLimit) &&
-    Array.isArray(content.movies?.favorites) && Array.isArray(content.movies?.tmdbShelf) &&
-    Array.isArray(content.navigation?.items) && content.footer &&
-    typeof content.blog?.heading === 'string'
+    Array.isArray(content.hero?.slides) &&
+      Array.isArray(content.hero?.quotes) &&
+      Array.isArray(content.about?.photos) &&
+      Array.isArray(content.timeline?.events) &&
+      Array.isArray(content.projects?.items) &&
+      Array.isArray(content.music?.favorites) &&
+      Array.isArray(content.music?.recommendations) &&
+      typeof content.music?.lastFm?.username === 'string' &&
+      Number.isInteger(content.music.lastFm.chartDays) &&
+      Number.isInteger(content.music.lastFm.topTracksLimit) &&
+      Array.isArray(content.movies?.favorites) &&
+      Array.isArray(content.movies?.tmdbShelf) &&
+      Array.isArray(content.navigation?.items) &&
+      content.footer &&
+      typeof content.blog?.heading === 'string',
   );
 }
 
 export function ContentProvider({ children }: { children: React.ReactNode }) {
-  const [published, setPublished] = useState({ content: fallbackContent, mediaBaseUrl: fallbackBaseUrl });
+  const [published, setPublished] = useState({
+    content: fallbackContent,
+    mediaBaseUrl: fallbackBaseUrl,
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -59,7 +69,11 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     return path.startsWith('/') ? `${published.mediaBaseUrl}${path}` : path;
   };
 
-  return <ContentContext.Provider value={{ content: published.content, image }}>{children}</ContentContext.Provider>;
+  return (
+    <ContentContext.Provider value={{ content: published.content, image }}>
+      {children}
+    </ContentContext.Provider>
+  );
 }
 
 export function useContent() {

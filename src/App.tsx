@@ -31,7 +31,7 @@ function App() {
     : null;
 
   const handleModeChange = () => {
-    setMode((current) => current === 'dark' ? 'light' : 'dark');
+    setMode((current) => (current === 'dark' ? 'light' : 'dark'));
   };
 
   useEffect(() => {
