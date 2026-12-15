@@ -16,7 +16,19 @@ A correct sort must preserve every occurrence. If [5,2,5] becomes [2,5], it is o
 Stability matters when several records have equal keys. Suppose the records (Ada, 80), (Ben, 70), (Chen, 80) are already in name order. A stable sort by mark gives Ben, Ada, Chen. Ada and Chen stay in their original relative order. An unstable sort may exchange them. An in-place sort works on the original array with only constant extra element storage; we separately account for any recursion stack.
 
 ~~~context
-{"title":"Sorting files","paragraphs":["A file manager can display the same set of files in name, size or date order. The selected column determines the key. A stable sort lets a second ordering retain the earlier ordering within ties.","Python's sorted function returns a new list, while list.sort changes the list itself. Both support a key function and guarantee stability."],"reference":{"label":"Python sorting guide","url":"https://docs.python.org/3/howto/sorting.html"},"image":"directory-tree","caption":"Konqueror file manager displaying a directory hierarchy."}
+{
+  "title": "Sorting files",
+  "paragraphs": [
+    "A file manager can display the same set of files in name, size or date order. The selected column determines the key. A stable sort lets a second ordering retain the earlier ordering within ties.",
+    "Python's sorted function returns a new list, while list.sort changes the list itself. Both support a key function and guarantee stability."
+  ],
+  "reference": {
+    "label": "Python sorting guide",
+    "url": "https://docs.python.org/3/howto/sorting.html"
+  },
+  "image": "dolphin",
+  "caption": "Dolphin file manager, version 24.08.1."
+}
 ~~~
 
 ## B. Selection sort

@@ -61,7 +61,20 @@ A mask is a bit pattern that selects positions. To make a mask with only bit i s
 If x=1011 and the mask is 0100, OR gives 1111. If we clear bit 1 using mask 0010, we keep all the other bits and get 1001. Testing and changing one flag takes constant work for fixed-width integers.
 
 ~~~context
-{"title":"File permissions","paragraphs":["A file system keeps permissions that say whether a user may read, write or execute a file. Each permission can be represented by one bit, so a single integer can hold several independent yes/no properties.","Python's stat module exposes constants for permission bits. Testing a particular permission amounts to combining the stored mode with the appropriate mask."],"reference":{"label":"Python stat documentation","url":"https://docs.python.org/3/library/stat.html"}}
+{
+  "title": "File permissions",
+  "paragraphs": [
+    "A file system keeps permissions that say whether a user may read, write or execute a file. Each permission can be represented by one bit, so a single integer can hold several independent yes/no properties.",
+    "Python's stat module exposes constants for permission bits. Testing a particular permission amounts to combining the stored mode with the appropriate mask.",
+    "The permission controls in a file manager correspond to individual bits in the stored mode. Changing one permission can leave the others unchanged by applying the corresponding bit mask."
+  ],
+  "reference": {
+    "label": "Python stat documentation",
+    "url": "https://docs.python.org/3/library/stat.html"
+  },
+  "image": "permissions",
+  "caption": "File permissions for the Bash executable in Ubuntu."
+}
 ~~~
 
 ## D. XOR cancellation

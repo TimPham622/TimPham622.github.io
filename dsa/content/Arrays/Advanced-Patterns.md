@@ -185,6 +185,22 @@ Adding the totals above and to the left counts the upper-left overlap twice, so 
 
 Building P needs O(RC) time and storage; each rectangle sum needs constant time. This is the integral-image idea mentioned in the first patterns lesson. [OpenCV's integral image documentation](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) describes this operation.
 
+~~~context
+{
+  "title": "Fast rectangle queries",
+  "paragraphs": [
+    "A photo editor can represent an image as a grid of pixel values. If it repeatedly needs the sum of pixel brightness in different rectangles, adding every pixel each time would repeat much of the same work.",
+    "An integral image stores two-dimensional prefix sums. Four values from the extra grid are enough to obtain the sum of any axis-aligned rectangle, regardless of its size. OpenCV exposes this operation as integral."
+  ],
+  "image": "gimp",
+  "caption": "An image displayed in GIMP.",
+  "reference": {
+    "label": "OpenCV: integral images",
+    "url": "https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html"
+  }
+}
+~~~
+
 ## G. Implementations
 
 The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The C++ string example counts bytes; Python counts Unicode code points.

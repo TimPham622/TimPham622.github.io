@@ -61,6 +61,22 @@ FUNCTION solve(board)
 
 The algorithm never tries an immediately illegal move. It can still take exponential time in the number of empty cells: a crude upper bound is 9^e attempted combinations for e empty cells. Choosing the empty cell with the fewest legal options can reveal contradictions sooner. Our code uses the first empty cell for clarity. The stack has at most e+1 calls.
 
+~~~context
+{
+  "title": "Checking a Sudoku board",
+  "paragraphs": [
+    "A Sudoku application displays fixed clues and editable cells. Every proposed digit must satisfy the constraints of its row, column and three-by-three box.",
+    "A backtracking solver can keep the same grid in memory, try a legal digit and undo that choice when it leads to a contradiction. The interface shows the type of board that the solver operates on."
+  ],
+  "image": "sudoku",
+  "caption": "GNOME Sudoku running on Debian Lenny.",
+  "reference": {
+    "label": "GNOME Sudoku",
+    "url": "https://apps.gnome.org/Sudoku/"
+  }
+}
+~~~
+
 ## C. Best-first search
 
 For pathfinding, we often want to choose the next location based on how promising it looks. BFS uses a queue, DFS a stack and Dijkstra a priority queue ordered by known cost. Best-first search is a broader family in which a priority determines the next state explored.
@@ -110,7 +126,19 @@ RETURN NO_PATH
 Setting h to zero gives Dijkstra. Greedy best-first uses h alone and cannot guarantee a cheapest route. A* can avoid exploring many unpromising vertices, but it has no general guarantee of exploring fewer vertices than Dijkstra. For a finite grid with a consistent heuristic each vertex is expanded at most once; lazy heap storage can be linear in edges. In implicit search spaces the number of possible states can itself be exponential.
 
 ~~~context
-{"title":"Route finding","paragraphs":["A map application can represent roads or paths as weighted connections and use a heuristic based on distance to the destination. A* is particularly useful when the target is known, unlike a single-source search that needs distances to every location.","NetworkX provides an astar_path function that accepts a heuristic for estimating remaining cost."],"reference":{"label":"NetworkX A* documentation","url":"https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html"}}
+{
+  "title": "Route finding",
+  "paragraphs": [
+    "A map application can represent roads or paths as weighted connections and use a heuristic based on distance to the destination. A* is particularly useful when the target is known, unlike a single-source search that needs distances to every location.",
+    "NetworkX provides an astar_path function that accepts a heuristic for estimating remaining cost."
+  ],
+  "reference": {
+    "label": "NetworkX A* documentation",
+    "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html"
+  },
+  "image": "route-planner",
+  "caption": "OpenTripPlanner displaying a route on an OpenStreetMap base map."
+}
 ~~~
 
 ## E. Implementations

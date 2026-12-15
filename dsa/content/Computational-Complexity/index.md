@@ -90,6 +90,22 @@ A related reduction explains why the clique decision problem is hard. Given a fo
 ~~~
 
 
+~~~context
+{
+  "title": "The satisfiability problem",
+  "paragraphs": [
+    "Stephen Cook's 1971 work established a polynomial-time reduction from problems in NP to Boolean satisfiability. Together with Leonid Levin's independent work, this established SAT as an NP-complete problem.",
+    "The result connects the question of finding a satisfying assignment to the wider question of whether every efficiently verifiable decision problem can also be solved efficiently."
+  ],
+  "image": "cook",
+  "caption": "Stephen A. Cook speaking in June 2012.",
+  "reference": {
+    "label": "Cook's original paper: The complexity of theorem-proving procedures",
+    "url": "https://doi.org/10.1145/800157.805047"
+  }
+}
+~~~
+
 ## E. Travelling salesperson problem
 
 The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most B.

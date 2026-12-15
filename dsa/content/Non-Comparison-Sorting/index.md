@@ -33,6 +33,22 @@ RETURN out
 
 Here k is the number of possible integer values, not the number of entries. Reading n keys, filling k counters and producing n output entries takes $\Theta(n+k)$ time and $O(k)$ working storage beyond the output. A range of billions of keys would require billions of counters, even if we have only a few entries. For negative keys subtract the minimum key to obtain indices.
 
+~~~context
+{
+  "title": "Pixel brightness counts",
+  "paragraphs": [
+    "An eight-bit greyscale image has 256 possible brightness values. To find how often each brightness occurs, software can keep 256 counters and use each pixel value as an index. This produces a histogram.",
+    "The counting stage of counting sort works the same way. A histogram retains the frequencies without having to emit a sorted sequence of pixels. OpenCV provides this operation through calcHist."
+  ],
+  "image": "gimp",
+  "caption": "GIMP image editing window, with an open photograph.",
+  "reference": {
+    "label": "OpenCV: histogram calculation",
+    "url": "https://docs.opencv.org/4.x/d8/dbc/tutorial_histogram_calculation.html"
+  }
+}
+~~~
+
 ## B. Radix sort
 
 For nonnegative integers with many digits, sorting by one digit at a time avoids a counter for every possible number. Consider [170,45,75,90,2,802]. Sort stably by the units digit, then tens, then hundreds. Missing leading digits count as zero.

@@ -370,6 +370,32 @@ test('builds the actual guide including foundational analysis and all lesson dia
         assert.match(await readFile(path.join(temp,'DSA-Guide/assets/diagrams',id+'.svg'),'utf8'),/<svg\b/);
       }
     }
+    // Contextual images remain local, unmodified and attributable.
+    const reviewedMedia=JSON.parse(await readFile(new URL('../dsa/media/manifest.json',import.meta.url),'utf8'));
+    const reviewedPlacements=[
+      ['Sorting-Fundamentals','dolphin'],
+      ['Tries','firefox-address'],
+      ['Bit-Manipulation','permissions'],
+      ['Recursion/Call-Stack','lldb'],
+      ['Efficient-Sorting','hoare'],
+      ['Stacks-and-Queues/Monotonic-Structures','wireshark'],
+      ['Non-Comparison-Sorting','gimp'],
+      ['Arrays/Advanced-Patterns','gimp'],
+      ['Backtracking-and-Search','sudoku'],
+      ['Backtracking-and-Search','route-planner'],
+      ['Computational-Complexity','cook']
+    ];
+    for(const [route,id] of reviewedPlacements){
+      const photo=reviewedMedia[id];
+      const article=await readFile(path.join(temp,'DSA-Guide',route,'index.html'),'utf8');
+      assert.ok(article.includes('src="/DSA-Guide/assets/photos/'+photo.filename+'"'),route);
+      assert.ok(article.includes('href="'+photo.source+'"'),route);
+      assert.ok(article.includes('href="'+photo.licenseUrl+'"'),route);
+      assert.ok(article.includes(photo.license),route);
+      assert.ok(article.includes('Original file, unmodified.'),route);
+      verifyPhoto(await readFile(path.join(temp,'DSA-Guide/assets/photos',photo.filename)),photo);
+      assert.match(article,/class="tikz-figure"/,route);
+    }
     assert.match(home,/Algorithms/);
     assert.match(home,/Advanced topics/);
     assert.match(html, /A faster way to build the heap/);

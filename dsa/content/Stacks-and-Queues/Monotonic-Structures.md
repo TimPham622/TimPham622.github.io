@@ -90,6 +90,22 @@ FUNCTION window_max(a,k)
 
 Every index is inserted once and removed at most once, from either end. Time is O(n) and working space is O(k), excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain O(n) entries and take O(n log n) time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
 
+~~~context
+{
+  "title": "Monitoring network traffic",
+  "paragraphs": [
+    "A network analyser records packets as they arrive. Wireshark can display how many packets or bytes occur in successive time intervals. These counts form a sequence of measurements.",
+    "If a monitoring program needs the highest count among the last k intervals, a monotonic deque can maintain that maximum without repeatedly examining every interval. It discards older counts that cannot become the maximum."
+  ],
+  "image": "wireshark",
+  "caption": "Wireshark 3.6, a network packet analyser.",
+  "reference": {
+    "label": "Wireshark user guide: I/O graphs",
+    "url": "https://www.wireshark.org/docs/wsug_html_chunked/ChStatIOGraphs.html"
+  }
+}
+~~~
+
 ## D. Implementations
 
 The functions return indices for the next greater element, and values for window maxima. Invalid window lengths return an empty result.

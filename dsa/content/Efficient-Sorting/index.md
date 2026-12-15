@@ -58,6 +58,22 @@ PROCEDURE quicksort(a,lo,hi)
 
 If every split is roughly even, each level of calls processes about n entries in total and there are about log₂ n levels. This gives $\Theta(n\log n)$ work. If one side repeatedly has n-1 entries, work is n+(n-1)+...+1, or quadratic. Random pivot selection makes the expected work $O(n\log n)$ for any fixed input with distinct keys; grouping equal values also helps repeated keys. Worst-case time remains quadratic. Recursive stack depth is expected logarithmic and worst-case linear. This implementation is unstable.
 
+~~~context
+{
+  "title": "Hoare's sorting algorithms",
+  "paragraphs": [
+    "Tony Hoare developed quicksort and the selection algorithm he called Find. Both start by dividing the input around a chosen value. Quicksort continues on both sides; selection continues only on the side containing the desired rank.",
+    "The two algorithms illustrate how a single partitioning operation can answer different questions. The three-way version in this lesson also groups equal values."
+  ],
+  "image": "hoare",
+  "caption": "Tony Hoare speaking at FLoC, August 2006.",
+  "reference": {
+    "label": "Microsoft Research: Tony Hoare",
+    "url": "https://www.microsoft.com/en-us/research/people/thoare/"
+  }
+}
+~~~
+
 ## C. Quickselect
 
 Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based k, if lt ≤ k < gt, the answer is the pivot. If k is smaller than lt, continue only on the smaller region. Otherwise continue on the larger region.

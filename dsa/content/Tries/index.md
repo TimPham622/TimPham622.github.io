@@ -63,7 +63,19 @@ After following a prefix, traverse the remaining subtree. At each terminal node 
 If a word has L characters, insertion and exact/prefix lookup take expected O(L) time using hash maps with expected constant-time character lookup. A fixed alphabet array can give worst-case O(L) lookup at the cost of extra slots per node. Total nodes are at most one plus the total number of characters inserted. Suggestions also cost time to traverse the matching subtree and construct the returned strings.
 
 ~~~context
-{"title":"Browser address suggestions","paragraphs":["When a user types into an address bar, candidate URLs and names can be selected using prefix matches. A trie makes it possible to reach all stored strings sharing a prefix before choosing which ones to display.","Firefox maintains its own history and suggestion mechanisms; the general prefix operation is also available in libraries such as Apache Commons Collections PatriciaTrie."],"reference":{"label":"Apache Commons PatriciaTrie","url":"https://commons.apache.org/proper/commons-collections/apidocs/org/apache/commons/collections4/trie/PatriciaTrie.html"}}
+{
+  "title": "Browser address suggestions",
+  "paragraphs": [
+    "When you type the beginning of a site name or address, a browser can look for matching pages in its history or bookmarks. A trie is one way to organise strings so that a common beginning leads to a smaller collection of candidates.",
+    "The browser may also match words elsewhere in an address or rank candidates by previous visits. The screenshot shows the interface, not its internal data structure. Apache Commons Collections provides a PatriciaTrie with a prefix-map operation."
+  ],
+  "reference": {
+    "label": "Apache Commons PatriciaTrie",
+    "url": "https://commons.apache.org/proper/commons-collections/apidocs/org/apache/commons/collections4/trie/PatriciaTrie.html"
+  },
+  "image": "firefox-address",
+  "caption": "Firefox browser address bar."
+}
 ~~~
 
 Try [University of San Francisco trie demonstration](https://www.cs.usfca.edu/~galles/visualization/Trie.html).

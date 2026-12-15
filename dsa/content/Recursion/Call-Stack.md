@@ -76,7 +76,20 @@ The number of active calls is not necessarily the total number of calls. A funct
 Python enforces a recursion limit and normally raises RecursionError when it is exceeded. C++ has no portable fixed recursion limit; exhausting stack resources can cause program failure. Avoid deeply recursive linear algorithms when a simple loop can do the same work.
 
 ~~~context
-{"title":"Debugging function calls","paragraphs":["When a program fails, a debugger can show the chain of active function calls that led to the failure. A programmer can select a frame to inspect its local variables and find the call that supplied an unexpected input.","Python Tutor provides a step-by-step visual debugger for Python and C++. Its stack view shows each active invocation separately, making recursive calls and return values easier to follow."],"reference":{"label":"Python Tutor: interactive execution visualiser","url":"https://pythontutor.com/visualize.html"}}
+{
+  "title": "Debugging function calls",
+  "paragraphs": [
+    "When a program fails, a debugger can show the chain of active function calls that led to the failure. A programmer can select a frame to inspect its local variables and find the call that supplied an unexpected input.",
+    "A command-line debugger such as LLDB can display a backtrace: a list of the active frames, starting with the most recent one. That is useful when a recursive function unexpectedly calls itself too many times.",
+    "Python Tutor provides a step-by-step visual debugger for Python and C++. Its stack view shows each active invocation separately, making recursive calls and return values easier to follow."
+  ],
+  "reference": {
+    "label": "Python Tutor: interactive execution visualiser",
+    "url": "https://pythontutor.com/visualize.html"
+  },
+  "image": "lldb",
+  "caption": "LLDB debugger, version 13.0.1."
+}
 ~~~
 
 ## D. Replacing recursion with iteration
