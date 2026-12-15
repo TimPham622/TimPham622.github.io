@@ -39,7 +39,7 @@ When the full sidebar is hidden, its entire layout column disappears; a small fi
 
 The shared academic header appears on every guide page, scrolls normally, and links to the guide contents, GitHub repository and portfolio home. Its navigation toggle shares the saved sidebar state with the left-edge arrow. The sidebar no longer repeats the guide title.
 
-## Contextual commentary and photographs
+## Contextual commentary, photographs and software screenshots
 
 Use a fenced context block with JSON. The title and paragraphs are required, while image, caption and reference are optional (caption is required when image is present). All text is escaped. Example:
 
@@ -47,11 +47,11 @@ Use a fenced context block with JSON. The title and paragraphs are required, whi
 {"title":"A practical connection","image":"dijkstra","caption":"Edsger W. Dijkstra, Dutch computer scientist.","paragraphs":["A min-heap can help select the next vertex in Dijkstra's shortest-path algorithm."],"reference":{"label":"Further reading","url":"https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"}}
 ~~~
 
-Use original, concise captions and explanatory paragraphs. Verify the factual context independently; distinguish illustrative applications from claims about actual systems. Add commentary only where it helps. Photographs float to the right on wide screens, stack on small screens and include visible creator, Commons file and licence links.
+Use original, concise captions and explanatory paragraphs. Prefer familiar computing systems such as browsers, file managers, photo editors, shared printers, home routers and online services. Explain the feature a reader recognises and how the data structure helps implement it. Keep relevant historical photographs of computer scientists. Avoid unrelated analogies and repetitive simplification disclaimers; verify specific software implementation claims against technical documentation or source code. Add commentary only where it helps. Genuine screenshots and photographs float to the right on wide screens, stack on small screens and include visible creator, Commons file and licence links.
 
-Every photo must be a reviewed entry in dsa/media/manifest.json with its original Commons download URL, SHA-1, dimensions, alt text, filename, file page, creator and licence. The builder uses a local source photo if available, otherwise downloads and verifies the original JPEG at build time, caches it in dsa/media and copies it into the generated assets/photos directory. Commit the original JPEG to the source repository when convenient; the deployed gh-pages branch always includes the verified local copy. Browser requests never contact Wikimedia for photographs. The build fails if a required photo cannot be verified. Technical diagrams still require TikZ; no generic Markdown image embeds or raw SVG.
+Every contextual image must be a reviewed entry in dsa/media/manifest.json with its original Commons download URL, SHA-1, dimensions, alt text, filename, file page, creator and licence. The builder uses a local source photo if available, otherwise downloads and verifies the original JPEG or PNG at build time, caches it in dsa/media and copies it into the generated assets/photos directory. For PNG software screenshots, set kind to screenshot in the manifest. The verifier checks the format, PNG dimensions and SHA-1, and the caption labels the credit as Screenshot. Commit original image files to the source repository when convenient; the deployed gh-pages branch always includes the verified local copy. Browser requests never contact Wikimedia for photographs. The build fails if a required photo cannot be verified. Technical diagrams still require TikZ; no generic Markdown image embeds or raw SVG.
 
-Photos retain their individual licences (not the repository's code licence).
+Contextual images retain their individual licences (not the repository's code licence).
 
 ## Shared header (all pages)
 
@@ -114,3 +114,5 @@ The chapter at /DSA-Guide/Node-Based-Data-Structures/ follows Stacks and Queues 
 ## Trees and binary search trees
 
 The chapter at /DSA-Guide/Trees/ follows Hash Tables and precedes Heaps. Five lessons introduce rooted/binary tree structure and height, recursive/iterative DFS and BFS, BST operations, AVL insertion/deletion and four rotation cases, and applications of ordered collections. The two languages implement the same pseudocode. The AVL examples compare against standard sets and check ordering, height and balance after updates. Applications includes five linked Easy worked problems. The static TikZ diagrams are supplemented by links to VisuAlgo and the University of San Francisco external visualisers, not new in-page widgets. The Heaps introduction assumes the earlier tree terminology. Specialised trees and Huffman coding are deferred.
+
+The contextual application audit replaces weak catalogue, postal sorting and airport analogies with browser DNS caches, PostgreSQL indexes, GIMP editing and undo history, CUPS print queues, Linux linked lists, Konqueror file hierarchies and ns-3 network simulations. The Dijkstra portrait remains in the heaps chapter. Technical diagrams still require TikZ; these contextual images are not replacements for those diagrams.

@@ -87,6 +87,22 @@ PROCEDURE undo()
 
 This example permits only appending characters and undoing those additions. A real editor needs to store enough information to reverse different kinds of changes, including deletion and replacement. Redo can use a second stack; a new edit normally clears redo history. The ordering rule stays the same.
 
+~~~context
+{
+  "title": "Undo in image editors",
+  "paragraphs": [
+    "In GIMP, Ctrl+Z reverses the latest image edit. The Undo History keeps earlier edits available; Redo restores an edit that was undone. Edits are undone in reverse order, just as a stack removes the last item added.",
+    "The program keeps information about changes in memory and may remove older undo entries when its memory limit is reached."
+  ],
+  "image": "gimp",
+  "caption": "The GIMP image editor, with a photograph open for editing.",
+  "reference": {
+    "label": "GIMP manual: undoing",
+    "url": "https://docs.gimp.org/3.0/en/gimp-concepts-undo.html"
+  }
+}
+~~~
+
 ### Matching brackets
 
 Consider the expression ([x]). The closing square bracket must match the most recent opening bracket, not the earliest one. Keeping unmatched opening brackets in a stack makes that rule easy to follow.
@@ -164,7 +180,19 @@ FUNCTION next_job()
 ~~~
 
 ~~~context
-{"title":"Waiting jobs","image":"postal-sorting","caption":"Postal clerk Enrique Garza working with mail sorting tubs in Christchurch, New Zealand, August 2007.","paragraphs":["A mailroom can have incoming work waiting for a worker to process it. A simple first-come, first-served queue models one possible way to handle requests without forgetting those that arrived earlier.","Real postal sorting systems also group items by destination and urgency. The photograph provides context for waiting work, not evidence that the postal service uses a single FIFO queue."]}
+{
+  "title": "Print queues",
+  "paragraphs": [
+    "When several people send documents to the same printer, the printing service holds the waiting jobs in a queue. A worker can take the next job while new documents arrive.",
+    "CUPS, the printing system used on many Linux and Unix computers, manages waiting jobs and supports job priorities. Equal-priority jobs can be processed in arrival order; a higher-priority job can move ahead of waiting lower-priority jobs."
+  ],
+  "image": "printer",
+  "caption": "A Lexmark T644 office laser printer, photographed in 2009.",
+  "reference": {
+    "label": "CUPS: printing and job priorities",
+    "url": "https://www.cups.org/doc/options.html"
+  }
+}
 ~~~
 
 ## D. Double-ended queues

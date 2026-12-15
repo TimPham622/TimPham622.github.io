@@ -33,6 +33,18 @@ This is an example of a rooted tree. Every node other than the root has exactly 
 
 A tree of n nodes has n-1 edges: each non-root node accounts for exactly one connection to its parent.
 
+~~~context
+{
+  "title": "File manager trees",
+  "paragraphs": [
+    "When you expand a folder in a file manager, its subfolders appear below it. The program can follow the parent-child relationships to display a directory hierarchy, and can read through the descendants of a folder when searching for files.",
+    "A folder may have more than two subfolders. This is an everyday use of a general rooted tree, before the more restricted binary trees introduced next."
+  ],
+  "image": "directory-tree",
+  "caption": "The Konqueror file manager showing the directory hierarchy of a Unix system."
+}
+~~~
+
 ## B. Binary trees
 
 A binary tree has at most two children per node, called left and right. A node may have neither child, only one child, or both. The left and right positions are distinct even if there is only one child.

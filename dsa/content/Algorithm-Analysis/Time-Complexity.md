@@ -50,7 +50,17 @@ The input size is a quantity that measures the amount of input. Here $n$ is the 
 
 
 ~~~context
-{"title":"Why not just measure seconds?","paragraphs":["Two computers can take different amounts of time to add the same marks. Running the same code twice may also give different timings because other programs are using the processor.","Counting work lets us compare how programs scale independently of those particular conditions. Timing actual programs is still useful when constant factors, memory access and hardware matter. The two methods answer different questions."]}
+{
+  "title": "Measuring database queries",
+  "paragraphs": [
+    "An online shop might ask its database to find every order placed by a particular customer. PostgreSQL estimates the work of different ways to answer a request before choosing how to run it.",
+    "Its EXPLAIN ANALYZE command also measures execution time and counts the rows processed. Estimated work and measured time are different quantities: time depends on the machine, available memory and other activity."
+  ],
+  "reference": {
+    "label": "PostgreSQL: using EXPLAIN",
+    "url": "https://www.postgresql.org/docs/18/using-explain.html"
+  }
+}
 ~~~
 
 This will be important especially when we compare different algorithms even if they are the same time complexity.
@@ -519,7 +529,13 @@ $$
 The order need not describe small inputs. A linear program with a large constant factor can be slower than a quadratic program on a small data set.
 
 ~~~context
-{"title":"A programme that works on a classroom may fail at scale","paragraphs":["The quadratic pair-comparison program may be entirely adequate for a single class. If we use the same approach for a large school system, the work increases much faster than the number of records.","The purpose of comparing growth rates is to recognise when a working program will become impractical as its input increases. We can then investigate a more efficient method rather than simply using a faster computer."]}
+{
+  "title": "Searching large collections",
+  "paragraphs": [
+    "An online service may need to detect duplicate product identifiers. Comparing every pair works for a small product list, but the number of comparisons grows quadratically.",
+    "A program can instead keep identifiers it has already seen in a set. The Hash Tables chapter explains how such lookup can work."
+  ]
+}
 ~~~
 
 This can lead to some changes in expectations regarding algorithm analysis.

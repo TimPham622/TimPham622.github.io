@@ -134,7 +134,17 @@ FUNCTION range_sum(P, l, r)
 Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building P takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If A changes, P may need rebuilding.
 
 ~~~context
-{"title":"Running totals","paragraphs":["Cumulative rainfall and electricity meter readings store totals up to particular times. Subtracting the earlier reading from the later reading gives the amount during that period.","Prefix sums apply the same idea to a fixed collection of values. They are useful when many different intervals need to be queried."]}
+{
+  "title": "Image filters",
+  "paragraphs": [
+    "Photo-editing and computer-vision software often needs the average brightness of a small region of an image. Repeatedly adding the pixels in each region can be expensive.",
+    "OpenCV offers integral images, which extend prefix sums to two dimensions. After computing running totals, the software can obtain the sum of pixels in a rectangle with a fixed number of additions and subtractions, regardless of the rectangle's size."
+  ],
+  "reference": {
+    "label": "OpenCV: integral images",
+    "url": "https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html"
+  }
+}
 ~~~
 
 ## D. Choosing a method

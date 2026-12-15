@@ -14,11 +14,13 @@ const escape = value => String(value).replace(/[&<>"']/g, ch => ({
 function getPhoto(id) {
   if (!Object.hasOwn(manifest, id)) throw new Error('Unknown Commons photograph: ' + id);
   const photo = manifest[id];
-  if (!/^[a-z0-9-]+\.jpg$/.test(photo.filename) ||
+  if (!/^[a-z0-9-]+\.(?:jpg|png)$/.test(photo.filename) ||
       !/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(photo.url) ||
       !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(photo.source) ||
       !/^[a-f0-9]{40}$/.test(photo.sha1) ||
       !photo.creator || !photo.license || !photo.alt ||
+      (photo.kind !== undefined && !['photo','screenshot'].includes(photo.kind)) ||
+      (photo.filename.endsWith('.png') && photo.kind !== 'screenshot') ||
       !/^https:\/\//.test(photo.licenseUrl) ||
       !Number.isInteger(photo.width) || photo.width < 1 || !Number.isInteger(photo.height) || photo.height < 1) {
     throw new Error('Invalid Commons manifest entry: ' + id);
@@ -42,7 +44,7 @@ export function contextMarkup(spec, photos, prefix) {
     const src = prefix + 'assets/photos/' + photo.filename;
     figure = '<figure class="context-thumb"><a href="' + escape(src) + '"><img src="' + escape(src) +
       '" alt="' + escape(photo.alt) + '" width="' + photo.width + '" height="' + photo.height + '" loading="lazy" decoding="async"></a>' +
-      '<figcaption>' + escape(spec.caption) + '<small class="photo-credit">Photo: ' + escape(photo.creator) +
+      '<figcaption>' + escape(spec.caption) + '<small class="photo-credit">' + (photo.kind === 'screenshot' ? 'Screenshot: ' : 'Photo: ') + escape(photo.creator) +
       ' · <a href="' + escape(photo.source) + '">Wikimedia Commons</a> · <a href="' + escape(photo.licenseUrl) + '">' +
       escape(photo.license) + '</a> · Original file, unmodified.</small></figcaption></figure>';
   } else if (spec.caption !== undefined) {
@@ -62,9 +64,14 @@ export function contextMarkup(spec, photos, prefix) {
 }
 
 export function verifyPhoto(bytes, photo) {
-  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8 ||
-      createHash('sha1').update(bytes).digest('hex') !== photo.sha1) {
-    throw new Error('Commons photograph failed JPEG/checksum verification: ' + photo.filename);
+  const png = photo.filename.endsWith('.png');
+  const validFormat = png
+    ? bytes.length >= 24 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) &&
+      bytes.subarray(12,16).toString('ascii') === 'IHDR' &&
+      bytes.readUInt32BE(16) === photo.width && bytes.readUInt32BE(20) === photo.height
+    : photo.filename.endsWith('.jpg') && bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8;
+  if (!validFormat || createHash('sha1').update(bytes).digest('hex') !== photo.sha1) {
+    throw new Error('Commons image failed format/checksum verification: ' + photo.filename);
   }
 }
 

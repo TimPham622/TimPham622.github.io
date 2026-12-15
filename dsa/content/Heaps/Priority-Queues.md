@@ -33,7 +33,17 @@ As in the [ADT introduction](/DSA-Guide/Stacks-and-Queues/#a-abstract-data-types
 If two jobs have the same priority, a heap does not automatically return them in arrival order. We can add an arrival number to the key if FIFO tie-breaking is required.
 
 ~~~context
-{"title":"A simplified task scheduler","paragraphs":["A scheduler makes choices about work waiting to run. If an urgent job arrives while other jobs are waiting, a priority queue can select it without sorting the entire waiting list.","Real operating-system schedulers have other concerns, such as fairness and deadlines. A heap-based scheduler is a useful model of the selection operation, rather than a complete description of an operating system."]}
+{
+  "title": "Print job priorities",
+  "paragraphs": [
+    "A shared office printer may have several documents waiting. CUPS lets each job carry a priority, so a more urgent document can move ahead of other waiting documents.",
+    "This illustrates a priority queue operation: select the job with the highest priority next, while keeping the other jobs available. The job already being printed continues until it finishes."
+  ],
+  "reference": {
+    "label": "CUPS: job priorities",
+    "url": "https://www.cups.org/doc/options.html"
+  }
+}
 ~~~
 
 ## B. Using a binary heap
@@ -220,13 +230,17 @@ The arrival number is unique, so the name never needs to break a tie. The priori
 
 ~~~context
 {
-  "title": "Simulating an airport",
-  "image": "kci-tower",
-  "caption": "Air traffic control tower at Kansas City International Airport, photographed in July 2008.",
+  "title": "Network simulations",
   "paragraphs": [
-    "Suppose we are simulating an airport. Aircraft arrive, gates become available and departures occur at different times. Each of these events can be represented by a timestamp.",
-    "A discrete-event simulator can use a min-heap to select the earliest scheduled event, process it, then insert any new events created by that operation. This is a model of airport operations, not a claim about the software used by the pictured tower."
-  ]
+    "When a phone sends a message over Wi-Fi, data travels in packets. Network engineers use simulation software to study what happens when many devices send packets through the same network. Events such as packet arrivals and transmissions are assigned simulated times.",
+    "The ns-3 network simulator offers a HeapScheduler that keeps future events in a binary heap. It removes the earliest event, advances the simulated clock and processes the event. New events are inserted into the heap as they are scheduled."
+  ],
+  "image": "router",
+  "caption": "The connection ports of a home ADSL modem-router, including four Ethernet ports.",
+  "reference": {
+    "label": "ns-3 manual: events and scheduler types",
+    "url": "https://www2.nsnam.org/docs/release/3.45/manual/html/events.html"
+  }
 }
 ~~~
 

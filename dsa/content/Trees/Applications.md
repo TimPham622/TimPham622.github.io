@@ -11,7 +11,19 @@ The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) introduced sets and maps. A b
 Suppose a library indexes books by a catalogue number. We may want the first number at least 50, or all records numbered between 50 and 80. A hash table does not directly tell us which key comes next. A BST can follow its ordering rule to narrow the search.
 
 ~~~context
-{"title":"Ordered catalogues","image":"copyright-catalogue","caption":"A drawer of copyright index cards at the Library of Congress, Washington, D.C., photographed in 2009.","paragraphs":["Paper catalogues can organise records by a chosen ordering, such as a name or registration number. A reader can start at the relevant part of the catalogue and then examine nearby records in order.","A search tree provides related operations for changing digital collections. Its structure is different from a physical catalogue; the analogy is about finding a starting point and then reading a range of keys."]}
+{
+  "title": "Database range queries",
+  "paragraphs": [
+    "An online shop may need to find all orders placed during a selected week, or all products within a price range. A database index can organise the corresponding keys so that the database can locate the start of a range and read matching entries in order.",
+    "PostgreSQL offers B-tree indexes, which use branching search trees designed to store many keys per node. These indexes support both exact matches and range comparisons. Keeping keys ordered makes a range query possible without scanning every unrelated record."
+  ],
+  "image": "servers",
+  "caption": "Computer servers housed in equipment racks, CSIRO ScienceImage, 2012.",
+  "reference": {
+    "label": "PostgreSQL: index types",
+    "url": "https://www.postgresql.org/docs/18/indexes-types.html"
+  }
+}
 ~~~
 
 For an inclusive range [low, high], do an inorder traversal but skip branches that cannot contain qualifying keys. If a node's key is below low, every key on its left is too small. If it exceeds high, every key on its right is too large.

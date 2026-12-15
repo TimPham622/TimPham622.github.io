@@ -124,7 +124,19 @@ FUNCTION dequeue()
 The doubly linked list also supports removing the tail in constant time, so it can implement a deque. It stores an extra reference per node to make this possible.
 
 ~~~context
-{"title":"Queues in practice","image":"postal-sorting","caption":"Postal sorting tubs and a clerk in Christchurch, New Zealand, August 2007.","paragraphs":["Waiting tasks can be represented as a sequence in software, whether they are documents, messages or jobs. A linked queue lets a program add new work at one end and take older work from the other without shifting every waiting item.","This is a model for managing a collection of waiting work, not a claim that postal sorting uses a particular software representation. The choice between a linked queue and an array-based deque depends on the implementation's costs."]}
+{
+  "title": "Browser cache eviction",
+  "paragraphs": [
+    "A browser cannot keep every cached result forever. Firefox stores recently resolved website addresses and maintains an eviction queue to track records that may be removed when space is needed.",
+    "Firefox's host resolver uses linked queues. Moving a record towards the back when it is reused involves changing connections rather than shifting a whole array of records. This works alongside a hash table that finds cached host records by key."
+  ],
+  "image": "firefox-dns",
+  "caption": "Firefox 89's DNS cache, with entries and expiry times.",
+  "reference": {
+    "label": "Firefox source: host resolver",
+    "url": "https://github.com/mozilla/gecko-dev/blob/master/netwerk/dns/nsHostResolver.cpp"
+  }
+}
 ~~~
 
 ## E. Comparing costs

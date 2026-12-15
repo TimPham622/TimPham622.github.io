@@ -56,7 +56,19 @@ The first row sums to 7, the second to 8. The total is $7+8=15$. All six cells a
 For positive dimensions there are $RC$ entries, so traversal takes $\Theta(RC)$ time and $\Theta(1)$ auxiliary space. For independently allocated rows, the grid requires $O(RC+R)$ entry and row storage, or $O(RC)$ if each row is nonempty. With varying row lengths, count all entries plus the rows visited.
 
 ~~~context
-{"title":"Digital images","image":"kci-tower","caption":"Air traffic control tower at Kansas City International Airport, photographed in July 2008.","paragraphs":["A digital photograph can be viewed as a rectangular grid of pixels. Each pixel has a row and column position and stores colour information, often as several numbers.","This photograph is an example of an image that can be represented in this way. Image-processing programs visit such grids to adjust colours or measure brightness. A decoded grid of pixels differs from the compressed JPEG file on disk."]}
+{
+  "title": "Photo editing",
+  "paragraphs": [
+    "In an image editor, a photograph is a rectangular grid of pixels. Each pixel has a row and column position and stores colour values. To adjust brightness in a selected area, the software reads and changes pixels in that region.",
+    "GIMP uses the GEGL image-processing library. Its buffer operations read and write rectangular areas as arrays of pixel data, allowing filters to work with specific regions."
+  ],
+  "image": "gimp",
+  "caption": "GIMP 2.8.14 displaying a photograph, with image-editing tools and a layer panel.",
+  "reference": {
+    "label": "GEGL: pixel buffer operations",
+    "url": "https://www.gegl.org/abyss_policy.html"
+  }
+}
 ~~~
 
 ## C. Independent rows

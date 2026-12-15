@@ -64,7 +64,17 @@ The **head** identifies the first node. If we also store a **tail**, it identifi
 To read the third node from the head, follow two next connections. We cannot jump to an arbitrary position using an index alone. This is the main trade-off: changing a few connections can be cheap, but finding the right node can be slow.
 
 ~~~context
-{"title":"From sequences to networks","paragraphs":["A route can be represented as a sequence of locations, each connected to the next. Changing one part of the route does not require renumbering every location. This is a useful mental model for linked storage, although an actual road network permits many connections rather than just one next location.","Later, trees and graphs will extend the same idea of storing connections between nodes. A linked list is a simple place to learn how those connections work."]}
+{
+  "title": "Operating system lists",
+  "paragraphs": [
+    "The operating system keeps track of many changing collections of records as applications run and hardware is connected or removed. Linked lists allow records to be connected and disconnected without moving all the other records.",
+    "The Linux kernel provides a doubly linked list API, with links embedded in records. The same record can keep several sets of links if it belongs to several different lists."
+  ],
+  "reference": {
+    "label": "Linux kernel: linked lists",
+    "url": "https://docs.kernel.org/core-api/list.html"
+  }
+}
 ~~~
 
 | Lesson | Purpose |

@@ -81,13 +81,17 @@ Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, re
 
 ~~~context
 {
-  "title": "Why a bucket can hold more than one entry",
-  "image": "postal-sorting",
-  "caption": "Postal clerk Enrique Garza handling mail-related documents in Christchurch, New Zealand, during Operation Deep Freeze, August 2007.",
+  "title": "Database hash indexes",
   "paragraphs": [
-    "Imagine a mailroom with a limited number of sorting tubs. A rule based on a destination assigns each incoming letter to a tub. Different addresses can share a tub, and the original address remains on each envelope so that the letters can be distinguished later.",
-    "Separate chaining works in a similar way: the hash index selects a bucket, but the original key identifies the entry inside it. A bucket containing many entries is slower to search than a short bucket. This is an analogy for grouping, not a claim that the postal service uses the hash function described in this lesson."
-  ]
+    "An online shop can keep customer or product records in a database. When a program searches for a particular value, an index can help locate matching records without reading the entire table.",
+    "PostgreSQL supports hash indexes that group hashed values into buckets stored on disk. When a bucket page fills, additional pages can be linked to it. A lookup follows the relevant bucket and its overflow pages. A longer chain requires more work, which is why the distribution of entries matters."
+  ],
+  "image": "servers",
+  "caption": "Computer servers in equipment racks, photographed by CSIRO in 2012.",
+  "reference": {
+    "label": "PostgreSQL: hash indexes",
+    "url": "https://www.postgresql.org/docs/18/hash-index.html"
+  }
 }
 ~~~
 

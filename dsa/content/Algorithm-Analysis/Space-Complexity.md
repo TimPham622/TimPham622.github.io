@@ -192,7 +192,17 @@ The original array is updated in place. The algorithm takes $\Theta(n)$ time and
 Temporary storage can also be reused. If we create a temporary array, finish using it, discard it, and then create another of the same size, their peak combined requirement is not the sum of both allocations, provided the first is no longer live. Actual runtimes may retain released memory internally; the model counts live storage.
 
 ~~~context
-{"title":"When extra memory is worthwhile","paragraphs":["Suppose a reporting programme repeatedly needs the total of the same unchanged set of marks. Keeping the computed total allows later requests to read it directly instead of adding every mark again.","This is a small example of trading storage for time. The saved result must be updated or discarded when the marks change, otherwise it may become incorrect. More complicated applications use the same idea with many stored results."]}
+{
+  "title": "Browser caching",
+  "paragraphs": [
+    "When you revisit a webpage, the browser may already have saved its images, stylesheets and other resources. Keeping those responses can avoid downloading them again when they are still valid.",
+    "The cache consumes storage in exchange for less network work and faster access. Caching instructions determine when a saved response can be reused or must be checked again."
+  ],
+  "reference": {
+    "label": "MDN: HTTP caching",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+  }
+}
 ~~~
 
 ## E. Function calls and the call stack

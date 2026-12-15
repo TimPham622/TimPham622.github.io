@@ -242,17 +242,31 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(hashPages[1], /A simple API/);
     assert.match(hashPages[1], /<summary class="code-label">Pseudocode/);
     assert.match(hashPages[2], /tombstone/);
-    for (const [article, filename, creator] of [
-      [hashPages[1], 'copyright-card-catalogue.jpg', 'Michael Holley'],
-      [hashPages[2], 'postal-sorting-tubs.jpg', 'Shane A. Cuomo'],
+    for (const [article, filename, creator, credit, licence] of [
+      [hashPages[1], 'firefox-dns-cache.png', 'VulcanSphere', 'Screenshot:', 'MPL 2.0'],
+      [hashPages[2], 'server-racks.jpg', 'CSIRO', 'Photo:', 'CC BY 3.0'],
+      [arrayPages[3], 'gimp-editor.png', 'HeWhoE', 'Screenshot:', 'CC BY-SA 3.0'],
+      [sq, 'laser-printer.jpg', 'Bidgee', 'Photo:', 'CC BY-SA 3.0 AU'],
+      [sq, 'gimp-editor.png', 'HeWhoE', 'Screenshot:', 'CC BY-SA 3.0'],
+      [nodePages[2], 'firefox-dns-cache.png', 'VulcanSphere', 'Screenshot:', 'MPL 2.0'],
+      [treePages[1], 'file-manager-tree.png', 'Che (Czech Wikipedia)', 'Screenshot:', 'GPL-2.0-or-later'],
+      [treePages[5], 'server-racks.jpg', 'CSIRO', 'Photo:', 'CC BY 3.0'],
     ]) {
       assert.ok(article.includes('src="/DSA-Guide/assets/photos/' + filename + '"'));
       assert.ok(article.includes(creator));
+      assert.ok(article.includes(credit));
+      assert.ok(article.includes(licence));
       assert.match(article, /class="context-thumb"/);
-      assert.match(article, /Public domain/);
+      assert.match(article, /Original file, unmodified/);
       const bytes = await readFile(path.join(temp, 'DSA-Guide/assets/photos', filename));
-      assert.equal(bytes[0], 0xff);
-      assert.equal(bytes[1], 0xd8);
+      if (filename.endsWith('.png')) {
+        assert.deepEqual([...bytes.subarray(0,8)], [137,80,78,71,13,10,26,10]);
+      } else {
+        assert.deepEqual([...bytes.subarray(0,2)], [255,216]);
+      }
+    }
+    for (const article of [...hashPages, ...arrayPages, sq, ...nodePages, ...treePages]) {
+      assert.doesNotMatch(article, /copyright-card-catalogue\.jpg|postal-sorting-tubs\.jpg|kansas-city-control-tower\.jpg/);
     }
     assert.match(hashPages[3], /Standard library API at a glance/);
     assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 3);
@@ -268,7 +282,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     assert.match(html, /Step 5/);
     const pq = await readFile(path.join(temp, 'DSA-Guide/Heaps/Priority-Queues/index.html'), 'utf8');
-    assert.match(pq, /Simulating an airport/);
+    assert.match(pq, /Network simulations/);
     assert.match(html, /rel="next" href="\/DSA-Guide\/Heaps\/Priority-Queues\/"/);
     assert.equal((pq.match(/<details class="worked-solution">/g) || []).length, 3);
     assert.match(pq, /Last Stone Weight/);
@@ -282,8 +296,8 @@ test('builds the actual guide including foundational analysis and all lesson dia
 
     assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
     assert.match(html, /A faster way to build the heap/);
-    assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/kansas-city-control-tower.jpg"/);
-    assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/kansas-city-control-tower.jpg'))).length > 0);
+    assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/home-router.jpg"/);
+    assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/home-router.jpg'))).length > 0);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/edsger-dijkstra.jpg'))).length > 0);
     assert.match(html, /Example 3 — Bottom-up construction/);
     assert.match(html, /katex-display/);
@@ -755,4 +769,25 @@ test('tree traversal, BST, AVL and all five solutions execute in C++17 and Pytho
       execFileSync('python3',[pf],{timeout:30000});
     }
   } finally {await rm(temp,{recursive:true,force:true});}
+});
+
+test('context screenshots preserve the verified PNG original and reject incorrect formats', async () => {
+  const manifest = JSON.parse(await readFile(new URL('../dsa/media/manifest.json',import.meta.url),'utf8'));
+  assert.ok(manifest.dijkstra);
+  for (const obsolete of ['kci-tower','postal-sorting','copyright-catalogue']) assert.equal(manifest[obsolete],undefined);
+  const spec = {title:'Browser DNS cache',image:'firefox-dns',caption:'DNS records in Firefox.',paragraphs:['Cached records support key lookup.']};
+  const {html,photos,diagrams}=renderMarkdown('~~~context\n'+JSON.stringify(spec)+'\n~~~');
+  assert.match(html,/Screenshot: Mozilla Foundation and contributors; screenshot by VulcanSphere/);
+  assert.match(html,/width="1673" height="443"/);
+  assert.match(html,/MPL 2\.0/);
+  assert.match(html,/firefox-dns-cache\.png/);
+  assert.ok(photos.has('firefox-dns'));
+  assert.equal(diagrams.size,0);
+  const bytes=Buffer.alloc(24);
+  Buffer.from([137,80,78,71,13,10,26,10]).copy(bytes);
+  bytes.write('IHDR',12,'ascii');
+  bytes.writeUInt32BE(1673,16);
+  bytes.writeUInt32BE(443,20);
+  assert.throws(()=>verifyPhoto(bytes,manifest['firefox-dns']),/verification/);
+  assert.throws(()=>verifyPhoto(Buffer.from([255,216,255,217]),manifest['firefox-dns']),/verification/);
 });
