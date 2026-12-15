@@ -1,0 +1,14 @@
+# Generated output and dependencies
+node_modules/
+build/
+dist/
+coverage/
+package-lock.json
+
+# DSA Markdown has custom fences, TikZ and KaTeX syntax.
+# Its notation is validated by the DSA tests instead.
+dsa/content/
+dsa/media/
+dsa/templates/
+public/_redirects
+public/google*.html

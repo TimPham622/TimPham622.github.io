@@ -1,8 +1,9 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sitemapXml, validSitemapDate } from './sitemap-xml.mjs';
+import { sitemapXml, validSitemapDate } from './shared/sitemap-xml.mjs';
 
+// CLI arguments and source locations.
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const options = new Map();
 for (let index = 0; index < process.argv.length - 2; index += 2) {
@@ -24,6 +25,7 @@ const blogPath = '/blog';
 const homepageUrl = `${siteUrl}/`;
 const blogUrl = `${siteUrl}/blog/`;
 
+// Static blog HTML rendering.
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -127,6 +129,7 @@ function pageHtml(template, { title, description, url, coverUrl, body, article, 
     .replace('</body>', `<script id="blog-data" type="application/json">${embeddedData}</script></body>`);
 }
 
+// Read published CMS content and generate the site files.
 async function readJson(relative) {
   if (source) return JSON.parse(await readFile(path.join(source, relative), 'utf8'));
   const url = new URL(`${cmsBlogUrl}/${relative}`);

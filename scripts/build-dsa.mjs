@@ -1,11 +1,19 @@
 import { readFileSync } from 'node:fs';
-import { readFile, writeFile, readdir, mkdir, rm, cp, copyFile } from 'node:fs/promises';
+import {
+  readFile,
+  writeFile,
+  readdir,
+  mkdir,
+  rm,
+  cp,
+  copyFile,
+} from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import katex from 'katex';
-import { contextMarkup, publishPhotos } from './dsa-context.mjs';
-import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
+import { contextMarkup, publishPhotos } from './dsa/context.mjs';
+import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
 import python from 'highlight.js/lib/languages/python';
@@ -22,6 +30,7 @@ const escape = value => String(value).replace(/[&<>"']/g, ch => ({
 const urlFor = key => prefix + (key ? key + '/' : '');
 const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 
+// Markdown rendering and supported teaching blocks.
 function safeUrl(value) {
   const href = String(value || '').trim();
   if (/[\u0000-\u001f\u007f\\]/.test(href) || href.startsWith('//')) return '';
@@ -166,6 +175,7 @@ export function renderMarkdown(source) {
   return { html: leadHtml + sectionHtml, leadHtml, sectionHtml, headings, diagrams, photos };
 }
 
+// Source discovery and page metadata.
 function parsePage(content, key, sourcePath) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
   if (!match) throw new Error('Missing front matter: ' + sourcePath);
@@ -203,6 +213,7 @@ async function discover(directory, relative = '') {
 const sortPages = (a, b) => a.order - b.order || a.title.localeCompare(b.title);
 const childrenOf = (pages, key) => pages.filter(p => p.key && p.parent === key).sort(sortPages);
 
+// Navigation and page layout.
 function pageLink(page, current) {
   return '<a href="' + urlFor(page.key) + '"' + (page.key === current ? ' aria-current="page"' : '') + '>' + escape(page.title) + '</a>';
 }
@@ -314,7 +325,11 @@ function htmlPage(page, pages) {
     '<footer class="source"><a href="' + source + '">View Markdown source</a></footer></article></main></div></body></html>\n';
 }
 
-export async function buildGuide({ source = path.join(root, 'dsa/content'), site = path.join(root, process.env.BUILD_PATH || 'build') } = {}) {
+// Build orchestration and asset publication.
+export async function buildGuide({
+  source = path.join(root, 'dsa/content'),
+  site = path.join(root, process.env.BUILD_PATH || 'build'),
+} = {}) {
   const pages = await discover(source);
   const keys = new Set();
   for (const page of pages) {

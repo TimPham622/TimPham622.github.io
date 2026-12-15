@@ -1,4 +1,6 @@
-# Adding a DSA guide
+# DSA Guide authoring
+
+For repository-wide conventions, see [CONTRIBUTING.md](../CONTRIBUTING.md) and the [root README](../README.md). The guide builder stays at `scripts/build-dsa.mjs`; its diagram and context helpers live in `scripts/dsa/`. Preserve the custom Markdown fences and math delimiters; Prettier intentionally excludes lesson Markdown. Update this guide and its authoring rules when build or rendering conventions change.
 
 Install a TeX distribution with TikZ and standalone, plus Poppler (pdftocairo), and run npm ci once, then npm run build:dsa. Serve build/ locally, e.g. python3 -m http.server 8000 --directory build, and open http://localhost:8000/DSA-Guide/.
 

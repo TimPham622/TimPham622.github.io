@@ -5,9 +5,14 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
-import { contextMarkup, verifyPhoto } from './dsa-context.mjs';
-import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa-tikz.mjs';
+import {
+  buildGuide,
+  renderMarkdown,
+  guideHeader,
+  assertSharedHeader,
+} from './build-dsa.mjs';
+import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
+import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
 
 test('renders mathematics, headings, numbered callouts, safe HTML and highlighted code', () => {
   const source = [

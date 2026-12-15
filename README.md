@@ -1,6 +1,20 @@
-# My website
+# Personal website and DSA Guide
 
 The homepage is a React and TypeScript portfolio. [Pages CMS](https://github.com/TimPham622/cms) edits its sections, images, and Markdown blog. The homepage fetches `site.json` on load, with a bundled content snapshot if the CMS feed is temporarily unavailable.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | React/TypeScript portfolio, blog UI, styles and tests |
+| `public/` | Public static files and media copied into the site |
+| `dsa/` | Markdown guide, assets, browser scripts and authoring rules |
+| `scripts/` | Stable build entry points, helper modules and Node tests |
+| `.github/workflows/` | Automated DSA checks and publication |
+| `build/` | Generated local output; ignored on main |
+| `gh-pages` branch | Published site, including the portfolio, blog and DSA guide |
+
+See [maintenance standards](CONTRIBUTING.md), [build scripts](scripts/README.md), and [DSA authoring](dsa/README.md). Update these documents whenever the corresponding structure or commands change.
 
 ## Setup
 
@@ -8,9 +22,26 @@ Use Node.js 22 or later. Run `npm ci`, then copy `.env.example` to `.env.local` 
 
 `REACT_APP_CMS_BASE_URL` defaults to `https://timpham622.github.io/cms`. The public Last.fm account and chart settings, TMDB DVD shelf, and other section content are edited in Pages CMS. Browser-side API keys are visible in the built JavaScript; treat them as public client keys and apply provider restrictions where available.
 
+## Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the locked dependencies |
+| `npm start` | Start the React development server |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format supported source files with Prettier |
+| `npm run format:check` | Check source formatting |
+| `npm run typecheck` | Check TypeScript |
+| `npm test -- --watch=false` | Run Node and React tests |
+| `npm run build` | Build the full site |
+| `npm run test:dsa` | Test the guide |
+| `npm run build:dsa` | Generate the guide |
+
+The formatting configuration excludes custom DSA Markdown and generated files. Existing source may still require a full formatter pass. The lint and formatting commands do not run automatically during builds.
+
 ## Blog build and URLs
 
-The blog index is `/my-website/blog/`; each published post has `/my-website/blog/<slug>/`. GitHub Pages serves real `index.html` files for direct visits and refreshes. The CMS build renders Markdown, LaTeX, tables, code, and footnotes into sanitized HTML. This repository's `scripts/sync-blog.mjs` writes the blog pages using the compiled React HTML template, including static article content, title, description, canonical link, and social metadata. React takes over for theme control and tag filtering. The article data and static pages contain only published posts.
+The blog index is `/blog/`; each published post has `/blog/<slug>/`. GitHub Pages serves real `index.html` files for direct visits and refreshes. The CMS build renders Markdown, LaTeX, tables, code, and footnotes into sanitized HTML. This repository's `scripts/sync-blog.mjs` writes the blog pages using the compiled React HTML template, including static article content, title, description, canonical link, and social metadata. React takes over for theme control and tag filtering. The article data and static pages contain only published posts.
 
 The blog uses the same navigation bar as the homepage, with a separate editorial layout. The theme choice is saved in localStorage across pages. Homepage section links from an article return to the corresponding homepage section.
 
@@ -22,7 +53,7 @@ The CMS publishing workflow normally updates just the blog files on the deployed
 
 `scripts/sync-blog.mjs` generates `/sitemap.xml` alongside the static blog pages. It always includes the homepage and blog index, plus each published article with a validated `updated` date (or `date` when no valid update date exists). Drafts have no public article page or sitemap entry. The old hand-edited `public/sitemap.xml` was removed; both `npm run build` and CMS-triggered publication now use this one generator. A normal website build reads the current CMS blog feed before deployment, so it does not retain a stale static sitemap.
 
-The deployed sitemap is [https://timpham622.github.io/my-website/sitemap.xml](https://timpham622.github.io/my-website/sitemap.xml). `public/robots.txt` references it while preserving crawler access. Because this project lives under `/my-website/`, that file is served below the host root and is only a supplementary discovery hint. Submit the full sitemap URL directly in **Google Search Console → Sitemaps → Add a new sitemap → sitemap.xml → Submit**. Google can revisit it as articles change; routine posts do not require resubmission.
+The deployed sitemap is [https://timpham622.github.io/sitemap.xml](https://timpham622.github.io/sitemap.xml). `public/robots.txt` references it while preserving crawler access. The file is served at the host root. Submit the full sitemap URL directly in **Google Search Console → Sitemaps → Add a new sitemap → sitemap.xml → Submit**. Google can revisit it as articles change; routine posts do not require resubmission.
 
 To verify a CMS update, publish a post, wait for **Publish CMS content** to succeed, and check that its URL appears in the live sitemap. Unpublish the post and verify the URL disappears after the next successful workflow. The same workflow commits `blog/` and `sitemap.xml` together to `gh-pages`.
 
@@ -32,15 +63,24 @@ The website's GitHub Pages source is the `gh-pages` branch. With the existing `.
 
 ```bash
 npm ci
-npm run build
 npm test -- --watch=false
 npm run deploy
 ```
 
-The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
+The deploy command runs the build through predeploy. The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
 
 ## DSA Guide
 
 The static Markdown guide lives in `dsa/content/`. Run `npm run build:dsa` to build it independently or `npm run test:dsa` to run its tests. A full website build generates `/DSA-Guide/` before the blog sync. See [the authoring guide](dsa/README.md) for adding a chapter, lesson, mathematical expressions, diagrams and worked examples. The guide has its own sitemap at `/DSA-Guide/sitemap.xml` so the separate CMS blog sitemap can continue to be regenerated independently.
 
 DSA diagrams now require a local TeX distribution (pdflatex, TikZ, standalone) and Poppler (pdftocairo). The DSA workflow installs these automatically and publishes the guide to the existing gh-pages branch without replacing the portfolio or blog. See dsa/README.md for authoring and deployment details.
+
+For DSA-only deployment, use the existing workflow from the repository root (authenticated GitHub CLI):
+
+```bash
+git checkout main
+git pull --ff-only origin main
+gh workflow run dsa-guide.yml --ref main
+```
+
+The workflow updates only the guide. Full deployment requires TeX, Poppler and access to the published CMS feed. Do not commit `build/` to main.

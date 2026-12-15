@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
-import { escapeXml, sitemapXml, validSitemapDate } from './sitemap-xml.mjs';
+import { escapeXml, sitemapXml, validSitemapDate } from './shared/sitemap-xml.mjs';
 
 const parse = (xml) => {
   assert.equal(XMLValidator.validate(xml), true);

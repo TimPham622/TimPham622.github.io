@@ -36,12 +36,45 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build --nojekyll",
     "build:dsa": "node scripts/build-dsa.mjs",
-    "test:dsa": "node --test scripts/build-dsa.test.mjs"
+    "test:dsa": "node --test scripts/build-dsa.test.mjs",
+    "lint": "eslint src scripts dsa/navigation.js dsa/visualisers.js --ext .js,.mjs,.ts,.tsx",
+    "format": "prettier --write \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\"",
+    "format:check": "prettier --check \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\"",
+    "typecheck": "tsc --noEmit"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "scripts/**/*.mjs"
+        ],
+        "env": {
+          "node": true,
+          "es2022": true,
+          "browser": false,
+          "jest": false
+        },
+        "parserOptions": {
+          "ecmaVersion": 2022,
+          "sourceType": "module"
+        }
+      },
+      {
+        "files": [
+          "dsa/*.js"
+        ],
+        "env": {
+          "browser": true,
+          "es2022": true
+        },
+        "parserOptions": {
+          "ecmaVersion": 2022
+        }
+      }
     ]
   },
   "browserslist": {
@@ -59,10 +92,12 @@
   "devDependencies": {
     "@types/react-vertical-timeline-component": "^3.3.6",
     "browser-sync": "^3.0.4",
+    "eslint": "8.57.0",
     "fast-xml-parser": "^5.11.2",
     "gh-pages": "^6.3.0",
     "highlight.js": "11.11.2",
     "marked": "15.0.12",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "prettier": "3.5.3"
   }
 }
