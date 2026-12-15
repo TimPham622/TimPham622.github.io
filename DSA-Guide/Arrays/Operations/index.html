@@ -8,8 +8,8 @@
 4</pre><pre><code>A ← [18, 21, 19, 24, 22]
 n ← LENGTH(A)
 temperature ← A[2]
-A[2] ← 20</code></pre></div></details><p>Reading A[2] gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.</p>
-<section class="callout note"><header>Note — Valid indices</header><div class="inside"><p>An empty array has no valid positions. The last position of a nonempty array is LENGTH(A) - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.</p>
+A[2] ← 20</code></pre></div></details><p>Reading <code>A[2]</code> gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.</p>
+<section class="callout note"><header>Note — Valid indices</header><div class="inside"><p>An empty array has no valid positions. The last position of a nonempty array is <code>LENGTH(A)</code> - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.</p>
 </div></section><h2 id="b-reading-every-value" class="section-heading"><span class="letter">B</span><span>Reading every value</span></h2><p>To add all readings, visit every value. This is called traversal.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -24,7 +24,7 @@ A[2] ← 20</code></pre></div></details><p>Reading A[2] gives 19. The last instr
 2</pre><pre><code>FOR i FROM 0 TO LENGTH(A) - 1
     READ A[i]</code></pre></div></details><p>Each loop visits <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> values. The time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and the extra working space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
 <h2 id="c-searching" class="section-heading"><span class="letter">C</span><span>Searching</span></h2><p>Knowing a value is different from knowing its position. Unless we have more information about the array, we must check entries until we find a match.</p>
-<section class="callout example"><header>Example 1 — Linear search</header><div class="inside"><p>Find 24 in [18, 21, 19, 24, 22].</p>
+<section class="callout example"><header>Example 1 — Linear search</header><div class="inside"><p>Find 24 in <code>[18, 21, 19, 24, 22]</code>.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -37,13 +37,13 @@ A[2] ← 20</code></pre></div></details><p>Reading A[2] gives 19. The last instr
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a23b506aaeea9f8d140b119d.svg" alt="Array: 18, 21, 19, 24, 22. Highlighted indices: 3" loading="lazy"><figcaption>The search stops at index 3.</figcaption></figure><p>Repeated values are allowed. The procedure returns the first match or a separate missing-result marker. An absent target requires checking all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> positions, so worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
 </div></section><h2 id="d-inserting-and-removing" class="section-heading"><span class="letter">D</span><span>Inserting and removing</span></h2><p>Think of writing a ranked results table with no blank rows. If a late result belongs near the top, all the rows below it must move down. Changing a name within an existing row is a very different operation: no other row needs to move. The same distinction explains why array updates by index can be constant time while insertion in the middle may require linear work.</p>
 <p>Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.</p>
-<section class="callout example"><header>Example 2 — Insertion</header><div class="inside"><p>Insert 9 at index 1 in [4, 7, 2].</p>
+<section class="callout example"><header>Example 2 — Insertion</header><div class="inside"><p>Insert 9 at index 1 in <code>[4, 7, 2]</code>.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4e125891b760c39622c7a289.svg" alt="Array: 4, 7, 2. Highlighted indices: 1, 2" loading="lazy"><figcaption>Move 7 and 2 one place right.</figcaption></figure><p>Make room for a new entry, move 2 to index 3, move 7 to index 2, then write 9 at index 1. Moving rightmost values first avoids overwriting them.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/af5c02a333ac5cfe2e6cc5ae.svg" alt="Array: 4, 9, 7, 2. Highlighted indices: 1" loading="lazy"><figcaption>After insertion.</figcaption></figure><p>Removing index 1 reverses the process: move later values left.</p>
 </div></section><p>With length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>, inserting at index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> moves <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">n-i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> existing entries if space is available. Removing index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> moves <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-i-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> entries. Near the beginning this work grows with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>; at the end no existing entries need to shift.</p>
 <p>If order is unimportant, replace a value at a known index with the last value and remove the last position. Hash table buckets use this idea.</p>
 <h2 id="e-length-and-capacity" class="section-heading"><span class="letter">E</span><span>Length and capacity</span></h2><p>A spreadsheet might have room for more observations than it currently contains. The count of meaningful observations and the amount of reserved room are two different numbers. Growing a dynamic array occasionally is like expanding the sheet in blocks rather than requesting one additional row every time. Doubling capacity gives a geometric sequence of allocations; the earlier small copies do not add up to quadratic work over a long sequence of appends.</p>
-<p>A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ vector and Python list provide growing-sequence behaviour.</p>
+<p>A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ <code>vector</code> and Python <code>list</code> provide growing-sequence behaviour.</p>
 <p>Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/12d170f13f19f071bc2cb6f3.svg" alt="Three stored entries and two spare positions" loading="lazy"><figcaption>Three stored entries and two spare positions</figcaption></figure><p>When space runs out, a larger allocation may be needed and existing entries may need moving. One append can cost <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, but suitable capacity growth spreads that expense across many appends. This gives amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.</p>
 <p>C++ vectors of ordinary element types store elements next to each other. In CPython, lists store adjacent references to objects; the objects themselves need not be adjacent. Both support fast indexed access. We do not need to calculate memory addresses or implement allocation ourselves.</p>
@@ -90,57 +90,57 @@ A[2] ← 20</code></pre></div></details><p>Reading A[2] gives 19. The last instr
 <tr>
 <th>Operation</th>
 <th>C++17 vector</th>
-<th>Python list</th>
+<th>Python <code>list</code></th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Create</td>
-<td>std::vector&lt;int&gt; a{4,7,2};</td>
-<td>a = [4,7,2]</td>
+<td><code>std::vector&lt;int&gt; a{4,7,2};</code></td>
+<td><code>a = [4,7,2]</code></td>
 </tr>
 <tr>
 <td>Length</td>
-<td>a.size()</td>
-<td>len(a)</td>
+<td><code>a.size()</code></td>
+<td><code>len(a)</code></td>
 </tr>
 <tr>
 <td>Empty?</td>
-<td>a.empty()</td>
-<td>not a</td>
+<td><code>a.empty()</code></td>
+<td><code>not a</code></td>
 </tr>
 <tr>
 <td>Read / replace</td>
-<td>a[i] / a[i] = x</td>
-<td>a[i] / a[i] = x</td>
+<td><code>a[i] / a[i] = x</code></td>
+<td><code>a[i] / a[i] = x</code></td>
 </tr>
 <tr>
 <td>Append</td>
-<td>a.push_back(x)</td>
-<td>a.append(x)</td>
+<td><code>a.push_back(x)</code></td>
+<td><code>a.append(x)</code></td>
 </tr>
 <tr>
 <td>Insert</td>
-<td>a.insert(a.begin()+i,x)</td>
-<td>a.insert(i,x)</td>
+<td><code>a.insert(a.begin()+i,x)</code></td>
+<td><code>a.insert(i,x)</code></td>
 </tr>
 <tr>
 <td>Remove position</td>
-<td>a.erase(a.begin()+i)</td>
-<td>a.pop(i)</td>
+<td><code>a.erase(a.begin()+i)</code></td>
+<td><code>a.pop(i)</code></td>
 </tr>
 <tr>
 <td>Remove last</td>
-<td>a.pop_back()</td>
-<td>a.pop()</td>
+<td><code>a.pop_back()</code></td>
+<td><code>a.pop()</code></td>
 </tr>
 <tr>
 <td>Copy</td>
-<td>auto b = a;</td>
-<td>b = a.copy()</td>
+<td><code>auto b = a;</code></td>
+<td><code>b = a.copy()</code></td>
 </tr>
 </tbody></table>
-<p>Assume valid indices and a nonempty sequence before removal. Python pop returns the removed value; C++ pop_back does not. C++ at(i) checks bounds, unlike operator []; Python indexed access raises IndexError when out of range.</p>
-<p>Python assignment b = a makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ vector assignment copies its elements according to their type.</p>
+<p>Assume valid indices and a nonempty sequence before removal. Python <code>pop</code> returns the removed value; C++ <code>pop_back</code> does not. C++ <code>at(i)</code> checks bounds, unlike operator []; Python indexed access raises <code>IndexError</code> when out of range.</p>
+<p>Python assignment <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b = a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ <code>vector</code> assignment copies its elements according to their type.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3

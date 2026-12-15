@@ -19,7 +19,7 @@
             p ← p.left
         ELSE
             p ← p.right
-    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array, but the two subtrees are not necessarily equal in size. Search visits at most h+1 nodes for a tree of height h.</p>
+    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array, but the two subtrees are not necessarily equal in size. Search visits at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> nodes for a tree of height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>.</p>
 <section class="callout note"><header>Note — Entire subtrees</header><div class="inside"><p>Comparing each parent only with its immediate children is insufficient. For example, if 4 is the left child of 8 and 9 is the right child of 4, the local comparisons are correct but 9 is in the wrong subtree of 8.</p>
 </div></section><h2 id="b-insertion" class="section-heading"><span class="letter">B</span><span>Insertion</span></h2><p>Search for the new key. If the key is absent, the search ends at a missing child. Connect a new leaf there.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -36,7 +36,7 @@
         p.left ← insert(p.left, x)
     ELSE IF x &gt; p.key
         p.right ← insert(p.right, x)
-    RETURN p</code></pre></div></details><p>The result of each call is the root of that subtree after insertion. Assigning it back to the parent&#39;s child reference is essential: a missing child may now contain a node. Use root ← insert(root, x) for the entire tree.</p>
+    RETURN p</code></pre></div></details><p>The result of each call is the root of that subtree after insertion. Assigning it back to the parent&#39;s child reference is essential: a missing child may now contain a node. Use root ← <code>insert(root, x)</code> for the entire tree.</p>
 <section class="callout example"><header>Example 1 — Insert 5</header><div class="inside"><p>In the pictured tree, 5 is smaller than 8, larger than 4 and smaller than 6. It becomes the left child of 6. All three comparisons constrain where the new node may go.</p>
 </div></section><h2 id="c-deletion" class="section-heading"><span class="letter">C</span><span>Deletion</span></h2><p>Removing a boundary value must leave the lower and upper groups in order. If both groups exist, the smallest value in the upper group is the next possible boundary. Every remaining value on the left is still smaller, and every remaining value on the right is greater. That explains why the inorder successor is a valid replacement rather than an arbitrary descendant.</p>
 <p>Find the node to remove. Its number of children determines what we must reconnect.</p>
@@ -48,8 +48,8 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>None</td>
-<td>NONE</td>
+<td><code>None</code></td>
+<td><code>NONE</code></td>
 </tr>
 <tr>
 <td>One</td>
@@ -102,7 +102,7 @@ FUNCTION erase(p, x)
         s ← minimum(p.right)
         p.key ← s.key
         p.right ← erase(p.right, s.key)
-    RETURN p</code></pre></div></details><p>Always assign root ← erase(root, x). For example, removing a root with one child makes that child the new root. In an owning C++ implementation, release the removed node before returning its replacement. The pseudocode describes the reference changes; Python automatically manages unreachable objects.</p>
+    RETURN p</code></pre></div></details><p>Always assign root ← <code>erase(root, x)</code>. For example, removing a root with one child makes that child the new root. In an owning C++ implementation, release the removed node before returning its replacement. The pseudocode describes the reference changes; Python automatically manages unreachable objects.</p>
 <h2 id="d-efficiency" class="section-heading"><span class="letter">D</span><span>Efficiency</span></h2><p>Search, insertion and deletion follow paths down the tree. Finding a successor during deletion continues down a path within the right subtree, so the total work is still proportional to the height, rather than the number of nodes in every subtree.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/6f2d6a9f063b5e2b9ae1cc17.svg" alt="Sorted insertion creates a chain; median-first insertion can create a shorter tree" loading="lazy"><figcaption>Sorted insertion creates a chain; median-first insertion can create a shorter tree</figcaption></figure><p>Inserting 2, 4, 6, 8 in order creates the chain on the left. Inserting 6, 4, 8, 2 creates the tree on the right. Both store the same keys.</p>
 <table>

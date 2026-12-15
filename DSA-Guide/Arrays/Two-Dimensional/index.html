@@ -8,7 +8,7 @@
      [3,0,5]]
 x ← A[1][2]</code></pre></div></details><p>The first index selects row 1, the second selects column 2. The value is 5. For a rectangular grid of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> rows and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> columns, row indices run from 0 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, and column indices from 0 to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
 <p>Nested lists and nested vectors can also have different row lengths. This is sometimes called a jagged array. We use rectangular grids unless stated otherwise.</p>
-<h2 id="b-visiting-a-grid" class="section-heading"><span class="letter">B</span><span>Visiting a grid</span></h2><p>Imagine shading a rectangle on graph paper one square at a time. With R rows and C columns there are RC squares, because each of the R choices of row can be paired with each of the C choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.</p>
+<h2 id="b-visiting-a-grid" class="section-heading"><span class="letter">B</span><span>Visiting a grid</span></h2><p>Imagine shading a rectangle on graph paper one square at a time. With <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> rows and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> columns there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> squares, because each of the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> choices of row can be paired with each of the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.</p>
 <p>The outer loop selects each row; the inner loop visits its entries.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -33,7 +33,7 @@ x ← A[1][2]</code></pre></div></details><p>The first index selects row 1, the 
     REPEAT R TIMES
         row ← NEW ARRAY OF C ZEROS
         APPEND row TO A
-    RETURN A</code></pre></div></details><p>After construction, changing A[0][1] should not affect A[1][1]. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.</p>
+    RETURN A</code></pre></div></details><p>After construction, changing <code>A[0][1]</code> should not affect <code>A[1][1]</code>. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.</p>
 <h2 id="d-standard-library-api" class="section-heading"><span class="letter">D</span><span>Standard library API</span></h2><table>
 <thead>
 <tr>
@@ -43,29 +43,29 @@ x ← A[1][2]</code></pre></div></details><p>The first index selects row 1, the 
 </tr>
 </thead>
 <tbody><tr>
-<td>R rows of C zeros</td>
-<td>vector&lt;vector&lt;int&gt;&gt; a(R, vector&lt;int&gt;(C,0));</td>
-<td>a = [[0]*C for _ in range(R)]</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> rows of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> zeros</td>
+<td><code>vector&lt;vector&lt;int&gt;&gt; a(R, vector&lt;int&gt;(C,0));</code></td>
+<td><code>a = [[0]*C for _ in range(R)]</code></td>
 </tr>
 <tr>
 <td>Row count</td>
-<td>a.size()</td>
-<td>len(a)</td>
+<td><code>a.size()</code></td>
+<td><code>len(a)</code></td>
 </tr>
 <tr>
 <td>First row length, if nonempty</td>
-<td>a[0].size()</td>
-<td>len(a[0])</td>
+<td><code>a[0].size()</code></td>
+<td><code>len(a[0])</code></td>
 </tr>
 <tr>
 <td>Read or replace</td>
-<td>a[r][c]</td>
-<td>a[r][c]</td>
+<td><code>a[r][c]</code></td>
+<td><code>a[r][c]</code></td>
 </tr>
 <tr>
 <td>Append a row</td>
-<td>a.push_back(row)</td>
-<td>a.append(row)</td>
+<td><code>a.push_back(row)</code></td>
+<td><code>a.append(row)</code></td>
 </tr>
 </tbody></table>
 <p>Appending an existing Python row stores a reference to it; append a copy if an independent row is required. C++ nested vectors store row vectors as elements, but numbers in different rows need not occupy the same contiguous block.</p>

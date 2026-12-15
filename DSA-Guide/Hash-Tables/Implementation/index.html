@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Implementing hash tables | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Hash-Tables/Implementation/"><meta name="description" content="Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/" aria-current="page">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">« Collisions and efficiency</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Hash-Tables/">Hash tables</a> › Implementing hash tables</nav><h1>Implementing hash tables</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-what-our-map-must-do">A. What our map must do</a><ol><li><a href="#checking-behaviour-before-writing-code">Checking behaviour before writing code</a></li></ol></li><li><a href="#b-standard-library-api-at-a-glance">B. Standard library API at a glance</a></li><li><a href="#c-c-implementations">C. C++ implementations</a><ol><li><a href="#separate-chaining">Separate chaining</a></li><li><a href="#linear-probing">Linear probing</a></li><li><a href="#using-the-standard-library">Using the standard library</a></li></ol></li><li><a href="#d-python-implementations">D. Python implementations</a><ol><li><a href="#separate-chaining-2">Separate chaining</a></li><li><a href="#linear-probing-2">Linear probing</a></li><li><a href="#using-the-standard-library-2">Using the standard library</a></li></ol></li></ol></nav></details><h2 id="a-what-our-map-must-do" class="section-heading"><span class="letter">A</span><span>What our map must do</span></h2><p>Think of the two implementations as different filing systems for the same student register. In chaining, every labelled drawer can contain several folders. In probing, a full drawer means we follow a fixed rule to inspect other drawers. In both cases we must still compare the full ID before returning a record. A matching drawer number is only a clue, never proof that we found the right student.</p>
-<p>Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.</p>
+<p>Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and <code>None</code> in Python (<code>None</code> is not a permitted stored value in the teaching map). Zero and negative values are valid.</p>
 <p>An optional result is a result that may contain an integer or may say &quot;no value&quot;. This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.</p>
 <p>The collision lesson derived all operations in pseudocode. The implementations below preserve the same decisions, including checking for an existing key before inserting, treating deletion correctly and recalculating indices when capacity changes.</p>
 <p>We use the simple modulo hash from the earlier lesson. It is easy to calculate by hand, but certain input patterns can make many keys land in the same bucket. It is a teaching function, not a guarantee of fast lookup for every input. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.</p>
@@ -32,100 +32,100 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 <thead>
 <tr>
 <th>Map operation</th>
-<th>C++ unordered_map</th>
-<th>Python dict</th>
+<th>C++ <code>unordered_map</code></th>
+<th>Python <code>dict</code></th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Create</td>
-<td>unordered_map&lt;K,V&gt; m;</td>
-<td>m = {}</td>
+<td><code>unordered_map&lt;K,V&gt; m;</code></td>
+<td><code>m = {}</code></td>
 </tr>
 <tr>
 <td>Insert or update</td>
-<td>m[k] = v;</td>
-<td>m[k] = v</td>
+<td><code>m[k] = v;</code></td>
+<td><code>m[k] = v</code></td>
 </tr>
 <tr>
 <td>Test membership</td>
-<td>m.find(k) != m.end()</td>
-<td>k in m</td>
+<td><code>m.find(k) != m.end()</code></td>
+<td><code>k in m</code></td>
 </tr>
 <tr>
 <td>Read known key</td>
-<td>m.at(k)</td>
-<td>m[k]</td>
+<td><code>m.at(k)</code></td>
+<td><code>m[k]</code></td>
 </tr>
 <tr>
 <td>Read with default</td>
 <td>find, then choose default</td>
-<td>m.get(k, default)</td>
+<td><code>m.get(k, default)</code></td>
 </tr>
 <tr>
 <td>Remove if present</td>
-<td>m.erase(k)</td>
-<td>m.pop(k, default)</td>
+<td><code>m.erase(k)</code></td>
+<td><code>m.pop(k, default)</code></td>
 </tr>
 <tr>
 <td>Size</td>
-<td>m.size()</td>
-<td>len(m)</td>
+<td><code>m.size()</code></td>
+<td><code>len(m)</code></td>
 </tr>
 <tr>
 <td>Visit pairs</td>
-<td>for (const auto&amp; [k,v] : m)</td>
-<td>for k,v in m.items():</td>
+<td><code>for (const auto&amp; [k,v] : m)</code></td>
+<td><code>for k,v in m.items():</code></td>
 </tr>
 </tbody></table>
 <table>
 <thead>
 <tr>
 <th>Set operation</th>
-<th>C++ unordered_set</th>
-<th>Python set</th>
+<th>C++ <code>unordered_set</code></th>
+<th>Python <code>set</code></th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Create</td>
-<td>unordered_set&lt;K&gt; s;</td>
-<td>s = set()</td>
+<td><code>unordered_set&lt;K&gt; s;</code></td>
+<td><code>s = set()</code></td>
 </tr>
 <tr>
 <td>Add</td>
-<td>s.insert(k)</td>
-<td>s.add(k)</td>
+<td><code>s.insert(k)</code></td>
+<td><code>s.add(k)</code></td>
 </tr>
 <tr>
 <td>Membership</td>
-<td>s.count(k) != 0</td>
-<td>k in s</td>
+<td><code>s.count(k) != 0</code></td>
+<td><code>k in s</code></td>
 </tr>
 <tr>
 <td>Remove if present</td>
-<td>s.erase(k)</td>
-<td>s.discard(k)</td>
+<td><code>s.erase(k)</code></td>
+<td><code>s.discard(k)</code></td>
 </tr>
 <tr>
 <td>Size</td>
-<td>s.size()</td>
-<td>len(s)</td>
+<td><code>s.size()</code></td>
+<td><code>len(s)</code></td>
 </tr>
 <tr>
 <td>Visit keys</td>
-<td>for (const auto&amp; k : s)</td>
-<td>for k in s:</td>
+<td><code>for (const auto&amp; k : s)</code></td>
+<td><code>for k in s:</code></td>
 </tr>
 </tbody></table>
-<section class="callout note"><header>Note — Missing keys and ordering</header><div class="inside"><p>C++ unordered_map&#39;s square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises KeyError; get permits a default. A default may also be a stored value, so use membership when that distinction matters.</p>
-<p>C++ unordered_map and unordered_set have no guaranteed sorted or insertion iteration order. Python dict preserves insertion order, while set does not promise an iteration order. None of these hash containers automatically sorts keys.</p>
+<section class="callout note"><header>Note — Missing keys and ordering</header><div class="inside"><p>C++ <code>unordered_map</code>&#39;s square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises <code>KeyError</code>; get permits a default. A default may also be a stored value, so use membership when that distinction matters.</p>
+<p>C++ <code>unordered_map</code> and <code>unordered_set</code> have no guaranteed sorted or insertion iteration order. Python <code>dict</code> preserves insertion order, while set does not promise an iteration order. <code>None</code> of these hash containers automatically sorts keys.</p>
 </div></section><p>Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys.</p>
-<p>C++ std::map is a different, ordered associative container. Do not confuse it with std::unordered_map. In this chapter we discuss the hash-table-backed types.</p>
-<p>For example, a C++ map may list numeric keys in increasing order. An unordered_map does not promise that order. A Python dict remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.</p>
+<p>C++ <code>std::map</code> is a different, ordered associative container. Do not confuse it with <code>std::unordered_map</code>. In this chapter we discuss the hash-table-backed types.</p>
+<p>For example, a C++ <code>map</code> may list numeric keys in increasing order. An <code>unordered_map</code> does not promise that order. A Python <code>dict</code> remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.</p>
 <p>Reference: <a href="https://en.cppreference.com/w/cpp/container/unordered_map">C++ unordered_map</a>, <a href="https://en.cppreference.com/w/cpp/container/unordered_set">C++ unordered_set</a>, <a href="https://docs.python.org/3/library/stdtypes.html">Python dictionary and set documentation</a>.</p>
 <p>Before reading the code, connect the fields in both classes to the earlier diagrams. The chaining map stores a list of buckets and a count of keys. The probing map stores an array of slots, a count of live entries and a count of used positions. Both calculate the home index from the key and current capacity; both calculate it again after a rebuild. The methods named get and remove use the same search rules as put.</p>
 <p>The C++ and Python sections are independent implementations of the same design. You can read just the one that matches your preferred language.</p>
 <h2 id="c-c-implementations" class="section-heading"><span class="letter">C</span><span>C++ implementations</span></h2><h3 id="separate-chaining">Separate chaining</h3><p>Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.</p>
-<p>A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable n counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.</p>
+<p>A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -253,7 +253,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
 };</code></pre></div></details><h3 id="linear-probing">Linear probing</h3><p>A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.</p>
-<p>A boolean is a value that is either true or false. The first part of locate&#39;s result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper insert_at updates the two counters: reusing a deleted slot increases n but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.</p>
+<p>A boolean is a value that is either true or false. The first part of locate&#39;s result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper <code>insert_at</code> updates the two counters: reusing a deleted slot increases <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3

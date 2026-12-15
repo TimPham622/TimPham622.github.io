@@ -56,7 +56,7 @@
 </tr>
 <tr>
 <td>GET(key)</td>
-<td>Retrieve the associated value, or NOT_FOUND</td>
+<td>Retrieve the associated value, or <code>NOT_FOUND</code></td>
 </tr>
 <tr>
 <td>CONTAINS(key)</td>
@@ -107,7 +107,7 @@
 <td>Visit the keys</td>
 </tr>
 </tbody></table>
-<p>We use NOT_FOUND as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.</p>
+<p>We use <code>NOT_FOUND</code> as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.</p>
 <section class="callout example"><header>Example 1 — Locker map</header><div class="inside"><p>Start with an empty map. Execute these operations in order.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -192,7 +192,7 @@ lockers.REMOVE(19)</code></pre></div></details><p><strong>Solution</strong></p>
     h ← 0
     FOR EACH character c IN word
         h ← (31 × h + CODE(c)) MOD m
-    RETURN h</code></pre></div></details><p>For a teaching example, use ASCII character codes A = 65, C = 67 and T = 84 with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.</p>
+    RETURN h</code></pre></div></details><p>For a teaching example, use ASCII character codes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">A = 65</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">65</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>67</mn></mrow><annotation encoding="application/x-tex">C = 67</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">67</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>84</mn></mrow><annotation encoding="application/x-tex">T = 84</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">84</span></span></span></span> with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.</p>
 <section class="callout example"><header>Example 3 — Hashing CAT and ACT</header><div class="inside"><p>Using the recurrence above, calculate the indices of CAT and ACT.</p>
 <p><strong>Solution</strong></p>
 <table>
@@ -240,6 +240,6 @@ lockers.REMOVE(19)</code></pre></div></details><p><strong>Solution</strong></p>
     entry ← find_matching_entry(i, key)
     IF entry exists
         RETURN entry.value
-    RETURN NOT_FOUND</code></pre></div></details><p>We have not yet defined how find_matching_entry works. That is the problem solved by the collision strategies in the <a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">next lesson</a>.</p>
+    RETURN NOT_FOUND</code></pre></div></details><p>We have not yet defined how <code>find_matching_entry</code> works. That is the problem solved by the collision strategies in the <a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">next lesson</a>.</p>
 <p>Maps and sets can also store neighbours of named objects. See <a href="/DSA-Guide/Representing-Connections/#d-adjacency-lists">Adjacency lists</a> for a later application.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Hash-Tables/">« Hash tables</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Hash-Tables/Understanding-Hash-Tables.md">View Markdown source</a></footer></article></main></div></body></html>
