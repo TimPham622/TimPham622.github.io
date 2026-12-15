@@ -6,7 +6,9 @@ description: Derive total and auxiliary memory requirements, including temporary
 
 ## A. Counting stored values
 
-Return to the problem of adding a class's marks. The marks are already in an array of length $n$. The program needs the array and a variable for the running total.
+The easiest way to understand space complexity is to distinguish how many times we use memory from how much memory we need at any one time.
+
+Suppose we want to add all the marks in a class:
 
 ~~~pseudocode
 total ← 0
@@ -14,10 +16,7 @@ FOR EACH mark IN marks
     total ← total + mark
 END FOR
 ~~~
-
-The loop runs $n$ times, but it does not create $n$ separate totals. The old value of total is replaced each time. The current mark and loop state also require only a fixed amount of storage in our model.
-
-Think of total as one small box. When we add the first mark, the box contains 7. After the next mark it contains 11. The number 7 is no longer needed, so it does not occupy another box. Eventually the same box contains 26. Counting every value that ever appeared in that box would incorrectly measure work rather than memory.
+Think of `total` as a single box that stores a number. Every time we add a mark, we replace the number inside the box rather than create another box. Whether there are 10 students or 10,000 students, we still only need one variable to store the running total.
 
 ~~~tikz Four input values and a separate running total occupy a fixed number of extra storage cells.
 \begin{tikzpicture}
