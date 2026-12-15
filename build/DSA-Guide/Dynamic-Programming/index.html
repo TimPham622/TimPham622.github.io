@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dynamic programming | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Dynamic-Programming/"><meta name="description" content="Dynamic programming"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/" aria-current="page">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">« Connectivity and spanning-tree worked problems</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Dynamic programming</nav><h1>Dynamic programming</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>Recursion lets us describe an answer using smaller answers. But what if several branches of the computation ask the same question? Instead of solving it repeatedly, we can save the answer and use it again. Dynamic programming (DP) organises a computation around these reusable smaller results.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-the-problem-with-repeated-recursion">A. The problem with repeated recursion</a></li><li><a href="#b-top-down-dynamic-programming">B. Top-down dynamic programming</a></li><li><a href="#c-bottom-up-dynamic-programming">C. Bottom-up dynamic programming</a></li><li><a href="#d-designing-states-and-transitions">D. Designing states and transitions</a></li><li><a href="#e-the-0-1-knapsack-problem">E. The 0/1 knapsack problem</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-the-problem-with-repeated-recursion" class="section-heading"><span class="letter">A</span><span>The problem with repeated recursion</span></h2><p>General Mathematics uses a recurrence relation for a loan balance. Given the balance at month zero, calculate month one, then month two, and so on. We would normally keep a table of balances rather than recalculate month zero through month eleven every time we want another result.</p>
+<p>A recurrence with several possible predecessor states creates a stronger reason to keep results. Suppose each new question needs the answers to the previous two questions. Expanding every request into earlier requests may ask for the same answer in several places. But a state is a question, not a particular function invocation. If its inputs have not changed, its answer does not change. Keeping one answer per state is the first idea behind dynamic programming.</p>
+<p>Imagine a staircase of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> steps. We can move one or two steps at a time. Let <code>ways(n)</code> count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> steps. If it uses two, the rest has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> steps. These are disjoint choices, so add the counts.</p>
+<p>There is exactly one way to finish a staircase of zero remaining steps: make no further moves. For one remaining step there is one way.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4</pre><pre><code>FUNCTION ways(n)
+    IF n = 0 OR n = 1
+        RETURN 1
+    RETURN ways(n-1)+ways(n-2)</code></pre></div></details><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/f6eaa2715724682053b02864.svg" alt="Call tree for ways(4), with repeated ways(2) states highlighted" loading="lazy"><figcaption>Call tree for ways(4), with repeated ways(2) states highlighted</figcaption></figure><p>The two <code>ways(2)</code> calls have identical inputs and identical answers. The direct recursion performs the same work twice. For larger <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> the number of repeated calls grows rapidly. The time is exponential (bounded above by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mn>2</mn><mi>n</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(2^n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>); the peak depth is linear. Recursion itself is not the problem. Binary search has just one smaller call, and merge sort splits into disjoint halves. It is repeated subproblems that we want to eliminate.</p>
+<h2 id="b-top-down-dynamic-programming" class="section-heading"><span class="letter">B</span><span>Top-down dynamic programming</span></h2><p>Imagine a student filling in an incomplete recurrence table only when a later calculation requests an earlier cell. Once a cell is filled, it can be read by any later calculation. Top-down memoisation works in that order: start with the requested answer, discover its dependencies, and save each result when it returns. The table is not a list of function calls; it is a collection indexed by the information that determines the answer.</p>
+<p>A <strong>state</strong> is the information needed to describe a subproblem. For the staircase the state is just the number of remaining steps. If two calls have the same state, they must have the same answer. Save results in an array indexed by state.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre><code>memo ← n+1 unknown entries
+FUNCTION ways(n)
+    IF n ≤ 1
+        RETURN 1
+    IF memo[n] is known
+        RETURN memo[n]
+    memo[n] ← ways(n-1)+ways(n-2)
+    RETURN memo[n]</code></pre></div></details><p>This is memoisation, first introduced in <a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursion</a>. It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> states, so time and memory are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>. The stack still has linear depth.</p>
+<h2 id="c-bottom-up-dynamic-programming" class="section-heading"><span class="letter">C</span><span>Bottom-up dynamic programming</span></h2><p>A spreadsheet that calculates monthly account balances uses the opposite order. Fill the initial row, then fill rows in increasing month order. When a formula needs an earlier row, the answer already exists. In dynamic programming we can do the same whenever there is an order in which every required smaller state comes first.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/414f4bb1f9f82670666935aa.svg" alt="A table of recurrence states filled forwards; each new state reads earlier ones" loading="lazy"><figcaption>A table of recurrence states filled forwards; each new state reads earlier ones</figcaption></figure><p>We can also fill the answers in an order that guarantees the smaller states are ready first. This is called tabulation or bottom-up DP.</p>
+<table>
+<thead>
+<tr>
+<th>Remaining steps <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></th>
+<th align="right">0</th>
+<th align="right">1</th>
+<th align="right">2</th>
+<th align="right">3</th>
+<th align="right">4</th>
+<th align="right">5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ways[i]</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">5</td>
+<td align="right">8</td>
+</tr>
+</tbody></table>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre><code>dp[0] ← 1
+IF n ≥ 1
+    dp[1] ← 1
+FOR i FROM 2 TO n
+    dp[i] ← dp[i-1]+dp[i-2]
+RETURN dp[n]</code></pre></div></details><p>There are no suspended calls. Every table entry refers only to earlier entries. If we need only the final count, retain the last two numbers instead of the entire table: the next answer never reads older values. This gives constant working storage under fixed-size arithmetic.</p>
+<h2 id="d-designing-states-and-transitions" class="section-heading"><span class="letter">D</span><span>Designing states and transitions</span></h2><p>In financial mathematics the current balance is sufficient to calculate the next balance if the interest rate and payment are fixed. We do not need the entire history of deposits to determine the next state. That is a good model for choosing a dynamic programming state: keep every part of the past that can affect future choices, but discard details that cannot affect the answer.</p>
+<p>If two partial solutions have the same remaining capacity and the same set of items still available, their future options are identical. We can keep the best result for that state instead of preserving every different history that reached it. Choosing a state that forgets an important constraint, however, would merge questions with different answers.</p>
+<p>Before choosing loops or recursion, write a sentence describing exactly what one table entry means. Then identify the possible last or first decisions and express the answer using smaller states. A transition is the rule that combines those earlier answers.</p>
+<p>For minimum coin change, <code>dp[x]</code> is the minimum number of coins needed to make amount <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>. To make <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> using a final coin of value <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>, the remaining amount is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x-c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>. Try each valid coin and choose the smallest answer plus one. <code>dp[0]=0</code>; impossible states have infinity. All coins must be positive so the remaining amount is smaller.</p>
+<p>For coins 1,3,4 and target 6, greedy chooses 4,1,1. DP finds 3,3. The table records the best result for each amount rather than committing to the largest coin.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>dp ← W+1 entries of INFINITY
+dp[0] ← 0
+FOR x FROM 1 TO W
+    FOR EACH c IN coins
+        IF c ≤ x
+            dp[x] ← MIN(dp[x],dp[x-c]+1)
+RETURN dp[W]</code></pre></div></details><p>If there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> coin denominations, time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>W</mi><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(Wc)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(W)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mclose">)</span></span></span></span>. This is polynomial in the numerical amount, not necessarily its number of binary digits.</p>
+<h2 id="e-the-0-1-knapsack-problem" class="section-heading"><span class="letter">E</span><span>The 0/1 knapsack problem</span></h2><p>A General Mathematics linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.</p>
+<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(i,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span> be the best benefit from the first <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> purchases with budget <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>. Compare two cases. If we do not purchase item <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>, the budget is unchanged and the best result is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(i-1,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span>. If we do purchase it, subtract its cost <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> from the budget and add its benefit <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to the best result obtainable with the remaining budget. The two choices exhaust the possibilities, so the larger result must be the best one. This is how the transition formula arises from the constraints, rather than appearing as a rule to memorise.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/099289388c0eac1b0d904f32.svg" alt="The two cases for one knapsack state lead to smaller item sets" loading="lazy"><figcaption>The two cases for one knapsack state lead to smaller item sets</figcaption></figure><p>Recall <a href="/DSA-Guide/Greedy-Algorithms/">fractional knapsack</a>. When items cannot be split, greedy value-per-weight is not guaranteed to work.</p>
+<p>Let <code>dp[i][c]</code> mean the best value obtainable using only the first <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> items and capacity at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>. We have two possibilities for item <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>: leave it out (keep <code>dp[i-1][c]</code>), or take it if its weight <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> fits (add its value <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> to <code>dp[i-1][c-w]</code>). Both choices look at the previous row, so the same item cannot be used again.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>dp[0][c] ← 0 for every c
+FOR i FROM 1 TO n
+    FOR c FROM 0 TO W
+        dp[i][c] ← dp[i-1][c]
+        IF weight[i] ≤ c
+            dp[i][c] ← MAX(dp[i][c],value[i]+dp[i-1][c-weight[i]])
+RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3), (3,4), (4,5) and capacity 5:</p>
+<table>
+<thead>
+<tr>
+<th>Items available</th>
+<th align="right">0</th>
+<th align="right">1</th>
+<th align="right">2</th>
+<th align="right">3</th>
+<th align="right">4</th>
+<th align="right">5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>None</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>First</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>First two</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>All three</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">7</td>
+</tr>
+</tbody></table>
+<p>At capacity 5 in the second row, taking the second item leaves capacity 2 for the first, giving <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4+3=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>. The third item leaves capacity 1, giving only 5. Leaving it out preserves 7. The optimal value is 7.</p>
+<p>The table contains (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>)(<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>) entries, each doing constant work. Time and space are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>W</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(nW)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">nW</span><span class="mclose">)</span></span></span></span> for positive <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>,<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span>. This is called pseudo-polynomial: a large capacity can make the table enormous even if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span> takes only a few digits to write.</p>
+<p>We can reuse one row of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> entries, processing capacities from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span> down to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span>. At that moment <code>dp[c-w]</code> still belongs to the previous item set. If we process upwards, <code>dp[c-w]</code> may already include the current item and we can accidentally take it twice. For reconstruction of chosen items keep the full table and trace decisions backwards. The compact implementation returns the value only.</p>
+<aside class="context-box" aria-label="Text comparison"><p class="context-title">Text comparison</p><p>Text editors and version-control tools often compare two versions of a document to identify changed lines. One classic approach computes a longest common subsequence, preserving the order of matching lines even when other lines have been inserted or removed.</p><p>Python&#39;s difflib provides sequence-comparison tools; its SequenceMatcher uses a different matching strategy. DP is useful when we specifically need an optimal longest common subsequence.</p><p class="context-reference"><a href="https://docs.python.org/3/library/difflib.html">Python difflib documentation</a></p></aside><p>Try <a href="https://visualgo.net/en/recursion">VisuAlgo recursion and memoisation</a> or <a href="https://www.cs.usfca.edu/~galles/visualization/DPChange.html">University of San Francisco dynamic programming</a>.</p>
+<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>The staircase functions use small nonnegative <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> (up to 91 for signed 64-bit counts). Coin denominations and weights are positive integers, values nonnegative, capacities nonnegative. Coin change returns -1 when impossible.</p>
+<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">top_down</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">m</span><span class="hljs-params">(n<span class="hljs-number">+1</span>,<span class="hljs-number">-1</span>)</span></span>;
+    function&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>(<span class="hljs-type">int</span>)&gt; f=[&amp;](<span class="hljs-type">int</span> k)-&gt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>{
+        <span class="hljs-keyword">if</span>(k&lt;=<span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span>(m[k]&lt;<span class="hljs-number">0</span>)m[k]=<span class="hljs-built_in">f</span>(k<span class="hljs-number">-1</span>)+<span class="hljs-built_in">f</span>(k<span class="hljs-number">-2</span>);
+        <span class="hljs-keyword">return</span> m[k];
+    };
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">f</span>(n);
+}
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">bottom_up</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> a=<span class="hljs-number">1</span>,b=<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=n;++i){<span class="hljs-type">long</span> <span class="hljs-type">long</span> c=a+b;a=b;b=c;}
+    <span class="hljs-keyword">return</span> b;
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">coins</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> amount)</span></span>{
+    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(amount<span class="hljs-number">+1</span>,amount<span class="hljs-number">+1</span>);d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x=<span class="hljs-number">1</span>;x&lt;=amount;++x)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c:a)<span class="hljs-keyword">if</span>(c&lt;=x)d[x]=<span class="hljs-built_in">min</span>(d[x],d[x-c]<span class="hljs-number">+1</span>);
+    <span class="hljs-keyword">return</span> d[amount]&gt;amount?<span class="hljs-number">-1</span>:d[amount];
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack_table</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; w,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; v,<span class="hljs-type">int</span> W)</span></span>{
+    <span class="hljs-type">int</span> n=w.<span class="hljs-built_in">size</span>();vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">d</span>(n<span class="hljs-number">+1</span>,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(W<span class="hljs-number">+1</span>));
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;++i)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;=W;++c){
+        d[i][c]=d[i<span class="hljs-number">-1</span>][c];
+        <span class="hljs-keyword">if</span>(w[i<span class="hljs-number">-1</span>]&lt;=c)d[i][c]=<span class="hljs-built_in">max</span>(d[i][c],v[i<span class="hljs-number">-1</span>]+d[i<span class="hljs-number">-1</span>][c-w[i<span class="hljs-number">-1</span>]]);
+    }
+    <span class="hljs-keyword">return</span> d[n][W];
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; w,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; v,<span class="hljs-type">int</span> W)</span></span>{
+    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(W<span class="hljs-number">+1</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-built_in">int</span>(w.<span class="hljs-built_in">size</span>());++i)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=W;c&gt;=w[i];--c)d[c]=<span class="hljs-built_in">max</span>(d[c],v[i]+d[c-w[i]]);
+    <span class="hljs-keyword">return</span> d[W];
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> n=<span class="hljs-number">0</span>;n&lt;=<span class="hljs-number">30</span>;++n)<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">top_down</span>(n)==<span class="hljs-built_in">bottom_up</span>(n));
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">bottom_up</span>(<span class="hljs-number">5</span>)==<span class="hljs-number">8</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">coins</span>({<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>},<span class="hljs-number">6</span>)==<span class="hljs-number">2</span> &amp;&amp; <span class="hljs-built_in">coins</span>({<span class="hljs-number">2</span>},<span class="hljs-number">3</span>)==<span class="hljs-number">-1</span> &amp;&amp; <span class="hljs-built_in">coins</span>({},<span class="hljs-number">0</span>)==<span class="hljs-number">0</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">knapsack</span>({<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>},<span class="hljs-number">5</span>)==<span class="hljs-number">7</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">knapsack_table</span>({<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>},<span class="hljs-number">5</span>)==<span class="hljs-number">7</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">knapsack</span>({<span class="hljs-number">10</span>,<span class="hljs-number">20</span>,<span class="hljs-number">30</span>},{<span class="hljs-number">60</span>,<span class="hljs-number">100</span>,<span class="hljs-number">120</span>},<span class="hljs-number">50</span>)==<span class="hljs-number">220</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">knapsack</span>({<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>},<span class="hljs-number">4</span>)==<span class="hljs-number">3</span>);
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">top_down</span>(<span class="hljs-params">n</span>):
+    memo=[<span class="hljs-literal">None</span>]*(n+<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">k</span>):
+        <span class="hljs-keyword">if</span> k&lt;=<span class="hljs-number">1</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> memo[k] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            memo[k]=f(k-<span class="hljs-number">1</span>)+f(k-<span class="hljs-number">2</span>)
+        <span class="hljs-keyword">return</span> memo[k]
+    <span class="hljs-keyword">return</span> f(n)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bottom_up</span>(<span class="hljs-params">n</span>):
+    a=b=<span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>,n+<span class="hljs-number">1</span>):
+        a,b=b,a+b
+    <span class="hljs-keyword">return</span> b
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">coins</span>(<span class="hljs-params">a,amount</span>):
+    d=[amount+<span class="hljs-number">1</span>]*(amount+<span class="hljs-number">1</span>)
+    d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,amount+<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> a:
+            <span class="hljs-keyword">if</span> c&lt;=x:
+                d[x]=<span class="hljs-built_in">min</span>(d[x],d[x-c]+<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> d[amount] <span class="hljs-keyword">if</span> d[amount]&lt;=amount <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_table</span>(<span class="hljs-params">w,v,W</span>):
+    d=[[<span class="hljs-number">0</span>]*(W+<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(w)+<span class="hljs-number">1</span>)]
+    <span class="hljs-keyword">for</span> i,(wi,vi) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(<span class="hljs-built_in">zip</span>(w,v),<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W+<span class="hljs-number">1</span>):
+            d[i][c]=d[i-<span class="hljs-number">1</span>][c]
+            <span class="hljs-keyword">if</span> wi&lt;=c:
+                d[i][c]=<span class="hljs-built_in">max</span>(d[i][c],vi+d[i-<span class="hljs-number">1</span>][c-wi])
+    <span class="hljs-keyword">return</span> d[-<span class="hljs-number">1</span>][W]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack</span>(<span class="hljs-params">w,v,W</span>):
+    d=[<span class="hljs-number">0</span>]*(W+<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> wi,vi <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(w,v):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W,wi-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>):
+            d[c]=<span class="hljs-built_in">max</span>(d[c],vi+d[c-wi])
+    <span class="hljs-keyword">return</span> d[W]
+
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">31</span>):
+    <span class="hljs-keyword">assert</span> top_down(n)==bottom_up(n)
+<span class="hljs-keyword">assert</span> bottom_up(<span class="hljs-number">5</span>)==<span class="hljs-number">8</span>
+<span class="hljs-keyword">assert</span> coins([<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>],<span class="hljs-number">6</span>)==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> coins([<span class="hljs-number">2</span>],<span class="hljs-number">3</span>)==-<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> coins([],<span class="hljs-number">0</span>)==<span class="hljs-number">0</span>
+<span class="hljs-keyword">assert</span> knapsack([<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>],<span class="hljs-number">5</span>)==<span class="hljs-number">7</span>
+<span class="hljs-keyword">assert</span> knapsack_table([<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>],<span class="hljs-number">5</span>)==<span class="hljs-number">7</span>
+<span class="hljs-keyword">assert</span> knapsack([<span class="hljs-number">10</span>,<span class="hljs-number">20</span>,<span class="hljs-number">30</span>],[<span class="hljs-number">60</span>,<span class="hljs-number">100</span>,<span class="hljs-number">120</span>],<span class="hljs-number">50</span>)==<span class="hljs-number">220</span>
+<span class="hljs-keyword">assert</span> knapsack([<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>],<span class="hljs-number">4</span>)==<span class="hljs-number">3</span></code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">« Connectivity and spanning-tree worked problems</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Dynamic-Programming/index.md">View Markdown source</a></footer></article></main></div></body></html>

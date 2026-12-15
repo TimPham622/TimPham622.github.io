@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Graphs and graph searching | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Graphs/"><meta name="description" content="Graphs and graph searching"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/" aria-current="page">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Graphs and graph searching</nav><h1>Graphs and graph searching</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>In <a href="/DSA-Guide/Representing-Connections/">Representing connections</a> we learned how to store a network. Now we want to use those connections to answer questions. Can a message reach another computer? What is the smallest number of direct connections it must cross? Can we arrange a collection of tasks so each prerequisite is completed before the task that needs it?</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-graph-terminology">A. Graph terminology</a></li><li><a href="#b-breadth-first-search-bfs">B. Breadth-first search (BFS)</a></li><li><a href="#c-depth-first-search-dfs">C. Depth-first search (DFS)</a></li><li><a href="#d-components-and-cycles">D. Components and cycles</a></li><li><a href="#e-directed-acyclic-graphs-dags">E. Directed acyclic graphs (DAGs)</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-graph-terminology" class="section-heading"><span class="letter">A</span><span>Graph terminology</span></h2><p>A graph consists of vertices (nodes) and edges (connections). An undirected edge allows movement in either direction. A directed edge goes from its source to its destination. A weighted edge stores a number such as travel time or cost. We use adjacency lists unless stated otherwise.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/db4a6fa6be950e4f32d03859.svg" alt="Undirected graph with a cycle A B C A, an edge B D and isolated vertex E" loading="lazy"><figcaption>Undirected graph with a cycle A B C A, an edge B D and isolated vertex E</figcaption></figure><p>A path is a sequence of vertices with an edge between consecutive vertices. A cycle returns to its starting vertex without repeating the other vertices. The graph above has a cycle A–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>–<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>–A. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span> is isolated. A connected component of an undirected graph is a maximal group in which every vertex can reach every other vertex. There are two components here.</p>
+<p>Unlike trees, graphs can offer several ways to reach the same vertex. If a traversal follows edges without remembering what it has visited, it can return to A forever. We need a visited collection.</p>
+<h2 id="b-breadth-first-search-bfs" class="section-heading"><span class="letter">B</span><span>Breadth-first search (BFS)</span></h2><p>Imagine drawing circles around a starting station according to the number of railway connections needed to reach each station. The first circle contains stations one connection away, the next circle stations two connections away, and so on. These are not geographical circles; they are layers in the network. Once the first layer has been explored, there cannot be an undiscovered station requiring only one connection. BFS creates these layers using a queue.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/775ed4406b57162b45c5818d.svg" alt="Breadth-first layers represent increasing numbers of connections, not physical distance" loading="lazy"><figcaption>Breadth-first layers represent increasing numbers of connections, not physical distance</figcaption></figure><p>Start at A. Visit its neighbours before moving to vertices two edges away. A queue is exactly the storage rule we need: vertices discovered first wait at the front. Mark each vertex as discovered as soon as it is added, not when it is removed. Otherwise two neighbours might add the same vertex repeatedly.</p>
+<table>
+<thead>
+<tr>
+<th>Removed from queue</th>
+<th>New discoveries</th>
+<th>Queue</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>,<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>,<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>,<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></td>
+<td>none</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></td>
+<td>none</td>
+<td>empty</td>
+</tr>
+</tbody></table>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre><code>FUNCTION bfs(adj,start)
+    dist ← V entries of -1
+    parent ← V entries of NONE
+    q ← QUEUE()
+    dist[start] ← 0
+    q.ENQUEUE(start)
+    WHILE NOT q.EMPTY()
+        u ← q.DEQUEUE()
+        FOR EACH v IN adj[u]
+            IF dist[v] = -1
+                dist[v] ← dist[u]+1
+                parent[v] ← u
+                q.ENQUEUE(v)
+    RETURN (dist,parent)</code></pre></div></details><p>The first discovered path to a vertex uses the fewest edges. Why? Every vertex at distance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> is processed before vertices at distance <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. A path using fewer edges would have reached it in an earlier round. This is true for unweighted graphs or equal-cost edges, not arbitrary weights.</p>
+<p>To reconstruct a path to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>, follow parent references <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>→</mo><mi>B</mi><mo>→</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">D \to  B \to  A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> and reverse them. If its distance is -1 there is no path from the start.</p>
+<h2 id="c-depth-first-search-dfs" class="section-heading"><span class="letter">C</span><span>Depth-first search (DFS)</span></h2><p>Imagine exploring a maze with junctions. Follow a passage until it ends or reaches a previously visited junction. Then return to the most recent junction with an unexplored passage. This is the depth-first rule. The stack of unfinished junctions is similar to the sequence of nested calls we saw in recursion. Marking visited junctions is essential in a maze with loops, because returning to an earlier junction otherwise looks like a new passage to explore.</p>
+<p>DFS follows one branch as far as possible, then returns to try another branch. We already used recursive DFS in <a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a>; now the visited set prevents repeated work.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6</pre><pre><code>PROCEDURE dfs(u)
+    visited[u] ← true
+    VISIT u
+    FOR EACH v IN adj[u]
+        IF NOT visited[v]
+            dfs(v)</code></pre></div></details><p>For the example, visiting neighbours in alphabetical order gives A, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> cannot start the branch back to A because A is already marked. DFS does not promise a shortest path: the first branch may take a long detour.</p>
+<p>An explicit stack can replace recursion. Push the start; pop a vertex, skip it if already visited, otherwise mark it and push its neighbours in reverse order. This gives the same visit order as recursive DFS for fixed neighbour ordering. It may hold multiple pending entries for a vertex; mark-on-push instead avoids duplicates but can change the order relative to recursion.</p>
+<p>For BFS each vertex enters the queue once. For DFS each vertex is expanded once. Each adjacency entry is checked once. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span> and BFS/recursive DFS use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose">)</span></span></span></span> working space. The explicit pop-mark DFS below can use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span> pending storage. With a matrix, scanning neighbours costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> in the worst case.</p>
+<h2 id="d-components-and-cycles" class="section-heading"><span class="letter">D</span><span>Components and cycles</span></h2><p>Run DFS from each as-yet-unvisited vertex. Every new start identifies another component in an undirected graph. For the example, start at A, discover A <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span>, then start at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>; the count is two.</p>
+<p>For an undirected simple graph, during DFS ignore the edge back to the parent. If we encounter another visited neighbour, the graph contains a cycle. The parent edge merely represents the same connection in the opposite direction.</p>
+<p>For a directed graph we need to know whether a visited node is still on the active call chain. Give each vertex one of three states: unvisited, active or finished. A directed edge to an active vertex closes a cycle. An edge to a finished vertex does not necessarily close one. Mark a vertex finished only after exploring every outgoing connection. This lets us distinguish a return to an unfinished ancestor from another route to a vertex whose descendants have already been checked.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code>FUNCTION cycle(u)
+    state[u] ← ACTIVE
+    FOR v IN adj[u]
+        IF state[v] = ACTIVE
+            RETURN true
+        IF state[v] = UNVISITED AND cycle(v)
+            RETURN true
+    state[u] ← FINISHED
+    RETURN false</code></pre></div></details><p>Run this function from every unvisited vertex. Each vertex becomes active and finished at most once, giving <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose">)</span></span></span></span> working space.</p>
+<h2 id="e-directed-acyclic-graphs-dags" class="section-heading"><span class="letter">E</span><span>Directed acyclic graphs (DAGs)</span></h2><p>A critical path network in General Mathematics represents activities and their prerequisites. You cannot start painting a wall before the relevant preparation has finished. The direction of each arrow captures an ordering constraint, rather than a physical road. If the arrows form a directed cycle, each activity in the cycle would need another activity to be completed first. No valid starting order exists.</p>
+<p>Topological sorting answers which activities can be completed before their dependents. It does not by itself calculate the time needed to finish a project. With durations, a further pass through the topological order can calculate earliest finishing times.</p>
+<p>A DAG is a directed graph with no directed cycle. Suppose an app build needs to compile source code and process images before bundling the result. Edges point from prerequisite to dependent task.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/cd674125c091a4f7494a04e1.svg" alt="Build dependency DAG: compile and images before bundle, bundle before publish" loading="lazy"><figcaption>Build dependency DAG: compile and images before bundle, bundle before publish</figcaption></figure><p>A topological order places every prerequisite before its dependent task. Count incoming edges (indegree) for each vertex. Start with all vertices having indegree zero, because none of their prerequisites remain. Remove one, reduce the indegree of its neighbours, and add any whose count becomes zero. If vertices remain but none have zero indegree, a cycle prevents completion.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre><pre><code>FUNCTION topological(adj)
+    indegree ← V zeros
+    FOR EACH edge u→v
+        indegree[v] ← indegree[v]+1
+    q ← all vertices with indegree zero
+    out ← []
+    WHILE q not empty
+        u ← q.DEQUEUE()
+        APPEND u TO out
+        FOR EACH v IN adj[u]
+            indegree[v] ← indegree[v]-1
+            IF indegree[v] = 0
+                q.ENQUEUE(v)
+    IF LENGTH(out) ≠ V
+        RETURN NONE
+    RETURN out</code></pre></div></details><p>Each vertex and edge is processed once, so time and auxiliary space are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose">)</span></span></span></span> respectively, excluding the adjacency list. A DAG may have multiple valid orders.</p>
+<aside class="context-box" aria-label="Build dependencies"><p class="context-title">Build dependencies</p><p>Python&#39;s graphlib.TopologicalSorter accepts tasks and their predecessors, allowing a program to find tasks ready to run. Tasks can run when their predecessors are complete. A dependency cycle prevents a valid complete ordering.</p><p class="context-reference"><a href="https://docs.python.org/3/library/graphlib.html">Python graphlib documentation</a></p></aside><p>Try <a href="https://visualgo.net/en/dfsbfs">VisuAlgo graph traversal</a>. Weighted shortest paths are developed in <a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a>.</p>
+<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>The following programs use integer vertices from zero through <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">V-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Topological sorting returns <code>NONE</code>/<code>nullopt</code> for cyclic graphs. Component counting and the undirected cycle check assume an undirected graph without self-loops or parallel edges.</p>
+<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
+pair&lt;vector&lt;<span class="hljs-type">int</span>&gt;,vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">bfs</span>(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s){
+    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>),<span class="hljs-built_in">p</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>);queue&lt;<span class="hljs-type">int</span>&gt;q;
+    d[s]=<span class="hljs-number">0</span>;q.<span class="hljs-built_in">push</span>(s);
+    <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
+        <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(d[v]&lt;<span class="hljs-number">0</span>){d[v]=d[u]<span class="hljs-number">+1</span>;p[v]=u;q.<span class="hljs-built_in">push</span>(v);}
+    }
+    <span class="hljs-keyword">return</span> {d,p};
+}
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> u,vector&lt;<span class="hljs-type">bool</span>&gt;&amp; seen,vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span></span>{
+    seen[u]=<span class="hljs-literal">true</span>;out.<span class="hljs-built_in">push_back</span>(u);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(!seen[v])<span class="hljs-built_in">dfs</span>(g,v,seen,out);
+}
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s)</span></span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size())</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;stack&lt;<span class="hljs-type">int</span>&gt; st;st.<span class="hljs-built_in">push</span>(s);
+    <span class="hljs-keyword">while</span>(!st.<span class="hljs-built_in">empty</span>()){
+        <span class="hljs-type">int</span> u=st.<span class="hljs-built_in">top</span>();st.<span class="hljs-built_in">pop</span>();<span class="hljs-keyword">if</span>(seen[u])<span class="hljs-keyword">continue</span>;
+        seen[u]=<span class="hljs-literal">true</span>;out.<span class="hljs-built_in">push_back</span>(u);
+        <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> it=g[u].<span class="hljs-built_in">rbegin</span>();it!=g[u].<span class="hljs-built_in">rend</span>();++it)<span class="hljs-keyword">if</span>(!seen[*it])st.<span class="hljs-built_in">push</span>(*it);
+    }
+    <span class="hljs-keyword">return</span> out;
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">components</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span></span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size())</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;<span class="hljs-type">int</span> count=<span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!seen[u]){++count;<span class="hljs-built_in">dfs</span>(g,u,seen,out);}
+    <span class="hljs-keyword">return</span> count;
+}
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">undirected_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span></span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size())</span></span>;
+    function&lt;<span class="hljs-type">bool</span>(<span class="hljs-type">int</span>,<span class="hljs-type">int</span>)&gt; walk=[&amp;](<span class="hljs-type">int</span> u,<span class="hljs-type">int</span> parent){
+        seen[u]=<span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u]){
+            <span class="hljs-keyword">if</span>(v==parent)<span class="hljs-keyword">continue</span>;
+            <span class="hljs-keyword">if</span>(seen[v] || <span class="hljs-built_in">walk</span>(v,u))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    };
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!seen[u] &amp;&amp; <span class="hljs-built_in">walk</span>(u,<span class="hljs-number">-1</span>))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">directed_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span></span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">state</span><span class="hljs-params">(g.size())</span></span>;
+    function&lt;<span class="hljs-type">bool</span>(<span class="hljs-type">int</span>)&gt; walk=[&amp;](<span class="hljs-type">int</span> u){
+        state[u]=<span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u]){
+            <span class="hljs-keyword">if</span>(state[v]==<span class="hljs-number">1</span> || (state[v]==<span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">walk</span>(v)))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
+        state[u]=<span class="hljs-number">2</span>;<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    };
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!state[u] &amp;&amp; <span class="hljs-built_in">walk</span>(u))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}
+optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">topo</span>(<span class="hljs-type">const</span> Graph&amp; g){
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(g.size())</span>,out</span>;queue&lt;<span class="hljs-type">int</span>&gt; q;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span>&amp; row:g)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:row)++d[v];
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!d[u])q.<span class="hljs-built_in">push</span>(u);
+    <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
+        <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();out.<span class="hljs-built_in">push_back</span>(u);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(--d[v]==<span class="hljs-number">0</span>)q.<span class="hljs-built_in">push</span>(v);
+    }
+    <span class="hljs-keyword">if</span>(out.<span class="hljs-built_in">size</span>()!=g.<span class="hljs-built_in">size</span>())<span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
+    <span class="hljs-keyword">return</span> out;
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    Graph g{{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">1</span>},{}};
+    <span class="hljs-keyword">auto</span> [d,p]=<span class="hljs-built_in">bfs</span>(g,<span class="hljs-number">0</span>);<span class="hljs-built_in">assert</span>((d==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">-1</span>}));<span class="hljs-built_in">assert</span>(p[<span class="hljs-number">3</span>]==<span class="hljs-number">1</span>);
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(<span class="hljs-number">5</span>)</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;<span class="hljs-built_in">dfs</span>(g,<span class="hljs-number">0</span>,seen,out);
+    <span class="hljs-built_in">assert</span>(out==<span class="hljs-built_in">iterative</span>(g,<span class="hljs-number">0</span>));<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">components</span>(g)==<span class="hljs-number">2</span>);<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">undirected_cycle</span>(g));
+    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">undirected_cycle</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">1</span>}}));
+    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">topo</span>(Graph{{<span class="hljs-number">2</span>},{<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>},{}}).<span class="hljs-built_in">value</span>()==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}));
+    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">topo</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>}}));<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">topo</span>(Graph{})-&gt;<span class="hljs-built_in">empty</span>());
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">directed_cycle</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>}}));<span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">directed_cycle</span>(Graph{{<span class="hljs-number">2</span>},{<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>},{}}));
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">g,s</span>):
+    d,p=[-<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(g),[-<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(g)
+    q=deque([s]);d[s]=<span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> q:
+        u=q.popleft()
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+            <span class="hljs-keyword">if</span> d[v]&lt;<span class="hljs-number">0</span>:
+                d[v],p[v]=d[u]+<span class="hljs-number">1</span>,u
+                q.append(v)
+    <span class="hljs-keyword">return</span> d,p
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">g,u,seen,out</span>):
+    seen[u]=<span class="hljs-literal">True</span>
+    out.append(u)
+    <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]:
+            dfs(g,v,seen,out)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">g,s</span>):
+    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
+    out,st=[],[s]
+    <span class="hljs-keyword">while</span> st:
+        u=st.pop()
+        <span class="hljs-keyword">if</span> seen[u]:
+            <span class="hljs-keyword">continue</span>
+        seen[u]=<span class="hljs-literal">True</span>
+        out.append(u)
+        st.extend(v <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(g[u]) <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v])
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">components</span>(<span class="hljs-params">g</span>):
+    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
+    count=<span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[u]:
+            count+=<span class="hljs-number">1</span>
+            dfs(g,u,seen,[])
+    <span class="hljs-keyword">return</span> count
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">undirected_cycle</span>(<span class="hljs-params">g</span>):
+    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">u,parent</span>):
+        seen[u]=<span class="hljs-literal">True</span>
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+            <span class="hljs-keyword">if</span> v==parent:
+                <span class="hljs-keyword">continue</span>
+            <span class="hljs-keyword">if</span> seen[v] <span class="hljs-keyword">or</span> walk(v,u):
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(<span class="hljs-keyword">not</span> seen[u] <span class="hljs-keyword">and</span> walk(u,-<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">directed_cycle</span>(<span class="hljs-params">g</span>):
+    state=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(g)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">u</span>):
+        state[u]=<span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+            <span class="hljs-keyword">if</span> state[v]==<span class="hljs-number">1</span> <span class="hljs-keyword">or</span> (state[v]==<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> walk(v)):
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+        state[u]=<span class="hljs-number">2</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(state[u]==<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> walk(u) <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">topo</span>(<span class="hljs-params">g</span>):
+    d=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(g)
+    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> g:
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> row:
+            d[v]+=<span class="hljs-number">1</span>
+    q=deque(u <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)) <span class="hljs-keyword">if</span> d[u]==<span class="hljs-number">0</span>)
+    out=[]
+    <span class="hljs-keyword">while</span> q:
+        u=q.popleft()
+        out.append(u)
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+            d[v]-=<span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> d[v]==<span class="hljs-number">0</span>:
+                q.append(v)
+    <span class="hljs-keyword">return</span> out <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(out)==<span class="hljs-built_in">len</span>(g) <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+g=[[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">1</span>],[]]
+d,p=bfs(g,<span class="hljs-number">0</span>)
+<span class="hljs-keyword">assert</span> d==[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,-<span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> p[<span class="hljs-number">3</span>]==<span class="hljs-number">1</span>
+out=[]
+dfs(g,<span class="hljs-number">0</span>,[<span class="hljs-literal">False</span>]*<span class="hljs-number">5</span>,out)
+<span class="hljs-keyword">assert</span> out==iterative(g,<span class="hljs-number">0</span>)
+<span class="hljs-keyword">assert</span> components(g)==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> undirected_cycle(g)
+<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> undirected_cycle([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">1</span>]])
+<span class="hljs-keyword">assert</span> topo([[<span class="hljs-number">2</span>],[<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>],[]])==[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]
+<span class="hljs-keyword">assert</span> topo([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>]]) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> topo([])==[]
+<span class="hljs-keyword">assert</span> directed_cycle([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>]]) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> directed_cycle([[<span class="hljs-number">2</span>],[<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>],[]])</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/index.md">View Markdown source</a></footer></article></main></div></body></html>

@@ -3,6 +3,7 @@ title: Heaps
 group: Data structures
 order: 10
 ---
+In simple terms, a heap is designed to keep track of the single highest/lowest item, and you don't care about the rest. Hence, it is faster.
 
 Imagine a competition with many scores arriving at different times. We do not necessarily need a complete leaderboard after each new score; we may only need the current winner. That is a smaller question than sorting all scores. A heap is designed to maintain that answer while allowing new values and removals. The structure keeps just enough ordering to locate the extreme value quickly.
 
