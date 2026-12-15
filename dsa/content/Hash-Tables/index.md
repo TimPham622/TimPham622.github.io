@@ -1,7 +1,7 @@
 ---
 title: Hash tables
 group: Data structures
-order: 6
+order: 7
 description: Use maps and sets to find information quickly, understand collisions, and solve introductory interview problems.
 ---
 

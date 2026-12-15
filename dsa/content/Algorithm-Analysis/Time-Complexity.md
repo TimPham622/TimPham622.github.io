@@ -462,7 +462,7 @@ With one activity there are two possible plans. With two there are four, and wit
 
 By the multiplication principle, there are $2^n$ possible plans. If an algorithm visits each plan, it must perform at least $2^n$ visits.
 
-For a small demonstration we can count them by a function that calls itself. A **recursive function** is a function that calls itself on a smaller problem until a stopping condition is reached.
+For a small demonstration we can count them by a function that calls itself. A **recursive function** calls itself. In this example each call reduces the input until a stopping condition is reached. We use it here to count the work; the [Recursion chapter](/DSA-Guide/Recursion/) will explain how to design and trace such functions after we have introduced stacks.
 
 ~~~pseudocode
 FUNCTION count_plans(n)

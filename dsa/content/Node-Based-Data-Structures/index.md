@@ -1,7 +1,7 @@
 ---
 title: Node-based data structures
 group: Data structures
-order: 5
+order: 6
 description: Understand linked storage, references and singly and doubly linked lists.
 ---
 
@@ -87,3 +87,5 @@ The chapter builds on [Stacks, queues and ADTs](/DSA-Guide/Stacks-and-Queues/). 
 A node can have more than one forward connection. The [Trees chapter](/DSA-Guide/Trees/) extends linked storage to branching structures after Hash Tables.
 
 A node may also have an arbitrary collection of neighbours, as in [Representing connections](/DSA-Guide/Representing-Connections/).
+
+The [Recursion chapter](/DSA-Guide/Recursion/) introduced smaller problems and returning results. A linked list can be processed recursively by treating the nodes after its head as a smaller list. We normally use loops for linear linked-list traversal because they avoid a call frame for each node.

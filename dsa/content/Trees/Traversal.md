@@ -24,7 +24,7 @@ We use this same tree in the examples. A visit means performing the desired acti
 
 ## B. Recursive depth-first search
 
-Depth-first search (DFS) finishes exploring a branch before moving to the next branch. Recursion is a natural way to express this because a subtree is itself a tree.
+Depth-first search (DFS) finishes exploring a branch before moving to the next branch. Apply the [recursive problem-solving method](/DSA-Guide/Recursion/Understanding-Recursion/): a subtree is itself a smaller tree, and a missing node is the base case. The earlier recursion lesson explains how calls return; here we choose when to visit each node.
 
 ~~~pseudocode
 PROCEDURE traverse(p, order)
@@ -56,7 +56,7 @@ Inorder gives sorted values for a binary search tree, but not for every binary t
 
 ## C. Iterative depth-first search
 
-The [call stack](/DSA-Guide/Algorithm-Analysis/Space-Complexity/) remembers unfinished recursive calls. We can represent that same work explicitly using a stack.
+The [call stack](/DSA-Guide/Recursion/Call-Stack/) remembers unfinished recursive calls. We can represent that same work explicitly using a stack.
 
 A convenient general method stores pairs (node, emit). A false emit flag means expand this node; a true flag means visit its value. Push actions in reverse of the order in which we want them to run, because a stack removes the most recently pushed item first.
 

@@ -109,7 +109,7 @@ Use `stack`, `queue`, `deque`, `singly-linked` or `doubly-linked` as the entire 
 
 ## Node-based data structures
 
-The chapter at /DSA-Guide/Node-Based-Data-Structures/ follows Stacks and Queues and precedes Hash Tables. It introduces nodes and references, then singly and doubly linked lists with original worked examples, C++17 owning classes, Python implementations, and three linked LeetCode solutions. The doubly linked lesson connects both list types to stack and queue ADTs. The two linked visualisers use actual node objects with next and (for doubly linked lists) prev references, show head/tail, stable node IDs, visited nodes and operation history, and accept value and zero-based index inputs. The display limit is 12. All other guide styling, static TikZ and code disclosures remain unchanged.
+The chapter at /DSA-Guide/Node-Based-Data-Structures/ follows Recursion and precedes Hash Tables. It introduces nodes and references, then singly and doubly linked lists with original worked examples, C++17 owning classes, Python implementations, and three linked LeetCode solutions. The doubly linked lesson connects both list types to stack and queue ADTs. The two linked visualisers use actual node objects with next and (for doubly linked lists) prev references, show head/tail, stable node IDs, visited nodes and operation history, and accept value and zero-based index inputs. The display limit is 12. All other guide styling, static TikZ and code disclosures remain unchanged.
 
 ## Trees and binary search trees
 
@@ -120,3 +120,7 @@ The contextual application audit replaces weak catalogue, postal sorting and air
 ## Representing connections
 
 The single lesson at /DSA-Guide/Representing-Connections/ follows Heaps and prepares for Graphs. It derives edge lists, adjacency matrices and adjacency lists, covers directed and weighted connections, neighbour sets, label mapping, sparse/dense storage and conversions. It uses static TikZ, documented networking applications and complete C++17/Python examples with independent rows and explicit missing-edge markers. Tests verify both languages and navigation. Graph algorithms and specialised representations are deferred.
+
+## Recursion
+
+The chapter at /DSA-Guide/Recursion/ follows Stacks and Queues and precedes Node-based Data Structures. Three lessons cover base cases, termination, returns, call frames, unwinding, loops and explicit stacks, recursive complexity, binary search, divide and conquer, and a preview of memoisation. Static TikZ diagrams and external Python Tutor links support the explanations. Three Easy worked problems follow the pseudocode-first convention. Tests compile and execute all six C++17 and Python example pairs, including boundary inputs. Algorithm Analysis retains its introductory cost examples, while linked-list and tree lessons build on the execution model taught here.

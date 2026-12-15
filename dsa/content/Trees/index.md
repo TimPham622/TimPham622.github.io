@@ -30,6 +30,6 @@ A **tree** is a connected structure without cycles. In this chapter we use roote
 | [AVL trees](/DSA-Guide/Trees/AVL-Trees/) | Keep a search tree short using rotations |
 | [Applications](/DSA-Guide/Trees/Applications/) | Ordered sets, range queries and five worked problems |
 
-This chapter builds on [linked nodes](/DSA-Guide/Node-Based-Data-Structures/), [stacks and queues](/DSA-Guide/Stacks-and-Queues/) and [algorithm analysis](/DSA-Guide/Algorithm-Analysis/). The next chapter, [Heaps](/DSA-Guide/Heaps/), uses a different rule for arranging a binary tree.
+This chapter builds on [recursion](/DSA-Guide/Recursion/), [linked nodes](/DSA-Guide/Node-Based-Data-Structures/), [stacks and queues](/DSA-Guide/Stacks-and-Queues/) and [algorithm analysis](/DSA-Guide/Algorithm-Analysis/). The next chapter, [Heaps](/DSA-Guide/Heaps/), uses a different rule for arranging a binary tree.
 
 For interactive practice, try [VisuAlgo's BST demonstration](https://visualgo.net/en/bst) and [AVL demonstration](https://visualgo.net/en/avl). The static diagrams here explain the reasoning; the external tools let you experiment with different keys and operation sequences.

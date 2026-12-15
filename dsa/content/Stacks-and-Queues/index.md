@@ -118,7 +118,7 @@ Consider the expression ([x]). The closing square bracket must match the most re
 At each closing bracket, compare it with the stack's top and remove the matching opening bracket. If the top has the wrong kind, the expression is invalid. A closing bracket when the stack is empty is also invalid. At the end, any opening brackets still present have not been matched. We implement the bracket-only version of this algorithm in the first worked problem.
 
 ~~~context
-{"title":"Function calls","paragraphs":["The call stack introduced in the space complexity lesson follows the same ordering rule. When one function calls another, the newer call finishes before execution resumes in the waiting caller. This is a useful model for reasoning about ordinary sequential recursive programs.","A function-call stack is managed by the language implementation; we do not need to maintain it manually using our list or stack objects."]}
+{"title":"Function calls","paragraphs":["When one function calls another, the newer call finishes before execution resumes in the waiting caller. The language implementation keeps track of unfinished calls in last-in, first-out order.","The next chapter, Recursion, shows how function calls keep separate local variables and return values to their callers. The call stack is managed by the language rather than a container we maintain ourselves."],"reference":{"label":"Python Tutor: visualise function calls","url":"https://pythontutor.com/visualize.html"}}
 ~~~
 
 ## C. Queues
@@ -219,7 +219,7 @@ $$
 (n-1)+(n-2)+\cdots+1+0=\frac{n(n-1)}2
 $$
 
-moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries here. In the [next chapter](/DSA-Guide/Node-Based-Data-Structures/), we will see how connecting separate nodes allows a queue to add at one end and remove at the other without shifting entries. The ADT operations and FIFO behaviour will remain the same.
+moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries here. In the later [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/), we will see how connecting separate nodes allows a queue to add at one end and remove at the other without shifting entries. The ADT operations and FIFO behaviour will remain the same.
 
 | Operation | C++ default stack/queue or deque | Python list stack or deque |
 | --- | --- | --- |
@@ -547,4 +547,4 @@ class RecentCounter:
 ~~~
 :::
 
-Stacks and queues select an item by its arrival order. Next, [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) shows an alternative way to implement those same operations using linked nodes. In [Hash Tables](/DSA-Guide/Hash-Tables/) we introduce maps and sets, whose operations select entries by their keys. Later, [priority queues](/DSA-Guide/Heaps/Priority-Queues/) select an item by its priority.
+Stacks and queues select an item by its arrival order. Next, [Recursion](/DSA-Guide/Recursion/) explores how stacks help us understand function calls. After that, [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) shows an alternative way to implement those same operations using linked nodes. In [Hash Tables](/DSA-Guide/Hash-Tables/) we introduce maps and sets, whose operations select entries by their keys. Later, [priority queues](/DSA-Guide/Heaps/Priority-Queues/) select an item by its priority.

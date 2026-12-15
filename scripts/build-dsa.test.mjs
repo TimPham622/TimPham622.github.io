@@ -172,7 +172,30 @@ test('builds the actual guide including foundational analysis and all lesson dia
     }
     const sq = await readFile(path.join(temp, 'DSA-Guide/Stacks-and-Queues/index.html'), 'utf8');
     assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Two-Dimensional\/"/);
-    assert.match(sq, /rel="next" href="\/DSA-Guide\/Node-Based-Data-Structures\/"/);
+    assert.match(sq, /rel="next" href="\/DSA-Guide\/Recursion\/"/);
+    const recRoutes=['','Understanding-Recursion','Call-Stack','Recursive-Algorithms'];
+    const recPages=await Promise.all(recRoutes.map(key=>readFile(path.join(temp,'DSA-Guide/Recursion',key,'index.html'),'utf8')));
+    for(let i=0;i<recPages.length;i++){
+      const page=recPages[i];
+      assertSharedHeader(page,'/DSA-Guide/Recursion/');
+      assert.match(page,/class="tikz-figure"/);
+      assert.doesNotMatch(page,/data-dsa-visualiser=|assets\/visualisers\.js/);
+      const next=i+1<recPages.length?'/DSA-Guide/Recursion/'+recRoutes[i+1]+'/':'/DSA-Guide/Node-Based-Data-Structures/';
+      assert.ok(page.includes('rel="next" href="'+next+'"'));
+      if(i>0){
+        assert.match(page,/data-code-default="open" open><summary class="code-label">Pseudocode/);
+        assert.match(page,/data-code-default="closed"><summary class="code-label">C\+\+/);
+        assert.match(page,/data-code-default="closed"><summary class="code-label">Python/);
+      }
+    }
+    assert.match(recPages[0], /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/"/);
+    assert.match(recPages[1], /Base and recursive cases/);
+    assert.match(recPages[2], /Unwinding/);
+    assert.match(recPages[2], /https:\/\/pythontutor\.com\/visualize\.html/);
+    assert.match(recPages[3], /Repeated subproblems/);
+    assert.equal((recPages[3].match(/<details class="worked-solution">/g)||[]).length,3);
+    for(const slug of ['number-of-steps-to-reduce-a-number-to-zero','sqrtx','fibonacci-number'])
+      assert.ok(recPages[3].includes('https://leetcode.com/problems/'+slug+'/'));
     const nodeBase = '/DSA-Guide/Node-Based-Data-Structures/';
     const nodeRoutes = ['', 'Singly-Linked-Lists/', 'Doubly-Linked-Lists/'];
     const nodePages = await Promise.all(nodeRoutes.map(key=>readFile(path.join(temp,nodeBase,key,'index.html'),'utf8')));
@@ -824,5 +847,34 @@ test('connection representations preserve edges, direction, isolated nodes and z
     const pf=path.join(temp,'connections.py');
     await writeFile(pf,py[0]);
     execFileSync('python3',[pf],{timeout:30000});
+  } finally {await rm(temp,{recursive:true,force:true});}
+});
+
+test('recursion examples and three worked solutions execute in C++17 and Python',async()=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-recursion-'));
+  try{
+    const pages=await Promise.all(['Understanding-Recursion','Call-Stack','Recursive-Algorithms'].map(name=>readFile(new URL('../dsa/content/Recursion/'+name+'.md',import.meta.url),'utf8')));
+    const cpp=pages.flatMap(s=>[...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    const py=pages.flatMap(s=>[...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]));
+    assert.equal(cpp.length,6);assert.equal(py.length,6);
+    const cChecks=['','','',
+      'int main(){Solution s;assert(s.numberOfSteps(0)==0);assert(s.numberOfSteps(1)==1);assert(s.numberOfSteps(14)==6);assert(s.numberOfSteps(8)==4);}',
+      'int main(){Solution s;assert(s.mySqrt(0)==0);assert(s.mySqrt(1)==1);assert(s.mySqrt(20)==4);assert(s.mySqrt(49)==7);assert(s.mySqrt(2147483647)==46340);}',
+      'int main(){Solution s;assert(s.fib(0)==0);assert(s.fib(1)==1);assert(s.fib(5)==5);assert(s.fib(10)==55);assert(s.fib(30)==832040);}'
+    ];
+    const pChecks=['','','',
+      's=Solution()\nassert s.numberOfSteps(0)==0 and s.numberOfSteps(1)==1 and s.numberOfSteps(14)==6 and s.numberOfSteps(8)==4',
+      's=Solution()\nassert s.mySqrt(0)==0 and s.mySqrt(1)==1 and s.mySqrt(20)==4 and s.mySqrt(49)==7 and s.mySqrt(2147483647)==46340',
+      's=Solution()\nassert s.fib(0)==0 and s.fib(1)==1 and s.fib(5)==5 and s.fib(10)==55 and s.fib(30)==832040'
+    ];
+    for(let i=0;i<6;i++){
+      const cf=path.join(temp,'recursion'+i+'.cpp'),bin=path.join(temp,'recursion'+i);
+      await writeFile(cf,(i>=3?'#include <cassert>\n':'')+cpp[i]+'\n'+cChecks[i]);
+      execFileSync('g++',['-std=c++17','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+      execFileSync(bin,[],{timeout:30000});
+      const pf=path.join(temp,'recursion'+i+'.py');
+      await writeFile(pf,py[i]+'\n'+pChecks[i]);
+      execFileSync('python3',[pf],{timeout:30000});
+    }
   } finally {await rm(temp,{recursive:true,force:true});}
 });

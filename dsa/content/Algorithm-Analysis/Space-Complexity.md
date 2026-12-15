@@ -206,6 +206,8 @@ Temporary storage can also be reused. If we create a temporary array, finish usi
 
 ## E. Function calls and the call stack
 
+We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
+
 A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a **stack frame**.
 
 A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.

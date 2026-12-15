@@ -54,6 +54,19 @@ In [4, 7, 2], reading index 2 follows 4 → 7 → 2. Searching for 2 checks thos
 
 Reading index i takes $\Theta(i+1)$ work; the worst case is $\Theta(n)$. Searching also takes $O(n)$ time in the worst case. Both procedures use constant extra working storage.
 
+### Recursive traversal
+
+A list beginning at p consists of its first node and the remaining list beginning at p.next. Using the [base and recursive cases](/DSA-Guide/Recursion/Understanding-Recursion/), we can count the nodes:
+
+~~~pseudocode
+FUNCTION count(p)
+    IF p = NONE
+        RETURN 0
+    RETURN 1 + count(p.next)
+~~~
+
+For 4 → 7 → 2 the last call returns zero, and the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. Our list stores the size separately so reading its size takes constant time.
+
 ## C. Insertion
 
 To insert at the front, first make a new node that points to the old head, then change head to refer to the new node.
