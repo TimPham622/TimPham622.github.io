@@ -139,7 +139,7 @@ The same count holds for any positive n here: there are n single-entry leaves, a
 
 Each call does constant work apart from its recursive calls, so the time is $\Theta(n)$ and the maximum stack depth is $O(\log(n+1))$. A loop sums the array in the same time with constant working space, so recursion is not an improvement for this particular problem.
 
-In a later sorting chapter, merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain n entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
+In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain n entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
 
 ## D. Repeated subproblems
 
@@ -453,3 +453,5 @@ class Solution:
 :::
 
 The [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/) now extends our arrays and references to linked nodes. Later, the [Tree traversal lesson](/DSA-Guide/Trees/Traversal/) applies recursive calls to entire branches and shows how to replace them with an explicit stack.
+
+[Dynamic programming](/DSA-Guide/Dynamic-Programming/) develops repeated subproblems, state design and bottom-up tabulation in more detail.

@@ -289,3 +289,5 @@ Chaining needs $\Theta(m+n)$ storage; probing needs $\Theta(m)$ storage. With ca
 A chaining rebuild can append existing distinct entries directly to fresh buckets in $O(m+n)$ time. Linear probing must find free slots for every live entry; when many keys map to the same positions, a rebuild may take quadratic work in the number of entries. Expected amortised constant time depends on the hashing model and resize policy, not on the use of the word hash alone.
 
 The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements these two strategies and introduces their practical library equivalents.
+
+The [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) chapter explains how randomised hash families reduce collision risks and how Bloom filters and HyperLogLog trade exactness for storage.

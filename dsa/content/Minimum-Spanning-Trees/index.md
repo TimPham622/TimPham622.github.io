@@ -1,0 +1,190 @@
+---
+title: Minimum spanning trees
+group: Algorithms
+order: 27
+---
+
+
+Suppose we want to connect a collection of buildings with cables. Every building must be able to communicate with every other building, but there is no need to build every possible connection. Each possible cable has a cost. We want the cheapest collection that connects everyone.
+
+## A. Spanning trees
+
+A spanning tree of a connected undirected graph uses all its vertices, remains connected and contains no cycle. It has V-1 edges. A minimum spanning tree (MST) has the smallest sum of edge weights among spanning trees.
+
+~~~tikz Four vertices with possible cable costs; chosen edges of costs 1, 2 and 3 form a minimum spanning tree
+\begin{tikzpicture}
+\node[dsa node] (a) at (0,1.5) {A};
+\node[dsa node] (b) at (3,1.5) {B};
+\node[dsa node] (c) at (0,0) {C};
+\node[dsa node] (d) at (3,0) {D};
+\draw[dsa edge,very thick,dsaamberedge] (a)--node[above]{1}(b);
+\draw[dsa edge,very thick,dsaamberedge] (a)--node[left]{2}(c);
+\draw[dsa edge,very thick,dsaamberedge] (b)--node[right]{3}(d);
+\draw[dsa edge] (b)--node[above left]{4}(c);
+\draw[dsa edge] (c)--node[below]{5}(d);
+\end{tikzpicture}
+~~~
+
+The selected costs add to 6. A shortest-path tree has a different goal: minimise the distance from a selected start to each vertex. An MST minimises the total cost of the selected connections, regardless of the route length between individual vertices.
+
+## B. The safe edge idea
+
+Divide the vertices into two groups. An edge crossing between the groups connects one side to the other. If we choose the cheapest crossing edge, there is an MST containing it (provided the cut does not split any edge we have already committed to).
+
+To see why, start with an MST not containing the chosen edge. Adding the edge creates a cycle. That cycle must cross the boundary again, so it contains another crossing edge. Remove that other edge. Connectivity is preserved, and the cost cannot increase because the new edge was cheapest. This exchange argument explains why the greedy algorithms below work.
+
+## C. Prim's algorithm
+
+Start at any vertex. Keep a group of vertices already included in the tree. Choose the cheapest edge that crosses from the included group to a new vertex. A min-heap stores candidate edges.
+
+| Included before choice | Cheapest crossing edge | Included afterwards |
+| --- | --- | --- |
+| A | A–B, 1 | A,B |
+| A,B | A–C, 2 | A,B,C |
+| A,B,C | B–D, 3 | A,B,C,D |
+
+~~~pseudocode
+pq ← MIN_HEAP containing (0,start)
+seen ← V false values
+total ← 0
+WHILE pq not empty
+    (weight,u) ← POP_MIN(pq)
+    IF seen[u]
+        CONTINUE
+    seen[u] ← true
+    total ← total+weight
+    FOR EACH (v,w) IN adj[u]
+        IF NOT seen[v]
+            PUSH (w,v) INTO pq
+IF some vertex is not seen
+    RETURN NO_SPANNING_TREE
+RETURN total
+~~~
+
+The artificial first edge of cost zero adds the start vertex. A heap entry stores the weight of a single edge, not a path distance; this is the difference from Dijkstra. We can also keep its source to reconstruct the actual selected edges. Time is O((V+E) log(E+2)) with the lazy heap.
+
+## D. Kruskal's algorithm
+
+Sort every edge by weight. Initially each vertex is a separate group. For each edge in order, accept it only if its endpoints belong to different groups. A DSU tells us whether the connection would close a cycle.
+
+~~~pseudocode
+SORT edges by increasing weight
+dsu ← DISJOINT_SETS(V)
+total ← 0
+FOR EACH (u,v,w) IN edges
+    IF dsu.UNION(u,v)
+        total ← total+w
+IF dsu has more than one group
+    RETURN NO_SPANNING_TREE
+RETURN total
+~~~
+
+When an edge joins two different groups, it is the cheapest remaining way to cross the boundary of at least one of those groups. The safe edge argument applies. Edges inside a group add no connectivity and would create a cycle. With E edges, sorting costs O(E log(E+1)), with near-constant amortised DSU operations. Both algorithms accept negative weights and ties. Several MSTs may share the same total cost.
+
+If the graph is disconnected, no single spanning tree exists. Kruskal naturally produces a minimum spanning forest; the teaching implementations report missing results instead.
+
+Try [VisuAlgo minimum spanning trees](https://visualgo.net/en/mst).
+
+## E. Implementations
+
+Each edge appears once in the edge list and twice in the undirected adjacency list. Both functions return total cost (not the list of selected edges); add a source field to heap entries or record accepted DSU edges if the actual tree is needed. An empty graph has total cost zero by convention.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <functional>
+#include <numeric>
+#include <optional>
+#include <queue>
+#include <tuple>
+#include <vector>
+using namespace std;
+using Edge=tuple<int,int,int>;
+struct DSU{
+    vector<int> p,s;
+    DSU(int n):p(n),s(n,1){iota(p.begin(),p.end(),0);}
+    int find(int x){return p[x]==x?x:p[x]=find(p[x]);}
+    bool join(int a,int b){
+        a=find(a);b=find(b);if(a==b)return false;
+        if(s[a]<s[b])swap(a,b);p[b]=a;s[a]+=s[b];return true;
+    }
+};
+optional<long long> kruskal(int n,vector<Edge> e){
+    sort(e.begin(),e.end(),[](auto a,auto b){return get<2>(a)<get<2>(b);});
+    DSU d(n);long long total=0;int count=0;
+    for(auto [u,v,w]:e)if(d.join(u,v)){total+=w;++count;}
+    if(n>0 && count!=n-1)return nullopt;
+    return total;
+}
+optional<long long> prim(int n,const vector<Edge>& e){
+    if(!n)return 0;
+    vector<vector<pair<int,int>>> g(n);
+    for(auto [u,v,w]:e){g[u].push_back({v,w});g[v].push_back({u,w});}
+    priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>q;
+    vector<bool> seen(n);q.push({0,0});long long total=0;int count=0;
+    while(!q.empty()){
+        auto [w,u]=q.top();q.pop();if(seen[u])continue;
+        seen[u]=true;total+=w;++count;
+        for(auto [v,c]:g[u])if(!seen[v])q.push({c,v});
+    }
+    if(count!=n)return nullopt;
+    return total;
+}
+int main(){
+    vector<Edge> e{{0,1,1},{0,2,2},{1,3,3},{1,2,4},{2,3,5}};
+    assert(prim(4,e)==6 && kruskal(4,e)==6);
+    assert(!prim(5,e) && !kruskal(5,e));
+    assert(prim(0,{})==0 && kruskal(0,{})==0);
+    assert(prim(2,{{0,1,-3}})==-3 && kruskal(2,{{0,1,-3}})==-3);
+}
+~~~
+
+### Python
+~~~python
+import heapq
+def kruskal(n,edges):
+    p=list(range(n));s=[1]*n
+    def find(x):
+        if p[x]!=x:
+            p[x]=find(p[x])
+        return p[x]
+    total=count=0
+    for u,v,w in sorted(edges,key=lambda e:e[2]):
+        a,b=find(u),find(v)
+        if a==b:
+            continue
+        if s[a]<s[b]:
+            a,b=b,a
+        p[b]=a;s[a]+=s[b]
+        total+=w;count+=1
+    return total if n==0 or count==n-1 else None
+
+def prim(n,edges):
+    if n==0:
+        return 0
+    g=[[] for _ in range(n)]
+    for u,v,w in edges:
+        g[u].append((v,w));g[v].append((u,w))
+    seen=[False]*n
+    q=[(0,0)]
+    total=count=0
+    while q:
+        w,u=heapq.heappop(q)
+        if seen[u]:
+            continue
+        seen[u]=True
+        total+=w;count+=1
+        for v,c in g[u]:
+            if not seen[v]:
+                heapq.heappush(q,(c,v))
+    return total if count==n else None
+
+e=[(0,1,1),(0,2,2),(1,3,3),(1,2,4),(2,3,5)]
+assert prim(4,e)==kruskal(4,e)==6
+assert prim(5,e) is None and kruskal(5,e) is None
+assert prim(0,[])==kruskal(0,[])==0
+assert prim(2,[(0,1,-3)])==kruskal(2,[(0,1,-3)])==-3
+~~~
+
+

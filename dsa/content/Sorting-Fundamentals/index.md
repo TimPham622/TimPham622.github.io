@@ -1,0 +1,224 @@
+---
+title: Sorting fundamentals
+group: Algorithms
+order: 13
+---
+
+
+Imagine a file manager showing hundreds of downloads. Sorting by date puts the most recent files together; sorting by name lets us find a particular file more easily. Sorting changes the order of records according to a key, without losing or inventing records.
+
+## A. What does sorted mean?
+
+For ascending integer order, each entry must be no greater than the entry after it. Equal values are allowed. For records, we may compare only one field, such as the date, rather than the entire record.
+
+A correct sort must preserve every occurrence. If [5,2,5] becomes [2,5], it is ordered but not a correct sort: one 5 disappeared.
+
+Stability matters when several records have equal keys. Suppose the records (Ada, 80), (Ben, 70), (Chen, 80) are already in name order. A stable sort by mark gives Ben, Ada, Chen. Ada and Chen stay in their original relative order. An unstable sort may exchange them. An in-place sort works on the original array with only constant extra element storage; we separately account for any recursion stack.
+
+~~~context
+{"title":"Sorting files","paragraphs":["A file manager can display the same set of files in name, size or date order. The selected column determines the key. A stable sort lets a second ordering retain the earlier ordering within ties.","Python's sorted function returns a new list, while list.sort changes the list itself. Both support a key function and guarantee stability."],"reference":{"label":"Python sorting guide","url":"https://docs.python.org/3/howto/sorting.html"},"image":"directory-tree","caption":"Konqueror file manager displaying a directory hierarchy."}
+~~~
+
+## B. Selection sort
+
+Start with [5,2,4,1]. We want the smallest value in position zero. Scan the entire unsorted portion, remembering the index of the smallest value seen. Only after the scan ends do we swap that value into position zero. We never need to touch that position again.
+
+~~~array
+{"values":[5,2,4,1],"highlight":[3],"caption":"The scan has found 1, the smallest entry."}
+~~~
+
+~~~array
+{"values":[1,2,4,5],"highlight":[0],"caption":"After swapping, the first position is final."}
+~~~
+
+For the next pass, find the smallest of the remaining entries and put it at position one. The sorted prefix grows one position at a time. Finding a minimum is cheap for a small array, but doing it repeatedly costs many comparisons.
+
+~~~pseudocode
+FOR i FROM 0 TO n-2
+    best ← i
+    FOR j FROM i+1 TO n-1
+        IF a[j] < a[best]
+            best ← j
+    SWAP a[i], a[best]
+~~~
+
+The first scan compares n-1 entries, the next n-2, and so on. The sum is n(n-1)/2, hence time is $\Theta(n^2)$ even if the input is already sorted. There are at most n-1 swaps and $O(1)$ auxiliary space. Swapping across equal records can change their order, so this version is not stable.
+
+## C. Bubble sort
+
+Instead of searching for a minimum, compare neighbouring entries. If the left entry is greater than the right, swap them. After one complete left-to-right pass the largest remaining entry must have reached the right end: each comparison carries the larger of the two entries forward.
+
+| Comparison in first pass | Array after decision |
+| --- | --- |
+| 5 and 2 | 2,5,4,1 |
+| 5 and 4 | 2,4,5,1 |
+| 5 and 1 | 2,4,1,5 |
+
+~~~array
+{"values":[2,4,1,5],"highlight":[3],"caption":"The largest value is now in its final position."}
+~~~
+
+Repeat on the shortened prefix. If a full pass makes no swaps, every adjacent pair is already in order and the sort can stop. Swapping only strictly out-of-order pairs preserves the order of equal entries.
+
+~~~pseudocode
+FOR end FROM n-1 DOWN TO 1
+    changed ← false
+    FOR j FROM 0 TO end-1
+        IF a[j] > a[j+1]
+            SWAP a[j], a[j+1]
+            changed ← true
+    IF NOT changed
+        BREAK
+~~~
+
+Worst-case time is quadratic, as a reverse-ordered array needs many swaps. The early-stop version needs only one pass on sorted data, so best-case time is linear. Auxiliary space is constant.
+
+## D. Insertion sort
+
+Suppose the first three entries are already sorted: [2,4,5,1]. To extend that sorted prefix, remember the next value (1). Shift larger entries one position right until there is room for it. We save the value first because shifting overwrites its original position.
+
+~~~array
+{"values":[2,4,5,1],"highlight":[3],"caption":"The next key is 1."}
+~~~
+
+~~~array
+{"values":[1,2,4,5],"highlight":[0],"caption":"The key is inserted before every larger entry."}
+~~~
+
+~~~pseudocode
+FOR i FROM 1 TO n-1
+    key ← a[i]
+    j ← i
+    WHILE j > 0 AND a[j-1] > key
+        a[j] ← a[j-1]
+        j ← j-1
+    a[j] ← key
+~~~
+
+The invariant is that the prefix before i is sorted and contains exactly its original entries. Shifting larger values and inserting the key extends that property. Strict comparison keeps equal records in their earlier order.
+
+If the input is nearly sorted, only a few shifts are needed. In the worst case every new key moves to the front, giving the same triangular sum as selection sort. Time is $O(n^2)$, best case $\Theta(n)$, working space $O(1)$.
+
+## E. Comparing the methods
+
+| Algorithm | Best time | Worst time | Stable? |
+| --- | --- | --- | --- |
+| Selection | $\Theta(n^2)$ | $\Theta(n^2)$ | No |
+| Bubble with early stop | $\Theta(n)$ | $\Theta(n^2)$ | Yes |
+| Insertion | $\Theta(n)$ | $\Theta(n^2)$ | Yes |
+
+For larger unsorted collections we usually need a different approach. C++ std::sort and Python sorted are preferable for ordinary software; the elementary algorithms teach the mechanics of ordering and moving entries. Try [VisuAlgo sorting](https://visualgo.net/en/sorting).
+
+## F. Binary search boundaries
+
+A sorted array lets us ask a different question from exact search: where should a new value be inserted to keep the order? For [2,4,4,7], the first position with a value at least 4 is index 1. The first position with a value greater than 4 is index 3. Together these positions describe the half-open range of all 4s. The boundary can also be n when every entry is smaller.
+
+Keep [lo,hi) as the range containing unchecked positions. If a[mid] is smaller than x, none of the positions through mid can be the first qualifying position. Move lo to mid+1. Otherwise mid qualifies, but there may be an earlier qualifying position. Move hi to mid. When lo equals hi, that index is the boundary.
+
+~~~pseudocode
+FUNCTION lower_bound(a,x)
+    lo ← 0; hi ← LENGTH(a)
+    WHILE lo < hi
+        mid ← lo + FLOOR((hi-lo)/2)
+        IF a[mid] < x
+            lo ← mid+1
+        ELSE
+            hi ← mid
+    RETURN lo
+~~~
+
+Changing the comparison to a[mid] ≤ x gives upper_bound, the first position strictly greater than x. Each iteration at least halves the unchecked range, so the time is O(log(n+1)) and the loop needs constant working storage. C++ provides std::lower_bound and std::upper_bound; Python provides bisect_left and bisect_right. The returned position may be the length of the array. Check it before reading an element.
+
+## G. Implementations
+
+Each function changes its input list. Compare all three against a library sort, including empty, repeated and negative values.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <vector>
+using namespace std;
+void selection(vector<int>& a){
+    int n=a.size();
+    for(int i=0;i+1<n;++i){
+        int best=i;
+        for(int j=i+1;j<n;++j) if(a[j]<a[best]) best=j;
+        swap(a[i],a[best]);
+    }
+}
+void bubble(vector<int>& a){
+    for(int end=int(a.size())-1;end>0;--end){
+        bool changed=false;
+        for(int j=0;j<end;++j) if(a[j]>a[j+1]){
+            swap(a[j],a[j+1]);changed=true;
+        }
+        if(!changed)break;
+    }
+}
+void insertion(vector<int>& a){
+    for(int i=1;i<int(a.size());++i){
+        int x=a[i],j=i;
+        while(j>0 && a[j-1]>x){a[j]=a[j-1];--j;}
+        a[j]=x;
+    }
+}
+int lower(const vector<int>& a,int x){
+    int lo=0,hi=a.size();
+    while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}
+    return lo;
+}
+int main(){
+    assert(lower({2,4,4,7},4)==1 && lower({2,4,4,7},8)==4 && lower({},2)==0);
+    for(vector<int> a:vector<vector<int>>{{},{5},{5,2,4,1},{3,-1,3,0},{1,2,3}}){
+        auto expected=a;sort(expected.begin(),expected.end());
+        for(auto f:{selection,bubble,insertion}){auto b=a;f(b);assert(b==expected);}
+    }
+}
+~~~
+
+### Python
+~~~python
+def selection(a):
+    for i in range(len(a)-1):
+        best=i
+        for j in range(i+1,len(a)):
+            if a[j]<a[best]:
+                best=j
+        a[i],a[best]=a[best],a[i]
+
+def bubble(a):
+    for end in range(len(a)-1,0,-1):
+        changed=False
+        for j in range(end):
+            if a[j]>a[j+1]:
+                a[j],a[j+1]=a[j+1],a[j]
+                changed=True
+        if not changed:
+            break
+
+def insertion(a):
+    for i in range(1,len(a)):
+        x,j=a[i],i
+        while j>0 and a[j-1]>x:
+            a[j]=a[j-1]
+            j-=1
+        a[j]=x
+
+def lower(a,x):
+    lo,hi=0,len(a)
+    while lo<hi:
+        mid=lo+(hi-lo)//2
+        if a[mid]<x:lo=mid+1
+        else:hi=mid
+    return lo
+
+assert lower([2,4,4,7],4)==1 and lower([2,4,4,7],8)==4 and lower([],2)==0
+for a in [[],[5],[5,2,4,1],[3,-1,3,0],[1,2,3]]:
+    for f in [selection,bubble,insertion]:
+        b=a.copy()
+        f(b)
+        assert b==sorted(a)
+~~~
+
+Continue to [Efficient sorting](/DSA-Guide/Efficient-Sorting/).

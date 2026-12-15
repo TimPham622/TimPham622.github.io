@@ -648,3 +648,5 @@ Combining the bounds, the result is $\Theta(n\log n)$.
 :::
 
 The process is to identify the input size, choose the work to count, derive the number of repetitions and simplify the resulting expression. A bound on execution time tells us nothing by itself about how much memory the program needs. That is the subject of the [next lesson](/DSA-Guide/Algorithm-Analysis/Space-Complexity/).
+
+The [sorting chapters](/DSA-Guide/Sorting-Fundamentals/) apply these growth rates to practical algorithms. [Computational complexity](/DSA-Guide/Computational-Complexity/) later distinguishes polynomial-time solvability from polynomial-time verification and explains NP-completeness.

@@ -1,0 +1,243 @@
+---
+title: Backtracking and heuristic search
+group: Algorithms
+order: 29
+---
+
+
+Some problems have a large collection of possible answers. Rather than construct every complete answer, build a partial answer and ask whether it can still become valid. If it cannot, stop exploring that branch.
+
+## A. Backtracking
+
+Suppose a program must choose a subset of three items A,B,C. At each step either include the next item or leave it out. The choices form a decision tree. A call remembers the decisions made so far.
+
+~~~tikz Decision tree for including or excluding the first two items
+\begin{tikzpicture}
+\node[dsa cell] (r) at (0,0) {Start};
+\node[dsa cell] (a) at (-2,-1.3) {A};
+\node[dsa cell] (b) at (2,-1.3) {none};
+\node[dsa cell] (c) at (-3,-2.6) {A,B};
+\node[dsa cell] (d) at (-1,-2.6) {A};
+\node[dsa cell] (e) at (1,-2.6) {B};
+\node[dsa cell] (f) at (3,-2.6) {none};
+\foreach \x/\y in {r/a,r/b,a/c,a/d,b/e,b/f}{\draw[dsa arrow] (\x)--(\y);}
+\end{tikzpicture}
+~~~
+
+Choose, explore, then undo the choice before exploring another option. This is called backtracking. When we change a shared collection, the undo step matters: the next branch must start with exactly the earlier partial answer.
+
+~~~pseudocode
+PROCEDURE subsets(i)
+    IF i = n
+        REPORT a copy of chosen
+        RETURN
+    subsets(i+1)
+    APPEND a[i] TO chosen
+    subsets(i+1)
+    REMOVE last item FROM chosen
+~~~
+
+There are 2^n possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
+
+## B. Sudoku
+
+A Sudoku grid has nine rows, nine columns and nine 3×3 boxes. Each must contain digits 1 through 9 without repetition. Start with a valid partially filled grid. Find an empty cell. Try digits that are absent from that cell's row, column and box. If none work, return failure to the caller.
+
+If a candidate leads to a contradiction later, restore the cell to empty and try another candidate. A successful recursive call leaves the completed grid in place. A failed call restores the grid to the state it received.
+
+~~~pseudocode
+FUNCTION solve(board)
+    find an empty cell (r,c)
+    IF no empty cell exists
+        RETURN true
+    FOR digit FROM 1 TO 9
+        IF digit is allowed at (r,c)
+            board[r][c] ← digit
+            IF solve(board)
+                RETURN true
+            board[r][c] ← EMPTY
+    RETURN false
+~~~
+
+The algorithm never tries an immediately illegal move. It can still take exponential time in the number of empty cells: a crude upper bound is 9^e attempted combinations for e empty cells. Choosing the empty cell with the fewest legal options can reveal contradictions sooner. Our code uses the first empty cell for clarity. The stack has at most e+1 calls.
+
+## C. Best-first search
+
+For pathfinding, we often want to choose the next location based on how promising it looks. BFS uses a queue, DFS a stack and Dijkstra a priority queue ordered by known cost. Best-first search is a broader family in which a priority determines the next state explored.
+
+Let h(u) estimate how far a vertex u is from the goal. Greedy best-first search chooses the vertex with the smallest h. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
+
+## D. A* search
+
+A* combines the two kinds of information. Let g(u) be the best known cost from the start to u, and h(u) an estimate of the remaining cost. The priority is
+
+$$
+f(u)=g(u)+h(u).
+$$
+
+On a four-direction grid where each step costs one, Manhattan distance (the absolute row difference plus absolute column difference) is a lower bound on the remaining cost. Walls can make the actual route longer, but cannot make it shorter. A heuristic that never overestimates the true remaining cost is called admissible.
+
+~~~tikz Grid with start S, goal G, walls and a possible route around them
+\begin{tikzpicture}
+\foreach \r in {0,...,3}{\foreach \c in {0,...,4}{
+\node[dsa cell,minimum width=.75cm,minimum height=.75cm] at (.75*\c,-.75*\r) {};
+}}
+\foreach \r/\c in {0/2,1/2,2/2}{\node[dsa cell,fill=gray!40,minimum width=.75cm,minimum height=.75cm] at (.75*\c,-.75*\r) {};}
+\node[dsa cell,dsa highlight,minimum width=.75cm,minimum height=.75cm] at (0,0) {S};
+\node[dsa cell,dsa highlight,minimum width=.75cm,minimum height=.75cm] at (3,0) {G};
+\draw[dsa arrow,very thick] (0,-.4)--(0,-2.25)--(3,-2.25)--(3,-.4);
+\end{tikzpicture}
+~~~
+
+A consistent heuristic also satisfies h(u) ≤ w(u,v)+h(v) for every edge. Manhattan distance is consistent for the grid above. With nonnegative costs, an admissible heuristic, h(goal)=0 and the ability to reopen improved vertices, A* can stop when it removes the goal with its current best cost. A cheaper goal path would still contain a frontier vertex with f no greater than that cheaper path cost, contradicting the choice of goal as minimum f.
+
+~~~pseudocode
+g[start] ← 0; other g values ← INFINITY
+pq ← MIN_HEAP containing (h(start),0,start)
+WHILE pq not empty
+    (priority,cost,u) ← POP_MIN(pq)
+    IF cost ≠ g[u]
+        CONTINUE
+    IF u = goal
+        RETURN cost
+    FOR EACH (v,w) IN adj[u]
+        IF cost+w < g[v]
+            g[v] ← cost+w
+            PUSH (g[v]+h(v),g[v],v) INTO pq
+RETURN NO_PATH
+~~~
+
+Setting h to zero gives Dijkstra. Greedy best-first uses h alone and cannot guarantee a cheapest route. A* can avoid exploring many unpromising vertices, but it has no general guarantee of exploring fewer vertices than Dijkstra. For a finite grid with a consistent heuristic each vertex is expanded at most once; lazy heap storage can be linear in edges. In implicit search spaces the number of possible states can itself be exponential.
+
+~~~context
+{"title":"Route finding","paragraphs":["A map application can represent roads or paths as weighted connections and use a heuristic based on distance to the destination. A* is particularly useful when the target is known, unlike a single-source search that needs distances to every location.","NetworkX provides an astar_path function that accepts a heuristic for estimating remaining cost."],"reference":{"label":"NetworkX A* documentation","url":"https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html"}}
+~~~
+
+## E. Implementations
+
+The Sudoku solver assumes valid initial clues and uses zero for empty. The search functions work on finite weighted graphs with nonnegative costs; best-first returns the cost of the route found, not necessarily the minimum. A* accepts admissible estimates with zero at the goal. Both allow improved distances and skip stale queue entries.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <functional>
+#include <queue>
+#include <tuple>
+#include <vector>
+using namespace std;
+using Board=vector<vector<int>>;
+bool allowed(const Board& b,int r,int c,int x){
+    for(int i=0;i<9;++i)
+        if(b[r][i]==x || b[i][c]==x || b[r/3*3+i/3][c/3*3+i%3]==x)return false;
+    return true;
+}
+bool sudoku(Board& b){
+    for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(!b[r][c]){
+        for(int x=1;x<=9;++x)if(allowed(b,r,c,x)){
+            b[r][c]=x;
+            if(sudoku(b))return true;
+            b[r][c]=0;
+        }
+        return false;
+    }
+    return true;
+}
+void subsets(const vector<int>& a,int i,vector<int>& chosen,vector<vector<int>>& out){
+    if(i==int(a.size())){out.push_back(chosen);return;}
+    subsets(a,i+1,chosen,out);
+    chosen.push_back(a[i]);subsets(a,i+1,chosen,out);chosen.pop_back();
+}
+using Graph=vector<vector<pair<int,int>>>;
+long long search(const Graph& g,int s,int goal,const vector<int>& h,bool greedy){
+    const long long INF=1LL<<60;
+    vector<long long>d(g.size(),INF);
+    using Entry=tuple<long long,long long,int>;
+    priority_queue<Entry,vector<Entry>,greater<Entry>> q;
+    d[s]=0;q.push({h[s],0,s});
+    while(!q.empty()){
+        auto [f,cost,u]=q.top();q.pop();
+        if(cost!=d[u])continue;
+        if(u==goal)return cost;
+        for(auto [v,w]:g[u])if(cost+w<d[v]){
+            d[v]=cost+w;q.push({(greedy?0:d[v])+h[v],d[v],v});
+        }
+    }
+    return -1;
+}
+int main(){
+    vector<int> chosen;vector<vector<int>> out;
+    subsets({1,2,3},0,chosen,out);assert(out.size()==8 && chosen.empty());
+    Board b{{5,3,0,0,7,0,0,0,0},{6,0,0,1,9,5,0,0,0},{0,9,8,0,0,0,0,6,0},
+      {8,0,0,0,6,0,0,0,3},{4,0,0,8,0,3,0,0,1},{7,0,0,0,2,0,0,0,6},
+      {0,6,0,0,0,0,2,8,0},{0,0,0,4,1,9,0,0,5},{0,0,0,0,8,0,0,7,9}};
+    assert(sudoku(b) && b[0][2]==4 && b[8][0]==3);
+    Graph g{{{1,10},{2,1}},{{3,1}},{{3,3}},{}};
+    vector<int> h{0,1,3,0};
+    assert(search(g,0,3,h,false)==4 && search(g,0,3,h,true)==11);
+    assert(search(g,3,0,h,false)==-1);
+}
+~~~
+
+### Python
+~~~python
+import heapq
+
+def allowed(b,r,c,x):
+    return all(b[r][i]!=x and b[i][c]!=x and
+               b[r//3*3+i//3][c//3*3+i%3]!=x for i in range(9))
+
+def sudoku(b):
+    for r in range(9):
+        for c in range(9):
+            if b[r][c]==0:
+                for x in range(1,10):
+                    if allowed(b,r,c,x):
+                        b[r][c]=x
+                        if sudoku(b):
+                            return True
+                        b[r][c]=0
+                return False
+    return True
+
+def subsets(a):
+    chosen,out=[],[]
+    def walk(i):
+        if i==len(a):
+            out.append(chosen.copy())
+            return
+        walk(i+1)
+        chosen.append(a[i])
+        walk(i+1)
+        chosen.pop()
+    walk(0)
+    return out
+
+def search(g,s,goal,h,greedy=False):
+    d=[float("inf")]*len(g)
+    d[s]=0
+    q=[(h[s],0,s)]
+    while q:
+        _,cost,u=heapq.heappop(q)
+        if cost!=d[u]:
+            continue
+        if u==goal:
+            return cost
+        for v,w in g[u]:
+            if cost+w<d[v]:
+                d[v]=cost+w
+                heapq.heappush(q,((0 if greedy else d[v])+h[v],d[v],v))
+    return -1
+
+assert len(subsets([1,2,3]))==8 and subsets([])==[[]]
+b=[[5,3,0,0,7,0,0,0,0],[6,0,0,1,9,5,0,0,0],[0,9,8,0,0,0,0,6,0],
+   [8,0,0,0,6,0,0,0,3],[4,0,0,8,0,3,0,0,1],[7,0,0,0,2,0,0,0,6],
+   [0,6,0,0,0,0,2,8,0],[0,0,0,4,1,9,0,0,5],[0,0,0,0,8,0,0,7,9]]
+assert sudoku(b) and b[0][2]==4 and b[8][0]==3
+g=[[(1,10),(2,1)],[(3,1)],[(3,3)],[]]
+h=[0,1,3,0]
+assert search(g,0,3,h)==4 and search(g,0,3,h,True)==11
+assert search(g,3,0,h)==-1
+~~~
+
+

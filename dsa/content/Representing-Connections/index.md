@@ -1,7 +1,7 @@
 ---
 title: Representing connections
-group: Data structures
-order: 11
+group: Algorithms
+order: 16
 description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
 ---
 
@@ -352,4 +352,4 @@ assert to_adj(3, []) == [[], [], []]
 assert to_matrix(0, []) == []
 ~~~
 
-The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. These algorithms belong to the Graphs chapter.
+The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. Continue to [Graphs](/DSA-Guide/Graphs/), where we develop those algorithms.

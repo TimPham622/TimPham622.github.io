@@ -715,4 +715,4 @@ class KthLargest:
 
 The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters.
 
-Before studying graph algorithms, continue to [Representing connections](/DSA-Guide/Representing-Connections/), which explains how to store networks and their edge costs.
+Next, [Tries](/DSA-Guide/Tries/) introduces shared prefixes. In the Algorithms group, [Efficient sorting](/DSA-Guide/Efficient-Sorting/#e-heapsort) uses heaps to sort arrays, and [Shortest paths](/DSA-Guide/Shortest-Paths/) uses priority queues to explore weighted networks.

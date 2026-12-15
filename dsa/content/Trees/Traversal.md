@@ -257,3 +257,5 @@ assert bfs(None) == iterative(None,"in") == []
 Very deep trees can exceed the language's recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.
 
 Try the inorder operation in [VisuAlgo](https://visualgo.net/en/bst) to see the visits on a different tree.
+
+[Graphs](/DSA-Guide/Graphs/) revisits both DFS and BFS for networks with cycles and multiple routes. The extra visited state prevents returning to an already discovered node.

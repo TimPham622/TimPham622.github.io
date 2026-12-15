@@ -1,0 +1,296 @@
+---
+title: Efficient sorting and selection
+group: Algorithms
+order: 14
+---
+
+
+Selection, bubble and insertion sort can all require quadratic work. Recursion and heaps give us ways to arrange much larger inputs without repeatedly scanning almost the entire array.
+
+## A. Partitioning
+
+Choose a value called the pivot. Our goal is to rearrange a range so that values smaller than the pivot come first, values equal to it come next, and larger values come last. Neither the smaller nor larger region has to be sorted yet.
+
+For [6,2,8,4,2,5], choose pivot 4. One valid result is [2,2,4,8,5,6]. The middle region is final when sorting that range, because all smaller values are on its left and larger values on its right.
+
+~~~array
+{"values":[6,2,8,4,2,5],"highlight":[3],"caption":"Choose 4 as the pivot value."}
+~~~
+
+~~~array
+{"values":[2,2,4,8,5,6],"highlight":[2],"caption":"One possible partition. Only the middle is fixed."}
+~~~
+
+Use three boundaries: lo through lt-1 contains smaller values, lt through i-1 contains equal values, i through gt-1 is unexamined, and gt through hi-1 contains larger values. All ranges exclude their right endpoint. Start with lt=i=lo and gt=hi. The unexamined region initially contains everything.
+
+When a value is smaller, swap it to lt and move both lt and i forward. If it is equal, move i forward. If it is larger, reduce gt and swap it with the value at gt. Do not move i yet: the incoming value has not been checked.
+
+~~~pseudocode
+FUNCTION partition(a,lo,hi,pivot)
+    lt ← lo; i ← lo; gt ← hi
+    WHILE i < gt
+        IF a[i] < pivot
+            SWAP a[i], a[lt]
+            i ← i+1; lt ← lt+1
+        ELSE IF a[i] > pivot
+            gt ← gt-1
+            SWAP a[i], a[gt]
+        ELSE
+            i ← i+1
+    RETURN (lt,gt)
+~~~
+
+Each iteration shrinks the unexamined region by one, giving linear work and constant extra storage. Choosing a pivot from the range ensures the equal region is nonempty. This three-way scheme avoids repeatedly sorting equal values.
+
+## B. Quicksort
+
+After partitioning, recursively sort the smaller and larger regions. Leave the equal region alone. A range of length zero or one is already sorted.
+
+~~~pseudocode
+PROCEDURE quicksort(a,lo,hi)
+    IF hi-lo ≤ 1
+        RETURN
+    pivot ← RANDOM VALUE FROM a[lo:hi]
+    (lt,gt) ← partition(a,lo,hi,pivot)
+    quicksort(a,lo,lt)
+    quicksort(a,gt,hi)
+~~~
+
+If every split is roughly even, each level of calls processes about n entries in total and there are about log₂ n levels. This gives $\Theta(n\log n)$ work. If one side repeatedly has n-1 entries, work is n+(n-1)+...+1, or quadratic. Random pivot selection makes the expected work $O(n\log n)$ for any fixed input with distinct keys; grouping equal values also helps repeated keys. Worst-case time remains quadratic. Recursive stack depth is expected logarithmic and worst-case linear. This implementation is unstable.
+
+## C. Quickselect
+
+Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based k, if lt ≤ k < gt, the answer is the pivot. If k is smaller than lt, continue only on the smaller region. Otherwise continue on the larger region.
+
+~~~pseudocode
+FUNCTION quickselect(a,k)
+    lo ← 0; hi ← LENGTH(a)
+    WHILE true
+        (lt,gt) ← partition(a,lo,hi,RANDOM VALUE FROM a[lo:hi])
+        IF k < lt
+            hi ← lt
+        ELSE IF k ≥ gt
+            lo ← gt
+        ELSE
+            RETURN a[k]
+~~~
+
+With balanced partitions the work is n+n/2+n/4+..., less than 2n. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.
+
+## D. Merge sort
+
+Quicksort partitions first and sorts afterwards. Merge sort splits by position first, sorts the two halves, then combines them. If we have sorted halves [2,6,8] and [1,4,5], compare their first unused entries. The smaller of those entries is the smallest remaining overall. Append it and advance only that half.
+
+| Left remaining | Right remaining | Output |
+| --- | --- | --- |
+| 2,6,8 | 1,4,5 | empty |
+| 2,6,8 | 4,5 | 1 |
+| 6,8 | 4,5 | 1,2 |
+| 6,8 | 5 | 1,2,4 |
+| 6,8 | empty | 1,2,4,5 |
+| empty | empty | 1,2,4,5,6,8 |
+
+~~~array
+{"values":[1,2,4,5,6,8],"highlight":[3],"caption":"Merging has preserved every value in sorted order."}
+~~~
+
+~~~pseudocode
+FUNCTION merge_sort(a)
+    IF LENGTH(a) ≤ 1
+        RETURN a
+    split a into left and right halves
+    left ← merge_sort(left)
+    right ← merge_sort(right)
+    out ← []
+    WHILE both halves have unused values
+        APPEND the smaller front value to out
+        advance that half (choose left on ties)
+    APPEND remaining values
+    RETURN out
+~~~
+
+A merge of m entries performs at most m-1 comparisons and writes m entries. At a level, all ranges together contain n entries; each level costs linear work and the number of levels grows logarithmically. Time is $\Theta(n\log n)$, auxiliary space $O(n)$ for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.
+
+## E. Heapsort
+
+The [Heaps chapter](/DSA-Guide/Heaps/) showed how a max-heap keeps the largest value at its root. Build a max-heap inside the original array. Swap the root with the last entry. This fixes the largest value at the end. Exclude that entry from the heap and sift the new root down to restore heap order.
+
+~~~array
+{"values":[9,6,7,2,4],"highlight":[0],"caption":"A max-heap in array form."}
+~~~
+
+~~~array
+{"values":[4,6,7,2,9],"highlight":[4],"caption":"9 is final. Restore heap order only in the first four positions."}
+~~~
+
+~~~pseudocode
+BUILD_MAX_HEAP(a)
+FOR end FROM n-1 DOWN TO 1
+    SWAP a[0], a[end]
+    SIFT_DOWN(a,0,end)  // end is excluded from heap
+~~~
+
+Bottom-up construction takes linear time. There are n-1 removals, each requiring at most logarithmic work. Worst-case time is $O(n\log n)$, with constant working space for iterative sift-down. Swaps make heapsort unstable.
+
+| Algorithm | Time (worst) | Extra working space (worst) | Stable |
+| --- | --- | --- | --- |
+| Quicksort | $O(n^2)$ | $O(n)$ stack | No |
+| Merge sort | $\Theta(n\log n)$ | $O(n)$ | Yes |
+| Heapsort | $O(n\log n)$ | $O(1)$ | No |
+| Quickselect | $O(n^2)$, expected linear | $O(1)$ | Not a sort |
+
+Try [VisuAlgo sorting](https://visualgo.net/en/sorting). In applications use std::sort or list.sort for general sorting; C++ std::nth_element offers selection without fully sorting.
+
+## F. Implementations
+
+The random generator is seeded here so test runs are reproducible. All ranges are half-open. Quickselect requires a valid k.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <random>
+#include <vector>
+#include <utility>
+using namespace std;
+mt19937 rng(23);
+pair<int,int> partition3(vector<int>& a,int lo,int hi){
+    int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
+    int lt=lo,i=lo,gt=hi;
+    while(i<gt){
+        if(a[i]<p)swap(a[lt++],a[i++]);
+        else if(a[i]>p)swap(a[i],a[--gt]);
+        else ++i;
+    }
+    return {lt,gt};
+}
+void quick(vector<int>& a,int lo,int hi){
+    if(hi-lo<=1)return;
+    auto [lt,gt]=partition3(a,lo,hi);
+    quick(a,lo,lt);quick(a,gt,hi);
+}
+int select_k(vector<int>& a,int k){
+    int lo=0,hi=a.size();
+    while(true){
+        auto [lt,gt]=partition3(a,lo,hi);
+        if(k<lt)hi=lt;else if(k>=gt)lo=gt;else return a[k];
+    }
+}
+vector<int> merge_sort(const vector<int>& a){
+    if(a.size()<=1)return a;
+    auto mid=a.begin()+a.size()/2;
+    auto l=merge_sort(vector<int>(a.begin(),mid));
+    auto r=merge_sort(vector<int>(mid,a.end()));
+    vector<int> out;size_t i=0,j=0;
+    while(i<l.size() && j<r.size())
+        out.push_back(l[i]<=r[j]?l[i++]:r[j++]);
+    while(i<l.size())out.push_back(l[i++]);
+    while(j<r.size())out.push_back(r[j++]);
+    return out;
+}
+void sift(vector<int>& a,int i,int n){
+    while(2*i+1<n){
+        int j=2*i+1;
+        if(j+1<n && a[j+1]>a[j])++j;
+        if(a[i]>=a[j])break;
+        swap(a[i],a[j]);i=j;
+    }
+}
+void heap_sort(vector<int>& a){
+    int n=a.size();
+    for(int i=n/2-1;i>=0;--i)sift(a,i,n);
+    for(int end=n-1;end>0;--end){swap(a[0],a[end]);sift(a,0,end);}
+}
+int main(){
+    for(int n=0;n<80;++n){
+        vector<int> a(n);
+        for(int& x:a)x=int(rng()%21)-10;
+        auto expected=a;sort(expected.begin(),expected.end());
+        auto b=a;quick(b,0,n);assert(b==expected);
+        b=a;heap_sort(b);assert(b==expected);
+        assert(merge_sort(a)==expected);
+        for(int k=0;k<n;++k){b=a;assert(select_k(b,k)==expected[k]);}
+    }
+}
+~~~
+
+### Python
+~~~python
+import random
+rng=random.Random(23)
+def partition3(a,lo,hi):
+    p=a[rng.randrange(lo,hi)]
+    lt=i=lo
+    gt=hi
+    while i<gt:
+        if a[i]<p:
+            a[lt],a[i]=a[i],a[lt]
+            lt+=1
+            i+=1
+        elif a[i]>p:
+            gt-=1
+            a[i],a[gt]=a[gt],a[i]
+        else:
+            i+=1
+    return lt,gt
+
+def quick(a,lo,hi):
+    if hi-lo<=1:
+        return
+    lt,gt=partition3(a,lo,hi)
+    quick(a,lo,lt)
+    quick(a,gt,hi)
+
+def select_k(a,k):
+    lo,hi=0,len(a)
+    while True:
+        lt,gt=partition3(a,lo,hi)
+        if k<lt:
+            hi=lt
+        elif k>=gt:
+            lo=gt
+        else:
+            return a[k]
+
+def merge_sort(a):
+    if len(a)<=1:
+        return a.copy()
+    mid=len(a)//2
+    l,r=merge_sort(a[:mid]),merge_sort(a[mid:])
+    i=j=0
+    out=[]
+    while i<len(l) and j<len(r):
+        if l[i]<=r[j]:
+            out.append(l[i]);i+=1
+        else:
+            out.append(r[j]);j+=1
+    return out+l[i:]+r[j:]
+
+def sift(a,i,n):
+    while 2*i+1<n:
+        j=2*i+1
+        if j+1<n and a[j+1]>a[j]:
+            j+=1
+        if a[i]>=a[j]:
+            break
+        a[i],a[j]=a[j],a[i]
+        i=j
+
+def heap_sort(a):
+    for i in range(len(a)//2-1,-1,-1):
+        sift(a,i,len(a))
+    for end in range(len(a)-1,0,-1):
+        a[0],a[end]=a[end],a[0]
+        sift(a,0,end)
+
+for n in range(80):
+    a=[rng.randrange(-10,11) for _ in range(n)]
+    expected=sorted(a)
+    b=a.copy();quick(b,0,n);assert b==expected
+    b=a.copy();heap_sort(b);assert b==expected
+    assert merge_sort(a)==expected
+    for k in range(n):
+        assert select_k(a.copy(),k)==expected[k]
+~~~
+
+Continue to [Non-comparison sorting](/DSA-Guide/Non-Comparison-Sorting/).

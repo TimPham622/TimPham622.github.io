@@ -63,7 +63,7 @@ C++ provides ordered associative containers std::set and std::map with logarithm
 
 The C++ lower_bound result is an iterator (a way to refer to an element), not an integer index. If it equals end(), no qualifying key exists. The Python index can equal len(a), with the same meaning. Use the set's member lower_bound rather than the generic binary-search algorithm on its iterators.
 
-For further reference, see [C++ set](https://en.cppreference.com/w/cpp/container/set) and [Python bisect](https://docs.python.org/3/library/bisect.html). Specialised trees, including tries and B-trees, are deferred to later chapters.
+For further reference, see [C++ set](https://en.cppreference.com/w/cpp/container/set) and [Python bisect](https://docs.python.org/3/library/bisect.html). The [Tries chapter](/DSA-Guide/Tries/) develops prefix trees. B-trees are introduced as an application here but their implementation is deferred.
 
 ## C. Worked problems
 

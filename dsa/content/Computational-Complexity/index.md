@@ -1,0 +1,234 @@
+---
+title: P, NP and computational complexity
+group: Advanced topics
+order: 31
+---
+
+
+We have learned algorithms that sort, search, connect networks and reuse previous calculations. Some problems remain difficult even after applying these techniques. To understand why, we need to distinguish how quickly an answer can be found from how quickly a proposed answer can be checked.
+
+## A. Decision problems
+
+A decision problem asks a yes/no question. For example: can a route visit every city exactly once, return to its starting city and cost at most 100? An optimisation problem asks for the best possible route. The decision version is useful because its answer is simply yes or no.
+
+Measure input size by the amount of information needed to describe the problem (usually bits). A numerical capacity of one million needs far fewer than one million bits to write. This distinction explains why the capacity-based knapsack algorithm is pseudo-polynomial.
+
+A polynomial running time is bounded by a fixed power of input length, such as n² or n³. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
+
+## B. P and NP
+
+P is the class of decision problems that a deterministic algorithm can solve in polynomial time. For example, asking whether two vertices are connected can be answered with BFS.
+
+NP is the class of decision problems for which every yes instance has a certificate of polynomial length that can be checked in polynomial time. A certificate is evidence supporting a yes answer. For a route problem, it might be the proposed sequence of cities. Check that every city appears once, all connections exist, and the total cost meets the limit. This verification is much easier than searching through every possible sequence.
+
+NP does not mean "not polynomial." Every problem in P is also in NP: a polynomial-time solver can decide the question without relying on a certificate. We do not know whether every problem in NP also has a polynomial-time algorithm. This is the P versus NP question.
+
+~~~tikz P inside NP, with NP-complete problems shown within NP and NP-hard extending beyond NP; schematic under the assumption P differs from NP
+\begin{tikzpicture}
+\draw[fill=dsablue!45,draw=dsablueedge,thick] (0,0) ellipse (3.2cm and 1.8cm);
+\draw[fill=dsaamber!30,fill opacity=.55,draw=dsaamberedge,thick] (2.1,0) ellipse (2.1cm and 1.15cm);
+\draw[fill=white,draw=dsablueedge] (-1.7,0) ellipse (.7cm and .6cm);
+\node at (-1.7,0) {P};
+\node at (-.8,1.3) {NP};
+\node[font=\small,align=center] at (1.4,0) {NP-\\complete};
+\node[font=\small] at (3.4,0) {NP-hard};
+\node[dsa index] at (0,-2.1) {One possible relationship if P differs from NP};
+\end{tikzpicture}
+~~~
+
+NP-hard means at least as hard as every problem in NP under polynomial-time reductions. NP-complete means both NP-hard and in NP. An NP-hard problem need not itself be a decision problem or belong to NP.
+
+## C. Reductions
+
+Suppose problem A can be transformed into problem B in polynomial time, with the same yes/no answer. Then any fast solver for B would give a fast solver for A: transform the input, run B's solver, return its answer.
+
+The arrow goes from A to B. To show B is hard, start with a known hard problem A and reduce A to B, not the reverse.
+
+~~~tikz Reduction transforms an instance of problem A into an instance of B, then a B solver gives the answer to A
+\begin{tikzpicture}
+\node[dsa cell,minimum width=2cm] (a) at (0,0) {Instance of A};
+\node[dsa cell,minimum width=2.2cm] (b) at (3,0) {Instance of B};
+\node[dsa cell,dsa highlight,minimum width=2cm] (c) at (6,0) {Yes or no};
+\draw[dsa arrow] (a)--node[above,font=\scriptsize]{Transform}(b);
+\draw[dsa arrow] (b)--node[above,font=\scriptsize]{Solve B}(c);
+\end{tikzpicture}
+~~~
+
+The transformation must preserve both yes and no answers and must not do the original exponential search itself. If any NP-complete problem has a polynomial-time algorithm, every problem in NP does.
+
+## D. SAT
+
+A Boolean variable is true or false. A literal is a variable or its negation. A clause is an OR of literals. A formula in conjunctive normal form is an AND of clauses.
+
+For example, (x OR y) AND (NOT x OR z) asks whether we can assign truth values that make both clauses true. Choosing x=false and y=true satisfies the first and makes NOT x true, so the second is also satisfied regardless of z.
+
+The satisfiability problem (SAT) asks whether any assignment makes the whole formula true. Checking an assignment is polynomial in the formula length. Trying all 2^n assignments is exponential in the number of variables. SAT is NP-complete (the Cook–Levin theorem); the formal proof is beyond this guide.
+
+A basic backtracking solver chooses one variable at a time. If a clause is already false and has no unassigned variables, stop exploring that branch. If every clause is already true, return success. Otherwise try the next variable both ways. This is exact but still exponential in the worst case. Modern SAT solvers use additional techniques, such as propagation and learning from conflicts.
+
+~~~pseudocode
+FUNCTION sat(clauses, assignment)
+    IF any clause is false with no unknown literals
+        RETURN false
+    IF every clause is already true
+        RETURN true
+    x ← an unassigned variable
+    assignment[x] ← false
+    IF sat(clauses,assignment)
+        RETURN true
+    assignment[x] ← true
+    IF sat(clauses,assignment)
+        RETURN true
+    assignment[x] ← UNKNOWN
+    RETURN false
+~~~
+
+A related reduction explains why the clique decision problem is hard. Given a formula with m clauses, create one vertex per literal occurrence. Connect vertices from different clauses unless they are opposite literals of the same variable. A clique of size m chooses one compatible literal from every clause: the corresponding assignment makes them all true. Conversely, a satisfying assignment provides one true literal per clause; these choices form such a clique. Constructing the graph takes polynomial time. Thus SAT reduces to clique, and clique is NP-complete because a proposed clique is also quickly checked.
+
+~~~context
+{"title":"Checking software constraints","paragraphs":["A SAT solver searches for truth assignments satisfying a set of conditions. Software verification and hardware design can encode requirements as logical constraints, then ask whether a contradictory or failing configuration exists.","The Z3 solver supports Boolean constraints along with richer arithmetic theories. Its interface lets a programmer assert conditions and check whether they are satisfiable."],"reference":{"label":"Z3 guide","url":"https://microsoft.github.io/z3guide/docs/logic/intro/"}}
+~~~
+
+
+## E. Travelling salesperson problem
+
+The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most B.
+
+To see the difference from shortest paths, Dijkstra can find a cheapest route between two locations without visiting every other location. TSP must include all locations, and choosing an inexpensive next edge may block a cheap complete tour.
+
+Fix one vertex as the starting point. There are (n-1)! orders of the remaining vertices. Check each order, add the closing edge and retain the smallest cost. Time is O(n!) for this direct enumeration. The result is exact, but growth is severe. A decision version can stop when any qualifying tour is found.
+
+The Hamiltonian cycle problem asks whether an undirected graph contains a cycle visiting every vertex exactly once. It is NP-complete. Reduce it to TSP: create a complete graph on the same n vertices. Give original edges cost 1 and every missing edge cost 2. A tour has n edges. It costs at most n precisely when every edge is an original edge, which is precisely a Hamiltonian cycle. The construction needs O(n²) entries, so it is polynomial.
+
+This proves the decision version of TSP is NP-hard; it belongs to NP because a proposed tour is quickly checked. Hence it is NP-complete. Optimisation TSP is NP-hard: a solver for the minimum cost would also answer the decision question.
+
+## F. What hardness means in practice
+
+NP-complete does not mean every instance takes exponential time or that no efficient practical methods exist. Small inputs, restricted cases and good pruning can make a large difference. Approximation algorithms may give useful answers without guaranteeing the exact optimum. Heuristics may work well but lack a general quality guarantee. The unresolved issue is whether a polynomial-time exact algorithm exists for every input of an NP-complete problem.
+
+| Question | Main idea |
+| --- | --- |
+| P | Solve quickly in polynomial time |
+| NP | Verify a yes certificate in polynomial time |
+| NP-hard | Every NP problem reduces to it |
+| NP-complete | Both in NP and NP-hard |
+
+See [Clay Mathematics Institute: P versus NP](https://www.claymath.org/millennium/p-vs-np/).
+
+## G. Implementations
+
+These examples implement exact backtracking SAT and direct TSP enumeration for small inputs, not a polynomial-time solution. SAT literals are signed integers from -n to n excluding zero; positive means true, negative means negated. TSP takes a complete nonnegative integer cost matrix, with sums fitting the integer type. The Hamiltonian-cycle reduction builds its matrix using the original adjacency matrix.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <cstdlib>
+#include <functional>
+#include <limits>
+#include <numeric>
+#include <vector>
+using namespace std;
+bool sat(int n,const vector<vector<int>>& clauses){
+    vector<int> a(n+1,-1);
+    function<bool()> solve=[&](){
+        bool all=true;
+        for(auto& c:clauses){
+            bool ok=false,unknown=false;
+            for(int lit:c){
+                int v=a[abs(lit)];
+                if(v<0)unknown=true;
+                else if((lit>0 && v==1)||(lit<0 && v==0))ok=true;
+            }
+            if(!ok && !unknown)return false;
+            if(!ok)all=false;
+        }
+        if(all)return true;
+        int x=1;while(a[x]!=-1)++x;
+        for(int v:{0,1}){a[x]=v;if(solve())return true;}
+        a[x]=-1;return false;
+    };
+    return solve();
+}
+long long tsp(const vector<vector<int>>& w){
+    int n=w.size();if(n<=1)return 0;
+    vector<int> p(n-1);iota(p.begin(),p.end(),1);
+    long long best=numeric_limits<long long>::max();
+    do{
+        long long cost=0;int u=0;
+        for(int v:p){cost+=w[u][v];u=v;}
+        cost+=w[u][0];best=min(best,cost);
+    }while(next_permutation(p.begin(),p.end()));
+    return best;
+}
+vector<vector<int>> reduction(const vector<vector<int>>& adj){
+    int n=adj.size();vector<vector<int>> w(n,vector<int>(n));
+    for(int i=0;i<n;++i)for(int j=0;j<n;++j)
+        if(i!=j)w[i][j]=adj[i][j]?1:2;
+    return w;
+}
+int main(){
+    assert(sat(3,{{1,2},{-1,3}}));
+    assert(!sat(1,{{1},{-1}}) && !sat(0,{{}}) && sat(0,{}));
+    vector<vector<int>> cycle{{0,1,0,1},{1,0,1,0},{0,1,0,1},{1,0,1,0}};
+    vector<vector<int>> path{{0,1,0,0},{1,0,1,0},{0,1,0,1},{0,0,1,0}};
+    assert(tsp(reduction(cycle))==4 && tsp(reduction(path))>4);
+    assert(tsp({})==0);
+}
+~~~
+
+### Python
+~~~python
+from itertools import permutations
+
+def sat(n,clauses):
+    a=[None]*(n+1)
+    def solve():
+        all_true=True
+        for clause in clauses:
+            ok=any(a[abs(lit)] is not None and
+                   a[abs(lit)]==(lit>0) for lit in clause)
+            unknown=any(a[abs(lit)] is None for lit in clause)
+            if not ok and not unknown:
+                return False
+            if not ok:
+                all_true=False
+        if all_true:
+            return True
+        x=next(i for i in range(1,n+1) if a[i] is None)
+        for value in [False,True]:
+            a[x]=value
+            if solve():
+                return True
+        a[x]=None
+        return False
+    return solve()
+
+def tsp(w):
+    n=len(w)
+    if n<=1:
+        return 0
+    best=float("inf")
+    for p in permutations(range(1,n)):
+        cost=0
+        u=0
+        for v in p:
+            cost+=w[u][v]
+            u=v
+        best=min(best,cost+w[u][0])
+    return best
+
+def reduction(adj):
+    n=len(adj)
+    return [[0 if i==j else (1 if adj[i][j] else 2)
+             for j in range(n)] for i in range(n)]
+
+assert sat(3,[[1,2],[-1,3]])
+assert not sat(1,[[1],[-1]]) and not sat(0,[[]]) and sat(0,[])
+cycle=[[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]]
+path=[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+assert tsp(reduction(cycle))==4 and tsp(reduction(path))>4
+assert tsp([])==0
+~~~
+
+

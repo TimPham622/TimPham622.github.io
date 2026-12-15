@@ -320,8 +320,9 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
     const connections = await readFile(path.join(temp, 'DSA-Guide/Representing-Connections/index.html'), 'utf8');
     assertSharedHeader(connections, '/DSA-Guide/Representing-Connections/');
-    assert.match(pq, /rel="next" href="\/DSA-Guide\/Representing-Connections\/"/);
-    assert.match(connections, /rel="prev" href="\/DSA-Guide\/Heaps\/Priority-Queues\/"/);
+    assert.match(pq, /rel="next" href="\/DSA-Guide\/Tries\/"/);
+    assert.match(connections, /rel="prev" href="\/DSA-Guide\/Non-Comparison-Sorting\/Applications\/"/);
+    assert.match(connections, /rel="next" href="\/DSA-Guide\/Graphs\/"/);
     assert.ok(home.includes('href="/DSA-Guide/Representing-Connections/"'));
     for (const section of ['b-edge-lists','c-adjacency-matrices','d-adjacency-lists','e-direction-and-cost','f-comparing-representations','g-c-and-python']) {
       assert.ok(connections.includes('id="'+section+'"'), section);
@@ -336,6 +337,30 @@ test('builds the actual guide including foundational analysis and all lesson dia
     for (const [,id] of connections.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
       assert.match(await readFile(path.join(temp,'DSA-Guide/assets/diagrams',id+'.svg'),'utf8'), /<svg\b/);
     }
+
+    const expandedRoutes=["Tries","Tries/Applications","Sorting-Fundamentals","Efficient-Sorting","Non-Comparison-Sorting","Non-Comparison-Sorting/Applications","Representing-Connections","Graphs","Graphs/Applications","Greedy-Algorithms","Greedy-Algorithms/Applications","Shortest-Paths","Shortest-Paths/Applications","Disjoint-Set-Union","Minimum-Spanning-Trees","Minimum-Spanning-Trees/Applications","Dynamic-Programming","Dynamic-Programming/Applications","Backtracking-and-Search","Backtracking-and-Search/Applications","Probabilistic-Data-Structures","Computational-Complexity"];
+    for (let i=0;i<expandedRoutes.length;i++) {
+      const route=expandedRoutes[i];
+      const article=await readFile(path.join(temp,'DSA-Guide',route,'index.html'),'utf8');
+      assertSharedHeader(article,'/DSA-Guide/'+route+'/');
+      assert.match(article,/data-code-default="open" open><summary class="code-label">Pseudocode/);
+      assert.match(article,/data-code-default="closed"><summary class="code-label">C\+\+/);
+      assert.match(article,/data-code-default="closed"><summary class="code-label">Python/);
+      assert.doesNotMatch(article,/data-dsa-visualiser=|assets\/visualisers\.js/);
+      if (route.endsWith('/Applications')) {
+        assert.equal((article.match(/<details class="worked-solution">/g)||[]).length,3,route);
+        assert.equal((article.match(/href="https:\/\/leetcode\.com\/problems\//g)||[]).length,3,route);
+      } else {
+        assert.match(article,/class="tikz-figure"/,route);
+      }
+      if(i+1<expandedRoutes.length) assert.ok(article.includes('rel="next" href="/DSA-Guide/'+expandedRoutes[i+1]+'/"'),route);
+      if(i>0) assert.ok(article.includes('rel="prev" href="/DSA-Guide/'+expandedRoutes[i-1]+'/"'),route);
+      for(const [,id] of article.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)){
+        assert.match(await readFile(path.join(temp,'DSA-Guide/assets/diagrams',id+'.svg'),'utf8'),/<svg\b/);
+      }
+    }
+    assert.match(home,/Algorithms/);
+    assert.match(home,/Advanced topics/);
     assert.match(html, /A faster way to build the heap/);
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/home-router.jpg"/);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/home-router.jpg'))).length > 0);
@@ -877,4 +902,32 @@ test('recursion examples and three worked solutions execute in C++17 and Python'
       execFileSync('python3',[pf],{timeout:30000});
     }
   } finally {await rm(temp,{recursive:true,force:true});}
+});
+
+test('bulk curriculum examples and all 24 worked problems run in C++17 and Python',async()=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-expanded-'));
+  try{
+    const routes=["Tries/index.md","Tries/Applications.md","Sorting-Fundamentals/index.md","Efficient-Sorting/index.md","Non-Comparison-Sorting/index.md","Non-Comparison-Sorting/Applications.md","Graphs/index.md","Graphs/Applications.md","Greedy-Algorithms/index.md","Greedy-Algorithms/Applications.md","Shortest-Paths/index.md","Shortest-Paths/Applications.md","Disjoint-Set-Union/index.md","Minimum-Spanning-Trees/index.md","Minimum-Spanning-Trees/Applications.md","Dynamic-Programming/index.md","Dynamic-Programming/Applications.md","Backtracking-and-Search/index.md","Backtracking-and-Search/Applications.md","Probabilistic-Data-Structures/index.md","Computational-Complexity/index.md"];
+    let total=0;
+    for(const route of routes){
+      const source=await readFile(new URL('../dsa/content/'+route,import.meta.url),'utf8');
+      const cpp=[...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+      const py=[...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+      assert.equal(cpp.length,route.endsWith('Applications.md')?3:1,route);
+      assert.equal(py.length,cpp.length,route);
+      for(let i=0;i<cpp.length;i++){
+        const cf=path.join(temp,'example.cpp'),bin=path.join(temp,'example');
+        const pf=path.join(temp,'example.py');
+        await writeFile(cf,cpp[i]);
+        await writeFile(pf,py[i]);
+        try{
+          execFileSync('g++',['-std=c++17','-O2','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+          execFileSync(bin,[],{timeout:30000});
+          execFileSync('python3',[pf],{timeout:30000});
+        }catch(error){throw new Error(route+' example '+(i+1)+': '+error.message,{cause:error});}
+        total++;
+      }
+    }
+    assert.equal(total,37);
+  }finally{await rm(temp,{recursive:true,force:true});}
 });
