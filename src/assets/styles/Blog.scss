@@ -556,3 +556,67 @@
     text-align: left;
   }
 }
+
+/* Keep the original article design, with tighter spacing on phones. */
+@media (max-width: 600px) {
+  .blog-main.blog-article {
+    width: min(100% - 32px, 800px);
+    padding-top: 84px;
+    padding-bottom: 40px;
+  }
+
+  .blog-article a.blog-back {
+    margin-bottom: 14px;
+  }
+
+  .blog-article .blog-page-header {
+    margin-bottom: 20px;
+  }
+
+  .blog-article .blog-page-header h1 {
+    margin-bottom: 10px;
+  }
+
+  .blog-article .blog-page-header hr {
+    margin-bottom: 12px;
+  }
+
+  .blog-article .blog-meta {
+    margin: 6px 0 8px;
+  }
+
+  .blog-article .blog-tags {
+    margin-top: 8px;
+  }
+
+  .blog-article .blog-cover,
+  .blog-article .blog-toc-mobile {
+    margin-bottom: 20px;
+  }
+
+  .blog-article .blog-prose h2 {
+    margin-top: 1.4em;
+  }
+
+  .blog-article .blog-prose h3 {
+    margin-top: 1.3em;
+  }
+
+  .blog-article .blog-prose :is(h4, h5, h6) {
+    margin-top: 1.2em;
+  }
+
+  .blog-article .blog-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .blog-article .blog-post-navigation {
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 14px;
+  }
+
+  .blog-article a.blog-back-bottom {
+    margin: 20px 0 0;
+  }
+}
