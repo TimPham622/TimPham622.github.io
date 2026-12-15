@@ -64,7 +64,7 @@ A binary max-heap is a complete binary tree in which every parent is greater tha
 
 Follow a path from the root to any leaf. Each step can only decrease the value or leave it unchanged. Therefore the root is at least as large as every other value in the tree.
 
-For example, follow the path 10 → 8 → 3. We know 10 ≥ 8 and 8 ≥ 3, so 10 ≥ 3. The same argument works for any node, including one that is not a leaf. This is how a rule involving only nearby nodes gives us a guarantee about the largest value in the entire tree.
+For example, follow the path $10 \to  8 \to  3$. We know $10 \ge  8$ and $8 \ge  3$, so $10 \ge  3$. The same argument works for any node, including one that is not a leaf. This is how a rule involving only nearby nodes gives us a guarantee about the largest value in the entire tree.
 
 Notice that 5 is to the left of 8. That is perfectly legal: the heap property says nothing about the relative order of siblings.
 
@@ -81,7 +81,7 @@ Consider these two complete binary trees.
 
 **Solution**
 
-Tree A is a max-heap. Tree B is not, even though its root contains the largest element. The parent 5 is smaller than its child 9.
+Tree A is a max-heap. Tree $B$ is not, even though its root contains the largest element. The parent 5 is smaller than its child 9.
 :::
 
 A **min-heap** reverses the inequality. Its root contains the smallest value. Everything we develop for max-heaps can be adapted to min-heaps by reversing the comparisons.
@@ -203,7 +203,7 @@ PROCEDURE SIFT_DOWN(A, i)
         i ← child
 ~~~
 
-The variable child holds the index of the larger existing child. It starts at the left child, because the loop condition guarantees that this child exists. Only read the right child if its index is inside the array. After a swap, i changes to the position of the value that moved down. We repeat from there, not from the root.
+The variable child holds the index of the larger existing child. It starts at the left child, because the loop condition guarantees that this child exists. Only read the right child if its index is inside the array. After a swap, $i$ changes to the position of the value that moved down. We repeat from there, not from the root.
 
 ## E. Building an entire heap
 
@@ -254,7 +254,7 @@ Move to index 1. Its value, 10, is larger than both 5 and 1, so no swap is neede
 {"values":[4,10,8,5,1,3,2],"highlight":[1,3,4],"caption":"Step 3. Inspect index 1; its subtree is already a heap."}
 ~~~
 
-Now both subtrees below the root are heaps. Sift down the root, as we did in Section D.
+Now both subtrees below the root are heaps. Sift down the root, as we did in Section $D$.
 
 ~~~heap
 {"values":[10,4,8,5,1,3,2],"highlight":[0,1],"caption":"Step 4. Swap 4 with the larger child, 10."}
@@ -408,7 +408,7 @@ Output:
 
 The outer loop does nothing for an empty array or an array with a single element. In either case there are no parents to repair.
 
-The standard library also provides std::make_heap (in the algorithm header). Its default ordering constructs a max-heap.
+The standard library also provides `std::make_heap` (in the algorithm header). Its default ordering constructs a max-heap.
 
 ~~~cpp
 #include <algorithm>
@@ -456,7 +456,7 @@ Output:
 [10, 5, 8, 4, 1, 3, 2]
 ~~~
 
-Python's heapq module traditionally builds **min-heaps**. Python 3.14 and later also provide heapify_max.
+Python's heapq module traditionally builds **min-heaps**. Python 3.14 and later also provide `heapify_max`.
 
 ~~~python
 import heapq

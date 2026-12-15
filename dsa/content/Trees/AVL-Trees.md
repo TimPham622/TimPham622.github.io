@@ -10,13 +10,13 @@ Imagine designing a classification questionnaire. A useful yes-or-no question di
 
 An ordinary BST can become a chain. An AVL tree is a BST that repairs its shape after insertions and deletions. It is named after G. M. Adelson-Velsky and E. M. Landis, who introduced the structure in 1962.
 
-We use edge-based height: height(NONE) = -1, and a leaf has height 0.
+We use edge-based height: height(`NONE`) = -1, and a leaf has height 0.
 
 $$
 h(p)=1+\max(h(p.left),h(p.right)).
 $$
 
-Define the balance factor of p as
+Define the balance factor of $p$ as
 
 $$
 b(p)=h(p.left)-h(p.right).
@@ -68,7 +68,7 @@ A right rotation makes the left child the new root of the affected subtree. If t
 \end{tikzpicture}
 ~~~
 
-Before and after rotation, every key in A is less than q, every key in B is between q and p, and every key in C exceeds p. The inorder sequence is unchanged. A left rotation reverses the direction of this operation.
+Before and after rotation, every key in $A$ is less than $q$, every key in $B$ is between $q$ and $p$, and every key in $C$ exceeds $p$. The inorder sequence is unchanged. A left rotation reverses the direction of this operation.
 
 ~~~pseudocode
 FUNCTION rotate_right(p)
@@ -88,11 +88,11 @@ FUNCTION rotate_left(p)
     RETURN q
 ~~~
 
-Update p first because q's height now depends on p. Each rotation changes only a fixed number of references and heights, so it takes constant time.
+Update $p$ first because the height of $q$ now depends on $p$. Each rotation changes only a fixed number of references and heights, so it takes constant time.
 
 ## C. Four cases
 
-If p is left-heavy, its left child may lean left or right. If the left child leans right, first rotate that child left. This converts the problem into the ordinary right-rotation case. The other side is symmetric.
+If $p$ is left-heavy, its left child may lean left or right. If the left child leans right, first rotate that child left. This converts the problem into the ordinary right-rotation case. The other side is symmetric.
 
 ~~~tikz Left-right case: rotate the child left and then the root right
 \begin{tikzpicture}
@@ -113,12 +113,12 @@ If p is left-heavy, its left child may lean left or right. If the left child lea
 \end{tikzpicture}
 ~~~
 
-| Shape | Condition at p | Repair |
+| Shape | Condition at $p$ | Repair |
 | --- | --- | --- |
-| Left-left | b(p)>1, b(p.left)≥0 | Right rotation at p |
-| Left-right | b(p)>1, b(p.left)<0 | Left rotation at child, right at p |
-| Right-right | b(p)<-1, b(p.right)≤0 | Left rotation at p |
-| Right-left | b(p)<-1, b(p.right)>0 | Right rotation at child, left at p |
+| Left-left | $b(p)>1,\ b(p.\text{left})\ge 0$ | Right rotation at $p$ |
+| Left-right | $b(p)>1,\ b(p.\text{left})<0$ | Left rotation at child, right at $p$ |
+| Right-right | $b(p)<-1,\ b(p.\text{right})\le 0$ | Left rotation at $p$ |
+| Right-left | $b(p)<-1,\ b(p.\text{right})>0$ | Right rotation at child, left at $p$ |
 
 The equality cases are important during deletion. The heavy child can have balance factor zero.
 
@@ -172,9 +172,9 @@ The replacement child in a zero- or one-child deletion is already balanced. All 
 
 ## E. Why height stays logarithmic
 
-The minimum possible number of nodes at each height is a recurrence relation. To create a tree of height h with as few nodes as possible, one child needs height h-1, and the AVL condition allows the other child to be no shorter than h-2. These are two smaller instances of the same minimum-node question. The recurrence resembles a Fibonacci sequence. Its growth supplies the reason a tree with a fixed number of keys cannot acquire an arbitrarily large height.
+The minimum possible number of nodes at each height is a recurrence relation. To create a tree of height $h$ with as few nodes as possible, one child needs height $h-1$, and the AVL condition allows the other child to be no shorter than $h-2$. These are two smaller instances of the same minimum-node question. The recurrence resembles a Fibonacci sequence. Its growth supplies the reason a tree with a fixed number of keys cannot acquire an arbitrarily large height.
 
-Let N(h) be the smallest number of nodes in an AVL tree of height h. An empty tree has N(-1)=0 and a leaf has N(0)=1. To reach height h, one child must have height h-1. The other must be at least h-2; otherwise the heights differ by more than one.
+Let $N(h)$ be the smallest number of nodes in an AVL tree of height $h$. An empty tree has $N(-1)=0$ and a leaf has $N(0)=1$. To reach height $h$, one child must have height $h-1$. The other must be at least $h-2$; otherwise the heights differ by more than one.
 
 $$
 N(h)=1+N(h-1)+N(h-2).
@@ -189,13 +189,13 @@ $$
 | 3 | 7 |
 | 4 | 12 |
 
-For h≥2, N(h-1)≥N(h-2). Therefore N(h)+1≥2(N(h-2)+1). Applying this inequality repeatedly reduces the height by two each time while multiplying the lower bound by two. Starting from the leaf or height-one case gives
+For $h\ge 2$, $N(h-1)\ge N(h-2)$. Therefore $N(h)+1\ge 2(N(h-2)+1)$. Applying this inequality repeatedly reduces the height by two each time while multiplying the lower bound by two. Starting from the leaf or height-one case gives
 
 $$
 n+1\ge N(h)+1\ge 2^{\lfloor h/2\rfloor}.
 $$
 
-Taking logarithms shows that h grows at most proportionally to $\log_2(n+1)$. Thus for nonempty trees, search, insertion and deletion take $O(\log(n+1))$ time, and recursive updates need $O(\log(n+1))$ working memory. The stored nodes occupy $O(n)$ space. This bound depends on maintaining the AVL rule at every node, not just at the root.
+Taking logarithms shows that $h$ grows at most proportionally to $\log_2(n+1)$. Thus for nonempty trees, search, insertion and deletion take $O(\log(n+1))$ time, and recursive updates need $O(\log(n+1))$ working memory. The stored nodes occupy $O(n)$ space. This bound depends on maintaining the AVL rule at every node, not just at the root.
 
 Use [VisuAlgo AVL](https://visualgo.net/en/avl) or [David Galles' AVL visualiser](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html) to try inserting 30, 10, 20 and compare it with ordinary BST insertion. The guide itself uses static diagrams.
 

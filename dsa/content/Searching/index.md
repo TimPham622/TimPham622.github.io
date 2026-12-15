@@ -10,7 +10,7 @@ A search problem asks us to locate information. Sometimes the information is a p
 
 ## A. Linear search
 
-Suppose [8,2,5,3] is an unsorted sequence and we need to find 5. Without information about the order, the first entry does not tell us where 5 might be. Check each entry until we find a match or reach the end. This is linear search.
+Suppose `[8,2,5,3]` is an unsorted sequence and we need to find 5. Without information about the order, the first entry does not tell us where 5 might be. Check each entry until we find a match or reach the end. This is linear search.
 
 ~~~pseudocode
 FUNCTION linear_search(a,x)
@@ -20,7 +20,7 @@ FUNCTION linear_search(a,x)
     RETURN -1
 ~~~
 
-A search may finish immediately, but an absent target requires n comparisons. Worst-case time is O(n) and working storage O(1). If we repeatedly search the same data by key, a hash table may be a better choice. If we also need ordered information, sorting can help.
+A search may finish immediately, but an absent target requires $n$ comparisons. Worst-case time is $O(n)$ and working storage $O(1)$. If we repeatedly search the same data by key, a hash table may be a better choice. If we also need ordered information, sorting can help.
 
 ## B. Binary search
 
@@ -51,7 +51,7 @@ Now suppose the array is sorted. Compare the target with the middle entry. If th
 {"values":[1,3,5,7,9,12,15],"highlight":[5],"caption":"Only indices 4 through 6 remain. The middle entry is 12."}
 ~~~
 
-We use a half-open interval [lo,hi), so hi is one past the last candidate. This matches the array and recursion chapters. When lo equals hi, there are no candidates left.
+We use a half-open interval $[lo,hi)$, so `hi` is one past the last candidate. This matches the array and recursion chapters. When `lo` equals `hi`, there are no candidates left.
 
 ~~~pseudocode
 FUNCTION exact(a,x)
@@ -67,13 +67,13 @@ FUNCTION exact(a,x)
     RETURN -1
 ~~~
 
-Each unsuccessful comparison removes at least half of the candidate positions, rounding down the number that remain. After k such steps at most n/2^k positions remain. To reduce a positive n to at most one, require 2^k ≥ n, so k ≥ log₂ n. One final comparison is enough. Time is O(log(n+1)) for positive n, with constant work for an empty array. The loop uses constant extra memory. The recursive version in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/) uses a logarithmic call stack.
+Each unsuccessful comparison removes at least half of the candidate positions, rounding down the number that remain. After $k$ such steps at most $n/2^k$ positions remain. To reduce a positive $n$ to at most one, require $2^k \ge  n$, so $k \ge  \log_2 n$. One final comparison is enough. Time is $O(\log(n+1))$ for positive $n$, with constant work for an empty array. The loop uses constant extra memory. The recursive version in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/) uses a logarithmic call stack.
 
 ## C. Searching for a boundary
 
-If there are several copies of x, finding any copy may not answer the question. For [1,4,4,4,7], the first index whose value is at least 4 is 1; the first index whose value is greater than 4 is 4. The copies occupy the half-open range [1,4).
+If there are several copies of $x$, finding any copy may not answer the question. For `[1,4,4,4,7]`, the first index whose value is at least 4 is 1; the first index whose value is greater than 4 is 4. The copies occupy the half-open range $[1,4)$.
 
-The first index satisfying a rule is a useful general problem. For a sorted array, the condition a[i] ≥ x is false for a prefix and true for the rest. Such a condition is called a monotonic predicate. Here a predicate means a yes/no test; monotonic means its truth value changes direction at most once.
+The first index satisfying a rule is a useful general problem. For a sorted array, the condition $a[i]\ge x$ is false for a prefix and true for the rest. Such a condition is called a monotonic predicate. Here a predicate means a yes/no test; monotonic means its truth value changes direction at most once.
 
 ~~~array
 {"values":[1,4,4,4,7],"highlight":[1,4],"caption":"Lower boundary 1 and upper boundary 4 enclose the three copies of 4."}
@@ -91,17 +91,17 @@ FUNCTION lower_bound(a,x)
     RETURN lo
 ~~~
 
-When mid qualifies, do not discard it: it could be the first qualifying index. Set hi to mid, keeping mid as a possible boundary even though no further array access at hi is needed. At the end lo is the first qualifying index, or n if none qualifies.
+When `mid` qualifies, do not discard it: it could be the first qualifying index. Set `hi` to `mid`, keeping `mid` as a possible boundary even though no further array access at `hi` is needed. At the end `lo` is the first qualifying index, or $n$ if none qualifies.
 
-For upper_bound, replace the comparison a[mid] < x with a[mid] ≤ x. Subtract lower_bound from upper_bound to count occurrences. Check that lower_bound is within the array and actually equals x before treating it as an exact match.
+For `upper_bound`, replace the comparison $a[\text{mid}]<x$ with $a[\text{mid}]\le x$. Subtract `lower_bound` from `upper_bound` to count occurrences. Check that `lower_bound` is within the array and actually equals $x$ before treating it as an exact match.
 
-C++ offers std::lower_bound and std::upper_bound for ordered ranges; Python offers bisect_left and bisect_right. Searching a vector or list takes logarithmic time; inserting in the middle still takes linear time because entries must move.
+C++ offers `std::lower_bound` and `std::upper_bound` for ordered ranges; Python offers `bisect_left` and `bisect_right`. Searching a vector or list takes logarithmic time; inserting in the middle still takes linear time because entries must move.
 
 ## D. Searching a rotated sorted array
 
-Suppose a sorted array of distinct values has been rotated, giving [6,8,9,1,2,4]. We cannot simply discard one half by comparing the target with the middle. However, at least one of the two halves is still sorted.
+Suppose a sorted array of distinct values has been rotated, giving `[6,8,9,1,2,4]`. We cannot simply discard one half by comparing the target with the middle. However, at least one of the two halves is still sorted.
 
-If a[lo] ≤ a[mid], the left half is sorted. Check whether x lies between a[lo] and a[mid] (excluding mid, which we already tested). If so, search that half. Otherwise search the right half. If the left half is not sorted, the right half must be sorted; use its endpoints instead.
+If $a[\text{lo}]\le a[\text{mid}]$, the left half is sorted. Check whether $x$ lies between `a[lo]` and `a[mid]` (excluding `mid`, which we already tested). If so, search that half. Otherwise search the right half. If the left half is not sorted, the right half must be sorted; use its endpoints instead.
 
 ~~~pseudocode
 FUNCTION rotated(a,x)
@@ -123,7 +123,7 @@ FUNCTION rotated(a,x)
     RETURN -1
 ~~~
 
-Here we use inclusive endpoints because the test reads a[hi]. The interval becomes empty when lo > hi. Distinct keys let us identify the sorted half from the endpoints. With duplicates such as [1,1,1,3,1], equal endpoints can hide the rotation; a version that shrinks ambiguous endpoints may take linear time.
+Here we use inclusive endpoints because the test reads `a[hi]`. The interval becomes empty when `lo > hi`. Distinct keys let us identify the sorted half from the endpoints. With duplicates such as `[1,1,1,3,1]`, equal endpoints can hide the rotation; a version that shrinks ambiguous endpoints may take linear time.
 
 ## E. Binary search on the answer
 
@@ -146,9 +146,9 @@ Imagine colouring every integer capacity red for impossible and blue for possibl
 \end{tikzpicture}
 ~~~
 
-Binary search is not limited to an array. Suppose a delivery service has packages of weights [3,2,2,4] in a fixed order. A vehicle can make two trips, and we want the smallest capacity that works. A trip must take a consecutive group of packages; packages cannot be split.
+Binary search is not limited to an array. Suppose a delivery service has packages of weights `[3,2,2,4]` in a fixed order. A vehicle can make two trips, and we want the smallest capacity that works. A trip must take a consecutive group of packages; packages cannot be split.
 
-We do not know the answer, but we can check a proposed capacity. At capacity 5, the trips need groups [3,2], [2] and [4], so two trips are insufficient. At capacity 6, the groups can be [3,2] and [2,4], so it works. Any capacity greater than 6 also works: we could use the very same groups.
+We do not know the answer, but we can check a proposed capacity. At capacity 5, the trips need groups `[3,2]`, `[2]` and `[4]`, so two trips are insufficient. At capacity 6, the groups can be `[3,2]` and `[2,4]`, so it works. Any capacity greater than 6 also works: we could use the very same groups.
 
 | Capacity | Feasible in two trips? |
 | --- | --- |
@@ -179,13 +179,13 @@ WHILE lo < hi
 RETURN lo
 ~~~
 
-The feasibility test costs O(n), and the candidate interval contains at most S integers where S is the total weight. Time is O(n log(S+1)) and auxiliary space O(1), assuming positive integer weights and at least one trip. The search finds an answer without enumerating every capacity.
+The feasibility test costs $O(n)$, and the candidate interval contains at most $S$ integers where $S$ is the total weight. Time is $O(n \log(S+1))$ and auxiliary space $O(1)$, assuming positive integer weights and at least one trip. The search finds an answer without enumerating every capacity.
 
 ## F. Maximum feasible answer
 
 A maximum feasible answer reverses the boundary. Imagine a budget: if a certain number of items fits within it, fewer items also fit, assuming identical nonnegative unit prices. But buying more may fail. The truth values now go from yes to no. This explains why the update rules are reversed and why an upper midpoint is convenient when we want the last successful candidate. The monotonic condition, rather than the story about the items, determines the search method.
 
-Sometimes feasibility runs the other way. For example, we have baskets at positions [1,2,4,8,9] and want to place three balls so that the smallest distance between any two is as large as possible. If distance 3 is possible, every smaller distance is also possible. Test a distance by placing the first ball at the earliest basket, then greedily placing each later ball at the earliest basket at least that far away.
+Sometimes feasibility runs the other way. For example, we have baskets at positions `[1,2,4,8,9]` and want to place three balls so that the smallest distance between any two is as large as possible. If distance 3 is possible, every smaller distance is also possible. Test a distance by placing the first ball at the earliest basket, then greedily placing each later ball at the earliest basket at least that far away.
 
 The earliest valid placement leaves as much space as possible for later placements. The predicate is true for small distances and false for larger ones. We want the last true value. When only two possible answers remain, use the upper middle (round up) so a successful test advances lo rather than getting stuck.
 
@@ -200,7 +200,7 @@ WHILE lo < hi
 RETURN lo
 ~~~
 
-For the example, placing at 1,4,8 gives minimum distance 3. Distance 4 cannot fit three balls, so 3 is optimal. Sorting the positions, if needed, costs O(n log n); each feasibility test is linear and the number of tests is logarithmic in the position span.
+For the example, placing at 1,4,8 gives minimum distance 3. Distance 4 cannot fit three balls, so 3 is optimal. Sorting the positions, if needed, costs $O(n \log n)$; each feasibility test is linear and the number of tests is logarithmic in the position span.
 
 ::: rule Choosing boundaries
 Write down the meaning of lo and hi, whether endpoints are included, what the predicate returns, and which end moves after a true result. Use a midpoint that guarantees progress. A predicate that changes from false to true and then back to false cannot be searched using these templates.

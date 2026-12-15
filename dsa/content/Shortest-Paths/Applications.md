@@ -14,7 +14,7 @@ These worked problems apply the preceding algorithms. The C++ main functions and
 Find how long a signal takes to reach every node in a directed network, or return -1 if any node cannot be reached.
 
 ::: solution Solution
-Each edge has a nonnegative delay. Find the earliest arrival time at every vertex using Dijkstra, then take the maximum of these times. The maximum matters because the last receiver determines when everyone has received the signal. If a vertex still has infinite distance, it is unreachable. With links 1→2 cost 2, 2→3 cost 1, and 1→3 cost 5, node 3 receives the signal after 3 rather than 5.
+Each edge has a nonnegative delay. Find the earliest arrival time at every vertex using Dijkstra, then take the maximum of these times. The maximum matters because the last receiver determines when everyone has received the signal. If a vertex still has infinite distance, it is unreachable. With links $1\to 2$ cost 2, $2\to 3$ cost 1, and $1\to 3$ cost 5, node 3 receives the signal after 3 rather than 5.
 
 ~~~pseudocode
 BUILD weighted adj
@@ -24,7 +24,7 @@ IF any vertex has infinite distance
 RETURN maximum distance
 ~~~
 
-O((V+E) log(E+2)) time and O(V+E) storage, including adjacency and the lazy heap.
+$O((V+E) \log(E+2))$ time and $O(V+E)$ storage, including adjacency and the lazy heap.
 
 **C++17**
 
@@ -78,10 +78,10 @@ assert Solution().networkDelayTime(e,4,1)==-1
 
 [LeetCode 787 — Medium](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
 
-Find the minimum cost from a source to a destination with at most k intermediate stops.
+Find the minimum cost from a source to a destination with at most $k$ intermediate stops.
 
 ::: solution Solution
-At most k stops means at most k+1 flights. Adapt Bellman–Ford: each pass must read only distances from the preceding pass. If we update in place, a single pass could use several flights and break the limit. For flights A→B cost 1, B→C cost 1 and A→C cost 5, zero stops allows only the direct cost 5. One stop allows the cost 2 route.
+At most $k$ stops means at most $k+1$ flights. Adapt Bellman–Ford: each pass must read only distances from the preceding pass. If we update in place, a single pass could use several flights and break the limit. For flights $A\to B$ cost 1, $B\to C$ cost 1 and $A\to C$ cost 5, zero stops allows only the direct cost 5. One stop allows the cost 2 route.
 
 ~~~pseudocode
 d ← infinity except d[source]=0
@@ -93,7 +93,7 @@ REPEAT k+1 TIMES
 RETURN d[target] or -1
 ~~~
 
-O((k+1)(V+E)) time, O(V) auxiliary space. The copy preserves the number-of-flights restriction.
+$O((k+1)(V+E))$ time, $O(V)$ auxiliary space. The copy preserves the number-of-flights restriction.
 
 **C++17**
 
@@ -141,7 +141,7 @@ assert Solution().findCheapestPrice(3,f,0,2,1)==2
 Find a grid path minimising the largest absolute height difference along any step.
 
 ::: solution Solution
-The cost of a route is now its largest individual step, rather than the sum. Extending a route cannot reduce that largest value. Dijkstra's minimum-first reasoning still works with candidate=max(current effort, edge difference). A route with step differences 2,3,1 has effort 3. A direct step of difference 5 is worse even though it uses fewer moves.
+The cost of a route is now its largest individual step, rather than the sum. Extending a route cannot reduce that largest value. Dijkstra's minimum-first reasoning still works with candidate=`max(current effort, edge difference)`. A route with step differences 2,3,1 has effort 3. A direct step of difference 5 is worse even though it uses fewer moves.
 
 ~~~pseudocode
 effort[start] ← 0
@@ -157,7 +157,7 @@ WHILE pq not empty
             PUSH (candidate,v)
 ~~~
 
-There are O(RC) grid vertices and edges. Time O(RC log(RC+1)), working space O(RC).
+There are $O(RC)$ grid vertices and edges. Time $O(RC \log(RC+1))$, working space $O(RC)$.
 
 **C++17**
 

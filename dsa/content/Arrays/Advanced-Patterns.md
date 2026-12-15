@@ -9,7 +9,7 @@ The [Array patterns lesson](/DSA-Guide/Arrays/Patterns/) introduced two pointers
 
 ## A. Two pointers moving in the same direction
 
-The earlier pair-sum example moved two indices towards each other. Two pointers do not have to move in opposite directions. Suppose we have a sorted array [1,1,2,2,4] and want to remove repeated values without creating another array.
+The earlier pair-sum example moved two indices towards each other. Two pointers do not have to move in opposite directions. Suppose we have a sorted array `[1,1,2,2,4]` and want to remove repeated values without creating another array.
 
 Let read identify the next entry to inspect, and let write identify the next free position in the result. The prefix before write is the answer built so far. When read encounters a new value, copy it into position write and move write forward. Otherwise just advance read.
 
@@ -47,14 +47,14 @@ Suppose you are comparing stretches of a time series, but the length is not fixe
 
 A fixed window has a length chosen before the scan. What if the problem asks for the longest consecutive range satisfying a rule? The right index can extend the window, and the left index can remove entries until the rule is satisfied again.
 
-Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add a, b and c. The fourth character repeats a. Remove characters from the left until that a is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
+Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add `a`, `b` and `c`. The fourth character repeats `a`. Remove characters from the left until that `a` is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
 
 | Added character | Window before repair | Window after repair |
 | --- | --- | --- |
-| a | a | a |
-| b | ab | ab |
-| c | abc | abc |
-| a | abca | bca |
+| `a` | `a` | `a` |
+| `b` | `ab` | `ab` |
+| `c` | `abc` | `abc` |
+| `a` | `abca` | `bca` |
 
 ~~~pseudocode
 FUNCTION longest_unique(s)
@@ -69,7 +69,7 @@ FUNCTION longest_unique(s)
     RETURN best
 ~~~
 
-Before adding a character the window contains no duplicate. Only the new character can make it invalid. Removing from the left eventually makes it valid again, and the remaining window is the longest valid window ending at right. Every character enters once and leaves at most once. The nested loop therefore does at most n removals in total, giving expected O(n) time with a hash map, or worst-case O(n) for a fixed byte alphabet and an array of counts.
+Before adding a character the window contains no duplicate. Only the new character can make it invalid. Removing from the left eventually makes it valid again, and the remaining window is the longest valid window ending at `right`. Every character enters once and leaves at most once. The nested loop therefore does at most $n$ removals in total, giving expected $O(n)$ time with a hash map, or worst-case $O(n)$ for a fixed byte alphabet and an array of counts.
 
 ## C. When shrinking a window works
 
@@ -90,15 +90,15 @@ FOR right FROM 0 TO n-1
 RETURN best or zero if no window qualifies
 ~~~
 
-Removing a positive value can only decrease the sum. Once the sum is too small, removing more values cannot fix it. This is why we can move right again. Each index only moves forward, so time is O(n).
+Removing a positive value can only decrease the sum. Once the sum is too small, removing more values cannot fix it. This is why we can move right again. Each index only moves forward, so time is $O(n)$.
 
-Negative numbers break that reasoning. For target 4 and array [-2,5], the total is 3, but the one-entry range [5] qualifies. A routine that only shrinks when its total reaches the target would miss it. Do not apply a sliding window just because a problem mentions consecutive entries. Check whether the condition behaves predictably when the window grows or shrinks.
+Negative numbers break that reasoning. For target 4 and array `[-2,5]`, the total is 3, but the one-entry range `[5]` qualifies. A routine that only shrinks when its total reaches the target would miss it. Do not apply a sliding window just because a problem mentions consecutive entries. Check whether the condition behaves predictably when the window grows or shrinks.
 
 ## D. Prefix sums and unknown endpoints
 
 A bank statement may contain both deposits and withdrawals. To find all periods in which the balance increased by exactly $k$, do not require every individual transaction to be positive. The balance at the start must be $k$ less than the balance at the end. Think of drawing the cumulative balance as a time-series plot: at each new point we are looking for earlier points on the horizontal line at height $P[r]-k$. A hash table counts how often that height has appeared. This is how an algebraic rearrangement becomes an algorithm.
 
-The earlier prefix sum formula is P[r]-P[l]. Suppose we want to count every nonempty subarray whose sum is k, including arrays containing negative values. We do not know l in advance.
+The earlier prefix sum formula is $P[r]-P[l]$. Suppose we want to count every nonempty subarray whose sum is $k$, including arrays containing negative values. We do not know $l$ in advance.
 
 Rearrange the formula:
 
@@ -110,17 +110,17 @@ $$
 P[l]=P[r]-k.
 $$
 
-At each new right endpoint, ask how many earlier prefix sums equal the current prefix sum minus k. A map from prefix sum to occurrence count answers that question. Start with one occurrence of zero to represent the empty prefix before index zero.
+At each new right endpoint, ask how many earlier prefix sums equal the current prefix sum minus $k$. A map from prefix sum to occurrence count answers that question. Start with one occurrence of zero to represent the empty prefix before index zero.
 
-For [1,-1,1] and k=1:
+For `[1,-1,1]` and $k=1$:
 
-| Right endpoint r | P[r] | Needed earlier prefix | New matches |
+| Right endpoint $r$ | `P[r]` | Needed earlier prefix | New matches |
 | --- | ---: | ---: | ---: |
 | 1 | 1 | 0 | 1 |
 | 2 | 0 | -1 | 0 |
 | 3 | 1 | 0 | 2 |
 
-There are three matching ranges. Insert the current prefix into the map only after counting earlier matches; otherwise k=0 would also count the empty range at the current endpoint.
+There are three matching ranges. Insert the current prefix into the map only after counting earlier matches; otherwise $k=0$ would also count the empty range at the current endpoint.
 
 ~~~pseudocode
 freq ← map containing (0,1)
@@ -132,7 +132,7 @@ FOR EACH x IN a
 RETURN answer
 ~~~
 
-Time and extra storage are expected O(n) and O(n), respectively. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) explains the map used here. It is fine to read this example again after learning hash tables.
+Time and extra storage are expected $O(n)$ and $O(n)$, respectively. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) explains the map used here. It is fine to read this example again after learning hash tables.
 
 ## E. Difference arrays
 
@@ -150,9 +150,9 @@ The relation between a sequence and its first differences is a discrete counterp
 \end{tikzpicture}
 ~~~
 
-Suppose we want to increase every value between indices l and r-1 by v, and we have many such updates before reading the final array. Changing every affected entry could be expensive.
+Suppose we want to increase every value between indices $l$ and $r-1$ by $v$, and we have many such updates before reading the final array. Changing every affected entry could be expensive.
 
-Instead record two changes in an initially zero array D of length n+1. Add v at l, subtract v at r. When we take running totals of D, the extra value begins at l and stops at r.
+Instead record two changes in an initially zero array $D$ of length $n+1$. Add $v$ at $l$, subtract $v$ at $r$. When we take running totals of $D$, the extra value begins at $l$ and stops at $r$.
 
 ~~~array
 {"values":[0,3,0,0,-3,0],"highlight":[1,4],"caption":"Add 3 to the half-open range [1,4)."}
@@ -173,13 +173,13 @@ FOR i FROM 0 TO n-1
     a[i] ← a[i]+running
 ~~~
 
-The two markers cost constant work per update. With q updates, the complete operation needs O(n+q) time and O(n) auxiliary space. This works when we can process all updates before answering the final values. If sums must be queried between updates, a more specialised structure such as a Fenwick tree may be appropriate.
+The two markers cost constant work per update. With $q$ updates, the complete operation needs $O(n+q)$ time and $O(n)$ auxiliary space. This works when we can process all updates before answering the final values. If sums must be queried between updates, a more specialised structure such as a Fenwick tree may be appropriate.
 
 ## F. Two-dimensional prefix sums
 
 Think of the familiar area problem where a large region is trimmed by removing strips. If the strips overlap, the overlap is removed twice. Adding it back once corrects the result. In a pixel grid, a rectangular sum uses the same inclusion-exclusion idea, with discrete cells rather than continuous area. This reasoning explains the signs in the formula before we implement it.
 
-An image is a grid of pixel values. To compute the sum of a rectangle repeatedly, we can extend the running-total idea to rows and columns. Let P[r][c] be the sum of the first r rows and first c columns. Allocate an extra row and column of zeros, so the formula also works at the boundary.
+An image is a grid of pixel values. To compute the sum of a rectangle repeatedly, we can extend the running-total idea to rows and columns. Let `P[r][c]` be the sum of the first $r$ rows and first $c$ columns. Allocate an extra row and column of zeros, so the formula also works at the boundary.
 
 ~~~pseudocode
 FOR r FROM 0 TO R-1
@@ -203,7 +203,7 @@ Adding the totals above and to the left counts the upper-left overlap twice, so 
 \end{tikzpicture}
 ~~~
 
-Building P needs O(RC) time and storage; each rectangle sum needs constant time. This is the integral-image idea mentioned in the first patterns lesson. [OpenCV's integral image documentation](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) describes this operation.
+Building $P$ needs $O(RC)$ time and storage; each rectangle sum needs constant time. This is the integral-image idea mentioned in the first patterns lesson. [OpenCV's integral image documentation](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) describes this operation.
 
 ~~~context
 {

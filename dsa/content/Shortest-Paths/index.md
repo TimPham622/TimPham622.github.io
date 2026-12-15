@@ -14,9 +14,9 @@ General Mathematics network problems distinguish the fewest connections from the
 Suppose a route to a transfer point costs $d(u)$ and another service from there costs $w(u,v)$. We can form a candidate route to the destination by joining those two pieces. If its cost $d(u)+w(u,v)$ is smaller than the best known cost $d(v)$, we should replace that earlier estimate. This simple comparison derives relaxation. There is no need to start by memorising the name.
 
 
-Let d[u] be the smallest cost of any path to u discovered so far. Initially d[start]=0 and all other distances are infinity. If we know a route to u and an edge from u to v with cost w, we have found a candidate route to v with cost d[u]+w.
+Let `d[u]` be the smallest cost of any path to $u$ discovered so far. Initially `d[start] = 0` and all other distances are infinity. If we know a route to $u$ and an edge from $u$ to $v$ with cost $w$, we have found a candidate route to $v$ with cost $d[u]+w$.
 
-If this is smaller than d[v], replace d[v] and remember u as the predecessor. This update is called **relaxation**. It is a shared idea in shortest-path algorithms.
+If this is smaller than `d[v]`, replace `d[v]` and remember $u$ as the predecessor. This update is called **relaxation**. It is a shared idea in shortest-path algorithms.
 
 ~~~tikz Weighted directed graph A to B cost 5, A to C cost 2, C to B cost 1, B to D cost 3, C to D cost 8
 \begin{tikzpicture}
@@ -32,7 +32,7 @@ If this is smaller than d[v], replace d[v] and remember u as the predecessor. Th
 \end{tikzpicture}
 ~~~
 
-A direct edge A→B costs 5. Through C it costs 2+1=3, so relaxation changes B's distance to 3. Through B we can then reach D with cost 6.
+A direct edge $A\to B$ costs 5. Through $C$ it costs $2+1=3$, so relaxation changes B's distance to 3. Through $B$ we can then reach $D$ with cost 6.
 
 ## B. Dijkstra's algorithm
 
@@ -57,13 +57,13 @@ More precisely, imagine a shorter undiscovered route to the chosen vertex. Follo
 
 Use the min-priority queue from [Heaps](/DSA-Guide/Heaps/). Store pairs (distance,vertex). A new shorter distance can be pushed without removing the old entry. On removal, compare the recorded distance with the current one; if they differ, ignore the outdated entry.
 
-| Settled vertex | d[A] | d[B] | d[C] | d[D] |
+| Settled vertex | `d[A]` | `d[B]` | `d[C]` | `d[D]` |
 | --- | ---: | ---: | ---: | ---: |
-| Start | 0 | ∞ | ∞ | ∞ |
-| A | 0 | 5 | 2 | ∞ |
-| C | 0 | 3 | 2 | 10 |
-| B | 0 | 3 | 2 | 6 |
-| D | 0 | 3 | 2 | 6 |
+| Start | 0 | $\infty$ | $\infty$ | $\infty$ |
+| A | 0 | 5 | 2 | $\infty$ |
+| $C$ | 0 | 3 | 2 | 10 |
+| $B$ | 0 | 3 | 2 | 6 |
+| $D$ | 0 | 3 | 2 | 6 |
 
 ~~~pseudocode
 d ← V entries of INFINITY
@@ -81,9 +81,9 @@ WHILE pq not empty
 RETURN d,parent
 ~~~
 
-Each settled vertex scans its edges once; each successful relaxation adds an entry. With a lazy heap there are at most E+1 insertions, so time is O((V+E) log(E+2)) and working storage O(V+E). For a simple graph the logarithm is also O(log(V+1)). A dense matrix implementation that scans all vertices to choose the next minimum takes O(V²).
+Each settled vertex scans its edges once; each successful relaxation adds an entry. With a lazy heap there are at most $E+1$ insertions, so time is $O((V+E) \log(E+2))$ and working storage $O(V+E)$. For a simple graph the logarithm is also $O(\log(V+1))$. A dense matrix implementation that scans all vertices to choose the next minimum takes $O(V^2)$.
 
-Zero-weight edges are fine. Negative weights break the argument. For example, A→B costs 2, A→C costs 5 and C→B costs -10. B appears cheapest first but the later path costs -5. Do not settle B using Dijkstra.
+Zero-weight edges are fine. Negative weights break the argument. For example, $A\to B$ costs 2, $A\to C$ costs 5 and $C\to B$ costs -10. $B$ appears cheapest first but the later path costs -5. Do not settle $B$ using Dijkstra.
 
 ## C. Bellman–Ford
 
@@ -92,9 +92,9 @@ Consider a balance that changes by additions and deductions along a sequence of 
 If a closed sequence of changes has a negative total, repeating it reduces the cost each time. There can be no smallest finite cost for a route that can repeat that cycle and then reach the destination. This is the mathematical reason a reachable negative cycle needs special treatment.
 
 
-When weights may be negative, use repeated relaxation over the entire edge list. After one pass, all paths of at most one edge have had a chance to improve distances. After k passes, all paths of at most k edges have had a chance. In-place updates may also discover longer paths early; that only helps.
+When weights may be negative, use repeated relaxation over the entire edge list. After one pass, all paths of at most one edge have had a chance to improve distances. After $k$ passes, all paths of at most $k$ edges have had a chance. In-place updates may also discover longer paths early; that only helps.
 
-If there is no reachable negative cycle, some shortest path to each reachable vertex is simple (does not repeat vertices): removing a cycle of nonnegative cost cannot make it worse. Such a path has at most V-1 edges.
+If there is no reachable negative cycle, some shortest path to each reachable vertex is simple (does not repeat vertices): removing a cycle of nonnegative cost cannot make it worse. Such a path has at most $V-1$ edges.
 
 ~~~pseudocode
 d ← V entries of INFINITY
@@ -113,9 +113,9 @@ FOR EACH (u,v,w) IN edges
 RETURN d
 ~~~
 
-A negative cycle is a directed cycle whose weights sum to a negative value. If we can reach it, repeatedly following the cycle makes the cost smaller without limit. An improvement after V-1 passes shows that such a cycle is reachable. Vertices that cannot be reached from that cycle may still have finite shortest distances; this implementation reports the existence of a reachable negative cycle rather than classifying every vertex.
+A negative cycle is a directed cycle whose weights sum to a negative value. If we can reach it, repeatedly following the cycle makes the cost smaller without limit. An improvement after $V-1$ passes shows that such a cycle is reachable. Vertices that cannot be reached from that cycle may still have finite shortest distances; this implementation reports the existence of a reachable negative cycle rather than classifying every vertex.
 
-Time is O(VE+V), working space O(V). Bellman–Ford is slower than Dijkstra for ordinary nonnegative weights but supports negative edges and detects reachable negative cycles.
+Time is $O(VE+V)$, working space $O(V)$. Bellman–Ford is slower than Dijkstra for ordinary nonnegative weights but supports negative edges and detects reachable negative cycles.
 
 ~~~context
 {"title":"Network routes","paragraphs":["Routing software represents links and their costs before selecting a route. OSPF calculates a shortest-path tree from a network's link-state information using Dijkstra's algorithm.","A network cost is a value used to compare candidate routes. It need not be physical distance."],"reference":{"label":"RFC 2328: OSPF","url":"https://www.rfc-editor.org/rfc/rfc2328.html"},"image":"router","caption":"Ethernet connection ports on a home ADSL modem-router."}

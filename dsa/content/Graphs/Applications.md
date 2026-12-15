@@ -30,7 +30,7 @@ WHILE q not empty
 RETURN false
 ~~~
 
-O(V+E) time and O(V+E) storage including the newly built adjacency list.
+$O(V+E)$ time and $O(V+E)$ storage including the newly built adjacency list.
 
 **C++17**
 
@@ -100,7 +100,7 @@ FOR EACH cell (r,c)
 RETURN count
 ~~~
 
-O(RC) time for R rows and C columns. The stack can hold O(RC) cells; the implementation marks the input grid in place.
+$O(RC)$ time for $R$ rows and $C$ columns. The stack can hold $O(RC)$ cells; the implementation marks the input grid in place.
 
 **C++17**
 
@@ -175,7 +175,7 @@ WHILE q not empty
 RETURN finished = V
 ~~~
 
-O(V+E) time and O(V+E) storage including adjacency.
+$O(V+E)$ time and $O(V+E)$ storage including adjacency.
 
 **C++17**
 

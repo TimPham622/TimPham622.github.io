@@ -26,7 +26,7 @@ A statistics problem may ask which observations fall below a chosen cut-off, equ
 
 Choose a value called the pivot. Our goal is to rearrange a range so that values smaller than the pivot come first, values equal to it come next, and larger values come last. Neither the smaller nor larger region has to be sorted yet.
 
-For [6,2,8,4,2,5], choose pivot 4. One valid result is [2,2,4,8,5,6]. The middle region is final when sorting that range, because all smaller values are on its left and larger values on its right.
+For `[6,2,8,4,2,5]`, choose pivot 4. One valid result is `[2,2,4,8,5,6]`. The middle region is final when sorting that range, because all smaller values are on its left and larger values on its right.
 
 ~~~array
 {"values":[6,2,8,4,2,5],"highlight":[3],"caption":"Choose 4 as the pivot value."}
@@ -36,9 +36,9 @@ For [6,2,8,4,2,5], choose pivot 4. One valid result is [2,2,4,8,5,6]. The middle
 {"values":[2,2,4,8,5,6],"highlight":[2],"caption":"One possible partition. Only the middle is fixed."}
 ~~~
 
-Use three boundaries: lo through lt-1 contains smaller values, lt through i-1 contains equal values, i through gt-1 is unexamined, and gt through hi-1 contains larger values. All ranges exclude their right endpoint. Start with lt=i=lo and gt=hi. The unexamined region initially contains everything.
+Use three boundaries: `lo` through `lt - 1` contains smaller values, `lt` through `i - 1` contains equal values, `i` through `gt - 1` is unexamined, and `gt` through `hi - 1` contains larger values. All ranges exclude their right endpoint. Start with `lt = i = lo` and `gt = hi`. The unexamined region initially contains everything.
 
-When a value is smaller, swap it to lt and move both lt and i forward. If it is equal, move i forward. If it is larger, reduce gt and swap it with the value at gt. Do not move i yet: the incoming value has not been checked.
+When a value is smaller, swap it to lt and move both lt and $i$ forward. If it is equal, move $i$ forward. If it is larger, reduce gt and swap it with the value at gt. Do not move $i$ yet: the incoming value has not been checked.
 
 ~~~pseudocode
 FUNCTION partition(a,lo,hi,pivot)
@@ -73,7 +73,7 @@ PROCEDURE quicksort(a,lo,hi)
     quicksort(a,gt,hi)
 ~~~
 
-If every split is roughly even, each level of calls processes about n entries in total and there are about log₂ n levels. This gives $\Theta(n\log n)$ work. If one side repeatedly has n-1 entries, work is n+(n-1)+...+1, or quadratic. Random pivot selection makes the expected work $O(n\log n)$ for any fixed input with distinct keys; grouping equal values also helps repeated keys. Worst-case time remains quadratic. Recursive stack depth is expected logarithmic and worst-case linear. This implementation is unstable.
+If every split is roughly even, each level of calls processes about $n$ entries in total and there are about $\log_2 n$ levels. This gives $\Theta(n\log n)$ work. If one side repeatedly has $n-1$ entries, work is $n+(n-1)$+...+1, or quadratic. Random pivot selection makes the expected work $O(n\log n)$ for any fixed input with distinct keys; grouping equal values also helps repeated keys. Worst-case time remains quadratic. Recursive stack depth is expected logarithmic and worst-case linear. This implementation is unstable.
 
 ~~~context
 {
@@ -95,7 +95,7 @@ If every split is roughly even, each level of calls processes about n entries in
 
 Finding a median is a rank question. If all we need is the middle observation, arranging the smallest half internally has no effect on the answer. Once a partition shows that the middle rank falls in one group, the other group can be left unordered. This is the extra saving of quickselect compared with quicksort. The argument works for any requested rank, including a quartile position.
 
-Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based k, if lt ≤ k < gt, the answer is the pivot. If k is smaller than lt, continue only on the smaller region. Otherwise continue on the larger region.
+Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based $k$, if `lt <= k < gt`, the answer is the pivot. If $k$ is smaller than `lt`, continue only on the smaller region. Otherwise continue on the larger region.
 
 ~~~pseudocode
 FUNCTION quickselect(a,k)
@@ -110,7 +110,7 @@ FUNCTION quickselect(a,k)
             RETURN a[k]
 ~~~
 
-With balanced partitions the work is n+n/2+n/4+..., less than 2n. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.
+With balanced partitions the work is $n+n/2+n/4+\cdots$, less than $2n$. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.
 
 ## D. Merge sort
 
@@ -118,7 +118,7 @@ Imagine two school classes that have already put their results in ascending orde
 
 Merge sort arranges for this situation by dividing the original data into smaller groups, sorting them independently, and then combining them. It is the sorting counterpart of adding totals from disjoint groups.
 
-Quicksort partitions first and sorts afterwards. Merge sort splits by position first, sorts the two halves, then combines them. If we have sorted halves [2,6,8] and [1,4,5], compare their first unused entries. The smaller of those entries is the smallest remaining overall. Append it and advance only that half.
+Quicksort partitions first and sorts afterwards. Merge sort splits by position first, sorts the two halves, then combines them. If we have sorted halves `[2,6,8]` and `[1,4,5]`, compare their first unused entries. The smaller of those entries is the smallest remaining overall. Append it and advance only that half.
 
 | Left remaining | Right remaining | Output |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ FUNCTION merge_sort(a)
     RETURN out
 ~~~
 
-A merge of m entries performs at most m-1 comparisons and writes m entries. At a level, all ranges together contain n entries; each level costs linear work and the number of levels grows logarithmically. Time is $\Theta(n\log n)$, auxiliary space $O(n)$ for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.
+A merge of $m$ entries performs at most $m-1$ comparisons and writes $m$ entries. At a level, all ranges together contain $n$ entries; each level costs linear work and the number of levels grows logarithmically. Time is $\Theta(n\log n)$, auxiliary space $O(n)$ for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.
 
 ## E. Heapsort
 
@@ -171,7 +171,7 @@ FOR end FROM n-1 DOWN TO 1
     SIFT_DOWN(a,0,end)  // end is excluded from heap
 ~~~
 
-Bottom-up construction takes linear time. There are n-1 removals, each requiring at most logarithmic work. Worst-case time is $O(n\log n)$, with constant working space for iterative sift-down. Swaps make heapsort unstable.
+Bottom-up construction takes linear time. There are $n-1$ removals, each requiring at most logarithmic work. Worst-case time is $O(n\log n)$, with constant working space for iterative sift-down. Swaps make heapsort unstable.
 
 | Algorithm | Time (worst) | Extra working space (worst) | Stable |
 | --- | --- | --- | --- |
@@ -180,11 +180,11 @@ Bottom-up construction takes linear time. There are n-1 removals, each requiring
 | Heapsort | $O(n\log n)$ | $O(1)$ | No |
 | Quickselect | $O(n^2)$, expected linear | $O(1)$ | Not a sort |
 
-Try [VisuAlgo sorting](https://visualgo.net/en/sorting). In applications use std::sort or list.sort for general sorting; C++ std::nth_element offers selection without fully sorting.
+Try [VisuAlgo sorting](https://visualgo.net/en/sorting). In applications use `std::sort` or `list.sort` for general sorting; C++ `std::nth_element` offers selection without fully sorting.
 
 ## F. Implementations
 
-The random generator is seeded here so test runs are reproducible. All ranges are half-open. Quickselect requires a valid k.
+The random generator is seeded here so test runs are reproducible. All ranges are half-open. Quickselect requires a valid $k$.
 
 ### C++17
 ~~~cpp

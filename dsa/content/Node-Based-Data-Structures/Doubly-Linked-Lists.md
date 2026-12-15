@@ -10,7 +10,7 @@ A railway line whose trains travel in either direction has two useful neighbouri
 
 Suppose we know the last node of a singly linked list and want to remove it. We cannot follow next to find the preceding node. We must start at head and search until we reach it.
 
-A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node's prev and the last node's next are NONE.
+A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node's prev and the last node's next are `NONE`.
 
 ~~~tikz Three doubly linked nodes with forward and backward arrows
 \begin{tikzpicture}
@@ -30,13 +30,13 @@ A doubly linked list solves this problem by storing two references per node: nex
 \end{tikzpicture}
 ~~~
 
-If a.next refers to b, then b.prev must refer to a. Both connections must agree. This lets us move forwards from head or backwards from tail.
+If `a.next` refers to $b$, then `b.prev` must refer to a. Both connections must agree. This lets us move forwards from head or backwards from tail.
 
 ## B. Insertion and deletion
 
 Think of editing an ordered itinerary. Removing a middle stop should join its predecessor to its successor. If either direction still points at the removed stop, navigating backwards and forwards would produce different itineraries. The two links are a consistency condition, not independent lists. This explains why a deletion needs to repair both neighbouring references.
 
-To insert a new node before an existing node q, let p be the node before q. When inserting at the end, q is NONE and p is tail.
+To insert a new node before an existing node $q$, let $p$ be the node before $q$. When inserting at the end, $q$ is `NONE` and $p$ is tail.
 
 ~~~pseudocode
 PROCEDURE insert_between(p, q, x)
@@ -54,7 +54,7 @@ PROCEDURE insert_between(p, q, x)
     n ← n + 1
 ~~~
 
-The caller supplies two neighbouring nodes, or NONE at an end. For an empty list both are NONE. The procedure changes head or tail when the new node is at an end. Otherwise it changes the adjacent nodes' connections.
+The caller supplies two neighbouring nodes, or `NONE` at an end. For an empty list both are `NONE`. The procedure changes head or tail when the new node is at an end. Otherwise it changes the adjacent nodes' connections.
 
 ::: example Remove 7
 
@@ -90,7 +90,7 @@ FUNCTION remove(q)
     RETURN q.value
 ~~~
 
-This procedure assumes q belongs to the list. When q is the only node, both head and tail become NONE. Removing a known node takes constant work because both neighbours are available. Finding that node by value or position may still take linear time.
+This procedure assumes $q$ belongs to the list. When $q$ is the only node, both head and tail become `NONE`. Removing a known node takes constant work because both neighbours are available. Finding that node by value or position may still take linear time.
 
 ## C. Interactive list
 
@@ -106,14 +106,14 @@ The [container lesson](/DSA-Guide/Stacks-and-Queues/) defined a stack by LIFO be
 
 | ADT operation | Linked-list operation |
 | --- | --- |
-| Stack PUSH(x) | Insert at head |
+| Stack `PUSH(x)` | Insert at head |
 | Stack POP() | Remove head |
 | Stack TOP() | Read head |
-| Queue ENQUEUE(x) | Append at tail |
+| Queue `ENQUEUE(x)` | Append at tail |
 | Queue DEQUEUE() | Remove head |
 | Queue FRONT() | Read head |
 
-For example, a queue containing 4 → 7 → 2 can remove 4 by changing head to the node containing 7. It does not shift 7 or 2. Enqueueing 9 connects the old tail to 9 and updates tail.
+For example, a queue containing $4 \to  7 \to  2$ can remove 4 by changing head to the node containing 7. It does not shift 7 or 2. Enqueueing 9 connects the old tail to 9 and updates tail.
 
 ~~~pseudocode
 PROCEDURE enqueue(x)
@@ -145,7 +145,7 @@ The doubly linked list also supports removing the tail in constant time, so it c
 
 ## E. Comparing costs
 
-Here n is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.
+Here $n$ is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.
 
 | Operation | Dynamic array | Singly linked | Doubly linked |
 | --- | --- | --- | --- |
@@ -158,13 +158,13 @@ Here n is the number of entries. Assume constant-cost values and allocation in t
 | Insert after known position/node | $O(n)$ worst case | $O(1)$ | $O(1)$ |
 | Remove known node | $O(n)$ worst case | $O(n)$ without predecessor | $O(1)$ |
 
-These are worst-case time bounds except where marked amortised, under the stated model. A doubly linked list can start a read from the nearer end, but a middle position still requires work proportional to n in the worst case.
+These are worst-case time bounds except where marked amortised, under the stated model. A doubly linked list can start a read from the nearer end, but a middle position still requires work proportional to $n$ in the worst case.
 
 All three use linear entry storage under ordinary growth assumptions. Linked lists also store references and allocation overhead per node. Arrays often use memory more efficiently and can be faster to traverse because nearby entries are accessed together. A linked list is not automatically faster: it helps when the required nodes or ends are already known.
 
 ## F. Implementations
 
-The list below owns integer nodes, supports read, search, insertion and removal at valid indices, and exposes stack, queue and deque operations through small methods. The C++ class disables copying and releases every owned node. Python uses object references and automatic memory management. The standard C++ std::list already provides a doubly linked sequence; Python has no equivalent general-purpose linked-list container in its standard library. Use collections.deque for ordinary queue operations.
+The list below owns integer nodes, supports read, search, insertion and removal at valid indices, and exposes stack, queue and deque operations through small methods. The C++ class disables copying and releases every owned node. Python uses object references and automatic memory management. The standard C++ `std::list` already provides a doubly linked sequence; Python has no equivalent general-purpose linked-list container in its standard library. Use `collections.deque` for ordinary queue operations.
 
 ### C++17
 
@@ -369,13 +369,13 @@ LeetCode supplies a ListNode type with a val field and a next reference. Unlike 
 Given the head of a singly linked list, reverse its order and return the new head.
 
 ::: solution Solution
-For 3 → 8 → 5, keep a reference to the reversed portion and one to the current node. Save the next reference before turning the current arrow around.
+For $3 \to  8 \to  5$, keep a reference to the reversed portion and one to the current node. Save the next reference before turning the current arrow around.
 
 | Current | Reversed portion after step |
 | --- | --- |
-| 3 | 3 → NONE |
-| 8 | 8 → 3 → NONE |
-| 5 | 5 → 8 → 3 → NONE |
+| 3 | 3 → `NONE` |
+| 8 | $8 \to  3$ → `NONE` |
+| 5 | $5 \to  8 \to  3$ → `NONE` |
 
 ~~~pseudocode
 FUNCTION reverse(head)
@@ -389,7 +389,7 @@ FUNCTION reverse(head)
     RETURN previous
 ~~~
 
-An empty list returns NONE. Each of n nodes is visited once: time $O(n)$, auxiliary space $O(1)$.
+An empty list returns `NONE`. Each of $n$ nodes is visited once: time $O(n)$, auxiliary space $O(1)$.
 
 **C++17**
 
@@ -430,7 +430,7 @@ class Solution:
 Combine two ascending singly linked lists into one ascending list by reusing their nodes.
 
 ::: solution Solution
-For 2 → 6 and 1 → 4 → 8, compare the two first remaining values. Choose 1, then 2, then 4, then 6. The first list is now empty, so connect the remaining 8. A temporary dummy node gives us a starting point without a special case for the first selected node.
+For $2 \to  6$ and $1 \to  4 \to  8$, compare the two first remaining values. Choose 1, then 2, then 4, then 6. The first list is now empty, so connect the remaining 8. A temporary dummy node gives us a starting point without a special case for the first selected node.
 
 ~~~pseudocode
 FUNCTION merge(a,b)
@@ -451,7 +451,7 @@ FUNCTION merge(a,b)
     RETURN dummy.next
 ~~~
 
-The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths m and n the time is $O(m+n)$ and auxiliary space is $O(1)$.
+The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths $m$ and $n$ the time is $O(m+n)$ and auxiliary space is $O(1)$.
 
 **C++17**
 
@@ -510,9 +510,9 @@ For six nodes with indices 0 through 5:
 | Start | 0 | 0 |
 | 1 | 1 | 2 |
 | 2 | 2 | 4 |
-| 3 | 3 | NONE |
+| 3 | 3 | `NONE` |
 
-The slow reference reaches index 3, the second middle. For an odd length, fast stops on the last node and slow reaches the single middle. The test for both fast and fast.next prevents following a missing reference.
+The slow reference reaches index 3, the second middle. For an odd length, fast stops on the last node and slow reaches the single middle. The test for both fast and `fast.next` prevents following a missing reference.
 
 ~~~pseudocode
 FUNCTION middle(head)
@@ -524,7 +524,7 @@ FUNCTION middle(head)
     RETURN slow
 ~~~
 
-After k rounds slow has moved k positions and fast has moved 2k. For n nodes, there are floor(n/2) rounds. Time is $O(n)$ and auxiliary space is $O(1)$.
+After $k$ rounds slow has moved $k$ positions and fast has moved $2k$. For $n$ nodes, there are $\operatorname{floor}(n/2)$ rounds. Time is $O(n)$ and auxiliary space is $O(1)$.
 
 **C++17**
 

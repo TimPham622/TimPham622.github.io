@@ -14,7 +14,7 @@ A binary search tree can have the correct key order and still look like a linked
 
 We want short paths, but we do not need every branch to be exactly the same length. A red-black tree gives us a little freedom while preventing any branch from becoming much longer than another.
 
-Each node is red or black. Missing children (NONE) count as black leaves. These missing leaves are conceptual markers; we need not allocate separate objects for them.
+Each node is red or black. Missing children (`NONE`) count as black leaves. These missing leaves are conceptual markers; we need not allocate separate objects for them.
 
 ::: definition Red-black properties
 - The root is black.
@@ -42,7 +42,7 @@ In this tree, the path through 4 and 2 contains black nodes 8 and 2, plus the mi
 
 Imagine the shortest and longest paths from the root to a missing child. Each path contains the same number of black nodes. Since two red nodes cannot follow one another, there can be at most one extra red node between successive black nodes. The longest path can therefore be at most twice as long as the shortest, up to the choice of whether we count the missing leaf.
 
-Let b be the number of black actual nodes on a root-to-missing-child path. A tree with that black count has at least 2^b-1 actual nodes: each black level needs two descendant branches, and adding red nodes cannot reduce that minimum. Thus, with n actual nodes,
+Let $b$ be the number of black actual nodes on a root-to-missing-child path. A tree with that black count has at least $2^b-1$ actual nodes: each black level needs two descendant branches, and adding red nodes cannot reduce that minimum. Thus, with $n$ actual nodes,
 
 $$
 n\ge 2^b-1
@@ -52,7 +52,7 @@ $$
 b\le \log_2(n+1).
 $$
 
-There are at most 2b actual nodes along any path, since the root is black and consecutive red nodes are forbidden. So the height grows no faster than a constant times log₂(n+1). This is enough for logarithmic worst-case searching, insertion and deletion. It is not necessary to remember the exact numerical height bound when using a library.
+There are at most $2b$ actual nodes along any path, since the root is black and consecutive red nodes are forbidden. So the height grows no faster than a constant times $\log_2 (n+1)$. This is enough for logarithmic worst-case searching, insertion and deletion. It is not necessary to remember the exact numerical height bound when using a library.
 
 ## C. Rotating and recolouring
 
@@ -118,7 +118,7 @@ Deleting a red leaf is straightforward. Deleting a black leaf would remove one b
 
 The left-leaning algorithm prepares each branch before descending. Think of a black node with no red children as a group holding just one key. If we descend into such a group, we first try to move a red connection towards it. We can combine a parent with its children by flipping colours, or borrow a red connection from a sibling by rotating. These are temporary changes that are repaired on the way back up.
 
-There are two helper operations. When descending left and both the left child and its left child are black, move_red_left makes a red connection available on the left. If the right sibling has a red left connection, rotate that sibling right, rotate the parent left and flip colours again. The symmetric purpose of move_red_right is to make the right branch ready.
+There are two helper operations. When descending left and both the left child and its left child are black, `move_red_left` makes a red connection available on the left. If the right sibling has a red left connection, rotate that sibling right, rotate the parent left and flip colours again. The symmetric purpose of `move_red_right` is to make the right branch ready.
 
 ~~~pseudocode
 FUNCTION move_red_left(h)
@@ -182,8 +182,8 @@ Deletion is the most delicate operation here. Rather than memorise a sequence of
 | --- | --- | --- |
 | Balancing information | Subtree height or balance factor | One colour |
 | Restriction | Child heights differ by at most one | Equal black counts; no consecutive red nodes |
-| Search | O(log n) worst case | O(log n) worst case |
-| Insert and delete | O(log n) worst case | O(log n) worst case |
+| Search | $O(\log n)$ worst case | $O(\log n)$ worst case |
+| Insert and delete | $O(\log n)$ worst case | $O(\log n)$ worst case |
 | Shape | More strictly height-balanced | Allows more uneven branches |
 
 An AVL tree can offer shorter search paths because it imposes a stricter height condition. Conventional red-black trees can require fewer rotations on some updates. Actual speed depends on the implementation and workload; the left-leaning variant has its own rotation behaviour. Neither structure has a better asymptotic search or update bound than the other.

@@ -165,7 +165,7 @@ The first retains a scalar count, so its auxiliary space is $\Theta(1)$ and tota
 The diagram above assumes four distinct marks, so only comparisons of a student with themselves produce 1. If two students share a mark, the corresponding off-diagonal cells are also 1. The number of cells does not change.
 
 ::: example Comparison table
-For marks [7, 4, 7], construct the comparison table.
+For marks `[7, 4, 7]`, construct the comparison table.
 
 **Solution**
 
@@ -238,14 +238,14 @@ Follow the calls in order:
 
 | Event | Unfinished calls, oldest first |
 | --- | --- |
-| Start count_down(3) | 3 |
-| Call count_down(2) | 3, 2 |
-| Call count_down(1) | 3, 2, 1 |
-| Call count_down(0) | 3, 2, 1, 0 |
+| Start `count_down(3)` | 3 |
+| Call `count_down(2)` | 3, 2 |
+| Call `count_down(1)` | 3, 2, 1 |
+| Call `count_down(0)` | 3, 2, 1, 0 |
 | Return 0 | 3, 2, 1 |
 | Return 1 | 3, 2 |
 | Return 2 | 3 |
-| Return 3 | None |
+| Return 3 | `None` |
 
 Each waiting call needs to remember that it must add one to the result of the next call. The maximum storage occurs just before the first return.
 

@@ -8,7 +8,7 @@ description: Implement integer-key maps with separate chaining and linear probin
 
 Think of the two implementations as different filing systems for the same student register. In chaining, every labelled drawer can contain several folders. In probing, a full drawer means we follow a fixed rule to inspect other drawers. In both cases we must still compare the full ID before returning a record. A matching drawer number is only a clue, never proof that we found the right student.
 
-Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and None in Python (None is not a permitted stored value in the teaching map). Zero and negative values are valid.
+Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and `None` in Python (`None` is not a permitted stored value in the teaching map). Zero and negative values are valid.
 
 An optional result is a result that may contain an integer or may say "no value". This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.
 
@@ -42,37 +42,37 @@ The word ASSERT means "check that this condition is true". If the condition is f
 
 For interview problems, use the existing library unless asked to build the data structure itself. The following is a quick reference rather than a new derivation. The C++ examples target C++17.
 
-| Map operation | C++ unordered_map | Python dict |
+| Map operation | C++ `unordered_map` | Python `dict` |
 | --- | --- | --- |
-| Create | unordered_map&lt;K,V&gt; m; | m = {} |
-| Insert or update | m[k] = v; | m[k] = v |
-| Test membership | m.find(k) != m.end() | k in m |
-| Read known key | m.at(k) | m[k] |
-| Read with default | find, then choose default | m.get(k, default) |
-| Remove if present | m.erase(k) | m.pop(k, default) |
-| Size | m.size() | len(m) |
-| Visit pairs | for (const auto& [k,v] : m) | for k,v in m.items(): |
+| Create | `unordered_map<K,V> m;` | `m = {}` |
+| Insert or update | `m[k] = v;` | `m[k] = v` |
+| Test membership | `m.find(k) != m.end()` | `k in m` |
+| Read known key | `m.at(k)` | `m[k]` |
+| Read with default | find, then choose default | `m.get(k, default)` |
+| Remove if present | `m.erase(k)` | `m.pop(k, default)` |
+| Size | `m.size()` | `len(m)` |
+| Visit pairs | `for (const auto& [k,v] : m)` | `for k,v in m.items():` |
 
-| Set operation | C++ unordered_set | Python set |
+| Set operation | C++ `unordered_set` | Python `set` |
 | --- | --- | --- |
-| Create | unordered_set&lt;K&gt; s; | s = set() |
-| Add | s.insert(k) | s.add(k) |
-| Membership | s.count(k) != 0 | k in s |
-| Remove if present | s.erase(k) | s.discard(k) |
-| Size | s.size() | len(s) |
-| Visit keys | for (const auto& k : s) | for k in s: |
+| Create | `unordered_set<K> s;` | `s = set()` |
+| Add | `s.insert(k)` | `s.add(k)` |
+| Membership | `s.count(k) != 0` | `k in s` |
+| Remove if present | `s.erase(k)` | `s.discard(k)` |
+| Size | `s.size()` | `len(s)` |
+| Visit keys | `for (const auto& k : s)` | `for k in s:` |
 
 ::: note Missing keys and ordering
-C++ unordered_map's square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises KeyError; get permits a default. A default may also be a stored value, so use membership when that distinction matters.
+C++ `unordered_map`'s square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises `KeyError`; get permits a default. A default may also be a stored value, so use membership when that distinction matters.
 
-C++ unordered_map and unordered_set have no guaranteed sorted or insertion iteration order. Python dict preserves insertion order, while set does not promise an iteration order. None of these hash containers automatically sorts keys.
+C++ `unordered_map` and `unordered_set` have no guaranteed sorted or insertion iteration order. Python `dict` preserves insertion order, while set does not promise an iteration order. `None` of these hash containers automatically sorts keys.
 :::
 
 Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys.
 
-C++ std::map is a different, ordered associative container. Do not confuse it with std::unordered_map. In this chapter we discuss the hash-table-backed types.
+C++ `std::map` is a different, ordered associative container. Do not confuse it with `std::unordered_map`. In this chapter we discuss the hash-table-backed types.
 
-For example, a C++ map may list numeric keys in increasing order. An unordered_map does not promise that order. A Python dict remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.
+For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.
 
 Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
 
@@ -86,7 +86,7 @@ The C++ and Python sections are independent implementations of the same design. 
 
 Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.
 
-A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable n counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.
+A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable $n$ counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.
 
 
 ~~~cpp
@@ -160,7 +160,7 @@ public:
 
 A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.
 
-A boolean is a value that is either true or false. The first part of locate's result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper insert_at updates the two counters: reusing a deleted slot increases n but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.
+A boolean is a value that is either true or false. The first part of locate's result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper `insert_at` updates the two counters: reusing a deleted slot increases $n$ but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.
 
 
 ~~~cpp

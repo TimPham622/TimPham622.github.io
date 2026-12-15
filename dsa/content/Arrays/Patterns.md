@@ -24,7 +24,7 @@ Suppose an array is sorted from smallest to largest and we want two different po
 Start at opposite ends. The variables left and right hold the two indices. They are often called pointers, but here they are ordinary integer positions, not C++ memory addresses.
 
 ::: example Target sum
-Find two values that add to 11 in [1, 3, 4, 7, 9].
+Find two values that add to 11 in `[1, 3, 4, 7, 9]`.
 
 ~~~array
 {"values":[1,3,4,7,9],"highlight":[0,4],"caption":"Start at the two ends."}
@@ -79,7 +79,7 @@ This pattern is a moving average from General Mathematics. Imagine tracking a th
 \end{tikzpicture}
 ~~~
 
-Find the largest sum of three consecutive values in [2, 1, 5, 3, 4]. A group of consecutive entries is called a window. Adjacent windows share most of their entries.
+Find the largest sum of three consecutive values in `[2, 1, 5, 3, 4]`. A group of consecutive entries is called a window. Adjacent windows share most of their entries.
 
 ~~~array
 {"values":[2,1,5,3,4],"highlight":[0,1,2],"caption":"First window: 2 + 1 + 5."}
@@ -95,9 +95,9 @@ Rather than add the entire group again, subtract the value leaving the window an
 
 | Indices | Calculation | Sum |
 | --- | --- | --- |
-| 0–2 | 2 + 1 + 5 | 8 |
-| 1–3 | 8 - 2 + 3 | 9 |
-| 2–4 | 9 - 1 + 4 | 12 |
+| 0–2 | $2 + 1 + 5$ | 8 |
+| 1–3 | $8 - 2 + 3$ | 9 |
+| 2–4 | $9 - 1 + 4$ | 12 |
 
 The largest sum is 12.
 :::
@@ -152,7 +152,7 @@ The distance between time 1 and time 3 is $30-5=25$ metres. The 5 metres travell
 \end{tikzpicture}
 ~~~
 
-Suppose we need to answer many questions about the sum of different ranges in the same array. We can build an extra array P of running totals.
+Suppose we need to answer many questions about the sum of different ranges in the same array. We can build an extra array $P$ of running totals.
 
 Let $P[i]$ be the sum of the first $i$ entries of A. Set $P[0]=0$, then
 
@@ -171,7 +171,7 @@ $$
 $$
 
 ::: example Range sum
-Find the sum of indices 1 through 3 inclusive. The exclusive end is 4. P[4] counts the first four entries; P[1] counts only the first. The answer is $11-2=9$, the sum of 1, 5 and 3.
+Find the sum of indices 1 through 3 inclusive. The exclusive end is 4. `P[4]` counts the first four entries; `P[1]` counts only the first. The answer is $11-2=9$, the sum of 1, 5 and 3.
 :::
 
 ~~~pseudocode
@@ -185,7 +185,7 @@ FUNCTION range_sum(P, l, r)
     RETURN P[r] - P[l]
 ~~~
 
-Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building P takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If A changes, P may need rebuilding.
+Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building $P$ takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If A changes, $P$ may need rebuilding.
 
 ~~~context
 {
@@ -206,14 +206,14 @@ Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range 
 | Problem | Method | Condition |
 | --- | --- | --- |
 | Find a pair with a target sum | Two pointers | Sorted values |
-| Largest sum of consecutive k entries | Sliding window | Fixed window size |
+| Largest sum of consecutive $k$ entries | Sliding window | Fixed window size |
 | Repeated range sums | Prefix sums | Unchanged values |
 
 These methods work when the problem has the corresponding structure. They are not universal replacements for ordinary traversal.
 
 ## E. C++ and Python
 
-The examples assume array lengths fit ordinary signed indices and sums fit the numeric type. C++ uses long long for sums.
+The examples assume array lengths fit ordinary signed indices and sums fit the numeric type. C++ uses `long long` for sums.
 
 ### C++17
 

@@ -14,7 +14,7 @@ General Mathematics uses a recurrence relation for a loan balance. Given the bal
 A recurrence with several possible predecessor states creates a stronger reason to keep results. Suppose each new question needs the answers to the previous two questions. Expanding every request into earlier requests may ask for the same answer in several places. But a state is a question, not a particular function invocation. If its inputs have not changed, its answer does not change. Keeping one answer per state is the first idea behind dynamic programming.
 
 
-Imagine a staircase of n steps. We can move one or two steps at a time. Let ways(n) count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of n-1 steps. If it uses two, the rest has n-2 steps. These are disjoint choices, so add the counts.
+Imagine a staircase of $n$ steps. We can move one or two steps at a time. Let `ways(n)` count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of $n-1$ steps. If it uses two, the rest has $n-2$ steps. These are disjoint choices, so add the counts.
 
 There is exactly one way to finish a staircase of zero remaining steps: make no further moves. For one remaining step there is one way.
 
@@ -40,7 +40,7 @@ FUNCTION ways(n)
 \end{tikzpicture}
 ~~~
 
-The two ways(2) calls have identical inputs and identical answers. The direct recursion performs the same work twice. For larger n the number of repeated calls grows rapidly. The time is exponential (bounded above by O(2^n)); the peak depth is linear. Recursion itself is not the problem. Binary search has just one smaller call, and merge sort splits into disjoint halves. It is repeated subproblems that we want to eliminate.
+The two `ways(2)` calls have identical inputs and identical answers. The direct recursion performs the same work twice. For larger $n$ the number of repeated calls grows rapidly. The time is exponential (bounded above by $O(2^n)$); the peak depth is linear. Recursion itself is not the problem. Binary search has just one smaller call, and merge sort splits into disjoint halves. It is repeated subproblems that we want to eliminate.
 
 ## B. Top-down dynamic programming
 
@@ -60,7 +60,7 @@ FUNCTION ways(n)
     RETURN memo[n]
 ~~~
 
-This is memoisation, first introduced in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/). It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are n+1 states, so time and memory are O(n). The stack still has linear depth.
+This is memoisation, first introduced in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/). It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are $n+1$ states, so time and memory are $O(n)$. The stack still has linear depth.
 
 ## C. Bottom-up dynamic programming
 
@@ -84,9 +84,9 @@ A spreadsheet that calculates monthly account balances uses the opposite order. 
 
 We can also fill the answers in an order that guarantees the smaller states are ready first. This is called tabulation or bottom-up DP.
 
-| Remaining steps i | 0 | 1 | 2 | 3 | 4 | 5 |
+| Remaining steps $i$ | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ways[i] | 1 | 1 | 2 | 3 | 5 | 8 |
+| `ways[i]` | 1 | 1 | 2 | 3 | 5 | 8 |
 
 ~~~pseudocode
 dp[0] ← 1
@@ -108,7 +108,7 @@ If two partial solutions have the same remaining capacity and the same set of it
 
 Before choosing loops or recursion, write a sentence describing exactly what one table entry means. Then identify the possible last or first decisions and express the answer using smaller states. A transition is the rule that combines those earlier answers.
 
-For minimum coin change, dp[x] is the minimum number of coins needed to make amount x. To make x using a final coin of value c, the remaining amount is x-c. Try each valid coin and choose the smallest answer plus one. dp[0]=0; impossible states have infinity. All coins must be positive so the remaining amount is smaller.
+For minimum coin change, `dp[x]` is the minimum number of coins needed to make amount $x$. To make $x$ using a final coin of value $c$, the remaining amount is $x-c$. Try each valid coin and choose the smallest answer plus one. `dp[0]=0`; impossible states have infinity. All coins must be positive so the remaining amount is smaller.
 
 For coins 1,3,4 and target 6, greedy chooses 4,1,1. DP finds 3,3. The table records the best result for each amount rather than committing to the largest coin.
 
@@ -122,7 +122,7 @@ FOR x FROM 1 TO W
 RETURN dp[W]
 ~~~
 
-Time is O(W times the number of coins), space O(W). This is polynomial in the numerical amount, not necessarily its number of binary digits.
+If there are $c$ coin denominations, time is $O(Wc)$ and auxiliary space is $O(W)$. This is polynomial in the numerical amount, not necessarily its number of binary digits.
 
 ## E. The 0/1 knapsack problem
 
@@ -144,7 +144,7 @@ Let $V(i,c)$ be the best benefit from the first $i$ purchases with budget $c$. C
 
 Recall [fractional knapsack](/DSA-Guide/Greedy-Algorithms/). When items cannot be split, greedy value-per-weight is not guaranteed to work.
 
-Let dp[i][c] mean the best value obtainable using only the first i items and capacity at most c. We have two possibilities for item i: leave it out (keep dp[i-1][c]), or take it if its weight w fits (add its value v to dp[i-1][c-w]). Both choices look at the previous row, so the same item cannot be used again.
+Let `dp[i][c]` mean the best value obtainable using only the first $i$ items and capacity at most $c$. We have two possibilities for item $i$: leave it out (keep `dp[i-1][c]`), or take it if its weight $w$ fits (add its value $v$ to `dp[i-1][c-w]`). Both choices look at the previous row, so the same item cannot be used again.
 
 ~~~pseudocode
 dp[0][c] ← 0 for every c
@@ -160,16 +160,16 @@ For items (weight,value) = (2,3), (3,4), (4,5) and capacity 5:
 
 | Items available | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| None | 0 | 0 | 0 | 0 | 0 | 0 |
+| `None` | 0 | 0 | 0 | 0 | 0 | 0 |
 | First | 0 | 0 | 3 | 3 | 3 | 3 |
 | First two | 0 | 0 | 3 | 4 | 4 | 7 |
 | All three | 0 | 0 | 3 | 4 | 5 | 7 |
 
-At capacity 5 in the second row, taking the second item leaves capacity 2 for the first, giving 4+3=7. The third item leaves capacity 1, giving only 5. Leaving it out preserves 7. The optimal value is 7.
+At capacity 5 in the second row, taking the second item leaves capacity 2 for the first, giving $4+3=7$. The third item leaves capacity 1, giving only 5. Leaving it out preserves 7. The optimal value is 7.
 
-The table contains (n+1)(W+1) entries, each doing constant work. Time and space are O(nW) for positive n,W. This is called pseudo-polynomial: a large capacity can make the table enormous even if W takes only a few digits to write.
+The table contains ($n+1$)($W+1$) entries, each doing constant work. Time and space are $O(nW)$ for positive $n$,$W$. This is called pseudo-polynomial: a large capacity can make the table enormous even if $W$ takes only a few digits to write.
 
-We can reuse one row of W+1 entries, processing capacities from W down to w. At that moment dp[c-w] still belongs to the previous item set. If we process upwards, dp[c-w] may already include the current item and we can accidentally take it twice. For reconstruction of chosen items keep the full table and trace decisions backwards. The compact implementation returns the value only.
+We can reuse one row of $W+1$ entries, processing capacities from $W$ down to $w$. At that moment `dp[c-w]` still belongs to the previous item set. If we process upwards, `dp[c-w]` may already include the current item and we can accidentally take it twice. For reconstruction of chosen items keep the full table and trace decisions backwards. The compact implementation returns the value only.
 
 ~~~context
 {"title":"Text comparison","paragraphs":["Text editors and version-control tools often compare two versions of a document to identify changed lines. One classic approach computes a longest common subsequence, preserving the order of matching lines even when other lines have been inserted or removed.","Python's difflib provides sequence-comparison tools; its SequenceMatcher uses a different matching strategy. DP is useful when we specifically need an optimal longest common subsequence."],"reference":{"label":"Python difflib documentation","url":"https://docs.python.org/3/library/difflib.html"}}
@@ -179,7 +179,7 @@ Try [VisuAlgo recursion and memoisation](https://visualgo.net/en/recursion) or [
 
 ## F. Implementations
 
-The staircase functions use small nonnegative n (up to 91 for signed 64-bit counts). Coin denominations and weights are positive integers, values nonnegative, capacities nonnegative. Coin change returns -1 when impossible.
+The staircase functions use small nonnegative $n$ (up to 91 for signed 64-bit counts). Coin denominations and weights are positive integers, values nonnegative, capacities nonnegative. Coin change returns -1 when impossible.
 
 ### C++17
 ~~~cpp

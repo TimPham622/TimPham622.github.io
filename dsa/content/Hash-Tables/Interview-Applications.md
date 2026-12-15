@@ -12,7 +12,7 @@ Many interview problems ask whether something has appeared before, how often it 
 
 | Question to ask | Structure | Key | Value |
 | --- | --- | --- | --- |
-| Have I seen this item? | Set | Item | None needed |
+| Have I seen this item? | Set | Item | `None` needed |
 | How often does each item occur? | Map | Item | Count |
 | Where did I see the required item? | Map | Item | Index |
 
@@ -33,7 +33,7 @@ The direct approach might compare the first value with every later value, then t
 
 When reading a new value, check whether it is present. If it is present, we have found a duplicate. Otherwise add it and continue.
 
-For the input [6, 2, 8, 2]:
+For the input `[6, 2, 8, 2]`:
 
 | Value read | Set before reading | Action |
 | --- | --- | --- |
@@ -99,24 +99,24 @@ class Solution:
 
 Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order.
 
-In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and b.
+In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and $b$.
 
 ::: solution Solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
 
 For the strings "baba" and "abba":
 
-| Step | Count of a | Count of b |
+| Step | Count of a | Count of $b$ |
 | --- | --- | --- |
 | After counting baba | 2 | 2 |
 | Read a | 1 | 2 |
-| Read b | 1 | 1 |
-| Read b | 1 | 0 |
+| Read $b$ | 1 | 1 |
+| Read $b$ | 1 | 0 |
 | Read a | 0 | 0 |
 
 If a requested character is absent or its count is already zero, the second string contains too many copies of it. With equal lengths, successfully subtracting every character leaves every count at zero.
 
-For example, if we compare "aab" with "abb", the first string produces counts a: 2 and b: 1. The second string uses one a and one b. When we encounter its second b, the count for b is already zero. We can return false immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.
+For example, if we compare "aab" with "abb", the first string produces counts a: 2 and $b$: 1. The second string uses one a and one $b$. When we encounter its second $b$, the count for $b$ is already zero. We can return false immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.
 
 ~~~pseudocode
 FUNCTION is_anagram(s, t)
@@ -135,7 +135,7 @@ FUNCTION is_anagram(s, t)
     RETURN true
 ~~~
 
-GET_OR_DEFAULT is shorthand for a lookup returning a chosen value when the key is absent.
+`GET_OR_DEFAULT` is shorthand for a lookup returning a chosen value when the key is absent.
 
 **Complexity:** For equal-length strings of length $n$, expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the first string. LeetCode's fixed lowercase English alphabet bounds $u$ by 26, so the auxiliary space is $O(1)$ for that alphabet. An array of 26 counters is also a natural implementation; the map approach generalises to larger alphabets.
 
@@ -196,7 +196,7 @@ This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We ca
 
 Instead of scanning the previous values to find $y$, store each previous value as a key and its index as the associated value.
 
-Let the input be [4, 7, 1, 6] and the target 10.
+Let the input be `[4, 7, 1, 6]` and the target 10.
 
 ~~~tikz Two Sum: values 4 and 6 at indices 0 and 3 add to the target 10.
 \begin{tikzpicture}
@@ -216,7 +216,7 @@ Let the input be [4, 7, 1, 6] and the target 10.
 | 0 | 4 | 6 | Absent; store 4 maps to 0 |
 | 1 | 7 | 3 | Absent; store 7 maps to 1 |
 | 2 | 1 | 9 | Absent; store 1 maps to 2 |
-| 3 | 6 | 4 | Found at index 0; return [0,3] |
+| 3 | 6 | 4 | Found at index 0; return `[0,3]` |
 
 ~~~pseudocode
 FUNCTION two_sum(nums, target)
@@ -230,7 +230,7 @@ FUNCTION two_sum(nums, target)
     RETURN NOT_FOUND
 ~~~
 
-Lookup occurs before insertion. This ensures that the returned indices are distinct, even when the answer uses two equal values. For example, with [5,5] and target 10, the first 5 is stored and the second finds it.
+Lookup occurs before insertion. This ensures that the returned indices are distinct, even when the answer uses two equal values. For example, with `[5,5]` and target 10, the first 5 is stored and the second finds it.
 
 If we inserted before looking up the complement, the first 5 could incorrectly find itself and return the same position twice. Checking first prevents this. We store positions rather than just using a set because the problem asks for the indices, not only whether a pair exists.
 

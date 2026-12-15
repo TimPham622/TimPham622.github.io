@@ -14,7 +14,7 @@ These worked problems apply the methods introduced in the preceding lesson. The 
 Merge two sorted arrays into the first array, which has enough unused positions at the end.
 
 ::: solution Solution
-Filling the front would overwrite entries we still need. Fill from the back instead. For [1,4,7,0,0,0] and [2,3,6], compare 7 with 6 and place 7 at the final position. Then place 6, 4, 3 and 2. Any first-array values left over are already in place. This is the merge idea in [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort).
+Filling the front would overwrite entries we still need. Fill from the back instead. For `[1,4,7,0,0,0]` and `[2,3,6]`, compare 7 with 6 and place 7 at the final position. Then place 6, 4, 3 and 2. Any first-array values left over are already in place. This is the merge idea in [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort).
 
 ~~~pseudocode
 i ← m-1; j ← n-1; k ← m+n-1
@@ -26,7 +26,7 @@ WHILE j ≥ 0
     k ← k-1
 ~~~
 
-Time O(m+n), auxiliary space O(1). The first array has already allocated the output positions.
+Time $O(m+n)$, auxiliary space $O(1)$. The first array has already allocated the output positions.
 
 **C++17**
 
@@ -72,7 +72,7 @@ assert a==[1,2,3,4,6,7]
 Find the kth largest value, counting equal occurrences separately.
 
 ::: solution Solution
-The kth largest is the element at zero-based position n-k in ascending order. Partition around a pivot and discard the region that cannot contain that position. For [4,1,4,7,2] and k=2 the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See [Quickselect](/DSA-Guide/Efficient-Sorting/#c-quickselect).
+The kth largest is the element at zero-based position $n-k$ in ascending order. Partition around a pivot and discard the region that cannot contain that position. For `[4,1,4,7,2]` and $k=2$ the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See [Quickselect](/DSA-Guide/Efficient-Sorting/#c-quickselect).
 
 ~~~pseudocode
 target ← LENGTH(a)-k
@@ -87,7 +87,7 @@ WHILE true
         RETURN a[target]
 ~~~
 
-Expected O(n) time with random pivots, worst O(n²), constant auxiliary working space; input is rearranged.
+Expected $O(n)$ time with random pivots, worst $O(n^2)$, constant auxiliary working space; input is rearranged.
 
 **C++17**
 
@@ -147,7 +147,7 @@ assert Solution().findKthLargest([4,1,4,7,2],2)==4
 Rearrange an array containing only 0, 1 and 2 in ascending order, in place.
 
 ::: solution Solution
-This is three-way partitioning with pivot 1. Keep all zeros to the left, twos to the right and ones in the middle. In [2,0,1,2,0], swapping the first 2 to the right brings an unchecked 0 into the current position. Recheck it rather than advancing the scan. See [Partitioning](/DSA-Guide/Efficient-Sorting/#a-partitioning).
+This is three-way partitioning with pivot 1. Keep all zeros to the left, twos to the right and ones in the middle. In `[2,0,1,2,0]`, swapping the first 2 to the right brings an unchecked 0 into the current position. Recheck it rather than advancing the scan. See [Partitioning](/DSA-Guide/Efficient-Sorting/#a-partitioning).
 
 ~~~pseudocode
 lo ← 0; i ← 0; hi ← LENGTH(a)
@@ -160,7 +160,7 @@ WHILE i < hi
         i ← i+1
 ~~~
 
-The unexamined region shrinks every iteration: O(n) time and O(1) auxiliary space.
+The unexamined region shrinks every iteration: $O(n)$ time and $O(1)$ auxiliary space.
 
 **C++17**
 

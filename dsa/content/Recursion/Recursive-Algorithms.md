@@ -10,7 +10,7 @@ A recurrence can describe the cost of an algorithm as well as its answer. Think 
 
 A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A **recurrence relation** expresses a quantity in terms of its values at smaller inputs.
 
-Let T(n) be the number of calls made by sum_first(a,n), including the original call. Each call with positive n makes one smaller call, so
+Let $T(n)$ be the number of calls made by `sum_first(a,n)`, including the original call. Each call with positive $n$ makes one smaller call, so
 
 $$
 T(0)=1,\qquad T(n)=1+T(n-1).
@@ -34,7 +34,7 @@ Since each call performs constant work, the time is $\Theta(n+1)$ and so is the 
 
 Suppose we have a sorted array and want to find a target. Compare the target with the middle entry. If it is smaller, only the left half could contain it; if larger, only the right half could contain it.
 
-This method is called binary search. Use a half-open interval [lo, hi): lo is included and hi is excluded. When lo equals hi the search range is empty.
+This method is called binary search. Use a half-open interval $[lo, hi)$: lo is included and hi is excluded. When lo equals hi the search range is empty.
 
 ~~~pseudocode
 FUNCTION search(a, x, lo, hi)
@@ -70,7 +70,7 @@ FUNCTION search(a, x, lo, hi)
 \end{tikzpicture}
 ~~~
 
-The example compares 12, then 5, then 9. At each unsuccessful comparison, the remaining range has at most half as many entries. For an original range of size n, after k such comparisons it has at most $n/2^k$ entries.
+The example compares 12, then 5, then 9. At each unsuccessful comparison, the remaining range has at most half as many entries. For an original range of size $n$, after $k$ such comparisons it has at most $n/2^k$ entries.
 
 To reach a range containing at most one entry, require
 
@@ -134,15 +134,15 @@ edge from parent/.style={dsa edge}]
 \end{tikzpicture}
 ~~~
 
-The diagram is a **recursion tree**: a node represents one call and its children represent the calls it makes. For n=8, the level counts are 1, 2, 4 and 8. There are 15 calls in total, but only four simultaneously active calls at the deepest point.
+The diagram is a **recursion tree**: a node represents one call and its children represent the calls it makes. For $n=8$, the level counts are 1, 2, 4 and 8. There are 15 calls in total, but only four simultaneously active calls at the deepest point.
 
-For n a power of two, let C(n) count calls, including leaves. Then
+For $n$ a power of two, let $C(n)$ count calls, including leaves. Then
 
 $$
 C(1)=1,\qquad C(n)=1+2C(n/2).
 $$
 
-At level j there are $2^j$ calls. The last level is $h=\log_2 n$. Therefore
+At level $j$ there are $2^j$ calls. The last level is $h=\log_2 n$. Therefore
 
 $$
 \begin{aligned}
@@ -152,11 +152,11 @@ C(n)&=1+2+\cdots+2^h\\
 \end{aligned}
 $$
 
-The same count holds for any positive n here: there are n single-entry leaves, and every other call has exactly two children. The calls form a full binary tree. If there are I internal calls, the 2I child connections also equal the total number of calls minus one, so $2I=I+n-1$, giving $I=n-1$.
+The same count holds for any positive $n$ here: there are $n$ single-entry leaves, and every other call has exactly two children. The calls form a full binary tree. If there are $I$ internal calls, the $2I$ child connections also equal the total number of calls minus one, so $2I=I+n-1$, giving $I=n-1$.
 
 Each call does constant work apart from its recursive calls, so the time is $\Theta(n)$ and the maximum stack depth is $O(\log(n+1))$. A loop sums the array in the same time with constant working space, so recursion is not an improvement for this particular problem.
 
-In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain n entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
+In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain $n$ entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
 
 ## D. Repeated subproblems
 
@@ -192,11 +192,11 @@ FUNCTION fib(n)
 \end{tikzpicture}
 ~~~
 
-The call fib(2) appears twice. Its answer is identical both times, but the direct function calculates it again.
+The call `fib(2)` appears twice. Its answer is identical both times, but the direct function calculates it again.
 
-The number of calls satisfies C(0)=C(1)=1 and C(n)=1+C(n-1)+C(n-2). Each non-base call creates two children; since a path has at most n+1 calls, the total work has the upper bound $O(2^n)$. This is an upper bound, not a tight growth rate. The longest chain is linear in n, so peak working space is $\Theta(n)$ for growing n.
+The number of calls satisfies $C(0)=C(1)=1$ and $C(n)=1+C(n-1)+C(n-2)$. Each non-base call creates two children; since a path has at most $n+1$ calls, the total work has the upper bound $O(2^n)$. This is an upper bound, not a tight growth rate. The longest chain is linear in $n$, so peak working space is $\Theta(n)$ for growing $n$.
 
-Unlike split_sum, these smaller problems overlap. We can save each answer the first time we calculate it and reuse that answer on later calls. This technique is called **memoisation**.
+Unlike `split_sum`, these smaller problems overlap. We can save each answer the first time we calculate it and reuse that answer on later calls. This technique is called **memoisation**.
 
 ~~~pseudocode
 FUNCTION fib_memo(n, memo)
@@ -208,7 +208,7 @@ FUNCTION fib_memo(n, memo)
     RETURN memo[n]
 ~~~
 
-Start with n+1 unknown entries. Each non-base argument is calculated only once; later calls return its saved answer. Each calculation requests two smaller results, so the total number of calls and the work are linear in n. The memo array needs $O(n)$ storage, and the stack still needs $O(n)$ space. Under fixed-size arithmetic the time is $O(n)$.
+Start with $n+1$ unknown entries. Each non-base argument is calculated only once; later calls return its saved answer. Each calculation requests two smaller results, so the total number of calls and the work are linear in $n$. The memo array needs $O(n)$ storage, and the stack still needs $O(n)$ space. Under fixed-size arithmetic the time is $O(n)$.
 
 ~~~context
 {"title":"Caching function results","paragraphs":["Python provides functools.lru_cache, which can remember the result of a function for a given set of arguments. When the same arguments are used again, the saved result can be returned without repeating the calculation.","This is useful for functions whose results depend only on their arguments. It is the same idea as saving Fibonacci values, but the library manages the cache. The Dynamic Programming chapter will develop memoisation and bottom-up computation more fully."],"reference":{"label":"Python documentation: functools","url":"https://docs.python.org/3/library/functools.html#functools.lru_cache"}}
@@ -218,7 +218,7 @@ Start with n+1 unknown entries. Each non-base argument is calculated only once; 
 
 | Pattern | Example | Time | Peak working space |
 | --- | --- | --- | --- |
-| One call on n-1 | Sum of n entries | $\Theta(n)$ | $\Theta(n)$ |
+| One call on $n-1$ | Sum of $n$ entries | $\Theta(n)$ | $\Theta(n)$ |
 | One call on half | Binary search | $O(\log(n+1))$ | $O(\log(n+1))$ |
 | Two calls on disjoint halves | Split sum | $\Theta(n)$ | $O(\log(n+1))$ |
 | Two overlapping calls | Direct Fibonacci | $O(2^n)$ | $\Theta(n)$ |
@@ -228,7 +228,7 @@ The table assumes sequential calls, fixed-size values and no unnecessary copies 
 
 ## F. Implementations
 
-The examples implement recursive binary search, split sum and memoised Fibonacci. The integer Fibonacci examples are intended for small n (at most 92 for C++ signed 64-bit results). In Python, growing integer sizes also affect arithmetic costs for very large n.
+The examples implement recursive binary search, split sum and memoised Fibonacci. The integer Fibonacci examples are intended for small $n$ (at most 92 for C++ signed 64-bit results). In Python, growing integer sizes also affect arithmetic costs for very large $n$.
 
 ### C++17
 
@@ -331,9 +331,9 @@ FUNCTION steps(num)
     RETURN 1 + steps(num-1)
 ~~~
 
-For 14 the sequence is 14 → 7 → 6 → 3 → 2 → 1 → 0. There are six operations. Every positive input decreases. An odd value becomes even after one subtraction, so at most two operations are needed before the value has been at least halved or has reached zero.
+For 14 the sequence is $14 \to  7 \to  6 \to  3 \to  2 \to  1 \to  0$. There are six operations. Every positive input decreases. An odd value becomes even after one subtraction, so at most two operations are needed before the value has been at least halved or has reached zero.
 
-Time and working space are $O(\log(n+1)+1)$ for original number n. An iterative version could count operations using constant space.
+Time and working space are $O(\log(n+1)+1)$ for original number $n$. An iterative version could count operations using constant space.
 
 **C++17**
 
@@ -362,10 +362,10 @@ class Solution:
 
 [LeetCode 69 — Easy](https://leetcode.com/problems/sqrtx/)
 
-Return the greatest nonnegative integer whose square does not exceed x.
+Return the greatest nonnegative integer whose square does not exceed $x$.
 
 ::: solution Solution
-The answer for x=20 is 4 because $4^2=16$ and $5^2=25$. Search integer candidates in the inclusive interval [0,x]. If the middle candidate is too large, discard it and everything larger. Otherwise remember it implicitly by continuing to search for a larger valid candidate.
+The answer for $x=20$ is 4 because $4^2=16$ and $5^2=25$. Search integer candidates in the inclusive interval [0,$x$]. If the middle candidate is too large, discard it and everything larger. Otherwise remember it implicitly by continuing to search for a larger valid candidate.
 
 ~~~pseudocode
 FUNCTION solve(x, lo, hi)
@@ -379,7 +379,7 @@ FUNCTION solve(x, lo, hi)
 RETURN solve(x,0,x)
 ~~~
 
-The interval contains the boundary between valid and invalid candidates. When it is empty, hi is the last valid candidate. For x=0 the first candidate zero is valid and the next call returns zero. Use a wider C++ integer for the product to avoid overflowing a 32-bit int.
+The interval contains the boundary between valid and invalid candidates. When it is empty, hi is the last valid candidate. For $x=0$ the first candidate zero is valid and the next call returns zero. Use a wider C++ integer for the product to avoid overflowing a 32-bit int.
 
 Each call halves the number of candidates, so time and working space are $O(\log(x+1)+1)$.
 
@@ -421,7 +421,7 @@ class Solution:
 Return the nth Fibonacci number, with F(0)=0 and F(1)=1.
 
 ::: solution Solution
-The recurrence in section D already describes the answer. The direct recursive function repeats subproblems, so keep a memo array containing one entry for each argument from zero to n. The missing marker -1 cannot be a Fibonacci result.
+The recurrence in section $D$ already describes the answer. The direct recursive function repeats subproblems, so keep a memo array containing one entry for each argument from zero to $n$. The missing marker -1 cannot be a Fibonacci result.
 
 ~~~pseudocode
 FUNCTION fib(n)
@@ -433,7 +433,7 @@ FUNCTION fib(n)
     RETURN memo[n]
 ~~~
 
-For n=5, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Each argument needs to be calculated only once. Time and auxiliary space are $O(n+1)$. A loop keeping the last two results can reduce the working storage to constant space; dynamic programming will explain that progression.
+For $n=5$, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Each argument needs to be calculated only once. Time and auxiliary space are $O(n+1)$. A loop keeping the last two results can reduce the working storage to constant space; dynamic programming will explain that progression.
 
 **C++17**
 

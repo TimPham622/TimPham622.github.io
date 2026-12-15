@@ -14,7 +14,7 @@ Imagine a class divided into study groups. Initially every student works alone. 
 
 A disjoint-set union structure (DSU), also called union-find, maintains groups that do not overlap. Initially every element is alone. A representative identifies a group. FIND returns the representative of an element; UNION joins two groups.
 
-Store parent links. A representative points to itself. To find the group of x, follow parents until reaching such a root. The exact root label does not matter; two elements are in the same group if their roots match.
+Store parent links. A representative points to itself. To find the group of $x$, follow parents until reaching such a root. The exact root label does not matter; two elements are in the same group if their roots match.
 
 ~~~tikz Disjoint groups with root zero and root three, before union
 \begin{tikzpicture}
@@ -27,7 +27,7 @@ Store parent links. A representative points to itself. To find the group of x, f
 \end{tikzpicture}
 ~~~
 
-Union(2,4) must join the roots of both groups, not simply point node 2 at node 4. Otherwise part of the old group might be disconnected. If the roots already match, do nothing.
+`Union(2,4)` must join the roots of both groups, not simply point node 2 at node 4. Otherwise part of the old group might be disconnected. If the roots already match, do nothing.
 
 ## B. Union by size and rank
 
@@ -40,13 +40,13 @@ For a collection of 16 members, a member starting in a group of size 1 can exper
 :::
 
 
-Attaching a large tree below a small tree could make many paths longer. Store the size of each root's group and attach the smaller root to the larger root. Whenever a node's depth grows by one, its group size at least doubles. A group cannot exceed n elements. Therefore without any further optimisation, the depth is at most floor(log₂ n).
+Attaching a large tree below a small tree could make many paths longer. Store the size of each root's group and attach the smaller root to the larger root. Whenever a node's depth grows by one, its group size at least doubles. A group cannot exceed $n$ elements. Therefore without any further optimisation, the depth is at most $\operatorname{floor}(\log_2 n)$.
 
 Union by rank is an alternative: maintain an upper estimate of tree height, attach lower rank to higher rank, and increase the winning rank only when ranks tie. Do not confuse rank with the actual height after path compression.
 
 ## C. Path compression
 
-When find(x) follows a chain to the root, we have learned that every node on that chain belongs to the same group. Make each of those nodes point straight to the root. Future searches are shorter.
+When `find(x)` follows a chain to the root, we have learned that every node on that chain belongs to the same group. Make each of those nodes point straight to the root. Future searches are shorter.
 
 ~~~tikz Path compression turns a chain into direct parent links to the root
 \begin{tikzpicture}
@@ -81,7 +81,7 @@ FUNCTION union(a,b)
     RETURN true
 ~~~
 
-With union by size and compression, the amortised cost of operations is O(α(n)), where α is the inverse Ackermann function. It grows so slowly that for realistic collections the cost is effectively constant on average over operations. The proof requires more mathematics than we need here. A single operation is not guaranteed constant time; the logarithmic depth bound still applies. The parent and size arrays take O(n) storage.
+With union by size and compression, the amortised cost of operations is $O(\alpha (n))$, where α is the inverse Ackermann function. It grows so slowly that for realistic collections the cost is effectively constant on average over operations. The proof requires more mathematics than we need here. A single operation is not guaranteed constant time; the logarithmic depth bound still applies. The parent and size arrays take $O(n)$ storage.
 
 Try [VisuAlgo union-find](https://visualgo.net/en/ufds). The next chapter uses DSU to detect whether adding an edge would create a cycle in a growing spanning forest.
 

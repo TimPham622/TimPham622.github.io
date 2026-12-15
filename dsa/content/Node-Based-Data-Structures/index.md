@@ -13,7 +13,7 @@ A **node** is a record that stores a value and one or more connections to other 
 
 Think about a set of numbered equations on separate pages. One solution step might refer to another equation by its label rather than requiring that equation to sit on the next page. We can move the pages without changing the mathematical relationships, as long as the labels still identify the correct equations. A linked structure gives a program that kind of freedom. A node's position in the logical sequence comes from its links, not its physical location in storage.
 
-In the [Arrays chapter](/DSA-Guide/Arrays/) we saw that a C++ vector normally stores its elements next to each other in memory. A CPython list stores neighbouring references to objects instead. Both give direct access by index.
+In the [Arrays chapter](/DSA-Guide/Arrays/) we saw that a C++ `vector` normally stores its elements next to each other in memory. A CPython `list` stores neighbouring references to objects instead. Both give direct access by index.
 
 ~~~array
 {"values":[12,7,19,4],"highlight":[2],"caption":"An indexed sequence. Index 2 identifies the value 19 directly."}
@@ -53,9 +53,9 @@ head ← a
 
 The first two instructions create separate nodes. The third connects the first node to the second. The last instruction remembers where the list starts.
 
-If we later write a.next.value ← 9, the value in b changes too, because a.next and b refer to the same node.
+If we later write `a.next.value ← 9`, the value in $b$ changes too, because `a.next` and $b$ refer to the same node.
 
-In C++, a pointer can store the address of a node; nullptr means it points to no object. In Python, an ordinary variable or attribute can refer to a node object; None means there is no next node. We use NONE in shared pseudocode. Neither memory-address arithmetic nor a detailed understanding of allocation is required here.
+In C++, a pointer can store the address of a node; `nullptr` means it points to no object. In Python, an ordinary variable or attribute can refer to a node object; `None` means there is no next node. We use `NONE` in shared pseudocode. Neither memory-address arithmetic nor a detailed understanding of allocation is required here.
 
 ::: note Node identity
 Two nodes may contain the same value. They remain separate nodes. Comparing the identity of two nodes is different from comparing their stored values.

@@ -6,7 +6,7 @@ description: Follow call frames, suspended work, returning values and iterative 
 
 ## A. What a function call remembers
 
-Imagine evaluating a composite function on paper. To calculate f(g(h(2))), we first need h(2). Meanwhile the requests to apply g and f have not disappeared. They are unfinished work. Once h returns a value, we resume g, then f. Function calls use the same nesting order, though each frame may also hold local variables, parameters and a location in the program.
+Imagine evaluating a composite function on paper. To calculate $f(g(h(2)))$, we first need $h(2)$. Meanwhile the requests to apply $g$ and $f$ have not disappeared. They are unfinished work. Once $h$ returns a value, we resume $g$, then $f$. Function calls use the same nesting order, though each frame may also hold local variables, parameters and a location in the program.
 
 ~~~tikz An outer calculation waits for two inner calculations
 \begin{tikzpicture}
@@ -26,7 +26,7 @@ When a function calls another function, the caller has to remember where to cont
 
 The [stack ADT](/DSA-Guide/Stacks-and-Queues/) uses last-in, first-out ordering. Function calls follow that ordering: the most recent unfinished call returns first.
 
-Consider factorial(3) from the previous lesson. Although all calls execute the same function, their parameters have different values. The call with n=3 does not become n=2; it waits while a new call with n=2 runs.
+Consider `factorial(3)` from the previous lesson. Although all calls execute the same function, their parameters have different values. The call with $n=3$ does not become $n=2$; it waits while a new call with $n=2$ runs.
 
 ~~~tikz Four active call frames at the base case of factorial(3), with factorial(0) on top
 \begin{tikzpicture}
@@ -42,11 +42,11 @@ Consider factorial(3) from the previous lesson. Although all calls execute the s
 \end{tikzpicture}
 ~~~
 
-At the deepest point, all four calls are active: factorial(3), factorial(2), factorial(1), factorial(0). The final one returns immediately. There is only one currently executing call in our sequential example; the others are suspended.
+At the deepest point, all four calls are active: `factorial(3)`, `factorial(2)`, `factorial(1)`, `factorial(0)`. The final one returns immediately. There is only one currently executing call in our sequential example; the others are suspended.
 
 ## B. Unwinding
 
-When factorial(0) returns 1, its frame is no longer needed. factorial(1) resumes, computes 1 × 1 and returns 1. Then factorial(2) resumes and returns 2. Finally factorial(3) returns 6.
+When `factorial(0)` returns 1, its frame is no longer needed. `factorial(1)` resumes, computes $1 \cdot  1$ and returns 1. Then `factorial(2)` resumes and returns 2. Finally `factorial(3)` returns 6.
 
 ~~~tikz Three successive stack states during unwinding, with the returned values one and two shown between them
 \begin{tikzpicture}
@@ -83,13 +83,13 @@ For trace(3), the first print happens as each call starts; the second happens as
 
 ## C. Recursion depth and space
 
-If the first call starts at n and each call subtracts one until zero, there are n+1 calls. They are simultaneously active immediately before the base case returns.
+If the first call starts at $n$ and each call subtracts one until zero, there are $n+1$ calls. They are simultaneously active immediately before the base case returns.
 
-With constant-size frames, the peak auxiliary space is therefore $\Theta(n+1)$. Each frame performs a fixed amount of work, so the time is also $\Theta(n+1)$. For growing positive n these are usually written $\Theta(n)$.
+With constant-size frames, the peak auxiliary space is therefore $\Theta(n+1)$. Each frame performs a fixed amount of work, so the time is also $\Theta(n+1)$. For growing positive $n$ these are usually written $\Theta(n)$.
 
 The number of active calls is not necessarily the total number of calls. A function that recursively processes two smaller problems may complete the first branch before starting the second. The total work can be far larger than the maximum number of active frames. The [next lesson](/DSA-Guide/Recursion/Recursive-Algorithms/) analyses that case.
 
-Python enforces a recursion limit and normally raises RecursionError when it is exceeded. C++ has no portable fixed recursion limit; exhausting stack resources can cause program failure. Avoid deeply recursive linear algorithms when a simple loop can do the same work.
+Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting stack resources can cause program failure. Avoid deeply recursive linear algorithms when a simple loop can do the same work.
 
 ~~~context
 {
@@ -112,7 +112,7 @@ Python enforces a recursion limit and normally raises RecursionError when it is 
 
 When a recurrence calculates a loan balance, a calculator can fill a table forwards instead of requesting month twelve, then month eleven, and so on. Both orders evaluate the same recurrence. The forwards version knows the initial balance and only needs the previous result at each step. A recursive program might have to remember many suspended requests. This is one reason a loop can be simpler for a linear sequence even when recursion is an attractive mathematical description.
 
-For factorial, all we need to remember is the product accumulated so far. A loop can multiply by each integer from 1 through n without keeping unfinished calls.
+For factorial, all we need to remember is the product accumulated so far. A loop can multiply by each integer from 1 through $n$ without keeping unfinished calls.
 
 ~~~pseudocode
 FUNCTION factorial_iterative(n)
@@ -124,7 +124,7 @@ FUNCTION factorial_iterative(n)
 
 The loop and recursive factorial perform a linear number of multiplications. The loop has constant auxiliary space under the fixed-size arithmetic model. The recursive version uses linear auxiliary space unless the implementation changes the call structure through optimisation.
 
-Sometimes the pending work cannot be reduced to a single value so easily. We can then store it explicitly using a stack. To reproduce trace(n), push the values during the descending phase, then pop them in reverse order.
+Sometimes the pending work cannot be reduced to a single value so easily. We can then store it explicitly using a stack. To reproduce trace($n$), push the values during the descending phase, then pop them in reverse order.
 
 ~~~pseudocode
 PROCEDURE trace_iterative(n)

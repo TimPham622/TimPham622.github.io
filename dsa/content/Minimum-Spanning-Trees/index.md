@@ -14,7 +14,7 @@ General Mathematics calls this a shortest connection problem. Imagine connecting
 In a connected network, an edge on a cycle can be removed without losing connectivity: the rest of the cycle still provides a route between its endpoints. If all cable costs are positive, a minimum-cost connected network therefore has no cycle. We are looking for a tree that spans every vertex. Minimum spanning tree algorithms solve that tree optimisation problem even when the edge weights are not physical cable lengths.
 
 
-A spanning tree of a connected undirected graph uses all its vertices, remains connected and contains no cycle. It has V-1 edges. A minimum spanning tree (MST) has the smallest sum of edge weights among spanning trees.
+A spanning tree of a connected undirected graph uses all its vertices, remains connected and contains no cycle. It has $V-1$ edges. A minimum spanning tree (MST) has the smallest sum of edge weights among spanning trees.
 
 ~~~tikz Four vertices with possible cable costs; chosen edges of costs 1, 2 and 3 form a minimum spanning tree
 \begin{tikzpicture}
@@ -65,9 +65,9 @@ Start at any vertex. Keep a group of vertices already included in the tree. Choo
 
 | Included before choice | Cheapest crossing edge | Included afterwards |
 | --- | --- | --- |
-| A | A–B, 1 | A,B |
-| A,B | A–C, 2 | A,B,C |
-| A,B,C | B–D, 3 | A,B,C,D |
+| A | A–$B$, 1 | A,$B$ |
+| A,$B$ | A–$C$, 2 | A,$B$,$C$ |
+| A,$B$,$C$ | $B$–$D$, 3 | A,$B$,$C$,$D$ |
 
 ~~~pseudocode
 pq ← MIN_HEAP containing (0,start)
@@ -87,7 +87,7 @@ IF some vertex is not seen
 RETURN total
 ~~~
 
-The artificial first edge of cost zero adds the start vertex. A heap entry stores the weight of a single edge, not a path distance; this is the difference from Dijkstra. We can also keep its source to reconstruct the actual selected edges. Time is O((V+E) log(E+2)) with the lazy heap.
+The artificial first edge of cost zero adds the start vertex. A heap entry stores the weight of a single edge, not a path distance; this is the difference from Dijkstra. We can also keep its source to reconstruct the actual selected edges. Time is $O((V+E) \log(E+2))$ with the lazy heap.
 
 ## D. Kruskal's algorithm
 
@@ -105,7 +105,7 @@ IF dsu has more than one group
 RETURN total
 ~~~
 
-When an edge joins two different groups, it is the cheapest remaining way to cross the boundary of at least one of those groups. The safe edge argument applies. Edges inside a group add no connectivity and would create a cycle. With E edges, sorting costs O(E log(E+1)), with near-constant amortised DSU operations. Both algorithms accept negative weights and ties. Several MSTs may share the same total cost.
+When an edge joins two different groups, it is the cheapest remaining way to cross the boundary of at least one of those groups. The safe edge argument applies. Edges inside a group add no connectivity and would create a cycle. With $E$ edges, sorting costs $O(E \log(E+1))$, with near-constant amortised DSU operations. Both algorithms accept negative weights and ties. Several MSTs may share the same total cost.
 
 If the graph is disconnected, no single spanning tree exists. Kruskal naturally produces a minimum spanning forest; the teaching implementations report missing results instead.
 

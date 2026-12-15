@@ -22,7 +22,7 @@ A graph consists of vertices (nodes) and edges (connections). An undirected edge
 \end{tikzpicture}
 ~~~
 
-A path is a sequence of vertices with an edge between consecutive vertices. A cycle returns to its starting vertex without repeating the other vertices. The graph above has a cycle A–B–C–A. E is isolated. A connected component of an undirected graph is a maximal group in which every vertex can reach every other vertex. There are two components here.
+A path is a sequence of vertices with an edge between consecutive vertices. A cycle returns to its starting vertex without repeating the other vertices. The graph above has a cycle A–$B$–$C$–A. $E$ is isolated. A connected component of an undirected graph is a maximal group in which every vertex can reach every other vertex. There are two components here.
 
 Unlike trees, graphs can offer several ways to reach the same vertex. If a traversal follows edges without remembering what it has visited, it can return to A forever. We need a visited collection.
 
@@ -49,10 +49,10 @@ Start at A. Visit its neighbours before moving to vertices two edges away. A que
 
 | Removed from queue | New discoveries | Queue |
 | --- | --- | --- |
-| A | B,C | B,C |
-| B | D | C,D |
-| C | none | D |
-| D | none | empty |
+| A | $B$,$C$ | $B$,$C$ |
+| $B$ | $D$ | $C$,$D$ |
+| $C$ | none | $D$ |
+| $D$ | none | empty |
 
 ~~~pseudocode
 FUNCTION bfs(adj,start)
@@ -71,9 +71,9 @@ FUNCTION bfs(adj,start)
     RETURN (dist,parent)
 ~~~
 
-The first discovered path to a vertex uses the fewest edges. Why? Every vertex at distance d is processed before vertices at distance d+1. A path using fewer edges would have reached it in an earlier round. This is true for unweighted graphs or equal-cost edges, not arbitrary weights.
+The first discovered path to a vertex uses the fewest edges. Why? Every vertex at distance $d$ is processed before vertices at distance $d+1$. A path using fewer edges would have reached it in an earlier round. This is true for unweighted graphs or equal-cost edges, not arbitrary weights.
 
-To reconstruct a path to D, follow parent references D → B → A and reverse them. If its distance is -1 there is no path from the start.
+To reconstruct a path to $D$, follow parent references $D \to  B \to  A$ and reverse them. If its distance is -1 there is no path from the start.
 
 ## C. Depth-first search (DFS)
 
@@ -90,7 +90,7 @@ PROCEDURE dfs(u)
             dfs(v)
 ~~~
 
-For the example, visiting neighbours in alphabetical order gives A, B, C, D. C cannot start the branch back to A because A is already marked. DFS does not promise a shortest path: the first branch may take a long detour.
+For the example, visiting neighbours in alphabetical order gives A, $B$, $C$, $D$. $C$ cannot start the branch back to A because A is already marked. DFS does not promise a shortest path: the first branch may take a long detour.
 
 An explicit stack can replace recursion. Push the start; pop a vertex, skip it if already visited, otherwise mark it and push its neighbours in reverse order. This gives the same visit order as recursive DFS for fixed neighbour ordering. It may hold multiple pending entries for a vertex; mark-on-push instead avoids duplicates but can change the order relative to recursion.
 
@@ -98,7 +98,7 @@ For BFS each vertex enters the queue once. For DFS each vertex is expanded once.
 
 ## D. Components and cycles
 
-Run DFS from each as-yet-unvisited vertex. Every new start identifies another component in an undirected graph. For the example, start at A, discover A B C D, then start at E; the count is two.
+Run DFS from each as-yet-unvisited vertex. Every new start identifies another component in an undirected graph. For the example, start at A, discover A $B$ $C$ $D$, then start at $E$; the count is two.
 
 For an undirected simple graph, during DFS ignore the edge back to the parent. If we encounter another visited neighbour, the graph contains a cycle. The parent edge merely represents the same connection in the opposite direction.
 
@@ -116,7 +116,7 @@ FUNCTION cycle(u)
     RETURN false
 ~~~
 
-Run this function from every unvisited vertex. Each vertex becomes active and finished at most once, giving O(V+E) time and O(V) working space.
+Run this function from every unvisited vertex. Each vertex becomes active and finished at most once, giving $O(V+E)$ time and $O(V)$ working space.
 
 ## E. Directed acyclic graphs (DAGs)
 
@@ -167,7 +167,7 @@ Try [VisuAlgo graph traversal](https://visualgo.net/en/dfsbfs). Weighted shortes
 
 ## F. Implementations
 
-The following programs use integer vertices from zero through V-1. Topological sorting returns NONE/nullopt for cyclic graphs. Component counting and the undirected cycle check assume an undirected graph without self-loops or parallel edges.
+The following programs use integer vertices from zero through $V-1$. Topological sorting returns `NONE`/`nullopt` for cyclic graphs. Component counting and the undirected cycle check assume an undirected graph without self-loops or parallel edges.
 
 ### C++17
 ~~~cpp

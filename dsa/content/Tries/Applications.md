@@ -22,7 +22,7 @@ SEARCH: follow word; return endpoint exists AND terminal
 STARTS_WITH: follow prefix; return endpoint exists
 ~~~
 
-O(L) time for a word of length L; O(total inserted characters) nodes, each with 26 child positions.
+$O(L)$ time for a word of length $L$; a number of nodes proportional to the total number of inserted characters, each with 26 child positions.
 
 **C++17**
 
@@ -81,7 +81,7 @@ t.insert("app");assert t.search("app")
 Insert words and search for patterns where a dot can match any single letter.
 
 ::: solution Solution
-Ordinary letters follow one child. A dot means any existing child is a possible next step, so recursively try each child. Stop successfully only when the entire pattern has been consumed at a terminal node. For words bad and dad, .ad matches both; b.. matches bad, while .. does not match a three-letter word.
+Ordinary letters follow one child. A dot means any existing child is a possible next step, so recursively try each child. Stop successfully only when the entire pattern has been consumed at a terminal node. For words bad and dad, .ad matches both; $b$.. matches bad, while .. does not match a three-letter word.
 
 ~~~pseudocode
 FUNCTION match(node,i)
@@ -92,7 +92,7 @@ FUNCTION match(node,i)
     RETURN matching child exists AND match(child,i+1)
 ~~~
 
-Insertion O(L). Search visits only matching prefixes, but with many dots may explore the entire trie up to length L. Working stack O(L).
+Insertion $O(L)$. Search visits only matching prefixes, but with many dots may explore the entire trie up to length $L$. Working stack $O(L)$.
 
 **C++17**
 
@@ -159,7 +159,7 @@ FOR word IN sentence
 RETURN joined words
 ~~~
 
-O(total characters in dictionary and sentence) time with constant-time character lookup, plus trie storage and output.
+time proportional to the total number of characters in the dictionary and sentence with constant-time character lookup, plus trie storage and output.
 
 **C++17**
 

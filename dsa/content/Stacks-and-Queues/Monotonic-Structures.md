@@ -11,7 +11,7 @@ A normal stack remembers values in arrival order. Sometimes we can remove values
 
 Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day's future observations separately.
 
-For every position in [2,1,4,3], find the first value to its right that is strictly larger. We could scan to the right of every position, but a decreasing array would force us to look at nearly every remaining value each time.
+For every position in `[2,1,4,3]`, find the first value to its right that is strictly larger. We could scan to the right of every position, but a decreasing array would force us to look at nearly every remaining value each time.
 
 Instead, scan once from left to right. Keep a stack of indices whose answers are not yet known. When a new value is greater than the value at the top index, it is the first greater value for that index. Remove the index and record its answer. Repeat until the stack is empty or the top value is at least as large as the new value.
 
@@ -40,11 +40,11 @@ FUNCTION next_greater(a)
     RETURN answer
 ~~~
 
-For our example the result is [2,2,-1,-1], expressed as indices. The first two positions both find index 2. The remaining two have no greater value to their right. If we need the distance instead, record i-j when resolving j. This is the Daily Temperatures pattern.
+For our example the result is `[2,2,-1,-1]`, expressed as indices. The first two positions both find index 2. The remaining two have no greater value to their right. If we need the distance instead, record $i-j$ when resolving $j$. This is the Daily Temperatures pattern.
 
 ## B. Why the nested loop is linear
 
-A single new entry can remove many indices. But no index can be removed twice: each is added exactly once. Over the entire scan there are n pushes and at most n pops. Counting them together gives O(n) total work even if one iteration takes O(n) time. This is amortised analysis, not a promise that every individual operation is constant time. The stack may store n indices, so auxiliary space is O(n).
+A single new entry can remove many indices. But no index can be removed twice: each is added exactly once. Over the entire scan there are $n$ pushes and at most $n$ pops. Counting them together gives $O(n)$ total work even if one iteration takes $O(n)$ time. This is amortised analysis, not a promise that every individual operation is constant time. The stack may store $n$ indices, so auxiliary space is $O(n)$.
 
 To find a previous smaller value, scan in the same direction but discard candidates at least as large as the current value; then the top is the closest earlier smaller entry. Push the current index after reading its answer. Whether equal values remain depends on whether the condition is strict.
 
@@ -54,7 +54,7 @@ A moving maximum is similar to the moving averages used in General Mathematics, 
 
 The [fixed-size window lesson](/DSA-Guide/Arrays/Patterns/#b-sliding-windows) maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.
 
-For a window of length 3, consider [4,2,5,1,3]. When 5 enters, both 4 and 2 become unnecessary candidates. As long as either older entry is still in the window, 5 is also there and is greater. When 5 eventually leaves, the older entries must already have left. We can safely forget them.
+For a window of length 3, consider `[4,2,5,1,3]`. When 5 enters, both 4 and 2 become unnecessary candidates. As long as either older entry is still in the window, 5 is also there and is greater. When 5 eventually leaves, the older entries must already have left. We can safely forget them.
 
 Keep a deque of candidate indices in decreasing value order from front to back. Before adding an entry, remove expired indices from the front and remove smaller or equal values from the back. The maximum is always the front. Keeping the newer index on ties is safe because it expires later.
 
@@ -92,7 +92,7 @@ FUNCTION window_max(a,k)
     RETURN out
 ~~~
 
-Every index is inserted once and removed at most once, from either end. Time is O(n) and working space is O(k), excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain O(n) entries and take O(n log n) time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
+Every index is inserted once and removed at most once, from either end. Time is $O(n)$ and working space is $O(k)$, excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain $O(n)$ entries and take $O(n \log n)$ time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
 
 ~~~context
 {

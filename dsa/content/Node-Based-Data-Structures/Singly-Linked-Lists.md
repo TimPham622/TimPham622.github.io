@@ -6,7 +6,7 @@ description: Derive linked-list traversal, insertion, deletion, reversal and imp
 
 ## A. The list
 
-A singly linked list stores a value and a next reference in every node. The list keeps head, tail and a count of nodes, n. Initially head and tail are NONE and n is zero. The last node's next reference is NONE.
+A singly linked list stores a value and a next reference in every node. The list keeps head, tail and a count of nodes, $n$. Initially head and tail are `NONE` and $n$ is zero. The last node's next reference is `NONE`.
 
 ~~~tikz Head and tail of a singly linked list
 \begin{tikzpicture}
@@ -49,14 +49,14 @@ FUNCTION find(value)
 ~~~
 
 ::: example Finding 2
-In [4, 7, 2], reading index 2 follows 4 → 7 → 2. Searching for 2 checks those same three nodes. Searching for 9 checks all three before reaching NONE. Neither operation changes the list.
+In `[4, 7, 2]`, reading index 2 follows $4 \to  7 \to  2$. Searching for 2 checks those same three nodes. Searching for 9 checks all three before reaching `NONE`. Neither operation changes the list.
 :::
 
-Reading index i takes $\Theta(i+1)$ work; the worst case is $\Theta(n)$. Searching also takes $O(n)$ time in the worst case. Both procedures use constant extra working storage.
+Reading index $i$ takes $\Theta(i+1)$ work; the worst case is $\Theta(n)$. Searching also takes $O(n)$ time in the worst case. Both procedures use constant extra working storage.
 
 ### Recursive traversal
 
-A list beginning at p consists of its first node and the remaining list beginning at p.next. Using the [base and recursive cases](/DSA-Guide/Recursion/Understanding-Recursion/), we can count the nodes:
+A list beginning at $p$ consists of its first node and the remaining list beginning at `p.next`. Using the [base and recursive cases](/DSA-Guide/Recursion/Understanding-Recursion/), we can count the nodes:
 
 ~~~pseudocode
 FUNCTION count(p)
@@ -65,11 +65,11 @@ FUNCTION count(p)
     RETURN 1 + count(p.next)
 ~~~
 
-For 4 → 7 → 2 the last call returns zero, and the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. Our list stores the size separately so reading its size takes constant time.
+For $4 \to  7 \to  2$ the last call returns zero, and the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. Our list stores the size separately so reading its size takes constant time.
 
 ## C. Insertion
 
-Imagine a one-way walking trail whose signposts identify the next stop. To insert a new stop after B, remember the stop that B used to point to. The new stop should point there, and B should point to the new stop. You do not need to rewrite the rest of the trail. Losing the old destination before saving it would leave the remainder of the route inaccessible. This is why the order of the two assignment steps matters.
+Imagine a one-way walking trail whose signposts identify the next stop. To insert a new stop after $B$, remember the stop that $B$ used to point to. The new stop should point there, and $B$ should point to the new stop. You do not need to rewrite the rest of the trail. Losing the old destination before saving it would leave the remainder of the route inaccessible. This is why the order of the two assignment steps matters.
 
 To insert at the front, first make a new node that points to the old head, then change head to refer to the new node.
 
@@ -96,7 +96,7 @@ PROCEDURE push_back(x)
     n ← n + 1
 ~~~
 
-To insert after a known node p, keep its old next reference before replacing it.
+To insert after a known node $p$, keep its old next reference before replacing it.
 
 ::: example Insert 9
 
@@ -125,7 +125,7 @@ PROCEDURE insert_after(p, x)
     n ← n + 1
 ~~~
 
-Here p must be a known node in this list. The connection changes take constant work. Inserting at an arbitrary index also requires finding the preceding node, which can take linear time.
+Here $p$ must be a known node in this list. The connection changes take constant work. Inserting at an arbitrary index also requires finding the preceding node, which can take linear time.
 
 ## D. Deletion
 
@@ -200,13 +200,13 @@ PROCEDURE reverse()
     head ← previous
 ~~~
 
-For 4 → 7 → 2, first make 4 point to NONE, then make 7 point to 4, then make 2 point to 7. The old head becomes tail. The new head is 2. The saved following reference prevents losing the unprocessed part.
+For $4 \to  7 \to  2$, first make 4 point to `NONE`, then make 7 point to 4, then make 2 point to 7. The old head becomes tail. The new head is 2. The saved following reference prevents losing the unprocessed part.
 
 Each node is visited once, so time is $\Theta(n)$ and auxiliary space is $\Theta(1)$.
 
 ## G. Implementations
 
-The methods below use zero-based indices. Read, insert and erase report invalid indices without changing the list. Search returns the first matching index or -1. Both implementations keep head, tail and a size count. C++ uses optional integers for missing reads and removals; Python uses None. The C++ list owns its nodes, deletes them on removal and destruction, and disables copying to avoid sharing ownership accidentally.
+The methods below use zero-based indices. Read, insert and erase report invalid indices without changing the list. Search returns the first matching index or -1. Both implementations keep head, tail and a size count. C++ uses optional integers for missing reads and removals; Python uses `None`. The C++ `list` owns its nodes, deletes them on removal and destruction, and disables copying to avoid sharing ownership accidentally.
 
 ### C++17
 

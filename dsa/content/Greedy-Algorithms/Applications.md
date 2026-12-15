@@ -14,7 +14,7 @@ The following problems connect the algorithm to practical questions. The C++ mai
 Give at most one cookie to each child, maximising the number satisfied by cookies of sufficient size.
 
 ::: solution Solution
-Sort children by required size and cookies by size. Use the smallest cookie that can satisfy the least demanding remaining child. Smaller cookies cannot satisfy any remaining child, so discard them. Giving a larger cookie when a smaller one would work can only reduce later options. For requirements [1,2,3] and cookies [1,2], satisfy two.
+Sort children by required size and cookies by size. Use the smallest cookie that can satisfy the least demanding remaining child. Smaller cookies cannot satisfy any remaining child, so discard them. Giving a larger cookie when a smaller one would work can only reduce later options. For requirements `[1,2,3]` and cookies `[1,2]`, satisfy two.
 
 ~~~pseudocode
 SORT requirements and cookies
@@ -25,7 +25,7 @@ FOR size IN cookies
 RETURN i
 ~~~
 
-O(n log n + m log m) time for sorting; constant scan storage.
+$O(n \log n + m \log m)$ time for sorting; constant scan storage.
 
 **C++17**
 
@@ -65,7 +65,7 @@ assert Solution().findContentChildren([1,2,3],[1,2])==2
 Remove as few intervals as possible so the remaining ones do not overlap.
 
 ::: solution Solution
-Removing the fewest is equivalent to keeping the most. Apply earliest-finish scheduling. In [[1,2],[2,3],[3,4],[1,3]], the first three can be kept, so one removal is enough. Finishing earlier leaves at least as many choices for later intervals.
+Removing the fewest is equivalent to keeping the most. Apply earliest-finish scheduling. In [`[1,2]`,`[2,3]`,`[3,4]`,`[1,3]`], the first three can be kept, so one removal is enough. Finishing earlier leaves at least as many choices for later intervals.
 
 ~~~pseudocode
 SORT by finish
@@ -76,7 +76,7 @@ FOR (s,f) IN intervals
 RETURN n-keep
 ~~~
 
-O(n log n) time and constant scan storage, apart from sorting.
+$O(n \log n)$ time and constant scan storage, apart from sorting.
 
 **C++17**
 
@@ -118,7 +118,7 @@ assert Solution().eraseOverlapIntervals([[1,2],[2,3],[3,4],[1,3]])==1
 Decide whether the last position can be reached when each value gives the maximum forward jump length.
 
 ::: solution Solution
-We need not commit to a particular jump. Track the farthest reachable index. All positions up to it are reachable because any shorter jump is allowed. Scan left to right; if the next index exceeds the frontier, no earlier reachable position can extend the frontier to it. For [2,3,1,1,4], position zero reaches up to 2, then position one extends the frontier to 4.
+We need not commit to a particular jump. Track the farthest reachable index. All positions up to it are reachable because any shorter jump is allowed. Scan left to right; if the next index exceeds the frontier, no earlier reachable position can extend the frontier to it. For `[2,3,1,1,4]`, position zero reaches up to 2, then position one extends the frontier to 4.
 
 ~~~pseudocode
 far ← 0
@@ -128,7 +128,7 @@ FOR i FROM 0 TO n-1
 RETURN true
 ~~~
 
-O(n) time and O(1) auxiliary space.
+$O(n)$ time and $O(1)$ auxiliary space.
 
 **C++17**
 

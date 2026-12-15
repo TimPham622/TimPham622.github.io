@@ -31,7 +31,7 @@ This is an example of a rooted tree. Every node other than the root has exactly 
 | Leaf | A node with no children, such as English |
 | Subtree | A node and all its descendants, such as Maths with Notes and Tasks |
 
-A tree of n nodes has n-1 edges: each non-root node accounts for exactly one connection to its parent.
+A tree of $n$ nodes has $n-1$ edges: each non-root node accounts for exactly one connection to its parent.
 
 ~~~context
 {
@@ -131,13 +131,13 @@ Both trees have five nodes. The second is a chain. A procedure following a singl
 
 A perfect binary tree has all levels completely filled. A complete binary tree has all levels filled except possibly the last, which is filled from left to right. A full binary tree has either zero or two children at every node. These are different properties: an AVL tree need not be complete or perfect.
 
-At depth 0 there is one node, at depth 1 at most two, and at depth k at most $2^k$. A tree of height h therefore has at most
+At depth 0 there is one node, at depth 1 at most two, and at depth $k$ at most $2^k$. A tree of height $h$ therefore has at most
 
 $$
 1+2+4+\cdots+2^h=2^{h+1}-1
 $$
 
-nodes. The geometric sum follows by multiplying it by two and subtracting the original sum. A complete tree has at least $2^h$ nodes, because reaching level h requires every earlier level to be filled. Thus for a nonempty complete tree,
+nodes. The geometric sum follows by multiplying it by two and subtracting the original sum. A complete tree has at least $2^h$ nodes, because reaching level $h$ requires every earlier level to be filled. Thus for a nonempty complete tree,
 
 $$
 2^h\le n<2^{h+1}
@@ -145,7 +145,7 @@ $$
 
 and $h=\lfloor\log_2 n\rfloor$. The [Heaps chapter](/DSA-Guide/Heaps/) will use this shape to store a tree directly in an array.
 
-In general, a tree with n nodes can have height n-1. Binary branching alone does not guarantee logarithmic height.
+In general, a tree with $n$ nodes can have height $n-1$. Binary branching alone does not guarantee logarithmic height.
 
 The [next lesson](/DSA-Guide/Trees/Traversal/) develops methods for visiting nodes in a chosen order.
 

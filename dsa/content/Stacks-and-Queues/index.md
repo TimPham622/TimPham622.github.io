@@ -43,8 +43,8 @@ Imagine placing books in a pile. The newest book sits at the top and can be remo
 
 | Operation | Meaning |
 | --- | --- |
-| CREATE_STACK() | Make an empty stack |
-| PUSH(x) | Add x to the top |
+| `CREATE_STACK()` | Make an empty stack |
+| `PUSH(x)` | Add $x$ to the top |
 | POP() | Remove and return the top item |
 | TOP() | Read the top without removing it |
 | EMPTY() | Check whether the stack is empty |
@@ -73,7 +73,7 @@ Reading the top did not change the stack.
 
 ### Undo history
 
-Suppose a text editor begins with the word CAT. We append S, then append !. To undo these edits, we must remove ! before removing S. Store each change as it occurs, then reverse the newest remaining change whenever the user requests undo.
+Suppose a text editor begins with the word `CAT`. We append `S`, then append `!`. To undo these edits, we must remove `!` before removing `S`. Store each change as it occurs, then reverse the newest remaining change whenever the user requests undo.
 
 ~~~pseudocode
 history ← CREATE_STACK()
@@ -109,13 +109,13 @@ This example permits only appending characters and undoing those additions. A re
 
 ### Matching brackets
 
-Consider the expression ([x]). The closing square bracket must match the most recent opening bracket, not the earliest one. Keeping unmatched opening brackets in a stack makes that rule easy to follow.
+Consider the expression ([$x$]). The closing square bracket must match the most recent opening bracket, not the earliest one. Keeping unmatched opening brackets in a stack makes that rule easy to follow.
 
 | Character | Stack after processing |
 | --- | --- |
 | ( | ( |
 | [ | (, [ |
-| x | (, [ |
+| $x$ | (, [ |
 | ] | ( |
 | ) | empty |
 
@@ -129,7 +129,7 @@ At each closing bracket, compare it with the stack's top and remove the matching
 
 At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. General Mathematics time-series data can record that waiting count, but the queue itself must also remember which person is next.
 
-A printer receives document A, then B, then C. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
+A printer receives document A, then $B$, then $C$. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
 
 A queue follows **first in, first out (FIFO)**. Add new items at the back, and remove the oldest waiting item from the front.
 
@@ -147,8 +147,8 @@ A queue follows **first in, first out (FIFO)**. Add new items at the back, and r
 
 | Operation | Meaning |
 | --- | --- |
-| CREATE_QUEUE() | Make an empty queue |
-| ENQUEUE(x) | Add x at the back |
+| `CREATE_QUEUE()` | Make an empty queue |
+| `ENQUEUE(x)` | Add $x$ at the back |
 | DEQUEUE() | Remove and return the front item |
 | FRONT() | Read the front without removing it |
 | EMPTY() | Check whether the queue is empty |
@@ -161,16 +161,16 @@ queue
 ~~~
 
 ::: example Print jobs
-Documents arrive in the order A, B, C. The printer finishes A while document D arrives.
+Documents arrive in the order A, $B$, $C$. The printer finishes A while document $D$ arrives.
 
 | Event | Waiting queue, front to back |
 | --- | --- |
-| A, B and C arrive | A, B, C |
-| Printer takes A | B, C |
-| D arrives | B, C, D |
-| Printer takes B | C, D |
+| A, $B$ and $C$ arrive | A, $B$, $C$ |
+| Printer takes A | $B$, $C$ |
+| $D$ arrives | $B$, $C$, $D$ |
+| Printer takes $B$ | $C$, $D$ |
 
-D joins behind the documents already waiting. The queue stores waiting work, not the work currently being printed.
+$D$ joins behind the documents already waiting. The queue stores waiting work, not the work currently being printed.
 :::
 
 ~~~pseudocode
@@ -203,7 +203,7 @@ FUNCTION next_job()
 
 ## D. Double-ended queues
 
-Sometimes we want to add or remove an item at either end. A **deque**, pronounced deck, is a double-ended queue. Its operations include PUSH_FRONT, PUSH_BACK, POP_FRONT, POP_BACK, FRONT, BACK, SIZE and EMPTY.
+Sometimes we want to add or remove an item at either end. A **deque**, pronounced deck, is a double-ended queue. Its operations include `PUSH_FRONT`, `PUSH_BACK`, `POP_FRONT`, `POP_BACK`, `FRONT`, `BACK`, `SIZE` and `EMPTY`.
 
 ~~~array
 {"values":[4,7,2],"highlight":[0,2],"caption":"A deque allows additions and removals at either end."}
@@ -227,41 +227,41 @@ $$
 
 moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries here. In the later [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/), we will see how connecting separate nodes allows a queue to add at one end and remove at the other without shifting entries. The ADT operations and FIFO behaviour will remain the same.
 
-| Operation | C++ default stack/queue or deque | Python list stack or deque |
+| Operation | C++ default stack/queue or deque | Python `list` stack or deque |
 | --- | --- | --- |
 | Add | $O(1)$ | $O(1)$ amortised for list; $O(1)$ for deque |
 | Remove | $O(1)$ | $O(1)$ amortised for list; $O(1)$ for deque |
 | Read permitted end | $O(1)$ | $O(1)$ |
 | Size / empty | $O(1)$ | $O(1)$ |
 
-These bounds assume fixed-cost values or references, and the default C++ stack and queue backed by std::deque. With $n$ stored items, entry storage is proportional to $n$, apart from spare storage and library overhead. A Python list may retain some extra capacity. Avoid using Python list.pop(0) for an efficient FIFO queue.
+These bounds assume fixed-cost values or references, and the default C++ `stack` and queue backed by `std::deque`. With $n$ stored items, entry storage is proportional to $n$, apart from spare storage and library overhead. A Python `list` may retain some extra capacity. Avoid using Python `list.pop(0)` for an efficient FIFO queue.
 
 ## F. Standard library APIs
 
-| Operation | C++ stack | Python list stack |
+| Operation | C++ `stack` | Python `list` stack |
 | --- | --- | --- |
-| Create | std::stack&lt;int&gt; s; | s = [] |
-| Push | s.push(x) | s.append(x) |
-| Top | s.top() | s[-1] |
-| Pop | s.pop() | s.pop() |
-| Empty / size | s.empty() / s.size() | not s / len(s) |
+| Create | `std::stack<int> s;` | `s = []` |
+| Push | `s.push(x)` | `s.append(x)` |
+| Top | `s.top()` | `s[-1]` |
+| Pop | `s.pop()` | `s.pop()` |
+| Empty / size | `s.empty() / s.size()` | `not s / len(s)` |
 
-| Operation | C++ queue | Python deque |
+| Operation | C++ `queue` | Python `deque` |
 | --- | --- | --- |
-| Create | std::queue&lt;int&gt; q; | q = deque() |
-| Enqueue | q.push(x) | q.append(x) |
-| Front | q.front() | q[0] |
-| Dequeue | q.pop() | q.popleft() |
-| Empty / size | q.empty() / q.size() | not q / len(q) |
+| Create | `std::queue<int> q;` | `q = deque()` |
+| Enqueue | `q.push(x)` | `q.append(x)` |
+| Front | `q.front()` | `q[0]` |
+| Dequeue | `q.pop()` | `q.popleft()` |
+| Empty / size | `q.empty() / q.size()` | `not q / len(q)` |
 
-| Operation | C++ deque | Python deque |
+| Operation | C++ `deque` | Python `deque` |
 | --- | --- | --- |
-| Create | std::deque&lt;int&gt; d; | d = deque() |
-| Add front / back | d.push_front(x) / d.push_back(x) | d.appendleft(x) / d.append(x) |
-| Remove front / back | d.pop_front() / d.pop_back() | d.popleft() / d.pop() |
-| Read front / back | d.front() / d.back() | d[0] / d[-1] |
+| Create | `std::deque<int> d;` | `d = deque()` |
+| Add front / back | `d.push_front(x) / d.push_back(x)` | `d.appendleft(x) / d.append(x)` |
+| Remove front / back | `d.pop_front() / d.pop_back()` | `d.popleft() / d.pop()` |
+| Read front / back | `d.front() / d.back()` | `d[0] / d[-1]` |
 
-C++ pop operations return no value; read the corresponding end first if the value is needed. Do not read or remove from an empty C++ container. Python raises IndexError for these operations on an empty list or deque. Import deque from collections.
+C++ `pop` operations return no value; read the corresponding end first if the value is needed. Do not read or remove from an empty C++ container. Python raises `IndexError` for these operations on an empty list or deque. Import `deque` from `collections`.
 
 ### C++17
 
@@ -414,7 +414,7 @@ class Solution:
 
 [LeetCode 682 — Easy](https://leetcode.com/problems/baseball-game/)
 
-Maintain a record of scores. An integer adds that score; C cancels the latest score, D adds double the latest score, and + adds the sum of the two latest scores. Return the total of the final record. The input guarantees that the required earlier scores exist.
+Maintain a record of scores. An integer adds that score; `C` cancels the latest score, `D` adds double the latest score, and `+` adds the sum of the two latest scores. Return the total of the final record. The input guarantees that the required earlier scores exist.
 
 ::: solution Solution
 The operations always refer to the last one or two scores. Use the back of an array as a stack. Reading the second-from-last entry is convenient here, so we use a vector or list directly rather than a restricted stack adaptor.
@@ -424,8 +424,8 @@ The operations always refer to the last one or two scores. Use the back of an ar
 | 4 | 4 |
 | 3 | 4, 3 |
 | + | 4, 3, 7 |
-| C | 4, 3 |
-| D | 4, 3, 6 |
+| `C` | 4, 3 |
+| `D` | 4, 3, 6 |
 
 The cancelled 7 no longer counts. The remaining scores total 13.
 
@@ -493,7 +493,7 @@ class Solution:
 
 [LeetCode 933 — Easy](https://leetcode.com/problems/number-of-recent-calls/)
 
-Each call supplies a timestamp t in milliseconds, strictly greater than the previous one. Count the calls in the inclusive interval from t - 3000 to t.
+Each call supplies a timestamp $t$ in milliseconds, strictly greater than the previous one. Count the calls in the inclusive interval from $t - 3000$ to $t$.
 
 ::: solution Solution
 Because timestamps arrive in increasing order, the oldest timestamp is at the front of a queue. Once it is older than the lower endpoint, it will never belong to any later interval. Remove it.

@@ -581,7 +581,7 @@ This can lead to some changes in expectations regarding algorithm analysis.
 \\
 Suppose we have two algorithms that solve the same problem:
 * Algorithm A: $T(n) = 100n$
-* Algorithm B: $T(n) = n^2$
+* Algorithm $B$: $T(n) = n^2$
 
 Although algorithm A has a better growth rate, its large constant factor makes it slower for smaller input
 

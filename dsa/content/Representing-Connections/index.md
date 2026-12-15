@@ -7,7 +7,7 @@ description: Store relationships using edge lists, adjacency matrices and adjace
 
 General Mathematics includes networks and connectivity matrices. A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
 
-Suppose five computers, A, B, C, D and E, belong to a network. Some pairs have direct connections. We want to answer questions such as whether A is directly connected to C, which computers can receive data directly from B, and how much storage is needed to remember all the connections.
+Suppose five computers, A, $B$, $C$, $D$ and $E$, belong to a network. Some pairs have direct connections. We want to answer questions such as whether A is directly connected to $C$, which computers can receive data directly from $B$, and how much storage is needed to remember all the connections.
 
 ~~~tikz Five computers A through E, with connections AB, AC, BC and BD; E has no connections
 \begin{tikzpicture}
@@ -24,9 +24,9 @@ We can store exactly this information in several ways using the arrays and maps 
 
 ## A. Storing connections
 
-Each computer is a node, also called a vertex. Each direct connection is an edge. Two nodes connected by an edge are neighbours. A node with no neighbours, such as E, is isolated.
+Each computer is a node, also called a vertex. Each direct connection is an edge. Two nodes connected by an edge are neighbours. A node with no neighbours, such as $E$, is isolated.
 
-Let $V$ denote the number of nodes and $E$ the number of edges (here the mathematical symbol $E$ counts edges, rather than naming computer E). This example has five nodes and four edges.
+Let $V$ denote the number of nodes and $E$ the number of edges (here the mathematical symbol $E$ counts edges, rather than naming computer $E$). This example has five nodes and four edges.
 
 We first use two-way connections, no connections from a node to itself, and at most one connection per pair. Later we will allow one-way connections and attach values to edges.
 
@@ -48,7 +48,7 @@ The most direct way to record the network is to write down each connected pair. 
 \end{tikzpicture}
 ~~~
 
-The order of pairs is unimportant. For two-way connections, (A,B) and (B,A) describe the same edge; store it once. We also keep a separate list of nodes, because E never appears in an edge.
+The order of pairs is unimportant. For two-way connections, (A,$B$) and ($B$,A) describe the same edge; store it once. We also keep a separate list of nodes, because $E$ never appears in an edge.
 
 ~~~pseudocode
 nodes ← [A, B, C, D, E]
@@ -56,9 +56,9 @@ edges ← [(A,B), (A,C), (B,C), (B,D)]
 ~~~
 
 ::: example Neighbours of B
-Read every pair. AB gives A, AC does not involve B, BC gives C, and BD gives D. Therefore B has neighbours A, C and D.
+Read every pair. AB gives A, AC does not involve $B$, BC gives $C$, and BD gives $D$. Therefore $B$ has neighbours A, $C$ and $D$.
 
-Even if B has only one neighbour, we may need to read every pair to find it. This takes $O(E)$ time. If instead we want to process every connection, the edge list is already in the form we need.
+Even if $B$ has only one neighbour, we may need to read every pair to find it. This takes $O(E)$ time. If instead we want to process every connection, the edge list is already in the form we need.
 :::
 
 We store $E$ pairs and $V$ node records, using $O(V+E)$ space. When all node IDs are consecutive integers, we can store only the node count and the pairs.
@@ -80,10 +80,10 @@ Here $V$ is the number of vertices. Each product equals 1 precisely when the two
 :::
 
 
-Can we check a connection without searching the edge list? Give each node an index: A is 0, B is 1, C is 2, D is 3 and E is 4. Use a two-dimensional array M with one row and one column per node.
+Can we check a connection without searching the edge list? Give each node an index: A is 0, $B$ is 1, $C$ is 2, $D$ is 3 and $E$ is 4. Use a two-dimensional array $M$ with one row and one column per node.
 
 ::: definition Adjacency matrix
-M[u][v] is 1 when a direct connection from u to v exists and 0 otherwise.
+`M[u][v]` is 1 when a direct connection from $u$ to $v$ exists and 0 otherwise.
 :::
 
 ~~~tikz Symmetric five by five adjacency matrix, with ones for AB, AC, BC and BD in both directions and a zero row for E
@@ -104,7 +104,7 @@ M[u][v] is 1 when a direct connection from u to v exists and 0 otherwise.
 \end{tikzpicture}
 ~~~
 
-A is connected to C because M[0][2] is 1. C is not connected to D because M[2][3] is 0. Every connection is two-way, so M[u][v] equals M[v][u]. The matrix is symmetric across its main diagonal. The diagonal contains zeros because no node connects to itself.
+A is connected to $C$ because `M[0][2]` is 1. $C$ is not connected to $D$ because `M[2][3]` is 0. Every connection is two-way, so `M[u][v]` equals `M[v][u]`. The matrix is symmetric across its main diagonal. The diagonal contains zeros because no node connects to itself.
 
 Build the matrix from the edge list:
 
@@ -115,7 +115,7 @@ FOR EACH (u, v) IN edges
     M[v][u] ← 1
 ~~~
 
-Creating the matrix writes $V^2$ zeros, even if the network has no edges. Checking any particular connection takes $O(1)$ time because both indices are known. Finding all neighbours of u requires reading row u, which takes $\Theta(V)$ time. The matrix occupies $\Theta(V^2)$ space.
+Creating the matrix writes $V^2$ zeros, even if the network has no edges. Checking any particular connection takes $O(1)$ time because both indices are known. Finding all neighbours of $u$ requires reading row $u$, which takes $\Theta(V)$ time. The matrix occupies $\Theta(V^2)$ space.
 
 The [Two-dimensional arrays lesson](/DSA-Guide/Arrays/Two-Dimensional/) explains why each row must be independent, especially in Python.
 
@@ -137,7 +137,7 @@ The matrix reserves a position for every possible connection. Most positions may
 \end{tikzpicture}
 ~~~
 
-This representation is called an **adjacency list**. The word list describes the collection of neighbours; it does not require a linked list. A nested vector or Python list is usually sufficient.
+This representation is called an **adjacency list**. The word list describes the collection of neighbours; it does not require a linked list. A nested vector or Python `list` is usually sufficient.
 
 ~~~pseudocode
 adj ← V independent empty lists
@@ -146,13 +146,13 @@ FOR EACH (u, v) IN edges
     APPEND u TO adj[v]
 ~~~
 
-The degree of a node u, written $\deg(u)$, is the number of edges connected to it in our two-way network. Here B has degree 3. Reading all its neighbours takes $\Theta(\deg(u))$ work for its entries, plus constant work to access the list. Every edge creates two neighbour entries, so the total number of entries is $2E$. The outer array has $V$ positions, giving $O(V+E)$ storage.
+The degree of a node $u$, written $\deg(u)$, is the number of edges connected to it in our two-way network. Here $B$ has degree 3. Reading all its neighbours takes $\Theta(\deg(u))$ work for its entries, plus constant work to access the list. Every edge creates two neighbour entries, so the total number of entries is $2E$. The outer array has $V$ positions, giving $O(V+E)$ storage.
 
 ### Labels and indices
 
 Real node labels may be strings, such as computer names. A map can associate each label with a unique integer index. Keep both the original list of labels and the map so that we can translate in either direction.
 
-Alternatively, use a map from labels directly to neighbour lists. For example, adj["B"] can hold ["A","C","D"]. Create an empty entry for E as well.
+Alternatively, use a map from labels directly to neighbour lists. For example, `adj["B"]` can hold ["A","$C$","$D$"]. Create an empty entry for $E$ as well.
 
 ### Neighbour sets
 
@@ -178,19 +178,19 @@ A connection need not work in both directions. For example, a webpage may link t
 \end{tikzpicture}
 ~~~
 
-For an edge (u,v), write only M[u][v] or append v only to adj[u]. Do not automatically add the reverse edge. Row u describes outgoing connections. A directed adjacency matrix need not be symmetric, and the total number of outgoing neighbour entries is $E$, not $2E$.
+For an edge ($u$,$v$), write only `M[u][v]` or append $v$ only to `adj[u]`. Do not automatically add the reverse edge. Row $u$ describes outgoing connections. A directed adjacency matrix need not be symmetric, and the total number of outgoing neighbour entries is $E$, not $2E$.
 
 ### Weighted connections
 
 A connection can also store a number, called its weight. It might represent a travel time, network cost or distance. Store the weight alongside the endpoints.
 
-| Representation | Example of an edge from A to B with weight 5 |
+| Representation | Example of an edge from A to $B$ with weight 5 |
 | --- | --- |
-| Edge list | (A,B,5) |
-| Adjacency list | adj[A] contains (B,5) |
-| Adjacency matrix | M[A][B] = 5 |
+| Edge list | (A,$B$,5) |
+| Adjacency list | `adj[A]` contains ($B$,5) |
+| Adjacency matrix | `M[A][B] = 5` |
 
-For weighted matrices, use a separate missing-edge marker such as NONE, rather than zero, because a real connection may have weight zero. Negative weights can also be represented; whether an algorithm accepts them is a separate question.
+For weighted matrices, use a separate missing-edge marker such as `NONE`, rather than zero, because a real connection may have weight zero. Negative weights can also be represented; whether an algorithm accepts them is a separate question.
 
 ~~~tikz Three weighted directed connections, A to B cost five, B to C cost zero, A to C cost eight
 \begin{tikzpicture}
@@ -213,7 +213,7 @@ A self-loop connects a node to itself. If allowed, it uses a diagonal matrix pos
 
 ## F. Comparing representations
 
-For V nodes with no self-loops, each node could connect to V-1 others. That gives $V(V-1)$ possible ordered pairs. In a two-way network each pair would be counted twice, so at most $V(V-1)/2$ distinct edges are possible.
+For $V$ nodes with no self-loops, each node could connect to $V-1$ others. That gives $V(V-1)$ possible ordered pairs. In a two-way network each pair would be counted twice, so at most $V(V-1)/2$ distinct edges are possible.
 
 A sparse network has relatively few edges compared with its possible connections. A dense network has many. A matrix can be convenient for a dense network or frequent direct connection checks. An adjacency list avoids reserving space for absent edges.
 
@@ -224,8 +224,8 @@ A two-way network with 1000 nodes and 1500 edges needs 1500 pairs in an edge lis
 | Operation | Edge list | Adjacency matrix | Adjacency list |
 | --- | --- | --- | --- |
 | Storage including node information | $O(V+E)$ | $\Theta(V^2)$ | $O(V+E)$ |
-| Check u to v | $O(E)$ | $O(1)$ | $O(1+\deg(u))$ |
-| Read neighbours of u | $O(E)$ | $\Theta(V)$ | $O(1+\deg(u))$ |
+| Check $u$ to $v$ | $O(E)$ | $O(1)$ | $O(1+\deg(u))$ |
+| Read neighbours of $u$ | $O(E)$ | $\Theta(V)$ | $O(1+\deg(u))$ |
 | Read all edges | $O(E)$ | $\Theta(V^2)$ | $O(V+E)$ |
 | Build from edge list | Already stored | $\Theta(V^2+E)$ | $O(V+E)$ amortised |
 
@@ -235,7 +235,7 @@ An edge list is useful when an algorithm processes edges as records, such as Bel
 
 ### Converting back
 
-To recover an edge list from a two-way adjacency matrix, scan only the cells above the diagonal; each connection is stored twice in the matrix. For a directed matrix scan every cell. From a two-way adjacency list, keep a pair only when u is smaller than v. For a directed list keep every pair.
+To recover an edge list from a two-way adjacency matrix, scan only the cells above the diagonal; each connection is stored twice in the matrix. For a directed matrix scan every cell. From a two-way adjacency list, keep a pair only when $u$ is smaller than $v$. For a directed list keep every pair.
 
 ~~~pseudocode
 FUNCTION list_to_edges(adj, directed)
@@ -251,7 +251,7 @@ The array of neighbour lists still records the node count, including isolated no
 
 ## G. C++ and Python
 
-The following functions convert a weighted edge list to a matrix or adjacency list, then recover the edge list from either. Unweighted connections use weight 1. The node count is passed separately. All inputs have valid indices, distinct pairs and no self-loops. For a two-way connection the reverse pair must not also appear in the input. The output order is not significant. C++ uses optional integers and Python uses None to distinguish missing edges from zero-weight edges.
+The following functions convert a weighted edge list to a matrix or adjacency list, then recover the edge list from either. Unweighted connections use weight 1. The node count is passed separately. All inputs have valid indices, distinct pairs and no self-loops. For a two-way connection the reverse pair must not also appear in the input. The output order is not significant. C++ uses optional integers and Python uses `None` to distinguish missing edges from zero-weight edges.
 
 ### C++17
 

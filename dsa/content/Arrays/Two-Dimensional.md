@@ -40,7 +40,7 @@ Nested lists and nested vectors can also have different row lengths. This is som
 
 ## B. Visiting a grid
 
-Imagine shading a rectangle on graph paper one square at a time. With R rows and C columns there are RC squares, because each of the R choices of row can be paired with each of the C choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.
+Imagine shading a rectangle on graph paper one square at a time. With $R$ rows and $C$ columns there are $RC$ squares, because each of the $R$ choices of row can be paired with each of the $C$ choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.
 
 The outer loop selects each row; the inner loop visits its entries.
 
@@ -88,17 +88,17 @@ FUNCTION make_grid(R, C)
     RETURN A
 ~~~
 
-After construction, changing A[0][1] should not affect A[1][1]. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.
+After construction, changing `A[0][1]` should not affect `A[1][1]`. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.
 
 ## D. Standard library API
 
 | Operation | C++17 nested vector | Python nested list |
 | --- | --- | --- |
-| R rows of C zeros | vector&lt;vector&lt;int&gt;&gt; a(R, vector&lt;int&gt;(C,0)); | a = [[0]*C for _ in range(R)] |
-| Row count | a.size() | len(a) |
-| First row length, if nonempty | a[0].size() | len(a[0]) |
-| Read or replace | a[r][c] | a[r][c] |
-| Append a row | a.push_back(row) | a.append(row) |
+| $R$ rows of $C$ zeros | `vector<vector<int>> a(R, vector<int>(C,0));` | `a = [[0]*C for _ in range(R)]` |
+| Row count | `a.size()` | `len(a)` |
+| First row length, if nonempty | `a[0].size()` | `len(a[0])` |
+| Read or replace | `a[r][c]` | `a[r][c]` |
+| Append a row | `a.push_back(row)` | `a.append(row)` |
 
 Appending an existing Python row stores a reference to it; append a copy if an independent row is required. C++ nested vectors store row vectors as elements, but numbers in different rows need not occupy the same contiguous block.
 

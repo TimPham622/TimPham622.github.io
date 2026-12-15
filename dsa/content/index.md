@@ -12,7 +12,7 @@ Start with [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/). It explains how
 
 The Algorithms group begins with [Bit manipulation](/DSA-Guide/Bit-Manipulation/) and [Searching algorithms](/DSA-Guide/Searching/), followed by [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/), [Efficient sorting](/DSA-Guide/Efficient-Sorting/) and [Non-comparison sorting](/DSA-Guide/Non-Comparison-Sorting/). [Representing connections](/DSA-Guide/Representing-Connections/) prepares for [Graphs](/DSA-Guide/Graphs/). [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/) introduces permanent choices before [Shortest paths](/DSA-Guide/Shortest-Paths/), [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/) and [Minimum spanning trees](/DSA-Guide/Minimum-Spanning-Trees/). [Dynamic programming](/DSA-Guide/Dynamic-Programming/) expands the recursion chapter's memoisation preview. [Backtracking and heuristic search](/DSA-Guide/Backtracking-and-Search/) explores decisions, Sudoku and A*.
 
-Advanced topics develops [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) and [Computational complexity](/DSA-Guide/Computational-Complexity/), including P, NP, reductions, SAT and TSP.
+Advanced topics develops [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) and [Computational complexity](/DSA-Guide/Computational-Complexity/), including $P$, NP, reductions, SAT and TSP.
 
 You do not need to know these data structures before starting. The examples assume basic familiarity with variables, arrays, loops and conditions. The mathematical explanations use school-level algebra, sequences and logarithms. We introduce new technical terms when they become useful.
 

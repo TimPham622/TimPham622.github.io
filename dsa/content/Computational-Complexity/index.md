@@ -16,18 +16,18 @@ A decision problem asks a yes/no question. For example: can a route visit every 
 
 Measure input size by the amount of information needed to describe the problem (usually bits). A numerical capacity of one million needs far fewer than one million bits to write. This distinction explains why the capacity-based knapsack algorithm is pseudo-polynomial.
 
-A polynomial running time is bounded by a fixed power of input length, such as n² or n³. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
+A polynomial running time is bounded by a fixed power of input length, such as $n^2$ or $n^3$. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
 
 ## B. P and NP
 
 A completed Sudoku board provides a familiar certificate. We can check that all clues and row, column and box constraints are satisfied by inspecting the board. Producing a solution from a partially filled board is a different task. The complexity classes are about families of inputs of increasing size, not the fixed 9-by-9 puzzle alone. Generalised Sudoku illustrates why efficient checking does not automatically give an efficient way of finding a solution.
 
 
-P is the class of decision problems that a deterministic algorithm can solve in polynomial time. For example, asking whether two vertices are connected can be answered with BFS.
+$P$ is the class of decision problems that a deterministic algorithm can solve in polynomial time. For example, asking whether two vertices are connected can be answered with BFS.
 
 NP is the class of decision problems for which every yes instance has a certificate of polynomial length that can be checked in polynomial time. A certificate is evidence supporting a yes answer. For a route problem, it might be the proposed sequence of cities. Check that every city appears once, all connections exist, and the total cost meets the limit. This verification is much easier than searching through every possible sequence.
 
-NP does not mean "not polynomial." Every problem in P is also in NP: a polynomial-time solver can decide the question without relying on a certificate. We do not know whether every problem in NP also has a polynomial-time algorithm. This is the P versus NP question.
+NP does not mean "not polynomial." Every problem in $P$ is also in NP: a polynomial-time solver can decide the question without relying on a certificate. We do not know whether every problem in NP also has a polynomial-time algorithm. This is the $P$ versus NP question.
 
 ~~~tikz P inside NP, with NP-complete problems shown within NP and NP-hard extending beyond NP; schematic under the assumption P differs from NP
 \begin{tikzpicture}
@@ -46,12 +46,12 @@ NP-hard means at least as hard as every problem in NP under polynomial-time redu
 
 ## C. Reductions
 
-In Specialist Mathematics, substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of B in polynomial time, preserving its yes/no answer, then a solver for B also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
+In Specialist Mathematics, substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of $B$ in polynomial time, preserving its yes/no answer, then a solver for $B$ also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
 
 
-Suppose problem A can be transformed into problem B in polynomial time, with the same yes/no answer. Then any fast solver for B would give a fast solver for A: transform the input, run B's solver, return its answer.
+Suppose problem A can be transformed into problem $B$ in polynomial time, with the same yes/no answer. Then any fast solver for $B$ would give a fast solver for A: transform the input, run B's solver, return its answer.
 
-The arrow goes from A to B. To show B is hard, start with a known hard problem A and reduce A to B, not the reverse.
+The arrow goes from A to $B$. To show $B$ is hard, start with a known hard problem A and reduce A to $B$, not the reverse.
 
 ~~~tikz Reduction transforms an instance of problem A into an instance of B, then a B solver gives the answer to A
 \begin{tikzpicture}
@@ -69,9 +69,9 @@ The transformation must preserve both yes and no answers and must not do the ori
 
 A Boolean variable is true or false. A literal is a variable or its negation. A clause is an OR of literals. A formula in conjunctive normal form is an AND of clauses.
 
-For example, (x OR y) AND (NOT x OR z) asks whether we can assign truth values that make both clauses true. Choosing x=false and y=true satisfies the first and makes NOT x true, so the second is also satisfied regardless of z.
+For example, `(x OR y) AND (NOT x OR z)` asks whether we can assign truth values that make both clauses true. Choosing `x = false` and `y = true` satisfies the first and makes `NOT x` true, so the second is also satisfied regardless of $z$.
 
-The satisfiability problem (SAT) asks whether any assignment makes the whole formula true. Checking an assignment is polynomial in the formula length. Trying all 2^n assignments is exponential in the number of variables. SAT is NP-complete (the Cook–Levin theorem); the formal proof is beyond this guide.
+The satisfiability problem (SAT) asks whether any assignment makes the whole formula true. Checking an assignment is polynomial in the formula length. Trying all $2^n$ assignments is exponential in the number of variables. SAT is NP-complete (the Cook–Levin theorem); the formal proof is beyond this guide.
 
 A basic backtracking solver chooses one variable at a time. If a clause is already false and has no unassigned variables, stop exploring that branch. If every clause is already true, return success. Otherwise try the next variable both ways. This is exact but still exponential in the worst case. Modern SAT solvers use additional techniques, such as propagation and learning from conflicts.
 
@@ -92,7 +92,7 @@ FUNCTION sat(clauses, assignment)
     RETURN false
 ~~~
 
-A related reduction explains why the clique decision problem is hard. Given a formula with m clauses, create one vertex per literal occurrence. Connect vertices from different clauses unless they are opposite literals of the same variable. A clique of size m chooses one compatible literal from every clause: the corresponding assignment makes them all true. Conversely, a satisfying assignment provides one true literal per clause; these choices form such a clique. Constructing the graph takes polynomial time. Thus SAT reduces to clique, and clique is NP-complete because a proposed clique is also quickly checked.
+A related reduction explains why the clique decision problem is hard. Given a formula with $m$ clauses, create one vertex per literal occurrence. Connect vertices from different clauses unless they are opposite literals of the same variable. A clique of size $m$ chooses one compatible literal from every clause: the corresponding assignment makes them all true. Conversely, a satisfying assignment provides one true literal per clause; these choices form such a clique. Constructing the graph takes polynomial time. Thus SAT reduces to clique, and clique is NP-complete because a proposed clique is also quickly checked.
 
 ~~~context
 {"title":"Checking software constraints","paragraphs":["A SAT solver searches for truth assignments satisfying a set of conditions. Software verification and hardware design can encode requirements as logical constraints, then ask whether a contradictory or failing configuration exists.","The Z3 solver supports Boolean constraints along with richer arithmetic theories. Its interface lets a programmer assert conditions and check whether they are satisfiable."],"reference":{"label":"Z3 guide","url":"https://microsoft.github.io/z3guide/docs/logic/intro/"}}
@@ -120,13 +120,13 @@ A related reduction explains why the clique decision problem is hard. Given a fo
 General Mathematics distinguishes Hamiltonian cycles from ordinary routes. A tour that visits every vertex has much more structure than a route between two chosen vertices. With $n$ distinct locations, fix one as the start. There are $n-1$ choices for the next location, then $n-2$, and so on. The multiplication principle gives $(n-1)!$ possible orders before taking account of any equivalent reversed tours. Finding a cheap edge locally does not decide which complete order gives the lowest total cost. That is why the growth in candidate tours matters.
 
 
-The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most B.
+The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most $B$.
 
 To see the difference from shortest paths, Dijkstra can find a cheapest route between two locations without visiting every other location. TSP must include all locations, and choosing an inexpensive next edge may block a cheap complete tour.
 
-Fix one vertex as the starting point. There are (n-1)! orders of the remaining vertices. Check each order, add the closing edge and retain the smallest cost. Time is O(n!) for this direct enumeration. The result is exact, but growth is severe. A decision version can stop when any qualifying tour is found.
+Fix one vertex as the starting point. There are $(n-1)!$ orders of the remaining vertices. Check each order, add the closing edge and retain the smallest cost. Time is $O(n!)$ for this direct enumeration. The result is exact, but growth is severe. A decision version can stop when any qualifying tour is found.
 
-The Hamiltonian cycle problem asks whether an undirected graph contains a cycle visiting every vertex exactly once. It is NP-complete. Reduce it to TSP: create a complete graph on the same n vertices. Give original edges cost 1 and every missing edge cost 2. A tour has n edges. It costs at most n precisely when every edge is an original edge, which is precisely a Hamiltonian cycle. The construction needs O(n²) entries, so it is polynomial.
+The Hamiltonian cycle problem asks whether an undirected graph contains a cycle visiting every vertex exactly once. It is NP-complete. Reduce it to TSP: create a complete graph on the same $n$ vertices. Give original edges cost 1 and every missing edge cost 2. A tour has $n$ edges. It costs at most $n$ precisely when every edge is an original edge, which is precisely a Hamiltonian cycle. The construction needs $O(n^2)$ entries, so it is polynomial.
 
 This proves the decision version of TSP is NP-hard; it belongs to NP because a proposed tour is quickly checked. Hence it is NP-complete. Optimisation TSP is NP-hard: a solver for the minimum cost would also answer the decision question.
 
@@ -136,7 +136,7 @@ NP-complete does not mean every instance takes exponential time or that no effic
 
 | Question | Main idea |
 | --- | --- |
-| P | Solve quickly in polynomial time |
+| $P$ | Solve quickly in polynomial time |
 | NP | Verify a yes certificate in polynomial time |
 | NP-hard | Every NP problem reduces to it |
 | NP-complete | Both in NP and NP-hard |
@@ -145,7 +145,7 @@ See [Clay Mathematics Institute: P versus NP](https://www.claymath.org/millenniu
 
 ## G. Implementations
 
-These examples implement exact backtracking SAT and direct TSP enumeration for small inputs, not a polynomial-time solution. SAT literals are signed integers from -n to n excluding zero; positive means true, negative means negated. TSP takes a complete nonnegative integer cost matrix, with sums fitting the integer type. The Hamiltonian-cycle reduction builds its matrix using the original adjacency matrix.
+These examples implement exact backtracking SAT and direct TSP enumeration for small inputs, not a polynomial-time solution. SAT literals are signed integers from $-n$ to $n$ excluding zero; positive means true, negative means negated. TSP takes a complete nonnegative integer cost matrix, with sums fitting the integer type. The Hamiltonian-cycle reduction builds its matrix using the original adjacency matrix.
 
 ### C++17
 ~~~cpp

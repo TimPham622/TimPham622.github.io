@@ -11,10 +11,10 @@ The following problems connect the algorithm to practical questions. The C++ mai
 
 [LeetCode 70 — Easy](https://leetcode.com/problems/climbing-stairs/)
 
-Count the ways to climb n stairs by taking one or two steps.
+Count the ways to climb $n$ stairs by taking one or two steps.
 
 ::: solution Solution
-The final move comes from either step n-1 or n-2. Their counts can be added because the two final moves describe distinct sequences. There is one way to reach step zero and one way to reach step one. For four stairs the counts are 1,1,2,3,5. Keep the two most recent values rather than a full array.
+The final move comes from either step $n-1$ or $n-2$. Their counts can be added because the two final moves describe distinct sequences. There is one way to reach step zero and one way to reach step one. For four stairs the counts are 1,1,2,3,5. Keep the two most recent values rather than a full array.
 
 ~~~pseudocode
 a ← 1; b ← 1
@@ -23,7 +23,7 @@ FOR i FROM 2 TO n
 RETURN b
 ~~~
 
-O(n) time and O(1) working space for fixed-size counts.
+$O(n)$ time and $O(1)$ working space for fixed-size counts.
 
 **C++17**
 
@@ -59,7 +59,7 @@ assert Solution().climbStairs(4)==5
 Maximise the sum of selected values without selecting neighbouring positions.
 
 ::: solution Solution
-For each prefix, either leave its last entry out and retain the previous best, or take it and add the best result from two positions earlier. On [2,7,9,3,1], prefix answers are 2,7,11,11,12. Choosing 9 does not force us to take 7 as well. The state includes only the prefix length because earlier decisions can be replaced by their best result.
+For each prefix, either leave its last entry out and retain the previous best, or take it and add the best result from two positions earlier. On `[2,7,9,3,1]`, prefix answers are 2,7,11,11,12. Choosing 9 does not force us to take 7 as well. The state includes only the prefix length because earlier decisions can be replaced by their best result.
 
 ~~~pseudocode
 older ← 0; previous ← 0
@@ -69,7 +69,7 @@ FOR x IN a
 RETURN previous
 ~~~
 
-O(n) time, O(1) working space.
+$O(n)$ time, $O(1)$ working space.
 
 **C++17**
 
@@ -108,7 +108,7 @@ assert Solution().rob([2,7,9,3,1])==12
 Decide whether positive integers can be split into two subsets with equal sums.
 
 ::: solution Solution
-If the total is odd, equal halves are impossible. Otherwise ask whether a subset reaches half the total. reachable[c] records whether a subset of the items processed so far has sum c. When we consider a new value x, a sum c can be reached by keeping the old subset or adding x to a subset with sum c-x. Scan downwards so x cannot be reused. For [1,5,11,5], one subset is [11] and the other [1,5,5].
+If the total is odd, equal halves are impossible. Otherwise ask whether a subset reaches half the total. `reachable[c]` records whether a subset of the items processed so far has sum $c$. When we consider a new value $x$, a sum $c$ can be reached by keeping the old subset or adding $x$ to a subset with sum $c-x$. Scan downwards so $x$ cannot be reused. For `[1,5,11,5]`, one subset is `[11]` and the other `[1,5,5]`.
 
 ~~~pseudocode
 IF total is odd RETURN false
@@ -121,7 +121,7 @@ FOR x IN a
 RETURN possible[W]
 ~~~
 
-O(nW) time and O(W) working space, pseudo-polynomial in the target sum.
+$O(nW)$ time and $O(W)$ working space, pseudo-polynomial in the target sum.
 
 **C++17**
 

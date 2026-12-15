@@ -70,7 +70,7 @@ An API is a list of operations that a program makes available to other code. Her
 | --- | --- |
 | CREATE() | Make an empty map |
 | PUT(key, value) | Insert a new key or replace its value |
-| GET(key) | Retrieve the associated value, or NOT_FOUND |
+| GET(key) | Retrieve the associated value, or `NOT_FOUND` |
 | CONTAINS(key) | Test whether the key exists |
 | REMOVE(key) | Remove the entry; return whether it was present |
 | SIZE() | Return the number of distinct keys |
@@ -85,7 +85,7 @@ An API is a list of operations that a program makes available to other code. Her
 | SIZE() | Count distinct keys |
 | ITERATE() | Visit the keys |
 
-We use NOT_FOUND as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.
+We use `NOT_FOUND` as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.
 
 ::: example Locker map
 Start with an empty map. Execute these operations in order.
@@ -231,7 +231,7 @@ FUNCTION home_index(word, m)
     RETURN h
 ~~~
 
-For a teaching example, use ASCII character codes A = 65, C = 67 and T = 84 with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.
+For a teaching example, use ASCII character codes $A = 65$, $C = 67$ and $T = 84$ with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.
 
 ::: example Hashing CAT and ACT
 Using the recurrence above, calculate the indices of CAT and ACT.
@@ -273,6 +273,6 @@ FUNCTION GET(key)
     RETURN NOT_FOUND
 ~~~
 
-We have not yet defined how find_matching_entry works. That is the problem solved by the collision strategies in the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/).
+We have not yet defined how `find_matching_entry` works. That is the problem solved by the collision strategies in the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/).
 
 Maps and sets can also store neighbours of named objects. See [Adjacency lists](/DSA-Guide/Representing-Connections/#d-adjacency-lists) for a later application.

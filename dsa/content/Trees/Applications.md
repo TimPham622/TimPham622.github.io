@@ -42,7 +42,7 @@ PROCEDURE report_range(p, low, high)
         report_range(p.right, low, high)
 ~~~
 
-For distinct keys and a valid range, this reports the keys in sorted order. The traversal visits the matching nodes and at most two boundary paths, so its time is $O(h+1+k)$ for k reported keys. For an AVL tree this is $O(\log(n+1)+k)$. The result takes space proportional to k and the recursive calls take $O(h+1)$ working space.
+For distinct keys and a valid range, this reports the keys in sorted order. The traversal visits the matching nodes and at most two boundary paths, so its time is $O(h+1+k)$ for $k$ reported keys. For an AVL tree this is $O(\log(n+1)+k)$. The result takes space proportional to $k$ and the recursive calls take $O(h+1)$ working space.
 
 ## B. Library choices
 
@@ -53,17 +53,17 @@ For distinct keys and a valid range, this reports the keys in sorted order. The 
 | Read smallest or largest repeatedly | Heap (next chapter) | $O(1)$ read, $O(\log(n+1))$ heap updates |
 | Fixed sorted sequence with few updates | Sorted array | $O(\log(n+1))$ binary search, $O(n)$ worst-case insertion |
 
-C++ provides ordered associative containers std::set and std::map with logarithmic key search and updates (for ordinary single-key operations). The standard does not require their implementation to be AVL trees. Python's standard set and dict are hash-based. A sorted Python list can use bisect for logarithmic search of insertion points, but insertion still requires linear shifting in the worst case. The standard library does not provide a general balanced-tree ordered map or set.
+C++ provides ordered associative containers `std::set` and `std::map` with logarithmic key search and updates (for ordinary single-key operations). The standard does not require their implementation to be AVL trees. Python's standard set and dict are hash-based. A sorted Python `list` can use bisect for logarithmic search of insertion points, but insertion still requires linear shifting in the worst case. The standard library does not provide a general balanced-tree ordered map or set.
 
-| Operation | C++ ordered set | Python sorted list (distinct keys) |
+| Operation | C++ ordered set | Python `sorted` list (distinct keys) |
 | --- | --- | --- |
-| Create | std::set&lt;int&gt; s; | a = [] |
-| First position at least x | s.lower_bound(x) | bisect_left(a,x) |
-| Membership | s.find(x) != s.end() | i &lt; len(a) and a[i] == x, after i = bisect_left(a,x) |
-| Insert | s.insert(x) | a.insert(i,x), only if absent |
-| Delete | s.erase(x) | a.pop(i), only if present |
+| Create | `std::set<int> s;` | `a = []` |
+| First position at least $x$ | `s.lower_bound(x)` | `bisect_left(a,x)` |
+| Membership | `s.find(x) != s.end()` | `i < len(a) and a[i] == x, after i = bisect_left(a,x)` |
+| Insert | `s.insert(x)` | `a.insert(i,x), only if absent` |
+| Delete | `s.erase(x)` | `a.pop(i), only if present` |
 
-The C++ lower_bound result is an iterator (a way to refer to an element), not an integer index. If it equals end(), no qualifying key exists. The Python index can equal len(a), with the same meaning. Use the set's member lower_bound rather than the generic binary-search algorithm on its iterators.
+The C++ `lower_bound` result is an iterator (a way to refer to an element), not an integer index. If it equals end(), no qualifying key exists. The Python index can equal `len(a)`, with the same meaning. Use the set's member `lower_bound` rather than the generic binary-search algorithm on its iterators.
 
 For further reference, see [C++ set](https://en.cppreference.com/w/cpp/container/set) and [Python bisect](https://docs.python.org/3/library/bisect.html). The [Tries chapter](/DSA-Guide/Tries/) develops prefix trees. B-trees are introduced as an application here but their implementation is deferred.
 
@@ -78,9 +78,9 @@ LeetCode provides a TreeNode type with val, left and right fields. Our solutions
 Return the node values in left-subtree, node, right-subtree order.
 
 ::: solution Solution
-The tree need not be a BST. For a root 5 with left child 9 and right child 2, the answer is [9,5,2], not a sorted list.
+The tree need not be a BST. For a root 5 with left child 9 and right child 2, the answer is `[9,5,2]`, not a sorted list.
 
-Use a stack to remember nodes whose left subtrees must finish before the nodes themselves are visited. Descend left until NONE. Pop the most recent waiting node, visit it and continue with its right subtree.
+Use a stack to remember nodes whose left subtrees must finish before the nodes themselves are visited. Descend left until `NONE`. Pop the most recent waiting node, visit it and continue with its right subtree.
 
 ~~~pseudocode
 FUNCTION inorder(root)
@@ -148,7 +148,7 @@ Return the largest number of nodes on a root-to-leaf path. The empty tree has an
 ::: solution Solution
 Use BFS. Each round removes all nodes on the current level and adds their children. The number of rounds equals the number of levels.
 
-For a root 8 with children 4 and 12, where 4 has child 6, the successive levels are [8], [4,12], [6]. The result is 3.
+For a root 8 with children 4 and 12, where 4 has child 6, the successive levels are `[8]`, `[4,12]`, `[6]`. The result is 3.
 
 ~~~pseudocode
 FUNCTION max_depth(root)
@@ -169,7 +169,7 @@ FUNCTION max_depth(root)
     RETURN depth
 ~~~
 
-Save the queue size before each round; new children belong to the next level. The algorithm visits every node once. Time is $O(n)$ and working space is $O(w)$, where w is the maximum level width. It avoids recursion on long chains.
+Save the queue size before each round; new children belong to the next level. The algorithm visits every node once. Time is $O(n)$ and working space is $O(w)$, where $w$ is the maximum level width. It avoids recursion on long chains.
 
 **C++17**
 
@@ -221,7 +221,7 @@ class Solution:
 
 [LeetCode 700 — Easy](https://leetcode.com/problems/search-in-a-binary-search-tree/)
 
-Find the node containing a target value and return that node (with its subtree), or NONE if absent.
+Find the node containing a target value and return that node (with its subtree), or `NONE` if absent.
 
 ::: solution Solution
 Use the BST rule. If the target is smaller than the current value, discard the right subtree; if larger, discard the left. In a tree with root 8 and children 4 and 12, searching for 12 visits 8 then 12. Returning the existing node preserves all its children.
@@ -239,7 +239,7 @@ FUNCTION search(root, target)
     RETURN NONE
 ~~~
 
-Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree h can be linear in n.
+Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree $h$ can be linear in $n$.
 
 **C++17**
 
@@ -272,7 +272,7 @@ class Solution:
 Check whether the heights of the two child subtrees differ by at most one at every node. The tree is not necessarily a BST.
 
 ::: solution Solution
-Compute subtree heights in postorder, so both child heights are known before checking their parent. To avoid repeating height calculations, use an action stack and a second stack of completed heights. For this calculation, use node-count height: NONE has height zero.
+Compute subtree heights in postorder, so both child heights are known before checking their parent. To avoid repeating height calculations, use an action stack and a second stack of completed heights. For this calculation, use node-count height: `NONE` has height zero.
 
 ~~~pseudocode
 FUNCTION balanced(root)
@@ -372,7 +372,7 @@ Use the BST ordering to avoid unnecessary branches. If the current key is 8 and 
 \end{tikzpicture}
 ~~~
 
-For the pictured tree and range [4,10], the sum is 4+6+8+10=28. The algorithm never needs to examine 2 or 14. An explicit stack lets us visit only the possible branches.
+For the pictured tree and range `[4,10]`, the sum is $4+6+8+10=28$. The algorithm never needs to examine 2 or 14. An explicit stack lets us visit only the possible branches.
 
 ~~~pseudocode
 FUNCTION range_sum(root, low, high)
@@ -391,7 +391,7 @@ FUNCTION range_sum(root, low, high)
     RETURN total
 ~~~
 
-Worst-case time is $O(n)$ because every value may belong to the range. More precisely, the work is $O(h+1+k)$ for k qualifying distinct keys. Working storage is $O(h+1)$. The endpoints are inclusive, so add the value even when it equals low or high.
+Worst-case time is $O(n)$ because every value may belong to the range. More precisely, the work is $O(h+1+k)$ for $k$ qualifying distinct keys. Working storage is $O(h+1)$. The endpoints are inclusive, so add the value even when it equals low or high.
 
 **C++17**
 

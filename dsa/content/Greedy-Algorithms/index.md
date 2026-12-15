@@ -32,7 +32,7 @@ Choosing the long request gives one booking. Choosing the earliest finishing req
 
 ## B. Interval scheduling
 
-Sort requests by finishing time. Keep the finish time of the last accepted request. A new request is compatible if its starting time is at least that finish time. We treat intervals as half-open: [1,3) and [3,5) do not overlap.
+Sort requests by finishing time. Keep the finish time of the last accepted request. A new request is compatible if its starting time is at least that finish time. We treat intervals as half-open: $[1,3)$ and $[3,5)$ do not overlap.
 
 ~~~pseudocode
 SORT intervals by increasing finish
@@ -47,7 +47,7 @@ RETURN chosen
 
 Why is the earliest finish safe? Take any optimal schedule and look at its first booking. Replace that booking with the globally earliest finishing one. All later bookings still fit, since the replacement ends no later. The number of bookings has not decreased. Repeat the reasoning on the remaining time. This is an exchange argument: we transform an optimal answer to agree with our choice.
 
-Sorting takes O(n log n) time; scanning takes O(n). A sorted input needs only the scan. Output storage depends on how many bookings we keep.
+Sorting takes $O(n \log n)$ time; scanning takes $O(n)$. A sorted input needs only the scan. Output storage depends on how many bookings we keep.
 
 ## C. Fractional knapsack
 
@@ -55,15 +55,15 @@ Consider the resource constraints in a simple linear programming model. Let $x_i
 
 If capacity is being spent on a lower-value unit while a higher-value unit remains available, move a small amount of capacity from the former to the latter. The weight stays the same and the value increases. Repeating that reasoning explains why the highest value per unit weight should be filled first. It relies on being able to take fractions; if the items must be taken whole, the exchange may be impossible.
 
-An application has a capacity W and items with weights and values. In the fractional version, we may take any fraction of an item and receive the same fraction of its value.
+An application has a capacity $W$ and items with weights and values. In the fractional version, we may take any fraction of an item and receive the same fraction of its value.
 
 | Item | Weight | Value | Value per unit weight |
 | --- | ---: | ---: | ---: |
 | A | 10 | 60 | 6 |
-| B | 20 | 100 | 5 |
-| C | 30 | 120 | 4 |
+| $B$ | 20 | 100 | 5 |
+| $C$ | 30 | 120 | 4 |
 
-With capacity 50, take A, then B, then 20 units of C. The result is 60+100+80=240. Every unit of capacity should go to the most valuable available unit. If a solution uses some lower-density material while higher-density material remains, exchanging equal weights cannot reduce its value.
+With capacity 50, take A, then $B$, then 20 units of $C$. The result is $60+100+80=240$. Every unit of capacity should go to the most valuable available unit. If a solution uses some lower-density material while higher-density material remains, exchanging equal weights cannot reduce its value.
 
 ~~~pseudocode
 SORT items by decreasing value/weight
@@ -77,17 +77,17 @@ FOR EACH item
 RETURN total
 ~~~
 
-Assume positive weights, nonnegative values and capacity. Time is O(n log n) for sorting and O(n) for the scan. Use cross-products to compare ratios exactly when integer arithmetic is wide enough.
+Assume positive weights, nonnegative values and capacity. Time is $O(n \log n)$ for sorting and $O(n)$ for the scan. Use cross-products to compare ratios exactly when integer arithmetic is wide enough.
 
 ## D. When greedy fails
 
-The distinction is like a non-integer vertex in a General Mathematics linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the 0/1 knapsack dynamic programming state.
+The distinction is like a non-integer vertex in a General Mathematics linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the $0/1$ knapsack dynamic programming state.
 
-In 0/1 knapsack we must take each item whole or not at all. For the same table, taking A and B leaves 20 capacity, too little for C. Value is 160. Taking B and C fits exactly and gives 220. The locally best density choice blocks a better complete answer.
+In $0/1$ knapsack we must take each item whole or not at all. For the same table, taking A and $B$ leaves 20 capacity, too little for $C$. Value is 160. Taking $B$ and $C$ fits exactly and gives 220. The locally best density choice blocks a better complete answer.
 
 This is why a greedy rule needs a reason it is safe. Checking a few examples is not a proof. [Dynamic programming](/DSA-Guide/Dynamic-Programming/) will solve the whole-item version by remembering the best results of smaller capacity problems.
 
-Another counterexample: with coins of denominations 1, 3 and 4, making 6 by choosing the largest possible coin gives 4+1+1. Two 3 coins are better. A rule that works for familiar currency need not work for arbitrary denominations.
+Another counterexample: with coins of denominations 1, 3 and 4, making 6 by choosing the largest possible coin gives $4+1+1$. Two 3 coins are better. A rule that works for familiar currency need not work for arbitrary denominations.
 
 ## E. Implementations
 

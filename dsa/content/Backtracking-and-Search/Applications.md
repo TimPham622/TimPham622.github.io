@@ -14,7 +14,7 @@ These worked problems apply the preceding algorithms. The C++ main functions and
 Return every subset of an array of distinct integers.
 
 ::: solution Solution
-Each position offers two choices: include or exclude it. After making decisions for every position, save a copy of the current subset. Then return and undo the last inclusion. For [1,2] the four leaves are [],[2],[1],[1,2].
+Each position offers two choices: include or exclude it. After making decisions for every position, save a copy of the current subset. Then return and undo the last inclusion. For `[1,2]` the four leaves are [],`[2]`,`[1]`,`[1,2]`.
 
 ~~~pseudocode
 FUNCTION walk(i)
@@ -27,7 +27,7 @@ FUNCTION walk(i)
     REMOVE last chosen
 ~~~
 
-O(n 2^n) time including output copies, O(n) working space excluding the output.
+$O(n 2^n)$ time including output copies, $O(n)$ working space excluding the output.
 
 **C++17**
 
@@ -70,7 +70,7 @@ assert len(Solution().subsets([1,2]))==4
 Return every possible ordering of distinct input values.
 
 ::: solution Solution
-For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a used array so no item is chosen twice. For [1,2,3], after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.
+For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a used array so no item is chosen twice. For `[1,2,3]`, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.
 
 ~~~pseudocode
 FUNCTION walk()
@@ -83,7 +83,7 @@ FUNCTION walk()
             REMOVE last; used[i] ← false
 ~~~
 
-There are n! results of length n, so O(n·n!) time including output. O(n) working space.
+There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $O(n)$ working space.
 
 **C++17**
 
@@ -129,7 +129,7 @@ assert len(Solution().permute([1,2,3]))==6
 Complete a valid partially filled Sudoku grid. The problem guarantees a solution.
 
 ::: solution Solution
-Use the algorithm from section B. A digit is allowed only when it is absent from the row, column and box. Rather than try all digits in all empty cells independently, reject contradictions immediately. The implementation leaves the solved board in place; when a trial fails, restore the dot before trying the next digit.
+Use the algorithm from section $B$. A digit is allowed only when it is absent from the row, column and box. Rather than try all digits in all empty cells independently, reject contradictions immediately. The implementation leaves the solved board in place; when a trial fails, restore the dot before trying the next digit.
 
 ~~~pseudocode
 FUNCTION solve(board)
@@ -143,7 +143,7 @@ FUNCTION solve(board)
     RETURN false
 ~~~
 
-Worst-case exponential in the number of blanks e, with a coarse O(9^e) search bound for the fixed 9×9 board. Stack space O(e).
+Worst-case exponential in the number of blanks $e$, with a coarse $O(9^e)$ search bound for the fixed $9\cdot 9$ board. Stack space $O(e)$.
 
 **C++17**
 

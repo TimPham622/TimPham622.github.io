@@ -8,7 +8,7 @@ description: Derive recursive and iterative depth-first traversal and queue-base
 
 When reading a probability tree, you might follow an entire sequence of outcomes to its end before returning to try another sequence. Or you might finish drawing all first-stage possibilities before starting the second stage. These are two natural ways to explore a branching structure. The first is depth-first: finish a branch before moving on. The second is breadth-first: complete one level at a time. Both can visit the same nodes, but the order affects what information is available early.
 
-Reading a linked list has an obvious order: follow next until it is NONE. At a tree node we may have two branches. A **traversal** is a procedure that visits every node in a chosen order.
+Reading a linked list has an obvious order: follow next until it is `NONE`. At a tree node we may have two branches. A **traversal** is a procedure that visits every node in a chosen order.
 
 ~~~tikz Example tree used for all traversal orders
 \begin{tikzpicture}
@@ -51,7 +51,7 @@ The base case prevents us from following a connection that does not exist. Each 
 | Postorder | Left, right, node | 2, 6, 4, 14, 12, 8 |
 
 ::: example Inorder
-At 8, postpone the visit and recurse left to 4. At 4, postpone again and go to 2. The left child of 2 is NONE, so visit 2, then return from its empty right child. Resume at 4, visit it and traverse 6. Only after finishing the entire left subtree do we visit 8.
+At 8, postpone the visit and recurse left to 4. At 4, postpone again and go to 2. The left child of 2 is `NONE`, so visit 2, then return from its empty right child. Resume at 4, visit it and traverse 6. Only after finishing the entire left subtree do we visit 8.
 :::
 
 Inorder gives sorted values for a binary search tree, but not for every binary tree. Preorder can describe a tree before its descendants; postorder is useful when a parent needs results from its children first.
@@ -122,9 +122,9 @@ The queue contains discovered but not yet visited nodes. Since every node in a t
 
 ## E. Work and memory
 
-Let n be the number of nodes, h the height, and w the maximum number of nodes on any level. Each traversal visits all n nodes and examines at most two children per node. Its time is $\Theta(n)$ for a nonempty tree.
+Let $n$ be the number of nodes, $h$ the height, and $w$ the maximum number of nodes on any level. Each traversal visits all $n$ nodes and examines at most two children per node. Its time is $\Theta(n)$ for a nonempty tree.
 
-Recursive DFS keeps a chain of at most h+1 active node calls, plus a fixed amount for the empty case. Iterative DFS keeps a fixed number of pending actions per level. Both use $O(h+1)$ extra working space. BFS can hold parts of two neighbouring levels, so it needs at most $2w$ waiting nodes and uses $O(w)$ extra space. All may use $O(n)$ in the worst case, depending on the shape. The returned list of n visited values is output space, separate from working memory.
+Recursive DFS keeps a chain of at most $h+1$ active node calls, plus a fixed amount for the empty case. Iterative DFS keeps a fixed number of pending actions per level. Both use $O(h+1)$ extra working space. BFS can hold parts of two neighbouring levels, so it needs at most $2w$ waiting nodes and uses $O(w)$ extra space. All may use $O(n)$ in the worst case, depending on the shape. The returned list of $n$ visited values is output space, separate from working memory.
 
 ## F. Implementations
 

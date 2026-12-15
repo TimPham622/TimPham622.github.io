@@ -25,7 +25,7 @@ FOR i FROM 0 TO V-1
 RETURN number of groups
 ~~~
 
-O(V² α(V)) time as written, O(V) extra space; scanning the matrix dominates in ordinary use.
+$O(V^2 \alpha (V))$ time as written, $O(V)$ extra space; scanning the matrix dominates in ordinary use.
 
 **C++17**
 
@@ -78,7 +78,7 @@ assert Solution().findCircleNum([[1,1,0],[1,1,0],[0,0,1]])==2
 A tree received one extra undirected edge. Find the edge that can be removed, choosing the last such edge in input order.
 
 ::: solution Solution
-Scan edges in input order using union-find. An edge whose endpoints already share a representative closes a cycle. In a tree plus one edge there is only one cycle, and the first failed union is the last edge of that cycle in input order. For [1,2], [1,3], [2,3], the third edge closes the cycle.
+Scan edges in input order using union-find. An edge whose endpoints already share a representative closes a cycle. In a tree plus one edge there is only one cycle, and the first failed union is the last edge of that cycle in input order. For `[1,2]`, `[1,3]`, `[2,3]`, the third edge closes the cycle.
 
 ~~~pseudocode
 dsu ← separate groups
@@ -87,7 +87,7 @@ FOR edge (u,v) IN input
         RETURN edge
 ~~~
 
-O(n α(n)) amortised time and O(n) working storage.
+$O(n \alpha (n))$ amortised time and $O(n)$ working storage.
 
 **C++17**
 
@@ -149,7 +149,7 @@ REPEAT V TIMES
 RETURN total
 ~~~
 
-O(V²) time and O(V) auxiliary space. For a dense complete graph this avoids the cost of sorting all edges.
+$O(V^2)$ time and $O(V)$ auxiliary space. For a dense complete graph this avoids the cost of sorting all edges.
 
 **C++17**
 

@@ -14,7 +14,7 @@ When solving simultaneous equations, we do not normally test every possible pair
 A probability tree supplies the shape of the search. Each branch is a possible decision. We can cross out a whole branch as soon as its partial decisions make a valid solution impossible. This is pruning: we do not need to know the exact outcome of every descendant to know that the entire branch cannot work.
 
 
-Suppose a program must choose a subset of three items A,B,C. At each step either include the next item or leave it out. The choices form a decision tree. A call remembers the decisions made so far.
+Suppose a program must choose a subset of three items A,$B$,$C$. At each step either include the next item or leave it out. The choices form a decision tree. A call remembers the decisions made so far.
 
 ~~~tikz Decision tree for including or excluding the first two items
 \begin{tikzpicture}
@@ -42,14 +42,14 @@ PROCEDURE subsets(i)
     REMOVE last item FROM chosen
 ~~~
 
-There are 2^n possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
+There are $2^n$ possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
 
 ## B. Sudoku
 
 Think of each empty cell as an unknown with a small domain: the digits that are still possible. Filling one cell changes the allowed values of other cells in its row, column and box. A cell with no remaining allowed value is like an inconsistent set of equations. Rather than continuing to fill the board, return to the most recent choice that may have caused the inconsistency. The solver keeps the valid part of the working and changes only what is necessary.
 
 
-A Sudoku grid has nine rows, nine columns and nine 3×3 boxes. Each must contain digits 1 through 9 without repetition. Start with a valid partially filled grid. Find an empty cell. Try digits that are absent from that cell's row, column and box. If none work, return failure to the caller.
+A Sudoku grid has nine rows, nine columns and nine $3\cdot 3$ boxes. Each must contain digits 1 through 9 without repetition. Start with a valid partially filled grid. Find an empty cell. Try digits that are absent from that cell's row, column and box. If none work, return failure to the caller.
 
 If a candidate leads to a contradiction later, restore the cell to empty and try another candidate. A successful recursive call leaves the completed grid in place. A failed call restores the grid to the state it received.
 
@@ -67,7 +67,7 @@ FUNCTION solve(board)
     RETURN false
 ~~~
 
-The algorithm never tries an immediately illegal move. It can still take exponential time in the number of empty cells: a crude upper bound is 9^e attempted combinations for e empty cells. Choosing the empty cell with the fewest legal options can reveal contradictions sooner. Our code uses the first empty cell for clarity. The stack has at most e+1 calls.
+The algorithm never tries an immediately illegal move. It can still take exponential time in the number of empty cells: a crude upper bound is $9^e$ attempted combinations for $e$ empty cells. Choosing the empty cell with the fewest legal options can reveal contradictions sooner. Our code uses the first empty cell for clarity. The stack has at most $e+1$ calls.
 
 ~~~context
 {
@@ -89,11 +89,11 @@ The algorithm never tries an immediately illegal move. It can still take exponen
 
 For pathfinding, we often want to choose the next location based on how promising it looks. BFS uses a queue, DFS a stack and Dijkstra a priority queue ordered by known cost. Best-first search is a broader family in which a priority determines the next state explored.
 
-Let h(u) estimate how far a vertex u is from the goal. Greedy best-first search chooses the vertex with the smallest h. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
+Let $h(u)$ estimate how far a vertex $u$ is from the goal. Greedy best-first search chooses the vertex with the smallest $h$. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
 
 ## D. A* search
 
-Specialist Mathematics gives us another source of useful information: the magnitude of a displacement vector. Suppose a path goes from point A to point B through several intermediate points. Adding the displacement vectors produces the direct displacement from A to B. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
+Specialist Mathematics gives us another source of useful information: the magnitude of a displacement vector. Suppose a path goes from point A to point $B$ through several intermediate points. Adding the displacement vectors produces the direct displacement from A to $B$. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
 
 If edge costs represent physical lengths, straight-line distance to the goal is therefore a lower bound on the remaining cost. On a grid allowing only horizontal and vertical steps of unit cost, the sum of the absolute coordinate differences is an even more natural lower bound. Neither calculation tells us exactly how to avoid walls. They tell us how optimistic a route can be, which helps decide where to search next.
 
@@ -116,7 +116,7 @@ Suppose two locations differ by three horizontal units and two vertical units. T
 ~~~
 
 
-A* combines the two kinds of information. Let g(u) be the best known cost from the start to u, and h(u) an estimate of the remaining cost. The priority is
+A* combines the two kinds of information. Let $g(u)$ be the best known cost from the start to $u$, and $h(u)$ an estimate of the remaining cost. The priority is
 
 $$
 f(u)=g(u)+h(u).
@@ -136,7 +136,7 @@ On a four-direction grid where each step costs one, Manhattan distance (the abso
 \end{tikzpicture}
 ~~~
 
-A consistent heuristic also satisfies h(u) ≤ w(u,v)+h(v) for every edge. Manhattan distance is consistent for the grid above. With nonnegative costs, an admissible heuristic, h(goal)=0 and the ability to reopen improved vertices, A* can stop when it removes the goal with its current best cost. A cheaper goal path would still contain a frontier vertex with f no greater than that cheaper path cost, contradicting the choice of goal as minimum f.
+A consistent heuristic also satisfies $h(u) \le  w(u,v)+h(v)$ for every edge. Manhattan distance is consistent for the grid above. With nonnegative costs, an admissible heuristic, $h(goal)=0$ and the ability to reopen improved vertices, A* can stop when it removes the goal with its current best cost. A cheaper goal path would still contain a frontier vertex with $f$ no greater than that cheaper path cost, contradicting the choice of goal as minimum $f$.
 
 ~~~pseudocode
 g[start] ← 0; other g values ← INFINITY
@@ -154,7 +154,7 @@ WHILE pq not empty
 RETURN NO_PATH
 ~~~
 
-Setting h to zero gives Dijkstra. Greedy best-first uses h alone and cannot guarantee a cheapest route. A* can avoid exploring many unpromising vertices, but it has no general guarantee of exploring fewer vertices than Dijkstra. For a finite grid with a consistent heuristic each vertex is expanded at most once; lazy heap storage can be linear in edges. In implicit search spaces the number of possible states can itself be exponential.
+Setting $h$ to zero gives Dijkstra. Greedy best-first uses $h$ alone and cannot guarantee a cheapest route. A* can avoid exploring many unpromising vertices, but it has no general guarantee of exploring fewer vertices than Dijkstra. For a finite grid with a consistent heuristic each vertex is expanded at most once; lazy heap storage can be linear in edges. In implicit search spaces the number of possible states can itself be exponential.
 
 ~~~context
 {

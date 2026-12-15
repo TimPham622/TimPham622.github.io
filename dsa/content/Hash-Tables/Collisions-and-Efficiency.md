@@ -261,7 +261,7 @@ A rebuild removes all tombstones. We do not shrink either teaching table after d
 
 There are two counts in linear probing: the number of keys actually present and the number of positions that have been used since the last rebuild. Deleting a key reduces the first count but leaves the second unchanged.
 
-For example, with capacity 8, two live entries and two deleted positions, the live load is 2/8, but 4/8 of the positions are used. A missing-key search may have to pass both deleted positions. Rebuilding moves only the live entries into a fresh array, so the deleted positions disappear.
+For example, with capacity 8, two live entries and two deleted positions, the live load is $2/8$, but $4/8$ of the positions are used. A missing-key search may have to pass both deleted positions. Rebuilding moves only the live entries into a fresh array, so the deleted positions disappear.
 
 ### Why growing by a factor matters
 

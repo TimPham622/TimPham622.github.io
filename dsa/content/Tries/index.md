@@ -28,7 +28,7 @@ A prefix is the beginning of a string. The words cat, car and care share the pre
 \end{tikzpicture}
 ~~~
 
-The root represents the empty prefix. Following c then a then r reaches the node for car. Mark that node as a completed word, even though it has a child e. Without the completed-word flag we could not tell whether car is stored or merely the beginning of care.
+The root represents the empty prefix. Following $c$ then a then $r$ reaches the node for car. Mark that node as a completed word, even though it has a child $e$. Without the completed-word flag we could not tell whether car is stored or merely the beginning of care.
 
 Each node holds a map from characters to child nodes, and a boolean terminal flag. The [Trees](/DSA-Guide/Trees/) and [Hash Tables](/DSA-Guide/Hash-Tables/) chapters supply these ideas.
 
@@ -54,7 +54,7 @@ FUNCTION follow(prefix)
     RETURN p
 ~~~
 
-To test exact membership, follow the entire word and check terminal. To test whether a prefix exists, only check that the path exists. If ca exists but ca is not a word, starts_with("ca") is true and contains("ca") is false.
+To test exact membership, follow the entire word and check terminal. To test whether a prefix exists, only check that the path exists. If ca exists but ca is not a word, `starts_with("ca")` is true and `contains("ca")` is false.
 
 To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.
 
@@ -64,7 +64,7 @@ Think about narrowing down an address by entering its postcode, then its street 
 
 After following a prefix, traverse the remaining subtree. At each terminal node report the characters along the path. For ca, the subtree contains the endpoints for car, care and cat. We can visit children in character order to obtain alphabetical suggestions. A real suggestion service may rank by popularity instead; the trie helps narrow the candidates.
 
-If a word has L characters, insertion and exact/prefix lookup take expected O(L) time using hash maps with expected constant-time character lookup. A fixed alphabet array can give worst-case O(L) lookup at the cost of extra slots per node. Total nodes are at most one plus the total number of characters inserted. Suggestions also cost time to traverse the matching subtree and construct the returned strings.
+If a word has $L$ characters, insertion and exact/prefix lookup take expected $O(L)$ time using hash maps with expected constant-time character lookup. A fixed alphabet array can give worst-case $O(L)$ lookup at the cost of extra slots per node. Total nodes are at most one plus the total number of characters inserted. Suggestions also cost time to traverse the matching subtree and construct the returned strings.
 
 ~~~context
 {
@@ -230,4 +230,4 @@ t.insert("")
 assert t.contains("")
 ~~~
 
-The C++ example uses ordered maps so its per-character lookup costs O(log a) for a children, rather than expected O(1). Both deletion functions remember the path so they can remove unused connections without searching again. Their additional path storage grows linearly in the word length. A prefix search matches only from the beginning; finding a substring anywhere in a string is a different question. The allocated node slots are retained for the lifetime of the C++ trie.
+The C++ example uses ordered maps so its per-character lookup costs $O(\log a)$ for a children, rather than expected $O(1)$. Both deletion functions remember the path so they can remove unused connections without searching again. Their additional path storage grows linearly in the word length. A prefix search matches only from the beginning; finding a substring anywhere in a string is a different question. The allocated node slots are retained for the lifetime of the C++ trie.

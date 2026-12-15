@@ -81,7 +81,7 @@ Imagine adding a new score to the bottom of a hierarchy whose rule is that no ch
 If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
 
 ::: example Insert 12
-Start with the heap from Section B.
+Start with the heap from Section $B$.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2,12],"highlight":[3,7],"caption":"Append 12 at index 7. Its parent, 4, is smaller."}
@@ -194,14 +194,14 @@ An array that grows may occasionally need to copy all its values into a larger a
 
 In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
 
-| Operation | C++ std::priority_queue | Python heapq |
+| Operation | C++ `std::priority_queue` | Python heapq |
 | --- | --- | --- |
 | Default ordering | Max-heap | Min-heap |
-| Insert | push(x) | heappush(h, x) |
-| Inspect | top() | h[0] |
-| Remove root | pop() (returns no value) | heappop(h) (returns value) |
-| Test empty | empty() | not h |
-| Build from existing values | Range constructor | heapify(h) |
+| Insert | `push(x)` | `heappush(h, x)` |
+| Inspect | `top()` | `h[0]` |
+| Remove root | `pop() (returns no value)` | `heappop(h) (returns value)` |
+| Test empty | `empty()` | `not h` |
+| Build from existing values | Range constructor | `heapify(h)` |
 
 C++ requires reading top before calling pop if we need the removed value. Python's heapq works directly on a list; do not use ordinary append or remove on a nonempty heap unless you restore the heap property.
 
@@ -250,11 +250,11 @@ The arrival number is unique, so the name never needs to break a tie. The priori
 
 ## H. Implementations in C++ and Python
 
-The following code implements the same ideas from Sections B to G. Read the section for the language you use; there is no need to read both to understand the data structure.
+The following code implements the same ideas from Sections $B$ to $G$. Read the section for the language you use; there is no need to read both to understand the data structure.
 
 ### C++ implementation
 
-**From scratch.** The parent index is calculated with integer division. The condition that the left child exists is equivalent to i being less than half the array length, rounded down. Check whether the right child exists before reading it.
+**From scratch.** The parent index is calculated with integer division. The condition that the left child exists is equivalent to $i$ being less than half the array length, rounded down. Check whether the right child exists before reading it.
 
 ~~~cpp
 #include <cassert>
@@ -319,7 +319,7 @@ int main() {
 }
 ~~~
 
-**Standard library.** The default priority_queue selects the largest value. To select the smallest, specify greater as the comparison function.
+**Standard library.** The default `priority_queue` selects the largest value. To select the smallest, specify greater as the comparison function.
 
 ~~~cpp
 #include <cassert>
@@ -420,7 +420,7 @@ assert [q.pop() for _ in range(8)] == [12, 10, 8, 5, 4, 3, 2, 1]
 assert q.empty()
 ~~~
 
-**Standard library.** heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide heapify_max, heappush_max and heappop_max.
+**Standard library.** heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide `heapify_max`, `heappush_max` and `heappop_max`.
 
 ~~~python
 import heapq
@@ -618,7 +618,7 @@ class Solution:
         return total
 ~~~
 
-The running total may exceed the range of a C++ int, so use long long. Python's isqrt returns the exact integer square root.
+The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root.
 
 **Complexity:** $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
 :::
@@ -630,7 +630,7 @@ The running total may exceed the range of a C++ int, so use long long. Python's 
 Maintain a collection of scores arriving over time. After each new score, report the $k$th largest score among all those seen so far, counting duplicates.
 
 ::: solution Solution — Kth Largest
-**Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first k scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
+**Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first $k$ scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
 
 Let $k=3$ and start with scores 2, 5 and 8.
 
@@ -665,7 +665,7 @@ FUNCTION ADD(value)
     RETURN q.TOP()
 ~~~
 
-Start with an empty min-heap and call INSERT_SCORE for every initial score. Once it contains k scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
+Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
 
 ~~~cpp
 #include <functional>

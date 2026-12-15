@@ -16,13 +16,13 @@ This distinction matters. Once the function has been selected, all later lookups
 
 A hash function maps a key to a number. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) used the number to choose a bucket. If many keys land in the same bucket, searching becomes slow. Choosing a hash function at random from a family makes it harder for a fixed collection of keys to consistently cause collisions.
 
-For example, let p be a prime larger than every nonnegative integer key. Choose a uniformly from 1 through p-1 and b from 0 through p-1. A hash function from this family is
+For example, let $p$ be a prime larger than every nonnegative integer key. Choose $a$ uniformly from 1 through $p-1$ and $b$ from 0 through $p-1$. A hash function from this family is
 
 $$
 h(x)=((ax+b)\bmod p)\bmod m.
 $$
 
-Here m is the number of buckets. The first remainder spreads the keys over p possible values; the second maps those values to bucket indices. For distinct keys in the given range, the first step gives distinct values. Random a and b distribute their ordered pair uniformly over distinct residues. Mapping to m roughly equally sized groups gives a collision probability at most 1/m for m≤p. We choose the parameters once and reuse them for every key in that table. We do not choose a fresh random value on each lookup.
+Here $m$ is the number of buckets. The first remainder spreads the keys over $p$ possible values; the second maps those values to bucket indices. For distinct keys in the given range, the first step gives distinct values. Random $a$ and $b$ distribute their ordered pair uniformly over distinct residues. Mapping to $m$ roughly equally sized groups gives a collision probability at most $1/m$ for $m\le p$. We choose the parameters once and reuse them for every key in that table. We do not choose a fresh random value on each lookup.
 
 Randomised algorithms can still always return correct results. Randomised quicksort is an example: random choices affect the running time, not whether the final array is sorted. Such algorithms are called Las Vegas algorithms. Monte Carlo algorithms instead allow some probability of an incorrect or approximate answer in exchange for a useful bound on time or space. A Bloom filter has a one-sided error; HyperLogLog gives an estimate. Neither is a replacement for exact storage when exact answers are required.
 
@@ -35,7 +35,7 @@ When checking an absent key, a false positive needs every queried bit to be one.
 
 Suppose a browser or database has a large collection of identifiers stored somewhere slow to access. A small preliminary structure can answer "definitely absent" or "possibly present." If the answer is absent, skip the slower lookup. If possibly present, check the original store.
 
-A Bloom filter is an array of m bits (each initially zero) and k hash functions that each choose one bit position. To insert a key, set its k positions to one. To test membership, inspect the same positions. If any bit is zero, the key was never inserted: inserting it would have set that bit. If all are one, the key may be present, but other keys may have set those positions.
+A Bloom filter is an array of $m$ bits (each initially zero) and $k$ hash functions that each choose one bit position. To insert a key, set its $k$ positions to one. To test membership, inspect the same positions. If any bit is zero, the key was never inserted: inserting it would have set that bit. If all are one, the key may be present, but other keys may have set those positions.
 
 ~~~tikz Bloom filter with positions one, four and six set; a query requiring position two is definitely absent
 \begin{tikzpicture}
@@ -68,13 +68,13 @@ FUNCTION possibly_contains(x)
     RETURN true
 ~~~
 
-Assume independent, uniformly distributed hash positions. One hash misses a particular bit with probability 1-1/m. After inserting n keys using k positions each, the probability that bit remains zero is approximately (1-1/m)^(kn), close to exp(-kn/m). A query for an absent key is a false positive when all k of its positions are already one. The usual approximation is
+Assume independent, uniformly distributed hash positions. One hash misses a particular bit with probability $1-1/m$. After inserting $n$ keys using $k$ positions each, the probability that bit remains zero is approximately $(1-1/m)^{kn}$, close to $\exp(-kn/m)$. A query for an absent key is a false positive when all $k$ of its positions are already one. The usual approximation is
 
 $$
 p_{\mathrm{false}}\approx(1-e^{-kn/m})^k.
 $$
 
-The independence approximation becomes less exact for tiny filters. Increasing m reduces collisions; increasing k initially helps, but eventually sets too many bits. The familiar choice near (m/n) ln 2 balances these effects. Each operation takes O(k) hash computations, and storage is m bits plus fixed parameters in a packed implementation. The code uses a boolean vector in C++ and byte array in Python for clarity.
+The independence approximation becomes less exact for tiny filters. Increasing $m$ reduces collisions; increasing $k$ initially helps, but eventually sets too many bits. The familiar choice near $(m/n)\ln 2$ balances these effects. Each operation takes $O(k)$ hash computations, and storage is $m$ bits plus fixed parameters in a packed implementation. The code uses a boolean vector in C++ and byte array in Python for clarity.
 
 ~~~context
 {"title":"Fast membership checks","paragraphs":["A database or caching service can use a Bloom filter to avoid looking for records that are definitely absent. Possible matches still require checking the actual record.","Redis provides Bloom filter operations such as BF.ADD and BF.EXISTS. The filter can be configured for an expected number of entries and a target error rate."],"reference":{"label":"Redis Bloom filter documentation","url":"https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"},"image":"servers","caption":"Computer servers mounted in racks, CSIRO ScienceImage."}
@@ -104,7 +104,7 @@ An online service may want to estimate the number of different users that visite
 
 HyperLogLog (HLL) uses a different observation. A good hash makes the bits of an identifier behave like random coin flips. A hash starting with one zero is common; one starting with ten zeros is rare. If we observe such a rare event, we probably examined many distinct hashes.
 
-With random bits, the probability of r leading zeros is 2^(-r). A maximum of r zeros suggests a scale of roughly 2^r distinct samples. One maximum is a noisy estimate, so HLL divides hashes into m=2^p groups using p bits. Each group keeps a register containing the largest observed rank (one plus the number of leading zeros in the remaining bits). Repeated identical keys have the same hash, group and rank, so they cannot change the result after their first insertion.
+With random bits, the probability of $r$ leading zeros is $2^{-r}$. A maximum of $r$ zeros suggests a scale of roughly $2^r$ distinct samples. One maximum is a noisy estimate, so HLL divides hashes into $m=2^p$ groups using $p$ bits. Each group keeps a register containing the largest observed rank (one plus the number of leading zeros in the remaining bits). Repeated identical keys have the same hash, group and rank, so they cannot change the result after their first insertion.
 
 ~~~tikz Eight HyperLogLog registers with maximum observed ranks
 \begin{tikzpicture}
@@ -124,9 +124,9 @@ $$
 \widehat N=\alpha_m\frac{m^2}{\sum_{j=0}^{m-1}2^{-R_j}}.
 $$
 
-R_j is register j and α_m is a correction constant. For small counts many registers are still zero; if z are zero, use the small-range estimate m ln(m/z) when the raw estimate is small enough. This estimates how many independent choices were needed to fill the observed fraction of buckets.
+$R_j$ is register $j$ and $\alpha_m$ is a correction constant. For small counts many registers are still zero; if $z$ are zero, use the small-range estimate $m\ln(m/z)$ when the raw estimate is small enough. This estimates how many independent choices were needed to fill the observed fraction of buckets.
 
-Typical relative standard error is about 1.04/sqrt(m) under uniform hashing. It is a standard deviation, not a maximum guaranteed error. Larger register arrays reduce the typical error. Updating a register needs constant work for fixed-width hashes; estimating reads all m registers. To combine two HLL summaries with the same hash and precision, take the maximum of each corresponding register. The summary cannot list the actual keys.
+Typical relative standard error is about $1.04/\sqrt{m}$ under uniform hashing. It is a standard deviation, not a maximum guaranteed error. Larger register arrays reduce the typical error. Updating a register needs constant work for fixed-width hashes; estimating reads all $m$ registers. To combine two HLL summaries with the same hash and precision, take the maximum of each corresponding register. The summary cannot list the actual keys.
 
 ~~~pseudocode
 FUNCTION add(x)
@@ -194,7 +194,7 @@ PROCEDURE insert(x)
         update[level].next[level] ← node
 ~~~
 
-With sufficiently many possible levels, expected search, insert and removal time is O(log n), worst case O(n). The expected total links per node are 1+1/2+1/4+..., less than two, giving expected O(n) storage plus the header. Our fixed cap of 32 levels is intended for practical teaching-sized collections. Randomness affects performance, not correctness.
+With sufficiently many possible levels, expected search, insert and removal time is $O(\log n)$, worst case $O(n)$. The expected total links per node are $1+1/2+1/4+\cdots$, less than two, giving expected $O(n)$ storage plus the header. Our fixed cap of 32 levels is intended for practical teaching-sized collections. Randomness affects performance, not correctness.
 
 ## E. Comparing probabilistic choices
 
@@ -207,7 +207,7 @@ With sufficiently many possible levels, expected search, insert and removal time
 
 ## F. Implementations
 
-Bloom and HyperLogLog accept nonnegative integer keys fitting in 64 bits; skip list keys are ordinary integers. The universal hash example requires 0 ≤ x < p and 1 ≤ m ≤ p, as in section A. Bloom requires positive m and k. The same fixed mixing function is used in both languages for Bloom and HLL. It is not a cryptographic hash. Bloom uses independently salted mixes as practical hash positions; its probability formula assumes ideal hashes. The randomised hash family uses a prime and a random seed; test seeds are fixed for repeatability.
+Bloom and HyperLogLog accept nonnegative integer keys fitting in 64 bits; skip list keys are ordinary integers. The universal hash example requires $0 \le  x < p$ and $1 \le  m \le  p$, as in section A. Bloom requires positive $m$ and $k$. The same fixed mixing function is used in both languages for Bloom and HLL. It is not a cryptographic hash. Bloom uses independently salted mixes as practical hash positions; its probability formula assumes ideal hashes. The randomised hash family uses a prime and a random seed; test seeds are fixed for repeatability.
 
 ### C++17
 ~~~cpp

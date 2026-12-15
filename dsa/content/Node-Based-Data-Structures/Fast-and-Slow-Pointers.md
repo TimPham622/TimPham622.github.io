@@ -9,7 +9,7 @@ A linked list does not support direct access by index. To reach the middle, we c
 
 ## A. The middle node
 
-Begin slow and fast at the head. Move slow one connection and fast two connections. If fast has reached the end, slow has travelled half as far. Stop when fast is NONE or fast.next is NONE.
+Begin slow and fast at the head. Move slow one connection and fast two connections. If fast has reached the end, slow has travelled half as far. Stop when fast is `NONE` or `fast.next` is `NONE`.
 
 ~~~tikz Slow reaches the middle of five nodes while fast reaches the last
 \begin{tikzpicture}
@@ -30,7 +30,7 @@ FUNCTION middle(head)
     RETURN slow
 ~~~
 
-With five nodes, slow stops at index two. With six nodes, it stops at index three, the second of the two middle nodes. With zero nodes, it returns NONE. Time is O(n) and working space O(1). The method assumes the list ends; a cycle would prevent it from reaching that stopping condition.
+With five nodes, slow stops at index two. With six nodes, it stops at index three, the second of the two middle nodes. With zero nodes, it returns `NONE`. Time is $O(n)$ and working space $O(1)$. The method assumes the list ends; a cycle would prevent it from reaching that stopping condition.
 
 ## B. Detecting a cycle
 
@@ -50,7 +50,7 @@ A list is not physically circular, but a repeated next reference creates exactly
 \end{tikzpicture}
 ~~~
 
-A faulty next reference might lead back to an earlier node instead of the end. A walk through that list never reaches NONE. We could store every visited node in a set and check whether we visit it again. That takes O(n) memory. Can we do better?
+A faulty next reference might lead back to an earlier node instead of the end. A walk through that list never reaches `NONE`. We could store every visited node in a set and check whether we visit it again. That takes $O(n)$ memory. Can we do better?
 
 ~~~tikz A list with a two-node prefix and a three-node cycle
 \begin{tikzpicture}
@@ -68,9 +68,9 @@ If fast and slow both enter a cycle, fast gains one step on slow every iteration
 | Iteration | Slow | Fast |
 | --- | --- | --- |
 | 0 | A | A |
-| 1 | B | C |
-| 2 | C | E |
-| 3 | D | D |
+| 1 | $B$ | $C$ |
+| 2 | $C$ | $E$ |
+| 3 | $D$ | $D$ |
 
 Do not test equality before moving: both start at the head in every list. Compare node identity, not their values. Different nodes can store equal numbers.
 
@@ -85,17 +85,17 @@ FUNCTION meeting(head)
     RETURN NONE
 ~~~
 
-This is Floyd's cycle detection algorithm, also called the tortoise and hare algorithm. It needs linear time in the number of distinct reachable nodes and constant extra storage. Once both pointers are inside a cycle of length L, they meet within L more iterations.
+This is Floyd's cycle detection algorithm, also called the tortoise and hare algorithm. It needs linear time in the number of distinct reachable nodes and constant extra storage. Once both pointers are inside a cycle of length $L$, they meet within $L$ more iterations.
 
 ## C. Finding the cycle entry
 
 The entry calculation is a distance problem, rather than a guess about where the collision occurred. The faster pointer's extra distance must be a whole number of laps. Consequently the slower pointer's total distance must also be a whole number of laps. Split that distance into the approach to the loop and the travel around the loop. The unused part of a lap explains why restarting one pointer at the head and moving both at equal speed finds the entrance.
 
-Meeting inside the cycle does not necessarily identify where the cycle begins. In our example the meeting point is D, while the entry is C.
+Meeting inside the cycle does not necessarily identify where the cycle begins. In our example the meeting point is $D$, while the entry is $C$.
 
-Let a be the number of edges from the head to the entry. Let b be the number of edges around the cycle from the entry to the meeting point, and L the cycle length. Slow has travelled t edges when they meet; fast has travelled 2t. Their difference is t, which must be a multiple of L because they are at the same node. Also t=a+b plus some complete circuits. Therefore a+b is a multiple of L.
+Let $a$ be the number of edges from the head to the entry. Let $b$ be the number of edges around the cycle from the entry to the meeting point, and $L$ the cycle length. Slow has travelled $t$ edges when they meet; fast has travelled $2t$. Their difference is $t$, which must be a multiple of $L$ because they are at the same node. Also $t=a+b$ plus some complete circuits. Therefore $a+b$ is a multiple of $L$.
 
-Start one reference at the head and keep the other at the meeting point. Move both one step at a time. After a steps, the first reaches the entry. The second has moved b+a steps around the cycle from the entry, a multiple of L, so it is also at the entry. Before then the first pointer was outside the cycle and could not meet the second.
+Start one reference at the head and keep the other at the meeting point. Move both one step at a time. After $a$ steps, the first reaches the entry. The second has moved $b+a$ steps around the cycle from the entry, a multiple of $L$, so it is also at the entry. Before then the first pointer was outside the cycle and could not meet the second.
 
 ~~~pseudocode
 FUNCTION cycle_entry(head)
@@ -109,7 +109,7 @@ FUNCTION cycle_entry(head)
     RETURN q
 ~~~
 
-For A→B→C→D→E→C, the two references move A,D → B,E → C,C. Both find C. If the head itself is the entry, the second phase may require no steps. The cycle length can also be found by walking once around the cycle from the meeting point.
+For $A\to B\to C\to D\to E\to C$, the two references move $(A,D)\to(B,E)\to(C,C)$. Both find $C$. If the head itself is the entry, the second phase may require no steps. The cycle length can also be found by walking once around the cycle from the meeting point.
 
 ## D. Implementations
 

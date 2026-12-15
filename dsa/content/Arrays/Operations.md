@@ -23,10 +23,10 @@ temperature ← A[2]
 A[2] ← 20
 ~~~
 
-Reading A[2] gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.
+Reading `A[2]` gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.
 
 ::: note Valid indices
-An empty array has no valid positions. The last position of a nonempty array is LENGTH(A) - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
+An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A)` - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
 :::
 
 ## B. Reading every value
@@ -55,7 +55,7 @@ Each loop visits $n$ values. The time is $\Theta(n)$ and the extra working space
 Knowing a value is different from knowing its position. Unless we have more information about the array, we must check entries until we find a match.
 
 ::: example Linear search
-Find 24 in [18, 21, 19, 24, 22].
+Find 24 in `[18, 21, 19, 24, 22]`.
 
 ~~~pseudocode
 FUNCTION find(A, target)
@@ -81,7 +81,7 @@ Think of writing a ranked results table with no blank rows. If a late result bel
 Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
 
 ::: example Insertion
-Insert 9 at index 1 in [4, 7, 2].
+Insert 9 at index 1 in `[4, 7, 2]`.
 
 ~~~array
 {"values":[4,7,2],"highlight":[1,2],"caption":"Move 7 and 2 one place right."}
@@ -104,7 +104,7 @@ If order is unimportant, replace a value at a known index with the last value an
 
 A spreadsheet might have room for more observations than it currently contains. The count of meaningful observations and the amount of reserved room are two different numbers. Growing a dynamic array occasionally is like expanding the sheet in blocks rather than requesting one additional row every time. Doubling capacity gives a geometric sequence of allocations; the earlier small copies do not add up to quadratic work over a long sequence of appends.
 
-A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ vector and Python list provide growing-sequence behaviour.
+A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ `vector` and Python `list` provide growing-sequence behaviour.
 
 Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.
 
@@ -143,21 +143,21 @@ The sequence uses storage proportional to its allocated capacity. Under ordinary
 
 ## G. Standard library API
 
-| Operation | C++17 vector | Python list |
+| Operation | C++17 vector | Python `list` |
 | --- | --- | --- |
-| Create | std::vector&lt;int&gt; a{4,7,2}; | a = [4,7,2] |
-| Length | a.size() | len(a) |
-| Empty? | a.empty() | not a |
-| Read / replace | a[i] / a[i] = x | a[i] / a[i] = x |
-| Append | a.push_back(x) | a.append(x) |
-| Insert | a.insert(a.begin()+i,x) | a.insert(i,x) |
-| Remove position | a.erase(a.begin()+i) | a.pop(i) |
-| Remove last | a.pop_back() | a.pop() |
-| Copy | auto b = a; | b = a.copy() |
+| Create | `std::vector<int> a{4,7,2};` | `a = [4,7,2]` |
+| Length | `a.size()` | `len(a)` |
+| Empty? | `a.empty()` | `not a` |
+| Read / replace | `a[i] / a[i] = x` | `a[i] / a[i] = x` |
+| Append | `a.push_back(x)` | `a.append(x)` |
+| Insert | `a.insert(a.begin()+i,x)` | `a.insert(i,x)` |
+| Remove position | `a.erase(a.begin()+i)` | `a.pop(i)` |
+| Remove last | `a.pop_back()` | `a.pop()` |
+| Copy | `auto b = a;` | `b = a.copy()` |
 
-Assume valid indices and a nonempty sequence before removal. Python pop returns the removed value; C++ pop_back does not. C++ at(i) checks bounds, unlike operator []; Python indexed access raises IndexError when out of range.
+Assume valid indices and a nonempty sequence before removal. Python `pop` returns the removed value; C++ `pop_back` does not. C++ `at(i)` checks bounds, unlike operator []; Python indexed access raises `IndexError` when out of range.
 
-Python assignment b = a makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ vector assignment copies its elements according to their type.
+Python assignment $b = a$ makes both names refer to the same list. A shallow copy creates a separate outer list, but nested objects can still be shared. C++ `vector` assignment copies its elements according to their type.
 
 ### C++17
 

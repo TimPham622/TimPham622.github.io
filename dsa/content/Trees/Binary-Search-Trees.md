@@ -54,7 +54,7 @@ FUNCTION search(p, x)
     RETURN NONE
 ~~~
 
-This resembles binary search on a sorted array, but the two subtrees are not necessarily equal in size. Search visits at most h+1 nodes for a tree of height h.
+This resembles binary search on a sorted array, but the two subtrees are not necessarily equal in size. Search visits at most $h+1$ nodes for a tree of height $h$.
 
 ::: note Entire subtrees
 Comparing each parent only with its immediate children is insufficient. For example, if 4 is the left child of 8 and 9 is the right child of 4, the local comparisons are correct but 9 is in the wrong subtree of 8.
@@ -75,7 +75,7 @@ FUNCTION insert(p, x)
     RETURN p
 ~~~
 
-The result of each call is the root of that subtree after insertion. Assigning it back to the parent's child reference is essential: a missing child may now contain a node. Use root ← insert(root, x) for the entire tree.
+The result of each call is the root of that subtree after insertion. Assigning it back to the parent's child reference is essential: a missing child may now contain a node. Use root ← `insert(root, x)` for the entire tree.
 
 ::: example Insert 5
 In the pictured tree, 5 is smaller than 8, larger than 4 and smaller than 6. It becomes the left child of 6. All three comparisons constrain where the new node may go.
@@ -89,7 +89,7 @@ Find the node to remove. Its number of children determines what we must reconnec
 
 | Children | Replacement |
 | --- | --- |
-| None | NONE |
+| `None` | `NONE` |
 | One | Its only child |
 | Two | Copy the smallest key in its right subtree, then remove that original key from the right subtree |
 
@@ -138,7 +138,7 @@ FUNCTION erase(p, x)
     RETURN p
 ~~~
 
-Always assign root ← erase(root, x). For example, removing a root with one child makes that child the new root. In an owning C++ implementation, release the removed node before returning its replacement. The pseudocode describes the reference changes; Python automatically manages unreachable objects.
+Always assign root ← `erase(root, x)`. For example, removing a root with one child makes that child the new root. In an owning C++ implementation, release the removed node before returning its replacement. The pseudocode describes the reference changes; Python automatically manages unreachable objects.
 
 ## D. Efficiency
 

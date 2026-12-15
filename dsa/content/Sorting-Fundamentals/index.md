@@ -15,7 +15,7 @@ A table of student marks shows why stability matters too. If the names were alre
 
 For ascending integer order, each entry must be no greater than the entry after it. Equal values are allowed. For records, we may compare only one field, such as the date, rather than the entire record.
 
-A correct sort must preserve every occurrence. If [5,2,5] becomes [2,5], it is ordered but not a correct sort: one 5 disappeared.
+A correct sort must preserve every occurrence. If `[5,2,5]` becomes `[2,5]`, it is ordered but not a correct sort: one 5 disappeared.
 
 Stability matters when several records have equal keys. Suppose the records (Ada, 80), (Ben, 70), (Chen, 80) are already in name order. A stable sort by mark gives Ben, Ada, Chen. Ada and Chen stay in their original relative order. An unstable sort may exchange them. An in-place sort works on the original array with only constant extra element storage; we separately account for any recursion stack.
 
@@ -39,7 +39,7 @@ Stability matters when several records have equal keys. Suppose the records (Ada
 
 Imagine awarding places in a competition when the scores arrive in no particular order. Find the highest score, assign first place, then find the highest of the remaining scores. Selection sort applies that simple repeated choice to an array. Once a rank is assigned, it need not be reconsidered. The cost comes from the number of remaining scores we inspect at each stage, which decreases like an arithmetic sequence.
 
-Start with [5,2,4,1]. We want the smallest value in position zero. Scan the entire unsorted portion, remembering the index of the smallest value seen. Only after the scan ends do we swap that value into position zero. We never need to touch that position again.
+Start with `[5,2,4,1]`. We want the smallest value in position zero. Scan the entire unsorted portion, remembering the index of the smallest value seen. Only after the scan ends do we swap that value into position zero. We never need to touch that position again.
 
 ~~~array
 {"values":[5,2,4,1],"highlight":[3],"caption":"The scan has found 1, the smallest entry."}
@@ -60,7 +60,7 @@ FOR i FROM 0 TO n-2
     SWAP a[i], a[best]
 ~~~
 
-The first scan compares n-1 entries, the next n-2, and so on. The sum is n(n-1)/2, hence time is $\Theta(n^2)$ even if the input is already sorted. There are at most n-1 swaps and $O(1)$ auxiliary space. Swapping across equal records can change their order, so this version is not stable.
+The first scan compares $n-1$ entries, the next $n-2$, and so on. The sum is $\frac{n(n-1)}{2}$, hence time is $\Theta(n^2)$ even if the input is already sorted. There are at most $n-1$ swaps and $O(1)$ auxiliary space. Swapping across equal records can change their order, so this version is not stable.
 
 ## C. Bubble sort
 
@@ -97,7 +97,7 @@ Worst-case time is quadratic, as a reverse-ordered array needs many swaps. The e
 
 Think of building a sorted list of exam marks one at a time as papers are graded. You already have an ordered list. When another mark arrives, you do not need to order the old entries again; you only need to find where the new mark fits and make room. This is the useful invariant behind insertion sort. If each new mark is near its correct place, only a few entries move.
 
-Suppose the first three entries are already sorted: [2,4,5,1]. To extend that sorted prefix, remember the next value (1). Shift larger entries one position right until there is room for it. We save the value first because shifting overwrites its original position.
+Suppose the first three entries are already sorted: `[2,4,5,1]`. To extend that sorted prefix, remember the next value (1). Shift larger entries one position right until there is room for it. We save the value first because shifting overwrites its original position.
 
 ~~~array
 {"values":[2,4,5,1],"highlight":[3],"caption":"The next key is 1."}
@@ -117,7 +117,7 @@ FOR i FROM 1 TO n-1
     a[j] ← key
 ~~~
 
-The invariant is that the prefix before i is sorted and contains exactly its original entries. Shifting larger values and inserting the key extends that property. Strict comparison keeps equal records in their earlier order.
+The invariant is that the prefix before $i$ is sorted and contains exactly its original entries. Shifting larger values and inserting the key extends that property. Strict comparison keeps equal records in their earlier order.
 
 If the input is nearly sorted, only a few shifts are needed. In the worst case every new key moves to the front, giving the same triangular sum as selection sort. Time is $O(n^2)$, best case $\Theta(n)$, working space $O(1)$.
 
@@ -129,15 +129,15 @@ If the input is nearly sorted, only a few shifts are needed. In the worst case e
 | Bubble with early stop | $\Theta(n)$ | $\Theta(n^2)$ | Yes |
 | Insertion | $\Theta(n)$ | $\Theta(n^2)$ | Yes |
 
-For larger unsorted collections we usually need a different approach. C++ std::sort and Python sorted are preferable for ordinary software; the elementary algorithms teach the mechanics of ordering and moving entries. Try [VisuAlgo sorting](https://visualgo.net/en/sorting).
+For larger unsorted collections we usually need a different approach. C++ `std::sort` and Python `sorted` are preferable for ordinary software; the elementary algorithms teach the mechanics of ordering and moving entries. Try [VisuAlgo sorting](https://visualgo.net/en/sorting).
 
 ## F. Binary search boundaries
 
 The [Searching algorithms chapter](/DSA-Guide/Searching/) explains exact matches, both boundaries and binary search on the answer. Here we recall how sorted order supports insertion positions.
 
-A sorted array lets us ask a different question from exact search: where should a new value be inserted to keep the order? For [2,4,4,7], the first position with a value at least 4 is index 1. The first position with a value greater than 4 is index 3. Together these positions describe the half-open range of all 4s. The boundary can also be n when every entry is smaller.
+A sorted array lets us ask a different question from exact search: where should a new value be inserted to keep the order? For `[2,4,4,7]`, the first position with a value at least 4 is index 1. The first position with a value greater than 4 is index 3. Together these positions describe the half-open range of all 4s. The boundary can also be $n$ when every entry is smaller.
 
-Keep [lo,hi) as the range containing unchecked positions. If a[mid] is smaller than x, none of the positions through mid can be the first qualifying position. Move lo to mid+1. Otherwise mid qualifies, but there may be an earlier qualifying position. Move hi to mid. When lo equals hi, that index is the boundary.
+Keep $[lo,hi)$ as the range containing unchecked positions. If `a[mid]` is smaller than $x$, none of the positions through mid can be the first qualifying position. Move lo to mid+1. Otherwise mid qualifies, but there may be an earlier qualifying position. Move hi to mid. When lo equals hi, that index is the boundary.
 
 ~~~pseudocode
 FUNCTION lower_bound(a,x)
@@ -151,7 +151,7 @@ FUNCTION lower_bound(a,x)
     RETURN lo
 ~~~
 
-Changing the comparison to a[mid] ≤ x gives upper_bound, the first position strictly greater than x. Each iteration at least halves the unchecked range, so the time is O(log(n+1)) and the loop needs constant working storage. C++ provides std::lower_bound and std::upper_bound; Python provides bisect_left and bisect_right. The returned position may be the length of the array. Check it before reading an element.
+Changing the comparison to $a[\text{mid}]\le x$ gives `upper_bound`, the first position strictly greater than $x$. Each iteration at least halves the unchecked range, so the time is $O(\log(n+1))$ and the loop needs constant working storage. C++ provides `std::lower_bound` and `std::upper_bound`; Python provides `bisect_left` and `bisect_right`. The returned position may be the length of the array. Check it before reading an element.
 
 ## G. Implementations
 

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
@@ -1016,4 +1016,45 @@ test('six integrated chapter extensions execute in C++17 and Python',async()=>{
       }catch(error){throw new Error(route+': '+error.message,{cause:error});}
     }
   }finally{await rm(temp,{recursive:true,force:true});}
+});
+
+
+test('guide prose uses math and code delimiters for common notation', async () => {
+  const root = new URL('../dsa/content/', import.meta.url);
+  async function audit(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+      if (entry.isDirectory()) {
+        await audit(url);
+        continue;
+      }
+      if (!entry.name.endsWith('.md')) continue;
+      const source = await readFile(url, 'utf8');
+      // Fences include pseudocode, language code, TikZ and JSON. Captions
+      // inside JSON deliberately remain plain text; headings retain anchors.
+      const prose = source
+        .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+        .replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, '')
+        .replace(/^#{1,6}\s.*$/gm, '')
+        .replace(/^\$\$[ \t]*\n[\s\S]*?^\$\$[ \t]*$/gm, '')
+        .replace(/\x60+[^\x60\n]+\x60+/g, '')
+        .replace(/\$[^$\n]+\$/g, '')
+        .replace(/\[[^\]\n]+\]\([^)]+\)/g, '');
+      const label = url.pathname;
+      assert.doesNotMatch(prose, /(?:^|[^\w])(?:O|Θ|Ω)\([^\n)]+/m, label + ': wrap complexity bounds in math');
+      assert.doesNotMatch(prose, /\b(?:\d+|[A-Za-z])\^(?:[A-Za-z0-9]|\()/, label + ': wrap powers in math');
+      assert.doesNotMatch(prose, /\b(?:std::[A-Za-z_]\w*|u?int(?:8|16|32|64)_t)\b/, label + ': wrap identifiers in backticks');
+    }
+  }
+  await audit(root);
+  const bit = await readFile(new URL('Bit-Manipulation/index.md', root), 'utf8');
+  const paths = await readFile(new URL('Shortest-Paths/index.md', root), 'utf8');
+  assert.ok(bit.includes('$2^i$'));
+  assert.ok(bit.includes('$2^w-1$'));
+  assert.ok(bit.includes('\x60uint32_t\x60'));
+  assert.ok(paths.includes('$O(VE+V)$'));
+  const rendered = renderMarkdown('Bit $i$ has place value $2^i$. C++ uses \x60uint32_t\x60.\n\nTime is $O(VE+V)$.').html;
+  assert.match(rendered, /class="katex"/);
+  assert.match(rendered, /<code>uint32_t<\/code>/);
+  assert.doesNotMatch(rendered, /<p>[^<]*Time is O\(VE\+V\)/);
 });
