@@ -23,7 +23,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - name: Resolve the migration dependency tree
-        run: npm install --package-lock-only --ignore-scripts
+        run: |
+          # The CRA lockfile contains incompatible TypeScript peer dependencies.
+          # Regenerate only when the old CRA dependency tree is still present.
+          if node -e "process.exit(require('./package-lock.json').packages['node_modules/react-scripts'] ? 0 : 1)"; then
+            rm package-lock.json
+          fi
+          npm install --package-lock-only --ignore-scripts
       - run: npm ci
       - name: Apply repository formatting to migration files
         run: npm run format
