@@ -33,6 +33,8 @@ const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|
 // Markdown rendering and supported teaching blocks.
 function safeUrl(value) {
   const href = String(value || '').trim();
+  // Reject control characters and backslashes before validating link schemes.
+  // eslint-disable-next-line no-control-regex
   if (/[\u0000-\u001f\u007f\\]/.test(href) || href.startsWith('//')) return '';
   if (/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^(https?:|mailto:)/i.test(href)) return '';
   return href;

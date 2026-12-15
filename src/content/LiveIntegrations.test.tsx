@@ -53,15 +53,13 @@ test('CMS changes control Last.fm requests and the TMDB shelf', async () => {
 
     expect(await screen.findByRole('heading', { name: 'Most played in the past 30 days' })).toBeInTheDocument();
     expect(screen.getByText('Top 2')).toBeInTheDocument();
-    await waitFor(() => expect(document.querySelectorAll('.top-track-item')).toHaveLength(2));
+    const chart = screen.getByRole('region', { name: 'Most played in the past 30 days' });
+    await waitFor(() => expect(within(chart).getAllByRole('listitem')).toHaveLength(2));
 
     const shelf = screen.getByLabelText('TMDB DVD shelf');
-    await waitFor(() => {
-      const buttons = within(shelf).getAllByRole('button');
-      expect(buttons).toHaveLength(2);
-      expect(buttons[0]).toHaveTextContent('TMDB Second');
-      expect(buttons[1]).toHaveTextContent('First fallback');
-    });
+    await waitFor(() => expect(within(shelf).getAllByRole('button')).toHaveLength(2));
+    await waitFor(() => expect(within(shelf).getAllByRole('button')[0]).toHaveTextContent('TMDB Second'));
+    expect(within(shelf).getAllByRole('button')[1]).toHaveTextContent('First fallback');
 
     const chartRequest = fetchMock.mock.calls
       .map(([input]) => new URL(input))

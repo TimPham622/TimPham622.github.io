@@ -22,9 +22,13 @@ test('keeps navigation above page content and scrolls nav links to sections', ()
 
   render(<App />);
 
+  // This assertion checks the layout wrapper, which has no accessible role.
+  // eslint-disable-next-line testing-library/no-node-access
   const navigationShell = document.querySelector('.navigation-shell');
   expect(navigationShell).toBeInTheDocument();
 
+  // The navigation scroll target is defined by its fragment ID.
+  // eslint-disable-next-line testing-library/no-node-access
   const projectsSection = document.getElementById('projects');
   expect(projectsSection).toBeInTheDocument();
   jest.spyOn(projectsSection as HTMLElement, 'getBoundingClientRect').mockReturnValue({
@@ -71,9 +75,12 @@ test('opens a direct article route with homepage links and a persistent theme', 
     const topNavigation = screen.getAllByRole('navigation')[0];
     expect(within(topNavigation).getByRole('link', { name: 'About me' })).toHaveAttribute('href', '/#about-me');
     expect(within(topNavigation).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog/');
-    expect(document.querySelector('.blog-page')).toHaveClass('light-mode');
+    // The theme class is applied to a non-semantic layout wrapper.
+    // eslint-disable-next-line testing-library/no-node-access
+    const blogPage = document.querySelector('.blog-page');
+    expect(blogPage).toHaveClass('light-mode');
     fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
-    expect(document.querySelector('.blog-page')).toHaveClass('dark-mode');
+    expect(blogPage).toHaveClass('dark-mode');
     expect(window.localStorage.getItem('tim-website-theme')).toBe('dark');
   } finally {
     embedded.remove();

@@ -17,4 +17,4 @@ Use small purpose-specific modules with clear names. Keep changes that alter fun
 
 Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test -- --watch=false`, and `npm run build` before full publication. For DSA-only changes, run `npm run test:dsa` and `npm run build:dsa`. See the [root README](README.md) for prerequisites and deployment. Report any checks that could not run.
 
-The formatter and lint checks are opt-in during the initial cleanup; existing source may need a formatting pass before the repository-wide check is clean. Do not use blanket lint suppression to conceal problems.
+The formatter and lint checks are opt-in during the initial cleanup; existing source may need a formatting pass before the repository-wide check is clean. Do not use blanket lint suppression to conceal problems. Prefer accessible Testing Library queries and a single assertion per retry callback. Use narrowly scoped, documented exceptions only for intentional source-level or DOM-structure assertions (such as a scroll target ID or a theme wrapper). Keep URL sanitisation checks for control characters intact.

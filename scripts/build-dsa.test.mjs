@@ -42,10 +42,10 @@ test('structured and raw diagrams produce TikZ sources, not handwritten SVG', ()
   assert.doesNotMatch(diagram.source, /<svg/);
   assert.throws(() => heapTikz({ values: [4], highlight: [1] }), /Invalid heap diagram/);
   const raw = '\\begin{tikzpicture}\\node[dsa node] {A};\\end{tikzpicture}';
-  const result = renderMarkdown('~~~tikz Single node\n' + raw + '\n~~~');
-  assert.match(result.html, /alt="Single node"/);
-  assert.match(result.html, /assets\/diagrams\/[a-f0-9]+\.svg/);
-  assert.equal(result.diagrams.get(diagramId(raw)), raw);
+  const { html, diagrams } = renderMarkdown('~~~tikz Single node\n' + raw + '\n~~~');
+  assert.match(html, /alt="Single node"/);
+  assert.match(html, /assets\/diagrams\/[a-f0-9]+\.svg/);
+  assert.equal(diagrams.get(diagramId(raw)), raw);
   assert.throws(() => rawTikz(raw, ''), /alt text/);
   assert.throws(() => renderMarkdown('![diagram](tree.svg)'), /TikZ/);
   assert.throws(() => renderMarkdown('<svg></svg>'), /TikZ/);

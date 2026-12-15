@@ -32,8 +32,6 @@ type TmdbMovieResponse = {
     };
 };
 
-const tmdbImageBaseUrl = "https://image.tmdb.org/t/p/w500";
-
 const getYearFromDate = (releaseDate?: string, fallbackYear?: string) => {
     if (!releaseDate) {
         return fallbackYear ?? "TBA";
