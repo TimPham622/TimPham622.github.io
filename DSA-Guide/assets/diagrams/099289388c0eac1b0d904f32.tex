@@ -1,0 +1,27 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\node[dsa cell,dsa highlight,minimum width=2cm] (a) at (0,0){$V(i,c)$};
+\node[dsa cell,minimum width=2.7cm] (b) at (-2.1,-1.5){$V(i-1,c)$};
+\node[dsa cell,minimum width=3.3cm] (d) at (2.2,-1.5){$v_i+V(i-1,c-w_i)$};
+\draw[dsa arrow] (a)--node[above left,font=\small]{skip}(b);
+\draw[dsa arrow] (a)--node[above right,font=\small]{take if it fits}(d);
+\node[font=\small] at (0,-2.3){Choose the larger feasible value};
+\end{tikzpicture}
+\end{document}
