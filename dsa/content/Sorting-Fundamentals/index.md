@@ -1,7 +1,7 @@
 ---
 title: Sorting fundamentals
 group: Algorithms
-order: 13
+order: 14
 ---
 
 
@@ -110,6 +110,8 @@ If the input is nearly sorted, only a few shifts are needed. In the worst case e
 For larger unsorted collections we usually need a different approach. C++ std::sort and Python sorted are preferable for ordinary software; the elementary algorithms teach the mechanics of ordering and moving entries. Try [VisuAlgo sorting](https://visualgo.net/en/sorting).
 
 ## F. Binary search boundaries
+
+The [Searching algorithms chapter](/DSA-Guide/Searching/) explains exact matches, both boundaries and binary search on the answer. Here we recall how sorted order supports insertion positions.
 
 A sorted array lets us ask a different question from exact search: where should a new value be inserted to keep the order? For [2,4,4,7], the first position with a value at least 4 is index 1. The first position with a value greater than 4 is index 3. Together these positions describe the half-open range of all 4s. The boundary can also be n when every entry is smaller.
 

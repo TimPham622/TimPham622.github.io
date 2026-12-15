@@ -268,3 +268,5 @@ assert range_sum(p,2,2)==0
 The [next lesson](/DSA-Guide/Arrays/Two-Dimensional/) extends indexed access to rows and columns.
 
 The [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/) lesson develops ordering and search boundaries. Sorting first can make two-pointer algorithms easier to apply; include the sorting work in the total complexity.
+
+Continue to [Advanced array patterns](/DSA-Guide/Arrays/Advanced-Patterns/) after the two-dimensional arrays lesson for variable windows, read/write pointers, counting subarray sums and difference arrays.

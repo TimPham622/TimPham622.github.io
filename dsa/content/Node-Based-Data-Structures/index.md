@@ -81,6 +81,7 @@ To read the third node from the head, follow two next connections. We cannot jum
 | --- | --- |
 | [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Read, search, insert, remove, reverse and implement a list |
 | [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Connect both directions; build stacks and queues; compare operation costs |
+| [Fast and slow pointers](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) | Find midpoints, detect cycles and locate cycle entries |
 
 The chapter builds on [Stacks, queues and ADTs](/DSA-Guide/Stacks-and-Queues/). A stack or queue describes the order of operations; a linked list is one way to implement that behaviour. We will use the same interfaces with different storage.
 

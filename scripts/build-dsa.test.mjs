@@ -137,7 +137,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(overview, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Time-Complexity\/"/);
     assert.match(time, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
     assert.match(space, /rel="next" href="\/DSA-Guide\/Arrays\/"/);
-    const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional'];
+    const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional', 'Advanced-Patterns'];
     const arrayPages = await Promise.all(arrayRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Arrays', key, 'index.html'), 'utf8')));
     for (let i = 0; i < arrayPages.length; i++) {
       const next = i + 1 < arrayPages.length ? '/DSA-Guide/Arrays/' + arrayRoutes[i+1] + '/' : '/DSA-Guide/Stacks-and-Queues/';
@@ -151,6 +151,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(arrayPages[2], /Prefix sums/);
     assert.match(arrayPages[3], /Independent rows/);
     assert.match(arrayPages[3], /class="context-thumb"/);
+    for(const phrase of ['Variable-size sliding windows','Difference arrays','Two-dimensional prefix sums'])assert.ok(arrayPages[4].includes(phrase));
     for (const article of arrayPages.slice(1)) {
       assert.match(article, /data-code-default="open" open><summary class="code-label">Pseudocode/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
@@ -171,8 +172,8 @@ test('builds the actual guide including foundational analysis and all lesson dia
       }
     }
     const sq = await readFile(path.join(temp, 'DSA-Guide/Stacks-and-Queues/index.html'), 'utf8');
-    assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Two-Dimensional\/"/);
-    assert.match(sq, /rel="next" href="\/DSA-Guide\/Recursion\/"/);
+    assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Advanced-Patterns\/"/);
+    assert.match(sq, /rel="next" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Structures\/"/);
     const recRoutes=['','Understanding-Recursion','Call-Stack','Recursive-Algorithms'];
     const recPages=await Promise.all(recRoutes.map(key=>readFile(path.join(temp,'DSA-Guide/Recursion',key,'index.html'),'utf8')));
     for(let i=0;i<recPages.length;i++){
@@ -188,7 +189,14 @@ test('builds the actual guide including foundational analysis and all lesson dia
         assert.match(page,/data-code-default="closed"><summary class="code-label">Python/);
       }
     }
-    assert.match(recPages[0], /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/"/);
+    assert.match(recPages[0], /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Structures\/"/);
+    const mono=await readFile(path.join(temp,'DSA-Guide/Stacks-and-Queues/Monotonic-Structures/index.html'),'utf8');
+    assertSharedHeader(mono,'/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/');
+    assert.match(mono,/rel="next" href="\/DSA-Guide\/Recursion\/"/);
+    assert.match(mono,/rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/"/);
+    assert.match(mono,/Sliding-window maximum/);
+    assert.match(mono,/class="tikz-figure"/);
+    assert.doesNotMatch(mono,/data-dsa-visualiser=|assets\/visualisers\.js/);
     assert.match(recPages[1], /Base and recursive cases/);
     assert.match(recPages[2], /Unwinding/);
     assert.match(recPages[2], /https:\/\/pythontutor\.com\/visualize\.html/);
@@ -197,12 +205,12 @@ test('builds the actual guide including foundational analysis and all lesson dia
     for(const slug of ['number-of-steps-to-reduce-a-number-to-zero','sqrtx','fibonacci-number'])
       assert.ok(recPages[3].includes('https://leetcode.com/problems/'+slug+'/'));
     const nodeBase = '/DSA-Guide/Node-Based-Data-Structures/';
-    const nodeRoutes = ['', 'Singly-Linked-Lists/', 'Doubly-Linked-Lists/'];
+    const nodeRoutes = ['', 'Singly-Linked-Lists/', 'Doubly-Linked-Lists/', 'Fast-and-Slow-Pointers/'];
     const nodePages = await Promise.all(nodeRoutes.map(key=>readFile(path.join(temp,nodeBase,key,'index.html'),'utf8')));
     for (let i=0; i<nodePages.length; ++i) {
       assertSharedHeader(nodePages[i],nodeBase+nodeRoutes[i]);
       assert.match(nodePages[i], /class="tikz-figure"/);
-      const next = i<2 ? nodeBase+nodeRoutes[i+1] : '/DSA-Guide/Hash-Tables/';
+      const next = i+1<nodePages.length ? nodeBase+nodeRoutes[i+1] : '/DSA-Guide/Hash-Tables/';
       assert.ok(nodePages[i].includes('rel="next" href="'+next+'"'));
     }
     assert.match(nodePages[1], /data-dsa-visualiser="singly-linked"/);
@@ -237,7 +245,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const hashPages = await Promise.all(hashRoutes.map(key => readFile(path.join(temp, 'DSA-Guide/Hash-Tables', key, 'index.html'), 'utf8')));
     assert.match(hashPages[0], /rel="next" href="\/DSA-Guide\/Hash-Tables\/Understanding-Hash-Tables\/"/);
     assert.match(hashPages[4], /rel="next" href="\/DSA-Guide\/Trees\/"/);
-    const treeRoutes=['','Structure','Traversal','Binary-Search-Trees','AVL-Trees','Applications'];
+    const treeRoutes=['','Structure','Traversal','Binary-Search-Trees','AVL-Trees','Red-Black-Trees','Applications'];
     const treePages=await Promise.all(treeRoutes.map(key=>readFile(path.join(temp,'DSA-Guide/Trees',key,'index.html'),'utf8')));
     for(let i=0;i<treePages.length;i++){
       const page=treePages[i];
@@ -253,10 +261,13 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(treePages[3],/https:\/\/visualgo\.net\/en\/bst/);
     assert.match(treePages[4],/https:\/\/visualgo\.net\/en\/avl/);
     assert.match(treePages[4],/Four cases/);
-    assert.match(treePages[5],/class="context-thumb"/);
-    assert.equal((treePages[5].match(/<details class="worked-solution">/g)||[]).length,5);
+    assert.match(treePages[5],/left-leaning red-black tree/);
+    assert.match(treePages[5],/Deletion/);
+    assert.match(nodePages[3],/Finding the cycle entry/);
+    assert.match(treePages[6],/class="context-thumb"/);
+    assert.equal((treePages[6].match(/<details class="worked-solution">/g)||[]).length,5);
     for(const slug of ['binary-tree-inorder-traversal','maximum-depth-of-binary-tree','search-in-a-binary-search-tree','balanced-binary-tree','range-sum-of-bst'])
-      assert.ok(treePages[5].includes('https://leetcode.com/problems/'+slug+'/'));
+      assert.ok(treePages[6].includes('https://leetcode.com/problems/'+slug+'/'));
     for(const article of treePages.slice(2)){
       assert.match(article,/data-code-default="open" open><summary class="code-label">Pseudocode/);
       assert.match(article,/data-code-default="closed"><summary class="code-label">C\+\+/);
@@ -273,7 +284,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       [sq, 'gimp-editor.png', 'HeWhoE', 'Screenshot:', 'CC BY-SA 3.0'],
       [nodePages[2], 'firefox-dns-cache.png', 'VulcanSphere', 'Screenshot:', 'MPL 2.0'],
       [treePages[1], 'file-manager-tree.png', 'Che (Czech Wikipedia)', 'Screenshot:', 'GPL-2.0-or-later'],
-      [treePages[5], 'server-racks.jpg', 'CSIRO', 'Photo:', 'CC BY 3.0'],
+      [treePages[6], 'server-racks.jpg', 'CSIRO', 'Photo:', 'CC BY 3.0'],
     ]) {
       assert.ok(article.includes('src="/DSA-Guide/assets/photos/' + filename + '"'));
       assert.ok(article.includes(creator));
@@ -338,7 +349,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.match(await readFile(path.join(temp,'DSA-Guide/assets/diagrams',id+'.svg'),'utf8'), /<svg\b/);
     }
 
-    const expandedRoutes=["Tries","Tries/Applications","Sorting-Fundamentals","Efficient-Sorting","Non-Comparison-Sorting","Non-Comparison-Sorting/Applications","Representing-Connections","Graphs","Graphs/Applications","Greedy-Algorithms","Greedy-Algorithms/Applications","Shortest-Paths","Shortest-Paths/Applications","Disjoint-Set-Union","Minimum-Spanning-Trees","Minimum-Spanning-Trees/Applications","Dynamic-Programming","Dynamic-Programming/Applications","Backtracking-and-Search","Backtracking-and-Search/Applications","Probabilistic-Data-Structures","Computational-Complexity"];
+    const expandedRoutes=["Tries","Tries/Applications","Bit-Manipulation","Searching","Sorting-Fundamentals","Efficient-Sorting","Non-Comparison-Sorting","Non-Comparison-Sorting/Applications","Representing-Connections","Graphs","Graphs/Applications","Greedy-Algorithms","Greedy-Algorithms/Applications","Shortest-Paths","Shortest-Paths/Applications","Disjoint-Set-Union","Minimum-Spanning-Trees","Minimum-Spanning-Trees/Applications","Dynamic-Programming","Dynamic-Programming/Applications","Backtracking-and-Search","Backtracking-and-Search/Applications","Probabilistic-Data-Structures","Computational-Complexity"];
     for (let i=0;i<expandedRoutes.length;i++) {
       const route=expandedRoutes[i];
       const article=await readFile(path.join(temp,'DSA-Guide',route,'index.html'),'utf8');
@@ -929,5 +940,25 @@ test('bulk curriculum examples and all 24 worked problems run in C++17 and Pytho
       }
     }
     assert.equal(total,37);
+  }finally{await rm(temp,{recursive:true,force:true});}
+});
+
+test('six integrated chapter extensions execute in C++17 and Python',async()=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-integrated-'));
+  try{
+    const routes=['Arrays/Advanced-Patterns.md','Stacks-and-Queues/Monotonic-Structures.md','Node-Based-Data-Structures/Fast-and-Slow-Pointers.md','Trees/Red-Black-Trees.md','Bit-Manipulation/index.md','Searching/index.md'];
+    for(const route of routes){
+      const source=await readFile(new URL('../dsa/content/'+route,import.meta.url),'utf8');
+      const cpp=[...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+      const py=[...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+      assert.equal(cpp.length,1,route);assert.equal(py.length,1,route);
+      const cf=path.join(temp,'example.cpp'),bin=path.join(temp,'example'),pf=path.join(temp,'example.py');
+      await writeFile(cf,cpp[0]);await writeFile(pf,py[0]);
+      try{
+        execFileSync('g++',['-std=c++17','-O2','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+        execFileSync(bin,[],{timeout:30000});
+        execFileSync('python3',[pf],{timeout:30000});
+      }catch(error){throw new Error(route+': '+error.message,{cause:error});}
+    }
   }finally{await rm(temp,{recursive:true,force:true});}
 });

@@ -1,0 +1,188 @@
+---
+title: Monotonic stacks and queues
+order: 10
+description: Keep only useful candidates for next-greater and sliding-window queries.
+---
+
+
+A normal stack remembers values in arrival order. Sometimes we can remove values that will never be useful again, even before a query asks for them. A monotonic stack keeps its entries in increasing or decreasing order. A monotonic queue uses a deque to maintain a similar order while allowing old entries to leave from the front.
+
+## A. Finding the next greater element
+
+For every position in [2,1,4,3], find the first value to its right that is strictly larger. We could scan to the right of every position, but a decreasing array would force us to look at nearly every remaining value each time.
+
+Instead, scan once from left to right. Keep a stack of indices whose answers are not yet known. When a new value is greater than the value at the top index, it is the first greater value for that index. Remove the index and record its answer. Repeat until the stack is empty or the top value is at least as large as the new value.
+
+~~~array
+{"values":[2,1,4,3],"highlight":[2],"caption":"4 is the first greater value for both 1 and 2."}
+~~~
+
+| New value | Indices resolved | Stack values afterwards |
+| --- | --- | --- |
+| 2 | none | 2 |
+| 1 | none | 2,1 |
+| 4 | 1,0 | 4 |
+| 3 | none | 4,3 |
+
+The stack values are non-increasing from bottom to top. The stack stores indices, rather than just values, so we know which answer to fill. If we want strictly greater values, equal entries must remain unresolved.
+
+~~~pseudocode
+FUNCTION next_greater(a)
+    answer ← n entries of -1
+    s ← empty stack
+    FOR i FROM 0 TO n-1
+        WHILE s not empty AND a[s.top] < a[i]
+            j ← s.POP()
+            answer[j] ← i
+        s.PUSH(i)
+    RETURN answer
+~~~
+
+For our example the result is [2,2,-1,-1], expressed as indices. The first two positions both find index 2. The remaining two have no greater value to their right. If we need the distance instead, record i-j when resolving j. This is the Daily Temperatures pattern.
+
+## B. Why the nested loop is linear
+
+A single new entry can remove many indices. But no index can be removed twice: each is added exactly once. Over the entire scan there are n pushes and at most n pops. Counting them together gives O(n) total work even if one iteration takes O(n) time. This is amortised analysis, not a promise that every individual operation is constant time. The stack may store n indices, so auxiliary space is O(n).
+
+To find a previous smaller value, scan in the same direction but discard candidates at least as large as the current value; then the top is the closest earlier smaller entry. Push the current index after reading its answer. Whether equal values remain depends on whether the condition is strict.
+
+## C. Sliding-window maximum
+
+The [fixed-size window lesson](/DSA-Guide/Arrays/Patterns/#b-sliding-windows) maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.
+
+For a window of length 3, consider [4,2,5,1,3]. When 5 enters, both 4 and 2 become unnecessary candidates. As long as either older entry is still in the window, 5 is also there and is greater. When 5 eventually leaves, the older entries must already have left. We can safely forget them.
+
+Keep a deque of candidate indices in decreasing value order from front to back. Before adding an entry, remove expired indices from the front and remove smaller or equal values from the back. The maximum is always the front. Keeping the newer index on ties is safe because it expires later.
+
+~~~tikz A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front
+\begin{tikzpicture}
+\node[dsa cell,dsa highlight,minimum width=1.3cm] (a) at (0,0) {5};
+\node[dsa cell,minimum width=1.3cm] (b) at (1.3,0) {3};
+\node[dsa cell,minimum width=1.3cm] (c) at (2.6,0) {1};
+\node[dsa index,above=3mm of a] {front};
+\node[dsa index,above=3mm of c] {back};
+\draw[dsa arrow] (a.south) -- ++(0,-.7) node[below,font=\small]{Maximum};
+\end{tikzpicture}
+~~~
+
+| New index | Active window (once full) | Candidate values | Maximum |
+| --- | --- | --- | --- |
+| 0 | not full | 4 | — |
+| 1 | not full | 4,2 | — |
+| 2 | 4,2,5 | 5 | 5 |
+| 3 | 2,5,1 | 5,1 | 5 |
+| 4 | 5,1,3 | 5,3 | 5 |
+
+~~~pseudocode
+FUNCTION window_max(a,k)
+    q ← empty deque
+    out ← []
+    FOR i FROM 0 TO n-1
+        WHILE q not empty AND q.front ≤ i-k
+            q.POP_FRONT()
+        WHILE q not empty AND a[q.back] ≤ a[i]
+            q.POP_BACK()
+        q.PUSH_BACK(i)
+        IF i ≥ k-1
+            APPEND a[q.front] TO out
+    RETURN out
+~~~
+
+Every index is inserted once and removed at most once, from either end. Time is O(n) and working space is O(k), excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain O(n) entries and take O(n log n) time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
+
+## D. Implementations
+
+The functions return indices for the next greater element, and values for window maxima. Invalid window lengths return an empty result.
+
+### C++17
+~~~cpp
+#include <cassert>
+#include <deque>
+#include <vector>
+using namespace std;
+vector<int> next_greater(const vector<int>& a){
+    vector<int> s,ans(a.size(),-1);
+    for(int i=0;i<int(a.size());++i){
+        while(!s.empty() && a[s.back()]<a[i]){ans[s.back()]=i;s.pop_back();}
+        s.push_back(i);
+    }
+    return ans;
+}
+vector<int> previous_smaller(const vector<int>& a){
+    vector<int>s,ans(a.size(),-1);
+    for(int i=0;i<int(a.size());++i){
+        while(!s.empty() && a[s.back()]>=a[i])s.pop_back();
+        if(!s.empty())ans[i]=s.back();
+        s.push_back(i);
+    }
+    return ans;
+}
+vector<int> window_max(const vector<int>& a,int k){
+    if(k<=0 || k>int(a.size()))return {};
+    deque<int>q;vector<int>out;
+    for(int i=0;i<int(a.size());++i){
+        while(!q.empty() && q.front()<=i-k)q.pop_front();
+        while(!q.empty() && a[q.back()]<=a[i])q.pop_back();
+        q.push_back(i);
+        if(i>=k-1)out.push_back(a[q.front()]);
+    }
+    return out;
+}
+int main(){
+    assert((next_greater({2,1,4,3})==vector<int>{2,2,-1,-1}));
+    assert((next_greater({2,2,3})==vector<int>{2,2,-1}));
+    assert((previous_smaller({2,2,1,3})==vector<int>{-1,-1,-1,2}));
+    assert((window_max({4,2,5,1,3},3)==vector<int>{5,5,5}));
+    assert((window_max({4,4,1,2},2)==vector<int>{4,4,2}));
+    assert(window_max({},1).empty());
+}
+~~~
+
+### Python
+~~~python
+from collections import deque
+def next_greater(a):
+    s=[]
+    ans=[-1]*len(a)
+    for i,x in enumerate(a):
+        while s and a[s[-1]]<x:
+            ans[s.pop()]=i
+        s.append(i)
+    return ans
+
+def previous_smaller(a):
+    s=[]
+    ans=[-1]*len(a)
+    for i,x in enumerate(a):
+        while s and a[s[-1]]>=x:
+            s.pop()
+        if s:
+            ans[i]=s[-1]
+        s.append(i)
+    return ans
+
+def window_max(a,k):
+    if not 1<=k<=len(a):
+        return []
+    q=deque()
+    out=[]
+    for i,x in enumerate(a):
+        while q and q[0]<=i-k:
+            q.popleft()
+        while q and a[q[-1]]<=x:
+            q.pop()
+        q.append(i)
+        if i>=k-1:
+            out.append(a[q[0]])
+    return out
+
+assert next_greater([2,1,4,3])==[2,2,-1,-1]
+assert next_greater([2,2,3])==[2,2,-1]
+assert previous_smaller([2,2,1,3])==[-1,-1,-1,2]
+assert window_max([4,2,5,1,3],3)==[5,5,5]
+assert window_max([4,4,1,2],2)==[4,4,2]
+assert window_max([],1)==[]
+~~~
+
+Next, [Recursion](/DSA-Guide/Recursion/) explains another use of stacks.
+

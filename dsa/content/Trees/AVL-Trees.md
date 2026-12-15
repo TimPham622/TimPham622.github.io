@@ -433,3 +433,5 @@ assert t.keys()==[]
 ~~~
 
 The checks compare the tree with a standard set after every update and independently recompute heights. Testing the final sorted order alone would not catch a tree that stores all the right keys but has stopped balancing.
+
+[Red-black trees](/DSA-Guide/Trees/Red-Black-Trees/) maintain logarithmic search paths using colours instead of subtree heights. The next lesson compares the two approaches.

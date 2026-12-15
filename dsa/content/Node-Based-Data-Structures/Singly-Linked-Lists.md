@@ -378,3 +378,5 @@ assert a.get(0)==2
 ~~~
 
 In the [next lesson](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), we add a previous connection to each node and use linked storage to implement stacks and queues.
+
+The [Fast and slow pointers lesson](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) examines the middle of a list and what happens when a next connection leads back to an earlier node.

@@ -1,0 +1,332 @@
+---
+title: Advanced array patterns
+order: 40
+description: Extend two pointers, variable windows and prefix sums to practical problems.
+---
+
+
+The [Array patterns lesson](/DSA-Guide/Arrays/Patterns/) introduced two pointers, fixed-length windows and running totals. Here we develop the same ideas further. The central question is what information can be kept from the part we have already processed, so we do not have to start over at every position.
+
+## A. Two pointers moving in the same direction
+
+The earlier pair-sum example moved two indices towards each other. Two pointers do not have to move in opposite directions. Suppose we have a sorted array [1,1,2,2,4] and want to remove repeated values without creating another array.
+
+Let read identify the next entry to inspect, and let write identify the next free position in the result. The prefix before write is the answer built so far. When read encounters a new value, copy it into position write and move write forward. Otherwise just advance read.
+
+~~~array
+{"values":[1,1,2,2,4],"highlight":[1],"caption":"The second 1 is a duplicate. Read moves; write stays."}
+~~~
+
+~~~array
+{"values":[1,2,2,2,4],"highlight":[1,2],"caption":"The first 2 is copied to index 1. The completed prefix is [1,2]."}
+~~~
+
+| Value read | Action | Completed prefix |
+| --- | --- | --- |
+| 1 | Keep | 1 |
+| 1 | Skip | 1 |
+| 2 | Keep | 1,2 |
+| 2 | Skip | 1,2 |
+| 4 | Keep | 1,2,4 |
+
+~~~pseudocode
+FUNCTION unique_prefix(a)
+    write ← 0
+    FOR read FROM 0 TO LENGTH(a)-1
+        IF write = 0 OR a[read] ≠ a[write-1]
+            a[write] ← a[read]
+            write ← write+1
+    RETURN write
+~~~
+
+The returned length tells us how much of the array is meaningful; the remaining entries are not part of the answer. We never overwrite a value that has not been read, because write is at most read. Time is linear and extra space is constant. The same read/write idea can filter out unwanted values or move zeroes to the end while preserving other values.
+
+## B. Variable-size sliding windows
+
+A fixed window has a length chosen before the scan. What if the problem asks for the longest consecutive range satisfying a rule? The right index can extend the window, and the left index can remove entries until the rule is satisfied again.
+
+Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add a, b and c. The fourth character repeats a. Remove characters from the left until that a is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
+
+| Added character | Window before repair | Window after repair |
+| --- | --- | --- |
+| a | a | a |
+| b | ab | ab |
+| c | abc | abc |
+| a | abca | bca |
+
+~~~pseudocode
+FUNCTION longest_unique(s)
+    left ← 0; best ← 0
+    counts ← empty map with default zero
+    FOR right FROM 0 TO LENGTH(s)-1
+        counts[s[right]] ← counts[s[right]]+1
+        WHILE counts[s[right]] > 1
+            counts[s[left]] ← counts[s[left]]-1
+            left ← left+1
+        best ← MAX(best,right-left+1)
+    RETURN best
+~~~
+
+Before adding a character the window contains no duplicate. Only the new character can make it invalid. Removing from the left eventually makes it valid again, and the remaining window is the longest valid window ending at right. Every character enters once and leaves at most once. The nested loop therefore does at most n removals in total, giving expected O(n) time with a hash map, or worst-case O(n) for a fixed byte alphabet and an array of counts.
+
+## C. When shrinking a window works
+
+Consider finding the shortest nonempty consecutive range with sum at least target, when every entry is positive and target is positive. Extend right until the sum is large enough. Then repeatedly remove the leftmost entry while the sum is still large enough, recording the lengths before each removal.
+
+~~~array
+{"values":[2,3,1,2,4,3],"highlight":[4,5],"caption":"For target 7, the shortest qualifying window is [4,3]."}
+~~~
+
+~~~pseudocode
+left ← 0; sum ← 0; best ← INFINITY
+FOR right FROM 0 TO n-1
+    sum ← sum+a[right]
+    WHILE sum ≥ target
+        best ← MIN(best,right-left+1)
+        sum ← sum-a[left]
+        left ← left+1
+RETURN best or zero if no window qualifies
+~~~
+
+Removing a positive value can only decrease the sum. Once the sum is too small, removing more values cannot fix it. This is why we can move right again. Each index only moves forward, so time is O(n).
+
+Negative numbers break that reasoning. For target 4 and array [-2,5], the total is 3, but the one-entry range [5] qualifies. A routine that only shrinks when its total reaches the target would miss it. Do not apply a sliding window just because a problem mentions consecutive entries. Check whether the condition behaves predictably when the window grows or shrinks.
+
+## D. Prefix sums and unknown endpoints
+
+The earlier prefix sum formula is P[r]-P[l]. Suppose we want to count every nonempty subarray whose sum is k, including arrays containing negative values. We do not know l in advance.
+
+Rearrange the formula:
+
+$$
+P[r]-P[l]=k
+$$
+
+$$
+P[l]=P[r]-k.
+$$
+
+At each new right endpoint, ask how many earlier prefix sums equal the current prefix sum minus k. A map from prefix sum to occurrence count answers that question. Start with one occurrence of zero to represent the empty prefix before index zero.
+
+For [1,-1,1] and k=1:
+
+| Right endpoint r | P[r] | Needed earlier prefix | New matches |
+| --- | ---: | ---: | ---: |
+| 1 | 1 | 0 | 1 |
+| 2 | 0 | -1 | 0 |
+| 3 | 1 | 0 | 2 |
+
+There are three matching ranges. Insert the current prefix into the map only after counting earlier matches; otherwise k=0 would also count the empty range at the current endpoint.
+
+~~~pseudocode
+freq ← map containing (0,1)
+prefix ← 0; answer ← 0
+FOR EACH x IN a
+    prefix ← prefix+x
+    answer ← answer+freq.get(prefix-k,0)
+    freq[prefix] ← freq.get(prefix,0)+1
+RETURN answer
+~~~
+
+Time and extra storage are expected O(n) and O(n), respectively. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) explains the map used here. It is fine to read this example again after learning hash tables.
+
+## E. Difference arrays
+
+Suppose we want to increase every value between indices l and r-1 by v, and we have many such updates before reading the final array. Changing every affected entry could be expensive.
+
+Instead record two changes in an initially zero array D of length n+1. Add v at l, subtract v at r. When we take running totals of D, the extra value begins at l and stops at r.
+
+~~~array
+{"values":[0,3,0,0,-3,0],"highlight":[1,4],"caption":"Add 3 to the half-open range [1,4)."}
+~~~
+
+~~~array
+{"values":[0,3,3,3,0],"highlight":[1,2,3],"caption":"A prefix sum reconstructs the increases."}
+~~~
+
+~~~pseudocode
+D ← n+1 zeros
+FOR EACH update (l,r,v)
+    D[l] ← D[l]+v
+    D[r] ← D[r]-v
+running ← 0
+FOR i FROM 0 TO n-1
+    running ← running+D[i]
+    a[i] ← a[i]+running
+~~~
+
+The two markers cost constant work per update. With q updates, the complete operation needs O(n+q) time and O(n) auxiliary space. This works when we can process all updates before answering the final values. If sums must be queried between updates, a more specialised structure such as a Fenwick tree may be appropriate.
+
+## F. Two-dimensional prefix sums
+
+An image is a grid of pixel values. To compute the sum of a rectangle repeatedly, we can extend the running-total idea to rows and columns. Let P[r][c] be the sum of the first r rows and first c columns. Allocate an extra row and column of zeros, so the formula also works at the boundary.
+
+~~~pseudocode
+FOR r FROM 0 TO R-1
+    FOR c FROM 0 TO C-1
+        P[r+1][c+1] ← a[r][c]+P[r][c+1]+P[r+1][c]-P[r][c]
+FUNCTION rectangle(r1,c1,r2,c2)
+    RETURN P[r2][c2]-P[r1][c2]-P[r2][c1]+P[r1][c1]
+~~~
+
+Adding the totals above and to the left counts the upper-left overlap twice, so subtract it once. For a query, begin with the large prefix ending at (r2,c2), remove the rows above and columns to the left, then add back the corner removed twice. Both endpoints use the same half-open convention as one-dimensional prefix sums.
+
+~~~tikz A rectangle query is the large prefix minus its top and left strips plus their overlap
+\begin{tikzpicture}
+\foreach \r in {0,...,3}{\foreach \c in {0,...,4}{
+\node[dsa cell,minimum width=.65cm,minimum height=.65cm] at (.65*\c,-.65*\r) {};}}
+\foreach \r in {1,2}{\foreach \c in {1,2,3}{
+\node[dsa cell,dsa highlight,minimum width=.65cm,minimum height=.65cm] at (.65*\c,-.65*\r) {};}}
+\node[dsa index] at (1.3,.7) {Columns};
+\node[dsa index] at (-.75,-.98) {Rows};
+\draw[dsa edge,very thick] (-.325,.325) rectangle (2.275,-1.625);
+\end{tikzpicture}
+~~~
+
+Building P needs O(RC) time and storage; each rectangle sum needs constant time. This is the integral-image idea mentioned in the first patterns lesson. [OpenCV's integral image documentation](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) describes this operation.
+
+## G. Implementations
+
+The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The C++ string example counts bytes; Python counts Unicode code points.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <string>
+#include <unordered_map>
+#include <tuple>
+#include <vector>
+using namespace std;
+using ll=long long;
+int unique_prefix(vector<int>& a){
+    int w=0;
+    for(int x:a)if(w==0 || x!=a[w-1])a[w++]=x;
+    return w;
+}
+int longest_unique(const string& s){
+    array<int,256> count{};int l=0,best=0;
+    for(int r=0;r<int(s.size());++r){
+        unsigned char c=s[r];++count[c];
+        while(count[c]>1)--count[(unsigned char)s[l++]];
+        best=max(best,r-l+1);
+    }
+    return best;
+}
+int min_window(const vector<int>& a,ll target){
+    int n=a.size(),l=0,best=n+1;ll sum=0;
+    for(int r=0;r<n;++r){
+        sum+=a[r];
+        while(sum>=target){best=min(best,r-l+1);sum-=a[l++];}
+    }
+    return best==n+1?0:best;
+}
+ll count_sum(const vector<int>& a,ll k){
+    unordered_map<ll,ll> f{{0,1}};ll p=0,ans=0;
+    for(int x:a){p+=x;ans+=f[p-k];++f[p];}
+    return ans;
+}
+vector<ll> updates(vector<ll> a,const vector<tuple<int,int,ll>>& changes){
+    vector<ll>d(a.size()+1);ll run=0;
+    for(auto [l,r,v]:changes){d[l]+=v;d[r]-=v;}
+    for(size_t i=0;i<a.size();++i){run+=d[i];a[i]+=run;}
+    return a;
+}
+vector<vector<ll>> prefix2(const vector<vector<int>>& a){
+    int R=a.size(),C=R?a[0].size():0;
+    vector<vector<ll>> p(R+1,vector<ll>(C+1));
+    for(int r=0;r<R;++r)for(int c=0;c<C;++c)
+        p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c];
+    return p;
+}
+ll rectangle(const vector<vector<ll>>& p,int r,int c,int R,int C){
+    return p[R][C]-p[r][C]-p[R][c]+p[r][c];
+}
+int main(){
+    vector<int>a{1,1,2,2,4};int n=unique_prefix(a);assert(n==3 && a[2]==4);
+    assert(longest_unique("abca")==3 && longest_unique("")==0);
+    assert(min_window({2,3,1,2,4,3},7)==2 && min_window({1},2)==0);
+    assert(count_sum({1,-1,1},1)==3 && count_sum({0,0},0)==3);
+    assert((updates({0,0,0,0,0},{{1,4,3}})==vector<ll>{0,3,3,3,0}));
+    auto p=prefix2({{1,2,3},{4,5,6}});
+    assert(rectangle(p,0,1,2,3)==16 && rectangle(p,1,1,1,3)==0);
+}
+~~~
+
+### Python
+~~~python
+from collections import defaultdict
+def unique_prefix(a):
+    w=0
+    for x in a:
+        if w==0 or x!=a[w-1]:
+            a[w]=x
+            w+=1
+    return w
+
+def longest_unique(s):
+    count=defaultdict(int)
+    l=best=0
+    for r,c in enumerate(s):
+        count[c]+=1
+        while count[c]>1:
+            count[s[l]]-=1
+            l+=1
+        best=max(best,r-l+1)
+    return best
+
+def min_window(a,target):
+    l=total=0
+    best=len(a)+1
+    for r,x in enumerate(a):
+        total+=x
+        while total>=target:
+            best=min(best,r-l+1)
+            total-=a[l]
+            l+=1
+    return 0 if best>len(a) else best
+
+def count_sum(a,k):
+    f={0:1}
+    p=ans=0
+    for x in a:
+        p+=x
+        ans+=f.get(p-k,0)
+        f[p]=f.get(p,0)+1
+    return ans
+
+def updates(a,changes):
+    d=[0]*(len(a)+1)
+    for l,r,v in changes:
+        d[l]+=v
+        d[r]-=v
+    run=0
+    out=[]
+    for i,x in enumerate(a):
+        run+=d[i]
+        out.append(x+run)
+    return out
+
+def prefix2(a):
+    R,C=len(a),len(a[0]) if a else 0
+    p=[[0]*(C+1) for _ in range(R+1)]
+    for r in range(R):
+        for c in range(C):
+            p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c]
+    return p
+
+def rectangle(p,r,c,R,C):
+    return p[R][C]-p[r][C]-p[R][c]+p[r][c]
+
+a=[1,1,2,2,4]
+assert unique_prefix(a)==3 and a[:3]==[1,2,4]
+assert longest_unique("abca")==3 and longest_unique("")==0
+assert min_window([2,3,1,2,4,3],7)==2 and min_window([1],2)==0
+assert count_sum([1,-1,1],1)==3 and count_sum([0,0],0)==3
+assert updates([0]*5,[(1,4,3)])==[0,3,3,3,0]
+p=prefix2([[1,2,3],[4,5,6]])
+assert rectangle(p,0,1,2,3)==16 and rectangle(p,1,1,1,3)==0
+~~~
+
+

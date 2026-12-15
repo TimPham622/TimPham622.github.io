@@ -1,0 +1,323 @@
+---
+title: Searching algorithms
+group: Algorithms
+order: 13
+description: Find values, boundaries and optimal feasible answers using binary search.
+---
+
+
+A search problem asks us to locate information. Sometimes the information is a particular entry in an array. Other times we are searching for a number that meets a condition, even though nobody has stored the possible numbers in an array.
+
+## A. Linear search
+
+Suppose [8,2,5,3] is an unsorted sequence and we need to find 5. Without information about the order, the first entry does not tell us where 5 might be. Check each entry until we find a match or reach the end. This is linear search.
+
+~~~pseudocode
+FUNCTION linear_search(a,x)
+    FOR i FROM 0 TO LENGTH(a)-1
+        IF a[i] = x
+            RETURN i
+    RETURN -1
+~~~
+
+A search may finish immediately, but an absent target requires n comparisons. Worst-case time is O(n) and working storage O(1). If we repeatedly search the same data by key, a hash table may be a better choice. If we also need ordered information, sorting can help.
+
+## B. Binary search
+
+Now suppose the array is sorted. Compare the target with the middle entry. If the middle value is too small, every entry before it must also be too small. There is no reason to check them individually.
+
+~~~array
+{"values":[1,3,5,7,9,12,15],"highlight":[3],"caption":"Search for 12. The middle value 7 is too small."}
+~~~
+
+~~~array
+{"values":[1,3,5,7,9,12,15],"highlight":[5],"caption":"Only indices 4 through 6 remain. The middle entry is 12."}
+~~~
+
+We use a half-open interval [lo,hi), so hi is one past the last candidate. This matches the array and recursion chapters. When lo equals hi, there are no candidates left.
+
+~~~pseudocode
+FUNCTION exact(a,x)
+    lo ← 0; hi ← LENGTH(a)
+    WHILE lo < hi
+        mid ← lo+FLOOR((hi-lo)/2)
+        IF a[mid] = x
+            RETURN mid
+        IF a[mid] < x
+            lo ← mid+1
+        ELSE
+            hi ← mid
+    RETURN -1
+~~~
+
+Each unsuccessful comparison removes at least half of the candidate positions, rounding down the number that remain. After k such steps at most n/2^k positions remain. To reduce a positive n to at most one, require 2^k ≥ n, so k ≥ log₂ n. One final comparison is enough. Time is O(log(n+1)) for positive n, with constant work for an empty array. The loop uses constant extra memory. The recursive version in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/) uses a logarithmic call stack.
+
+## C. Searching for a boundary
+
+If there are several copies of x, finding any copy may not answer the question. For [1,4,4,4,7], the first index whose value is at least 4 is 1; the first index whose value is greater than 4 is 4. The copies occupy the half-open range [1,4).
+
+The first index satisfying a rule is a useful general problem. For a sorted array, the condition a[i] ≥ x is false for a prefix and true for the rest. Such a condition is called a monotonic predicate. Here a predicate means a yes/no test; monotonic means its truth value changes direction at most once.
+
+~~~array
+{"values":[1,4,4,4,7],"highlight":[1,4],"caption":"Lower boundary 1 and upper boundary 4 enclose the three copies of 4."}
+~~~
+
+~~~pseudocode
+FUNCTION lower_bound(a,x)
+    lo ← 0; hi ← LENGTH(a)
+    WHILE lo < hi
+        mid ← lo+FLOOR((hi-lo)/2)
+        IF a[mid] < x
+            lo ← mid+1
+        ELSE
+            hi ← mid
+    RETURN lo
+~~~
+
+When mid qualifies, do not discard it: it could be the first qualifying index. Set hi to mid, keeping mid as a possible boundary even though no further array access at hi is needed. At the end lo is the first qualifying index, or n if none qualifies.
+
+For upper_bound, replace the comparison a[mid] < x with a[mid] ≤ x. Subtract lower_bound from upper_bound to count occurrences. Check that lower_bound is within the array and actually equals x before treating it as an exact match.
+
+C++ offers std::lower_bound and std::upper_bound for ordered ranges; Python offers bisect_left and bisect_right. Searching a vector or list takes logarithmic time; inserting in the middle still takes linear time because entries must move.
+
+## D. Searching a rotated sorted array
+
+Suppose a sorted array of distinct values has been rotated, giving [6,8,9,1,2,4]. We cannot simply discard one half by comparing the target with the middle. However, at least one of the two halves is still sorted.
+
+If a[lo] ≤ a[mid], the left half is sorted. Check whether x lies between a[lo] and a[mid] (excluding mid, which we already tested). If so, search that half. Otherwise search the right half. If the left half is not sorted, the right half must be sorted; use its endpoints instead.
+
+~~~pseudocode
+FUNCTION rotated(a,x)
+    lo ← 0; hi ← LENGTH(a)-1
+    WHILE lo ≤ hi
+        mid ← lo+FLOOR((hi-lo)/2)
+        IF a[mid] = x
+            RETURN mid
+        IF a[lo] ≤ a[mid]
+            IF a[lo] ≤ x AND x < a[mid]
+                hi ← mid-1
+            ELSE
+                lo ← mid+1
+        ELSE
+            IF a[mid] < x AND x ≤ a[hi]
+                lo ← mid+1
+            ELSE
+                hi ← mid-1
+    RETURN -1
+~~~
+
+Here we use inclusive endpoints because the test reads a[hi]. The interval becomes empty when lo > hi. Distinct keys let us identify the sorted half from the endpoints. With duplicates such as [1,1,1,3,1], equal endpoints can hide the rotation; a version that shrinks ambiguous endpoints may take linear time.
+
+## E. Binary search on the answer
+
+Binary search is not limited to an array. Suppose a delivery service has packages of weights [3,2,2,4] in a fixed order. A vehicle can make two trips, and we want the smallest capacity that works. A trip must take a consecutive group of packages; packages cannot be split.
+
+We do not know the answer, but we can check a proposed capacity. At capacity 5, the trips need groups [3,2], [2] and [4], so two trips are insufficient. At capacity 6, the groups can be [3,2] and [2,4], so it works. Any capacity greater than 6 also works: we could use the very same groups.
+
+| Capacity | Feasible in two trips? |
+| --- | --- |
+| 4 | No |
+| 5 | No |
+| 6 | Yes |
+| 7 | Yes |
+| 8 | Yes |
+
+The yes/no test changes from false to true. Find the first true answer using binary search. A lower bound is the heaviest package, because even one package must fit. An upper bound is the total weight, because it allows all packages in one trip. For each candidate, greedily fill a trip until the next package would exceed the capacity. Starting the next trip earlier cannot reduce the number of trips needed, so this check finds the minimum number of trips for that capacity.
+
+~~~pseudocode
+FUNCTION feasible(a,days,cap)
+    trips ← 1; load ← 0
+    FOR x IN a
+        IF load+x > cap
+            trips ← trips+1; load ← 0
+        load ← load+x
+    RETURN trips ≤ days
+
+lo ← MAX(a); hi ← SUM(a)
+WHILE lo < hi
+    mid ← lo+FLOOR((hi-lo)/2)
+    IF feasible(a,days,mid)
+        hi ← mid
+    ELSE
+        lo ← mid+1
+RETURN lo
+~~~
+
+The feasibility test costs O(n), and the candidate interval contains at most S integers where S is the total weight. Time is O(n log(S+1)) and auxiliary space O(1), assuming positive integer weights and at least one trip. The search finds an answer without enumerating every capacity.
+
+## F. Maximum feasible answer
+
+Sometimes feasibility runs the other way. For example, we have baskets at positions [1,2,4,8,9] and want to place three balls so that the smallest distance between any two is as large as possible. If distance 3 is possible, every smaller distance is also possible. Test a distance by placing the first ball at the earliest basket, then greedily placing each later ball at the earliest basket at least that far away.
+
+The earliest valid placement leaves as much space as possible for later placements. The predicate is true for small distances and false for larger ones. We want the last true value. When only two possible answers remain, use the upper middle (round up) so a successful test advances lo rather than getting stuck.
+
+~~~pseudocode
+lo ← 0; hi ← last_position-first_position
+WHILE lo < hi
+    mid ← lo+CEILING((hi-lo)/2)
+    IF can_place_at_least_m_balls(mid)
+        lo ← mid
+    ELSE
+        hi ← mid-1
+RETURN lo
+~~~
+
+For the example, placing at 1,4,8 gives minimum distance 3. Distance 4 cannot fit three balls, so 3 is optimal. Sorting the positions, if needed, costs O(n log n); each feasibility test is linear and the number of tests is logarithmic in the position span.
+
+::: rule Choosing boundaries
+Write down the meaning of lo and hi, whether endpoints are included, what the predicate returns, and which end moves after a true result. Use a midpoint that guarantees progress. A predicate that changes from false to true and then back to false cannot be searched using these templates.
+:::
+
+Try [VisuAlgo binary search trees](https://visualgo.net/en/bst) for a related ordering-based search; [Python's bisect documentation](https://docs.python.org/3/library/bisect.html) describes practical array boundary queries.
+
+## G. Implementations
+
+All examples assume valid input and use integer bounds. The capacity function expects a nonempty array of positive weights. Placement expects distinct positions and a ball count between 2 and the number of positions.
+
+### C++17
+~~~cpp
+#include <algorithm>
+#include <cassert>
+#include <numeric>
+#include <vector>
+using namespace std;
+using ll=long long;
+int linear(const vector<int>& a,int x){
+    for(int i=0;i<int(a.size());++i)if(a[i]==x)return i;
+    return -1;
+}
+int boundary(const vector<int>& a,int x,bool upper=false){
+    int l=0,r=a.size();
+    while(l<r){
+        int m=l+(r-l)/2;
+        if(a[m]<x || (upper && a[m]==x))l=m+1;else r=m;
+    }
+    return l;
+}
+int exact(const vector<int>& a,int x){
+    int i=boundary(a,x);
+    return i<int(a.size()) && a[i]==x?i:-1;
+}
+int rotated(const vector<int>& a,int x){
+    int l=0,r=int(a.size())-1;
+    while(l<=r){
+        int m=l+(r-l)/2;
+        if(a[m]==x)return m;
+        if(a[l]<=a[m]){
+            if(a[l]<=x && x<a[m])r=m-1;else l=m+1;
+        }else{
+            if(a[m]<x && x<=a[r])l=m+1;else r=m-1;
+        }
+    }
+    return -1;
+}
+ll capacity(const vector<int>& a,int days){
+    ll l=*max_element(a.begin(),a.end()),r=accumulate(a.begin(),a.end(),0LL);
+    auto feasible=[&](ll cap){
+        ll load=0;int trips=1;
+        for(int x:a){if(load+x>cap){++trips;load=0;}load+=x;}
+        return trips<=days;
+    };
+    while(l<r){ll m=l+(r-l)/2;if(feasible(m))r=m;else l=m+1;}
+    return l;
+}
+ll max_distance(vector<int> a,int balls){
+    sort(a.begin(),a.end());
+    ll l=0,r=ll(a.back())-a.front();
+    auto feasible=[&](ll d){
+        int count=1;ll last=a.front();
+        for(int i=1;i<int(a.size());++i)if(a[i]-last>=d){last=a[i];++count;}
+        return count>=balls;
+    };
+    while(l<r){ll m=l+(r-l+1)/2;if(feasible(m))l=m;else r=m-1;}
+    return l;
+}
+int main(){
+    vector<int>a{1,4,4,4,7};
+    assert(linear(a,4)==1 && exact(a,4)==1 && exact(a,8)==-1);
+    assert(boundary(a,4)==1 && boundary(a,4,true)==4);
+    assert(boundary({},3)==0 && exact({},3)==-1);
+    assert(rotated({6,8,9,1,2,4},2)==4 && rotated({},2)==-1);
+    assert(capacity({3,2,2,4},2)==6 && capacity({5},1)==5);
+    assert(max_distance({1,2,4,8,9},3)==3);
+}
+~~~
+
+### Python
+~~~python
+def linear(a,x):
+    for i,v in enumerate(a):
+        if v==x:return i
+    return -1
+
+def boundary(a,x,upper=False):
+    l,r=0,len(a)
+    while l<r:
+        m=l+(r-l)//2
+        if a[m]<x or (upper and a[m]==x):
+            l=m+1
+        else:
+            r=m
+    return l
+
+def exact(a,x):
+    i=boundary(a,x)
+    return i if i<len(a) and a[i]==x else -1
+
+def rotated(a,x):
+    l,r=0,len(a)-1
+    while l<=r:
+        m=l+(r-l)//2
+        if a[m]==x:return m
+        if a[l]<=a[m]:
+            if a[l]<=x<a[m]:r=m-1
+            else:l=m+1
+        else:
+            if a[m]<x<=a[r]:l=m+1
+            else:r=m-1
+    return -1
+
+def capacity(a,days):
+    l,r=max(a),sum(a)
+    def feasible(cap):
+        load=0
+        trips=1
+        for x in a:
+            if load+x>cap:
+                trips+=1
+                load=0
+            load+=x
+        return trips<=days
+    while l<r:
+        m=l+(r-l)//2
+        if feasible(m):r=m
+        else:l=m+1
+    return l
+
+def max_distance(a,balls):
+    a=sorted(a)
+    l,r=0,a[-1]-a[0]
+    def feasible(d):
+        count,last=1,a[0]
+        for x in a[1:]:
+            if x-last>=d:
+                last=x
+                count+=1
+        return count>=balls
+    while l<r:
+        m=l+(r-l+1)//2
+        if feasible(m):l=m
+        else:r=m-1
+    return l
+
+a=[1,4,4,4,7]
+assert linear(a,4)==exact(a,4)==1 and exact(a,8)==-1
+assert boundary(a,4)==1 and boundary(a,4,True)==4
+assert boundary([],3)==0 and exact([],3)==-1
+assert rotated([6,8,9,1,2,4],2)==4 and rotated([],2)==-1
+assert capacity([3,2,2,4],2)==6 and capacity([5],1)==5
+assert max_distance([1,2,4,8,9],3)==3
+~~~
+
+Continue to [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).
+

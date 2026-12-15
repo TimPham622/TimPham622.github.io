@@ -1,7 +1,7 @@
 ---
 title: Efficient sorting and selection
 group: Algorithms
-order: 14
+order: 15
 ---
 
 

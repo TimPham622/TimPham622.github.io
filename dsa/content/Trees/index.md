@@ -28,6 +28,7 @@ A **tree** is a connected structure without cycles. In this chapter we use roote
 | [Tree traversal](/DSA-Guide/Trees/Traversal/) | Visit every node using recursion, stacks and queues |
 | [Binary search trees](/DSA-Guide/Trees/Binary-Search-Trees/) | Search, insert and delete keys |
 | [AVL trees](/DSA-Guide/Trees/AVL-Trees/) | Keep a search tree short using rotations |
+| [Red-black trees](/DSA-Guide/Trees/Red-Black-Trees/) | Balance with colours, insert and delete, compare with AVL trees |
 | [Applications](/DSA-Guide/Trees/Applications/) | Ordered sets, range queries and five worked problems |
 
 This chapter builds on [recursion](/DSA-Guide/Recursion/), [linked nodes](/DSA-Guide/Node-Based-Data-Structures/), [stacks and queues](/DSA-Guide/Stacks-and-Queues/) and [algorithm analysis](/DSA-Guide/Algorithm-Analysis/). The next chapter, [Heaps](/DSA-Guide/Heaps/), uses a different rule for arranging a binary tree.

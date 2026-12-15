@@ -1,7 +1,7 @@
 ---
 title: Representing connections
 group: Algorithms
-order: 16
+order: 17
 description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
 ---
 
