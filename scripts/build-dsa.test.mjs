@@ -574,9 +574,23 @@ test('page-wide code controls only toggle code, do not save preferences and rese
   assert.equal(solution.open, false);
 });
 
+// Canonicalise only the CSS syntax used by these source-level assertions.
+// Keep descendant-selector spaces and spaces between value tokens significant.
+function normaliseGuideCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/'((?:Times New Roman|Courier New))'/g, '"$1"')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{},;>])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/@media\s+\(/g, '@media(')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
 test('Vector-inspired compact typography retains technical layout and full reading width', async () => {
-  const css = await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8');
-  const rule = css.match(/article > :is\(p,ul,ol,blockquote\),\s*article \.callout > \.inside > :is\(p,ul,ol,blockquote\),\s*article \.solution-body > :is\(p,ul,ol,blockquote\),\s*article \.context-box\s*\{([^}]+)\}/);
+  const css = normaliseGuideCss(await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8'));
+  const rule = css.match(/article>:is\(p,ul,ol,blockquote\),\s*article \.callout>\.inside>:is\(p,ul,ol,blockquote\),\s*article \.solution-body>:is\(p,ul,ol,blockquote\),\s*article \.context-box\s*\{([^}]+)\}/);
   assert.ok(rule, 'Shared prose rule must cover ordinary, worked and contextual prose only');
   for (const declaration of [
     'font-family:Georgia,"Times New Roman",serif',
@@ -608,7 +622,7 @@ test('Vector-inspired compact typography retains technical layout and full readi
 });
 
 test('instructional boxes use subtle serif titles, content width and native solution disclosure', async () => {
-  const css = await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8');
+  const css = normaliseGuideCss(await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8'));
   assert.match(css, /\.callout,\.worked-solution\{width:fit-content;max-width:100%;min-width:0;[^}]*font:400 16px\/1\.6 Georgia,"Times New Roman",serif/);
   assert.match(css, /\.callout>header\{font:700 16px\/1\.4 Georgia,"Times New Roman",serif;[^}]*background:transparent;[^}]*border:0/);
   assert.match(css, /\.worked-solution>summary\{cursor:pointer;background:transparent;[^}]*font:700 16px\/1\.4 Georgia,"Times New Roman",serif/);
