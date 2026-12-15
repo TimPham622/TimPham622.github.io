@@ -99,12 +99,12 @@
     "@types/react-vertical-timeline-component": "^3.3.6",
     "browser-sync": "^3.0.4",
     "eslint": "8.57.0",
-    "fast-xml-parser": "^5.11.2",
+    "fast-xml-parser": "^5.12.1",
     "gh-pages": "^6.3.0",
-    "highlight.js": "11.11.2",
+    "highlight.js": "11.12.0",
     "marked": "15.0.12",
     "nodemon": "^3.1.14",
-    "prettier": "3.5.3"
+    "prettier": "3.10.2"
   },
   "engines": {
     "node": "22.x"
