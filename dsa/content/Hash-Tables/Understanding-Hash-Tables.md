@@ -257,3 +257,5 @@ FUNCTION GET(key)
 ~~~
 
 We have not yet defined how find_matching_entry works. That is the problem solved by the collision strategies in the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/).
+
+Maps and sets can also store neighbours of named objects. See [Adjacency lists](/DSA-Guide/Representing-Connections/#d-adjacency-lists) for a later application.

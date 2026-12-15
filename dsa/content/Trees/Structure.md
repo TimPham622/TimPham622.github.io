@@ -129,3 +129,5 @@ and $h=\lfloor\log_2 n\rfloor$. The [Heaps chapter](/DSA-Guide/Heaps/) will use 
 In general, a tree with n nodes can have height n-1. Binary branching alone does not guarantee logarithmic height.
 
 The [next lesson](/DSA-Guide/Trees/Traversal/) develops methods for visiting nodes in a chosen order.
+
+A tree is a connected graph without cycles. [Representing connections](/DSA-Guide/Representing-Connections/) introduces storage for general networks, including those that do not have a tree shape.

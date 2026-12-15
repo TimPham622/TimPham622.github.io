@@ -143,3 +143,5 @@ assert grid[1][1]==0
 ~~~
 
 Arrays give us fast access when we know the position. Next, [Stacks, queues and abstract data types](/DSA-Guide/Stacks-and-Queues/) shows how choosing a restricted set of operations helps us organise work. Later, Hash Tables explains fast access by key.
+
+A square grid can also record whether pairs of objects are connected. The [Representing connections lesson](/DSA-Guide/Representing-Connections/#c-adjacency-matrices) develops this use of two-dimensional arrays.

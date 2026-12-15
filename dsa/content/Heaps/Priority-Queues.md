@@ -714,3 +714,5 @@ class KthLargest:
 :::
 
 The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters.
+
+Before studying graph algorithms, continue to [Representing connections](/DSA-Guide/Representing-Connections/), which explains how to store networks and their edge costs.

@@ -295,6 +295,24 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.match(home, /Start with <a href="\/DSA-Guide\/Algorithm-Analysis\/">Algorithm analysis<\/a>/);
 
     assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
+    const connections = await readFile(path.join(temp, 'DSA-Guide/Representing-Connections/index.html'), 'utf8');
+    assertSharedHeader(connections, '/DSA-Guide/Representing-Connections/');
+    assert.match(pq, /rel="next" href="\/DSA-Guide\/Representing-Connections\/"/);
+    assert.match(connections, /rel="prev" href="\/DSA-Guide\/Heaps\/Priority-Queues\/"/);
+    assert.ok(home.includes('href="/DSA-Guide/Representing-Connections/"'));
+    for (const section of ['b-edge-lists','c-adjacency-matrices','d-adjacency-lists','e-direction-and-cost','f-comparing-representations','g-c-and-python']) {
+      assert.ok(connections.includes('id="'+section+'"'), section);
+    }
+    assert.match(connections, /class="context-thumb"/);
+    assert.match(connections, /home-router\.jpg/);
+    assert.match(connections, /data-code-default="open" open><summary class="code-label">Pseudocode/);
+    assert.match(connections, /data-code-default="closed"><summary class="code-label">C\+\+/);
+    assert.match(connections, /data-code-default="closed"><summary class="code-label">Python/);
+    assert.doesNotMatch(connections, /leetcode\.com|data-dsa-visualiser=/);
+    assert.ok((connections.match(/class="tikz-figure"/g)||[]).length >= 6);
+    for (const [,id] of connections.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)) {
+      assert.match(await readFile(path.join(temp,'DSA-Guide/assets/diagrams',id+'.svg'),'utf8'), /<svg\b/);
+    }
     assert.match(html, /A faster way to build the heap/);
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/home-router.jpg"/);
     assert.ok((await readFile(path.join(temp, 'DSA-Guide/assets/photos/home-router.jpg'))).length > 0);
@@ -790,4 +808,21 @@ test('context screenshots preserve the verified PNG original and reject incorrec
   bytes.writeUInt32BE(443,20);
   assert.throws(()=>verifyPhoto(bytes,manifest['firefox-dns']),/verification/);
   assert.throws(()=>verifyPhoto(Buffer.from([255,216,255,217]),manifest['firefox-dns']),/verification/);
+});
+
+test('connection representations preserve edges, direction, isolated nodes and zero weights in both languages',async()=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'dsa-connections-'));
+  try{
+    const src=await readFile(new URL('../dsa/content/Representing-Connections/index.md',import.meta.url),'utf8');
+    const cpp=[...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+    const py=[...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(m=>m[1]);
+    assert.equal(cpp.length,1);assert.equal(py.length,1);
+    const cf=path.join(temp,'connections.cpp'), bin=path.join(temp,'connections');
+    await writeFile(cf,cpp[0]);
+    execFileSync('g++',['-std=c++17','-Wall','-Wextra',cf,'-o',bin],{timeout:30000});
+    execFileSync(bin,[],{timeout:30000});
+    const pf=path.join(temp,'connections.py');
+    await writeFile(pf,py[0]);
+    execFileSync('python3',[pf],{timeout:30000});
+  } finally {await rm(temp,{recursive:true,force:true});}
 });
