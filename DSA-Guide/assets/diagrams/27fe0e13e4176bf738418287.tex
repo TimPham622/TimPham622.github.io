@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}[level distance=1cm,
+level 1/.style={sibling distance=4.2cm},
+level 2/.style={sibling distance=2.1cm},
+level 3/.style={sibling distance=1.05cm},
+every node/.style={dsa cell,minimum width=.85cm,font=\scriptsize},
+edge from parent/.style={dsa edge}]
+\node {[0,8)}
+ child {node {[0,4)}
+   child {node {[0,2)} child {node {[0,1)}} child {node {[1,2)}}}
+   child {node {[2,4)} child {node {[2,3)}} child {node {[3,4)}}}}
+ child {node {[4,8)}
+   child {node {[4,6)} child {node {[4,5)}} child {node {[5,6)}}}
+   child {node {[6,8)} child {node {[6,7)}} child {node {[7,8)}}}};
+\end{tikzpicture}
+\end{document}

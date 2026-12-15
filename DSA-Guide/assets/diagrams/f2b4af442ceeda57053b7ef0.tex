@@ -1,0 +1,32 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\foreach \i/\n/\v in {0/3/13,1/2/11,2/1/4,3/0/0}{
+  \node[dsa cell,minimum width=2.7cm] (n\i) at (0,-1.05*\i) {sum\_first(\n)};
+  \node[dsa cell,minimum width=1.4cm] (r\i) at (4,-1.05*\i) {\v};
+}
+\node[dsa index] at (0,.6) {Calls};
+\node[dsa index] at (4,.6) {Returned values};
+\foreach \i/\j in {0/1,1/2,2/3}{
+  \draw[dsa arrow] (n\i)--(n\j);
+  \draw[dsa arrow] (r\j)--(r\i);
+}
+\draw[dsa arrow] (n3)--(r3);
+\end{tikzpicture}
+\end{document}

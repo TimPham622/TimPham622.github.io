@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Understanding recursion | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Recursion/Understanding-Recursion/"><meta name="description" content="Derive base cases, recursive cases and correct termination."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li></ul></details></li><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/" aria-current="page">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/">« Recursion</a></span><span><a rel="next" href="/DSA-Guide/Recursion/Call-Stack/">The call stack »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Recursion/">Recursion</a> › Understanding recursion</nav><h1>Understanding recursion</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-a-smaller-version-of-the-same-problem">A. A smaller version of the same problem</a></li><li><a href="#b-calls-and-returns">B. Calls and returns</a></li><li><a href="#c-designing-a-recursive-function">C. Designing a recursive function</a></li><li><a href="#d-termination-and-correctness">D. Termination and correctness</a></li><li><a href="#e-implementations">E. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-a-smaller-version-of-the-same-problem" class="section-heading"><span class="letter">A</span><span>A smaller version of the same problem</span></h2><p>Suppose we have an array of numbers and want to find its sum. A loop can add the entries one at a time. There is another way to describe the same calculation: the sum of the first n entries is the last entry plus the sum of the first n-1 entries.</p>
+<p>For the array [4, 7, 2], the sum of three entries is 2 plus the sum of the first two entries. The sum of two entries is 7 plus the sum of the first entry. The sum of an empty prefix is 0.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION sum_first(a, n)
+    IF n = 0
+        RETURN 0
+    smaller ← sum_first(a, n - 1)
+    RETURN a[n - 1] + smaller</code></pre></div></details><p>We assume 0 ≤ n ≤ LENGTH(a). The function calls itself with a smaller value of n, but the same array. It does not need to copy the array.</p>
+<section class="callout definition"><header>Definition — Base and recursive cases</header><div class="inside"><p>A base case answers a problem directly, without another recursive call. A recursive case uses the result of one or more smaller instances of the problem to obtain its own answer.</p>
+</div></section><p>Here n=0 is the base case. Every other call reduces n by one, so after finitely many calls it reaches zero.</p>
+<h2 id="b-calls-and-returns" class="section-heading"><span class="letter">B</span><span>Calls and returns</span></h2><p>The instructions after a recursive call cannot run until that call has returned. Follow sum_first(a,3):</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/f2b4af442ceeda57053b7ef0.svg" alt="Calls descend from n=3 to n=0; return values ascend from zero to thirteen" loading="lazy"><figcaption>Calls descend from n=3 to n=0; return values ascend from zero to thirteen</figcaption></figure><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Work after the smaller call returns</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sum_first(a,0)</td>
+<td>Base case</td>
+<td>0</td>
+</tr>
+<tr>
+<td>sum_first(a,1)</td>
+<td>4 + 0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>sum_first(a,2)</td>
+<td>7 + 4</td>
+<td>11</td>
+</tr>
+<tr>
+<td>sum_first(a,3)</td>
+<td>2 + 11</td>
+<td>13</td>
+</tr>
+</tbody></table>
+<p>Returning a value is different from printing it. The caller can use a returned value in an expression. Printing merely displays information.</p>
+<h2 id="c-designing-a-recursive-function" class="section-heading"><span class="letter">C</span><span>Designing a recursive function</span></h2><p>Before writing code, decide precisely what a call promises to return. For sum_first, it returns the sum of the first n entries. Then identify a directly solvable case and a smaller problem with the same promise. Finally show how the smaller answer gives the original answer.</p>
+<section class="callout example"><header>Example 1 — Factorial</header><div class="inside"><p>For a nonnegative integer n, n! is the product of the positive integers up to n, with 0!=1.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo><mo>=</mo><mi>n</mi><mo>×</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">n!=n\times(n-1)!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)!</span></span></span></span></span><p>The smaller problem computes the factorial of n-1. Multiplying its result by n gives the required product.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4</pre><pre><code>FUNCTION factorial(n)
+    IF n = 0
+        RETURN 1
+    RETURN n × factorial(n-1)</code></pre></div></details><p>For n=3 the answer is 3 times the result for 2, which is 2 times the result for 1, which is 1 times the result for 0. Substitution gives 3 × 2 × 1 × 1 = 6.</p>
+</div></section><h2 id="d-termination-and-correctness" class="section-heading"><span class="letter">D</span><span>Termination and correctness</span></h2><p>A recursive function is not automatically correct just because it has a base case. The recursive arguments must move towards a base case on every possible path. For our examples the nonnegative integer n decreases, so it cannot decrease forever without reaching zero.</p>
+<p>If factorial called factorial(n+1), positive inputs would move away from zero. If its base case were n=1 instead of n=0, input zero would miss the stopping condition. In both cases a chain of calls could grow until the implementation reports an error or runs out of stack space.</p>
+<p>A useful way to reason about correctness is to assume the smaller call fulfils its stated promise, then check that the caller combines the result correctly. Together with a correct base case and termination, this establishes the result for larger inputs.</p>
+<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>These examples accept valid inputs. The C++ factorial uses a fixed-size signed integer, so we restrict the demonstration to n at most 20. Python integers can grow larger, although very large factorials need more arithmetic work and storage than the fixed-size model assumes.</p>
+<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">sum_first</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-keyword">if</span>(n==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">return</span> a[n<span class="hljs-number">-1</span>]+<span class="hljs-built_in">sum_first</span>(a,n<span class="hljs-number">-1</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">factorial</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-keyword">if</span>(n==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">return</span> n*<span class="hljs-built_in">factorial</span>(n<span class="hljs-number">-1</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    std::vector&lt;<span class="hljs-type">int</span>&gt; a{<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>};
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">sum_first</span>(a,<span class="hljs-number">3</span>)==<span class="hljs-number">13</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">sum_first</span>(a,<span class="hljs-number">0</span>)==<span class="hljs-number">0</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">factorial</span>(<span class="hljs-number">0</span>)==<span class="hljs-number">1</span> &amp;&amp; <span class="hljs-built_in">factorial</span>(<span class="hljs-number">3</span>)==<span class="hljs-number">6</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">factorial</span>(<span class="hljs-number">5</span>)==<span class="hljs-number">120</span>);
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">sum_first</span>(<span class="hljs-params">a,n</span>):
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> a[n-<span class="hljs-number">1</span>] + sum_first(a,n-<span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">factorial</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> n * factorial(n-<span class="hljs-number">1</span>)
+
+a = [<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>]
+<span class="hljs-keyword">assert</span> sum_first(a,<span class="hljs-number">3</span>) == <span class="hljs-number">13</span>
+<span class="hljs-keyword">assert</span> sum_first(a,<span class="hljs-number">0</span>) == <span class="hljs-number">0</span>
+<span class="hljs-keyword">assert</span> factorial(<span class="hljs-number">0</span>) == <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> factorial(<span class="hljs-number">3</span>) == <span class="hljs-number">6</span>
+<span class="hljs-keyword">assert</span> factorial(<span class="hljs-number">5</span>) == <span class="hljs-number">120</span></code></pre></div></details><p>The next lesson examines where the unfinished work is kept while the smaller function runs.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/">« Recursion</a></span><span><a rel="next" href="/DSA-Guide/Recursion/Call-Stack/">The call stack »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Recursion/Understanding-Recursion.md">View Markdown source</a></footer></article></main></div></body></html>
