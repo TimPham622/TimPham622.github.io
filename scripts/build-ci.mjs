@@ -14,9 +14,9 @@ const result = spawnSync(process.execPath, [npm, 'run', 'build'], {
     ...process.env,
     BUILD_PATH: 'build-ci',
     CMS_BLOG_SOURCE: fixture,
-    REACT_APP_CMS_BASE_URL: '/__fixture_cms',
-    REACT_APP_LASTFM_API_KEY: '',
-    REACT_APP_TMDB_API_KEY: '',
+    VITE_CMS_BASE_URL: '/__fixture_cms',
+    VITE_LASTFM_API_KEY: '',
+    VITE_TMDB_API_KEY: '',
   },
 });
 

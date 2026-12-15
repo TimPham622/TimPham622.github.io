@@ -1,0 +1,58 @@
+name: Vite migration lockfile and diagnostics
+
+on:
+  push:
+    branches: [refactor/vite-migration]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vite-migration-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/refactor/vite-migration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Resolve the migration dependency tree
+        run: npm install --package-lock-only --ignore-scripts
+      - run: npm ci
+      - name: Apply repository formatting to migration files
+        run: npm run format
+      - name: Commit generated lockfile and formatting to migration branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json src scripts dsa public browser-tests index.html vite.config.mjs eslint.config.mjs playwright.config.mjs
+          if ! git diff --cached --quiet; then
+            git commit -m "Resolve Vite dependency lockfile and format migration source"
+            git push origin HEAD:refs/heads/refactor/vite-migration
+          fi
+      - name: Install guide build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
+      - run: npx playwright install --with-deps chromium
+      - name: Record dependency diagnostics
+        run: |
+          mkdir -p audit-reports
+          npm ls --depth=0 > audit-reports/direct.txt
+          npm audit --json > audit-reports/all.json || true
+          npm audit --omit=dev --json > audit-reports/production.json || true
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vite-migration-diagnostics
+          path: |
+            package-lock.json
+            audit-reports/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn

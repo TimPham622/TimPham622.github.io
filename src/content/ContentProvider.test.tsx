@@ -19,7 +19,7 @@ test('loads CMS edits and resolves CMS media paths', async () => {
     ...initialContent,
     hero: { ...initialContent.hero, heading: 'Updated in CMS' },
   };
-  global.fetch = jest.fn().mockResolvedValue({
+  global.fetch = vi.fn().mockResolvedValue({
     ok: true,
     json: async () => editedContent,
   });

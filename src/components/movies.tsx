@@ -64,7 +64,7 @@ function Movies() {
   const [selectedShelfMovieId, setSelectedShelfMovieId] = useState<number | null>(
     tmdbShelfMovies[0]?.tmdbId ?? null,
   );
-  const tmdbApiKey = process.env.REACT_APP_TMDB_API_KEY;
+  const tmdbApiKey = (import.meta.env.VITE_TMDB_API_KEY ?? import.meta.env.REACT_APP_TMDB_API_KEY);
 
   useEffect(() => {
     setShelfMovies(tmdbShelfMovies);

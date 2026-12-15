@@ -25,7 +25,7 @@ function Navigation({ parentToChild, modeChange, isBlogPage = false }: any) {
   const navItems = content.navigation.items.some((item) => item.section === 'dsa-guide')
     ? content.navigation.items
     : [...content.navigation.items, { section: 'dsa-guide', label: 'DSA Guide' }];
-  const siteBase = process.env.PUBLIC_URL || '';
+  const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   const { mode } = parentToChild;
 

@@ -9,9 +9,9 @@ type ContentState = {
 };
 
 const cmsBaseUrl = (
-  process.env.REACT_APP_CMS_BASE_URL || 'https://timpham622.github.io/cms'
+  (import.meta.env.VITE_CMS_BASE_URL ?? import.meta.env.REACT_APP_CMS_BASE_URL) || 'https://timpham622.github.io/cms'
 ).replace(/\/$/, '');
-const fallbackBaseUrl = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const fallbackBaseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const ContentContext = createContext<ContentState>({
   content: fallbackContent,

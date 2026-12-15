@@ -7,10 +7,8 @@ import initialContent from './fallback.json';
 
 test('CMS changes control Last.fm requests and the TMDB shelf', async () => {
   const previousFetch = global.fetch;
-  const previousLastFmKey = process.env.REACT_APP_LASTFM_API_KEY;
-  const previousTmdbKey = process.env.REACT_APP_TMDB_API_KEY;
-  process.env.REACT_APP_LASTFM_API_KEY = 'test-lastfm-key';
-  process.env.REACT_APP_TMDB_API_KEY = 'test-tmdb-key';
+  vi.stubEnv('VITE_LASTFM_API_KEY', 'test-lastfm-key');
+  vi.stubEnv('VITE_TMDB_API_KEY', 'test-tmdb-key');
 
   const editedContent = {
     ...initialContent,
@@ -41,7 +39,7 @@ test('CMS changes control Last.fm requests and the TMDB shelf', async () => {
     },
   };
 
-  const fetchMock = jest.fn((input: string) => {
+  const fetchMock = vi.fn((input: string) => {
     const url = new URL(input);
     let data: unknown = {};
     let ok = true;
@@ -110,9 +108,6 @@ test('CMS changes control Last.fm requests and the TMDB shelf', async () => {
     ).toBe(true);
   } finally {
     global.fetch = previousFetch;
-    if (previousLastFmKey === undefined) delete process.env.REACT_APP_LASTFM_API_KEY;
-    else process.env.REACT_APP_LASTFM_API_KEY = previousLastFmKey;
-    if (previousTmdbKey === undefined) delete process.env.REACT_APP_TMDB_API_KEY;
-    else process.env.REACT_APP_TMDB_API_KEY = previousTmdbKey;
+    vi.unstubAllEnvs();
   }
 });

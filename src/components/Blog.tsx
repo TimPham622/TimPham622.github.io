@@ -25,7 +25,7 @@ type BlogIndex = {
 type BlogData = { index: BlogIndex; post?: Post };
 
 function siteBase() {
-  return process.env.PUBLIC_URL || '';
+  return import.meta.env.BASE_URL.replace(/\/$/, '');
 }
 
 function readEmbeddedData(slug: string | null): BlogData | null {
