@@ -22,7 +22,7 @@ function App() {
       return 'dark';
     }
   });
-  const siteBase = process.env.PUBLIC_URL || '';
+  const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '');
   const blogPrefix = `${siteBase}/blog`;
   const pathname = window.location.pathname;
   const isBlogPage = pathname === blogPrefix || pathname.startsWith(`${blogPrefix}/`);

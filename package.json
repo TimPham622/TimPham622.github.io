@@ -12,74 +12,31 @@
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@mui/icons-material": "^5.15.19",
     "@mui/material": "^5.15.19",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.98",
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
     "katex": "^0.19.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-scripts": "5.0.1",
     "react-vertical-timeline-component": "^3.6.0",
-    "sass": "^1.77.4",
-    "typescript": "^4.9.5",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build && node scripts/build-dsa.mjs && node scripts/sync-blog.mjs",
-    "test": "node --test scripts/*.test.mjs && react-scripts test",
-    "eject": "react-scripts eject",
+    "start": "vite --port 3000",
+    "build": "vite build && node scripts/build-dsa.mjs && node scripts/sync-blog.mjs",
+    "test": "node --test scripts/*.test.mjs && vitest run",
     "predeploy": "npm run verify && npm run build",
     "deploy": "gh-pages -d build --nojekyll",
     "build:dsa": "node scripts/build-dsa.mjs",
     "test:dsa": "node --test scripts/build-dsa.test.mjs",
-    "lint": "eslint src scripts dsa/navigation.js dsa/visualisers.js --ext .js,.mjs,.ts,.tsx browser-tests playwright.config.mjs",
-    "format": "prettier --write \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\"",
-    "format:check": "prettier --check \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\"",
+    "lint": "eslint src scripts dsa/navigation.js dsa/visualisers.js browser-tests playwright.config.mjs vite.config.mjs eslint.config.mjs",
+    "format": "prettier --write \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\" \"index.html\" \"vite.config.mjs\" \"eslint.config.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\" \"index.html\" \"vite.config.mjs\" \"eslint.config.mjs\"",
     "typecheck": "tsc --noEmit",
-    "test:ci": "node --test scripts/*.test.mjs && react-scripts test --watchAll=false",
+    "test:ci": "node --test scripts/*.test.mjs && vitest run",
     "build:ci": "node scripts/build-ci.mjs",
     "test:browser": "playwright test",
-    "verify": "npm run format:check && npm run lint -- --max-warnings=0 && npm run typecheck && npm run test:ci && npm run build:ci && npm run test:browser"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ],
-    "overrides": [
-      {
-        "files": [
-          "scripts/**/*.mjs"
-        ],
-        "env": {
-          "node": true,
-          "es2022": true,
-          "browser": false,
-          "jest": false
-        },
-        "parserOptions": {
-          "ecmaVersion": 2022,
-          "sourceType": "module"
-        }
-      },
-      {
-        "files": [
-          "dsa/*.js"
-        ],
-        "env": {
-          "browser": true,
-          "es2022": true
-        },
-        "parserOptions": {
-          "ecmaVersion": 2022
-        }
-      }
-    ]
+    "verify": "npm run format:check && npm run lint -- --max-warnings=0 && npm run typecheck && npm run test:ci && npm run build:ci && npm run test:browser",
+    "test:watch": "vitest",
+    "preview": "vite preview",
+    "build:smoke": "node scripts/check-production-build.mjs"
   },
   "browserslist": {
     "production": [
@@ -94,19 +51,39 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "7.21.11",
+    "@eslint/js": "^9.39.0",
     "@playwright/test": "1.66.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
     "@types/react-vertical-timeline-component": "^3.3.6",
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.4.21",
     "browser-sync": "^3.0.4",
-    "eslint": "8.57.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-testing-library": "^7.0.0",
     "fast-xml-parser": "^5.11.2",
     "gh-pages": "^6.3.0",
+    "globals": "^16.5.0",
     "highlight.js": "11.11.2",
+    "jsdom": "^26.1.0",
     "marked": "15.0.12",
     "nodemon": "^3.1.14",
-    "prettier": "3.5.3"
+    "postcss": "^8.5.0",
+    "prettier": "3.5.3",
+    "sass": "^1.77.4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vite": "^7.0.0",
+    "vitest": "^4.0.0"
   },
   "engines": {
-    "node": "22.x"
+    "node": ">=22.12.0 <23"
   }
 }

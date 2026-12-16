@@ -11,9 +11,9 @@ test('renders portfolio sections', () => {
   expect(screen.getByRole('heading', { name: /favourite movies/i })).toBeInTheDocument();
 });
 
-test('keeps navigation above page content and scrolls nav links to sections', () => {
-  const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
-  const replaceState = jest.spyOn(window.history, 'replaceState');
+test('keeps navigation above page content and scrolls nav links to sections', async () => {
+  const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+  const replaceState = vi.spyOn(window.history, 'replaceState');
 
   Object.defineProperty(window, 'scrollY', {
     configurable: true,
@@ -31,7 +31,7 @@ test('keeps navigation above page content and scrolls nav links to sections', ()
   // eslint-disable-next-line testing-library/no-node-access
   const projectsSection = document.getElementById('projects');
   expect(projectsSection).toBeInTheDocument();
-  jest.spyOn(projectsSection as HTMLElement, 'getBoundingClientRect').mockReturnValue({
+  vi.spyOn(projectsSection as HTMLElement, 'getBoundingClientRect').mockReturnValue({
     x: 0,
     y: 500,
     top: 500,
@@ -44,7 +44,7 @@ test('keeps navigation above page content and scrolls nav links to sections', ()
   });
 
   const topNavigation = screen.getAllByRole('navigation')[0];
-  userEvent.click(within(topNavigation).getByRole('link', { name: 'Projects' }));
+  await userEvent.setup().click(within(topNavigation).getByRole('link', { name: 'Projects' }));
 
   expect(scrollTo).toHaveBeenCalledWith({ top: 542, behavior: 'smooth' });
   expect(replaceState).toHaveBeenCalledWith(null, '', '#projects');

@@ -1,6 +1,6 @@
 # Personal website and DSA Guide
 
-The homepage is a React and TypeScript portfolio. [Pages CMS](https://github.com/TimPham622/cms) edits its sections, images, and Markdown blog. The homepage fetches `site.json` on load, with a bundled content snapshot if the CMS feed is temporarily unavailable.
+The homepage is a React and TypeScript portfolio built with Vite. React tests run with Vitest. [Pages CMS](https://github.com/TimPham622/cms) edits its sections, images, and Markdown blog. The homepage fetches `site.json` on load, with a bundled content snapshot if the CMS feed is temporarily unavailable.
 
 ## Repository structure
 
@@ -20,26 +20,28 @@ See [maintenance standards](CONTRIBUTING.md), [build scripts](scripts/README.md)
 
 ## Setup
 
-Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then copy `.env.example` to `.env.local` and set `REACT_APP_LASTFM_API_KEY` and `REACT_APP_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
+Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then copy `.env.example` to `.env.local` and set `VITE_LASTFM_API_KEY` and `VITE_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
 
-`REACT_APP_CMS_BASE_URL` defaults to `https://timpham622.github.io/cms`. The public Last.fm account and chart settings, TMDB DVD shelf, and other section content are edited in Pages CMS. Browser-side API keys are visible in the built JavaScript; treat them as public client keys and apply provider restrictions where available.
+`VITE_CMS_BASE_URL` defaults to `https://timpham622.github.io/cms`. The app also reads legacy `REACT_APP_*` client variables for compatibility during the migration. The public Last.fm account and chart settings, TMDB DVD shelf, and other section content are edited in Pages CMS. Browser-side API keys are visible in the built JavaScript; treat them as public client keys and apply provider restrictions where available.
 
 ## Development commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm ci` | Install the locked dependencies |
-| `npm start` | Start the React development server |
+| `npm start` | Start the Vite development server |
 | `npm run lint` | Run ESLint |
 | `npm run format` | Format supported source files with Prettier |
 | `npm run format:check` | Check source formatting |
 | `npm run typecheck` | Check TypeScript |
-| `npm test -- --watch=false` | Run Node and React tests |
-| `npm run build` | Build the full site |
+| `npm test` | Run Node and React tests once (Vitest) |
+| `npm run test:watch` | Run Vitest in watch mode |
+| `npm run build` | Build the full site to `build/` (Vite, DSA generator, CMS blog sync) |
 | `npm run test:dsa` | Test the guide |
 | `npm run build:dsa` | Generate the guide |
 | `npm run test:ci` | Run all unit and integration tests without watch mode |
 | `npm run build:ci` | Build an isolated deterministic fixture site |
+| `npm run build:smoke` | Validate production directory structure after the PR smoke build |
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
@@ -94,3 +96,9 @@ The workflow first validates the entire repository, then updates only the guide 
 ## Continuous integration and dependencies
 
 The quality workflow runs on every push to main and pull request. It requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. DSA publication depends on successful validation. Full deployment remains the existing local command, which runs the same checks. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.
+
+## Vite build and test migration
+
+Vite builds the React client from the root `index.html` into `build/`. The DSA and CMS blog generators keep their existing entry points and direct article URLs. `npm run build:ci` emits isolated fixture content to `build-ci/`; do not deploy it. Vitest runs React unit tests; Playwright validates desktop and mobile browser behaviour and compares reviewed screenshot baselines. Pull-request CI also builds to the actual `build/` production directory with fixture CMS data and synthetic legacy client keys, then checks routes, public assets and TMDB key substitution. This build is never deployed. Vite requires Node 22.12 or later; the repository uses Node 22.
+
+New local configuration should use `VITE_*` client variables. `REACT_APP_*` is accepted as a migration fallback, but all variables embedded in the browser bundle are public and must not contain private service credentials. Keep the current TMDB integration working; the Last.fm provider restriction is a known pre-existing issue. An empty published CMS blog feed is expected and supported.

@@ -1,8 +1,5 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
+import { afterEach, vi } from 'vitest';
 
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | Document | null = null;
@@ -35,5 +32,9 @@ Object.defineProperty(global, 'IntersectionObserver', {
 Object.defineProperty(window, 'scrollTo', {
   writable: true,
   configurable: true,
-  value: jest.fn(),
+  value: vi.fn(),
 });
+
+// Do not contact the live CMS or API providers from unit tests.
+vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 503 }));
+afterEach(() => vi.restoreAllMocks());

@@ -195,7 +195,7 @@ export function renderMarkdown(source) {
               '</a>'
           : content;
       },
-      image({ href, title, text }) {
+      image({ href }) {
         throw new Error('DSA diagrams must use TikZ fences, not Markdown image embeds: ' + href);
       },
       code({ text, lang }) {

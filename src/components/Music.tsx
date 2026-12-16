@@ -101,7 +101,8 @@ function Music() {
     Number.isInteger(music.lastFm.topTracksLimit) && music.lastFm.topTracksLimit > 0
       ? Math.min(music.lastFm.topTracksLimit, 20)
       : 5;
-  const lastFmApiKey = process.env.REACT_APP_LASTFM_API_KEY;
+  const lastFmApiKey =
+    import.meta.env.VITE_LASTFM_API_KEY || import.meta.env.REACT_APP_LASTFM_API_KEY;
   const [selectedAlbum, setSelectedAlbum] = useState<string | null>(
     favoriteAlbums[0]?.title ?? null,
   );
