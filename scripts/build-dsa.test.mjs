@@ -1406,7 +1406,11 @@ const exampleConcurrency = 2;
 
 async function collectExamples(routes, expectedCount) {
   const examples = [];
+  const selected = process.env.DSA_CHANGED_ROUTES
+    ? JSON.parse(process.env.DSA_CHANGED_ROUTES)
+    : null;
   for (const route of routes) {
+    if (selected && !selected.includes(route)) continue;
     const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
     const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
     const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
