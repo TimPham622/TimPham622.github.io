@@ -124,7 +124,7 @@ jobs:
       - name: Validate generated guide routes, links and assets
         run: node scripts/dsa/validate-guide.mjs build-ci/DSA-Guide
       - name: Save compiled TikZ cache
-        if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && (steps.scope.outputs.mode != 'markdown' || steps.diagrams.outputs.missing != '0')
         uses: actions/cache/save@v4
         with:
           path: .cache/dsa-diagrams

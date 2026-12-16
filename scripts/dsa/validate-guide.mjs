@@ -14,7 +14,10 @@ export async function validateGuide(directory) {
     entries
       .filter((entry) => entry.isFile())
       .map((entry) =>
-        path.relative(directory, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'),
+        path
+          .relative(directory, path.join(entry.parentPath, entry.name))
+          .split(path.sep)
+          .join('/'),
       ),
   );
   if (!files.has('index.html') || !files.has('sitemap.xml'))

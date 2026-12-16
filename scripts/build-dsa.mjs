@@ -690,9 +690,7 @@ export async function buildGuide({
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const cache = process.env.DSA_DIAGRAM_CACHE
-    ? path.resolve(process.env.DSA_DIAGRAM_CACHE)
-    : null;
+  const cache = process.env.DSA_DIAGRAM_CACHE ? path.resolve(process.env.DSA_DIAGRAM_CACHE) : null;
   if (process.argv.includes('--check-diagram-cache')) {
     if (!cache) throw new Error('Set DSA_DIAGRAM_CACHE before checking the cache');
     console.log(await countMissingDiagrams(path.join(root, 'dsa/content'), cache));
