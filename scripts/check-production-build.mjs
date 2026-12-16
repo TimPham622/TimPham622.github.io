@@ -15,7 +15,10 @@ assert.match(homepage, /<script[^>]+src="\/static\/[^"]+\.js"/, 'Vite entry chun
 assert.doesNotMatch(homepage, /\/src\/index\.tsx/, 'Uncompiled entry point was published');
 assert.match(blogIndex, /<script id="blog-data" type="application\/json">/);
 assert.match(article, /<h1>Regression test article<\/h1>/);
-assert.match(article, /<link rel="canonical" href="https:\/\/timpham622\.github\.io\/blog\/regression-test-article\/"/);
+assert.match(
+  article,
+  /<link rel="canonical" href="https:\/\/timpham622\.github\.io\/blog\/regression-test-article\/"/,
+);
 assert.match(article, /\/static\/[^"]+\.js/, 'Blog article must load the same React bundle');
 assert.match(guide, /DSA Guide/i);
 
@@ -23,9 +26,7 @@ for (const name of ['robots.txt', 'manifest.json']) {
   await stat(path.join(root, name));
 }
 
-const jsFiles = (await readdir(path.join(root, 'static'))).filter((name) =>
-  name.endsWith('.js'),
-);
+const jsFiles = (await readdir(path.join(root, 'static'))).filter((name) => name.endsWith('.js'));
 assert.ok(jsFiles.length > 0, 'No built JavaScript chunks found');
 const js = (await Promise.all(jsFiles.map((name) => read('static/' + name)))).join('\n');
 assert.ok(
@@ -33,4 +34,6 @@ assert.ok(
   'The legacy TMDB client key was not embedded in the production bundle',
 );
 
-console.log('Production-path smoke checks passed: homepage, blog, article, guide, static files and legacy TMDB configuration.');
+console.log(
+  'Production-path smoke checks passed: homepage, blog, article, guide, static files and legacy TMDB configuration.',
+);

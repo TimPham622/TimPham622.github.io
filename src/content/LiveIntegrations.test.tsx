@@ -140,11 +140,9 @@ test('legacy TMDB client key remains usable when the new variable is blank', asy
       </ContentProvider>,
     );
     await waitFor(() => {
-      expect(
-        requests.mock.calls.some(([url]) =>
-          url.includes('api_key=legacy-tmdb-ci-key'),
-        ),
-      ).toBe(true);
+      expect(requests.mock.calls.some(([url]) => url.includes('api_key=legacy-tmdb-ci-key'))).toBe(
+        true,
+      );
     });
   } finally {
     global.fetch = previousFetch;
