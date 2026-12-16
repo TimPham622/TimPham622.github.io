@@ -45,6 +45,8 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then cop
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
+The bulk curriculum and integrated chapter example tests compile and execute up to two independent examples concurrently, with separate temporary directories and individual failure labels. All examples remain mandatory.
+
 Full-guide tests and CLI builds share verified TikZ outputs in the ignored `.cache/dsa-diagrams/` directory by default. Set `DSA_DIAGRAM_CACHE=off` for an uncached build or override the directory with `DSA_DIAGRAM_CACHE`. See [diagram caching](dsa/README.md#fast-publishing) for toolchain invalidation and CI behaviour.
 
 The formatting configuration excludes custom DSA Markdown and generated files. Full quality checks run on pull requests and code-changing main pushes; eligible Markdown-only main pushes use the DSA-specific fast gate. See [browser testing](browser-tests/README.md) for baseline review and local setup.
