@@ -79,7 +79,9 @@ npx playwright install chromium
 npm run deploy
 ```
 
-The deploy command runs `npm run verify` followed by the real production build through predeploy. The test build never replaces production output. The website build uses `gh-pages` to publish the `build/` directory. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
+The deploy command runs all verification stages through `scripts/predeploy.mjs`. Formatting, lint and type checking run alongside Node/React tests. After the isolated browser fixture build, browser tests and production assembly run in parallel. The fresh guide subtree is reused from the fixture build; the production React bundle and CMS blog are built separately. The guide's links and assets are validated before publishing. Any failed stage blocks `gh-pages` from publishing `build/`.
+
+Local deployments reuse successful C++/Python program checks in the ignored `.cache/dsa-deploy-executables/` directory. Changed programs, harnesses, flags, timeouts and toolchains are checked again. Use `DSA_EXECUTABLE_FULL=1 npm run deploy` to rerun every executable check or `DSA_EXECUTABLE_CACHE=off npm run deploy` to disable the cache. Standalone `npm run verify` and GitHub Actions retain their existing behaviour. Install dependencies with `npm ci` after lockfile changes; deployment never reinstalls dependencies automatically. Each deployment logs stage timings for comparison. The CMS workflow then keeps the article files current. Avoid manually editing generated `build/blog` or `gh-pages/blog` files; the next CMS run regenerates them.
 
 ## DSA Guide
 
@@ -101,7 +103,7 @@ The [Building small systems chapter](dsa/content/Systems-in-Practice/index.md) c
 
 ## Continuous integration and dependencies
 
-The quality workflow runs on every push to main and pull request. Full verification requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. The eligible Markdown-only main route instead builds and checks the DSA Guide; it does not run the executable example tests or browser regression suite. DSA publication depends on successful validation. Pull requests restore the trusted main-branch diagram cache without saving to it; superseded PR runs are cancelled, but main publication runs are not. Full deployment remains the existing local command, which runs the same checks. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.
+The quality workflow runs on every push to main and pull request. Full verification requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. The eligible Markdown-only main route instead builds and checks the DSA Guide; it does not run the executable example tests or browser regression suite. DSA publication depends on successful validation. Pull requests restore the trusted main-branch diagram cache without saving to it; superseded PR runs are cancelled, but main publication runs are not. Full deployment remains the local command, which runs the same checks with bounded parallel stages and a local executable cache. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.
 
 ## Vite build and test migration
 

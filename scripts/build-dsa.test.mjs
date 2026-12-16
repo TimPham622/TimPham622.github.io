@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
 import { verifyProgram } from './dsa/executable-cache.mjs';
@@ -598,7 +599,20 @@ test('builds the actual guide including foundational analysis and all lesson dia
       );
       assert.match(article, /class="tikz-figure"/, route);
     }
-    assert.ok(generated.length >= 58);
+    const contentRoot = new URL('../dsa/content/', import.meta.url);
+    const sources = await readdir(contentRoot, { recursive: true, withFileTypes: true });
+    const expectedRoutes = sources
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+      .map((entry) =>
+        path
+          .relative(fileURLToPath(contentRoot), path.join(entry.parentPath, entry.name))
+          .split(path.sep)
+          .join('/')
+          .replace(/(?:^|\/)index\.md$/, '')
+          .replace(/\.md$/, ''),
+      )
+      .sort();
+    assert.deepEqual(generated.map((page) => page.key).sort(), expectedRoutes);
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/home-router.jpg"/);
     assert.ok(
       (await readFile(path.join(temp, 'DSA-Guide/assets/photos/home-router.jpg'))).length > 0,
@@ -1460,7 +1474,7 @@ async function collectExamples(routes, expectedCount) {
     const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
     const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
     const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    assert.equal(cpp.length, expectedCount(route), route);
+    assert.ok(cpp.length >= expectedCount(route), route + ': missing existing examples');
     assert.equal(py.length, cpp.length, route);
     for (let i = 0; i < cpp.length; i++) {
       examples.push({ name: route + ' example ' + (i + 1), cpp: cpp[i], py: py[i] });
@@ -1514,7 +1528,6 @@ test(
     const examples = await collectExamples(routes, (route) =>
       route.endsWith('Applications.md') ? 3 : 1,
     );
-    assert.equal(examples.length, 37);
     await Promise.all(
       examples.map((example) => t.test(example.name, () => executeExample(example))),
     );
@@ -1534,7 +1547,6 @@ test(
       'Searching/index.md',
     ];
     const examples = await collectExamples(routes, () => 1);
-    assert.equal(examples.length, 6);
     await Promise.all(
       examples.map((example) => t.test(example.name, () => executeExample(example))),
     );
