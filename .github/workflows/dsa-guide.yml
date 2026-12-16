@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: website-quality-${{ github.ref }}
@@ -27,6 +28,8 @@ jobs:
       publish: ${{ steps.scope.outputs.publish }}
     env:
       UPDATE_VISUAL_BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
+      DSA_DIAGRAM_CACHE: ${{ github.workspace }}/.cache/dsa-diagrams
+      DSA_TIKZ_TOOLCHAIN: ubuntu-24.04-texlive-v1
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,11 +39,73 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Install DSA build prerequisites
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
+      - name: Determine DSA publication scope
+        id: scope
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mode=full
+          publish=false
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$BASELINE" != 1 ]; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              publish=true
+            elif [ "$GITHUB_EVENT_NAME" = push ]; then
+              if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA"; then
+                publish=true
+              else
+                # A failed, cancelled or missing predecessor must not let code
+                # changes escape the full quality gate or lose a pending guide update.
+                previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dsa-guide.yml/runs?head_sha=$BEFORE&event=push&branch=main&status=success" --jq '.total_count' || echo 0)
+                if [[ "$previous" =~ ^[1-9][0-9]*$ ]]; then
+                  mode=$(git diff --no-renames --name-only -z "$BEFORE" "$GITHUB_SHA" | node scripts/dsa/publish-scope.mjs)
+                  if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- dsa scripts/build-dsa.mjs scripts/build-dsa.test.mjs scripts/dsa scripts/dsa-publishing.test.mjs package.json package-lock.json .github/workflows/dsa-guide.yml; then
+                    publish=true
+                  fi
+                else
+                  publish=true
+                fi
+              fi
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "DSA route: $mode; publish: $publish" >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore compiled TikZ cache
+        id: diagram-cache
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/dsa-diagrams
+          key: dsa-tikz-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs', '.github/workflows/dsa-guide.yml') }}-${{ github.sha }}
+          restore-keys: |
+            dsa-tikz-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs', '.github/workflows/dsa-guide.yml') }}-
       - run: npm ci
+      - name: Check for missing diagrams
+        id: diagrams
+        if: steps.scope.outputs.mode == 'markdown'
+        shell: bash
+        run: |
+          missing=$(node scripts/build-dsa.mjs --check-diagram-cache)
+          [[ "$missing" =~ ^[0-9]+$ ]]
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+          echo "Uncached diagrams: $missing" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install DSA build prerequisites
+        if: steps.scope.outputs.mode != 'markdown' || steps.diagrams.outputs.missing != '0'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
       - run: npx playwright install --with-deps chromium
+        if: steps.scope.outputs.mode != 'markdown'
       - run: npm run verify
+        if: steps.scope.outputs.mode != 'markdown'
+      - name: Build only the DSA Guide
+        if: steps.scope.outputs.mode == 'markdown'
+        env:
+          BUILD_PATH: build-ci
+          DSA_DIAGRAM_CACHE_ONLY: ${{ steps.diagrams.outputs.missing == '0' && '1' || '0' }}
+        run: npm run build:dsa
       - name: Validate production output and legacy TMDB build configuration
         if: github.event_name == 'pull_request'
         env:
@@ -50,25 +115,20 @@ jobs:
         run: |
           npm run build
           npm run build:smoke
-      - name: Determine DSA publication scope
-        id: scope
+      - name: Exercise warm-cache build on pull requests
+        if: github.event_name == 'pull_request'
         env:
-          BEFORE: ${{ github.event.before }}
-          BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
-        run: |
-          publish=false
-          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$BASELINE" != 1 ]; then
-            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-              publish=true
-            elif [ "$GITHUB_EVENT_NAME" = push ]; then
-              if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-                publish=true
-              elif ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- dsa scripts/build-dsa.mjs scripts/build-dsa.test.mjs scripts/dsa package.json package-lock.json .github/workflows/dsa-guide.yml; then
-                publish=true
-              fi
-            fi
-          fi
-          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          BUILD_PATH: build-ci
+          DSA_DIAGRAM_CACHE_ONLY: '1'
+        run: npm run build:dsa
+      - name: Validate generated guide routes, links and assets
+        run: node scripts/dsa/validate-guide.mjs build-ci/DSA-Guide
+      - name: Save compiled TikZ cache
+        if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && (steps.scope.outputs.mode != 'markdown' || steps.diagrams.outputs.missing != '0')
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/dsa-diagrams
+          key: ${{ steps.diagram-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v7
         if: steps.scope.outputs.publish == 'true'
         with:
@@ -76,7 +136,7 @@ jobs:
           path: build-ci/DSA-Guide/
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.scope.outputs.mode != 'markdown'
         with:
           name: browser-results
           path: |

@@ -15,7 +15,7 @@ Use small purpose-specific modules with clear names. Keep changes that alter fun
 
 ## Checks
 
-Use Node 22 from `.nvmrc`. Run `npm ci`, `npx playwright install chromium`, and `npm run verify` before publication. The full deploy command runs verification automatically. For focused DSA work, run `npm run test:dsa` and `npm run build:dsa`, but publication still requires the full CI gate. See the [root README](README.md) for prerequisites and deployment. Report any checks that could not run.
+Use Node 22 from `.nvmrc`. Run `npm ci`, `npx playwright install chromium`, and `npm run verify` before publication. The full deploy command runs verification automatically. For focused DSA work, run `npm run test:dsa` and `npm run build:dsa`. The eligible Markdown-only main publishing route uses a lightweight guide build and link/asset validation instead of full CI. Use full verification for code, executable example and interactive behaviour changes; see [DSA publishing](dsa/README.md#fast-publishing). See the [root README](README.md) for prerequisites and deployment. Report any checks that could not run.
 
 Formatting and zero-warning lint checks are mandatory in CI. Add or update browser coverage for changed routes, interactive behaviour and responsive layouts. Review screenshot baselines before committing them; never automatically accept visual changes. Keep fixture content in build-ci and never deploy it. Do not use blanket lint suppression to conceal problems. Prefer accessible Testing Library queries and a single assertion per retry callback. Use narrowly scoped, documented exceptions only for intentional source-level or DOM-structure assertions (such as a scroll target ID or a theme wrapper). Keep URL sanitisation checks for control characters intact.
 
