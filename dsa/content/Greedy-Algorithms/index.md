@@ -11,11 +11,11 @@ Suppose a program must choose which requests to schedule, which item to take nex
 
 Mathematical optimisation asks for the best answer over a set of allowed choices. In calculus we might compare stationary points and endpoints; in linear programming we might compare vertices of a feasible region. Those methods do not assume that a small improvement at the current position automatically reaches the best overall answer.
 
-Greedy algorithms make a stronger assumption about the structure of a particular problem. We want a decision that is safe to commit to now, so there is no need to reconsider it later. This is why an exchange argument matters: it links a local improvement to the best complete solution.
+With a greedy approach, we're relying on something more specific about the problem. I'd like to find a choice that we can make now and keep, without having to revisit it later. An exchange argument is useful because it shows how that choice relates to an optimal complete solution.
 
-A greedy algorithm is not simply an algorithm that finds a small or large value. The important question is whether making that choice can still lead to an optimal complete answer.
+Simply choosing the smallest or largest value doesn't make an algorithm greedy in a useful sense. We need to establish that committing to the choice still allows us to reach an optimal complete answer.
 
-Consider several bookings for a single meeting room. Each booking has a start and finish time. We want to accept as many non-overlapping bookings as possible. If we choose the earliest starting booking, it might occupy the entire day. If we choose the booking with the earliest finishing time, we leave as much time as possible for later bookings.
+Imagine we're booking a single meeting room. Each request has a start and finish time, and we want to fit as many non-overlapping bookings in as possible. Picking the earliest start could leave the room occupied for the rest of the day. I'd try choosing the earliest finish instead, so we leave as much time as possible for the bookings that follow.
 
 ~~~tikz Four requests, with a long request overlapping three short requests
 \begin{tikzpicture}

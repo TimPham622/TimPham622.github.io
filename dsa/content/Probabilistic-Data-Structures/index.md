@@ -5,16 +5,16 @@ order: 30
 ---
 
 
-When an online service receives millions of requests, keeping every distinct identifier can be expensive. Sometimes we need exact answers; sometimes an estimate or a quick test that rules out many possibilities is enough. Randomness can also make exact operations efficient on average. This chapter separates those two ideas.
+Imagine an online service receiving millions of requests. Storing every distinct identifier might become quite expensive. In some situations we still need an exact answer, but in others an estimate or a quick way to rule out possibilities will do. We'll also look at how randomness can help us perform exact operations efficiently on average, which is a separate idea.
 
 ## A. Hashing and randomness
 
 A probability distribution describes the possible outcomes of a random experiment and their probabilities. When analysing hashing, imagine selecting a function from a family of functions before any records are inserted. The random choice is the function, not the answer to every lookup. For a fixed pair of different keys, we can study the probability that the chosen function places them together.
 
-This distinction matters. Once the function has been selected, all later lookups must use it consistently. An algorithm can use randomness and still give exact answers, just as choosing a random order in which to inspect records does not change which records are present.
+Keep in mind that once we've picked the function, we're going to use that same function for all our lookups. Choosing it randomly doesn't mean the answers have to be random. It's much like inspecting a collection of records in a random order: that doesn't change which records are present.
 
 
-A hash function maps a key to a number. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) used the number to choose a bucket. If many keys land in the same bucket, searching becomes slow. Choosing a hash function at random from a family makes it harder for a fixed collection of keys to consistently cause collisions.
+In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/) we took the number produced by a hash function and used it to choose a bucket. We ran into trouble when many keys ended up in the same bucket. Here I'd like to choose the hash function randomly from a family, so a fixed collection of keys is less likely to keep causing collisions.
 
 For example, let $p$ be a prime larger than every nonnegative integer key. Choose $a$ uniformly from 1 through $p-1$ and $b$ from 0 through $p-1$. A hash function from this family is
 

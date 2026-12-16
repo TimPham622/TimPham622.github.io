@@ -5,13 +5,13 @@ order: 25
 ---
 
 
-A navigation program may have several routes to a destination. Counting connections is not enough: a route with two slow roads can cost more than a route with three fast roads. We need the sum of edge weights, not simply the number of edges.
+Imagine we're writing a navigation program and have several ways of reaching a destination. A route along two slow roads might take longer than a route along three fast ones. In this case, counting connections isn't enough. We need to add up the edge weights.
 
 ## A. Distances and relaxation
 
 In a network, the route with the fewest connections need not have the lowest total cost. Imagine travelling by bus. A direct service might take longer than two shorter services. Adding travel times gives the cost of a complete route; the number of services alone cannot determine it.
 
-Suppose a route to a transfer point costs $d(u)$ and another service from there costs $w(u,v)$. We can form a candidate route to the destination by joining those two pieces. If its cost $d(u)+w(u,v)$ is smaller than the best known cost $d(v)$, we should replace that earlier estimate. This simple comparison derives relaxation. There is no need to start by memorising the name.
+Say we've found a route to a transfer point with cost $d(u)$, and the next service costs $w(u,v)$. Joining them gives us a candidate route. If $d(u)+w(u,v)$ is less than our current best estimate $d(v)$, we'll replace that estimate. We've arrived at relaxation just by comparing two possible costs.
 
 
 Let `d[u]` be the smallest cost of any path to $u$ discovered so far. Initially `d[start] = 0` and all other distances are infinity. If we know a route to $u$ and an edge from $u$ to $v$ with cost $w$, we have found a candidate route to $v$ with cost $d[u]+w$.

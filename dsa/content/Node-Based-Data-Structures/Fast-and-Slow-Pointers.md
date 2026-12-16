@@ -5,11 +5,11 @@ description: Find the middle, detect cycles and locate their entry without stori
 ---
 
 
-A linked list does not support direct access by index. To reach the middle, we could count every node and then walk halfway from the head. There is a useful alternative that uses two references to nodes moving at different speeds.
+If I want to reach the middle of a linked list, I can't just jump to its middle index. I could count the nodes first and then walk halfway along the list. Instead, we can make two references move through the nodes at different speeds.
 
 ## A. The middle node
 
-Begin slow and fast at the head. Move slow one connection and fast two connections. If fast has reached the end, slow has travelled half as far. Stop when fast is `NONE` or `fast.next` is `NONE`.
+Start slow and fast at the head. On each step we'll move slow along one connection and fast along two. Once fast has reached the end, slow has gone half as far. We stop when fast is `NONE` or `fast.next` is `NONE`.
 
 ~~~tikz Slow reaches the middle of five nodes while fast reaches the last
 \begin{tikzpicture}
@@ -50,7 +50,7 @@ A list is not physically circular, but a repeated next reference creates exactly
 \end{tikzpicture}
 ~~~
 
-A faulty next reference might lead back to an earlier node instead of the end. A walk through that list never reaches `NONE`. We could store every visited node in a set and check whether we visit it again. That takes $O(n)$ memory. Can we do better?
+Consider a next reference that accidentally leads back to an earlier node. Following the links would never take us to `NONE`. One approach is to keep a set of every node we visit and look for a repeated visit, but that costs $O(n)$ memory. We can use the two references instead.
 
 ~~~tikz A list with a two-node prefix and a three-node cycle
 \begin{tikzpicture}

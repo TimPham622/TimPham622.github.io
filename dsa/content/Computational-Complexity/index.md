@@ -5,16 +5,16 @@ order: 31
 ---
 
 
-We have learned algorithms that sort, search, connect networks and reuse previous calculations. Some problems remain difficult even after applying these techniques. To understand why, we need to distinguish how quickly an answer can be found from how quickly a proposed answer can be checked.
+We've covered ways to sort, search, connect networks and reuse calculations. Even with all of these techniques, we'll encounter problems that are difficult to solve. I want to distinguish two things now: the work involved in finding an answer and the work involved in checking an answer we've been given.
 
 ## A. Decision problems
 
-Consider the distinction between solving a constrained optimisation problem and checking a proposed answer. A linear programming problem might ask for the maximum profit under several inequalities. A decision question instead asks whether any feasible choice achieves at least a specified profit. We can check a proposed choice by substituting it into the inequalities and objective function. Finding such a choice may require much more work. The distinction becomes especially important when choices are indivisible or combinatorial.
+Consider a linear programming problem where we're trying to maximise profit subject to several inequalities. Instead of finding the maximum, we could ask whether some feasible choice gives us at least a particular profit. If someone gives us a choice, we can substitute it into the inequalities and the objective function to check it. Finding that choice in the first place may be considerably harder, especially when the choices are indivisible or combinatorial.
 
 
 A decision problem asks a yes/no question. For example: can a route visit every city exactly once, return to its starting city and cost at most 100? An optimisation problem asks for the best possible route. The decision version is useful because its answer is simply yes or no.
 
-Measure input size by the amount of information needed to describe the problem (usually bits). A numerical capacity of one million needs far fewer than one million bits to write. This distinction explains why the capacity-based knapsack algorithm is pseudo-polynomial.
+When we're measuring input size here, we mean the amount of information needed to describe the input, usually in bits. A capacity of one million takes far fewer than one million bits to write down. Keep that distinction in mind when we describe the capacity-based knapsack algorithm as pseudo-polynomial.
 
 A polynomial running time is bounded by a fixed power of input length, such as $n^2$ or $n^3$. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
 

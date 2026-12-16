@@ -20,7 +20,7 @@ A key is the piece of information we already know. A value is the information we
 
 The term **lookup** simply means finding the value for a given key. It does not refer to a particular algorithm.
 
-If we store the records consecutively in an array, the following procedure can find a locker.
+If we put the records one after another in an array, we can use the following procedure to find the locker.
 
 ~~~pseudocode
 FUNCTION lookup(records, key)
@@ -30,7 +30,7 @@ FUNCTION lookup(records, key)
     RETURN NOT_FOUND
 ~~~
 
-If the ID is absent, we inspect all $n$ records. The worst-case time is $\Theta(n)$. Can we use the key to decide where to look instead?
+If the ID isn't there, we'll end up inspecting all $n$ records. The worst-case time is $\Theta(n)$. Rather than scan the entire array, I'd like to use the key to work out where to begin looking.
 
 ~~~context
 {
@@ -50,7 +50,7 @@ If the ID is absent, we inspect all $n$ records. The worst-case time is $\Theta(
 
 ## B. Maps and sets
 
-A mathematical set cares about membership: is an element present? It does not care how many times the same element was written. A map resembles a function with a finite domain. Each stored key has exactly one associated value. Several keys may have the same value, but a key must identify its own entry. That distinction guides the choice between a set for membership and a map for lookup or frequency counting.
+We can borrow the idea of membership from mathematical sets. For a set, we only need to know whether an element is present, irrespective of how often it was written down. A map is closer to a function with a finite domain: each stored key has one associated value. Different keys can share a value, but each key identifies its own entry. That's how I'd decide between a set for membership and a map for lookup or frequency counting.
 
 ::: definition Map
 A map associates each distinct key with one value. Adding an already present key updates its value rather than adding a second entry for that key.

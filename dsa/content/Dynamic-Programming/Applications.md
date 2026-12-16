@@ -5,7 +5,7 @@ order: 90
 
 Think of a recurrence table with an exact meaning for every entry. For stairs the entry is a count of ways. For nonadjacent selection it is a maximum value. For equal-sum partition it is a yes/no answer. The arithmetic changes, but the reasoning is the same: split the possibilities into cases, express each using previously solved states, and combine them using addition, maximum or logical OR as appropriate.
 
-The following problems connect the algorithm to practical questions. The C++ main functions and Python assertions are local tests; submit the named class and needed imports to LeetCode.
+We'll use dynamic programming in a few practical problems. The C++ main functions and Python assertions are there so we can check the examples locally. When submitting to LeetCode, use the named class and the imports it needs.
 
 ## A. 70. Climbing Stairs
 

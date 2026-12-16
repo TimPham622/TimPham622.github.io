@@ -10,7 +10,7 @@ A search problem asks us to locate information. Sometimes the information is a p
 
 ## A. Linear search
 
-Suppose `[8,2,5,3]` is an unsorted sequence and we need to find 5. Without information about the order, the first entry does not tell us where 5 might be. Check each entry until we find a match or reach the end. This is linear search.
+Take the unsorted sequence `[8,2,5,3]` and suppose we're looking for 5. Seeing the first entry doesn't tell us where 5 could be, since we know nothing about the order. We'll check the entries one at a time until we find a match or reach the end. This is linear search.
 
 ~~~pseudocode
 FUNCTION linear_search(a,x)
@@ -24,7 +24,7 @@ A search may finish immediately, but an absent target requires $n$ comparisons. 
 
 ## B. Binary search
 
-In Methods, suppose a continuously increasing function crosses a specified target value. If its value at the middle of an interval is too small, the crossing cannot be to the left. Halving the interval repeatedly approximates the crossing. This is closely related to bisection in numerical mathematics. For an ordered array we apply the idea to integer positions, so the search ends exactly when the candidate range is empty or a matching element is found. We do not need a derivative or a continuous function; the ordering is enough.
+Imagine an increasing continuous function crossing a target value. If we evaluate it in the middle of an interval and get something too small, we know the crossing cannot be on the left. Repeated halving gives us an approximation of the crossing, as in numerical bisection. We'll use the same reasoning on integer positions in an ordered array. Here we can stop exactly, either when the range is empty or when we find the element. We only need ordering, rather than a continuous function or a derivative.
 
 ~~~tikz An increasing function crosses a target between two endpoints; a middle value below target excludes the left interval
 \begin{tikzpicture}
@@ -41,7 +41,7 @@ In Methods, suppose a continuously increasing function crosses a specified targe
 \end{tikzpicture}
 ~~~
 
-Now suppose the array is sorted. Compare the target with the middle entry. If the middle value is too small, every entry before it must also be too small. There is no reason to check them individually.
+Now give us a sorted array instead. I'd compare the target with the middle entry. When that entry is too small, we can see that every earlier entry must also be too small, so we don't need to check any of them individually.
 
 ~~~array
 {"values":[1,3,5,7,9,12,15],"highlight":[3],"caption":"Search for 12. The middle value 7 is too small."}

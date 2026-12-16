@@ -7,7 +7,7 @@ description: Learn tree structure, traversal, binary search trees and AVL balanc
 
 A probability tree helps us follow several possible outcomes of an experiment. Instead of writing one long list of possibilities, we draw a branch for each choice and attach the next choices to that branch. A computer tree organises information in much the same shape. The links need not represent probabilities; they might represent folders, ranges of keys or parts of a calculation. The useful feature is that a large problem can be separated into smaller branches.
 
-A linked list gives each node a connection to the next node. What if a node can lead to several different nodes? We can organise a collection into branches, so that choosing one branch can rule out a large part of the collection.
+So far we've used linked lists, where each node takes us to the next one. Now we'll let a node lead to several other nodes. Once we arrange the collection into branches, choosing a branch can rule out a large part of the collection.
 
 A **tree** is a connected structure without cycles. In this chapter we use rooted trees: we choose one node as the starting point and organise the other nodes below it. Binary search trees use this structure to maintain a collection of keys in sorted order.
 
@@ -33,6 +33,6 @@ A **tree** is a connected structure without cycles. In this chapter we use roote
 | [Red-black trees](/DSA-Guide/Trees/Red-Black-Trees/) | Balance with colours, insert and delete, compare with AVL trees |
 | [Applications](/DSA-Guide/Trees/Applications/) | Ordered sets, range queries and five worked problems |
 
-This chapter builds on [recursion](/DSA-Guide/Recursion/), [linked nodes](/DSA-Guide/Node-Based-Data-Structures/), [stacks and queues](/DSA-Guide/Stacks-and-Queues/) and [algorithm analysis](/DSA-Guide/Algorithm-Analysis/). The next chapter, [Heaps](/DSA-Guide/Heaps/), uses a different rule for arranging a binary tree.
+We'll draw on [recursion](/DSA-Guide/Recursion/), [linked nodes](/DSA-Guide/Node-Based-Data-Structures/), [stacks and queues](/DSA-Guide/Stacks-and-Queues/) and [algorithm analysis](/DSA-Guide/Algorithm-Analysis/) as we go. When we reach [Heaps](/DSA-Guide/Heaps/) in the next chapter, we'll arrange a binary tree according to a different rule.
 
 For interactive practice, try [VisuAlgo's BST demonstration](https://visualgo.net/en/bst) and [AVL demonstration](https://visualgo.net/en/avl). The static diagrams here explain the reasoning; the external tools let you experiment with different keys and operation sequences.

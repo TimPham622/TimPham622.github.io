@@ -6,7 +6,7 @@ description: Work with binary digits, masks, flags, XOR and set bits.
 ---
 
 
-A program may need to remember whether a file is readable, writable or executable. These are yes/no properties. We could keep one boolean variable for each, or store them in separate bits of a single integer. Bit manipulation is the technique of reading and changing those individual binary digits.
+Say we're writing a program that keeps track of whether a file is readable, writable or executable. Each property is a yes or no. We could use a separate boolean for each, but we can also put them into individual bits of one integer. We'll look at how to read and change those bits.
 
 ## A. Binary representation
 
@@ -16,9 +16,9 @@ $$
 x=b_0+2b_1+2^2b_2+\cdots+2^{w-1}b_{w-1}.
 $$
 
-Each coefficient is restricted to zero or one. Because the place values form a geometric sequence, the total number of possible bit patterns doubles whenever we add another position. A shift moves every coefficient to a different power; it does not change the order of the coefficients.
+Each coefficient can only be zero or one. Since the place values form a geometric sequence, adding one more position doubles the number of possible patterns. When we shift the bits, we move each coefficient to a different power without changing their order.
 
-In decimal, the digits of 507 represent 5 hundreds, zero tens and 7 ones. Binary uses powers of two instead of powers of ten. Each position contains zero or one, called a bit.
+Take the decimal number 507. We read that as 5 hundreds, no tens and 7 ones. In binary we're going to do much the same thing, except with powers of two. Each position contains zero or one, which we call a bit.
 
 ~~~array
 {"values":[1,0,1,1],"highlight":[0,2,3],"caption":"Binary 1011, with place values 8, 4, 2, 1 from left to right."}

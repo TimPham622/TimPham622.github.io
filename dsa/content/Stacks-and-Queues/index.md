@@ -11,17 +11,17 @@ Imagine a text editor that must undo its most recent change, and a printer that 
 
 A mathematics function is described by what it accepts and what it returns. We can evaluate it using a formula, a table or a different equivalent method. A data type's public operations play a similar role: they describe the permitted behaviour. A stack can be implemented with an array or linked nodes; whichever representation we choose, removing an entry must return the most recently added one.
 
-In the [Arrays chapter](/DSA-Guide/Arrays/), we used indexed sequences. We could read or replace any position, insert an item, or remove an item. For many problems we only need a small selection of these operations.
+Back in the [Arrays chapter](/DSA-Guide/Arrays/), we could read or replace an entry wherever we liked, and insert or remove entries. For many of the problems we're about to look at, we won't need all those operations.
 
 ::: definition Abstract data type
 An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean. It does not specify how the collection must be stored in memory.
 :::
 
-For example, suppose a collection promises to return the last item that was added whenever we remove an item. We could store the items in an array and remove its last entry. We could also use a different storage structure and still provide the same behaviour. Both implementations can represent the same ADT.
+Suppose I want a collection that always gives me back the last item I added when I remove something. I could keep an array and take its last entry, or use a completely different way of storing the items. As long as the behaviour is the same, both implementations represent the same ADT.
 
 The **interface**, or API, tells us how to use the collection. The implementation tells us how the operations are carried out. A complexity guarantee requires knowing the implementation; an ADT's ordering rule alone does not guarantee fast operations.
 
-Restricting operations is useful because the rest of a program can rely on a clear rule. If an undo function could remove an arbitrary edit from the middle of its history, it could leave later edits referring to text that no longer exists.
+There's a reason to restrict the operations we allow. Imagine an undo function that could remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. With a clear rule about the order of removal, the rest of the program can rely on that behaviour.
 
 ## B. Stacks
 

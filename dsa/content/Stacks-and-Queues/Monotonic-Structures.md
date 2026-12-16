@@ -11,9 +11,9 @@ A normal stack remembers values in arrival order. Sometimes we can remove values
 
 Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day's future observations separately.
 
-For every position in `[2,1,4,3]`, find the first value to its right that is strictly larger. We could scan to the right of every position, but a decreasing array would force us to look at nearly every remaining value each time.
+Take `[2,1,4,3]`. At each position we want the first strictly larger value to its right. If we start a separate scan from every position, a decreasing array makes us inspect nearly all the remaining entries each time.
 
-Instead, scan once from left to right. Keep a stack of indices whose answers are not yet known. When a new value is greater than the value at the top index, it is the first greater value for that index. Remove the index and record its answer. Repeat until the stack is empty or the top value is at least as large as the new value.
+I'd approach this with one scan from left to right, keeping a stack of indices we haven't found answers for yet. If the new value is greater than the value at the top index, we've just found the first greater value for that index. Take it off the stack and record its answer. Keep doing that until the stack is empty or its top value is at least as large as the new one.
 
 ~~~array
 {"values":[2,1,4,3],"highlight":[2],"caption":"4 is the first greater value for both 1 and 2."}
@@ -26,7 +26,7 @@ Instead, scan once from left to right. Keep a stack of indices whose answers are
 | 4 | 1,0 | 4 |
 | 3 | none | 4,3 |
 
-The stack values are non-increasing from bottom to top. The stack stores indices, rather than just values, so we know which answer to fill. If we want strictly greater values, equal entries must remain unresolved.
+As we do this, the values on the stack stay in non-increasing order from bottom to top. We keep their indices so we know exactly which answers to fill in. Equal values stay unresolved when we're looking for strictly greater values.
 
 ~~~pseudocode
 FUNCTION next_greater(a)

@@ -6,7 +6,7 @@ description: Follow call frames, suspended work, returning values and iterative 
 
 ## A. What a function call remembers
 
-Imagine evaluating a composite function on paper. To calculate $f(g(h(2)))$, we first need $h(2)$. Meanwhile the requests to apply $g$ and $f$ have not disappeared. They are unfinished work. Once $h$ returns a value, we resume $g$, then $f$. Function calls use the same nesting order, though each frame may also hold local variables, parameters and a location in the program.
+On paper, if we're evaluating $f(g(h(2)))$, we'd start with $h(2)$. We still have to apply $g$ and then $f$ once that value comes back. That's the order of work in a nested function call too, although the computer may also have local variables, parameters and a program location to keep track of.
 
 ~~~tikz An outer calculation waits for two inner calculations
 \begin{tikzpicture}
@@ -26,7 +26,7 @@ When a function calls another function, the caller has to remember where to cont
 
 The [stack ADT](/DSA-Guide/Stacks-and-Queues/) uses last-in, first-out ordering. Function calls follow that ordering: the most recent unfinished call returns first.
 
-Consider `factorial(3)` from the previous lesson. Although all calls execute the same function, their parameters have different values. The call with $n=3$ does not become $n=2$; it waits while a new call with $n=2$ runs.
+Follow `factorial(3)` from the previous lesson. Every call runs the same function, but each has its own parameter. The call with $n=3$ is still there while a separate call with $n=2$ runs.
 
 ~~~tikz Four active call frames at the base case of factorial(3), with factorial(0) on top
 \begin{tikzpicture}
@@ -42,7 +42,7 @@ Consider `factorial(3)` from the previous lesson. Although all calls execute the
 \end{tikzpicture}
 ~~~
 
-At the deepest point, all four calls are active: `factorial(3)`, `factorial(2)`, `factorial(1)`, `factorial(0)`. The final one returns immediately. There is only one currently executing call in our sequential example; the others are suspended.
+At the deepest point we have `factorial(3)`, `factorial(2)`, `factorial(1)` and `factorial(0)` active at once. The last call can return immediately. In this sequential example, only that call is executing; the other three are waiting.
 
 ## B. Unwinding
 
@@ -75,7 +75,7 @@ PROCEDURE trace(n)
     PRINT n
 ~~~
 
-For trace(3), the first print happens as each call starts; the second happens as each call finishes.
+When we run trace(3), we see the first print as each call begins and the second print as that call finishes.
 
 ~~~text
 3 2 1 1 2 3

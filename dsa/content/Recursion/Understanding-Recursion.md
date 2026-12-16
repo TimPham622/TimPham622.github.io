@@ -12,11 +12,11 @@ $$
 S_n=S_{n-1}+a_{n-1},\qquad S_0=0.
 $$
 
-Notice the two different roles. The first equation gives a way to reduce the task; the second gives a result that does not require another calculation. Without the second equation, asking for smaller sums would never stop. These are the recursive case and the base case, even though we have not written any code yet.
+Notice that the two equations do different jobs. The first makes the problem smaller. The second lets us actually finish a calculation without asking for another one. We'd keep asking for smaller sums indefinitely if we left that second equation out. We already have a recursive case and a base case, without having written any code.
 
-Suppose we have an array of numbers and want to find its sum. A loop can add the entries one at a time. There is another way to describe the same calculation: the sum of the first $n$ entries is the last entry plus the sum of the first $n-1$ entries.
+We could sum an array by adding its entries in a loop, as we've done before. Here I'd like to describe that same sum differently: to add the first $n$ entries, take the sum of the first $n-1$ and add the last entry.
 
-For the array `[4, 7, 2]`, the sum of three entries is 2 plus the sum of the first two entries. The sum of two entries is 7 plus the sum of the first entry. The sum of an empty prefix is 0.
+Take `[4, 7, 2]`. To get the sum of all three entries, we need 2 plus the sum of the first two. That second sum is 7 plus the sum of the first entry. We eventually reach the empty prefix, whose sum is 0.
 
 ~~~pseudocode
 FUNCTION sum_first(a, n)
@@ -61,7 +61,7 @@ The instructions after a recursive call cannot run until that call has returned.
 | `sum_first(a,2)` | $7 + 4$ | 11 |
 | `sum_first(a,3)` | $2 + 11$ | 13 |
 
-Returning a value is different from printing it. The caller can use a returned value in an expression. Printing merely displays information.
+Keep in mind that when we return a value, we're giving the caller something it can use in another calculation. If we merely print that value, we're displaying it instead.
 
 ## C. Designing a recursive function
 

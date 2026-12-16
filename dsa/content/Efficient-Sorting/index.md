@@ -5,7 +5,7 @@ order: 15
 ---
 
 
-Selection, bubble and insertion sort can all require quadratic work. Recursion and heaps give us ways to arrange much larger inputs without repeatedly scanning almost the entire array.
+We've seen that selection, bubble and insertion sort can all take quadratic work. I'd now like to use what we know about recursion and heaps to deal with larger inputs, without going through nearly the whole array again and again.
 
 ## A. Partitioning
 
@@ -26,7 +26,7 @@ A statistics problem may ask which observations fall below a chosen cut-off, equ
 
 Choose a value called the pivot. Our goal is to rearrange a range so that values smaller than the pivot come first, values equal to it come next, and larger values come last. Neither the smaller nor larger region has to be sorted yet.
 
-For `[6,2,8,4,2,5]`, choose pivot 4. One valid result is `[2,2,4,8,5,6]`. The middle region is final when sorting that range, because all smaller values are on its left and larger values on its right.
+Take `[6,2,8,4,2,5]` and choose 4 as our pivot. We could end up with `[2,2,4,8,5,6]`. Notice that the middle region is already where it needs to be in the sorted range. Everything smaller is to its left and everything larger is to its right.
 
 ~~~array
 {"values":[6,2,8,4,2,5],"highlight":[3],"caption":"Choose 4 as the pivot value."}
