@@ -37,7 +37,9 @@
     "test:watch": "vitest",
     "preview": "vite preview",
     "build:smoke": "node scripts/check-production-build.mjs",
-    "build:client": "vite build"
+    "build:client": "vite build",
+    "format:staged": "lint-staged",
+    "hooks:install": "git config --local core.hooksPath .githooks"
   },
   "browserslist": {
     "production": [
@@ -74,6 +76,7 @@
     "globals": "^16.5.0",
     "highlight.js": "11.11.2",
     "jsdom": "^26.1.0",
+    "lint-staged": "16.2.7",
     "marked": "15.0.12",
     "nodemon": "^3.1.14",
     "postcss": "^8.5.0",
@@ -86,5 +89,13 @@
   },
   "engines": {
     "node": ">=22.12.0 <23"
+  },
+  "lint-staged": {
+    "src/**/*.{js,ts,tsx,scss,json}": "npx --no-install prettier --write",
+    "scripts/**/*.mjs": "npx --no-install prettier --write",
+    "dsa/*.{js,css}": "npx --no-install prettier --write",
+    "public/*.{html,json}": "npx --no-install prettier --write",
+    "browser-tests/**/*.mjs": "npx --no-install prettier --write",
+    "./{playwright.config.mjs,index.html,vite.config.mjs,eslint.config.mjs}": "npx --no-install prettier --write"
   }
 }
