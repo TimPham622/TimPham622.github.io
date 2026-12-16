@@ -36,21 +36,29 @@ test('failed verification prevents later stages; browser failure blocks deployme
   for (const failure of ['format:check', 'test:ci', 'build:ci', 'test:browser']) {
     const events = [];
     await assert.rejects(
-      verifyDeployment(async (name) => {
-        events.push(name);
-        if (name === failure) throw new Error(failure);
-      }, async () => {
-        events.push('production');
-      }),
+      verifyDeployment(
+        async (name) => {
+          events.push(name);
+          if (name === failure) throw new Error(failure);
+        },
+        async () => {
+          events.push('production');
+        },
+      ),
     );
     if (failure !== 'test:browser') assert.ok(!events.includes('production'));
     if (failure !== 'test:browser' && failure !== 'build:ci') {
       assert.ok(!events.includes('build:ci'));
     }
   }
-  await assert.rejects(verifyDeployment(async () => {}, async () => {
-    throw new Error('production failed');
-  }));
+  await assert.rejects(
+    verifyDeployment(
+      async () => {},
+      async () => {
+        throw new Error('production failed');
+      },
+    ),
+  );
 });
 
 test('only the fresh guide is copied, never fixture portfolio or blog content', async () => {
@@ -72,7 +80,9 @@ test('only the fresh guide is copied, never fixture portfolio or blog content', 
     assert.equal(await readFile(path.join(production, 'DSA-Guide/sitemap.xml'), 'utf8'), 'sitemap');
     assert.equal(await readFile(path.join(production, 'index.html'), 'utf8'), production);
     assert.equal(await readFile(path.join(production, 'blog/index.html'), 'utf8'), production);
-    await assert.rejects(readFile(path.join(production, 'DSA-Guide/obsolete.html')), { code: 'ENOENT' });
+    await assert.rejects(readFile(path.join(production, 'DSA-Guide/obsolete.html')), {
+      code: 'ENOENT',
+    });
     await rm(path.join(fixture, 'DSA-Guide/sitemap.xml'));
     await assert.rejects(reuseGuide(fixture, production));
     assert.equal(await readFile(path.join(production, 'DSA-Guide/index.html'), 'utf8'), 'guide');
