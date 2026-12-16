@@ -5,7 +5,7 @@ order: 90
 
 Think about the kind of ordering each task actually requires. Combining two ordered lists is like merging two ranked result sheets. Finding a particular rank is like locating a quantile; the full order is unnecessary. Grouping three categories is like a frequency table, where every observation belongs to one of a small number of known classes. These are different questions even though all involve ordering.
 
-We'll apply the preceding methods to a few problems here. You can run the small C++ main functions and the Python assertions locally to check the examples. For a LeetCode submission, use only the named class and the necessary headers in C++; leave out the local tests.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 88. Merge Sorted Array
 
@@ -31,7 +31,6 @@ Time $O(m+n)$, auxiliary space $O(1)$. The first array has already allocated the
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -41,10 +40,6 @@ public:
         while(j>=0)a[k--]=(i>=0 && a[i]>b[j])?a[i--]:b[j--];
     }
 };
-int main(){
-    vector<int>a{1,4,7,0,0,0},b{2,3,6};Solution().merge(a,3,b,3);
-    assert((a==vector<int>{1,2,3,4,6,7}));
-}
 ~~~
 
 **Python**
@@ -59,9 +54,6 @@ class Solution:
             else:
                 a[k]=b[j];j-=1
             k-=1
-a=[1,4,7,0,0,0]
-Solution().merge(a,3,[2,3,6],3)
-assert a==[1,2,3,4,6,7]
 ~~~
 :::
 
@@ -92,7 +84,6 @@ Expected $O(n)$ time with random pivots, worst $O(n^2)$, constant auxiliary work
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <random>
 #include <vector>
 #include <algorithm>
@@ -112,7 +103,6 @@ public:
         }
     }
 };
-int main(){vector<int>a{4,1,4,7,2};assert(Solution().findKthLargest(a,2)==4);}
 ~~~
 
 **Python**
@@ -136,7 +126,6 @@ class Solution:
             if t<l:hi=l
             elif t>=r:lo=r
             else:return a[t]
-assert Solution().findKthLargest([4,1,4,7,2],2)==4
 ~~~
 :::
 
@@ -165,7 +154,6 @@ The unexamined region shrinks every iteration: $O(n)$ time and $O(1)$ auxiliary 
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <vector>
 #include <algorithm>
 using namespace std;
@@ -179,7 +167,6 @@ public:
         }
     }
 };
-int main(){vector<int>a{2,0,1,2,0};Solution().sortColors(a);assert((a==vector<int>{0,0,1,2,2}));}
 ~~~
 
 **Python**
@@ -194,8 +181,5 @@ class Solution:
             elif a[i]==2:
                 r-=1;a[i],a[r]=a[r],a[i]
             else:i+=1
-a=[2,0,1,2,0]
-Solution().sortColors(a)
-assert a==[0,0,1,2,2]
 ~~~
 :::

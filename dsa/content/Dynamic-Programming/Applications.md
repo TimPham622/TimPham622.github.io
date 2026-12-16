@@ -5,7 +5,7 @@ order: 90
 
 Think of a recurrence table with an exact meaning for every entry. For stairs the entry is a count of ways. For nonadjacent selection it is a maximum value. For equal-sum partition it is a yes/no answer. The arithmetic changes, but the reasoning is the same: split the possibilities into cases, express each using previously solved states, and combine them using addition, maximum or logical OR as appropriate.
 
-We'll use dynamic programming in a few practical problems. The C++ main functions and Python assertions are there so we can check the examples locally. When submitting to LeetCode, use the named class and the imports it needs.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 70. Climbing Stairs
 
@@ -28,7 +28,6 @@ $O(n)$ time and $O(1)$ working space for fixed-size counts.
 **C++17**
 
 ~~~cpp
-#include <cassert>
 class Solution{
 public:
     int climbStairs(int n){
@@ -37,7 +36,6 @@ public:
         return b;
     }
 };
-int main(){assert(Solution().climbStairs(4)==5);}
 ~~~
 
 **Python**
@@ -48,7 +46,6 @@ class Solution:
         a=b=1
         for _ in range(2,n+1):a,b=b,a+b
         return b
-assert Solution().climbStairs(4)==5
 ~~~
 :::
 
@@ -75,7 +72,6 @@ $O(n)$ time, $O(1)$ working space.
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -86,7 +82,6 @@ public:
         return prev;
     }
 };
-int main(){vector<int>a{2,7,9,3,1};assert(Solution().rob(a)==12);}
 ~~~
 
 **Python**
@@ -97,7 +92,6 @@ class Solution:
         older=prev=0
         for x in a:older,prev=prev,max(prev,older+x)
         return prev
-assert Solution().rob([2,7,9,3,1])==12
 ~~~
 :::
 
@@ -126,7 +120,6 @@ $O(nW)$ time and $O(W)$ working space, pseudo-polynomial in the target sum.
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <numeric>
 #include <vector>
 using namespace std;
@@ -139,7 +132,6 @@ public:
         return d[W];
     }
 };
-int main(){vector<int>a{1,5,11,5},b{1,2,3,5};assert(Solution().canPartition(a));assert(!Solution().canPartition(b));}
 ~~~
 
 **Python**
@@ -153,7 +145,5 @@ class Solution:
         for x in a:
             for c in range(W,x-1,-1):d[c]=d[c] or d[c-x]
         return d[W]
-assert Solution().canPartition([1,5,11,5])
-assert not Solution().canPartition([1,2,3,5])
 ~~~
 :::

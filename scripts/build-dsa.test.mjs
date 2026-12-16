@@ -912,37 +912,31 @@ test('array examples compile and run in C++17 and Python', async () => {
   }
 });
 
-test('stack and queue library examples and worked solutions execute in both languages', async () => {
+// Worked LeetCode submissions are exercised separately with slug-keyed harnesses.
+function standaloneSource(source) {
+  return source.replace(/^::: solution[^\n]*\n[\s\S]*?^:::[ \t]*$/gm, '');
+}
+
+test('stack and queue library examples execute in both languages', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-stacks-queues-'));
   try {
     const src = await readFile(
       new URL('../dsa/content/Stacks-and-Queues/index.md', import.meta.url),
       'utf8',
     );
-    const cpp = [...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    assert.equal(cpp.length, 4);
-    assert.equal(py.length, 4);
-    const cppChecks = [
-      '',
-      '\n#include <cassert>\nint main(){ Solution s; assert(s.isValid("{([])}")); assert(!s.isValid("([)]")); assert(!s.isValid("]")); assert(!s.isValid("(")); assert(s.isValid("")); }\n',
-      '\n#include <cassert>\nint main(){ Solution s; std::vector<std::string> a{"4","3","+","C","D"}; assert(s.calPoints(a)==13); std::vector<std::string> b{"-3","D","+"}; assert(s.calPoints(b)==-18); std::vector<std::string> c{"4","C"}; assert(s.calPoints(c)==0); }\n',
-      '\n#include <cassert>\nint main(){ RecentCounter r; assert(r.ping(100)==1); assert(r.ping(200)==2); assert(r.ping(3100)==3); assert(r.ping(3201)==2); assert(r.ping(10000)==1); }\n',
-    ];
-    const pyChecks = [
-      '',
-      '\ns = Solution()\nassert s.isValid("{([])}")\nassert not s.isValid("([)]")\nassert not s.isValid("]")\nassert not s.isValid("(")\nassert s.isValid("")\n',
-      '\ns = Solution()\nassert s.calPoints(["4","3","+","C","D"]) == 13\nassert s.calPoints(["-3","D","+"]) == -18\nassert s.calPoints(["4","C"]) == 0\n',
-      '\nr = RecentCounter()\nassert [r.ping(t) for t in [100,200,3100,3201,10000]] == [1,2,3,2,1]\n',
-    ];
-    for (let i = 0; i < cpp.length; ++i) {
-      const cppFile = path.join(temp, 'example' + i + '.cpp');
-
-      await writeFile(cppFile, cpp[i] + cppChecks[i]);
-      await verifyProgram('cpp', cppFile, ['-std=c++17', '-Wall', '-Wextra']);
-      const pyFile = path.join(temp, 'example' + i + '.py');
-      await writeFile(pyFile, py[i] + pyChecks[i]);
-      await verifyProgram('python', pyFile);
+    const cpp = [...standaloneSource(src).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    const py = [...standaloneSource(src).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(
+      (m) => m[1],
+    );
+    assert.equal(cpp.length, 1);
+    assert.equal(py.length, 1);
+    for (let i = 0; i < cpp.length; i++) {
+      const cf = path.join(temp, 'example' + i + '.cpp');
+      await writeFile(cf, cpp[i]);
+      await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
+      const pf = path.join(temp, 'example' + i + '.py');
+      await writeFile(pf, py[i]);
+      await verifyProgram('python', pf);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1141,7 +1135,7 @@ test('interactive visualisers handle actual button events, ordering, errors and 
   assert.deepEqual(stack.values(), ['5']);
 });
 
-test('linked list code and three solutions execute in C++17 and Python', async () => {
+test('linked list implementations execute in C++17 and Python', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-linked-'));
   try {
     const pages = await Promise.all(
@@ -1153,37 +1147,19 @@ test('linked list code and three solutions execute in C++17 and Python', async (
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
-    assert.equal(cpp.length, 5);
-    assert.equal(py.length, 5);
-    const preCpp =
-      '#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n';
-    const prePy =
-      'class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n';
-    const cppChecks = [
-      '',
-      '',
-      'int main(){ ListNode c(5),b(8,&c),a(3,&b); Solution s; assert(s.reverseList(&a)==&c); assert(c.next==&b && b.next==&a && !a.next); assert(!s.reverseList(nullptr)); }',
-      'int main(){ ListNode b(6),a(2,&b),e(8),d(4,&e),c(1,&d); Solution s; assert(s.mergeTwoLists(&a,&c)==&c); assert(c.next==&a && a.next==&d && d.next==&b && b.next==&e && !e.next); assert(s.mergeTwoLists(nullptr,&e)==&e); }',
-      'int main(){ ListNode d(4),c(3,&d),b(2,&c),a(1,&b); Solution s; assert(s.middleNode(&a)==&c); assert(s.middleNode(&b)==&c); assert(!s.middleNode(nullptr)); }',
-    ];
-    const pyChecks = [
-      '',
-      '',
-      'c=ListNode(5)\nb=ListNode(8,c)\na=ListNode(3,b)\ns=Solution()\nassert s.reverseList(a) is c and c.next is b and b.next is a and a.next is None\nassert s.reverseList(None) is None',
-      'b=ListNode(6)\na=ListNode(2,b)\ne=ListNode(8)\nd=ListNode(4,e)\nc=ListNode(1,d)\ns=Solution()\nassert s.mergeTwoLists(a,c) is c\nassert c.next is a and a.next is d and d.next is b and b.next is e and e.next is None\nassert s.mergeTwoLists(None,e) is e',
-      'd=ListNode(4)\nc=ListNode(3,d)\nb=ListNode(2,c)\na=ListNode(1,b)\ns=Solution()\nassert s.middleNode(a) is c and s.middleNode(b) is c and s.middleNode(None) is None',
-    ];
-    for (let i = 0; i < 5; i++) {
+    assert.equal(cpp.length, 2);
+    assert.equal(py.length, 2);
+    for (let i = 0; i < cpp.length; i++) {
       const cf = path.join(temp, 'example' + i + '.cpp');
-      await writeFile(cf, (i >= 2 ? preCpp : '') + cpp[i] + '\n' + cppChecks[i]);
+      await writeFile(cf, cpp[i]);
       await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
       const pf = path.join(temp, 'example' + i + '.py');
-      await writeFile(pf, (i >= 2 ? prePy : '') + py[i] + '\n' + pyChecks[i]);
+      await writeFile(pf, py[i]);
       await verifyProgram('python', pf);
     }
   } finally {
@@ -1310,7 +1286,7 @@ test('linked visualisers preserve node identity and follow forward/backward refe
   assert.match(single.fields.status.textContent, /Display limit/);
 });
 
-test('tree traversal, BST, AVL and all five solutions execute in C++17 and Python', async () => {
+test('tree traversal, BST and AVL implementations execute in C++17 and Python', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-trees-'));
   try {
     const pages = await Promise.all(
@@ -1319,43 +1295,19 @@ test('tree traversal, BST, AVL and all five solutions execute in C++17 and Pytho
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
-    assert.equal(cpp.length, 8);
-    assert.equal(py.length, 8);
-    const preCpp =
-      '#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n';
-    const prePy =
-      'class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n';
-    const cChecks = [
-      '',
-      '',
-      '',
-      'int main(){TreeNode l{9},r{2},p{5,&l,&r};Solution s;assert((s.inorderTraversal(&p)==std::vector<int>{9,5,2}));assert(s.inorderTraversal(nullptr).empty());}',
-      'int main(){TreeNode a{6},b{4,nullptr,&a},c{12},p{8,&b,&c};Solution s;assert(s.maxDepth(&p)==3);assert(s.maxDepth(nullptr)==0);}',
-      'int main(){TreeNode a{4},b{12},p{8,&a,&b};Solution s;assert(s.searchBST(&p,12)==&b);assert(!s.searchBST(&p,5));}',
-      'int main(){TreeNode a{1},b{2,&a},c{3,&b},d{4},p{5,&c,&d};Solution s;assert(!s.isBalanced(&c));assert(!s.isBalanced(&p));assert(s.isBalanced(&b));assert(s.isBalanced(nullptr));}',
-      'int main(){TreeNode a{2},b{6},c{10},d{14},e{4,&a,&b},f{12,&c,&d},p{8,&e,&f};Solution s;assert(s.rangeSumBST(&p,4,10)==28);assert(s.rangeSumBST(&p,8,8)==8);assert(s.rangeSumBST(&p,20,30)==0);}',
-    ];
-    const pChecks = [
-      '',
-      '',
-      '',
-      'p=TreeNode(5,TreeNode(9),TreeNode(2))\ns=Solution()\nassert s.inorderTraversal(p)==[9,5,2] and s.inorderTraversal(None)==[]',
-      'p=TreeNode(8,TreeNode(4,None,TreeNode(6)),TreeNode(12))\ns=Solution()\nassert s.maxDepth(p)==3 and s.maxDepth(None)==0',
-      'p=TreeNode(8,TreeNode(4),TreeNode(12))\ns=Solution()\nassert s.searchBST(p,12) is p.right and s.searchBST(p,5) is None',
-      'a=TreeNode(1)\nb=TreeNode(2,a)\nc=TreeNode(3,b)\ns=Solution()\nassert not s.isBalanced(c) and s.isBalanced(b) and s.isBalanced(None)\np=None\nfor i in range(6000): p=TreeNode(i,p)\nassert not s.isBalanced(p)',
-      'p=TreeNode(8,TreeNode(4,TreeNode(2),TreeNode(6)),TreeNode(12,TreeNode(10),TreeNode(14)))\ns=Solution()\nassert s.rangeSumBST(p,4,10)==28 and s.rangeSumBST(p,8,8)==8 and s.rangeSumBST(p,20,30)==0',
-    ];
-    for (let i = 0; i < 8; i++) {
-      const cf = path.join(temp, 'tree' + i + '.cpp');
-      await writeFile(cf, (i >= 3 ? preCpp : '') + cpp[i] + '\n' + cChecks[i]);
+    assert.equal(cpp.length, 3);
+    assert.equal(py.length, 3);
+    for (let i = 0; i < cpp.length; i++) {
+      const cf = path.join(temp, 'example' + i + '.cpp');
+      await writeFile(cf, cpp[i]);
       await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
-      const pf = path.join(temp, 'tree' + i + '.py');
-      await writeFile(pf, (i >= 3 ? prePy : '') + py[i] + '\n' + pChecks[i]);
+      const pf = path.join(temp, 'example' + i + '.py');
+      await writeFile(pf, py[i]);
       await verifyProgram('python', pf);
     }
   } finally {
@@ -1419,7 +1371,7 @@ test('connection representations preserve edges, direction, isolated nodes and z
   }
 });
 
-test('recursion examples and three worked solutions execute in C++17 and Python', async () => {
+test('recursion examples execute in C++17 and Python', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-recursion-'));
   try {
     const pages = await Promise.all(
@@ -1428,35 +1380,19 @@ test('recursion examples and three worked solutions execute in C++17 and Python'
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...s.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
     );
-    assert.equal(cpp.length, 6);
-    assert.equal(py.length, 6);
-    const cChecks = [
-      '',
-      '',
-      '',
-      'int main(){Solution s;assert(s.numberOfSteps(0)==0);assert(s.numberOfSteps(1)==1);assert(s.numberOfSteps(14)==6);assert(s.numberOfSteps(8)==4);}',
-      'int main(){Solution s;assert(s.mySqrt(0)==0);assert(s.mySqrt(1)==1);assert(s.mySqrt(20)==4);assert(s.mySqrt(49)==7);assert(s.mySqrt(2147483647)==46340);}',
-      'int main(){Solution s;assert(s.fib(0)==0);assert(s.fib(1)==1);assert(s.fib(5)==5);assert(s.fib(10)==55);assert(s.fib(30)==832040);}',
-    ];
-    const pChecks = [
-      '',
-      '',
-      '',
-      's=Solution()\nassert s.numberOfSteps(0)==0 and s.numberOfSteps(1)==1 and s.numberOfSteps(14)==6 and s.numberOfSteps(8)==4',
-      's=Solution()\nassert s.mySqrt(0)==0 and s.mySqrt(1)==1 and s.mySqrt(20)==4 and s.mySqrt(49)==7 and s.mySqrt(2147483647)==46340',
-      's=Solution()\nassert s.fib(0)==0 and s.fib(1)==1 and s.fib(5)==5 and s.fib(10)==55 and s.fib(30)==832040',
-    ];
-    for (let i = 0; i < 6; i++) {
-      const cf = path.join(temp, 'recursion' + i + '.cpp');
-      await writeFile(cf, (i >= 3 ? '#include <cassert>\n' : '') + cpp[i] + '\n' + cChecks[i]);
+    assert.equal(cpp.length, 3);
+    assert.equal(py.length, 3);
+    for (let i = 0; i < cpp.length; i++) {
+      const cf = path.join(temp, 'example' + i + '.cpp');
+      await writeFile(cf, cpp[i]);
       await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
-      const pf = path.join(temp, 'recursion' + i + '.py');
-      await writeFile(pf, py[i] + '\n' + pChecks[i]);
+      const pf = path.join(temp, 'example' + i + '.py');
+      await writeFile(pf, py[i]);
       await verifyProgram('python', pf);
     }
   } finally {
@@ -1499,35 +1435,25 @@ async function executeExample({ cpp, py }) {
 }
 
 test(
-  'bulk curriculum examples and all 24 worked problems run in C++17 and Python',
+  'bulk standalone curriculum examples run in C++17 and Python',
   { concurrency: exampleConcurrency },
   async (t) => {
     const routes = [
       'Tries/index.md',
-      'Tries/Applications.md',
       'Sorting-Fundamentals/index.md',
       'Efficient-Sorting/index.md',
       'Non-Comparison-Sorting/index.md',
-      'Non-Comparison-Sorting/Applications.md',
       'Graphs/index.md',
-      'Graphs/Applications.md',
       'Greedy-Algorithms/index.md',
-      'Greedy-Algorithms/Applications.md',
       'Shortest-Paths/index.md',
-      'Shortest-Paths/Applications.md',
       'Disjoint-Set-Union/index.md',
       'Minimum-Spanning-Trees/index.md',
-      'Minimum-Spanning-Trees/Applications.md',
       'Dynamic-Programming/index.md',
-      'Dynamic-Programming/Applications.md',
       'Backtracking-and-Search/index.md',
-      'Backtracking-and-Search/Applications.md',
       'Probabilistic-Data-Structures/index.md',
       'Computational-Complexity/index.md',
     ];
-    const examples = await collectExamples(routes, (route) =>
-      route.endsWith('Applications.md') ? 3 : 1,
-    );
+    const examples = await collectExamples(routes, () => 1);
     await Promise.all(
       examples.map((example) => t.test(example.name, () => executeExample(example))),
     );

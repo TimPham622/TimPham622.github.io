@@ -5,7 +5,7 @@ order: 90
 
 A tree diagram for counting possibilities helps distinguish these tasks. For subsets each decision includes or excludes one item; for permutations each level chooses one of the unused items. Sudoku restricts which branches are legal. We can use the multiplication principle to understand why the number of leaves grows quickly, then use constraints to avoid generating impossible leaves.
 
-Let's work through some examples of the search methods from the previous lesson. The C++ main functions and Python assertions let us test the programs locally; for a submission, use the Solution class and the required imports instead.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 78. Subsets
 
@@ -32,7 +32,6 @@ $O(n 2^n)$ time including output copies, $O(n)$ working space excluding the outp
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <functional>
 #include <vector>
 using namespace std;
@@ -45,7 +44,6 @@ public:
         f(0);return out;
     }
 };
-int main(){vector<int>a{1,2};assert(Solution().subsets(a).size()==4);}
 ~~~
 
 **Python**
@@ -59,7 +57,6 @@ class Solution:
             f(i+1);p.append(a[i]);f(i+1);p.pop()
         f(0)
         return out
-assert len(Solution().subsets([1,2]))==4
 ~~~
 :::
 
@@ -88,7 +85,6 @@ There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <functional>
 #include <vector>
 using namespace std;
@@ -102,7 +98,6 @@ public:
         f();return out;
     }
 };
-int main(){vector<int>a{1,2,3};assert(Solution().permute(a).size()==6);}
 ~~~
 
 **Python**
@@ -118,7 +113,6 @@ class Solution:
                     used[i]=True;p.append(x);f();p.pop();used[i]=False
         f()
         return out
-assert len(Solution().permute([1,2,3]))==6
 ~~~
 :::
 
@@ -148,7 +142,6 @@ Worst-case exponential in the number of blanks $e$, with a coarse $O(9^e)$ searc
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -168,11 +161,6 @@ class Solution{
 public:
     void solveSudoku(vector<vector<char>>& b){solve(b);}
 };
-int main(){
-    const char* rows[]={"53467891.","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"};
-    vector<vector<char>>b;for(auto row:rows)b.emplace_back(row,row+9);
-    Solution().solveSudoku(b);assert(b[0][8]=='2');
-}
 ~~~
 
 **Python**
@@ -194,8 +182,5 @@ class Solution:
                         return False
             return True
         solve()
-b=[list(r) for r in ["53467891.","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"]]
-Solution().solveSudoku(b)
-assert b[0][8]=="2"
 ~~~
 :::

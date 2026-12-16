@@ -5,7 +5,7 @@ order: 90
 
 Treat each of these problems as a network first. A route exists when two locations belong to the same connected group. A grid of land cells is a network even if no edges were supplied explicitly. A prerequisite pair is a directed constraint, much like the dependencies in critical path analysis. Once the vertices and edges have been identified, the same traversal ideas can be applied to seemingly different problems.
 
-Let's use the graph algorithms from the preceding lesson in a few worked problems. The C++ main functions and Python assertions let us test the implementations locally. For LeetCode, submit the named class with the needed headers in C++, rather than the local test program.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 1971. Find if Path Exists in Graph
 
@@ -35,7 +35,6 @@ $O(V+E)$ time and $O(V+E)$ storage including the newly built adjacency list.
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <queue>
 #include <vector>
 using namespace std;
@@ -52,7 +51,6 @@ public:
         return false;
     }
 };
-int main(){vector<vector<int>>e{{0,1},{1,2}};assert(Solution().validPath(4,e,0,2));assert(!Solution().validPath(4,e,0,3));}
 ~~~
 
 **Python**
@@ -72,8 +70,6 @@ class Solution:
                 if v not in seen:
                     seen.add(v);q.append(v)
         return False
-assert Solution().validPath(4,[[0,1],[1,2]],0,2)
-assert not Solution().validPath(4,[[0,1],[1,2]],0,3)
 ~~~
 :::
 
@@ -105,7 +101,6 @@ $O(RC)$ time for $R$ rows and $C$ columns. The stack can hold $O(RC)$ cells; the
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <vector>
 #include <stack>
 using namespace std;
@@ -128,7 +123,6 @@ public:
         return ans;
     }
 };
-int main(){vector<vector<char>>g{{'1','1','0'},{'0','0','1'}};assert(Solution().numIslands(g)==2);}
 ~~~
 
 **Python**
@@ -148,7 +142,6 @@ class Solution:
                         if 0<=i<R and 0<=j<C and g[i][j]=="1":
                             g[i][j]="0";s.append((i,j))
         return ans
-assert Solution().numIslands([list("110"),list("001")])==2
 ~~~
 :::
 
@@ -180,7 +173,6 @@ $O(V+E)$ time and $O(V+E)$ storage including adjacency.
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <vector>
 #include <queue>
 using namespace std;
@@ -195,7 +187,6 @@ public:
         return count==n;
     }
 };
-int main(){vector<vector<int>>p{{1,0}};assert(Solution().canFinish(2,p));p.push_back({0,1});assert(!Solution().canFinish(2,p));}
 ~~~
 
 **Python**
@@ -213,7 +204,5 @@ class Solution:
                 d[v]-=1
                 if d[v]==0:q.append(v)
         return count==n
-assert Solution().canFinish(2,[[1,0]])
-assert not Solution().canFinish(2,[[1,0],[0,1]])
 ~~~
 :::
