@@ -23,7 +23,7 @@ temperature ← A[2]
 A[2] ← 20
 ~~~
 
-Reading `A[2]` gives 19. The last instruction replaces it with 20 without changing the length. Indexed access does not require scanning earlier entries.
+We can read `A[2]` to get 19, then replace that entry with 20 in the last instruction. The length hasn't changed, and we haven't had to visit any of the entries before it.
 
 ::: note Valid indices
 An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A)` - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
@@ -52,7 +52,7 @@ Each loop visits $n$ values. The time is $\Theta(n)$ and the extra working space
 
 ## C. Searching
 
-Knowing a value is different from knowing its position. Unless we have more information about the array, we must check entries until we find a match.
+It's worth separating the two things we might know about an entry. If we know its position, we can go directly there. If all we know is its value, then without more information we'll have to check the entries until we find it.
 
 ::: example Linear search
 Find 24 in `[18, 21, 19, 24, 22]`.
@@ -76,7 +76,7 @@ Repeated values are allowed. The procedure returns the first match or a separate
 
 ## D. Inserting and removing
 
-Think of writing a ranked results table with no blank rows. If a late result belongs near the top, all the rows below it must move down. Changing a name within an existing row is a very different operation: no other row needs to move. The same distinction explains why array updates by index can be constant time while insertion in the middle may require linear work.
+Picture a ranked results table with no empty rows. When a late result belongs near the top, we have to move all the rows beneath it down to make room. Compare that with changing a name in a row that's already there. Nothing else needs to move. That's the difference between an array update by index, which can take constant time, and a middle insertion, which may take linear time.
 
 Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
 
@@ -87,7 +87,7 @@ Insert 9 at index 1 in `[4, 7, 2]`.
 {"values":[4,7,2],"highlight":[1,2],"caption":"Move 7 and 2 one place right."}
 ~~~
 
-Make room for a new entry, move 2 to index 3, move 7 to index 2, then write 9 at index 1. Moving rightmost values first avoids overwriting them.
+I'd start at the right-hand end when making room for this new entry. Move 2 to index 3, then 7 to index 2, and finally put 9 at index 1. Working from the right means we don't accidentally overwrite a value before we've moved it.
 
 ~~~array
 {"values":[4,9,7,2],"highlight":[1],"caption":"After insertion."}

@@ -5,16 +5,16 @@ order: 29
 ---
 
 
-Some problems have a large collection of possible answers. Rather than construct every complete answer, build a partial answer and ask whether it can still become valid. If it cannot, stop exploring that branch.
+Sometimes there are so many possible answers that I'd rather not construct every complete one. We can build an answer piece by piece and check whether the choices we've made still allow us to finish it. If they don't, there's no reason to keep exploring that branch.
 
 ## A. Backtracking
 
 When solving simultaneous equations, we do not normally test every possible pair of values. We use constraints to eliminate choices that cannot work. Backtracking applies a related idea to problems whose unknowns have discrete possible values. Imagine choosing subjects for a timetable: after selecting a subject, discard any later choice that clashes with it. If no remaining choice is legal, undo the earlier decision and try another subject.
 
-A probability tree supplies the shape of the search. Each branch is a possible decision. We can cross out a whole branch as soon as its partial decisions make a valid solution impossible. This is pruning: we do not need to know the exact outcome of every descendant to know that the entire branch cannot work.
+We can use a probability tree to picture the search, with a branch for each possible decision. Once our partial decisions make a valid answer impossible, we can cross out the entire branch. This is pruning: we don't need to know the outcomes of all its descendants to know that none of them will work.
 
 
-Suppose a program must choose a subset of three items A,$B$,$C$. At each step either include the next item or leave it out. The choices form a decision tree. A call remembers the decisions made so far.
+Take three items A,$B$,$C$ and suppose we want to choose a subset. As we go through the items, we either include the next one or leave it out. Draw those choices as a tree and we'll have a way to follow the decisions remembered by each call.
 
 ~~~tikz Decision tree for including or excluding the first two items
 \begin{tikzpicture}

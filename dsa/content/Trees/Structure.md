@@ -6,7 +6,7 @@ description: Understand rooted trees, binary trees, depth, height and shape.
 
 ## A. Branching from a node
 
-A folder may contain several other folders. Each of those can contain more folders. Unlike a linked list, there is no single next item: we may choose among several children.
+Imagine looking through the folders on your computer. Inside a folder we might find several more folders, each containing others. With a linked list we could only follow the next entry, whereas here we have a choice of children.
 
 ~~~tikz Rooted folder tree
 \begin{tikzpicture}
@@ -47,7 +47,7 @@ A tree of $n$ nodes has $n-1$ edges: each non-root node accounts for exactly one
 
 ## B. Binary trees
 
-Imagine a probability experiment with two possible outcomes at each stage, such as success and failure. After one stage there are two possible sequences. After two stages there are four, and after three there are eight. This geometric growth is the reason a binary tree can represent many items without being very tall. A binary tree does not require two children at every node, but it cannot have more than two.
+Think of a probability experiment where each stage has two possible outcomes, such as success or failure. We get two possible sequences after one stage, four after two and eight after three. That geometric growth gives us an idea of how a binary tree can hold many items without being particularly tall. A node doesn't need two children, but it can never have more than two.
 
 ~~~tikz Success-failure experiment creates up to twice as many nodes at each successive depth
 \begin{tikzpicture}
@@ -89,7 +89,7 @@ root.left.right ← NEW NODE(6)
 \end{tikzpicture}
 ~~~
 
-A binary tree does not necessarily have sorted values. The example happens to be sorted by the binary search tree rule, which we introduce later.
+Don't assume that just because we've drawn a binary tree, its values are sorted. This particular example follows the binary search tree rule, which we'll introduce later.
 
 ## C. Depth and height
 

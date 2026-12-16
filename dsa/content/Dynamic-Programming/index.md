@@ -5,13 +5,13 @@ order: 28
 ---
 
 
-Recursion lets us describe an answer using smaller answers. But what if several branches of the computation ask the same question? Instead of solving it repeatedly, we can save the answer and use it again. Dynamic programming (DP) organises a computation around these reusable smaller results.
+We've already used recursion to express an answer in terms of smaller answers. Sometimes, though, several branches of the computation need exactly the same result. Instead of calculating it every time, we can store it when we first work it out. That's the idea we'll develop into dynamic programming (DP).
 
 ## A. The problem with repeated recursion
 
-A recurrence relation can model a loan balance. Given the balance at month zero, calculate month one, then month two, and so on. We would normally keep a table of balances rather than recalculate month zero through month eleven every time we want another result.
+Think of calculating a loan balance month by month. Once we've worked out the balance for month one, we can use it to find month two. I'd keep those balances in a table rather than calculate months zero through eleven again whenever I need another result.
 
-A recurrence with several possible predecessor states creates a stronger reason to keep results. Suppose each new question needs the answers to the previous two questions. Expanding every request into earlier requests may ask for the same answer in several places. But a state is a question, not a particular function invocation. If its inputs have not changed, its answer does not change. Keeping one answer per state is the first idea behind dynamic programming.
+This becomes particularly useful when each new calculation depends on the answers to the previous two. If we expand all those requests into smaller ones, we'll come across the same request in several places. I think of a state as the question we're trying to answer, rather than as a particular invocation of a function. If its inputs haven't changed, we can keep the answer we've already found.
 
 
 Imagine a staircase of $n$ steps. We can move one or two steps at a time. Let `ways(n)` count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of $n-1$ steps. If it uses two, the rest has $n-2$ steps. These are disjoint choices, so add the counts.

@@ -5,13 +5,13 @@ description: Extend two pointers, variable windows and prefix sums to practical 
 ---
 
 
-The [Array patterns lesson](/DSA-Guide/Arrays/Patterns/) introduced two pointers, fixed-length windows and running totals. Here we develop the same ideas further. The central question is what information can be kept from the part we have already processed, so we do not have to start over at every position.
+In the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/), we used two pointers, fixed-length windows and running totals. I'd like to build on those ideas here by looking at what we can carry forward from the part of the array we've already processed. That way, we don't have to redo the whole calculation at each position.
 
 ## A. Two pointers moving in the same direction
 
-The earlier pair-sum example moved two indices towards each other. Two pointers do not have to move in opposite directions. Suppose we have a sorted array `[1,1,2,2,4]` and want to remove repeated values without creating another array.
+In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself.
 
-Let read identify the next entry to inspect, and let write identify the next free position in the result. The prefix before write is the answer built so far. When read encounters a new value, copy it into position write and move write forward. Otherwise just advance read.
+I'll use read for the next entry we're inspecting and write for the next position in the result. Everything before write already belongs to the answer. When we encounter a new value, copy it into that position and advance write. If it's a repeat, just move read.
 
 ~~~array
 {"values":[1,1,2,2,4],"highlight":[1],"caption":"The second 1 is a duplicate. Read moves; write stays."}
@@ -45,7 +45,7 @@ The returned length tells us how much of the array is meaningful; the remaining 
 
 Suppose you are comparing stretches of a time series, but the length is not fixed. You want the longest run of observations meeting a condition. If adding a new observation breaks the rule, and removing observations from the beginning can restore it, the earlier window already contains most of the information needed for the next candidate. The important question is whether shrinking a window can actually repair the condition. Unlike a fixed moving average, a variable window chooses its own length.
 
-A fixed window has a length chosen before the scan. What if the problem asks for the longest consecutive range satisfying a rule? The right index can extend the window, and the left index can remove entries until the rule is satisfied again.
+With a fixed window, we've decided on its length before the scan starts. For a longest consecutive range satisfying a rule, we can instead use the right index to extend the window, then remove entries at the left until the rule holds again.
 
 Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add `a`, `b` and `c`. The fourth character repeats `a`. Remove characters from the left until that `a` is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
 

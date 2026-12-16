@@ -8,9 +8,9 @@ description: Choose ordered collections and practise traversal, tree height, sea
 
 Consider a results table where students can arrive with new marks throughout the day. If all we need is a particular student's record, a map keyed by student ID may be sufficient. If we need every mark within a range, the order itself is useful information. On a number line, a range query identifies a connected interval. An ordered tree can skip subtrees lying outside that interval and report the keys inside it. That is the reason to pay for maintaining an ordered structure.
 
-The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) introduced sets and maps. A balanced search tree can implement the same ADTs, with the extra benefit of keeping keys in sorted order. This is useful when the question involves more than a single key.
+We've already used sets and maps in the [Hash Tables chapter](/DSA-Guide/Hash-Tables/). We can implement the same ADTs with a balanced search tree and keep the keys sorted at the same time. That becomes useful when we're interested in more than one particular key.
 
-Suppose a library indexes books by a catalogue number. We may want the first number at least 50, or all records numbered between 50 and 80. A hash table does not directly tell us which key comes next. A BST can follow its ordering rule to narrow the search.
+Imagine looking up books in a library by their catalogue numbers. We might want the first number at least 50, or all the numbers from 50 to 80. With a hash table we can't immediately work out which key follows another. In a BST we can use the order to narrow down the search.
 
 ~~~context
 {
@@ -28,7 +28,7 @@ Suppose a library indexes books by a catalogue number. We may want the first num
 }
 ~~~
 
-For an inclusive range [low, high], do an inorder traversal but skip branches that cannot contain qualifying keys. If a node's key is below low, every key on its left is too small. If it exceeds high, every key on its right is too large.
+For an inclusive range [low, high], I'd start with inorder traversal and skip any branches we know can't contain an answer. When the node's key is below low, everything on its left is too small. When it exceeds high, everything on its right is too large.
 
 ~~~pseudocode
 PROCEDURE report_range(p, low, high)

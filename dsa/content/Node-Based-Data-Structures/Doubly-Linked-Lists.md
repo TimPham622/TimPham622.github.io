@@ -8,7 +8,7 @@ description: Link nodes in both directions, implement stacks and queues, and pra
 
 A railway line whose trains travel in either direction has two useful neighbouring stations for each interior station. A one-way route description can tell us the next station, but it cannot tell us the preceding station without tracing from the beginning. Recording both directions trades extra storage for faster movement backwards. In a doubly linked list each pair of neighbouring nodes must agree about the connection, just as a station listed immediately after another must list it immediately before itself.
 
-Suppose we know the last node of a singly linked list and want to remove it. We cannot follow next to find the preceding node. We must start at head and search until we reach it.
+Say we're holding a reference to the last node in a singly linked list and want to remove it. There's no next reference we can follow to find its predecessor. We'd have to go back to head and walk through the list.
 
 A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node's prev and the last node's next are `NONE`.
 
@@ -30,11 +30,11 @@ A doubly linked list solves this problem by storing two references per node: nex
 \end{tikzpicture}
 ~~~
 
-If `a.next` refers to $b$, then `b.prev` must refer to a. Both connections must agree. This lets us move forwards from head or backwards from tail.
+Keep both references in mind as we work through the operations. If `a.next` refers to $b$, then `b.prev` must refer to a. When they agree, we can travel forwards from head or backwards from tail.
 
 ## B. Insertion and deletion
 
-Think of editing an ordered itinerary. Removing a middle stop should join its predecessor to its successor. If either direction still points at the removed stop, navigating backwards and forwards would produce different itineraries. The two links are a consistency condition, not independent lists. This explains why a deletion needs to repair both neighbouring references.
+Imagine taking a stop out of an ordered itinerary. We'd join the stop before it to the stop after it. Leaving either direction pointing to the removed stop would give us a different itinerary depending on which way we're travelling. This is why we have to repair both neighbouring references when we delete a node.
 
 To insert a new node before an existing node $q$, let $p$ be the node before $q$. When inserting at the end, $q$ is `NONE` and $p$ is tail.
 

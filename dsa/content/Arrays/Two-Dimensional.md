@@ -8,7 +8,7 @@ description: Represent rows and columns, visit grid values, and create independe
 
 Matrices can organise information about connections, costs and changes between states. In a matrix of bus fares, a row may identify the starting suburb and a column the destination. The entry at their intersection gives the fare. A two-dimensional array stores such a table directly. It is a representation, not necessarily a matrix in the algebraic sense: it can contain names, pixels or any other values, and we need not multiply it by another matrix.
 
-A shop records the number of items sold in three categories over two days. Arrange the numbers in two rows and three columns.
+Take a shop that records sales in three categories over two days. I'll put the counts into two rows, with one column for each category.
 
 ~~~tikz Two rows and three columns, with row 1 column 2 highlighted
 \begin{tikzpicture}
@@ -36,7 +36,7 @@ x ← A[1][2]
 
 The first index selects row 1, the second selects column 2. The value is 5. For a rectangular grid of $R$ rows and $C$ columns, row indices run from 0 to $R-1$, and column indices from 0 to $C-1$.
 
-Nested lists and nested vectors can also have different row lengths. This is sometimes called a jagged array. We use rectangular grids unless stated otherwise.
+We don't have to make every row the same length in a nested list or vector. You'll sometimes hear this called a jagged array. For now, we'll stick to rectangular grids unless I specify otherwise.
 
 ## B. Visiting a grid
 
@@ -77,7 +77,7 @@ For positive dimensions there are $RC$ entries, so traversal takes $\Theta(RC)$ 
 
 ## C. Independent rows
 
-Create a new row for each row index. Otherwise a change in one row may accidentally change another.
+When we create the grid, make each row a new object. If we reuse the same row object, a change to one row may appear in another.
 
 ~~~pseudocode
 FUNCTION make_grid(R, C)
@@ -88,7 +88,7 @@ FUNCTION make_grid(R, C)
     RETURN A
 ~~~
 
-After construction, changing `A[0][1]` should not affect `A[1][1]`. In Python, repeating a list that contains a single inner list repeats references to the same inner object. Use a list comprehension to create separate rows instead.
+After we've built the grid, I want a change to `A[0][1]` to leave `A[1][1]` alone. In Python, repeating a list that contains an inner list just repeats references to that object. A list comprehension gives us a separate row each time.
 
 ## D. Standard library API
 

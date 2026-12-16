@@ -6,7 +6,7 @@ description: Analyse recursive work using recurrences, call trees and a preview 
 
 ## A. Counting recursive work
 
-A recurrence can describe the cost of an algorithm as well as its answer. Think of a sequence of tasks where each new task requires one smaller task and one extra action. If $T(n)=T(n-1)+1$, the cost increases by a fixed amount per step, like an arithmetic sequence. In contrast, when a call creates two independent smaller calls, the number of calls can grow like a branching geometric sequence. To understand the total, ask how many calls exist at each depth and how much work each does.
+We can use a recurrence to work out the cost of a recursive algorithm as well as its result. If we have one smaller task and one extra action, we can write $T(n)=T(n-1)+1$. The work goes up by a fixed amount per step, much like an arithmetic sequence. Two independent recursive calls can instead produce a branching geometric sequence. I find it useful to look at the number of calls at each depth and the amount of work done by each.
 
 A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A **recurrence relation** expresses a quantity in terms of its values at smaller inputs.
 
@@ -32,7 +32,7 @@ Since each call performs constant work, the time is $\Theta(n+1)$ and so is the 
 
 ## B. Reducing the problem by half
 
-Suppose we have a sorted array and want to find a target. Compare the target with the middle entry. If it is smaller, only the left half could contain it; if larger, only the right half could contain it.
+Suppose our array is sorted. I'd compare the target with its middle entry first. If the target is smaller, it can only be in the left half; if it's larger, we only need to look in the right half.
 
 This method is called binary search. Use a half-open interval $[lo, hi)$: lo is included and hi is excluded. When lo equals hi the search range is empty.
 
@@ -70,7 +70,7 @@ FUNCTION search(a, x, lo, hi)
 \end{tikzpicture}
 ~~~
 
-The example compares 12, then 5, then 9. At each unsuccessful comparison, the remaining range has at most half as many entries. For an original range of size $n$, after $k$ such comparisons it has at most $n/2^k$ entries.
+In the example we compare 12, then 5, then 9. After each unsuccessful comparison we're left with at most half the entries we had before. Starting with $n$ entries, that means we have at most $n/2^k$ after $k$ such comparisons.
 
 To reach a range containing at most one entry, require
 

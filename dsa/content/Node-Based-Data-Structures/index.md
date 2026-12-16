@@ -13,13 +13,13 @@ A **node** is a record that stores a value and one or more connections to other 
 
 Think about a set of numbered equations on separate pages. One solution step might refer to another equation by its label rather than requiring that equation to sit on the next page. We can move the pages without changing the mathematical relationships, as long as the labels still identify the correct equations. A linked structure gives a program that kind of freedom. A node's position in the logical sequence comes from its links, not its physical location in storage.
 
-In the [Arrays chapter](/DSA-Guide/Arrays/) we saw that a C++ `vector` normally stores its elements next to each other in memory. A CPython `list` stores neighbouring references to objects instead. Both give direct access by index.
+Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that a C++ `vector` normally stores its elements beside one another in memory. A CPython `list` instead keeps neighbouring references to objects. In either case we can go straight to an index.
 
 ~~~array
 {"values":[12,7,19,4],"highlight":[2],"caption":"An indexed sequence. Index 2 identifies the value 19 directly."}
 ~~~
 
-With linked storage, each node can be allocated separately. Instead of calculating the position of the next entry, we follow a connection stored in the current node.
+Now imagine allocating each node separately. Rather than calculating where the next entry sits in memory, we can just follow the connection in the node we're currently visiting.
 
 ~~~tikz Four linked nodes at separate positions, with arrows showing their logical order
 \begin{tikzpicture}
@@ -36,7 +36,7 @@ With linked storage, each node can be allocated separately. Instead of calculati
 \end{tikzpicture}
 ~~~
 
-The order is still 12, 7, 19, 4, regardless of where the nodes happen to be stored. The picture is a logical illustration, not a map of real memory addresses.
+We can still read the sequence as 12, 7, 19, 4, wherever those nodes happen to be in memory. The picture is showing their logical order, rather than their actual addresses.
 
 ## B. References
 

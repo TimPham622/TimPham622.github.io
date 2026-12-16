@@ -5,7 +5,7 @@ order: 27
 ---
 
 
-Suppose we want to connect a collection of buildings with cables. Every building must be able to communicate with every other building, but there is no need to build every possible connection. Each possible cable has a cost. We want the cheapest collection that connects everyone.
+Imagine we're connecting a collection of buildings with cables. Every building needs to be able to communicate with the others, but we don't need a direct cable between every pair. Each possible connection has a cost, and we'd like to choose the cheapest collection of cables that connects everyone.
 
 ## A. Spanning trees
 
@@ -30,7 +30,7 @@ A spanning tree of a connected undirected graph uses all its vertices, remains c
 \end{tikzpicture}
 ~~~
 
-The selected costs add to 6. A shortest-path tree has a different goal: minimise the distance from a selected start to each vertex. An MST minimises the total cost of the selected connections, regardless of the route length between individual vertices.
+Add the selected costs and we get 6. Compare this with the shortest-path trees we used before. There we were interested in the distance from one starting vertex to each of the others. Here we're minimising the total cost of the selected connections, regardless of how long the individual routes are.
 
 ## B. The safe edge idea
 

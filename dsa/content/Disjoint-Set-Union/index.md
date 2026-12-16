@@ -5,16 +5,16 @@ order: 26
 ---
 
 
-Imagine computers being connected one cable at a time. After each addition, we want to know whether two computers are in the same connected group. Running BFS from scratch after every addition would repeat work. Instead, keep track of which group each computer belongs to.
+Say we're connecting computers with cables, one at a time. After each cable is added we'd like to know whether two computers belong to the same connected group. We could run BFS again for every addition, but we'd keep doing work we've already done. I'd rather keep track of the groups as they change.
 
 ## A. Groups and representatives
 
-Imagine a class divided into study groups. Initially every student works alone. If two groups agree to combine, everybody in either group now belongs to the same group. We do not want to rewrite every student's record each time two groups merge. Give each group a representative, and make the old representative of one group refer to the other. Each student's membership can then be found by following references. In mathematics the groups form a partition of a set: every element belongs to exactly one group.
+Picture a class where every student starts out working alone. When two study groups merge, everyone in either group now belongs to the combined group. Instead of updating every student's record, we'll give each group a representative and link one old representative to the other. We can then follow those links to find a student's group. In mathematical terms the groups form a partition of a set: each element belongs to exactly one group.
 
 
 A disjoint-set union structure (DSU), also called union-find, maintains groups that do not overlap. Initially every element is alone. A representative identifies a group. FIND returns the representative of an element; UNION joins two groups.
 
-Store parent links. A representative points to itself. To find the group of $x$, follow parents until reaching such a root. The exact root label does not matter; two elements are in the same group if their roots match.
+We'll store parent links, with each representative pointing to itself. To find the group containing $x$, keep following those links until we reach a root. We don't care which label the root has; we only need to know whether two elements have the same root.
 
 ~~~tikz Disjoint groups with root zero and root three, before union
 \begin{tikzpicture}

@@ -8,13 +8,13 @@ description: Understand separate chaining, linear probing, deletion, load factor
 
 Imagine distributing records independently into $m$ equally likely pigeonholes. For a fixed pair of distinct records, the first chooses some hole, and the second matches it with probability $1/m$. With many records, there are many possible pairs, so some collision can be quite likely even before the average hole is full. This is a probability model for a well-distributed hash function, not an assertion that all real keys are independent random outcomes.
 
-A collision therefore cannot be treated as an error that will never occur. It is something the table must be designed to handle.
+We shouldn't assume collisions are errors that won't happen in practice. We need to design the table to deal with them.
 
-In the previous lesson, the keys 12, 19 and 26 all mapped to index 5 when the capacity was 7. If we simply placed each new key in that cell, we would overwrite a different key and lose its value.
+Remember the keys 12, 19 and 26 from the previous lesson. With capacity 7, they all led us to index 5. If we simply wrote each new key into that cell, we'd lose the earlier keys and their values.
 
-There are two common approaches. We can store several entries at a position, or look for another position in the same array.
+I'd consider two ways to handle this. We could let each position hold several entries, or we could look for another position in the array.
 
-Both approaches must preserve the same map behaviour: each key has at most one value. Finding a matching index is only the beginning of the search, because the index may belong to several different keys. We need to compare the original keys to tell them apart.
+Whichever we choose, a key still needs to have at most one value in the map. When we find the index, we haven't necessarily found the right key yet. We have to compare the original keys to distinguish the entries.
 
 ## B. Separate chaining
 

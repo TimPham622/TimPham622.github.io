@@ -21,7 +21,7 @@ Think of an inequality on a number line. If a chosen boundary is $b$, every numb
 \end{tikzpicture}
 ~~~
 
-A hash table is useful when we want a particular key. But suppose we also want the keys in sorted order, or all the keys between two bounds. A binary search tree (BST) keeps the order as part of its structure.
+We already have hash tables for finding particular keys. Here I'd also like to be able to read the keys in sorted order or find those between two bounds. We'll use a binary search tree (BST), where that ordering is part of the structure itself.
 
 ::: definition Search tree rule
 For every node, all keys in its left subtree are smaller than its key, and all keys in its right subtree are larger. In this lesson we store distinct keys; inserting an existing key changes nothing.
@@ -40,7 +40,7 @@ For every node, all keys in its left subtree are smaller than its key, and all k
 \end{tikzpicture}
 ~~~
 
-To find 6, compare it with 8. Every key in the right subtree exceeds 8, so none can be 6. Go left to 4. Since 6 is larger than 4, go right. The next node matches.
+Follow the search for 6 with me. We start by comparing it with 8. Everything in the right subtree is greater than 8, so we can forget about that subtree and go left to 4. This time 6 is larger, so we go right and find the matching node.
 
 ~~~pseudocode
 FUNCTION search(p, x)
@@ -62,7 +62,7 @@ Comparing each parent only with its immediate children is insufficient. For exam
 
 ## B. Insertion
 
-Search for the new key. If the key is absent, the search ends at a missing child. Connect a new leaf there.
+For insertion, we can begin exactly as we did for search. If the key isn't already there, we'll arrive at a missing child. That's where we connect a new leaf.
 
 ~~~pseudocode
 FUNCTION insert(p, x)

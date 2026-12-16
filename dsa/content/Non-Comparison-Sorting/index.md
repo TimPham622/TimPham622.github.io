@@ -5,15 +5,15 @@ order: 16
 ---
 
 
-The previous sorts learn the ordering by comparing entries. If the keys are integers in a small range, we can sometimes use their values directly as indices. That extra information changes the problem.
+So far we've worked out the order by comparing entries. If we're given integers within a small range, we can do something different: use those values as indices themselves. We'll make use of that extra information here.
 
 ## A. Counting sort
 
 A frequency table records how many observations have each possible value. When the possible values are small integers, the row labels themselves can be used as counter indices. Reading the rows from smallest to largest and writing each value its recorded number of times reconstructs the sorted data. There is no need to compare every pair of observations. The method depends on the number of possible labels: a huge range with only a few observations may waste considerable space.
 
-For records rather than bare numbers, cumulative frequency gives the output boundaries. The cumulative count through a key tells us where that key's group ends in the sorted list. This is why the stable version uses prefix sums of frequencies.
+When we're sorting records rather than just numbers, we can use cumulative frequencies to work out where each group ends in the output. That's why we'll need prefix sums of the frequencies for the stable version.
 
-Suppose we have `[3,1,2,1,0]`, and every number is between 0 and 3. Make four counters. Reading a 1 increments counter 1; reading a 3 increments counter 3.
+Say we've got `[3,1,2,1,0]`, with all the values between 0 and 3. I'll make four counters. Whenever we read a 1, we increment counter 1, and when we read a 3, we increment counter 3.
 
 ~~~array
 {"values":[1,2,1,1],"highlight":[1],"caption":"Counts for keys 0 through 3. Key 1 occurs twice."}

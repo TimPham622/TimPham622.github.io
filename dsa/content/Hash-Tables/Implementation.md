@@ -6,19 +6,19 @@ description: Implement integer-key maps with separate chaining and linear probin
 
 ## A. What our map must do
 
-Think of the two implementations as different filing systems for the same student register. In chaining, every labelled drawer can contain several folders. In probing, a full drawer means we follow a fixed rule to inspect other drawers. In both cases we must still compare the full ID before returning a record. A matching drawer number is only a clue, never proof that we found the right student.
+Picture two ways of filing the same student register. With chaining, a labelled drawer can hold several folders. With probing, if the drawer is full we follow a rule for checking other drawers. Either way, I'd still check the full student ID before returning a record. The drawer number alone doesn't identify the student.
 
 Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and `None` in Python (`None` is not a permitted stored value in the teaching map). Zero and negative values are valid.
 
 An optional result is a result that may contain an integer or may say "no value". This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.
 
-The collision lesson derived all operations in pseudocode. The implementations below preserve the same decisions, including checking for an existing key before inserting, treating deletion correctly and recalculating indices when capacity changes.
+We've already worked out the operations in pseudocode in the collision lesson. As we turn those into C++ and Python, we still need to look for an existing key before inserting, handle deletion properly and recalculate indices when the capacity changes.
 
 We use the simple modulo hash from the earlier lesson. It is easy to calculate by hand, but certain input patterns can make many keys land in the same bucket. It is a teaching function, not a guarantee of fast lookup for every input. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.
 
 ### Checking behaviour before writing code
 
-A useful test sequence is to insert colliding keys, update an existing key, remove a key that lies on a probe path, and check that the other keys can still be found.
+I'd test this by inserting some keys that collide, updating one that's already there, and then removing a key on a probe path. Afterwards, we need to be able to find the other keys.
 
 ~~~pseudocode
 table ← CREATE()

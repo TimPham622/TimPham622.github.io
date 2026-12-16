@@ -7,7 +7,7 @@ description: Store relationships using edge lists, adjacency matrices and adjace
 
 A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
 
-Suppose five computers, A, $B$, $C$, $D$ and $E$, belong to a network. Some pairs have direct connections. We want to answer questions such as whether A is directly connected to $C$, which computers can receive data directly from $B$, and how much storage is needed to remember all the connections.
+Imagine we have five computers, A, $B$, $C$, $D$ and $E$, on a network with direct connections between some of them. We might want to check whether A is connected directly to $C$, find the computers that can receive data directly from $B$, or work out how much memory we need to represent the network.
 
 ~~~tikz Five computers A through E, with connections AB, AC, BC and BD; E has no connections
 \begin{tikzpicture}
@@ -20,7 +20,7 @@ Suppose five computers, A, $B$, $C$, $D$ and $E$, belong to a network. Some pair
 \end{tikzpicture}
 ~~~
 
-We can store exactly this information in several ways using the arrays and maps we already know. The choice affects which questions are quick to answer.
+We've already seen arrays and maps, and we can use either in several ways to represent exactly the same connections. What I'd like to focus on is how that choice changes the work involved in answering each question.
 
 ## A. Storing connections
 
@@ -28,7 +28,7 @@ Each computer is a node, also called a vertex. Each direct connection is an edge
 
 Let $V$ denote the number of nodes and $E$ the number of edges (here the mathematical symbol $E$ counts edges, rather than naming computer $E$). This example has five nodes and four edges.
 
-We first use two-way connections, no connections from a node to itself, and at most one connection per pair. Later we will allow one-way connections and attach values to edges.
+For now, we'll use connections in both directions, with no connections from a node back to itself and at most one connection between any pair. Later we'll give connections a direction and attach values to them.
 
 A tree is one particular arrangement of nodes and edges. As seen in [Tree structure](/DSA-Guide/Trees/Structure/), a tree is connected and has no cycles. A general network may have loops of connections and isolated nodes. We will study the algorithms that use these connections in the Graphs chapter.
 

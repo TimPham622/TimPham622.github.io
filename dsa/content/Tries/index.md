@@ -5,7 +5,7 @@ order: 11
 ---
 
 
-A search box suggests words as we type. If we type "ca", we want to find words starting with those letters, without reading every word in the dictionary. A hash table is good at checking a whole word, but it does not directly group all words with a common beginning.
+Think about typing "ca" into a search box. We'd like suggestions starting with those letters without checking the entire dictionary. A hash table can tell us whether a complete word is present, but it doesn't naturally give us all the words with that beginning.
 
 ## A. Sharing prefixes
 
@@ -28,13 +28,13 @@ A prefix is the beginning of a string. The words cat, car and care share the pre
 \end{tikzpicture}
 ~~~
 
-The root represents the empty prefix. Following $c$ then a then $r$ reaches the node for car. Mark that node as a completed word, even though it has a child $e$. Without the completed-word flag we could not tell whether car is stored or merely the beginning of care.
+Start at the root, which represents the empty prefix. Follow $c$, then a, then $r$ to reach car. We need to mark car as a completed word even though that node has a child $e$. Otherwise we'd have no way of telling whether car is a stored word or just the beginning of care.
 
 Each node holds a map from characters to child nodes, and a boolean terminal flag. The [Trees](/DSA-Guide/Trees/) and [Hash Tables](/DSA-Guide/Hash-Tables/) chapters supply these ideas.
 
 ## B. Inserting and searching
 
-Start at the root. For each character, reuse the existing child if it exists. Otherwise create it. After the last character mark the node terminal. Inserting the same word twice has no effect on a set of words.
+I'd insert a word by starting at the root and following one child per character, creating the child whenever it doesn't already exist. Once we've processed the last character, mark that node terminal. If the word was already present, our set of words hasn't changed.
 
 ~~~pseudocode
 PROCEDURE insert(word)

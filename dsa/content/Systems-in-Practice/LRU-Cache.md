@@ -8,7 +8,7 @@ Imagine a small cache with room for two web pages. You open page A and then page
 
 If we always remove the oldest *inserted* page, we would remove A. But you just used A. Page B is the one you have gone longest without using. That is the idea behind **least recently used**, or **LRU**, eviction.
 
-This lesson builds an integer-key, integer-value cache. Its limit is a number of entries, not a number of bytes. It has no expiry times or persistent storage. That leaves one question for us to solve: how can we find a key and update its recency without scanning the other entries?
+We'll build a cache with integer keys and values. I'll limit the number of entries rather than the number of bytes, and leave out expiry times and persistent storage. What we need to work out is how to find a key and update its recency without going through the other entries.
 
 ## A. Behaviour before storage
 
@@ -41,7 +41,7 @@ Notice that recency measures **use**, not insertion time. We also need a clear r
 
 ## B. Why one data structure is insufficient
 
-Start with a hash map. From [Hash tables](/DSA-Guide/Hash-Tables/), we know that a map can find a key in expected constant time. But it does not tell us which entry was used longest ago. We could attach a timestamp to every entry and scan for the oldest timestamp whenever we need space. That scan takes $O(n)$ time for $n$ stored entries.
+I'd start with a hash map. Recall from [Hash tables](/DSA-Guide/Hash-Tables/) that we can find a key in expected constant time. That doesn't tell us which entry was used longest ago, though. We could give each entry a timestamp and search for the oldest one whenever we're out of space, but that costs $O(n)$ time for $n$ stored entries.
 
 Now try a list ordered from least recent to most recent. Eviction is easy: remove the first entry. If we already have a reference to some node, we can move it to the end quickly. But finding a particular key by walking the list can still take $O(n)$ time.
 

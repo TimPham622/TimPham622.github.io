@@ -6,11 +6,11 @@ description: Build a small limit-order book with price priority, FIFO queues and
 
 Imagine two people want to trade the same item. One person offers to sell five units for 101 price ticks each. Another is willing to buy up to seven units and pay as much as 103 ticks. A trade can happen because the buyer's limit is at least the seller's price.
 
-But now suppose there are *two* sellers at 101. Who sells first? And what if the buyer wants more units than the first seller has?
+Now suppose two sellers are both asking 101. We need a rule for deciding which order trades first, and a way to handle a buyer who wants more units than that seller has.
 
-This is where an **order book** and a **matching engine** fit together. The book stores orders that have not yet traded. The engine checks whether a new order can trade against those already waiting.
+We'll use an **order book** to keep the orders that haven't traded and a **matching engine** to check whether each new order can trade against the waiting ones.
 
-Our version accepts only **limit orders**: each order states a side (buy or sell), an integer price and a positive integer quantity. Prices are whole ticks so we do not have floating-point rounding questions. The engine processes one order completely before accepting the next. It has no cancellation, market orders, fees or simultaneous users.
+For this implementation, we'll only accept **limit orders**. Each order gives us a side (buy or sell), an integer price and a positive integer quantity. We'll use whole ticks for prices to avoid floating-point rounding issues, and process one order completely before accepting the next. There won't be cancellation, market orders, fees or simultaneous users.
 
 ## A. Agree on the rules first
 

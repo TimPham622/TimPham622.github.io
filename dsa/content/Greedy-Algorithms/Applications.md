@@ -5,7 +5,7 @@ order: 90
 
 An optimisation question in mathematics often begins by identifying what must be maximised and what constraints must remain true. The same habit helps with these problems. Look for a choice that cannot reduce the best attainable result. For cookies it is an allocation choice; for intervals it is the earliest finishing time; for jumps it is a reachable boundary. The explanation of why a choice is safe is more useful than the label greedy on its own.
 
-The following problems connect the algorithm to practical questions. The C++ main functions and Python assertions are local tests; submit the named class and needed imports to LeetCode.
+We'll work through some practical problems using the greedy idea. I've included main functions in C++ and assertions in Python for testing locally. Submit the named class and needed imports to LeetCode, without the local test code.
 
 ## A. 455. Assign Cookies
 

@@ -19,9 +19,9 @@ In algebra, solving $a+b=T$ means that choosing one value determines what the ot
 \end{tikzpicture}
 ~~~
 
-Suppose an array is sorted from smallest to largest and we want two different positions whose values add to a target. Checking every pair may take quadratic time.
+We're starting with a sorted array and a target sum. We want to find two different positions whose values add to that target. We could look at every pair, but that may take quadratic time.
 
-Start at opposite ends. The variables left and right hold the two indices. They are often called pointers, but here they are ordinary integer positions, not C++ memory addresses.
+Instead, I'll start with an index at either end. We call them left and right. You'll often hear these referred to as pointers, but in this example they're just integer positions in the array, not C++ memory addresses.
 
 ::: example Target sum
 Find two values that add to 11 in `[1, 3, 4, 7, 9]`.
@@ -30,7 +30,9 @@ Find two values that add to 11 in `[1, 3, 4, 7, 9]`.
 {"values":[1,3,4,7,9],"highlight":[0,4],"caption":"Start at the two ends."}
 ~~~
 
-If the sum is too small, the left value cannot form the target with any remaining value: even its largest available partner is too small. Move left one place right. If the sum is too large, even the smallest available partner of the right value is too large. Move right one place left.
+Now look at what the sum tells us. If it's too small, the value on the left can't make the target with any of the remaining values, because we've already tried its largest available partner. So we move left one place to the right.
+
+If the sum is too large, the same reasoning applies at the other end: even the smallest partner of the right value is too large. Move right one place to the left.
 
 | Left index | Right index | Sum | Action |
 | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ This reasoning requires sorted values. Sorting an unsorted array adds its own ti
 
 ## B. Sliding windows
 
-A moving average uses this pattern. Imagine tracking a three-day average of daily sales. Tomorrow's average shares two observations with today's average. Recalculating all three entries ignores that overlap. Keep the total of the current window; subtract the oldest observation, add the newest, then divide by three. The division is only needed when we want the average.
+We can see the same idea when calculating a moving average. Say we're following a three-day average of daily sales. Tomorrow's average will have two of today's observations in it, so it makes sense to keep today's total. Subtract the oldest reading and add the newest. We only need to divide by three when we actually want the average.
 
 ~~~tikz Two consecutive three-observation windows share their middle observations
 \begin{tikzpicture}

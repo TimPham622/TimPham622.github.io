@@ -5,7 +5,7 @@ order: 23
 ---
 
 
-In [Representing connections](/DSA-Guide/Representing-Connections/) we learned how to store a network. Now we want to use those connections to answer questions. Can a message reach another computer? What is the smallest number of direct connections it must cross? Can we arrange a collection of tasks so each prerequisite is completed before the task that needs it?
+In [Representing connections](/DSA-Guide/Representing-Connections/) we worked out how to store a network. Now we'll use that information. I'd like to be able to tell whether a message can reach another computer and how many direct connections it needs to cross at a minimum. We'll also use graphs to order tasks so their prerequisites are completed first.
 
 ## A. Graph terminology
 
@@ -24,7 +24,7 @@ A graph consists of vertices (nodes) and edges (connections). An undirected edge
 
 A path is a sequence of vertices with an edge between consecutive vertices. A cycle returns to its starting vertex without repeating the other vertices. The graph above has a cycle A–$B$–$C$–A. $E$ is isolated. A connected component of an undirected graph is a maximal group in which every vertex can reach every other vertex. There are two components here.
 
-Unlike trees, graphs can offer several ways to reach the same vertex. If a traversal follows edges without remembering what it has visited, it can return to A forever. We need a visited collection.
+There's a difference from our tree traversals that we need to account for here. A graph may give us several routes to the same vertex. If we just keep following edges, we could return to A over and over. So we'll keep track of the vertices we've already visited.
 
 ## B. Breadth-first search (BFS)
 

@@ -14,7 +14,9 @@ Advanced topics develops [Probabilistic data structures](/DSA-Guide/Probabilisti
 
 The Applications group is the next step after the individual techniques: [Building small systems](/DSA-Guide/Systems-in-Practice/) combines data structures in an LRU cache, a price–time matching engine and a dependency-aware task scheduler. Each lesson derives one algorithm and ends with executable C++17 and Python implementations. These examples are small systems, not full production services.
 
-You do not need to know these data structures before starting. The examples assume basic familiarity with variables, arrays, loops and conditions. The mathematical explanations use algebra, sequences and logarithms. We introduce new technical terms when they become useful.
+You don't need to know any of these structures before we begin. I'll assume you're familiar with variables, arrays, loops and conditions, as well as some algebra, sequences and logarithms. We'll introduce the technical terms as we need them.
 
-Read the explanation and follow the worked example before looking at the C++ or Python implementation. The pseudocode expresses the same instructions without requiring either language's syntax. Where a problem has a collapsible worked solution, the explanation is inside the solution along with the code.
+I'd start by reading the explanation and tracing the worked example, before opening either implementation. We use pseudocode to describe the same instructions without committing to C++ or Python syntax.
+
+For the problems with collapsible solutions, you'll find the reasoning alongside the code inside the solution.
 

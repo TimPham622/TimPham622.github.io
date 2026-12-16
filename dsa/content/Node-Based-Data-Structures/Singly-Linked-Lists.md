@@ -22,11 +22,11 @@ A singly linked list stores a value and a next reference in every node. The list
 \end{tikzpicture}
 ~~~
 
-An arrow represents the next reference. It does not mean that the nodes are stored next to one another.
+Follow the arrows to read the list in order. Each arrow is a next reference; the nodes themselves don't have to sit beside one another in memory.
 
 ## B. Reading and searching
 
-Start at head and follow next until reaching the wanted position or the end. A separate variable current keeps track of the node we are visiting. Changing current does not change head.
+I'd start at head and follow next until I reach the position I'm looking for, or the list ends. We use a separate variable current for the node we're visiting, so advancing current leaves head where it was.
 
 ~~~pseudocode
 FUNCTION node_at(i)
@@ -65,7 +65,7 @@ FUNCTION count(p)
     RETURN 1 + count(p.next)
 ~~~
 
-For $4 \to  7 \to  2$ the last call returns zero, and the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. Our list stores the size separately so reading its size takes constant time.
+Follow $4 \to  7 \to  2$ through the calls. The last one returns zero; as we work back towards the beginning, the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. In our implementation we've kept the count as part of the list, so we can read its size in constant time.
 
 ## C. Insertion
 

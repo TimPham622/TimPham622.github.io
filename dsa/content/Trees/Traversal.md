@@ -6,7 +6,7 @@ description: Derive recursive and iterative depth-first traversal and queue-base
 
 ## A. Choosing an order
 
-When reading a probability tree, you might follow an entire sequence of outcomes to its end before returning to try another sequence. Or you might finish drawing all first-stage possibilities before starting the second stage. These are two natural ways to explore a branching structure. The first is depth-first: finish a branch before moving on. The second is breadth-first: complete one level at a time. Both can visit the same nodes, but the order affects what information is available early.
+When we read a probability tree, we can follow one sequence of outcomes all the way to its end, then return to try another. Alternatively, we could look at all the first-stage possibilities before moving down to the second stage. We call these approaches depth-first and breadth-first respectively. We'll visit the same nodes with either method, but we'll see their information in a different order.
 
 Reading a linked list has an obvious order: follow next until it is `NONE`. At a tree node we may have two branches. A **traversal** is a procedure that visits every node in a chosen order.
 
@@ -22,7 +22,7 @@ Reading a linked list has an obvious order: follow next until it is `NONE`. At a
 \end{tikzpicture}
 ~~~
 
-We use this same tree in the examples. A visit means performing the desired action once, such as appending the node's value to a result.
+I'll keep using the same tree in these examples. Whenever I say we visit a node, I mean we perform the desired action once, such as adding its value to a result.
 
 ## B. Recursive depth-first search
 
@@ -42,7 +42,7 @@ PROCEDURE traverse(p, order)
         VISIT p.value
 ~~~
 
-The base case prevents us from following a connection that does not exist. Each call handles one node and delegates its two subtrees to smaller calls. The three orders differ only in when we visit the current node.
+Once we reach a missing connection, the base case stops us. Each call deals with its own node and leaves the two subtrees to smaller calls. All we're changing between these three traversal orders is the point at which we visit the current node.
 
 | Order | Visit sequence at each node | Result |
 | --- | --- | --- |

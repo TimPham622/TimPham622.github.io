@@ -8,7 +8,7 @@ Suppose a computer needs to prepare data, send a report and clean up some old fi
 
 If I simply sort all tasks by urgency, I might try to send the report first and discover that its input does not exist. If I only follow dependencies, I may run a low-priority task while a more urgent *ready* task waits. We need to respect both rules at the same time.
 
-Our scheduler is deliberately small: it runs one task after another and returns their order. It does not run tasks in parallel, estimate durations, interrupt tasks or use a clock.
+I'll keep this scheduler fairly simple. We'll run the tasks one after another and return the order we chose, without running them in parallel, estimating durations, interrupting tasks or using a clock.
 
 ## A. Define the scheduling rule
 
@@ -22,7 +22,7 @@ We will provide one operation:
 
 An empty task list with no dependencies has a valid, empty result. Duplicate task IDs and dependencies that name unknown tasks are invalid input. For equal priorities, choose the smaller task ID first, making the output reproducible.
 
-The important word is **ready**. A task is ready only when all its prerequisites have finished. The highest-priority task in the entire input might not be ready yet.
+Pay attention to the word **ready** here. We can only call a task ready once all of its prerequisites have finished. The task with the highest priority in the input may not be ready at the moment we want to choose the next one.
 
 ::: example Three jobs
 
@@ -32,7 +32,7 @@ The important word is **ready**. A task is ready only when all its prerequisites
 | 2 | Send report | 9 | Task 1 |
 | 3 | Clean files | 5 | Nothing |
 
-At the beginning, task 2 is the most urgent, but it is blocked. Our ready choices are tasks 1 and 3. We take task 3 because its priority is higher.
+Look at the initial state. Task 2 is the most urgent, but we can't run it yet. We're choosing between tasks 1 and 3, and of those two, task 3 has the higher priority.
 
 | Step | Ready before choosing | Choose | What changes |
 | --- | --- | --- | --- |

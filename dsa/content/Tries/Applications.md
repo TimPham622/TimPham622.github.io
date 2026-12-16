@@ -5,7 +5,7 @@ order: 90
 
 These tasks differ in the type of question being asked of a branching collection. Exact membership asks whether a path ends at a marked node. Prefix membership asks only whether the path exists. A wildcard is like an unknown outcome in a probability tree: several next branches may need checking. For shortest-root replacement, we stop at the first marked node because all later matches on that path are longer.
 
-The following problems connect the algorithm to practical questions. The C++ main functions and Python assertions are local tests; submit the named class and needed imports to LeetCode.
+We'll use the trie to work through a few practical problems. I've included C++ main functions and Python assertions so you can run the examples locally; when submitting to LeetCode, use the named class and the imports it needs.
 
 ## A. 208. Implement Trie (Prefix Tree)
 

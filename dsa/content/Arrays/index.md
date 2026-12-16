@@ -7,9 +7,9 @@ description: Use indexed sequences, common operations, two pointers, sliding win
 
 When you enter measurements into a calculator's statistics list, each observation gets a position. You can refer to the third observation without naming every observation separately. An array is the same idea made available to a program.
 
-A time-series table is another example. The time is the index and the corresponding measurement is the value. In a program we often store just the measurements in order when the time spacing is fixed; the index then tells us which measurement belongs to which time.
+We can also look at a time-series table this way. Each time has a corresponding measurement. If the measurements are equally spaced in time, we can often store the values in order and use their indices to tell which time they belong to.
 
-Suppose a weather station records a temperature each day. We want to read a particular day's temperature, add tomorrow's reading, or calculate the warmest three-day period. Separate variables would make these tasks difficult when the number of days changes.
+Imagine we're recording a temperature every day at a weather station. We might want the reading from a particular day, or we might want to add tomorrow's reading and find the warmest three-day period. If we gave each day its own variable, we'd have to keep changing the program as the number of days grew.
 
 An **array** stores values in numbered positions. Knowing a position lets us read or change its value directly.
 
@@ -17,7 +17,7 @@ An **array** stores values in numbered positions. Knowing a position lets us rea
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The third reading is at index 2."}
 ~~~
 
-We use the word array for the common indexed-sequence idea. C++ vectors and Python lists are practical growing sequences with similar operations but different internal storage.
+I'll use array for the general idea of an indexed sequence here. In practice, we'll work with C++ vectors and Python lists, which can grow and offer similar operations even though they store things differently.
 
 | Lesson | Purpose |
 | --- | --- |

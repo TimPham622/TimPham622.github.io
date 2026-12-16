@@ -5,7 +5,7 @@ order: 90
 
 Think about the kind of ordering each task actually requires. Combining two ordered lists is like merging two ranked result sheets. Finding a particular rank is like locating a quantile; the full order is unnecessary. Grouping three categories is like a frequency table, where every observation belongs to one of a small number of known classes. These are different questions even though all involve ordering.
 
-These worked problems apply the methods introduced in the preceding lesson. The C++ programs include a small main function for testing; submit only the named class and needed headers to LeetCode. The Python assertions are local tests, not part of the submission.
+We'll apply the preceding methods to a few problems here. You can run the small C++ main functions and the Python assertions locally to check the examples. For a LeetCode submission, use only the named class and the necessary headers in C++; leave out the local tests.
 
 ## A. 88. Merge Sorted Array
 

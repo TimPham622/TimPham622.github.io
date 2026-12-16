@@ -5,17 +5,17 @@ order: 14
 ---
 
 
-Imagine a file manager showing hundreds of downloads. Sorting by date puts the most recent files together; sorting by name lets us find a particular file more easily. Sorting changes the order of records according to a key, without losing or inventing records.
+Imagine opening a folder with hundreds of downloads. I might sort by date to bring the recent files together, or by name to make a particular file easier to find. In either case we're changing the order according to a key, without adding or losing any records.
 
 ## A. What does sorted mean?
 
 Statistics often starts by putting data in increasing order. Finding a median or identifying the lower quartile depends on rank rather than the original order of observations. Before looking at sorting methods, notice that ordering a list must retain its frequency distribution. If a value occurs twice, it must still occur twice after sorting. We are changing the arrangement, not the data set.
 
-A table of student marks shows why stability matters too. If the names were already arranged alphabetically, sorting by mark can preserve that name order within equal marks. This is useful when several different fields matter.
+Take a table of student marks where the names are already in alphabetical order. If we sort by mark, we may want the students with equal marks to stay in that same name order. That's where stability becomes useful when we're working with several fields.
 
 For ascending integer order, each entry must be no greater than the entry after it. Equal values are allowed. For records, we may compare only one field, such as the date, rather than the entire record.
 
-A correct sort must preserve every occurrence. If `[5,2,5]` becomes `[2,5]`, it is ordered but not a correct sort: one 5 disappeared.
+Suppose we start with `[5,2,5]` and get `[2,5]` back. The result is in order, but we've lost one of the 5s. We need to preserve every occurrence for the sort to be correct.
 
 Stability matters when several records have equal keys. Suppose the records (Ada, 80), (Ben, 70), (Chen, 80) are already in name order. A stable sort by mark gives Ben, Ada, Chen. Ada and Chen stay in their original relative order. An unstable sort may exchange them. An in-place sort works on the original array with only constant extra element storage; we separately account for any recursion stack.
 

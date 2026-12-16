@@ -17,6 +17,14 @@ Install a TeX distribution with TikZ and standalone, plus Poppler (pdftocairo), 
 
 The guide is generated independently of React and the CMS. npm run build includes it automatically. Do not edit generated files in build/ or gh-pages.
 
+## Writing voice and editorial revisions
+
+Write the explanatory body as though a lecturer is working through the example with the reader. Use natural first-person language ("I'd approach this by", "we can see") and contractions where they fit. Let paragraphs follow the reasoning rather than a fixed length or sentence pattern. Avoid rhetorical questions, tangents, informal asides and repetition. Keep formal definitions, complexity tables, mathematical proofs and notation precise and unchanged in style-only revisions.
+
+For example, instead of "Compare the target with the middle entry. If the middle value is too small, every preceding entry is too small", write "I'd compare the target with the middle entry. When that entry is too small, we can see that every earlier entry must also be too small, so we don't need to check any of them individually."
+
+Preserve the owner's own wording verbatim, including punctuation and grammar. Review commit history and line-level blame when available; leave uncertain authorship alone, particularly in the Heaps and Algorithm Analysis chapters. A prose-only revision does not change front matter, headings, code, worked-problem statements, proofs, tables, diagrams, image captions or links. Follow [the agent instructions](AGENTS.md) for the full editing rules.
+
 ## Mandatory TikZ diagrams
 
 Every static DSA diagram must be authored in TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. No hand-authored SVG, HTML image tags or Markdown image embeds. SVG is permitted solely as the compiled output of TikZ. Use a heap or array JSON fence for repeated numeric structures (array fences draw only the array), or a raw TikZ fence for custom diagrams. Raw fences require descriptive alt text on the opening line. For example:

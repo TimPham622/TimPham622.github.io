@@ -8,7 +8,7 @@ description: Recognise membership, frequency counting and complement lookup thro
 
 These problems resemble three familiar operations on a data set: checking whether a value has already appeared, building a frequency table, and solving an equation for a missing term. The reason to use hashing is different in each case. We save precisely the information that will answer the next question, instead of repeatedly inspecting the entire earlier data set.
 
-Many interview problems ask whether something has appeared before, how often it occurs, or where it occurred. A hash table lets us record the relevant part of the input as we inspect it.
+In these interview problems, we'll often want to know whether we've seen something before, how many times we've seen it, or where we saw it. As we read the input, we can keep the relevant information in a hash table.
 
 | Question to ask | Structure | Key | Value |
 | --- | --- | --- | --- |
@@ -16,9 +16,9 @@ Many interview problems ask whether something has appeared before, how often it 
 | How often does each item occur? | Map | Item | Count |
 | Where did I see the required item? | Map | Item | Index |
 
-Start by asking what information from the earlier part of the input might help with the current item. A set is enough when the only question is whether something exists. A map is needed when the answer must include information such as a count or position. Avoid storing information the problem never uses.
+I'd begin by looking at what the current item needs to know about the items we've already read. If we only need to know whether a value exists, a set will do. If we need a count or a position, we'll use a map. There's no benefit in storing information we never read.
 
-Each worked solution below has one pseudocode derivation, then complete C++ and Python implementations at the end of the solution. Complexity statements use the assumptions from the collision lesson; many keys mapping to the same positions can cause worse performance.
+I'll work through each solution in pseudocode before the complete C++ and Python implementations. We'll use the same complexity assumptions as in the collision lesson, since many keys mapping to the same positions can still lead to worse performance.
 
 ## B. Membership: Contains Duplicate
 

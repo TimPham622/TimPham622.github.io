@@ -26,13 +26,13 @@ $$
 At every node, the balance factor must be -1, 0 or 1. The two child subtrees may differ in height by at most one.
 :::
 
-This rule is about heights, not numbers of nodes. The tree need not be complete. Store the height in each node so that checking its balance does not require traversing both subtrees. After a change, update a node's height from its children's stored heights.
+The distinction I want to make here is that we're measuring heights, rather than counting nodes. The tree doesn't have to be complete. We'll keep the height in each node, so to check its balance we don't need to visit both subtrees. When something changes, we can update the height using the values stored in its children.
 
 ## B. Rotations
 
 Write three keys in increasing order, $a<b<c$. If $c$ is the root and $b$ and $a$ form a long left branch, we can make $b$ the new root. The inequality stays the same: $a$ is still smaller and $c$ is still larger. A rotation generalises that rearrangement to whole subtrees. The subtrees contain intervals of possible keys, so each has a uniquely determined place in the new arrangement. This is why we can change the shape without re-sorting the keys.
 
-Insert 30, 20 and 10 into an empty BST. Node 30 has left height 1 and right height -1, giving balance factor 2. We need to shorten the left path without losing the BST order.
+Try inserting 30, 20 and 10 into an empty BST. At node 30 we now have left height 1 and right height -1, so the balance factor is 2. I'd like to shorten that left path while keeping the BST order.
 
 ~~~tikz Right rotation turns the chain 30,20,10 into a balanced tree
 \begin{tikzpicture}
@@ -48,7 +48,7 @@ Insert 30, 20 and 10 into an empty BST. Node 30 has left height 1 and right heig
 \end{tikzpicture}
 ~~~
 
-A right rotation makes the left child the new root of the affected subtree. If that child already has a right subtree, move it to the old root's left position.
+We do this with a right rotation. Make the left child the new root of this subtree. If it already has a right subtree, we move that subtree into the old root's left position.
 
 ~~~tikz A right rotation transfers the middle subtree B without changing the sorted order
 \begin{tikzpicture}

@@ -10,9 +10,9 @@ The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how a binary search tree ca
 
 Imagine a road network with compulsory checkpoints. Every route from a junction to an exit must pass through the same number of checkpoints, but some routes may have an extra ordinary junction between checkpoints. If ordinary junctions cannot occur consecutively, the longest route cannot be arbitrarily longer than a short one. Black nodes are the checkpoints in this mental model; red nodes are the optional intermediate junctions. This explains the purpose of both colour restrictions before we consider the operations that enforce them.
 
-A binary search tree can have the correct key order and still look like a linked list. If every inserted key is larger than the previous one, an ordinary tree can grow a long right branch. Searches become linear in the number of keys.
+We can satisfy the BST ordering rule and still end up with something that resembles a linked list. Say each key we insert is greater than the previous one. An ordinary BST grows a long right branch, and searching it becomes linear in the number of keys.
 
-We want short paths, but we do not need every branch to be exactly the same length. A red-black tree gives us a little freedom while preventing any branch from becoming much longer than another.
+I'd like to keep the paths short, but there's no need to make every branch the same length. The red-black tree allows some variation without letting one branch become much longer than another.
 
 Each node is red or black. Missing children (`NONE`) count as black leaves. These missing leaves are conceptual markers; we need not allocate separate objects for them.
 
@@ -36,7 +36,7 @@ Each node is red or black. Missing children (`NONE`) count as black leaves. Thes
 \end{tikzpicture}
 ~~~
 
-In this tree, the path through 4 and 2 contains black nodes 8 and 2, plus the missing black child. The path through 12 contains 8 and 12, plus its missing black child. Although the first path visits one extra actual node, it has the same number of black nodes.
+Look at the path through 4 and 2. It contains black nodes 8 and 2, then the missing black child. On the path through 12 we encounter 8 and 12, then the missing black child. We've visited an extra actual node on the first path, but the black count hasn't changed.
 
 ## B. Height and the black-node count
 
