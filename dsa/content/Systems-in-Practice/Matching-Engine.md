@@ -62,7 +62,7 @@ Think about the information we need:
 - **A queue at each price:** preserve arrival order and remove fully filled orders from the front.
 - **A hash set of IDs:** reject a second submission with an ID we have already accepted.
 
-In C++, `std::map` keeps price levels ordered and `std::list` stores each FIFO queue. In Python's standard library, we can use a dictionary from price to collections.deque, plus a sorted list of prices maintained with bisect. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.
+In C++, `std::map` keeps price levels ordered and `std::list` stores each FIFO queue. In Python's standard library, we can use a dictionary from price to `collections.deque`, plus a sorted list of prices maintained with `bisect`. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.
 
 ~~~pseudocode
 FUNCTION BEST_OPPOSING_LEVEL(side)
@@ -136,17 +136,17 @@ A real exchange must also deal with cancellations, amendments, order types, trad
 
 ## E. Cost and standard libraries
 
-Let $N$ be the number of resting orders, $P$ the number of distinct resting price levels and $T$ the number of trades made by one new order. Let $U$ be the number of IDs accepted over the engine's lifetime. Our duplicate-ID set keeps $O(U)$ history even after fills.
+Let $N$ be the number of resting orders, $P$ the number of distinct resting price levels (at most the initial number plus one during a submission) and $T$ the number of trades made by one new order. Let $U$ be the number of IDs accepted over the engine's lifetime. Our duplicate-ID set keeps $O(U)$ history even after fills.
 
-In **C++**, `std::map` finds, inserts and removes a price level in $O(\log(P+1))$ time. Taking the first entry from a `std::list` is $O(1)$. An incoming order therefore takes $O((T+1)\log(P+1))$ worst-case time for ordinary ordered-map operations, plus expected $O(1)$ ID checking, with $O(N+P+U)$ storage.
+In **C++**, finding or inserting a price level by key in `std::map` takes $O(\log(P+2))$ time; the extra two inside the logarithm keep the bound meaningful for an empty book. Reading the first map entry takes $O(1)$ time, and erasing it by iterator takes amortised $O(1)$ time. Removing an order from the front of a `std::list` also takes $O(1)$. Each trade performs a fixed amount of work and can remove at most one price level. Only the final unfilled remainder needs a price-level lookup or insertion. Thus the ordered-book and trade-list work takes amortised $O(T+\log(P+2))$ time, plus expected amortised $O(1)$ ID checking. The book and ID history use $O(N+P+U+1)$ storage; the returned trades use another $O(T)$.
 
-In **Python**, bisect finds the insertion position of a new price in $O(\log(P+1))$ comparisons, but a built-in list may have to shift $O(P)$ entries to insert or remove a price. Deque operations at a price level are $O(1)$ at the front or back. A batch that exhausts many levels can therefore do up to $O(TP+P)$ work in this straightforward representation. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.
+In **Python**, `bisect` finds the insertion position of a new price in $O(\log(P+2))$ comparisons, but a built-in list may have to shift $O(P)$ entries to insert or remove a price. Deque operations at a price level take $O(1)$ time at the front or back. A submission takes at most $O((T+1)(P+1))$ time under expected, amortised constant-time dictionary and set operations; a sell removes prices from the end, so it avoids the front-removal shifts of a buy. The book and ID history use $O(N+P+U+1)$ storage, plus $O(T)$ for the returned trades. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.
 
 The important distinction is that **binary search finds a position, but an array insertion can still be linear**. The C++ map and Python sorted-list versions implement the same matching *rules*, not identical storage costs.
 
 ## F. Implementations
 
-Both programs record trades in the order they happen. The C++ code uses B for buy and S for sell; Python uses the same letters. Each test covers two orders at one price, a partial fill, crossing several price levels, a non-crossing order and duplicate-ID rejection.
+Both programs record trades in the order they happen. The C++ code uses `'B'` for buy and `'S'` for sell; Python uses the same letters. Each test covers two orders at one price, a partial fill, crossing several price levels, a non-crossing order and duplicate-ID rejection.
 
 ### C++17
 
@@ -250,6 +250,29 @@ int main() {
         rejected = true;
     }
     assert(rejected);
+
+    // An incoming sell takes the highest bid, then FIFO at that price.
+    MatchingEngine bids;
+    assert(bids.submit(10, 'B', 99, 1).empty());
+    assert(bids.submit(11, 'B', 105, 2).empty());
+    assert(bids.submit(12, 'B', 105, 2).empty());
+    auto sell = bids.submit(13, 'S', 98, 5);
+    assert(sell.size() == 3);
+    assert(sell[0].resting == 11 && sell[0].price == 105 && sell[0].quantity == 2);
+    assert(sell[1].resting == 12 && sell[1].price == 105 && sell[1].quantity == 2);
+    assert(sell[2].resting == 10 && sell[2].price == 99 && sell[2].quantity == 1);
+
+    // Invalid submissions must not reserve their IDs.
+    for (auto invalid : {'X', 'B', 'S'}) {
+        rejected = false;
+        try {
+            bids.submit(14, invalid, invalid == 'B' ? 0 : 100, invalid == 'S' ? 0 : 1);
+        } catch (const std::invalid_argument&) {
+            rejected = true;
+        }
+        assert(rejected);
+    }
+    assert(bids.submit(14, 'B', 100, 1).empty());
 }
 ~~~
 
@@ -340,6 +363,26 @@ try:
     assert False, "duplicate ID should fail"
 except ValueError:
     pass
+
+# An incoming sell takes the highest bid, then FIFO at that price.
+bids = MatchingEngine()
+assert bids.submit(10, "B", 99, 1) == []
+assert bids.submit(11, "B", 105, 2) == []
+assert bids.submit(12, "B", 105, 2) == []
+assert bids.submit(13, "S", 98, 5) == [
+    (13, 11, 105, 2),
+    (13, 12, 105, 2),
+    (13, 10, 99, 1),
+]
+
+# Invalid submissions must not reserve their IDs.
+for side, price, quantity in [("X", 100, 1), ("B", 0, 1), ("S", 100, 0)]:
+    try:
+        bids.submit(14, side, price, quantity)
+        assert False, "invalid order should fail"
+    except ValueError:
+        pass
+assert bids.submit(14, "B", 100, 1) == []
 ~~~
 
 The data structures are doing different jobs. **Ordered prices tell us which level to visit; FIFO tells us which order at that level goes first; the trade loop updates both quantities until no more compatible units remain.**

@@ -21,7 +21,7 @@ We need only two operations:
 
 When PUT introduces a new key into a full cache, remove the **least recently used** entry first or immediately after inserting the new entry. A failed GET does not change the ordering. Updating an existing key must not create a duplicate.
 
-The C++ version reports a missing value using an optional result. The Python version returns None. We store integers, so None cannot be mistaken for a valid cached value.
+The C++ version reports a missing value using an optional result. The Python version returns `None`. We store integers, so `None` cannot be mistaken for a valid cached value.
 
 ::: example Three pages
 
@@ -116,11 +116,11 @@ The eviction order matters: we must erase the map entry for the evicted key. Oth
 
 ## E. Cost and standard libraries
 
-Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup is **expected** $O(1)$ under normal hashing assumptions. Unlinking and appending a known node each take $O(1)$. Consequently, GET and PUT take expected $O(1)$ time, with occasional hash-table resizing. An individual hash lookup can still be worse in an adverse collision case.
+Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup is **expected** $O(1)$ under normal hashing assumptions. Unlinking and appending a known node each take $O(1)$. Consequently, GET takes expected $O(1)$ time and PUT takes expected amortised $O(1)$ time: an occasional hash-table resize can make one insertion slower, but its cost is spread across insertions. An individual hash lookup can still be worse in an adverse collision case.
 
 The cache stores at most $k$ entries, so its entry storage is $O(k)$. That includes the nodes and map, but not the values' external storage.
 
-C++ has `std::unordered_map` and `std::list`; Python has dictionaries and collections.OrderedDict. OrderedDict can implement LRU briefly, but here we will build the linked list ourselves so that we can see why the two structures fit together.
+C++ has `std::unordered_map` and `std::list`; Python has dictionaries and `collections.OrderedDict`. `OrderedDict` can implement LRU briefly, but here we will build the linked list ourselves so that we can see why the two structures fit together.
 
 ## F. Implementations
 
@@ -224,6 +224,24 @@ int main() {
     assert(!cache.get(3));
     assert(cache.get(4) == 40);
 
+    // A miss must not change which entry is evicted next.
+    LRUCache misses(2);
+    misses.put(0, 0);
+    misses.put(1, -1);
+    assert(!misses.get(99));
+    misses.put(2, 2);
+    assert(!misses.get(0));
+    assert(misses.get(1) == -1);
+
+    LRUCache single(1);
+    single.put(0, 0);
+    assert(single.get(0) == 0);
+    single.put(0, -1);
+    assert(single.get(0) == -1);
+    single.put(1, 1);
+    assert(!single.get(0));
+    assert(single.get(1) == 1);
+
     LRUCache empty(0);
     empty.put(5, 50);
     assert(!empty.get(5));
@@ -302,6 +320,24 @@ assert cache.get(1) == 11
 cache.put(4, 40)
 assert cache.get(3) is None
 assert cache.get(4) == 40
+
+# A miss must not change which entry is evicted next.
+misses = LRUCache(2)
+misses.put(0, 0)
+misses.put(1, -1)
+assert misses.get(99) is None
+misses.put(2, 2)
+assert misses.get(0) is None
+assert misses.get(1) == -1
+
+single = LRUCache(1)
+single.put(0, 0)
+assert single.get(0) == 0
+single.put(0, -1)
+assert single.get(0) == -1
+single.put(1, 1)
+assert single.get(0) is None
+assert single.get(1) == 1
 
 empty = LRUCache(0)
 empty.put(5, 50)

@@ -104,11 +104,11 @@ Repeated dependency pairs are redundant. The implementations count and process t
 
 ## E. Cost and standard libraries
 
-Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs. Building the graph takes $O(n+m)$ time. Each task enters and leaves the heap once, for $O(n\log(n+1))$ total heap work. Processing all edges takes $O(m)$ time.
+Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs. Building the graph takes expected amortised $O(n+m)$ time under the usual hash-table assumptions. Each task enters and leaves the heap once, for $O(n\log(n+1))$ total heap work. Processing all edges takes $O(m)$ time.
 
-The combined bound is $O(n+m+n\log(n+1))$ time and $O(n+m)$ space, counting the graph, maps, heap and returned order. This is distinct from the $O(n+m)$ time of an unprioritised FIFO topological sort.
+The combined bound is expected $O(n+m+n\log(n+1))$ time under those hash-table assumptions and $O(n+m)$ space, counting the graph, maps, heap and returned order. This is distinct from the $O(n+m)$ time of an unprioritised FIFO topological sort.
 
-In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are dict, list and heapq. Python's heapq is a min-heap, so we insert a **negative priority** to make a larger original priority come out first.
+In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are `dict`, `list` and `heapq`. Python's `heapq` is a min-heap, so we insert a **negative priority** to make a larger original priority come out first.
 
 ## F. Implementations
 
@@ -192,7 +192,19 @@ int main() {
     auto cycle = schedule({{1, 4}, {2, 8}}, {{1, 2}, {2, 1}});
     assert(!cycle);
 
+    auto join = schedule({{1, 3}, {2, 2}, {3, 9}}, {{1, 3}, {2, 3}, {1, 3}});
+    assert(join && *join == (std::vector<int>{1, 2, 3}));
+    assert(!schedule({{1, 5}, {2, 4}}, {{2, 2}}));
+
     bool rejected = false;
+    try {
+        schedule({{1, 1}, {1, 2}}, {});
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    assert(rejected);
+
+    rejected = false;
     try {
         schedule({{1, 1}}, {{1, 99}});
     } catch (const std::invalid_argument&) {
@@ -247,6 +259,15 @@ assert schedule([(1, 1), (2, 9), (3, 5)], [(1, 2)]) == [3, 1, 2]
 assert schedule([(7, 5), (4, 5)], []) == [4, 7]
 assert schedule([], []) == []
 assert schedule([(1, 4), (2, 8)], [(1, 2), (2, 1)]) is None
+
+assert schedule([(1, 3), (2, 2), (3, 9)], [(1, 3), (2, 3), (1, 3)]) == [1, 2, 3]
+assert schedule([(1, 5), (2, 4)], [(2, 2)]) is None
+
+try:
+    schedule([(1, 1), (1, 2)], [])
+    assert False, "duplicate task ID should fail"
+except ValueError:
+    pass
 
 try:
     schedule([(1, 1)], [(1, 99)])

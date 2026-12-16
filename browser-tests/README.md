@@ -31,4 +31,6 @@ gh workflow run dsa-guide.yml --ref main -f update_visual_baseline=true
 
 Download the `browser-baselines` artifact from the completed run, review every screenshot, then extract its contents under `browser-tests/snapshots/` and commit the approved PNGs. A baseline-generation run never publishes the site. Re-run the normal quality workflow after committing the baselines. Never automatically approve screenshot changes; compare them to the intended design. Local macOS baselines are separate from Linux.
 
+The DSA systems chapter browser test follows the guide index into each of its three lessons, checks the shared header, contents and table, and verifies default and page-wide code disclosure in both browser projects.
+
 Browser reports and traces are uploaded as `browser-results` in CI. Keep tests deterministic and add coverage for changed routes, UI behaviour and responsive layouts.
