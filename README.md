@@ -20,7 +20,7 @@ See [maintenance standards](CONTRIBUTING.md), [build scripts](scripts/README.md)
 
 ## Setup
 
-Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then copy `.env.example` to `.env.local` and set `VITE_LASTFM_API_KEY` and `VITE_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
+Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci` and `npm run hooks:install` once per clone to enable the tracked staged-file Prettier hook, then copy `.env.example` to `.env.local` and set `VITE_LASTFM_API_KEY` and `VITE_TMDB_API_KEY` for the live music and movie widgets. Start the development server with `npm start`.
 
 `VITE_CMS_BASE_URL` defaults to `https://timpham622.github.io/cms`. The app also reads legacy `REACT_APP_*` client variables for compatibility during the migration. The public Last.fm account and chart settings, TMDB DVD shelf, and other section content are edited in Pages CMS. Browser-side API keys are visible in the built JavaScript; treat them as public client keys and apply provider restrictions where available.
 
@@ -43,6 +43,8 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then cop
 | `npm run build:ci` | Build an isolated deterministic fixture site |
 | `npm run build:smoke` | Validate production directory structure after the PR smoke build |
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
+| `npm run hooks:install` | Enable the tracked local pre-commit hook (one-time setup) |
+| `npm run format:staged` | Format and re-stage only staged supported source files |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
 The bulk curriculum and integrated chapter example tests compile and execute up to two independent examples concurrently, with separate temporary directories and individual failure labels. All examples remain mandatory.
