@@ -28,7 +28,7 @@ jobs:
     env:
       UPDATE_VISUAL_BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -99,7 +99,7 @@ jobs:
       contents: write
       pages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: gh-pages
           token: ${{ secrets.WEBSITE_PUBLISH_TOKEN || github.token }}
