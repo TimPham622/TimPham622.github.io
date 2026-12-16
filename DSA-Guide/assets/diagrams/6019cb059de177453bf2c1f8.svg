@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="287.612" height="212.481" viewBox="0 0 287.612 212.481">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="287.612pt" height="212.481pt" viewBox="0 0 287.612 212.481">
 <defs>
 <g>
 <g id="glyph-0-0">
@@ -70,7 +70,7 @@
 <path clip-rule="nonzero" d="M 32 163 L 205.6875 163 L 205.6875 195.6875 L 32 195.6875 Z M 32 163 "/>
 </clipPath>
 <clipPath id="clip-3">
-<path clip-rule="nonzero" d="M 32 122 L 205.6875 122 L 205.6875 195.6875 L 32 195.6875 Z M 32 122 "/>
+<path clip-rule="nonzero" d="M 32 121 L 205.6875 121 L 205.6875 195.6875 L 32 195.6875 Z M 32 121 "/>
 </clipPath>
 <clipPath id="clip-4">
 <path clip-rule="nonzero" d="M 32 29.195312 L 205.6875 29.195312 L 205.6875 195.6875 L 32 195.6875 Z M 32 29.195312 "/>
@@ -166,9 +166,9 @@
 <use xlink:href="#glyph-5-0" x="248.616992" y="96.220973"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-3-1" x="255.693706" y="96.220973"/>
-<use xlink:href="#glyph-3-2" x="258.247376" y="96.220973"/>
-<use xlink:href="#glyph-3-3" x="262.843981" y="96.220973"/>
+<use xlink:href="#glyph-3-1" x="255.692133" y="96.220973"/>
+<use xlink:href="#glyph-3-2" x="258.245802" y="96.220973"/>
+<use xlink:href="#glyph-3-3" x="262.842408" y="96.220973"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
 <use xlink:href="#glyph-4-0" x="267.568701" y="98.457511"/>
