@@ -13,6 +13,7 @@ The top-level entry points are stable: external CMS workflows and npm scripts ma
 | `sync-blog.mjs` | Generate static blog pages from the CMS feed |
 | `check-production-build.mjs` | Verify the production build paths, HTML assets, article route and TMDB legacy variable compatibility in PR CI |
 | `shared/sitemap-xml.mjs` | XML escaping, dates and sitemap generation |
+| `system-implementations.test.mjs` | Compile and execute the C++17 and Python examples in Building small systems |
 | `*.test.mjs` | Node integration and regression tests |
 
 Keep orchestration at the entry points and reusable helpers in feature-specific directories. Preserve CLI options, public URLs and cross-repository entry points. Run the relevant tests before publishing. Do not commit generated output.

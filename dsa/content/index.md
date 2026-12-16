@@ -14,6 +14,8 @@ The Algorithms group begins with [Bit manipulation](/DSA-Guide/Bit-Manipulation/
 
 Advanced topics develops [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) and [Computational complexity](/DSA-Guide/Computational-Complexity/), including $P$, NP, reductions, SAT and TSP.
 
+The Applications group is the next step after the individual techniques: [Building small systems](/DSA-Guide/Systems-in-Practice/) combines data structures in an LRU cache, a price–time matching engine and a dependency-aware task scheduler. Each lesson derives one algorithm and ends with executable C++17 and Python implementations. These examples are small systems, not full production services.
+
 You do not need to know these data structures before starting. The examples assume basic familiarity with variables, arrays, loops and conditions. The mathematical explanations use school-level algebra, sequences and logarithms. We introduce new technical terms when they become useful.
 
 Read the explanation and follow the worked example before looking at the C++ or Python implementation. The pseudocode expresses the same instructions without requiring either language's syntax. Where a problem has a collapsible worked solution, the explanation is inside the solution along with the code.

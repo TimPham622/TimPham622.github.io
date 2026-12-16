@@ -71,6 +71,45 @@ test('DSA code controls and stack operations', async ({ page }) => {
   await expect(stack.locator('[data-viz-size]')).toContainText('Size: 1');
 });
 
+test('DSA systems chapter navigation and lesson code disclosure', async ({ page }) => {
+  const chapter = '/DSA-Guide/Systems-in-Practice/';
+  const lessons = [
+    ['LRU cache', 'LRU-Cache'],
+    ['Matching engine', 'Matching-Engine'],
+    ['Task scheduler', 'Task-Scheduler'],
+  ];
+  const main = page.getByRole('main');
+  const directory = main.locator('.directory');
+  await page.goto('/DSA-Guide/');
+  await directory.getByRole('link', { name: 'Building small systems', exact: true }).click();
+  await expect(page).toHaveURL(new URL(chapter, page.url()).href);
+  await expect(
+    main.getByRole('heading', { name: 'Building small systems', exact: true }),
+  ).toBeVisible();
+
+  for (const [title, slug] of lessons) {
+    await page.goto(chapter);
+    await directory.getByRole('link', { name: title, exact: true }).click();
+    await expect(page).toHaveURL(new URL(chapter + slug + '/', page.url()).href);
+    await expect(main.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(page.locator('.guide-header')).toHaveCount(1);
+    await expect(main.locator('details.toc')).toHaveAttribute('open', '');
+    await expect(main.locator('table').first()).toBeVisible();
+    const blocks = main.locator('details.code-block');
+    const pseudocode = main.locator('details.code-block[data-code-default="open"]');
+    const implementations = main.locator('details.code-block[data-code-default="closed"]');
+    expect(await pseudocode.count()).toBeGreaterThan(0);
+    await expect(implementations).toHaveCount(2);
+    await expect(implementations.and(main.locator('[open]'))).toHaveCount(0);
+    await expect(pseudocode.and(main.locator('[open]'))).toHaveCount(await pseudocode.count());
+    await main.getByRole('button', { name: 'Expand all' }).click();
+    await expect(main.locator('details.code-block[open]')).toHaveCount(await blocks.count());
+    await main.getByRole('button', { name: 'Collapse all' }).click();
+    await expect(main.locator('details.code-block[open]')).toHaveCount(0);
+    await expect(main.locator('details.toc')).toHaveAttribute('open', '');
+  }
+});
+
 for (const [name, route, selector] of [
   ['portfolio-navigation', '/', '#navigation'],
   ['blog-article', '/blog/regression-test-article/', '.blog-main'],
