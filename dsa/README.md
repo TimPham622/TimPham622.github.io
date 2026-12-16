@@ -33,6 +33,10 @@ The shared preamble defines dsa node, dsa cell, dsa highlight, dsa index, dsa ed
 
 GitHub Actions validates the entire repository on pull requests, code changes, manual runs and pushes after unsuccessful predecessors. Eligible Markdown-only main pushes use a dedicated fast validation route in the same workflow. On main pushes that affect the guide (or a normal manual dispatch), it then publishes only DSA-Guide/ to gh-pages and requests a Pages build. The browser fixture build is isolated in build-ci/; only its DSA subtree is published. If the Pages request or branch update is denied, inspect the workflow and configure WEBSITE_PUBLISH_TOKEN in this repository (fine-grained token with Contents and Pages write access). Existing portfolio and CMS blog files are preserved.
 
+## Building small systems
+
+The [Building small systems](/DSA-Guide/Systems-in-Practice/) Applications chapter adds three integrated lessons after Advanced topics: LRU cache, matching engine (limit-order book) and task scheduler. Each is a standalone Markdown article with lettered teaching sections, a single pseudocode derivation and complete C++17/Python programs. The source examples are checked by `scripts/system-implementations.test.mjs`, which compiles and runs the C++17 programs and runs their Python counterparts. Keep the examples aligned with their declared API and complexity assumptions when editing them. No additional JavaScript visualiser is required.
+
 ## Navigation
 
 The sidebar and chapter/group sections start expanded. Readers can collapse them independently; preferences are saved locally in their browser across guide pages. Native details controls work without JavaScript; the full sidebar toggle and persistence use the small navigation.js asset. The guide remains static.
