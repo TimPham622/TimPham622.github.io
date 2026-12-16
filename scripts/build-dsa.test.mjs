@@ -647,7 +647,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       [
         'Node-Based-Data-Structures/Fast-and-Slow-Pointers',
         'Relative motion on a loop',
-        'relative-velocity',
+        'relative motion on a circular track',
       ],
       ['Trees/Structure', 'Success-failure experiment', 'probability experiment'],
       ['Heaps/Construction', 'Heap construction work by level', 'triangular stack'],
