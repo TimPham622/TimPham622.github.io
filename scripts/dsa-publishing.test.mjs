@@ -3,11 +3,27 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { compileCachedDiagram, readCachedDiagram } from './dsa/diagram-cache.mjs';
+import { fileURLToPath } from 'node:url';
+import {
+  compileCachedDiagram,
+  configuredDiagramCache,
+  readCachedDiagram,
+} from './dsa/diagram-cache.mjs';
 import { diagramId } from './dsa/tikz.mjs';
 import { buildGuide, countMissingDiagrams } from './build-dsa.mjs';
 import { isMarkdownOnly } from './dsa/publish-scope.mjs';
 import { validateGuide } from './dsa/validate-guide.mjs';
+
+test('full guide builds share a repository-local cache with explicit overrides', () => {
+  const expected = fileURLToPath(new URL('../.cache/dsa-diagrams', import.meta.url));
+  assert.equal(configuredDiagramCache({}), expected);
+  assert.equal(configuredDiagramCache({ DSA_DIAGRAM_CACHE: '' }), expected);
+  assert.equal(
+    configuredDiagramCache({ DSA_DIAGRAM_CACHE: 'custom-cache' }),
+    path.resolve('custom-cache'),
+  );
+  assert.equal(configuredDiagramCache({ DSA_DIAGRAM_CACHE: 'off' }), null);
+});
 
 test('only pure lesson Markdown changes qualify for the fast route', () => {
   assert.equal(isMarkdownOnly(['dsa/content/Trees/index.md']), true);

@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
+import { configuredDiagramCache } from './dsa/diagram-cache.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
 
 test('renders mathematics, headings, numbered callouts, safe HTML and highlighted code', () => {
@@ -149,7 +150,8 @@ test('builds static routes and discovers a new Markdown lesson without routing c
 test('builds the actual guide including foundational analysis and all lesson diagrams', async () => {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-content-'));
   try {
-    const generated = await buildGuide({ site: temp });
+    // Share verified diagram outputs with the CLI builds; keep the rendered site isolated.
+    const generated = await buildGuide({ site: temp, cache: configuredDiagramCache() });
     for (const route of generated) {
       const rendered = await readFile(
         path.join(temp, 'DSA-Guide', route.key, 'index.html'),

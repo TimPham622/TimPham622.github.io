@@ -45,6 +45,8 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then cop
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
+Full-guide tests and CLI builds share verified TikZ outputs in the ignored `.cache/dsa-diagrams/` directory by default. Set `DSA_DIAGRAM_CACHE=off` for an uncached build or override the directory with `DSA_DIAGRAM_CACHE`. See [diagram caching](dsa/README.md#fast-publishing) for toolchain invalidation and CI behaviour.
+
 The formatting configuration excludes custom DSA Markdown and generated files. Full quality checks run on pull requests and code-changing main pushes; eligible Markdown-only main pushes use the DSA-specific fast gate. See [browser testing](browser-tests/README.md) for baseline review and local setup.
 
 ## Blog build and URLs
@@ -97,7 +99,7 @@ The [Building small systems chapter](dsa/content/Systems-in-Practice/index.md) c
 
 ## Continuous integration and dependencies
 
-The quality workflow runs on every push to main and pull request. Full verification requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. The eligible Markdown-only main route instead builds and checks the DSA Guide; it does not run the executable example tests or browser regression suite. DSA publication depends on successful validation. Full deployment remains the existing local command, which runs the same checks. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.
+The quality workflow runs on every push to main and pull request. Full verification requires zero lint warnings, checks formatting and types, runs all automated tests, builds the fixture site, and exercises both desktop and mobile browsers. The eligible Markdown-only main route instead builds and checks the DSA Guide; it does not run the executable example tests or browser regression suite. DSA publication depends on successful validation. Pull requests restore the trusted main-branch diagram cache without saving to it; superseded PR runs are cancelled, but main publication runs are not. Full deployment remains the existing local command, which runs the same checks. External CMS publishing remains separate. A scheduled dependency audit records JSON reports without changing dependencies; Dependabot opens reviewable update PRs. Review security findings and upgrades individually; do not use forced audit fixes. See [browser testing](browser-tests/README.md) for screenshot review and baseline setup.
 
 ## Vite build and test migration
 
