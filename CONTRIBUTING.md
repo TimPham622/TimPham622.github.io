@@ -9,7 +9,11 @@
 
 ## Formatting and code
 
-Use the repository's EditorConfig, Prettier and ESLint settings. Format source with `npm run format` and check with `npm run format:check`. For small changes, format only changed source files with `npx prettier --write path/to/file`. The custom DSA lesson Markdown is intentionally excluded from Prettier: follow [DSA authoring rules](dsa/AGENTS.md) and its notation tests.
+Use the repository's EditorConfig, pinned Prettier and ESLint settings. Install locked dependencies with `npm ci`, then enable the tracked Git hook once per clone with `npm run hooks:install`. This explicitly sets the repository's local `core.hooksPath` to `.githooks`; if you already use custom hooks, integrate the pre-commit command there instead of replacing them.
+
+Stage your changes normally. The pre-commit hook runs `npm run format:staged`: `lint-staged` passes only staged supported files to `npx --no-install prettier --write`, re-stages the formatted versions, and preserves unstaged changes. Formatting failure blocks the commit. The hook does not run the full build, tests or lint suite. To format staged files manually before a commit, run `npm run format:staged` and review `git diff --cached`.
+
+Agents must also run `npx --no-install prettier --write path/to/changed-file` on every changed supported file before committing, followed by `npm run format:check`, even if using a GitHub API instead of local Git. Use the actual paths; never hand-format to guess the formatter output. If the pinned formatter cannot run, report the blocker. `npm run format` remains available for intentional repository-wide formatting. CI checks formatting without creating or pushing commits. The custom DSA lesson Markdown is intentionally excluded from Prettier: follow [DSA authoring rules](dsa/AGENTS.md) and its notation tests.
 
 Use small purpose-specific modules with clear names. Keep changes that alter functionality separate from formatting-only changes. Preserve import paths, CLI contracts, generated HTML semantics, source content and styling in organisation-only changes. Do not make unrelated dependency upgrades.
 

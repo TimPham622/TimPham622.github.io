@@ -1,5 +1,7 @@
 # DSA Guide authoring rules
 
+Follow the root [agent instructions](../AGENTS.md) for mandatory pre-commit Prettier formatting of changed supported source files. DSA lesson Markdown and reviewed media/templates remain excluded; preserve custom fences, TikZ and mathematical notation.
+
 - All static technical DSA diagrams MUST originate in PGF/TikZ, including trees, arrays, graphs, linked lists, stacks and flowcharts. Never hand-author SVG, use Mermaid, draw with HTML/CSS/canvas, or substitute raster diagrams.
 - Use heap or array JSON fences for repetitive numeric structures; these must generate TikZ. Use raw tikz fences with descriptive alt text for custom diagrams. Use the shared muted blue/amber palette, annotated indices and styles in scripts/dsa/tikz.mjs.
 - Compile new or changed diagrams at build time; reuse only verified, compiler-versioned TikZ outputs from the documented cache. SVG is allowed only as an output of the TeX compilation pipeline. Never edit generated SVG or gh-pages files as source.

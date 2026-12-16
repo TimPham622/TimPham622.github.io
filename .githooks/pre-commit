@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# Never download a replacement formatter during a commit.
+if [ ! -x node_modules/.bin/prettier ] || [ ! -x node_modules/.bin/lint-staged ]; then
+  echo 'Install the locked development dependencies with npm ci before committing.' >&2
+  exit 1
+fi
+
+npm run format:staged
