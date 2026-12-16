@@ -24,12 +24,11 @@ jobs:
           cache: npm
       - name: Resolve the migration dependency tree
         run: |
-          # The CRA lockfile contains incompatible TypeScript peer dependencies.
-          # Regenerate only when the old CRA dependency tree is still present.
-          if node -e "process.exit(require('./package-lock.json').packages['node_modules/react-scripts'] ? 0 : 1)"; then
-            rm package-lock.json
-          fi
-          npm install --package-lock-only --ignore-scripts
+          # The tracked lockfile still describes CRA. npm 10's peer resolver
+          # also crashes on newer Vitest optional-peer graphs (edgesOut).
+          # npm 11.21.2 resolves the new lockfile without ignoring peer checks.
+          rm package-lock.json
+          npx --yes npm@11.21.2 install --package-lock-only --ignore-scripts
       - run: npm ci
       - name: Apply repository formatting to migration files
         run: npm run format
