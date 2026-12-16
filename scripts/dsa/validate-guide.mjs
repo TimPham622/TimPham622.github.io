@@ -10,16 +10,12 @@ const prefix = '/DSA-Guide/';
 // routes or external services. JSDOM does not execute scripts or load resources.
 export async function validateGuide(directory) {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
-  const files = new Set(
-    entries
-      .filter((entry) => entry.isFile())
-      .map((entry) =>
-        path
-          .relative(directory, path.join(entry.parentPath, entry.name))
-          .split(path.sep)
-          .join('/'),
-      ),
-  );
+  const files = new Set();
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const relative = path.relative(directory, path.join(entry.parentPath, entry.name));
+    files.add(relative.split(path.sep).join('/'));
+  }
   if (!files.has('index.html') || !files.has('sitemap.xml'))
     throw new Error('Missing guide index or sitemap');
   const pages = new Map();
@@ -30,9 +26,10 @@ export async function validateGuide(directory) {
     try {
       const document = dom.window.document;
       const ids = new Set([...document.querySelectorAll('[id]')].map((node) => node.id));
-      const refs = [...document.querySelectorAll('a[href], link[href], script[src], img[src]')].map(
-        (node) => node.getAttribute('href') ?? node.getAttribute('src'),
-      );
+      const refs = [];
+      for (const node of document.querySelectorAll('a[href], link[href], script[src], img[src]')) {
+        refs.push(node.getAttribute('href') ?? node.getAttribute('src'));
+      }
       pages.set(file, { url, ids, refs });
     } finally {
       dom.window.close();
