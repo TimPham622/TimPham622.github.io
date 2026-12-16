@@ -925,7 +925,9 @@ test('stack and queue library examples execute in both languages', async () => {
       'utf8',
     );
     const cpp = [...standaloneSource(src).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    const py = [...standaloneSource(src).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    const py = [...standaloneSource(src).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(
+      (m) => m[1],
+    );
     assert.equal(cpp.length, 1);
     assert.equal(py.length, 1);
     for (let i = 0; i < cpp.length; i++) {
@@ -1152,10 +1154,6 @@ test('linked list implementations execute in C++17 and Python', async () => {
     );
     assert.equal(cpp.length, 2);
     assert.equal(py.length, 2);
-    const preCpp =
-      '#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n';
-    const prePy =
-      'class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n';
     for (let i = 0; i < cpp.length; i++) {
       const cf = path.join(temp, 'example' + i + '.cpp');
       await writeFile(cf, cpp[i]);
@@ -1304,10 +1302,6 @@ test('tree traversal, BST and AVL implementations execute in C++17 and Python', 
     );
     assert.equal(cpp.length, 3);
     assert.equal(py.length, 3);
-    const preCpp =
-      '#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n';
-    const prePy =
-      'class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n';
     for (let i = 0; i < cpp.length; i++) {
       const cf = path.join(temp, 'example' + i + '.cpp');
       await writeFile(cf, cpp[i]);

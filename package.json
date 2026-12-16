@@ -25,7 +25,7 @@
     "predeploy": "node scripts/predeploy.mjs",
     "deploy": "gh-pages -d build --nojekyll",
     "build:dsa": "node scripts/build-dsa.mjs",
-    "test:dsa": "node --test scripts/build-dsa.test.mjs",
+    "test:dsa": "node --test scripts/build-dsa.test.mjs scripts/leetcode-solutions.test.mjs",
     "lint": "eslint src scripts dsa/navigation.js dsa/visualisers.js browser-tests playwright.config.mjs vite.config.mjs eslint.config.mjs",
     "format": "prettier --write \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\" \"index.html\" \"vite.config.mjs\" \"eslint.config.mjs\"",
     "format:check": "prettier --check \"src/**/*.{js,ts,tsx,scss,json}\" \"scripts/**/*.mjs\" \"dsa/*.{js,css}\" \"public/*.{html,json}\" \"browser-tests/**/*.mjs\" \"playwright.config.mjs\" \"index.html\" \"vite.config.mjs\" \"eslint.config.mjs\"",
