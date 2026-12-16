@@ -1,13 +1,12 @@
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { execFile, execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { promisify } from 'node:util';
 import path from 'node:path';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
+import { verifyProgram } from './dsa/executable-cache.mjs';
 import { configuredDiagramCache } from './dsa/diagram-cache.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
 
@@ -803,28 +802,22 @@ test('hash table implementation snippets handle collisions, updates, deletion, n
         '\n#include <unordered_map>\n#include <random>\n#include <limits>\nint main(){ ' +
         name +
         ' m; std::unordered_map<int,int> oracle; std::mt19937 rng(42); m.put(4,31); m.put(12,42); m.put(20,17); m.put(12,0); assert(m.size()==3 && m.get(12)==0); assert(m.remove(4) && m.get(20)==17 && !m.remove(4)); m.remove(12); m.remove(20); m.put(std::numeric_limits<int>::min(),0); assert(m.get(std::numeric_limits<int>::min())==0); m.remove(std::numeric_limits<int>::min()); for(int i=0;i<4000;++i){ int k=int(rng()%201)-100; int v=int(rng()%51)-25; switch(rng()%3){case 0: m.put(k,v); oracle[k]=v; break; case 1: assert(m.remove(k)==(oracle.erase(k)!=0)); break; default: {auto it=oracle.find(k); auto result=m.get(k); assert(result.has_value()==(it!=oracle.end())); if(result) assert(*result==it->second); break;}} assert(m.size()==oracle.size()); for(auto [k,v]:oracle) assert(m.contains(k) && m.get(k)==v); } }\n';
-      const filename = path.join(temp, name + '.cpp'),
-        binary = path.join(temp, name);
+      const filename = path.join(temp, name + '.cpp');
       await writeFile(filename, cpp[i] + check);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', '-pedantic', filename, '-o', binary], {
-        timeout: 30000,
-      });
-      execFileSync(binary, [], { timeout: 30000 });
+      await verifyProgram('cpp', filename, ['-std=c++17', '-Wall', '-Wextra', '-pedantic']);
       const pyCheck =
         '\nimport random\nm = ' +
         name +
         '()\nm.put(4,31)\nm.put(12,42)\nm.put(20,17)\nm.put(12,0)\nassert m.size()==3 and m.get(12)==0\nassert m.remove(4) and m.get(20)==17 and not m.remove(4)\nm.remove(12)\nm.remove(20)\nref = {}\nrng = random.Random(42)\nfor _ in range(4000):\n    k = rng.randrange(-100,101)\n    v = rng.randrange(-25,26)\n    op = rng.randrange(3)\n    if op == 0:\n        m.put(k,v)\n        ref[k]=v\n    elif op == 1:\n        assert m.remove(k)==(k in ref)\n        ref.pop(k,None)\n    else:\n        assert m.get(k)==ref.get(k)\n    assert m.size()==len(ref)\n    assert all(m.contains(k) and m.get(k)==v for k,v in ref.items())\n';
       const pyFile = path.join(temp, name + '.py');
       await writeFile(pyFile, py[i] + pyCheck);
-      execFileSync('python3', [pyFile], { timeout: 30000 });
+      await verifyProgram('python', pyFile);
     }
-    const stdFile = path.join(temp, 'standard.cpp'),
-      stdBin = path.join(temp, 'standard');
+    const stdFile = path.join(temp, 'standard.cpp');
     await writeFile(stdFile, cpp[2]);
-    execFileSync('g++', ['-std=c++17', stdFile, '-o', stdBin], { timeout: 30000 });
-    execFileSync(stdBin, [], { timeout: 30000 });
+    await verifyProgram('cpp', stdFile, ['-std=c++17']);
     await writeFile(path.join(temp, 'standard.py'), py[2]);
-    execFileSync('python3', [path.join(temp, 'standard.py')], { timeout: 30000 });
+    await verifyProgram('python', path.join(temp, 'standard.py'));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -1071,16 +1064,12 @@ test('array examples compile and run in C++17 and Python', async () => {
       const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)];
       assert.equal(cpp.length, 1);
       assert.equal(py.length, 1);
-      const cppFile = path.join(temp, name + '.cpp'),
-        bin = path.join(temp, name);
+      const cppFile = path.join(temp, name + '.cpp');
       await writeFile(cppFile, cpp[0][1]);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cppFile, '-o', bin], {
-        timeout: 30000,
-      });
-      execFileSync(bin, [], { timeout: 30000 });
+      await verifyProgram('cpp', cppFile, ['-std=c++17', '-Wall', '-Wextra']);
       const pyFile = path.join(temp, name + '.py');
       await writeFile(pyFile, py[0][1]);
-      execFileSync('python3', [pyFile], { timeout: 30000 });
+      await verifyProgram('python', pyFile);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1112,15 +1101,12 @@ test('stack and queue library examples and worked solutions execute in both lang
     ];
     for (let i = 0; i < cpp.length; ++i) {
       const cppFile = path.join(temp, 'example' + i + '.cpp');
-      const bin = path.join(temp, 'example' + i);
+
       await writeFile(cppFile, cpp[i] + cppChecks[i]);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cppFile, '-o', bin], {
-        timeout: 30000,
-      });
-      execFileSync(bin, [], { timeout: 30000 });
+      await verifyProgram('cpp', cppFile, ['-std=c++17', '-Wall', '-Wextra']);
       const pyFile = path.join(temp, 'example' + i + '.py');
       await writeFile(pyFile, py[i] + pyChecks[i]);
-      execFileSync('python3', [pyFile], { timeout: 30000 });
+      await verifyProgram('python', pyFile);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1357,14 +1343,12 @@ test('linked list code and three solutions execute in C++17 and Python', async (
       'd=ListNode(4)\nc=ListNode(3,d)\nb=ListNode(2,c)\na=ListNode(1,b)\ns=Solution()\nassert s.middleNode(a) is c and s.middleNode(b) is c and s.middleNode(None) is None',
     ];
     for (let i = 0; i < 5; i++) {
-      const cf = path.join(temp, 'example' + i + '.cpp'),
-        bin = path.join(temp, 'example' + i);
+      const cf = path.join(temp, 'example' + i + '.cpp');
       await writeFile(cf, (i >= 2 ? preCpp : '') + cpp[i] + '\n' + cppChecks[i]);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cf, '-o', bin], { timeout: 30000 });
-      execFileSync(bin, [], { timeout: 30000 });
+      await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
       const pf = path.join(temp, 'example' + i + '.py');
       await writeFile(pf, (i >= 2 ? prePy : '') + py[i] + '\n' + pyChecks[i]);
-      execFileSync('python3', [pf], { timeout: 30000 });
+      await verifyProgram('python', pf);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1531,14 +1515,12 @@ test('tree traversal, BST, AVL and all five solutions execute in C++17 and Pytho
       'p=TreeNode(8,TreeNode(4,TreeNode(2),TreeNode(6)),TreeNode(12,TreeNode(10),TreeNode(14)))\ns=Solution()\nassert s.rangeSumBST(p,4,10)==28 and s.rangeSumBST(p,8,8)==8 and s.rangeSumBST(p,20,30)==0',
     ];
     for (let i = 0; i < 8; i++) {
-      const cf = path.join(temp, 'tree' + i + '.cpp'),
-        bin = path.join(temp, 'tree' + i);
+      const cf = path.join(temp, 'tree' + i + '.cpp');
       await writeFile(cf, (i >= 3 ? preCpp : '') + cpp[i] + '\n' + cChecks[i]);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cf, '-o', bin], { timeout: 30000 });
-      execFileSync(bin, [], { timeout: 30000 });
+      await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
       const pf = path.join(temp, 'tree' + i + '.py');
       await writeFile(pf, (i >= 3 ? prePy : '') + py[i] + '\n' + pChecks[i]);
-      execFileSync('python3', [pf], { timeout: 30000 });
+      await verifyProgram('python', pf);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1590,14 +1572,12 @@ test('connection representations preserve edges, direction, isolated nodes and z
     const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
     assert.equal(cpp.length, 1);
     assert.equal(py.length, 1);
-    const cf = path.join(temp, 'connections.cpp'),
-      bin = path.join(temp, 'connections');
+    const cf = path.join(temp, 'connections.cpp');
     await writeFile(cf, cpp[0]);
-    execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cf, '-o', bin], { timeout: 30000 });
-    execFileSync(bin, [], { timeout: 30000 });
+    await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
     const pf = path.join(temp, 'connections.py');
     await writeFile(pf, py[0]);
-    execFileSync('python3', [pf], { timeout: 30000 });
+    await verifyProgram('python', pf);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -1636,14 +1616,12 @@ test('recursion examples and three worked solutions execute in C++17 and Python'
       's=Solution()\nassert s.fib(0)==0 and s.fib(1)==1 and s.fib(5)==5 and s.fib(10)==55 and s.fib(30)==832040',
     ];
     for (let i = 0; i < 6; i++) {
-      const cf = path.join(temp, 'recursion' + i + '.cpp'),
-        bin = path.join(temp, 'recursion' + i);
+      const cf = path.join(temp, 'recursion' + i + '.cpp');
       await writeFile(cf, (i >= 3 ? '#include <cassert>\n' : '') + cpp[i] + '\n' + cChecks[i]);
-      execFileSync('g++', ['-std=c++17', '-Wall', '-Wextra', cf, '-o', bin], { timeout: 30000 });
-      execFileSync(bin, [], { timeout: 30000 });
+      await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
       const pf = path.join(temp, 'recursion' + i + '.py');
       await writeFile(pf, py[i] + '\n' + pChecks[i]);
-      execFileSync('python3', [pf], { timeout: 30000 });
+      await verifyProgram('python', pf);
     }
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -1653,7 +1631,6 @@ test('recursion examples and three worked solutions execute in C++17 and Python'
 // Keep compiler parallelism bounded on small CI runners. Each subtest owns
 // its files, and the parent awaits every child before Node reports the result.
 const exampleConcurrency = 2;
-const runExampleCommand = promisify(execFile);
 
 async function collectExamples(routes, expectedCount) {
   const examples = [];
@@ -1674,18 +1651,12 @@ async function executeExample({ cpp, py }) {
   const temp = await mkdtemp(path.join(tmpdir(), 'dsa-example-'));
   try {
     const cf = path.join(temp, 'example.cpp');
-    const bin = path.join(temp, 'example');
+
     const pf = path.join(temp, 'example.py');
     await writeFile(cf, cpp);
     await writeFile(pf, py);
-    for (const [command, args] of [
-      ['g++', ['-std=c++17', '-O2', '-Wall', '-Wextra', cf, '-o', bin]],
-      [bin, []],
-      ['python3', [pf]],
-    ]) {
-      const { stderr } = await runExampleCommand(command, args, { timeout: 30000 });
-      if (stderr) process.stderr.write(stderr);
-    }
+    await verifyProgram('cpp', cf, ['-std=c++17', '-O2', '-Wall', '-Wextra']);
+    await verifyProgram('python', pf);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
