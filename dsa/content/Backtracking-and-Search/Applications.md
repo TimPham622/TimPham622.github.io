@@ -5,8 +5,6 @@ order: 90
 
 A tree diagram for counting possibilities helps distinguish these tasks. For subsets each decision includes or excludes one item; for permutations each level chooses one of the unused items. Sudoku restricts which branches are legal. We can use the multiplication principle to understand why the number of leaves grows quickly, then use constraints to avoid generating impossible leaves.
 
-The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
-
 ## A. 78. Subsets
 
 [LeetCode 78 — Medium](https://leetcode.com/problems/subsets/)
