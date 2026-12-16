@@ -13,11 +13,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 async function parallel(...tasks) {
   const results = await Promise.allSettled(tasks.map((task) => Promise.resolve().then(task)));
   const errors = results.filter((result) => result.status === 'rejected');
-  if (errors.length)
-    throw new AggregateError(
-      errors.map((result) => result.reason),
-      'Deployment checks failed',
-    );
+  if (errors.length) {
+    const reasons = errors.map((result) => result.reason);
+    throw new AggregateError(reasons, 'Deployment checks failed');
+  }
 }
 
 export async function verifyDeployment(run, production) {
@@ -51,26 +50,30 @@ export async function reuseGuide(fixture, production) {
 // record on the complete program, flags, timeout and actual toolchain versions.
 export async function deploymentEnvironment(env, directory = root) {
   const helper = await readFile(new URL('./dsa/executable-cache.mjs', import.meta.url));
+  const relevant = new Set([
+    'PATH',
+    'SDKROOT',
+    'DEVELOPER_DIR',
+    'MACOSX_DEPLOYMENT_TARGET',
+    'CPATH',
+    'CPLUS_INCLUDE_PATH',
+    'C_INCLUDE_PATH',
+    'LIBRARY_PATH',
+    'COMPILER_PATH',
+    'GCC_EXEC_PREFIX',
+    'LANG',
+  ]);
   const environment = Object.keys(env)
-    .filter((key) =>
-      /^(?:PATH|SDKROOT|DEVELOPER_DIR|MACOSX_DEPLOYMENT_TARGET|CPATH|CPLUS_INCLUDE_PATH|C_INCLUDE_PATH|LIBRARY_PATH|COMPILER_PATH|GCC_EXEC_PREFIX|LANG|LC_.*|PYTHON.*|DYLD_.*|LD_.*)$/.test(
-        key,
-      ),
-    )
+    .filter((key) => relevant.has(key) || /^(?:LC_|PYTHON|DYLD_|LD_)/.test(key))
     .sort()
     .map((key) => [key, env[key]]);
   const namespace = createHash('sha256')
     .update(helper)
     .update(JSON.stringify([release(), environment]))
     .digest('hex');
-  return {
-    ...env,
-    DSA_EXECUTABLE_CACHE:
-      env.DSA_EXECUTABLE_CACHE === 'off'
-        ? ''
-        : env.DSA_EXECUTABLE_CACHE ||
-          path.join(directory, '.cache/dsa-deploy-executables', namespace),
-  };
+  const defaultCache = path.join(directory, '.cache/dsa-deploy-executables', namespace);
+  const cache = env.DSA_EXECUTABLE_CACHE;
+  return { ...env, DSA_EXECUTABLE_CACHE: cache === 'off' ? '' : cache || defaultCache };
 }
 
 function command(args, env, label) {
@@ -97,12 +100,10 @@ async function main() {
     throw new Error('Deployment must use the build directory.');
   }
   const env = await deploymentEnvironment(process.env);
-  const run = (name, args = [], overrides = {}) =>
-    command(
-      [npm, 'run', name, ...(args.length ? ['--', ...args] : [])],
-      { ...env, ...overrides },
-      name,
-    );
+  const run = (name, args = [], overrides = {}) => {
+    const cli = [npm, 'run', name, ...(args.length ? ['--', ...args] : [])];
+    return command(cli, { ...env, ...overrides }, name);
+  };
   const started = performance.now();
   await verifyDeployment(run, async () => {
     const production = path.join(root, 'build');
@@ -116,11 +117,8 @@ async function main() {
       'production blog',
     );
   });
-  console.log(
-    '[deploy] All verification and production build stages passed in ' +
-      ((performance.now() - started) / 1000).toFixed(2) +
-      's',
-  );
+  const elapsed = ((performance.now() - started) / 1000).toFixed(2);
+  console.log('[deploy] All verification and production build stages passed in ' + elapsed + 's');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -80,9 +80,8 @@ test('only the fresh guide is copied, never fixture portfolio or blog content', 
     assert.equal(await readFile(path.join(production, 'DSA-Guide/sitemap.xml'), 'utf8'), 'sitemap');
     assert.equal(await readFile(path.join(production, 'index.html'), 'utf8'), production);
     assert.equal(await readFile(path.join(production, 'blog/index.html'), 'utf8'), production);
-    await assert.rejects(readFile(path.join(production, 'DSA-Guide/obsolete.html')), {
-      code: 'ENOENT',
-    });
+    const obsolete = path.join(production, 'DSA-Guide/obsolete.html');
+    await assert.rejects(readFile(obsolete), { code: 'ENOENT' });
     await rm(path.join(fixture, 'DSA-Guide/sitemap.xml'));
     await assert.rejects(reuseGuide(fixture, production));
     assert.equal(await readFile(path.join(production, 'DSA-Guide/index.html'), 'utf8'), 'guide');
@@ -99,6 +98,8 @@ test('deployment executable cache is stable, environment-aware and can be bypass
   assert.equal(first.DSA_EXECUTABLE_CACHE, same.DSA_EXECUTABLE_CACHE);
   assert.notEqual(first.DSA_EXECUTABLE_CACHE, changed.DSA_EXECUTABLE_CACHE);
   assert.match(first.DSA_EXECUTABLE_CACHE, /dsa-deploy-executables/);
-  assert.equal((await deploymentEnvironment({ DSA_EXECUTABLE_CACHE: 'off' })).DSA_EXECUTABLE_CACHE, '');
-  assert.equal((await deploymentEnvironment({ DSA_EXECUTABLE_FULL: '1' })).DSA_EXECUTABLE_FULL, '1');
+  const disabled = await deploymentEnvironment({ DSA_EXECUTABLE_CACHE: 'off' });
+  const full = await deploymentEnvironment({ DSA_EXECUTABLE_FULL: '1' });
+  assert.equal(disabled.DSA_EXECUTABLE_CACHE, '');
+  assert.equal(full.DSA_EXECUTABLE_FULL, '1');
 });
