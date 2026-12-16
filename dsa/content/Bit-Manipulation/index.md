@@ -10,7 +10,7 @@ A program may need to remember whether a file is readable, writable or executabl
 
 ## A. Binary representation
 
-When we expand a decimal number as a polynomial in powers of ten, each digit contributes its place value. Binary uses powers of two instead. In Specialist Mathematics, polynomial notation makes the structure clear: if the digits are $b_0,b_1,\ldots,b_{w-1}$, the represented nonnegative value is
+When we expand a decimal number as a polynomial in powers of ten, each digit contributes its place value. Binary uses powers of two instead. Polynomial notation makes the structure clear: if the digits are $b_0,b_1,\ldots,b_{w-1}$, the represented nonnegative value is
 
 $$
 x=b_0+2b_1+2^2b_2+\cdots+2^{w-1}b_{w-1}.

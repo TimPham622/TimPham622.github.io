@@ -9,7 +9,7 @@ Suppose we want to connect a collection of buildings with cables. Every building
 
 ## A. Spanning trees
 
-General Mathematics calls this a shortest connection problem. Imagine connecting several buildings with fibre-optic cables. The goal is to make the entire network connected while minimising the amount of cable installed. It is not necessary for every building to have a direct cable to every other building, and the cheapest connected network need not give the shortest route between every pair.
+This is a minimum-cost connection problem. Imagine connecting several buildings with fibre-optic cables. The goal is to make the entire network connected while minimising the amount of cable installed. It is not necessary for every building to have a direct cable to every other building, and the cheapest connected network need not give the shortest route between every pair.
 
 In a connected network, an edge on a cycle can be removed without losing connectivity: the rest of the cycle still provides a route between its endpoints. If all cable costs are positive, a minimum-cost connected network therefore has no cycle. We are looking for a tree that spans every vertex. Minimum spanning tree algorithms solve that tree optimisation problem even when the edge weights are not physical cable lengths.
 

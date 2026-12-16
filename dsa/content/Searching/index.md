@@ -127,7 +127,7 @@ Here we use inclusive endpoints because the test reads `a[hi]`. The interval bec
 
 ## E. Binary search on the answer
 
-In General Mathematics, a linear programming problem describes a feasible region: some choices satisfy every inequality, and others do not. Here we have only one unknown number, the capacity. For any proposed capacity, the constraints determine whether a delivery schedule is possible. If a capacity works, increasing it cannot make the old schedule invalid. This is the precise reason the feasible choices form an interval.
+A linear programming problem describes a feasible region: some choices satisfy every inequality, and others do not. Here we have only one unknown number, the capacity. For any proposed capacity, the constraints determine whether a delivery schedule is possible. If a capacity works, increasing it cannot make the old schedule invalid. This is the precise reason the feasible choices form an interval.
 
 Imagine colouring every integer capacity red for impossible and blue for possible. We are searching for the point where the colour first changes, rather than searching for a package in an array. The test may itself be an algorithm, as the delivery example shows.
 

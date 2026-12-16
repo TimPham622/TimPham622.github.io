@@ -217,7 +217,7 @@ A useful hash function spreads typical keys across the available positions. Modu
 
 ## E. Hashing strings
 
-Specialist Mathematics uses polynomials and substitution. Treat a string's character codes as coefficients of a polynomial, with powers of a chosen base as place values. Instead of separately constructing every power, evaluate from left to right: multiply the accumulated value by the base, then add the next character code. This is the same place-value reasoning as reading a decimal number. Taking remainders during each step keeps the running value manageable; the hash is a storage aid, not a unique representation of the string.
+Treat a string's character codes as coefficients of a polynomial, with powers of a chosen base as place values. Instead of separately constructing every power, evaluate from left to right: multiply the accumulated value by the base, then add the next character code. This is the same place-value reasoning as reading a decimal number. Taking remainders during each step keeps the running value manageable; the hash is a storage aid, not a unique representation of the string.
 
 We can turn characters into numbers using their character codes. Simply adding the codes ignores order: CAT and ACT contain the same characters and therefore have the same sum.
 

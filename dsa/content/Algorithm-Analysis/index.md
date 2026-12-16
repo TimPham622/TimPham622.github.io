@@ -5,7 +5,7 @@ order: 1
 description: Measure how the work and memory requirements of a program grow with the size of its input.
 ---
 
-Think about two different mobile plans. One has a fixed monthly fee; another charges for each gigabyte used. In Mathematical Methods we could write a function for each plan and compare their graphs. We would not choose a plan from a single bill: the better plan depends on how much data we use.
+Think about two different mobile plans. One has a fixed monthly fee; another charges for each gigabyte used. We could write a function for each plan and compare their graphs. We would not choose a plan from a single bill: the better plan depends on how much data we use.
 
 Programs have costs that depend on input size too. We can treat the number of operations as a function of the amount of data. Comparing those functions tells us which method will cope better when the input grows. This is the mathematical idea behind algorithm analysis, and it applies even before we choose a programming language.
 

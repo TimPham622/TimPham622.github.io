@@ -9,7 +9,7 @@ The previous sorts learn the ordering by comparing entries. If the keys are inte
 
 ## A. Counting sort
 
-In General Mathematics and Methods, a frequency table records how many observations have each possible value. When the possible values are small integers, the row labels themselves can be used as counter indices. Reading the rows from smallest to largest and writing each value its recorded number of times reconstructs the sorted data. There is no need to compare every pair of observations. The method depends on the number of possible labels: a huge range with only a few observations may waste considerable space.
+A frequency table records how many observations have each possible value. When the possible values are small integers, the row labels themselves can be used as counter indices. Reading the rows from smallest to largest and writing each value its recorded number of times reconstructs the sorted data. There is no need to compare every pair of observations. The method depends on the number of possible labels: a huge range with only a few observations may waste considerable space.
 
 For records rather than bare numbers, cumulative frequency gives the output boundaries. The cumulative count through a key tells us where that key's group ends in the sorted list. This is why the stable version uses prefix sums of frequencies.
 

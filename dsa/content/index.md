@@ -2,9 +2,7 @@
 title: DSA Guide
 ---
 
-You have already encountered many of these ideas in mathematics: an exponential function describes repeated halving, a recurrence calculates a balance, a moving average reuses observations, and a network represents connections. Data structures and algorithms turn such ideas into procedures that a computer can carry out. Throughout the guide, familiar mathematical situations and everyday examples motivate the method before the formal rules and implementation.
-
-The mathematical links draw on Haese's Mathematics for Australia 12 Mathematical Methods, Specialist Mathematics and General Mathematics, including relevant extension material beyond the SACE subject outlines. The example-first approach is informed by Aditya Y. Bhargava's Grokking Algorithms, second edition (2024). Examples, diagrams and code in this guide are original. The aim is to use concepts you recognise to discover the algorithm, not to require additional mathematics as a prerequisite.
+Many mathematical ideas have direct applications in algorithms: an exponential function describes repeated halving, a recurrence calculates a balance, a moving average reuses observations, and a network represents connections. Data structures and algorithms turn such ideas into procedures that a computer can carry out. Throughout the guide, familiar mathematical situations and everyday examples motivate the method before the formal rules and implementation.
 
 A data structure is a way of organising information so that a program can use it efficiently. An algorithm is a set of instructions for solving a problem using that information.
 
@@ -16,7 +14,7 @@ Advanced topics develops [Probabilistic data structures](/DSA-Guide/Probabilisti
 
 The Applications group is the next step after the individual techniques: [Building small systems](/DSA-Guide/Systems-in-Practice/) combines data structures in an LRU cache, a price–time matching engine and a dependency-aware task scheduler. Each lesson derives one algorithm and ends with executable C++17 and Python implementations. These examples are small systems, not full production services.
 
-You do not need to know these data structures before starting. The examples assume basic familiarity with variables, arrays, loops and conditions. The mathematical explanations use school-level algebra, sequences and logarithms. We introduce new technical terms when they become useful.
+You do not need to know these data structures before starting. The examples assume basic familiarity with variables, arrays, loops and conditions. The mathematical explanations use algebra, sequences and logarithms. We introduce new technical terms when they become useful.
 
 Read the explanation and follow the worked example before looking at the C++ or Python implementation. The pseudocode expresses the same instructions without requiring either language's syntax. Where a problem has a collapsible worked solution, the explanation is inside the solution along with the code.
 

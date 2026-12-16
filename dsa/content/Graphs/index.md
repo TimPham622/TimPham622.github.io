@@ -120,7 +120,7 @@ Run this function from every unvisited vertex. Each vertex becomes active and fi
 
 ## E. Directed acyclic graphs (DAGs)
 
-A critical path network in General Mathematics represents activities and their prerequisites. You cannot start painting a wall before the relevant preparation has finished. The direction of each arrow captures an ordering constraint, rather than a physical road. If the arrows form a directed cycle, each activity in the cycle would need another activity to be completed first. No valid starting order exists.
+A critical path network represents activities and their prerequisites. You cannot start painting a wall before the relevant preparation has finished. The direction of each arrow captures an ordering constraint, rather than a physical road. If the arrows form a directed cycle, each activity in the cycle would need another activity to be completed first. No valid starting order exists.
 
 Topological sorting answers which activities can be completed before their dependents. It does not by itself calculate the time needed to finish a project. With durations, a further pass through the topological order can calculate earliest finishing times.
 

@@ -6,7 +6,7 @@ description: Represent rows and columns, visit grid values, and create independe
 
 ## A. Rows and columns
 
-General Mathematics uses matrices to organise information about connections, costs and changes between states. In a matrix of bus fares, a row may identify the starting suburb and a column the destination. The entry at their intersection gives the fare. A two-dimensional array stores such a table directly. It is a representation, not necessarily a matrix in the algebraic sense: it can contain names, pixels or any other values, and we need not multiply it by another matrix.
+Matrices can organise information about connections, costs and changes between states. In a matrix of bus fares, a row may identify the starting suburb and a column the destination. The entry at their intersection gives the fare. A two-dimensional array stores such a table directly. It is a representation, not necessarily a matrix in the algebraic sense: it can contain names, pixels or any other values, and we need not multiply it by another matrix.
 
 A shop records the number of items sold in three categories over two days. Arrange the numbers in two rows and three columns.
 

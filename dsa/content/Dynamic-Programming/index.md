@@ -9,7 +9,7 @@ Recursion lets us describe an answer using smaller answers. But what if several 
 
 ## A. The problem with repeated recursion
 
-General Mathematics uses a recurrence relation for a loan balance. Given the balance at month zero, calculate month one, then month two, and so on. We would normally keep a table of balances rather than recalculate month zero through month eleven every time we want another result.
+A recurrence relation can model a loan balance. Given the balance at month zero, calculate month one, then month two, and so on. We would normally keep a table of balances rather than recalculate month zero through month eleven every time we want another result.
 
 A recurrence with several possible predecessor states creates a stronger reason to keep results. Suppose each new question needs the answers to the previous two questions. Expanding every request into earlier requests may ask for the same answer in several places. But a state is a question, not a particular function invocation. If its inputs have not changed, its answer does not change. Keeping one answer per state is the first idea behind dynamic programming.
 
@@ -126,7 +126,7 @@ If there are $c$ coin denominations, time is $O(Wc)$ and auxiliary space is $O(W
 
 ## E. The 0/1 knapsack problem
 
-A General Mathematics linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.
+A linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.
 
 Let $V(i,c)$ be the best benefit from the first $i$ purchases with budget $c$. Compare two cases. If we do not purchase item $i$, the budget is unchanged and the best result is $V(i-1,c)$. If we do purchase it, subtract its cost $w_i$ from the budget and add its benefit $v_i$ to the best result obtainable with the remaining budget. The two choices exhaust the possibilities, so the larger result must be the best one. This is how the transition formula arises from the constraints, rather than appearing as a rule to memorise.
 

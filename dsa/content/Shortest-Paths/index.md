@@ -9,7 +9,7 @@ A navigation program may have several routes to a destination. Counting connecti
 
 ## A. Distances and relaxation
 
-General Mathematics network problems distinguish the fewest connections from the lowest total cost. Imagine travelling by bus. A direct service might take longer than two shorter services. Adding travel times gives the cost of a complete route; the number of services alone cannot determine it.
+In a network, the route with the fewest connections need not have the lowest total cost. Imagine travelling by bus. A direct service might take longer than two shorter services. Adding travel times gives the cost of a complete route; the number of services alone cannot determine it.
 
 Suppose a route to a transfer point costs $d(u)$ and another service from there costs $w(u,v)$. We can form a candidate route to the destination by joining those two pieces. If its cost $d(u)+w(u,v)$ is smaller than the best known cost $d(v)$, we should replace that earlier estimate. This simple comparison derives relaxation. There is no need to start by memorising the name.
 

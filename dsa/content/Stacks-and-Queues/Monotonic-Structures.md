@@ -50,7 +50,7 @@ To find a previous smaller value, scan in the same direction but discard candida
 
 ## C. Sliding-window maximum
 
-A moving maximum is similar to the moving averages used in General Mathematics, but there is no sum to subtract from. Imagine tracking the highest river level over the last week. A newer, higher observation dominates an older, lower one: while the old observation remains in the window, the newer high is present too. Keeping both as maximum candidates is unnecessary. This is the reasoning behind removing entries from the back of the deque, and expiry explains why the front can also be removed.
+A moving maximum is similar to a moving average, but there is no sum to subtract from. Imagine tracking the highest river level over the last week. A newer, higher observation dominates an older, lower one: while the old observation remains in the window, the newer high is present too. Keeping both as maximum candidates is unnecessary. This is the reasoning behind removing entries from the back of the deque, and expiry explains why the front can also be removed.
 
 The [fixed-size window lesson](/DSA-Guide/Arrays/Patterns/#b-sliding-windows) maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.
 

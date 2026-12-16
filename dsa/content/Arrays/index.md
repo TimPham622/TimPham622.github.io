@@ -7,7 +7,7 @@ description: Use indexed sequences, common operations, two pointers, sliding win
 
 When you enter measurements into a calculator's statistics list, each observation gets a position. You can refer to the third observation without naming every observation separately. An array is the same idea made available to a program.
 
-A General Mathematics time-series table is another familiar example. The time is the index and the corresponding measurement is the value. In a program we often store just the measurements in order when the time spacing is fixed; the index then tells us which measurement belongs to which time.
+A time-series table is another example. The time is the index and the corresponding measurement is the value. In a program we often store just the measurements in order when the time spacing is fixed; the index then tells us which measurement belongs to which time.
 
 Suppose a weather station records a temperature each day. We want to read a particular day's temperature, add tomorrow's reading, or calculate the warmest three-day period. Separate variables would make these tasks difficult when the number of days changes.
 

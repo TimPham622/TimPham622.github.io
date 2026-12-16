@@ -67,7 +67,7 @@ This reasoning requires sorted values. Sorting an unsorted array adds its own ti
 
 ## B. Sliding windows
 
-This pattern is a moving average from General Mathematics. Imagine tracking a three-day average of daily sales. Tomorrow's average shares two observations with today's average. Recalculating all three entries ignores that overlap. Keep the total of the current window; subtract the oldest observation, add the newest, then divide by three. The division is only needed when we want the average.
+A moving average uses this pattern. Imagine tracking a three-day average of daily sales. Tomorrow's average shares two observations with today's average. Recalculating all three entries ignores that overlap. Keep the total of the current window; subtract the oldest observation, add the newest, then divide by three. The division is only needed when we want the average.
 
 ~~~tikz Two consecutive three-observation windows share their middle observations
 \begin{tikzpicture}

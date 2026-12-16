@@ -88,7 +88,7 @@ For $n=3$ the answer is 3 times the result for 2, which is 2 times the result fo
 
 ## D. Termination and correctness
 
-Mathematical induction in Specialist Mathematics provides a way to check a recursive algorithm. For a nonnegative integer input, first check the base result. Next assume the function works for the smaller size it calls. Under that assumption, show that its remaining work produces the correct larger answer. For the sum above, if $S_{n-1}$ really is the sum of the first $n-1$ values, adding the next value gives exactly the first $n$.
+Mathematical induction provides a way to check a recursive algorithm. For a nonnegative integer input, first check the base result. Next assume the function works for the smaller size it calls. Under that assumption, show that its remaining work produces the correct larger answer. For the sum above, if $S_{n-1}$ really is the sum of the first $n-1$ values, adding the next value gives exactly the first $n$.
 
 There is a separate termination question: does the input move towards the base case on every branch? A recursive equation can be mathematically meaningful without giving a terminating implementation. We need both the induction reasoning and the decreasing measure of the remaining problem.
 

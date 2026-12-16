@@ -93,7 +93,7 @@ Let $h(u)$ estimate how far a vertex $u$ is from the goal. Greedy best-first sea
 
 ## D. A* search
 
-Specialist Mathematics gives us another source of useful information: the magnitude of a displacement vector. Suppose a path goes from point A to point $B$ through several intermediate points. Adding the displacement vectors produces the direct displacement from A to $B$. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
+The magnitude of a displacement vector provides a lower bound on path length. Suppose a path goes from point A to point $B$ through several intermediate points. Adding the displacement vectors produces the direct displacement from A to $B$. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
 
 If edge costs represent physical lengths, straight-line distance to the goal is therefore a lower bound on the remaining cost. On a grid allowing only horizontal and vertical steps of unit cost, the sum of the absolute coordinate differences is an even more natural lower bound. Neither calculation tells us exactly how to avoid walls. They tell us how optimistic a route can be, which helps decide where to search next.
 
