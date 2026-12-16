@@ -22,7 +22,7 @@
     "start": "vite --port 3000",
     "build": "vite build && node scripts/build-dsa.mjs && node scripts/sync-blog.mjs",
     "test": "node --test scripts/*.test.mjs && vitest run",
-    "predeploy": "npm run verify && npm run build",
+    "predeploy": "node scripts/predeploy.mjs",
     "deploy": "gh-pages -d build --nojekyll",
     "build:dsa": "node scripts/build-dsa.mjs",
     "test:dsa": "node --test scripts/build-dsa.test.mjs",
@@ -36,7 +36,8 @@
     "verify": "npm run format:check && npm run lint -- --max-warnings=0 && npm run typecheck && npm run test:ci && npm run build:ci && npm run test:browser",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "build:smoke": "node scripts/check-production-build.mjs"
+    "build:smoke": "node scripts/check-production-build.mjs",
+    "build:client": "vite build"
   },
   "browserslist": {
     "production": [
