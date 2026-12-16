@@ -50,7 +50,34 @@ jobs:
           npm ls --depth=0 > audit-reports/direct.txt
           npm audit --json > audit-reports/all.json || true
           npm audit --omit=dev --json > audit-reports/production.json || true
-      - run: npm run verify
+      - name: Validate the migration
+        id: verify
+        run: npm run verify
+      # One-off: screenshot from run 49703036102 was manually reviewed against
+      # the previous image and the intentional mobile spacing CSS adjustment.
+      # The SHA guard prevents accepting future, unrelated visual changes.
+      - name: Commit the reviewed mobile article screenshot only
+        if: failure() && steps.verify.outcome == 'failure'
+        run: |
+          actual=test-results/site-visual-blog-article-mobile/blog-article-actual.png
+          expected_sha=ade224e84c08facf03a2305205c387d5804ccb3574a8f93ed33829dd266a7d9a
+          if [ ! -f "$actual" ]; then
+            echo "No mobile article screenshot was produced" >&2
+            exit 1
+          fi
+          actual_sha=$(sha256sum "$actual" | cut -d' ' -f1)
+          if [ "$actual_sha" != "$expected_sha" ]; then
+            echo "Screenshot has changed; refuse to accept an unreviewed baseline" >&2
+            exit 1
+          fi
+          cp "$actual" browser-tests/snapshots/linux/mobile/blog-article.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add browser-tests/snapshots/linux/mobile/blog-article.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply reviewed mobile blog spacing baseline"
+            git push origin HEAD:refs/heads/refactor/vite-migration
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
