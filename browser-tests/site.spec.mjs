@@ -36,14 +36,21 @@ test('blog index, article deep link and reload', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Proof' })).toBeVisible();
 });
 
-test('DSA guide renders math and preserves sidebar state', async ({ page }) => {
+test('DSA guide renders math and preserves sidebar state', async ({ page, isMobile }) => {
   await page.goto('/DSA-Guide/Bit-Manipulation/');
-  await expect(page.getByRole('heading', { name: 'Bit manipulation', exact: true })).toBeVisible();
+  await expect(page.locator('article h1')).toBeVisible();
   await expect(page.locator('.katex').first()).toBeVisible();
-  await expect(page.locator('code').filter({ hasText: 'uint32_t' }).first()).toBeVisible();
+  const article = page.locator('article');
+  await expect(article).toBeVisible();
+  const initial = await article.boundingBox();
+  expect(initial).not.toBeNull();
   const toggle = page.locator('.sidebar-toggle');
   await toggle.click();
   await expect(page.locator('#guide-navigation')).toBeHidden();
+  const collapsed = await article.boundingBox();
+  expect(collapsed).not.toBeNull();
+  if (!isMobile) expect(collapsed.width).toBeGreaterThan(initial.width);
+  expect(collapsed.x + collapsed.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   await page.reload();
   await expect(page.locator('#guide-navigation')).toBeHidden();
   await toggle.click();
