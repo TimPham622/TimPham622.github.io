@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { promisify } from 'node:util';
 import path from 'node:path';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
@@ -1649,9 +1650,51 @@ test('recursion examples and three worked solutions execute in C++17 and Python'
   }
 });
 
-test('bulk curriculum examples and all 24 worked problems run in C++17 and Python', async () => {
-  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-expanded-'));
+// Keep compiler parallelism bounded on small CI runners. Each subtest owns
+// its files, and the parent awaits every child before Node reports the result.
+const exampleConcurrency = 2;
+const runExampleCommand = promisify(execFile);
+
+async function collectExamples(routes, expectedCount) {
+  const examples = [];
+  for (const route of routes) {
+    const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
+    const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    assert.equal(cpp.length, expectedCount(route), route);
+    assert.equal(py.length, cpp.length, route);
+    for (let i = 0; i < cpp.length; i++) {
+      examples.push({ name: route + ' example ' + (i + 1), cpp: cpp[i], py: py[i] });
+    }
+  }
+  return examples;
+}
+
+async function executeExample({ cpp, py }) {
+  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-example-'));
   try {
+    const cf = path.join(temp, 'example.cpp');
+    const bin = path.join(temp, 'example');
+    const pf = path.join(temp, 'example.py');
+    await writeFile(cf, cpp);
+    await writeFile(pf, py);
+    for (const [command, args] of [
+      ['g++', ['-std=c++17', '-O2', '-Wall', '-Wextra', cf, '-o', bin]],
+      [bin, []],
+      ['python3', [pf]],
+    ]) {
+      const { stderr } = await runExampleCommand(command, args, { timeout: 30000 });
+      if (stderr) process.stderr.write(stderr);
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}
+
+test(
+  'bulk curriculum examples and all 24 worked problems run in C++17 and Python',
+  { concurrency: exampleConcurrency },
+  async (t) => {
     const routes = [
       'Tries/index.md',
       'Tries/Applications.md',
@@ -1675,40 +1718,20 @@ test('bulk curriculum examples and all 24 worked problems run in C++17 and Pytho
       'Probabilistic-Data-Structures/index.md',
       'Computational-Complexity/index.md',
     ];
-    let total = 0;
-    for (const route of routes) {
-      const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
-      const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-      const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-      assert.equal(cpp.length, route.endsWith('Applications.md') ? 3 : 1, route);
-      assert.equal(py.length, cpp.length, route);
-      for (let i = 0; i < cpp.length; i++) {
-        const cf = path.join(temp, 'example.cpp'),
-          bin = path.join(temp, 'example');
-        const pf = path.join(temp, 'example.py');
-        await writeFile(cf, cpp[i]);
-        await writeFile(pf, py[i]);
-        try {
-          execFileSync('g++', ['-std=c++17', '-O2', '-Wall', '-Wextra', cf, '-o', bin], {
-            timeout: 30000,
-          });
-          execFileSync(bin, [], { timeout: 30000 });
-          execFileSync('python3', [pf], { timeout: 30000 });
-        } catch (error) {
-          throw new Error(route + ' example ' + (i + 1) + ': ' + error.message, { cause: error });
-        }
-        total++;
-      }
-    }
-    assert.equal(total, 37);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
-});
+    const examples = await collectExamples(routes, (route) =>
+      route.endsWith('Applications.md') ? 3 : 1,
+    );
+    assert.equal(examples.length, 37);
+    await Promise.all(
+      examples.map((example) => t.test(example.name, () => executeExample(example))),
+    );
+  },
+);
 
-test('six integrated chapter extensions execute in C++17 and Python', async () => {
-  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-integrated-'));
-  try {
+test(
+  'six integrated chapter extensions execute in C++17 and Python',
+  { concurrency: exampleConcurrency },
+  async (t) => {
     const routes = [
       'Arrays/Advanced-Patterns.md',
       'Stacks-and-Queues/Monotonic-Structures.md',
@@ -1717,31 +1740,13 @@ test('six integrated chapter extensions execute in C++17 and Python', async () =
       'Bit-Manipulation/index.md',
       'Searching/index.md',
     ];
-    for (const route of routes) {
-      const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
-      const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-      const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-      assert.equal(cpp.length, 1, route);
-      assert.equal(py.length, 1, route);
-      const cf = path.join(temp, 'example.cpp'),
-        bin = path.join(temp, 'example'),
-        pf = path.join(temp, 'example.py');
-      await writeFile(cf, cpp[0]);
-      await writeFile(pf, py[0]);
-      try {
-        execFileSync('g++', ['-std=c++17', '-O2', '-Wall', '-Wextra', cf, '-o', bin], {
-          timeout: 30000,
-        });
-        execFileSync(bin, [], { timeout: 30000 });
-        execFileSync('python3', [pf], { timeout: 30000 });
-      } catch (error) {
-        throw new Error(route + ': ' + error.message, { cause: error });
-      }
-    }
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
-});
+    const examples = await collectExamples(routes, () => 1);
+    assert.equal(examples.length, 6);
+    await Promise.all(
+      examples.map((example) => t.test(example.name, () => executeExample(example))),
+    );
+  },
+);
 
 test('guide prose uses math and code delimiters for common notation', async () => {
   const root = new URL('../dsa/content/', import.meta.url);

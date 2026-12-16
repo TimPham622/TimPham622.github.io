@@ -18,4 +18,6 @@ The top-level entry points are stable: external CMS workflows and npm scripts ma
 
 Full-guide integration tests and CLI builds share the configured diagram cache (default `.cache/dsa-diagrams/`); low-level `buildGuide()` calls remain uncached unless a cache is explicitly supplied. Keep isolated cold-compile and corruption tests independent of the shared cache.
 
+The bulk curriculum and integrated chapter example tests use two concurrent Node subtests with separate temporary directories. Each example still compiles C++17 with the existing flags and runs both language implementations; the parent verifies the expected example count and awaits every subtest. Keep this concurrency bounded to avoid overloading CI runners.
+
 Keep orchestration at the entry points and reusable helpers in feature-specific directories. Preserve CLI options, public URLs and cross-repository entry points. Run the relevant tests before publishing. Do not commit generated output.
