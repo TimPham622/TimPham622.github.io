@@ -8,7 +8,7 @@ The top-level entry points are stable: external CMS workflows and npm scripts ma
 | `dsa/context.mjs` | Verify and publish contextual photographs |
 | `dsa/tikz.mjs` | Compile technical diagrams with TeX and Poppler |
 | `dsa/diagram-cache.mjs` | Resolve the shared cache directory and verify, reuse and atomically store compiled TikZ outputs |
-| `dsa/publish-scope.mjs` | Classify changed paths for fast publishing |
+| `dsa/publish-scope.mjs` | Classify verified-base diffs for documentation, guide, executable or full checks |
 | `dsa/validate-guide.mjs` | Check generated guide-local routes, anchors and assets |
 | `sync-blog.mjs` | Generate static blog pages from the CMS feed |
 | `check-production-build.mjs` | Verify the production build paths, HTML assets, article route and TMDB legacy variable compatibility in PR CI |
@@ -33,3 +33,5 @@ Local `npm run deploy` uses `predeploy.mjs`: static checks and Node/React tests 
 The tracked `.githooks/pre-commit` runs `npm run format:staged` using the locked `lint-staged` and Prettier versions. Its file globs mirror `npm run format:check`; update both together when adding a supported source type. It does not run build or deployment tasks. See [maintenance instructions](../CONTRIBUTING.md) for one-time setup and the required explicit agent formatting step.
 
 Linked LeetCode problems use `leetcode-solutions.test.mjs` and `dsa/leetcode-harnesses.json`. The runner discovers solution blocks from the guide and matches them to fixtures by official problem slug, rejects missing or orphaned harnesses, and assembles the displayed C++ and Python with the test-only prefix and suffix in a temporary directory. All existing LeetCode assertions belong in these fixtures; never copy implementations into them. Standalone teaching examples keep their own runnable programs. The executable cache fingerprints the complete assembled source, including the harness, so changes to a fixture trigger the relevant checks. Run `node --test scripts/leetcode-solutions.test.mjs` for focused verification.
+
+`dsa/run-markdown-checks.mjs` runs the existing guide integration and notation checks, plus affected executable suites from the classifier's plan. The classifier explicitly maps existing standalone lesson suites and discovers changed LeetCode slugs. Unknown or ambiguous changes fall back to full CI; keep the mapping and regression tests current when adding new executable lessons. The full weekly/manual gate remains unchanged.

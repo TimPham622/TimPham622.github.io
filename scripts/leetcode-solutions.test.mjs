@@ -65,8 +65,10 @@ test(
   async (t) => {
     const solutions = await discoverSolutions();
     assert.deepEqual([...solutions.keys()].sort(), Object.keys(harnesses).sort());
+    const selected = process.env.DSA_CHANGED_LEETCODE ? JSON.parse(process.env.DSA_CHANGED_LEETCODE) : null;
+    if (selected) for (const slug of selected) assert.ok(solutions.has(slug), slug);
     await Promise.all(
-      [...solutions].map(([slug, submission]) =>
+      [...solutions].filter(([slug]) => !selected || selected.includes(slug)).map(([slug, submission]) =>
         t.test(slug, async () => {
           const harness = harnesses[slug];
           assert.match(harness.cpp, /\bassert\s*\(/, slug);
