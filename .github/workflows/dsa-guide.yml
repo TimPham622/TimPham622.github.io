@@ -102,7 +102,31 @@ jobs:
           echo "Uncached diagrams: $missing" >> "$GITHUB_STEP_SUMMARY"
       - name: Install DSA build prerequisites
         if: steps.scope.outputs.mode != 'markdown' || steps.diagrams.outputs.missing != '0'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
+        run: |
+          # The guide uses pdfLaTeX only. Avoid generating the expensive LuaLaTeX
+          # formats on these disposable runners; keep the distro package set,
+          # pdfLaTeX format, font maps and Poppler unchanged.
+          sudo install -d /etc/texmf/web2c
+          sudo tee /etc/texmf/web2c/fmtutil.cnf >/dev/null <<'EOF'
+          #! lualatex luahbtex language.dat,language.dat.lua lualatex.ini
+          #! dvilualatex luatex language.dat,language.dat.lua dvilualatex.ini
+          #! lualatex-dev luahbtex language.dat,language.dat.lua lualatex.ini
+          #! dvilualatex-dev luatex language.dat,language.dat.lua dvilualatex.ini
+          EOF
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
+          # Check the effective configuration, not just the file we wrote.
+          formats=$(fmtutil-sys --listcfg)
+          printf '%s\n' "$formats"
+          for format in lualatex dvilualatex lualatex-dev dvilualatex-dev; do
+            if grep -Eq "^$format [(].*[)] enabled" <<< "$formats"; then
+              echo "Unexpected enabled format: $format" >&2
+              exit 1
+            fi
+          done
+          pdflatex --version
+          pdftocairo -v
+          test -n "$(kpsewhich -engine=pdftex -format=fmt pdflatex.fmt)"
       - run: npx playwright install --with-deps chromium
         if: steps.scope.outputs.mode != 'markdown'
       - name: Restore successful executable checks
