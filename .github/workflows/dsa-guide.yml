@@ -41,6 +41,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - name: Validate production output and legacy TMDB build configuration
+        if: github.event_name == 'pull_request'
+        env:
+          CMS_BLOG_SOURCE: browser-tests/fixtures/blog
+          REACT_APP_TMDB_API_KEY: ci-legacy-tmdb-key
+          REACT_APP_LASTFM_API_KEY: ci-legacy-lastfm-key
+        run: |
+          npm run build
+          npm run build:smoke
       - name: Determine DSA publication scope
         id: scope
         env:

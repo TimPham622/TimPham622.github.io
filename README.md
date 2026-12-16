@@ -41,6 +41,7 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci`, then cop
 | `npm run build:dsa` | Generate the guide |
 | `npm run test:ci` | Run all unit and integration tests without watch mode |
 | `npm run build:ci` | Build an isolated deterministic fixture site |
+| `npm run build:smoke` | Validate production directory structure after the PR smoke build |
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
@@ -98,6 +99,6 @@ The quality workflow runs on every push to main and pull request. It requires ze
 
 ## Vite build and test migration
 
-Vite builds the React client from the root `index.html` into `build/`. The DSA and CMS blog generators keep their existing entry points and direct article URLs. `npm run build:ci` emits isolated fixture content to `build-ci/`; do not deploy it. Vitest runs React unit tests; Playwright validates desktop and mobile browser behaviour and compares reviewed screenshot baselines. Vite requires Node 22.12 or later; the repository uses Node 22.
+Vite builds the React client from the root `index.html` into `build/`. The DSA and CMS blog generators keep their existing entry points and direct article URLs. `npm run build:ci` emits isolated fixture content to `build-ci/`; do not deploy it. Vitest runs React unit tests; Playwright validates desktop and mobile browser behaviour and compares reviewed screenshot baselines. Pull-request CI also builds to the actual `build/` production directory with fixture CMS data and synthetic legacy client keys, then checks routes, public assets and TMDB key substitution. This build is never deployed. Vite requires Node 22.12 or later; the repository uses Node 22.
 
 New local configuration should use `VITE_*` client variables. `REACT_APP_*` is accepted as a migration fallback, but all variables embedded in the browser bundle are public and must not contain private service credentials. Keep the current TMDB integration working; the Last.fm provider restriction is a known pre-existing issue. An empty published CMS blog feed is expected and supported.

@@ -111,3 +111,43 @@ test('CMS changes control Last.fm requests and the TMDB shelf', async () => {
     vi.unstubAllEnvs();
   }
 });
+
+test('legacy TMDB client key remains usable when the new variable is blank', async () => {
+  const previousFetch = global.fetch;
+  vi.stubEnv('VITE_TMDB_API_KEY', '');
+  vi.stubEnv('REACT_APP_TMDB_API_KEY', 'legacy-tmdb-ci-key');
+
+  const requests = vi.fn((input: string) => {
+    if (input.endsWith('/site.json')) {
+      return Promise.resolve({ ok: false, status: 503 });
+    }
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        title: 'A TMDB movie',
+        release_date: '2000-01-01',
+        poster_path: '/poster.jpg',
+        credits: { crew: [] },
+      }),
+    });
+  });
+  global.fetch = requests as unknown as typeof fetch;
+
+  try {
+    render(
+      <ContentProvider>
+        <Movies />
+      </ContentProvider>,
+    );
+    await waitFor(() => {
+      expect(
+        requests.mock.calls.some(([url]) =>
+          url.includes('api_key=legacy-tmdb-ci-key'),
+        ),
+      ).toBe(true);
+    });
+  } finally {
+    global.fetch = previousFetch;
+    vi.unstubAllEnvs();
+  }
+});

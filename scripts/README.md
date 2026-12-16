@@ -8,6 +8,7 @@ The top-level entry points are stable: external CMS workflows and npm scripts ma
 | `dsa/context.mjs` | Verify and publish contextual photographs |
 | `dsa/tikz.mjs` | Compile technical diagrams with TeX and Poppler |
 | `sync-blog.mjs` | Generate static blog pages from the CMS feed |
+| `check-production-build.mjs` | Verify the production build paths, HTML assets, article route and TMDB legacy variable compatibility in PR CI |
 | `shared/sitemap-xml.mjs` | XML escaping, dates and sitemap generation |
 | `*.test.mjs` | Node integration and regression tests |
 

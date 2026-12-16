@@ -9,7 +9,7 @@ type ContentState = {
 };
 
 const cmsBaseUrl = (
-  (import.meta.env.VITE_CMS_BASE_URL ?? import.meta.env.REACT_APP_CMS_BASE_URL) ||
+  (import.meta.env.VITE_CMS_BASE_URL || import.meta.env.REACT_APP_CMS_BASE_URL) ||
   'https://timpham622.github.io/cms'
 ).replace(/\/$/, '');
 const fallbackBaseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
