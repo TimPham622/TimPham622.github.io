@@ -159,7 +159,7 @@ Use single-dollar KaTeX for short mathematical expressions and standalone double
 
 ## Fast publishing
 
-Commit completed sections under `dsa/content/` and push to `main`. The existing workflow uses its Markdown-only route only when every changed path is lesson Markdown and the immediately preceding main push workflow succeeded. Mixed changes, failed or missing predecessor runs, pull requests and manual dispatches use full CI. The fast route rebuilds all HTML to keep shared navigation and removals correct, validates guide-local links, fragments and assets, and publishes only `DSA-Guide/`. It does not execute lesson C++/Python examples or run browser regression tests: run those locally or use a PR/full manual workflow when modifying executable examples or interactive content.
+Commit completed sections under `dsa/content/` and push to `main`. The existing workflow uses its Markdown-only route only when every changed path is lesson Markdown and the immediately preceding main push workflow succeeded. Mixed changes, failed or missing predecessor runs, pull requests and manual dispatches use full CI. The fast route rebuilds all HTML to keep shared navigation and removals correct, validates guide-local links, fragments and assets, and publishes only `DSA-Guide/`. It does not execute lesson C++/Python examples or run browser regression tests. Changed fenced blocks and added or deleted lessons trigger full CI; use a PR/full manual workflow for interactive content changes.
 
 The full-guide integration test and CLI builds use `.cache/dsa-diagrams/` in the repository by default, outside generated output and ignored by Git. No shell setup is required:
 
