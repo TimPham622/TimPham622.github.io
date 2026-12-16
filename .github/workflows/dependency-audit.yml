@@ -34,7 +34,7 @@ jobs:
           if [ "$all_status" != 0 ] || [ "$production_status" != 0 ]; then
             echo "::warning::Review the dependency audit artifacts. No packages were changed."
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dependency-audit
           path: audit-reports/
