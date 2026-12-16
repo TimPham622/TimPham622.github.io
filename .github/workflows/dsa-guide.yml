@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: website-quality-${{ github.ref }}
-  cancel-in-progress: false
+  # Never cancel a main publication; obsolete PR revisions need not finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
@@ -76,17 +77,16 @@ jobs:
           echo "DSA route: $mode; publish: $publish" >> "$GITHUB_STEP_SUMMARY"
       - name: Restore compiled TikZ cache
         id: diagram-cache
-        if: github.ref == 'refs/heads/main'
+        # PRs can restore the default branch's cache, but cannot publish it.
         uses: actions/cache/restore@v4
         with:
           path: .cache/dsa-diagrams
-          key: dsa-tikz-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs', '.github/workflows/dsa-guide.yml') }}-${{ github.sha }}
+          key: dsa-tikz-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_TIKZ_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs') }}-${{ github.sha }}
           restore-keys: |
-            dsa-tikz-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs', '.github/workflows/dsa-guide.yml') }}-
+            dsa-tikz-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_TIKZ_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs') }}-
       - run: npm ci
       - name: Check for missing diagrams
         id: diagrams
-        if: steps.scope.outputs.mode == 'markdown'
         shell: bash
         run: |
           missing=$(node scripts/build-dsa.mjs --check-diagram-cache)
@@ -123,8 +123,14 @@ jobs:
         run: npm run build:dsa
       - name: Validate generated guide routes, links and assets
         run: node scripts/dsa/validate-guide.mjs build-ci/DSA-Guide
+      - name: Verify all repository diagrams are cached
+        shell: bash
+        run: |
+          missing=$(node scripts/build-dsa.mjs --check-diagram-cache)
+          [[ "$missing" == 0 ]]
+          echo "Uncached diagrams after verification: $missing" >> "$GITHUB_STEP_SUMMARY"
       - name: Save compiled TikZ cache
-        if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && (steps.scope.outputs.mode != 'markdown' || steps.diagrams.outputs.missing != '0')
+        if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && steps.diagrams.outputs.missing != '0'
         uses: actions/cache/save@v4
         with:
           path: .cache/dsa-diagrams

@@ -2,7 +2,16 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { compileDiagram, diagramId, preamble } from './tikz.mjs';
+
+// Only full repository builds and their integration test opt into this cache.
+export function configuredDiagramCache(env = process.env) {
+  if (env.DSA_DIAGRAM_CACHE === 'off') return null;
+  return env.DSA_DIAGRAM_CACHE
+    ? path.resolve(env.DSA_DIAGRAM_CACHE)
+    : fileURLToPath(new URL('../../.cache/dsa-diagrams', import.meta.url));
+}
 
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 // Increment the toolchain epoch when TeX or Poppler output changes.

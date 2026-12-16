@@ -6,7 +6,11 @@ import { Marked } from 'marked';
 import katex from 'katex';
 import { contextMarkup, publishPhotos } from './dsa/context.mjs';
 import { heapTikz, rawTikz, diagramId } from './dsa/tikz.mjs';
-import { compileCachedDiagram, readCachedDiagram } from './dsa/diagram-cache.mjs';
+import {
+  compileCachedDiagram,
+  configuredDiagramCache,
+  readCachedDiagram,
+} from './dsa/diagram-cache.mjs';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
 import python from 'highlight.js/lib/languages/python';
@@ -690,9 +694,9 @@ export async function buildGuide({
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const cache = process.env.DSA_DIAGRAM_CACHE ? path.resolve(process.env.DSA_DIAGRAM_CACHE) : null;
+  const cache = configuredDiagramCache();
   if (process.argv.includes('--check-diagram-cache')) {
-    if (!cache) throw new Error('Set DSA_DIAGRAM_CACHE before checking the cache');
+    if (!cache) throw new Error('Enable DSA_DIAGRAM_CACHE before checking the cache');
     console.log(await countMissingDiagrams(path.join(root, 'dsa/content'), cache));
   } else {
     await buildGuide({ cache, cacheOnly: process.env.DSA_DIAGRAM_CACHE_ONLY === '1' });
