@@ -1,0 +1,26 @@
+name: Resolve lint-staged lockfile (one-time)
+on:
+  push:
+    branches: [maintenance/resolve-lint-staged-lock]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: |
+          cp package-lock.json /tmp/old-lock.json
+          npm install --save-dev --save-exact --package-lock-only --ignore-scripts lint-staged@16.2.7
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const old = JSON.parse(readFileSync('/tmp/old-lock.json'));
+          const next = JSON.parse(readFileSync('package-lock.json'));
+          const changed = Object.fromEntries(Object.entries(next.packages).filter(([key, value]) => JSON.stringify(old.packages[key]) !== JSON.stringify(value)));
+          const removed = Object.keys(old.packages).filter(key => !(key in next.packages));
+          console.log('LOCK_DELTA ' + JSON.stringify({changed,removed}));
+          JS
