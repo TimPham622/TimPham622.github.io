@@ -5,7 +5,7 @@ order: 90
 
 These problems use the mathematical idea of connected groups in different ways. Counting provinces asks how many separate groups remain. A redundant connection joins vertices already linked by another route, creating a cycle. Connecting points adds an objective function: minimise the sum of selected edge lengths. Once we distinguish membership in a connected component from the cost of connecting components, the reason for choosing union-find or Prim becomes clearer.
 
-We'll apply the preceding algorithms to a few problems here. You can run the C++ main functions and Python assertions to check the examples locally. For a submission, use the Solution class and the imports it requires instead.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 547. Number of Provinces
 
@@ -30,7 +30,6 @@ $O(V^2 \alpha (V))$ time as written, $O(V)$ extra space; scanning the matrix dom
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <numeric>
 #include <vector>
 #include <utility>
@@ -47,7 +46,6 @@ public:
         return count;
     }
 };
-int main(){vector<vector<int>>a{{1,1,0},{1,1,0},{0,0,1}};assert(Solution().findCircleNum(a)==2);}
 ~~~
 
 **Python**
@@ -67,7 +65,6 @@ class Solution:
                 if s[x]<s[y]:x,y=y,x
                 p[y]=x;s[x]+=s[y];count-=1
         return count
-assert Solution().findCircleNum([[1,1,0],[1,1,0],[0,0,1]])==2
 ~~~
 :::
 
@@ -92,7 +89,6 @@ $O(n \alpha (n))$ amortised time and $O(n)$ working storage.
 **C++17**
 
 ~~~cpp
-#include <cassert>
 #include <numeric>
 #include <utility>
 #include <vector>
@@ -107,7 +103,6 @@ public:
         return {};
     }
 };
-int main(){vector<vector<int>>e{{1,2},{1,3},{2,3}};assert((Solution().findRedundantConnection(e)==vector<int>{2,3}));}
 ~~~
 
 **Python**
@@ -124,7 +119,6 @@ class Solution:
             if u==v:return [a,b]
             if s[u]<s[v]:u,v=v,u
             p[v]=u;s[u]+=s[v]
-assert Solution().findRedundantConnection([[1,2],[1,3],[2,3]])==[2,3]
 ~~~
 :::
 
@@ -155,7 +149,6 @@ $O(V^2)$ time and $O(V)$ auxiliary space. For a dense complete graph this avoids
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <cstdlib>
 #include <vector>
 using namespace std;
@@ -173,7 +166,6 @@ public:
         return total;
     }
 };
-int main(){vector<vector<int>>p{{0,0},{2,2},{3,1}};assert(Solution().minCostConnectPoints(p)==6);}
 ~~~
 
 **Python**
@@ -190,6 +182,5 @@ class Solution:
             for v in range(n):
                 if not seen[v]:d[v]=min(d[v],abs(p[u][0]-p[v][0])+abs(p[u][1]-p[v][1]))
         return total
-assert Solution().minCostConnectPoints([[0,0],[2,2],[3,1]])==6
 ~~~
 :::

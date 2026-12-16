@@ -5,7 +5,7 @@ order: 90
 
 These tasks differ in the type of question being asked of a branching collection. Exact membership asks whether a path ends at a marked node. Prefix membership asks only whether the path exists. A wildcard is like an unknown outcome in a probability tree: several next branches may need checking. For shortest-root replacement, we stop at the first marked node because all later matches on that path are longer.
 
-We'll use the trie to work through a few practical problems. I've included C++ main functions and Python assertions so you can run the examples locally; when submitting to LeetCode, use the named class and the imports it needs.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 208. Implement Trie (Prefix Tree)
 
@@ -28,7 +28,6 @@ $O(L)$ time for a word of length $L$; a number of nodes proportional to the tota
 
 ~~~cpp
 #include <array>
-#include <cassert>
 #include <string>
 #include <vector>
 using namespace std;
@@ -46,7 +45,6 @@ public:
     bool search(string s){int p=follow(s);return p>=0&&a[p].end;}
     bool startsWith(string s){return follow(s)>=0;}
 };
-int main(){Trie t;t.insert("apple");assert(t.startsWith("app")&&!t.search("app"));t.insert("app");assert(t.search("app"));}
 ~~~
 
 **Python**
@@ -68,9 +66,6 @@ class Trie:
         p=self.follow(s)
         return p is not None and "" in p
     def startsWith(self,s):return self.follow(s) is not None
-t=Trie();t.insert("apple")
-assert t.startsWith("app") and not t.search("app")
-t.insert("app");assert t.search("app")
 ~~~
 :::
 
@@ -98,7 +93,6 @@ Insertion $O(L)$. Search visits only matching prefixes, but with many dots may e
 
 ~~~cpp
 #include <array>
-#include <cassert>
 #include <string>
 #include <vector>
 using namespace std;
@@ -114,7 +108,6 @@ public:
     void addWord(string s){int p=0;for(char c:s){int i=c-'a';if(a[p].ch[i]<0){a[p].ch[i]=a.size();a.push_back(Node{});}p=a[p].ch[i];}a[p].end=true;}
     bool search(string s){return match(0,s,0);}
 };
-int main(){WordDictionary d;d.addWord("bad");d.addWord("dad");assert(d.search(".ad")&&d.search("b..")&&!d.search(".."));}
 ~~~
 
 **Python**
@@ -132,8 +125,6 @@ class WordDictionary:
             if s[i]==".":return any(match(q,i+1) for c,q in p.items() if c!="")
             return s[i] in p and match(p[s[i]],i+1)
         return match(self.root,0)
-d=WordDictionary();d.addWord("bad");d.addWord("dad")
-assert d.search(".ad") and d.search("b..") and not d.search("..")
 ~~~
 :::
 
@@ -165,7 +156,6 @@ time proportional to the total number of characters in the dictionary and senten
 
 ~~~cpp
 #include <array>
-#include <cassert>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -184,7 +174,6 @@ public:
         return out;
     }
 };
-int main(){vector<string>d{"cat","cattle"};assert(Solution().replaceWords(d,"cattle dog")=="cat dog");}
 ~~~
 
 **Python**
@@ -205,6 +194,5 @@ class Solution:
                 if "" in p:return w[:i+1]
             return w
         return " ".join(replace(w) for w in sentence.split())
-assert Solution().replaceWords(["cat","cattle"],"cattle dog")=="cat dog"
 ~~~
 :::
