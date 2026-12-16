@@ -5,8 +5,6 @@ order: 90
 
 An optimisation question in mathematics often begins by identifying what must be maximised and what constraints must remain true. The same habit helps with these problems. Look for a choice that cannot reduce the best attainable result. For cookies it is an allocation choice; for intervals it is the earliest finishing time; for jumps it is a reachable boundary. The explanation of why a choice is safe is more useful than the label greedy on its own.
 
-The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
-
 ## A. 455. Assign Cookies
 
 [LeetCode 455 — Easy](https://leetcode.com/problems/assign-cookies/)

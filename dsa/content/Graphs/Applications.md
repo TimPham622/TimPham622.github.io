@@ -5,8 +5,6 @@ order: 90
 
 Treat each of these problems as a network first. A route exists when two locations belong to the same connected group. A grid of land cells is a network even if no edges were supplied explicitly. A prerequisite pair is a directed constraint, much like the dependencies in critical path analysis. Once the vertices and edges have been identified, the same traversal ideas can be applied to seemingly different problems.
 
-The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
-
 ## A. 1971. Find if Path Exists in Graph
 
 [LeetCode 1971 — Easy](https://leetcode.com/problems/find-if-path-exists-in-graph/)
