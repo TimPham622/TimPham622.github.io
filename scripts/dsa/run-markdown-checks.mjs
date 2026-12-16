@@ -20,12 +20,17 @@ function run(file, names, overrides = {}) {
 
 // Keep the actual-guide integration assertions and source notation audit.
 // These reuse the compiled diagrams; no cold fixture compiler or browser is needed.
-run('scripts/build-dsa.test.mjs', [
-  'builds the actual guide including foundational analysis and all lesson diagrams',
-  'guide prose uses math and code delimiters for common notation',
-  ...plan.groups,
-], { DSA_CHANGED_ROUTES: JSON.stringify(plan.routes) });
+run(
+  'scripts/build-dsa.test.mjs',
+  [
+    'builds the actual guide including foundational analysis and all lesson diagrams',
+    'guide prose uses math and code delimiters for common notation',
+    ...plan.groups,
+  ],
+  { DSA_CHANGED_ROUTES: JSON.stringify(plan.routes) },
+);
 if (plan.systems.length) run('scripts/system-implementations.test.mjs', plan.systems);
-if (plan.slugs.length) run('scripts/leetcode-solutions.test.mjs', [], {
-  DSA_CHANGED_LEETCODE: JSON.stringify(plan.slugs),
-});
+if (plan.slugs.length)
+  run('scripts/leetcode-solutions.test.mjs', [], {
+    DSA_CHANGED_LEETCODE: JSON.stringify(plan.slugs),
+  });

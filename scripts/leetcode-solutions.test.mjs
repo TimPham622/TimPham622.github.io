@@ -65,34 +65,43 @@ test(
   async (t) => {
     const solutions = await discoverSolutions();
     assert.deepEqual([...solutions.keys()].sort(), Object.keys(harnesses).sort());
-    const selected = process.env.DSA_CHANGED_LEETCODE ? JSON.parse(process.env.DSA_CHANGED_LEETCODE) : null;
+    const selected = process.env.DSA_CHANGED_LEETCODE
+      ? JSON.parse(process.env.DSA_CHANGED_LEETCODE)
+      : null;
     if (selected) for (const slug of selected) assert.ok(solutions.has(slug), slug);
     await Promise.all(
-      [...solutions].filter(([slug]) => !selected || selected.includes(slug)).map(([slug, submission]) =>
-        t.test(slug, async () => {
-          const harness = harnesses[slug];
-          assert.match(harness.cpp, /\bassert\s*\(/, slug);
-          assert.match(harness.python, /\bassert\b/, slug);
-          const directory = await mkdtemp(path.join(tmpdir(), 'dsa-leetcode-'));
-          try {
-            const cpp = path.join(directory, 'solution.cpp');
-            const py = path.join(directory, 'solution.py');
-            await writeFile(
-              cpp,
-              (harness.cppPrefix || '') + submission.cpp + '\n' + harness.cpp + '\n',
-            );
-            await writeFile(
-              py,
-              (harness.pythonPrefix || '') + submission.python + '\n' + harness.python + '\n',
-            );
-            const flags = ['-std=c++17', ...(harness.optimise ? ['-O2'] : []), '-Wall', '-Wextra'];
-            await verifyProgram('cpp', cpp, flags);
-            await verifyProgram('python', py);
-          } finally {
-            await rm(directory, { recursive: true, force: true });
-          }
-        }),
-      ),
+      [...solutions]
+        .filter(([slug]) => !selected || selected.includes(slug))
+        .map(([slug, submission]) =>
+          t.test(slug, async () => {
+            const harness = harnesses[slug];
+            assert.match(harness.cpp, /\bassert\s*\(/, slug);
+            assert.match(harness.python, /\bassert\b/, slug);
+            const directory = await mkdtemp(path.join(tmpdir(), 'dsa-leetcode-'));
+            try {
+              const cpp = path.join(directory, 'solution.cpp');
+              const py = path.join(directory, 'solution.py');
+              await writeFile(
+                cpp,
+                (harness.cppPrefix || '') + submission.cpp + '\n' + harness.cpp + '\n',
+              );
+              await writeFile(
+                py,
+                (harness.pythonPrefix || '') + submission.python + '\n' + harness.python + '\n',
+              );
+              const flags = [
+                '-std=c++17',
+                ...(harness.optimise ? ['-O2'] : []),
+                '-Wall',
+                '-Wextra',
+              ];
+              await verifyProgram('cpp', cpp, flags);
+              await verifyProgram('python', py);
+            } finally {
+              await rm(directory, { recursive: true, force: true });
+            }
+          }),
+        ),
     );
   },
 );

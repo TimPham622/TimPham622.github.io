@@ -5,12 +5,23 @@ import { classifyChanges } from './dsa/publish-scope.mjs';
 const page = (file, before, after) => ({ file: 'dsa/content/' + file, before, after });
 const pair = '~~~cpp\nint main() {}\n~~~\n\n~~~python\npass\n~~~\n';
 const edited = pair.replace('pass', 'print(1)');
-const solution = (slug, code) => '[Problem](https://leetcode.com/problems/' + slug + '/)\n\n::: solution Solution\n' + code + ':::\n';
+const solution = (slug, code) =>
+  '[Problem](https://leetcode.com/problems/' +
+  slug +
+  '/)\n\n::: solution Solution\n' +
+  code +
+  ':::\n';
 
 test('documentation and guide edits use narrow routes; mixed source and unknown paths fail closed', () => {
   assert.equal(classifyChanges([{ file: 'AGENTS.md' }, { file: 'dsa/README.md' }]).mode, 'docs');
-  assert.equal(classifyChanges([page('Trees/index.md', 'Old', 'New'), { file: 'dsa/AGENTS.md' }]).mode, 'guide');
-  assert.equal(classifyChanges([page('Trees/index.md', 'Old', 'New'), { file: 'src/App.tsx' }]).mode, 'full');
+  assert.equal(
+    classifyChanges([page('Trees/index.md', 'Old', 'New'), { file: 'dsa/AGENTS.md' }]).mode,
+    'guide',
+  );
+  assert.equal(
+    classifyChanges([page('Trees/index.md', 'Old', 'New'), { file: 'src/App.tsx' }]).mode,
+    'full',
+  );
   assert.equal(classifyChanges([{ file: 'public/README.md' }]).mode, 'full');
   assert.equal(classifyChanges([page('Trees/New.md', undefined, 'New')]).mode, 'full');
   assert.equal(classifyChanges([page('Trees/index.md', 'Old', undefined)]).mode, 'full');
@@ -20,11 +31,21 @@ test('documentation and guide edits use narrow routes; mixed source and unknown 
 test('render-only changes include mathematics, diagrams and pseudocode; unknown fences use full CI', () => {
   for (const kind of ['tikz A node', 'heap', 'array', 'context', 'pseudocode', 'output']) {
     const old = '~~~' + kind + '\nold\n~~~\n';
-    assert.equal(classifyChanges([page('Trees/index.md', old, old.replace('old', 'new'))]).mode, 'guide');
+    assert.equal(
+      classifyChanges([page('Trees/index.md', old, old.replace('old', 'new'))]).mode,
+      'guide',
+    );
   }
   assert.equal(classifyChanges([page('Trees/index.md', '$x$', '$y$')]).mode, 'guide');
-  assert.equal(classifyChanges([page('Trees/index.md', '~~~visualiser\na\n~~~', '~~~visualiser\nb\n~~~')]).mode, 'full');
-  assert.equal(classifyChanges([page('Trees/index.md', pair, '~~~cpp\nint main() {}')]).mode, 'full');
+  assert.equal(
+    classifyChanges([page('Trees/index.md', '~~~visualiser\na\n~~~', '~~~visualiser\nb\n~~~')])
+      .mode,
+    'full',
+  );
+  assert.equal(
+    classifyChanges([page('Trees/index.md', pair, '~~~cpp\nint main() {}')]).mode,
+    'full',
+  );
 });
 
 test('selects known executable groups and only changed problem slugs', () => {
@@ -42,5 +63,10 @@ test('selects known executable groups and only changed problem slugs', () => {
   assert.deepEqual(plan.systems, ['LRU cache examples run in C++17 and Python']);
   assert.equal(classifyChanges([page('Heaps/Priority-Queues.md', pair, edited)]).mode, 'full');
   assert.equal(classifyChanges([page('Arrays/Operations.md', pair, '')]).mode, 'full');
-  assert.equal(classifyChanges([page('Tries/Applications.md', old, next.replace('problems/second/', 'problems/third/'))]).mode, 'full');
+  assert.equal(
+    classifyChanges([
+      page('Tries/Applications.md', old, next.replace('problems/second/', 'problems/third/')),
+    ]).mode,
+    'full',
+  );
 });
