@@ -34,6 +34,8 @@ jobs:
       DSA_DIAGRAM_CACHE: ${{ github.workspace }}/.cache/dsa-diagrams
       DSA_EXECUTABLE_CACHE: ${{ github.workspace }}/.cache/dsa-executables
       DSA_EXECUTABLE_FULL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+      # Bump only when executable execution settings change outside the helper.
+      DSA_EXECUTABLE_TOOLCHAIN: ubuntu-24.04-exec-v1
       DSA_TIKZ_TOOLCHAIN: ubuntu-24.04-texlive-v1
     steps:
       - uses: actions/checkout@v7
@@ -129,14 +131,17 @@ jobs:
           test -n "$(kpsewhich -engine=pdftex -format=fmt pdflatex.fmt)"
       - run: npx playwright install --with-deps chromium
         if: steps.scope.outputs.mode != 'markdown'
+      # The helper hashes complete programs (including harnesses), flags,
+      # timeouts and actual toolchain versions. Unrelated workflow or test
+      # edits must not discard records for unchanged standalone programs.
       - name: Restore successful executable checks
         if: steps.scope.outputs.mode != 'markdown' && env.DSA_EXECUTABLE_FULL != '1'
         uses: actions/cache/restore@v4
         with:
           path: .cache/dsa-executables
-          key: dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: dsa-exec-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_EXECUTABLE_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/executable-cache.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-
+            dsa-exec-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_EXECUTABLE_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/executable-cache.mjs') }}-
       - run: npm run verify
         if: steps.scope.outputs.mode != 'markdown'
       - name: Build only the DSA Guide
@@ -173,7 +178,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache/dsa-executables
-          key: dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: dsa-exec-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_EXECUTABLE_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/executable-cache.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save compiled TikZ cache
         if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && steps.diagrams.outputs.missing != '0'
         uses: actions/cache/save@v4

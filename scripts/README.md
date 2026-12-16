@@ -23,3 +23,5 @@ The bulk curriculum and integrated chapter example tests use two concurrent Node
 Keep orchestration at the entry points and reusable helpers in feature-specific directories. Preserve CLI options, public URLs and cross-repository entry points. Run the relevant tests before publishing. Do not commit generated output.
 
 CI caches successful executable checks by complete generated source (including harnesses), flags, timeout and toolchain. Only main saves records after verification. Local tests, manual CI and weekly scheduled CI run all examples; ordinary CI reuses matching records. No binaries are cached.
+
+The executable cache archive namespace uses the runner platform, an explicit executable toolchain epoch and the executable-cache helper hash, rather than the complete workflow or test files. Each standalone generated program retains its own source, flags, timeout and toolchain fingerprint. Bump `DSA_EXECUTABLE_TOOLCHAIN` when execution settings change outside the helper. The v2 namespace requires a one-time cold seed; only successful main runs save records.
