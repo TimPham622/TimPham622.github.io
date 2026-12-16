@@ -83,7 +83,8 @@ function command(args, env, label) {
     const child = spawn(process.execPath, args, { cwd: root, env, stdio: 'inherit' });
     child.once('error', reject);
     child.once('exit', (code, signal) => {
-      console.log('[deploy] ' + label + ': ' + ((performance.now() - started) / 1000).toFixed(2) + 's');
+      const elapsed = ((performance.now() - started) / 1000).toFixed(2);
+      console.log('[deploy] ' + label + ': ' + elapsed + 's');
       if (code === 0) resolve();
       else reject(new Error(label + ' failed (' + (signal || code) + ')'));
     });
