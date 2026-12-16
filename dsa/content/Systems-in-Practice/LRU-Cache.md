@@ -120,7 +120,7 @@ Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup 
 
 The cache stores at most $k$ entries, so its entry storage is $O(k)$. That includes the nodes and map, but not the values' external storage.
 
-C++ has std::unordered_map and std::list; Python has dictionaries and collections.OrderedDict. OrderedDict can implement LRU briefly, but here we will build the linked list ourselves so that we can see why the two structures fit together.
+C++ has `std::unordered_map` and `std::list`; Python has dictionaries and collections.OrderedDict. OrderedDict can implement LRU briefly, but here we will build the linked list ourselves so that we can see why the two structures fit together.
 
 ## F. Implementations
 

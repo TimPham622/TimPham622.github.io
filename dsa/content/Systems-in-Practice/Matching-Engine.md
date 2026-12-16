@@ -62,7 +62,7 @@ Think about the information we need:
 - **A queue at each price:** preserve arrival order and remove fully filled orders from the front.
 - **A hash set of IDs:** reject a second submission with an ID we have already accepted.
 
-In C++, std::map keeps price levels ordered and std::list stores each FIFO queue. In Python's standard library, we can use a dictionary from price to collections.deque, plus a sorted list of prices maintained with bisect. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.
+In C++, `std::map` keeps price levels ordered and `std::list` stores each FIFO queue. In Python's standard library, we can use a dictionary from price to collections.deque, plus a sorted list of prices maintained with bisect. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.
 
 ~~~pseudocode
 FUNCTION BEST_OPPOSING_LEVEL(side)
@@ -138,7 +138,7 @@ A real exchange must also deal with cancellations, amendments, order types, trad
 
 Let $N$ be the number of resting orders, $P$ the number of distinct resting price levels and $T$ the number of trades made by one new order. Let $U$ be the number of IDs accepted over the engine's lifetime. Our duplicate-ID set keeps $O(U)$ history even after fills.
 
-In **C++**, std::map finds, inserts and removes a price level in $O(\log(P+1))$ time. Taking the first entry from a std::list is $O(1)$. An incoming order therefore takes $O((T+1)\log(P+1))$ worst-case time for ordinary ordered-map operations, plus expected $O(1)$ ID checking, with $O(N+P+U)$ storage.
+In **C++**, `std::map` finds, inserts and removes a price level in $O(\log(P+1))$ time. Taking the first entry from a `std::list` is $O(1)$. An incoming order therefore takes $O((T+1)\log(P+1))$ worst-case time for ordinary ordered-map operations, plus expected $O(1)$ ID checking, with $O(N+P+U)$ storage.
 
 In **Python**, bisect finds the insertion position of a new price in $O(\log(P+1))$ comparisons, but a built-in list may have to shift $O(P)$ entries to insert or remove a price. Deque operations at a price level are $O(1)$ at the front or back. A batch that exhausts many levels can therefore do up to $O(TP+P)$ work in this straightforward representation. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.
 

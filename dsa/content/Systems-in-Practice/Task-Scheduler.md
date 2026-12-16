@@ -108,7 +108,7 @@ Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs. 
 
 The combined bound is $O(n+m+n\log(n+1))$ time and $O(n+m)$ space, counting the graph, maps, heap and returned order. This is distinct from the $O(n+m)$ time of an unprioritised FIFO topological sort.
 
-In C++, the essential containers are std::unordered_map, std::vector and std::priority_queue. In Python, they are dict, list and heapq. Python's heapq is a min-heap, so we insert a **negative priority** to make a larger original priority come out first.
+In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are dict, list and heapq. Python's heapq is a min-heap, so we insert a **negative priority** to make a larger original priority come out first.
 
 ## F. Implementations
 
