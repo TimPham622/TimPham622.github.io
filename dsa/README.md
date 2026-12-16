@@ -29,9 +29,9 @@ Every static DSA diagram must be authored in TikZ, including trees, arrays, grap
 \end{tikzpicture}
 ~~~
 
-The shared preamble defines dsa node, dsa cell, dsa highlight, dsa index, dsa edge and dsa arrow. All diagrams compile at build time using pdflatex with shell escape disabled and pdftocairo. Generated SVG and TeX are written to assets/diagrams; no browser JavaScript is needed. Only compile trusted repository-authored TeX. Identical diagrams are compiled once per build. On Ubuntu install texlive-latex-extra, texlive-pictures and poppler-utils. On macOS install MacTeX and Poppler (brew install poppler); ensure pdflatex is on PATH.
+The shared preamble defines dsa node, dsa cell, dsa highlight, dsa index, dsa edge and dsa arrow. All diagrams compile at build time using pdflatex with shell escape disabled and pdftocairo. Generated SVG and TeX are written to assets/diagrams; no browser JavaScript is needed. Only compile trusted repository-authored TeX. Identical diagrams are compiled once per build; optional persistent caching also reuses verified outputs between builds. On Ubuntu install texlive-latex-extra, texlive-pictures and poppler-utils. On macOS install MacTeX and Poppler (brew install poppler); ensure pdflatex is on PATH.
 
-GitHub Actions validates the entire repository on main pushes and pull requests, including desktop/mobile browser tests. On main pushes that affect the guide (or a normal manual dispatch), it then publishes only DSA-Guide/ to gh-pages and requests a Pages build. The browser fixture build is isolated in build-ci/; only its DSA subtree is published. If the Pages request or branch update is denied, inspect the workflow and configure WEBSITE_PUBLISH_TOKEN in this repository (fine-grained token with Contents and Pages write access). Existing portfolio and CMS blog files are preserved.
+GitHub Actions validates the entire repository on pull requests, code changes, manual runs and pushes after unsuccessful predecessors. Eligible Markdown-only main pushes use a dedicated fast validation route in the same workflow. On main pushes that affect the guide (or a normal manual dispatch), it then publishes only DSA-Guide/ to gh-pages and requests a Pages build. The browser fixture build is isolated in build-ci/; only its DSA subtree is published. If the Pages request or branch update is denied, inspect the workflow and configure WEBSITE_PUBLISH_TOKEN in this repository (fine-grained token with Contents and Pages write access). Existing portfolio and CMS blog files are preserved.
 
 ## Navigation
 
@@ -152,3 +152,20 @@ The integration tests build every guide route and all original and new TikZ sour
 ## Mathematical and inline-code formatting
 
 Use single-dollar KaTeX for short mathematical expressions and standalone double-dollar blocks for longer equations. Complexity bounds, exponents, subscripts, comparisons and recurrences must render as mathematics, not literal caret notation. Use Markdown backticks for program identifiers, types, calls, operators and code fragments, including table cells. Keep entire expressions together rather than mixing separate code and math spans within a single formula. Fenced code, TikZ and JSON remain unchanged; contextual JSON and image captions are plain text. The source-wide notation regression checks flag common bare mathematical bounds, powers and language identifiers, and the normal build verifies KaTeX syntax. The authoring rules in AGENTS.md apply to all future lessons.
+
+## Fast publishing
+
+Commit completed sections under `dsa/content/` and push to `main`. The existing workflow uses its Markdown-only route only when every changed path is lesson Markdown and the immediately preceding main push workflow succeeded. Mixed changes, failed or missing predecessor runs, pull requests and manual dispatches use full CI. The fast route rebuilds all HTML to keep shared navigation and removals correct, validates guide-local links, fragments and assets, and publishes only `DSA-Guide/`. It does not execute lesson C++/Python examples or run browser regression tests: run those locally or use a PR/full manual workflow when modifying executable examples or interactive content.
+
+To use the optional local diagram cache (outside the generated output):
+
+```bash
+export DSA_DIAGRAM_CACHE="$PWD/.cache/dsa-diagrams"
+npm run build:dsa
+node scripts/dsa/validate-guide.mjs build/DSA-Guide
+node scripts/build-dsa.mjs --check-diagram-cache
+```
+
+The first cached build still needs TeX. Subsequent builds reuse verified TeX/SVG pairs; a new or changed diagram requires compilation. For an explicitly cache-only build, set `DSA_DIAGRAM_CACHE_ONLY=1`. Cache misses or corruption fail that build rather than silently omitting diagrams. The normal build regenerates invalid entries. Cache keys include the compiler source and a toolchain epoch; bump `DSA_TIKZ_TOOLCHAIN` when changing the local compiler/toolchain, or clear the cache. CI also keys its cache by workflow/compiler changes; bump the workflow's toolchain epoch when upgrading TeX or Poppler. Never commit the cache or use a cache from untrusted sources.
+
+Main workflow runs share a concurrency group; the publish job keeps credentials separate from build steps and rebases onto the current `gh-pages` branch before pushing. Avoid overlapping manual full-site deploys with guide or CMS publishing. If a cross-repository write conflicts, rerun the failed workflow after the other deployment finishes. GitHub Pages processing and CDN propagation are outside the build's timing budget; measure them separately. The target is under one minute for warm Markdown-only publishing, not a guaranteed public availability SLA.

@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
 import katex from 'katex';
 import { contextMarkup, publishPhotos } from './dsa/context.mjs';
-import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
+import { heapTikz, rawTikz, diagramId } from './dsa/tikz.mjs';
+import { compileCachedDiagram, readCachedDiagram } from './dsa/diagram-cache.mjs';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
 import python from 'highlight.js/lib/languages/python';
@@ -619,10 +620,7 @@ function htmlPage(page, pages) {
 }
 
 // Build orchestration and asset publication.
-export async function buildGuide({
-  source = path.join(root, 'dsa/content'),
-  site = path.join(root, process.env.BUILD_PATH || 'build'),
-} = {}) {
+async function discoverGuide(source) {
   const pages = await discover(source);
   const keys = new Set();
   for (const page of pages) {
@@ -633,6 +631,27 @@ export async function buildGuide({
   for (const page of pages) {
     if (page.key && !keys.has(page.parent)) throw new Error('Missing parent index for ' + page.key);
   }
+  return pages;
+}
+
+const diagramsFor = (pages) => new Map(pages.flatMap((page) => [...page.diagrams]));
+
+export async function countMissingDiagrams(source, cache) {
+  const pages = await discoverGuide(source);
+  let missing = 0;
+  for (const diagram of diagramsFor(pages).values()) {
+    if (!(await readCachedDiagram(diagram, cache))) missing++;
+  }
+  return missing;
+}
+
+export async function buildGuide({
+  source = path.join(root, 'dsa/content'),
+  site = path.join(root, process.env.BUILD_PATH || 'build'),
+  cache = null,
+  cacheOnly = false,
+} = {}) {
+  const pages = await discoverGuide(source);
   const output = path.resolve(site, 'DSA-Guide');
   const assets = path.join(output, 'assets');
   await rm(output, { recursive: true, force: true });
@@ -645,9 +664,13 @@ export async function buildGuide({
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });
   const photos = new Set(pages.flatMap((page) => [...page.photos]));
   await publishPhotos(photos, path.join(assets, 'photos'));
-  const diagrams = new Map(pages.flatMap((page) => [...page.diagrams]));
-  for (const source of diagrams.values())
-    await compileDiagram(source, path.join(assets, 'diagrams'));
+  const diagrams = diagramsFor(pages);
+  let hits = 0;
+  for (const diagram of diagrams.values()) {
+    if (await compileCachedDiagram(diagram, path.join(assets, 'diagrams'), cache, { cacheOnly }))
+      hits++;
+  }
+  console.log('TikZ diagrams: ' + hits + ' cached, ' + (diagrams.size - hits) + ' compiled');
   for (const page of pages) {
     const directory = path.join(output, page.key);
     await mkdir(directory, { recursive: true });
@@ -667,5 +690,13 @@ export async function buildGuide({
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await buildGuide();
+  const cache = process.env.DSA_DIAGRAM_CACHE
+    ? path.resolve(process.env.DSA_DIAGRAM_CACHE)
+    : null;
+  if (process.argv.includes('--check-diagram-cache')) {
+    if (!cache) throw new Error('Set DSA_DIAGRAM_CACHE before checking the cache');
+    console.log(await countMissingDiagrams(path.join(root, 'dsa/content'), cache));
+  } else {
+    await buildGuide({ cache, cacheOnly: process.env.DSA_DIAGRAM_CACHE_ONLY === '1' });
+  }
 }

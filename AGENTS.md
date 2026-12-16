@@ -6,5 +6,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [root README](README.md) before 
 - Follow the shared formatter and lint configuration. Keep code modular and use descriptive names.
 - Preserve public routes and behaviour for formatting-only changes.
 - Update documentation, relevant npm commands, workflow path filters and tests whenever the directory structure or development process changes.
-- Run `npm run verify` before publication and disclose unrun checks. Keep browser tests deterministic, update coverage for changed routes and interactions, and review visual baselines before accepting them.
+- Run `npm run verify` before code publication and disclose unrun checks. Eligible Markdown-only main pushes use the documented fast guide validation gate; use full verification for executable example changes. Keep browser tests deterministic, update coverage for changed routes and interactions, and review visual baselines before accepting them.
 - Use Node 22, keep dependency updates reviewable, and never publish `build-ci/` fixture output.
