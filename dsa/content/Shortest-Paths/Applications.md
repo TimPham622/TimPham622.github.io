@@ -5,7 +5,7 @@ order: 90
 
 Each problem changes what a route's cost means. In an ordinary network it is the sum of travel times. A flight limit adds a constraint on the number of edges, so a new state must retain that count. A maximum-effort path instead measures the largest single step. Before choosing Dijkstra or Bellman–Ford, write down how the cost of an extended route is calculated. That is the network version of choosing the correct objective function in an optimisation problem.
 
-We'll put the preceding shortest-path algorithms to work in these examples. You can check them locally with the C++ main functions and Python assertions. For a submission, use the Solution class and the imports it needs instead.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 743. Network Delay Time
 
@@ -30,7 +30,6 @@ $O((V+E) \log(E+2))$ time and $O(V+E)$ storage, including adjacency and the lazy
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <functional>
 #include <queue>
 #include <vector>
@@ -49,7 +48,6 @@ public:
         int ans=*max_element(d.begin()+1,d.end());return ans==INF?-1:ans;
     }
 };
-int main(){vector<vector<int>>e{{1,2,2},{2,3,1},{1,3,5}};assert(Solution().networkDelayTime(e,3,1)==3);assert(Solution().networkDelayTime(e,4,1)==-1);}
 ~~~
 
 **Python**
@@ -68,9 +66,6 @@ class Solution:
                 if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))
         ans=max(d[1:])
         return -1 if ans==float("inf") else ans
-e=[[1,2,2],[2,3,1],[1,3,5]]
-assert Solution().networkDelayTime(e,3,1)==3
-assert Solution().networkDelayTime(e,4,1)==-1
 ~~~
 :::
 
@@ -99,7 +94,6 @@ $O((k+1)(V+E))$ time, $O(V)$ auxiliary space. The copy preserves the number-of-f
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -114,7 +108,6 @@ public:
         return d[t]==INF?-1:d[t];
     }
 };
-int main(){vector<vector<int>>f{{0,1,1},{1,2,1},{0,2,5}};assert(Solution().findCheapestPrice(3,f,0,2,0)==5);assert(Solution().findCheapestPrice(3,f,0,2,1)==2);}
 ~~~
 
 **Python**
@@ -128,9 +121,6 @@ class Solution:
             for u,v,w in f:next_d[v]=min(next_d[v],d[u]+w)
             d=next_d
         return -1 if d[t]==float("inf") else d[t]
-f=[[0,1,1],[1,2,1],[0,2,5]]
-assert Solution().findCheapestPrice(3,f,0,2,0)==5
-assert Solution().findCheapestPrice(3,f,0,2,1)==2
 ~~~
 :::
 
@@ -163,7 +153,6 @@ There are $O(RC)$ grid vertices and edges. Time $O(RC \log(RC+1))$, working spac
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <cstdlib>
 #include <functional>
 #include <queue>
@@ -187,7 +176,6 @@ public:
         return -1;
     }
 };
-int main(){vector<vector<int>>h{{1,2,2},{3,8,2},{5,3,5}};assert(Solution().minimumEffortPath(h)==2);}
 ~~~
 
 **Python**
@@ -206,6 +194,5 @@ class Solution:
                 if 0<=x<R and 0<=y<C:
                     nd=max(cost,abs(h[x][y]-h[r][c]))
                     if nd<d[x][y]:d[x][y]=nd;heapq.heappush(q,(nd,x,y))
-assert Solution().minimumEffortPath([[1,2,2],[3,8,2],[5,3,5]])==2
 ~~~
 :::

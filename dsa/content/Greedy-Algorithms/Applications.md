@@ -5,7 +5,7 @@ order: 90
 
 An optimisation question in mathematics often begins by identifying what must be maximised and what constraints must remain true. The same habit helps with these problems. Look for a choice that cannot reduce the best attainable result. For cookies it is an allocation choice; for intervals it is the earliest finishing time; for jumps it is a reachable boundary. The explanation of why a choice is safe is more useful than the label greedy on its own.
 
-We'll work through some practical problems using the greedy idea. I've included main functions in C++ and assertions in Python for testing locally. Submit the named class and needed imports to LeetCode, without the local test code.
+The C++ and Python code below is ready to submit to LeetCode. The guide's automated tests run these same solutions with separate test inputs and checks.
 
 ## A. 455. Assign Cookies
 
@@ -31,7 +31,6 @@ $O(n \log n + m \log m)$ time for sorting; constant scan storage.
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -42,7 +41,6 @@ public:
         return i;
     }
 };
-int main(){vector<int>g{1,2,3},s{1,2};assert(Solution().findContentChildren(g,s)==2);}
 ~~~
 
 **Python**
@@ -54,7 +52,6 @@ class Solution:
         for x in sorted(s):
             if i<len(g) and x>=g[i]:i+=1
         return i
-assert Solution().findContentChildren([1,2,3],[1,2])==2
 ~~~
 :::
 
@@ -82,7 +79,6 @@ $O(n \log n)$ time and constant scan storage, apart from sorting.
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <limits>
 #include <vector>
 using namespace std;
@@ -95,7 +91,6 @@ public:
         return int(a.size())-keep;
     }
 };
-int main(){vector<vector<int>>a{{1,2},{2,3},{3,4},{1,3}};assert(Solution().eraseOverlapIntervals(a)==1);}
 ~~~
 
 **Python**
@@ -107,7 +102,6 @@ class Solution:
         for s,f in sorted(a,key=lambda x:x[1]):
             if s>=end:keep+=1;end=f
         return len(a)-keep
-assert Solution().eraseOverlapIntervals([[1,2],[2,3],[3,4],[1,3]])==1
 ~~~
 :::
 
@@ -134,7 +128,6 @@ $O(n)$ time and $O(1)$ auxiliary space.
 
 ~~~cpp
 #include <algorithm>
-#include <cassert>
 #include <vector>
 using namespace std;
 class Solution{
@@ -145,7 +138,6 @@ public:
         return true;
     }
 };
-int main(){vector<int>a{2,3,1,1,4},b{3,2,1,0,4};assert(Solution().canJump(a));assert(!Solution().canJump(b));}
 ~~~
 
 **Python**
@@ -158,7 +150,5 @@ class Solution:
             if i>far:return False
             far=max(far,i+x)
         return True
-assert Solution().canJump([2,3,1,1,4])
-assert not Solution().canJump([3,2,1,0,4])
 ~~~
 :::

@@ -1,0 +1,260 @@
+{
+  "assign-cookies": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>g{1,2,3},s{1,2};assert(Solution().findContentChildren(g,s)==2);}\n",
+    "python": "assert Solution().findContentChildren([1,2,3],[1,2])==2\n",
+    "optimise": true
+  },
+  "balanced-binary-tree": {
+    "cppPrefix": "#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
+    "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
+    "cpp": "int main(){TreeNode a{1},b{2,&a},c{3,&b},d{4},p{5,&c,&d};Solution s;assert(!s.isBalanced(&c));assert(!s.isBalanced(&p));assert(s.isBalanced(&b));assert(s.isBalanced(nullptr));}",
+    "python": "a=TreeNode(1)\nb=TreeNode(2,a)\nc=TreeNode(3,b)\ns=Solution()\nassert not s.isBalanced(c) and s.isBalanced(b) and s.isBalanced(None)\np=None\nfor i in range(6000): p=TreeNode(i,p)\nassert not s.isBalanced(p)"
+  },
+  "baseball-game": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "\n#include <cassert>\nint main(){ Solution s; std::vector<std::string> a{\"4\",\"3\",\"+\",\"C\",\"D\"}; assert(s.calPoints(a)==13); std::vector<std::string> b{\"-3\",\"D\",\"+\"}; assert(s.calPoints(b)==-18); std::vector<std::string> c{\"4\",\"C\"}; assert(s.calPoints(c)==0); }\n",
+    "python": "\ns = Solution()\nassert s.calPoints([\"4\",\"3\",\"+\",\"C\",\"D\"]) == 13\nassert s.calPoints([\"-3\",\"D\",\"+\"]) == -18\nassert s.calPoints([\"4\",\"C\"]) == 0\n"
+  },
+  "binary-tree-inorder-traversal": {
+    "cppPrefix": "#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
+    "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
+    "cpp": "int main(){TreeNode l{9},r{2},p{5,&l,&r};Solution s;assert((s.inorderTraversal(&p)==std::vector<int>{9,5,2}));assert(s.inorderTraversal(nullptr).empty());}",
+    "python": "p=TreeNode(5,TreeNode(9),TreeNode(2))\ns=Solution()\nassert s.inorderTraversal(p)==[9,5,2] and s.inorderTraversal(None)==[]"
+  },
+  "cheapest-flights-within-k-stops": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>f{{0,1,1},{1,2,1},{0,2,5}};assert(Solution().findCheapestPrice(3,f,0,2,0)==5);assert(Solution().findCheapestPrice(3,f,0,2,1)==2);}\n",
+    "python": "f=[[0,1,1],[1,2,1],[0,2,5]]\nassert Solution().findCheapestPrice(3,f,0,2,0)==5\nassert Solution().findCheapestPrice(3,f,0,2,1)==2\n",
+    "optimise": true
+  },
+  "climbing-stairs": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){assert(Solution().climbStairs(4)==5);}\n",
+    "python": "assert Solution().climbStairs(4)==5\n",
+    "optimise": true
+  },
+  "contains-duplicate": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Solution s; std::vector<int> a{6,2,8,2}, b{1,2,3}, c; assert(s.containsDuplicate(a)); assert(!s.containsDuplicate(b)); assert(!s.containsDuplicate(c));}",
+    "python": "s=Solution()\nassert s.containsDuplicate([6,2,8,2])\nassert not s.containsDuplicate([1,2,3])\nassert not s.containsDuplicate([])"
+  },
+  "course-schedule": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>p{{1,0}};assert(Solution().canFinish(2,p));p.push_back({0,1});assert(!Solution().canFinish(2,p));}\n",
+    "python": "assert Solution().canFinish(2,[[1,0]])\nassert not Solution().canFinish(2,[[1,0],[0,1]])\n",
+    "optimise": true
+  },
+  "design-add-and-search-words-data-structure": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){WordDictionary d;d.addWord(\"bad\");d.addWord(\"dad\");assert(d.search(\".ad\")&&d.search(\"b..\")&&!d.search(\"..\"));}\n",
+    "python": "d=WordDictionary();d.addWord(\"bad\");d.addWord(\"dad\")\nassert d.search(\".ad\") and d.search(\"b..\") and not d.search(\"..\")\n",
+    "optimise": true
+  },
+  "fibonacci-number": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main(){Solution s;assert(s.fib(0)==0);assert(s.fib(1)==1);assert(s.fib(5)==5);assert(s.fib(10)==55);assert(s.fib(30)==832040);}",
+    "python": "s=Solution()\nassert s.fib(0)==0 and s.fib(1)==1 and s.fib(5)==5 and s.fib(10)==55 and s.fib(30)==832040"
+  },
+  "find-if-path-exists-in-graph": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>e{{0,1},{1,2}};assert(Solution().validPath(4,e,0,2));assert(!Solution().validPath(4,e,0,3));}\n",
+    "python": "assert Solution().validPath(4,[[0,1],[1,2]],0,2)\nassert not Solution().validPath(4,[[0,1],[1,2]],0,3)\n",
+    "optimise": true
+  },
+  "house-robber": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{2,7,9,3,1};assert(Solution().rob(a)==12);}\n",
+    "python": "assert Solution().rob([2,7,9,3,1])==12\n",
+    "optimise": true
+  },
+  "implement-trie-prefix-tree": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Trie t;t.insert(\"apple\");assert(t.startsWith(\"app\")&&!t.search(\"app\"));t.insert(\"app\");assert(t.search(\"app\"));}\n",
+    "python": "t=Trie();t.insert(\"apple\")\nassert t.startsWith(\"app\") and not t.search(\"app\")\nt.insert(\"app\");assert t.search(\"app\")\n",
+    "optimise": true
+  },
+  "jump-game": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{2,3,1,1,4},b{3,2,1,0,4};assert(Solution().canJump(a));assert(!Solution().canJump(b));}\n",
+    "python": "assert Solution().canJump([2,3,1,1,4])\nassert not Solution().canJump([3,2,1,0,4])\n",
+    "optimise": true
+  },
+  "kth-largest-element-in-a-stream": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){std::vector<int> a{2,5,8}; KthLargest q(3,a); assert(q.add(4)==4); assert(q.add(10)==5); assert(q.add(1)==5); assert(q.add(5)==5); std::vector<int> b; KthLargest one(1,b); assert(one.add(-2)==-2); assert(one.add(-3)==-2);}",
+    "python": "q=KthLargest(3,[2,5,8])\nassert [q.add(x) for x in [4,10,1,5]]==[4,5,5,5]\none=KthLargest(1,[])\nassert one.add(-2)==-2 and one.add(-3)==-2"
+  },
+  "kth-largest-element-in-an-array": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{4,1,4,7,2};assert(Solution().findKthLargest(a,2)==4);}\n",
+    "python": "assert Solution().findKthLargest([4,1,4,7,2],2)==4\n",
+    "optimise": true
+  },
+  "last-stone-weight": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Solution s; std::vector<int> a{9,6,4,3}, b{2,2}, c{7}; assert(s.lastStoneWeight(a)==2); assert(s.lastStoneWeight(b)==0); assert(s.lastStoneWeight(c)==7);}",
+    "python": "s=Solution()\nassert s.lastStoneWeight([9,6,4,3])==2\nassert s.lastStoneWeight([2,2])==0\nassert s.lastStoneWeight([7])==7"
+  },
+  "maximum-depth-of-binary-tree": {
+    "cppPrefix": "#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
+    "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
+    "cpp": "int main(){TreeNode a{6},b{4,nullptr,&a},c{12},p{8,&b,&c};Solution s;assert(s.maxDepth(&p)==3);assert(s.maxDepth(nullptr)==0);}",
+    "python": "p=TreeNode(8,TreeNode(4,None,TreeNode(6)),TreeNode(12))\ns=Solution()\nassert s.maxDepth(p)==3 and s.maxDepth(None)==0"
+  },
+  "merge-sorted-array": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){\n    vector<int>a{1,4,7,0,0,0},b{2,3,6};Solution().merge(a,3,b,3);\n    assert((a==vector<int>{1,2,3,4,6,7}));\n}\n",
+    "python": "a=[1,4,7,0,0,0]\nSolution().merge(a,3,[2,3,6],3)\nassert a==[1,2,3,4,6,7]\n",
+    "optimise": true
+  },
+  "merge-two-sorted-lists": {
+    "cppPrefix": "#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n",
+    "pythonPrefix": "class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n",
+    "cpp": "int main(){ ListNode b(6),a(2,&b),e(8),d(4,&e),c(1,&d); Solution s; assert(s.mergeTwoLists(&a,&c)==&c); assert(c.next==&a && a.next==&d && d.next==&b && b.next==&e && !e.next); assert(s.mergeTwoLists(nullptr,&e)==&e); }",
+    "python": "b=ListNode(6)\na=ListNode(2,b)\ne=ListNode(8)\nd=ListNode(4,e)\nc=ListNode(1,d)\ns=Solution()\nassert s.mergeTwoLists(a,c) is c\nassert c.next is a and a.next is d and d.next is b and b.next is e and e.next is None\nassert s.mergeTwoLists(None,e) is e"
+  },
+  "middle-of-the-linked-list": {
+    "cppPrefix": "#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n",
+    "pythonPrefix": "class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n",
+    "cpp": "int main(){ ListNode d(4),c(3,&d),b(2,&c),a(1,&b); Solution s; assert(s.middleNode(&a)==&c); assert(s.middleNode(&b)==&c); assert(!s.middleNode(nullptr)); }",
+    "python": "d=ListNode(4)\nc=ListNode(3,d)\nb=ListNode(2,c)\na=ListNode(1,b)\ns=Solution()\nassert s.middleNode(a) is c and s.middleNode(b) is c and s.middleNode(None) is None"
+  },
+  "min-cost-to-connect-all-points": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>p{{0,0},{2,2},{3,1}};assert(Solution().minCostConnectPoints(p)==6);}\n",
+    "python": "assert Solution().minCostConnectPoints([[0,0],[2,2],[3,1]])==6\n",
+    "optimise": true
+  },
+  "network-delay-time": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>e{{1,2,2},{2,3,1},{1,3,5}};assert(Solution().networkDelayTime(e,3,1)==3);assert(Solution().networkDelayTime(e,4,1)==-1);}\n",
+    "python": "e=[[1,2,2],[2,3,1],[1,3,5]]\nassert Solution().networkDelayTime(e,3,1)==3\nassert Solution().networkDelayTime(e,4,1)==-1\n",
+    "optimise": true
+  },
+  "non-overlapping-intervals": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>a{{1,2},{2,3},{3,4},{1,3}};assert(Solution().eraseOverlapIntervals(a)==1);}\n",
+    "python": "assert Solution().eraseOverlapIntervals([[1,2],[2,3],[3,4],[1,3]])==1\n",
+    "optimise": true
+  },
+  "number-of-islands": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<char>>g{{'1','1','0'},{'0','0','1'}};assert(Solution().numIslands(g)==2);}\n",
+    "python": "assert Solution().numIslands([list(\"110\"),list(\"001\")])==2\n",
+    "optimise": true
+  },
+  "number-of-provinces": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>a{{1,1,0},{1,1,0},{0,0,1}};assert(Solution().findCircleNum(a)==2);}\n",
+    "python": "assert Solution().findCircleNum([[1,1,0],[1,1,0],[0,0,1]])==2\n",
+    "optimise": true
+  },
+  "number-of-recent-calls": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "\n#include <cassert>\nint main(){ RecentCounter r; assert(r.ping(100)==1); assert(r.ping(200)==2); assert(r.ping(3100)==3); assert(r.ping(3201)==2); assert(r.ping(10000)==1); }\n",
+    "python": "\nr = RecentCounter()\nassert [r.ping(t) for t in [100,200,3100,3201,10000]] == [1,2,3,2,1]\n"
+  },
+  "number-of-steps-to-reduce-a-number-to-zero": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main(){Solution s;assert(s.numberOfSteps(0)==0);assert(s.numberOfSteps(1)==1);assert(s.numberOfSteps(14)==6);assert(s.numberOfSteps(8)==4);}",
+    "python": "s=Solution()\nassert s.numberOfSteps(0)==0 and s.numberOfSteps(1)==1 and s.numberOfSteps(14)==6 and s.numberOfSteps(8)==4"
+  },
+  "partition-equal-subset-sum": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{1,5,11,5},b{1,2,3,5};assert(Solution().canPartition(a));assert(!Solution().canPartition(b));}\n",
+    "python": "assert Solution().canPartition([1,5,11,5])\nassert not Solution().canPartition([1,2,3,5])\n",
+    "optimise": true
+  },
+  "path-with-minimum-effort": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>h{{1,2,2},{3,8,2},{5,3,5}};assert(Solution().minimumEffortPath(h)==2);}\n",
+    "python": "assert Solution().minimumEffortPath([[1,2,2],[3,8,2],[5,3,5]])==2\n",
+    "optimise": true
+  },
+  "permutations": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{1,2,3};assert(Solution().permute(a).size()==6);}\n",
+    "python": "assert len(Solution().permute([1,2,3]))==6\n",
+    "optimise": true
+  },
+  "range-sum-of-bst": {
+    "cppPrefix": "#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
+    "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
+    "cpp": "int main(){TreeNode a{2},b{6},c{10},d{14},e{4,&a,&b},f{12,&c,&d},p{8,&e,&f};Solution s;assert(s.rangeSumBST(&p,4,10)==28);assert(s.rangeSumBST(&p,8,8)==8);assert(s.rangeSumBST(&p,20,30)==0);}",
+    "python": "p=TreeNode(8,TreeNode(4,TreeNode(2),TreeNode(6)),TreeNode(12,TreeNode(10),TreeNode(14)))\ns=Solution()\nassert s.rangeSumBST(p,4,10)==28 and s.rangeSumBST(p,8,8)==8 and s.rangeSumBST(p,20,30)==0"
+  },
+  "redundant-connection": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<vector<int>>e{{1,2},{1,3},{2,3}};assert((Solution().findRedundantConnection(e)==vector<int>{2,3}));}\n",
+    "python": "assert Solution().findRedundantConnection([[1,2],[1,3],[2,3]])==[2,3]\n",
+    "optimise": true
+  },
+  "replace-words": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<string>d{\"cat\",\"cattle\"};assert(Solution().replaceWords(d,\"cattle dog\")==\"cat dog\");}\n",
+    "python": "assert Solution().replaceWords([\"cat\",\"cattle\"],\"cattle dog\")==\"cat dog\"\n",
+    "optimise": true
+  },
+  "reverse-linked-list": {
+    "cppPrefix": "#include <cassert>\nstruct ListNode {int val; ListNode* next; ListNode(int x, ListNode* n=nullptr):val(x),next(n){}};\n",
+    "pythonPrefix": "class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\n",
+    "cpp": "int main(){ ListNode c(5),b(8,&c),a(3,&b); Solution s; assert(s.reverseList(&a)==&c); assert(c.next==&b && b.next==&a && !a.next); assert(!s.reverseList(nullptr)); }",
+    "python": "c=ListNode(5)\nb=ListNode(8,c)\na=ListNode(3,b)\ns=Solution()\nassert s.reverseList(a) is c and c.next is b and b.next is a and a.next is None\nassert s.reverseList(None) is None"
+  },
+  "search-in-a-binary-search-tree": {
+    "cppPrefix": "#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
+    "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
+    "cpp": "int main(){TreeNode a{4},b{12},p{8,&a,&b};Solution s;assert(s.searchBST(&p,12)==&b);assert(!s.searchBST(&p,5));}",
+    "python": "p=TreeNode(8,TreeNode(4),TreeNode(12))\ns=Solution()\nassert s.searchBST(p,12) is p.right and s.searchBST(p,5) is None"
+  },
+  "sort-colors": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{2,0,1,2,0};Solution().sortColors(a);assert((a==vector<int>{0,0,1,2,2}));}\n",
+    "python": "a=[2,0,1,2,0]\nSolution().sortColors(a)\nassert a==[0,0,1,2,2]\n",
+    "optimise": true
+  },
+  "sqrtx": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main(){Solution s;assert(s.mySqrt(0)==0);assert(s.mySqrt(1)==1);assert(s.mySqrt(20)==4);assert(s.mySqrt(49)==7);assert(s.mySqrt(2147483647)==46340);}",
+    "python": "s=Solution()\nassert s.mySqrt(0)==0 and s.mySqrt(1)==1 and s.mySqrt(20)==4 and s.mySqrt(49)==7 and s.mySqrt(2147483647)==46340"
+  },
+  "subsets": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){vector<int>a{1,2};assert(Solution().subsets(a).size()==4);}\n",
+    "python": "assert len(Solution().subsets([1,2]))==4\n",
+    "optimise": true
+  },
+  "sudoku-solver": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){\n    const char* rows[]={\"53467891.\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"};\n    vector<vector<char>>b;for(auto row:rows)b.emplace_back(row,row+9);\n    Solution().solveSudoku(b);assert(b[0][8]=='2');\n}\n",
+    "python": "b=[list(r) for r in [\"53467891.\",\"672195348\",\"198342567\",\"859761423\",\"426853791\",\"713924856\",\"961537284\",\"287419635\",\"345286179\"]]\nSolution().solveSudoku(b)\nassert b[0][8]==\"2\"\n",
+    "optimise": true
+  },
+  "take-gifts-from-the-richest-pile": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Solution s; std::vector<int> a{16,9,4}, b{1,1}; assert(s.pickGifts(a,3)==9); assert(s.pickGifts(b,5)==2);}",
+    "python": "s=Solution()\nassert s.pickGifts([16,9,4],3)==9\nassert s.pickGifts([1,1],5)==2"
+  },
+  "two-sum": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Solution s; std::vector<int> a{4,7,1,6}, b{5,5}; assert((s.twoSum(a,10)==std::vector<int>{0,3})); assert((s.twoSum(b,10)==std::vector<int>{0,1}));}",
+    "python": "s=Solution()\nassert s.twoSum([4,7,1,6],10)==[0,3]\nassert s.twoSum([5,5],10)==[0,1]"
+  },
+  "valid-anagram": {
+    "cppPrefix": "#include <cassert>\n",
+    "cpp": "int main(){Solution s; assert(s.isAnagram(\"baba\",\"abba\")); assert(!s.isAnagram(\"aab\",\"abb\")); assert(!s.isAnagram(\"a\",\"aa\"));}",
+    "python": "s=Solution()\nassert s.isAnagram(\"baba\",\"abba\")\nassert not s.isAnagram(\"aab\",\"abb\")\nassert not s.isAnagram(\"a\",\"aa\")"
+  },
+  "valid-parentheses": {
+    "cppPrefix": "#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "\n#include <cassert>\nint main(){ Solution s; assert(s.isValid(\"{([])}\")); assert(!s.isValid(\"([)]\")); assert(!s.isValid(\"]\")); assert(!s.isValid(\"(\")); assert(s.isValid(\"\")); }\n",
+    "python": "\ns = Solution()\nassert s.isValid(\"{([])}\")\nassert not s.isValid(\"([)]\")\nassert not s.isValid(\"]\")\nassert not s.isValid(\"(\")\nassert s.isValid(\"\")\n"
+  }
+}
