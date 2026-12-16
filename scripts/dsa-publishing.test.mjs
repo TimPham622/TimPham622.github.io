@@ -11,7 +11,7 @@ import {
 } from './dsa/diagram-cache.mjs';
 import { diagramId } from './dsa/tikz.mjs';
 import { buildGuide, countMissingDiagrams } from './build-dsa.mjs';
-import { isMarkdownOnly } from './dsa/publish-scope.mjs';
+import { isMarkdownOnly, publicationMode, unchangedExecutables } from './dsa/publish-scope.mjs';
 import { validateGuide } from './dsa/validate-guide.mjs';
 
 test('full guide builds share a repository-local cache with explicit overrides', () => {
@@ -39,6 +39,31 @@ test('only pure lesson Markdown changes qualify for the fast route', () => {
   ])
     assert.equal(isMarkdownOnly(['dsa/content/index.md', file]), false, file);
   assert.equal(isMarkdownOnly([]), false);
+});
+
+test('fast publishing requires unchanged executable fences and readable revisions', () => {
+  const cpp = '~~~cpp\nint main() {}\n~~~\n';
+  const python = '```py\nassert True\n```\n';
+  const source = 'Before\n' + cpp + python;
+  assert.equal(unchangedExecutables(source, 'After\n' + cpp + python), true);
+  assert.equal(unchangedExecutables(source, source.replace('True', 'False')), false);
+  assert.equal(
+    unchangedExecutables(source, source.replace('int main() {}', 'int main() { }')),
+    false,
+  );
+  assert.equal(unchangedExecutables(source, source + cpp), false);
+  assert.equal(unchangedExecutables(source, 'Before\n' + cpp), false);
+  assert.equal(unchangedExecutables('~~~python\npass', '~~~python\npass'), false);
+  const files = ['dsa/content/index.md'];
+  const readSource = (ref) => (ref === 'old' ? source : 'After\n' + cpp + python);
+  assert.equal(publicationMode(files, 'old', 'new', readSource), 'markdown');
+  assert.equal(
+    publicationMode(files, 'old', 'new', () => {
+      throw new Error('missing');
+    }),
+    'full',
+  );
+  assert.equal(publicationMode(files, '', 'new', readSource), 'full');
 });
 
 test('cache reuses verified TeX and SVG, fails closed and recovers from corruption', async () => {
