@@ -5,7 +5,7 @@ order: 17
 description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
 ---
 
-General Mathematics includes networks and connectivity matrices. A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
+A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
 
 Suppose five computers, A, $B$, $C$, $D$ and $E$, belong to a network. Some pairs have direct connections. We want to answer questions such as whether A is directly connected to $C$, which computers can receive data directly from $B$, and how much storage is needed to remember all the connections.
 
@@ -65,7 +65,7 @@ We store $E$ pairs and $V$ node records, using $O(V+E)$ space. When all node IDs
 
 ## C. Adjacency matrices
 
-Think about a General Mathematics connectivity matrix. In an unweighted network, use a 1 if a direct connection exists and a 0 if it does not. A row represents the starting vertex and a column represents the destination. Reading one row is like reading all the possible next moves from one location.
+Consider a connectivity matrix. In an unweighted network, use a 1 if a direct connection exists and a 0 if it does not. A row represents the starting vertex and a column represents the destination. Reading one row is like reading all the possible next moves from one location.
 
 ::: why Two-step connections
 

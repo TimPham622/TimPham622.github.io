@@ -81,7 +81,7 @@ Assume positive weights, nonnegative values and capacity. Time is $O(n \log n)$ 
 
 ## D. When greedy fails
 
-The distinction is like a non-integer vertex in a General Mathematics linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the $0/1$ knapsack dynamic programming state.
+The distinction is like a non-integer vertex in a linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the $0/1$ knapsack dynamic programming state.
 
 In $0/1$ knapsack we must take each item whole or not at all. For the same table, taking A and $B$ leaves 20 capacity, too little for $C$. Value is 160. Taking $B$ and $C$ fits exactly and gives 220. The locally best density choice blocks a better complete answer.
 

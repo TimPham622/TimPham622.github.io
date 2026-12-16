@@ -127,7 +127,7 @@ At each closing bracket, compare it with the stack's top and remove the matching
 
 ## C. Queues
 
-At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. General Mathematics time-series data can record that waiting count, but the queue itself must also remember which person is next.
+At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. Time-series data can record that waiting count, but the queue itself must also remember which person is next.
 
 A printer receives document A, then $B$, then $C$. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
 

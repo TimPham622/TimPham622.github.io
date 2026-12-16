@@ -34,7 +34,7 @@ With five nodes, slow stops at index two. With six nodes, it stops at index thre
 
 ## B. Detecting a cycle
 
-The relative-velocity problems in Specialist Mathematics provide the reasoning for Floyd's algorithm. Imagine two runners on a circular track of circumference $L$, one moving one marker per step and the other two markers. Once both are on the track, the faster runner gains one marker per step. The gap, measured around the circle, eventually becomes zero. No knowledge of the circumference is necessary to detect that they have met.
+Relative motion on a circular track explains why Floyd's algorithm detects a cycle. Imagine two runners on a circular track of circumference $L$, one moving one marker per step and the other two markers. Once both are on the track, the faster runner gains one marker per step. The gap, measured around the circle, eventually becomes zero. No knowledge of the circumference is necessary to detect that they have met.
 
 A list is not physically circular, but a repeated next reference creates exactly this repeated route. The runners correspond to two references, and each marker is a node identity. If there is no cycle, the faster reference eventually runs out of route.
 

@@ -62,7 +62,7 @@ The running total is also the final answer, so it is not necessary to count it t
 
 Suppose you are solving a long problem on a calculator and have one sheet of working paper. You can erase and reuse the space once a calculation is finished. The amount of paper required depends on the greatest amount of working that must be visible at one time, not the total number of symbols you wrote throughout the afternoon.
 
-A program can reuse memory in the same way. In General Mathematics, a time-series graph might record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused.
+A program can reuse memory in the same way. A time-series graph can record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused.
 
 A variable declared inside a loop may be created many times during execution, but if only one instance exists at any moment, its peak space is constant.
 

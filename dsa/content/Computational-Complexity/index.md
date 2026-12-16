@@ -9,7 +9,7 @@ We have learned algorithms that sort, search, connect networks and reuse previou
 
 ## A. Decision problems
 
-Consider the distinction between solving a constrained optimisation problem and checking a proposed answer. A General Mathematics linear programming question might ask for the maximum profit under several inequalities. A decision question instead asks whether any feasible choice achieves at least a specified profit. We can check a proposed choice by substituting it into the inequalities and objective function. Finding such a choice may require much more work. The distinction becomes especially important when choices are indivisible or combinatorial.
+Consider the distinction between solving a constrained optimisation problem and checking a proposed answer. A linear programming problem might ask for the maximum profit under several inequalities. A decision question instead asks whether any feasible choice achieves at least a specified profit. We can check a proposed choice by substituting it into the inequalities and objective function. Finding such a choice may require much more work. The distinction becomes especially important when choices are indivisible or combinatorial.
 
 
 A decision problem asks a yes/no question. For example: can a route visit every city exactly once, return to its starting city and cost at most 100? An optimisation problem asks for the best possible route. The decision version is useful because its answer is simply yes or no.
@@ -46,7 +46,7 @@ NP-hard means at least as hard as every problem in NP under polynomial-time redu
 
 ## C. Reductions
 
-In Specialist Mathematics, substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of $B$ in polynomial time, preserving its yes/no answer, then a solver for $B$ also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
+Substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of $B$ in polynomial time, preserving its yes/no answer, then a solver for $B$ also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
 
 
 Suppose problem A can be transformed into problem $B$ in polynomial time, with the same yes/no answer. Then any fast solver for $B$ would give a fast solver for A: transform the input, run B's solver, return its answer.
@@ -117,7 +117,7 @@ A related reduction explains why the clique decision problem is hard. Given a fo
 
 ## E. Travelling salesperson problem
 
-General Mathematics distinguishes Hamiltonian cycles from ordinary routes. A tour that visits every vertex has much more structure than a route between two chosen vertices. With $n$ distinct locations, fix one as the start. There are $n-1$ choices for the next location, then $n-2$, and so on. The multiplication principle gives $(n-1)!$ possible orders before taking account of any equivalent reversed tours. Finding a cheap edge locally does not decide which complete order gives the lowest total cost. That is why the growth in candidate tours matters.
+A Hamiltonian cycle differs from an ordinary route. A tour that visits every vertex has much more structure than a route between two chosen vertices. With $n$ distinct locations, fix one as the start. There are $n-1$ choices for the next location, then $n-2$, and so on. The multiplication principle gives $(n-1)!$ possible orders before taking account of any equivalent reversed tours. Finding a cheap edge locally does not decide which complete order gives the lowest total cost. That is why the growth in candidate tours matters.
 
 
 The travelling salesperson problem (TSP) asks for a minimum-cost tour that visits every vertex exactly once and returns to the start. Its decision version asks whether such a tour costs at most $B$.

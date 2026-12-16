@@ -28,7 +28,7 @@ Randomised algorithms can still always return correct results. Randomised quicks
 
 ## B. Bloom filters
 
-The complementary probability rule from Mathematical Methods explains why we begin by counting zero bits instead of one bits. A particular bit remains zero only when none of the hash positions has selected it. If each selection independently chooses one of $m$ positions uniformly, a single selection misses the bit with probability $1-1/m$. Repeated independent misses multiply. Subtracting the resulting probability from one gives the probability that the bit has become one.
+The complementary probability rule explains why we begin by counting zero bits instead of one bits. A particular bit remains zero only when none of the hash positions has selected it. If each selection independently chooses one of $m$ positions uniformly, a single selection misses the bit with probability $1-1/m$. Repeated independent misses multiply. Subtracting the resulting probability from one gives the probability that the bit has become one.
 
 When checking an absent key, a false positive needs every queried bit to be one. A single zero is enough to rule the key out. This gives us an approximate probability model for the filter's one-sided error, rather than a guarantee that a certain percentage of queries must fail.
 

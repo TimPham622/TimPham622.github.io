@@ -683,8 +683,8 @@ test('builds the actual guide including foundational analysis and all lesson dia
       }
     }
     assert.ok(generated.length >= 58);
-    assert.match(home, /Grokking Algorithms/);
-    assert.match(home, /General Mathematics/);
+    assert.match(home, /exponential function describes repeated halving/);
+    assert.match(home, /moving average reuses observations/);
     assert.match(home, /Algorithms/);
     assert.match(home, /Advanced topics/);
     assert.match(html, /A faster way to build the heap/);
@@ -1730,6 +1730,11 @@ test('guide prose uses math and code delimiters for common notation', async () =
       }
       if (!entry.name.endsWith('.md')) continue;
       const source = await readFile(url, 'utf8');
+      assert.doesNotMatch(
+        source,
+        /\b(?:Haese|SACE|Bhargava|Grokking Algorithms|Mathematical Methods|Specialist Mathematics|General Mathematics|year (?:11|12))\b/i,
+        url.pathname + ': explain mathematical concepts directly',
+      );
       // Fences include pseudocode, language code, TikZ and JSON. Captions
       // inside JSON deliberately remain plain text; headings retain anchors.
       const prose = source

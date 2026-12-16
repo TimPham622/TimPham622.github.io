@@ -8,7 +8,7 @@ description: Derive common growth rates from operation counts, including asympto
 
 Imagine a school printing certificates. One clerk takes a pile of student records and prints one certificate for each student. Another job compares every pair of students to check for duplicate registrations. Adding one student adds one certificate, but also adds a possible comparison with every student already enrolled.
 
-In General Mathematics we describe quantities that change with the number of observations. Here the independent variable is the number of input records, and the dependent variable is the amount of work. We are building a model of a program, rather than measuring a particular computer.
+We can model how a quantity changes with the number of observations. Here the independent variable is the number of input records, and the dependent variable is the amount of work. We are building a model of a program, rather than measuring a particular computer.
 
 ~~~tikz One mark per student versus a grid of pair comparisons
 \begin{tikzpicture}
@@ -306,7 +306,7 @@ Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, 
 
 For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
 
-A more familiar way of thinking about what a $O(n^2)$ operation may be like is by bringing in your best friend in year 11: matrices and matrix addition! Suppose we want to add two $n \times n$ matrices. we must add every element in the first matrix to its corresponding element in the second matrix.
+Matrix addition is a simple example of an $O(n^2)$ operation. Suppose we want to add two $n \times n$ matrices. We must add every element in the first matrix to its corresponding element in the second matrix.
 
 $$
 \begin{bmatrix}
@@ -340,7 +340,7 @@ Nested loops are not automatically quadratic. Their actual iteration counts dete
 
 ## E. Logarithmic time
 
-Remember the exponential decay models in Mathematical Methods. A quantity halving at each step has the form $N_k=N_0(1/2)^k$. Searching a range by repeatedly discarding half of its candidates has exactly this structure. Ask the inverse question: how many halvings are needed before the remaining quantity is at most one? Taking logarithms undoes the exponent, so the number of steps grows with $\log_2 N_0$.
+In an exponential decay model, a quantity halving at each step has the form $N_k=N_0(1/2)^k$. Searching a range by repeatedly discarding half of its candidates has exactly this structure. Ask the inverse question: how many halvings are needed before the remaining quantity is at most one? Taking logarithms undoes the exponent, so the number of steps grows with $\log_2 N_0$.
 
 ~~~tikz Exponential decay of candidate count over successive halvings
 \begin{tikzpicture}[x=1.1cm,y=.16cm]
@@ -598,7 +598,7 @@ This is why a better time complexity does not necessarily mean a faster algorith
 
 ## I. Best, average and worst cases
 
-Expected value in Mathematical Methods gives a way to reason about an average case. Let $X$ be the number of comparisons in a search. If a sought item is equally likely to be at any one of $n$ positions, then $X$ takes values $1,2,\ldots,n$ with probability $1/n$ each. The expected count is
+Expected value gives a way to reason about an average case. Let $X$ be the number of comparisons in a search. If a sought item is equally likely to be at any one of $n$ positions, then $X$ takes values $1,2,\ldots,n$ with probability $1/n$ each. The expected count is
 
 $$
 E(X)=\sum_{i=1}^{n}i\frac1n=\frac{n+1}{2}.
