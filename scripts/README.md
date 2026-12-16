@@ -21,3 +21,5 @@ Full-guide integration tests and CLI builds share the configured diagram cache (
 The bulk curriculum and integrated chapter example tests use two concurrent Node subtests with separate temporary directories. Each example still compiles C++17 with the existing flags and runs both language implementations; the parent verifies the expected example count and awaits every subtest. Keep this concurrency bounded to avoid overloading CI runners.
 
 Keep orchestration at the entry points and reusable helpers in feature-specific directories. Preserve CLI options, public URLs and cross-repository entry points. Run the relevant tests before publishing. Do not commit generated output.
+
+CI caches successful executable checks by complete generated source (including harnesses), flags, timeout and toolchain. Only main saves records after verification. Local tests, manual CI and weekly scheduled CI run all examples; ordinary CI reuses matching records. No binaries are cached.

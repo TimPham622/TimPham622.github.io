@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { promisify } from 'node:util';
 
-const run = promisify(execFile);
+import { verifyProgram } from './dsa/executable-cache.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const chapter = path.join(root, 'dsa/content/Systems-in-Practice');
 
@@ -30,16 +28,12 @@ for (const [filename, label] of [
     const directory = await mkdtemp(path.join(tmpdir(), 'dsa-systems-'));
     try {
       const cppPath = path.join(directory, 'program.cpp');
-      const binPath = path.join(directory, 'program');
       const pythonPath = path.join(directory, 'program.py');
       await writeFile(cppPath, cppBlocks[0] + '\n');
       await writeFile(pythonPath, pythonBlocks[0] + '\n');
 
-      await run('g++', ['-std=c++17', '-Wall', '-Wextra', '-pedantic', cppPath, '-o', binPath], {
-        timeout: 30_000,
-      });
-      await run(binPath, [], { timeout: 5_000 });
-      await run('python3', [pythonPath], { timeout: 5_000 });
+      await verifyProgram('cpp', cppPath, ['-std=c++17', '-Wall', '-Wextra', '-pedantic'], 5000);
+      await verifyProgram('python', pythonPath, [], 5000);
     } finally {
       await rm(directory, { recursive: true, force: true });
     }

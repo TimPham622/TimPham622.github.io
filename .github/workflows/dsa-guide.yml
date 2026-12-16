@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 18 * * 0'
   workflow_dispatch:
     inputs:
       update_visual_baseline:
@@ -30,6 +32,8 @@ jobs:
     env:
       UPDATE_VISUAL_BASELINE: ${{ inputs.update_visual_baseline && '1' || '0' }}
       DSA_DIAGRAM_CACHE: ${{ github.workspace }}/.cache/dsa-diagrams
+      DSA_EXECUTABLE_CACHE: ${{ github.workspace }}/.cache/dsa-executables
+      DSA_EXECUTABLE_FULL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
       DSA_TIKZ_TOOLCHAIN: ubuntu-24.04-texlive-v1
     steps:
       - uses: actions/checkout@v7
@@ -63,6 +67,9 @@ jobs:
                 previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/dsa-guide.yml/runs?head_sha=$BEFORE&event=push&branch=main&status=success" --jq '.total_count' || echo 0)
                 if [[ "$previous" =~ ^[1-9][0-9]*$ ]]; then
                   mode=$(git diff --no-renames --name-only -z "$BEFORE" "$GITHUB_SHA" | node scripts/dsa/publish-scope.mjs)
+                  if [ "$mode" = markdown ] && ! node scripts/dsa/publish-scope.mjs --unchanged-executables "$BEFORE" "$GITHUB_SHA"; then
+                    mode=full
+                  fi
                   if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- dsa scripts/build-dsa.mjs scripts/build-dsa.test.mjs scripts/dsa scripts/dsa-publishing.test.mjs package.json package-lock.json .github/workflows/dsa-guide.yml; then
                     publish=true
                   fi
@@ -98,6 +105,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-pictures poppler-utils
       - run: npx playwright install --with-deps chromium
         if: steps.scope.outputs.mode != 'markdown'
+      - name: Restore successful executable checks
+        if: steps.scope.outputs.mode != 'markdown' && env.DSA_EXECUTABLE_FULL != '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/dsa-executables
+          key: dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-
       - run: npm run verify
         if: steps.scope.outputs.mode != 'markdown'
       - name: Build only the DSA Guide
@@ -129,6 +144,12 @@ jobs:
           missing=$(node scripts/build-dsa.mjs --check-diagram-cache)
           [[ "$missing" == 0 ]]
           echo "Uncached diagrams after verification: $missing" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save successful executable checks
+        if: github.ref == 'refs/heads/main' && steps.scope.outputs.mode != 'markdown'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/dsa-executables
+          key: dsa-exec-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-dsa.test.mjs', 'scripts/system-implementations.test.mjs', 'scripts/dsa/executable-cache.mjs', '.github/workflows/dsa-guide.yml', '.nvmrc', 'package-lock.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save compiled TikZ cache
         if: github.ref == 'refs/heads/main' && steps.diagram-cache.outputs.cache-hit != 'true' && steps.diagrams.outputs.missing != '0'
         uses: actions/cache/save@v4
