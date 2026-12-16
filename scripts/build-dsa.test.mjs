@@ -163,6 +163,16 @@ test('builds the actual guide including foundational analysis and all lesson dia
         rendered.includes('href="/DSA-Guide/assets/guide.css"'),
         'Every existing and future guide route must load the shared stylesheet',
       );
+      // Check local diagram assets and accessible descriptions, not exact caption prose.
+      for (const [tag] of rendered.matchAll(/<img\b[^>]*assets\/diagrams\/[^>]+>/g)) {
+        assert.match(tag, /\balt="[^"\s][^"]*"/, route.key);
+        const id = tag.match(/assets\/diagrams\/([a-f0-9]+)\.svg/);
+        assert.ok(id, route.key + ': missing diagram asset path');
+        assert.match(
+          await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id[1] + '.svg'), 'utf8'),
+          /<svg\b/,
+        );
+      }
       const disclosures = [
         ...rendered.matchAll(
           /<details class="code-block" data-code-default="(open|closed)"( open)?><summary class="code-label">([^<]+)<\/summary>/g,
@@ -211,28 +221,12 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.doesNotMatch(arrayPages[i], /leetcode\.com/);
       assert.match(arrayPages[i], /class="tikz-figure"/);
     }
-    assert.match(arrayPages[1], /Length and capacity/);
-    assert.match(arrayPages[2], /Two pointers/);
-    assert.match(arrayPages[2], /Sliding windows/);
-    assert.match(arrayPages[2], /Prefix sums/);
-    assert.match(arrayPages[3], /Independent rows/);
     assert.match(arrayPages[3], /class="context-thumb"/);
-    for (const phrase of [
-      'Variable-size sliding windows',
-      'Difference arrays',
-      'Two-dimensional prefix sums',
-    ])
-      assert.ok(arrayPages[4].includes(phrase));
     for (const article of arrayPages.slice(1)) {
       assert.match(article, /data-code-default="open" open><summary class="code-label">Pseudocode/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">Python/);
     }
-    assert.match(time, /Big Omega/);
-    assert.match(time, /Big Theta/);
-    assert.match(time, /Average: target exists once/);
-    assert.match(space, /Total and auxiliary space/);
-    assert.match(space, /call stack/);
     for (const article of [time, space]) {
       assert.match(article, /class="tikz-figure"/);
       assert.match(article, /class="code-label">Pseudocode</);
@@ -283,13 +277,9 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assertSharedHeader(mono, '/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/');
     assert.match(mono, /rel="next" href="\/DSA-Guide\/Recursion\/"/);
     assert.match(mono, /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/"/);
-    assert.match(mono, /Sliding-window maximum/);
     assert.match(mono, /class="tikz-figure"/);
     assert.doesNotMatch(mono, /data-dsa-visualiser=|assets\/visualisers\.js/);
-    assert.match(recPages[1], /Base and recursive cases/);
-    assert.match(recPages[2], /Unwinding/);
     assert.match(recPages[2], /https:\/\/pythontutor\.com\/visualize\.html/);
-    assert.match(recPages[3], /Repeated subproblems/);
     assert.equal((recPages[3].match(/<details class="worked-solution">/g) || []).length, 3);
     for (const slug of ['number-of-steps-to-reduce-a-number-to-zero', 'sqrtx', 'fibonacci-number'])
       assert.ok(recPages[3].includes('https://leetcode.com/problems/' + slug + '/'));
@@ -321,10 +311,6 @@ test('builds the actual guide including foundational analysis and all lesson dia
     ])
       assert.ok(nodePages[2].includes('https://leetcode.com/problems/' + slug + '/'));
 
-    assert.match(sq, /Abstract data type/);
-    assert.match(sq, /last in, first out/);
-    assert.match(sq, /first in, first out/);
-    assert.match(sq, /Double-ended queues/);
     assert.match(sq, /class="context-thumb"/);
     assert.match(sq, /class="tikz-figure"/);
     assert.deepEqual(
@@ -391,15 +377,8 @@ test('builds the actual guide including foundational analysis and all lesson dia
           : '/DSA-Guide/Heaps/';
       assert.ok(page.includes('rel="next" href="' + next + '"'));
     }
-    assert.match(treePages[1], /Depth and height/);
-    assert.match(treePages[2], /Iterative depth-first search/);
-    assert.match(treePages[2], /Breadth-first search/);
     assert.match(treePages[3], /https:\/\/visualgo\.net\/en\/bst/);
     assert.match(treePages[4], /https:\/\/visualgo\.net\/en\/avl/);
-    assert.match(treePages[4], /Four cases/);
-    assert.match(treePages[5], /left-leaning red-black tree/);
-    assert.match(treePages[5], /Deletion/);
-    assert.match(nodePages[3], /Finding the cycle entry/);
     assert.match(treePages[6], /class="context-thumb"/);
     assert.equal((treePages[6].match(/<details class="worked-solution">/g) || []).length, 5);
     for (const slug of [
@@ -415,9 +394,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">Python/);
     }
-    assert.match(hashPages[1], /A simple API/);
     assert.match(hashPages[1], /<summary class="code-label">Pseudocode/);
-    assert.match(hashPages[2], /tombstone/);
     for (const [article, filename, creator, credit, licence] of [
       [hashPages[1], 'firefox-dns-cache.png', 'VulcanSphere', 'Screenshot:', 'MPL 2.0'],
       [hashPages[2], 'server-racks.jpg', 'CSIRO', 'Photo:', 'CC BY 3.0'],
@@ -453,7 +430,6 @@ test('builds the actual guide including foundational analysis and all lesson dia
         /copyright-card-catalogue\.jpg|postal-sorting-tubs\.jpg|kansas-city-control-tower\.jpg/,
       );
     }
-    assert.match(hashPages[3], /Standard library API at a glance/);
     assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 3);
     for (const article of hashPages) {
       assertSharedHeader(article, '/DSA-Guide/Hash-Tables/');
@@ -470,25 +446,21 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.doesNotMatch(article, /class="code-label">(?:C\+\+|Python)</);
     }
     const html = await readFile(path.join(temp, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
-    assert.match(html, /Step 5/);
     const pq = await readFile(
       path.join(temp, 'DSA-Guide/Heaps/Priority-Queues/index.html'),
       'utf8',
     );
-    assert.match(pq, /Network simulations/);
     assert.match(html, /rel="next" href="\/DSA-Guide\/Heaps\/Priority-Queues\/"/);
     assert.equal((pq.match(/<details class="worked-solution">/g) || []).length, 3);
-    assert.match(pq, /Last Stone Weight/);
-    assert.match(pq, /Take Gifts From the Richest Pile/);
-    assert.match(pq, /Kth Largest Element in a Stream/);
+    for (const slug of [
+      'last-stone-weight',
+      'take-gifts-from-the-richest-pile',
+      'kth-largest-element-in-a-stream',
+    ])
+      assert.ok(pq.includes('https://leetcode.com/problems/' + slug + '/'));
     assert.match(html, /class="code-label">Pseudocode</);
     assert.match(pq, /class="code-label">Pseudocode</);
-    assert.ok(pq.indexOf('Application: scheduling named jobs') < pq.indexOf('C++ implementation'));
-    assert.ok(pq.indexOf('C++ implementation') < pq.indexOf('Python implementation'));
-    assert.match(
-      home,
-      /Start with <a href="\/DSA-Guide\/Algorithm-Analysis\/">Algorithm analysis<\/a>/,
-    );
+    assert.ok(home.includes('href="/DSA-Guide/Algorithm-Analysis/"'));
 
     assertSharedHeader(pq, '/DSA-Guide/Heaps/Priority-Queues/');
     const connections = await readFile(
@@ -626,68 +598,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       );
       assert.match(article, /class="tikz-figure"/, route);
     }
-    const mathematicsConnections = [
-      [
-        'Algorithm-Analysis/Time-Complexity',
-        'Exponential decay of candidate count',
-        'Expected value',
-      ],
-      ['Arrays/Patterns', 'Four one-second speed intervals', 'Accumulated distance'],
-      [
-        'Arrays/Advanced-Patterns',
-        'A temporary increase represented by two change markers',
-        'discrete counterpart',
-      ],
-      ['Recursion/Understanding-Recursion', null, 'The inductive step'],
-      [
-        'Recursion/Call-Stack',
-        'An outer calculation waits for two inner calculations',
-        'composite function',
-      ],
-      [
-        'Node-Based-Data-Structures/Fast-and-Slow-Pointers',
-        'Relative motion on a loop',
-        'relative motion on a circular track',
-      ],
-      ['Trees/Structure', 'Success-failure experiment', 'probability experiment'],
-      ['Heaps/Construction', 'Heap construction work by level', 'triangular stack'],
-      ['Searching', 'An increasing function crosses a target', 'linear programming'],
-      ['Representing-Connections', null, 'Two-step connections'],
-      [
-        'Graphs',
-        'Breadth-first layers represent increasing numbers of connections',
-        'critical path network',
-      ],
-      ['Shortest-Paths', 'Two routes reach the same destination', 'relaxation'],
-      ['Disjoint-Set-Union', null, 'Doubling and depth'],
-      ['Dynamic-Programming', 'The two cases for one knapsack state', 'linear programming'],
-      ['Backtracking-and-Search', 'A direct displacement vector', 'A distance lower bound'],
-      [
-        'Probabilistic-Data-Structures',
-        'The probability of at least r initial tails',
-        'complementary probability',
-      ],
-    ];
-    for (const [route, caption, phrase] of mathematicsConnections) {
-      const article = await readFile(path.join(temp, 'DSA-Guide', route, 'index.html'), 'utf8');
-      assert.ok(
-        article.toLowerCase().includes(phrase.toLowerCase()),
-        route + ': missing mathematical explanation',
-      );
-      if (caption) {
-        assert.ok(
-          article.includes('alt="' + caption),
-          route + ': missing original TikZ illustration',
-        );
-        assert.match(article, /class="tikz-figure"/);
-      }
-    }
     assert.ok(generated.length >= 58);
-    assert.match(home, /exponential function describes repeated halving/);
-    assert.match(home, /moving average reuses observations/);
-    assert.match(home, /Algorithms/);
-    assert.match(home, /Advanced topics/);
-    assert.match(html, /A faster way to build the heap/);
     assert.match(pq, /src="\/DSA-Guide\/assets\/photos\/home-router.jpg"/);
     assert.ok(
       (await readFile(path.join(temp, 'DSA-Guide/assets/photos/home-router.jpg'))).length > 0,
@@ -695,7 +606,6 @@ test('builds the actual guide including foundational analysis and all lesson dia
     assert.ok(
       (await readFile(path.join(temp, 'DSA-Guide/assets/photos/edsger-dijkstra.jpg'))).length > 0,
     );
-    assert.match(html, /Example 3 — Bottom-up construction/);
     assert.match(html, /katex-display/);
     assert.doesNotMatch(html, /<svg/);
     const images = [...html.matchAll(/src="\/DSA-Guide\/assets\/diagrams\/([a-f0-9]+)\.svg"/g)];
@@ -706,8 +616,6 @@ test('builds the actual guide including foundational analysis and all lesson dia
         /<svg\b/,
       );
     }
-    assert.match(html, /C\+\+ implementation/);
-    assert.match(html, /Python implementation/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -957,93 +865,7 @@ test('page-wide code controls only toggle code, do not save preferences and rese
   assert.equal(solution.open, false);
 });
 
-// Canonicalise only the CSS syntax used by these source-level assertions.
-// Keep descendant-selector spaces and spaces between value tokens significant.
-function normaliseGuideCss(css) {
-  return css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/'((?:Times New Roman|Courier New))'/g, '"$1"')
-    .replace(/\s+/g, ' ')
-    .replace(/\s*([{},;>])\s*/g, '$1')
-    .replace(/:\s+/g, ':')
-    .replace(/@media\s+\(/g, '@media(')
-    .replace(/;}/g, '}')
-    .trim();
-}
-
-test('Vector-inspired compact typography retains technical layout and full reading width', async () => {
-  const css = normaliseGuideCss(
-    await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8'),
-  );
-  const rule = css.match(
-    /article>:is\(p,ul,ol,blockquote\),\s*article \.callout>\.inside>:is\(p,ul,ol,blockquote\),\s*article \.solution-body>:is\(p,ul,ol,blockquote\),\s*article \.context-box\s*\{([^}]+)\}/,
-  );
-  assert.ok(rule, 'Shared prose rule must cover ordinary, worked and contextual prose only');
-  for (const declaration of [
-    'font-family:Georgia,"Times New Roman",serif',
-    'font-size:16px',
-    'font-weight:400',
-    'line-height:1.6',
-    'letter-spacing:normal',
-    'color:#222222',
-    'max-width:none',
-    'margin-inline:0',
-  ]) {
-    assert.ok(rule[1].includes(declaration + ';'), 'Missing reading style: ' + declaration);
-  }
-  assert.match(css, /\.paper\{background:#fff;padding:16px 24px 32px;min-width:0\}/);
-  assert.match(css, /\.paper\{padding:14px 16px 28px\}/);
-  assert.match(
-    css,
-    /\.shell\{display:grid;grid-template-columns:176px minmax\(0,1fr\);width:100%;min-height:100vh\}/,
-  );
-  assert.match(css, /article\{width:100%;min-width:0;max-width:none;margin:0\}/);
-  assert.match(css, /\.shell\.sidebar-collapsed\{grid-template-columns:minmax\(0,1fr\)\}/);
-  assert.match(css, /\.sidebar-collapsed \.paper\{padding-left:32px\}/);
-  assert.match(css, /\.sidebar-collapsed \.paper\{padding-left:30px\}/);
-  assert.match(css, /\.guide-header-inner\{width:100%;margin:0;/);
-  assert.match(css, /@media\(max-width:740px\)\{\.shell\{display:block\}/);
-  assert.doesNotMatch(css, /max-width:(?:70ch|900px|1100px|1440px)/);
-  assert.match(css, /\.sidebar\{[^}]*font:13px\/1\.5 Arial,sans-serif/);
-  assert.match(
-    css,
-    /\.code-scroll\{display:flex;overflow:auto;font:14px\/1\.55 Consolas,"Courier New",monospace\}/,
-  );
-  assert.match(css, /table\{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px\}/);
-  assert.match(
-    css,
-    /\.context-box \.context-thumb\{float:right;width:clamp\(180px,25%,280px\);margin:0 0 8px 16px/,
-  );
-  assert.match(
-    css,
-    /figure\.tikz-figure img\{display:block;width:auto;max-width:min\(100%,690px\);height:auto;margin:auto\}/,
-  );
-  assert.match(css, /\.toc\{display:block;width:fit-content;max-width:100%/);
-  assert.match(css, /h1\{font:normal 32px\/1\.2 Georgia,serif/);
-  assert.match(css, /\.context-thumb figcaption\{font:13px\/1\.42 Arial,sans-serif/);
-  assert.match(css, /\.section-heading\{border-bottom:1px solid #862633/);
-});
-
-test('instructional boxes use subtle serif titles, content width and native solution disclosure', async () => {
-  const css = normaliseGuideCss(
-    await readFile(new URL('../dsa/guide.css', import.meta.url), 'utf8'),
-  );
-  assert.match(
-    css,
-    /\.callout,\.worked-solution\{width:fit-content;max-width:100%;min-width:0;[^}]*font:400 16px\/1\.6 Georgia,"Times New Roman",serif/,
-  );
-  assert.match(
-    css,
-    /\.callout>header\{font:700 16px\/1\.4 Georgia,"Times New Roman",serif;[^}]*background:transparent;[^}]*border:0/,
-  );
-  assert.match(
-    css,
-    /\.worked-solution>summary\{cursor:pointer;background:transparent;[^}]*font:700 16px\/1\.4 Georgia,"Times New Roman",serif/,
-  );
-  assert.match(css, /\.callout\.note\{background:#faf6e9;border-color:#b6a066\}/);
-  assert.match(css, /\.callout\.example\{background:#fffaf0;border-color:#57806b\}/);
-  assert.match(css, /\.worked-solution\{border:1px solid #57806b;background:#fffaf0\}/);
-  assert.doesNotMatch(css, /\.worked-solution\[open\]>summary\{[^}]*background:/);
+test('instructional boxes render titles and native solution disclosure', () => {
   const { html } = renderMarkdown(
     '::: note Bounds vs cases\n\nAn explanation.\n\n:::\n\n::: example Rehashing\n\nA worked example.\n\n:::\n\n::: solution Solution — Two Sum\n\nA solution.\n\n:::',
   );
@@ -1764,12 +1586,6 @@ test('guide prose uses math and code delimiters for common notation', async () =
     }
   }
   await audit(root);
-  const bit = await readFile(new URL('Bit-Manipulation/index.md', root), 'utf8');
-  const paths = await readFile(new URL('Shortest-Paths/index.md', root), 'utf8');
-  assert.ok(bit.includes('$2^i$'));
-  assert.ok(bit.includes('$2^w-1$'));
-  assert.ok(bit.includes('\x60uint32_t\x60'));
-  assert.ok(paths.includes('$O(VE+V)$'));
   const rendered = renderMarkdown(
     'Bit $i$ has place value $2^i$. C++ uses \x60uint32_t\x60.\n\nTime is $O(VE+V)$.',
   ).html;

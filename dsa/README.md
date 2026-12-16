@@ -151,7 +151,7 @@ The guide uses examples to introduce algorithms and integrates mathematical conc
 
 Use original, familiar situations and diagrams to explain why a method exists, what state it keeps, and how its rules follow from the problem. Introduce symbols after their meaning is clear. A good analogy makes a specific operation or argument easier to understand; it must not be mistaken for a claim about an actual implementation. Add occasional existing why boxes for mathematical connections and use static TikZ for all illustrations. Preserve documented computing contexts, Commons attribution, original routes, worked solutions and complete implementations. The authoring rules in AGENTS.md apply to future lessons as well.
 
-The integration tests build every guide route and all original and new TikZ sources, exercise existing implementations, and verify selected mathematical explanations, callouts and diagram captions in the generated HTML.
+The integration tests build every guide route and all TikZ sources, exercise existing implementations, and verify rendered mathematical notation, callout structure and accessible local diagram assets. Review explanations and caption wording as editorial content rather than locking them to exact phrases in CI.
 
 ## Mathematical and inline-code formatting
 
