@@ -85,7 +85,7 @@ test('DSA dynamic array operations, shifts and capacity on desktop and mobile', 
   const array = page.getByRole('region', { name: 'Dynamic array visualiser' });
   await expect(array).toBeVisible();
   const value = array.getByLabel('Value');
-  const index = array.getByLabel('Index');
+  const index = array.getByRole('spinbutton', { name: 'Index', exact: true });
   const click = (name) => array.getByRole('button', { name, exact: true }).click();
   for (const x of ['4', '7', '2']) {
     await value.fill(x);
