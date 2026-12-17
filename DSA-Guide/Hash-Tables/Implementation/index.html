@@ -465,7 +465,8 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         --n;
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
-};</code></pre></div></details><h3 id="using-the-standard-library">Using the standard library</h3><p>Here is a complete program demonstrating the practical API.</p>
+};</code></pre></div></details><h3 id="using-the-standard-library">Using the standard library</h3><p>The following examples implement the <a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps">array patterns with maps</a> using a standard hash map. The C++ string version counts bytes and the Python version counts Unicode code points. Both also demonstrate basic map and set operations.</p>
+<p>Here is a complete program demonstrating the practical API.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -491,11 +492,83 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 23
 24
 25
-26</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Keep one count per character in the current window.</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longest_unique</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span> </span>{
+    unordered_map&lt;<span class="hljs-type">char</span>, <span class="hljs-type">int</span>&gt; counts;
+    <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> best = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">0</span>; right &lt; s.<span class="hljs-built_in">size</span>(); right++) {
+        <span class="hljs-type">char</span> letter = s[right];
+        counts[letter]++;
+        <span class="hljs-keyword">while</span> (counts[letter] &gt; <span class="hljs-number">1</span>) {
+            counts[s[left]]--;
+            left++;
+        }
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>);
+    }
+    <span class="hljs-keyword">return</span> best;
+}
+
+<span class="hljs-comment">// Look up earlier prefixes with the required sum.</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">count_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> target)</span> </span>{
+    unordered_map&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>, <span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; frequency;
+    frequency[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> prefix = <span class="hljs-number">0</span>;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> answer = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : a) {
+        prefix += value;
+        answer += frequency[prefix - target];
+        frequency[prefix]++;
+    }
+    <span class="hljs-keyword">return</span> answer;
+}
 
 <span class="hljs-comment">// Compare map and set operations using standard containers.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">longest_unique</span>(<span class="hljs-string">&quot;abca&quot;</span>) == <span class="hljs-number">3</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">longest_unique</span>(<span class="hljs-string">&quot;&quot;</span>) == <span class="hljs-number">0</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">count_sum</span>({<span class="hljs-number">1</span>, <span class="hljs-number">-1</span>, <span class="hljs-number">1</span>}, <span class="hljs-number">1</span>) == <span class="hljs-number">3</span>);
+    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">count_sum</span>({<span class="hljs-number">0</span>, <span class="hljs-number">0</span>}, <span class="hljs-number">0</span>) == <span class="hljs-number">3</span>);
+
     std::unordered_map&lt;<span class="hljs-type">int</span>, std::string&gt; lockers;
     lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>;
     lockers.<span class="hljs-built_in">insert_or_assign</span>(<span class="hljs-number">12</span>, <span class="hljs-string">&quot;A50&quot;</span>);
@@ -807,7 +880,75 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 16
 17
 18
-19</pre><pre><code><span class="hljs-comment"># Compare dictionary and set operations.</span>
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53</pre><pre><code><span class="hljs-comment"># Keep one count per character in the current window.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_unique</span>(<span class="hljs-params">s</span>):
+    counts = {}
+    left = <span class="hljs-number">0</span>
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(s)):
+        letter = s[right]
+        <span class="hljs-keyword">if</span> letter <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> counts:
+            counts[letter] = <span class="hljs-number">0</span>
+        counts[letter] += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> counts[letter] &gt; <span class="hljs-number">1</span>:
+            counts[s[left]] -= <span class="hljs-number">1</span>
+            left += <span class="hljs-number">1</span>
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-comment"># Look up earlier prefixes with the required sum.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum</span>(<span class="hljs-params">a, target</span>):
+    frequency = {<span class="hljs-number">0</span>: <span class="hljs-number">1</span>}
+    prefix = <span class="hljs-number">0</span>
+    answer = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
+        prefix += value
+        answer += frequency.get(prefix - target, <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">if</span> prefix <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> frequency:
+            frequency[prefix] = <span class="hljs-number">0</span>
+        frequency[prefix] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> answer
+
+<span class="hljs-keyword">assert</span> longest_unique(<span class="hljs-string">&quot;abca&quot;</span>) == <span class="hljs-number">3</span>
+<span class="hljs-keyword">assert</span> longest_unique(<span class="hljs-string">&quot;&quot;</span>) == <span class="hljs-number">0</span>
+<span class="hljs-keyword">assert</span> count_sum([<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, <span class="hljs-number">1</span>], <span class="hljs-number">1</span>) == <span class="hljs-number">3</span>
+<span class="hljs-keyword">assert</span> count_sum([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>], <span class="hljs-number">0</span>) == <span class="hljs-number">3</span>
+
+<span class="hljs-comment"># Compare dictionary and set operations.</span>
 lockers = {}
 lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>
 lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A50&quot;</span>

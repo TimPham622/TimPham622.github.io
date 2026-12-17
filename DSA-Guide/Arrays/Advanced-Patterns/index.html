@@ -52,36 +52,51 @@
             write ← write+1
     RETURN write</code></pre></div></details><p>The returned length tells us how much of the array is meaningful; the remaining entries are not part of the answer. We never overwrite a value that has not been read, because write is at most read. Time is linear and extra space is constant. The same read/write idea can filter out unwanted values or move zeroes to the end while preserving other values.</p>
 <h2 id="b-variable-size-sliding-windows" class="section-heading"><span class="letter">B</span><span>Variable-size sliding windows</span></h2><p>A variable-size window expands or shrinks to satisfy a condition.</p>
-<p>Suppose you are comparing stretches of a time series, but the length is not fixed. You want the longest run of observations meeting a condition. If adding a new observation breaks the rule, and removing observations from the beginning can restore it, the earlier window already contains most of the information needed for the next candidate. The important question is whether shrinking a window can actually repair the condition. Unlike a fixed moving average, a variable window chooses its own length.</p>
-<p>With a fixed window, we&#39;ve decided on its length before the scan starts. For a longest consecutive range satisfying a rule, we can instead use the right index to extend the window, then remove entries at the left until the rule holds again.</p>
-<p>Suppose we want the longest consecutive sequence of characters with no repeated character. For &quot;abca&quot;, start with an empty window. Add <code>a</code>, <code>b</code> and <code>c</code>. The fourth character repeats <code>a</code>. Remove characters from the left until that <code>a</code> is gone, leaving &quot;bca&quot;. We can record counts of characters to know when the window contains a repeat.</p>
+<p>Find the longest substring without repeated characters. Start with lowercase English letters, so an array of 26 counters can record how many times each letter occurs. Counter zero belongs to a, counter one to b, and so on. No hash table is needed.</p>
+<p>A straightforward method starts at each character, then extends to the right until a character repeats. There can be up to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> extensions for each of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> starting positions, giving <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> time if the alphabet is allowed to grow with the input. Much of the work is repeated between neighbouring starting positions.</p>
+<p>Instead, keep the current valid window. For &quot;abca&quot;, add a, b and c. Adding the last a gives two occurrences of a, so remove characters from the left until the duplicate is gone. The window &quot;bca&quot; is now the longest valid window ending at that position.</p>
 <table>
 <thead>
 <tr>
-<th>Added character</th>
-<th>Window before repair</th>
+<th align="right">Right index</th>
+<th>Added</th>
+<th>Counts of a, b, c before repair</th>
+<th>Removed</th>
 <th>Window after repair</th>
+<th align="right">Best length</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>a</code></td>
-<td><code>a</code></td>
-<td><code>a</code></td>
+<td align="right">0</td>
+<td>a</td>
+<td>1, 0, 0</td>
+<td>None</td>
+<td>a</td>
+<td align="right">1</td>
 </tr>
 <tr>
-<td><code>b</code></td>
-<td><code>ab</code></td>
-<td><code>ab</code></td>
+<td align="right">1</td>
+<td>b</td>
+<td>1, 1, 0</td>
+<td>None</td>
+<td>ab</td>
+<td align="right">2</td>
 </tr>
 <tr>
-<td><code>c</code></td>
-<td><code>abc</code></td>
-<td><code>abc</code></td>
+<td align="right">2</td>
+<td>c</td>
+<td>1, 1, 1</td>
+<td>None</td>
+<td>abc</td>
+<td align="right">3</td>
 </tr>
 <tr>
-<td><code>a</code></td>
-<td><code>abca</code></td>
-<td><code>bca</code></td>
+<td align="right">3</td>
+<td>a</td>
+<td>2, 1, 1</td>
+<td>a</td>
+<td>bca</td>
+<td align="right">3</td>
 </tr>
 </tbody></table>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -93,16 +108,22 @@
 7
 8
 9
-10</pre><pre><code>FUNCTION longest_unique(s)
-    left ← 0; best ← 0
-    counts ← empty map with default zero
+10
+11
+12
+13</pre><pre><code>FUNCTION longest_unique(s)
+    left ← 0
+    best ← 0
+    counts ← array of 26 zeros
     FOR right FROM 0 TO LENGTH(s)-1
-        counts[s[right]] ← counts[s[right]]+1
-        WHILE counts[s[right]] &gt; 1
-            counts[s[left]] ← counts[s[left]]-1
+        i ← alphabet index of s[right]
+        counts[i] ← counts[i]+1
+        WHILE counts[i] &gt; 1
+            j ← alphabet index of s[left]
+            counts[j] ← counts[j]-1
             left ← left+1
         best ← MAX(best,right-left+1)
-    RETURN best</code></pre></div></details><p>Before adding a character the window contains no duplicate. Only the new character can make it invalid. Removing from the left eventually makes it valid again, and the remaining window is the longest valid window ending at <code>right</code>. Every character enters once and leaves at most once. The nested loop therefore does at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> removals in total, giving expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time with a hash map, or worst-case <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for a fixed byte alphabet and an array of counts.</p>
+    RETURN best</code></pre></div></details><p>Each character enters the window once and leaves at most once. The total number of additions and removals is therefore at most twice the string length. This gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> extra space for a fixed alphabet. The same idea works for larger alphabets with the map introduced in <a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps">Hash tables</a>.</p>
 <h2 id="c-when-shrinking-a-window-works" class="section-heading"><span class="letter">C</span><span>When shrinking a window works</span></h2><p>Shrinking works when removing entries changes the condition predictably.</p>
 <p>Consider finding the shortest nonempty consecutive range with sum at least target, when every entry is positive and target is positive. Extend right until the sum is large enough. Then repeatedly remove the leftmost entry while the sum is still large enough, recording the lengths before each removal.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/0f7e5ce558a3a2ffb3e6accc.svg" width="412" alt="Array: 2, 3, 1, 2, 4, 3. Highlighted indices: 4, 5" loading="lazy"><figcaption>For target 7, the shortest qualifying window is [4,3].</figcaption></figure><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -122,53 +143,50 @@ FOR right FROM 0 TO n-1
 RETURN best or zero if no window qualifies</code></pre></div></details><p>Removing a positive value can only decrease the sum. Once the sum is too small, removing more values cannot fix it. This is why we can move right again. Each index only moves forward, so time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
 <p>Negative numbers break that reasoning. For target 4 and array <code>[-2,5]</code>, the total is 3, but the one-entry range <code>[5]</code> qualifies. A routine that only shrinks when its total reaches the target would miss it. Do not apply a sliding window just because a problem mentions consecutive entries. Check whether the condition behaves predictably when the window grows or shrinks.</p>
 <h2 id="d-prefix-sums-and-unknown-endpoints" class="section-heading"><span class="letter">D</span><span>Prefix sums and unknown endpoints</span></h2><p>Prefix sums let us find ranges with unknown endpoints.</p>
-<p>A bank statement may contain both deposits and withdrawals. To find all periods in which the balance increased by exactly <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, do not require every individual transaction to be positive. The balance at the start must be <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> less than the balance at the end. Think of drawing the cumulative balance as a time-series plot: at each new point we are looking for earlier points on the horizontal line at height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">P[r]-k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>. A hash table counts how often that height has appeared. This is how an algebraic rearrangement becomes an algorithm.</p>
-<p>The earlier prefix sum formula is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">P[r]-P[l]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span></span></span></span>. Suppose we want to count every nonempty subarray whose sum is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, including arrays containing negative values. We do not know <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> in advance.</p>
-<p>Rearrange the formula:</p>
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">P[r]-P[l]=k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo><mo>=</mo><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>k</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">P[l]=P[r]-k.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord">.</span></span></span></span></span><p>At each new right endpoint, ask how many earlier prefix sums equal the current prefix sum minus <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>. A map from prefix sum to occurrence count answers that question. Start with one occurrence of zero to represent the empty prefix before index zero.</p>
-<p>For <code>[1,-1,1]</code> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>:</p>
-<table>
-<thead>
-<tr>
-<th>Right endpoint <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></th>
-<th align="right"><code>P[r]</code></th>
-<th align="right">Needed earlier prefix</th>
-<th align="right">New matches</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td align="right">1</td>
-<td align="right">0</td>
-<td align="right">1</td>
-</tr>
-<tr>
-<td>2</td>
-<td align="right">0</td>
-<td align="right">-1</td>
-<td align="right">0</td>
-</tr>
-<tr>
-<td>3</td>
-<td align="right">1</td>
-<td align="right">0</td>
-<td align="right">2</td>
-</tr>
-</tbody></table>
-<p>There are three matching ranges. Insert the current prefix into the map only after counting earlier matches; otherwise <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> would also count the empty range at the current endpoint.</p>
+<p>Suppose we want to count every nonempty subarray whose sum is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, including negative values. If a range begins at index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> and ends just before index <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span>, the prefix sum formula is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">P[r]-P[l]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span></span></span></span>. Build the prefix array once and then examine every pair of endpoints.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
 5
 6
-7</pre><pre><code>freq ← map containing (0,1)
-prefix ← 0; answer ← 0
-FOR EACH x IN a
-    prefix ← prefix+x
-    answer ← answer+freq.get(prefix-k,0)
-    freq[prefix] ← freq.get(prefix,0)+1
-RETURN answer</code></pre></div></details><p>Time and extra storage are expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, respectively. The <a href="/DSA-Guide/Hash-Tables/">Hash Tables chapter</a> explains the map used here. It is fine to read this example again after learning hash tables.</p>
+7</pre><pre><code>P ← prefix sums of a, starting with zero
+answer ← 0
+FOR r FROM 1 TO LENGTH(a)
+    FOR l FROM 0 TO r-1
+        IF P[r]-P[l] = k
+            answer ← answer+1
+RETURN answer</code></pre></div></details><p>For [1,-1,1] and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, the prefix sums are [0,1,0,1].</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/b3344db3363655f370dede79.svg" width="307" alt="Matching earlier prefixes of zero to right endpoints with prefix one gives three subarrays." loading="lazy"><figcaption>Matching earlier prefixes of zero to right endpoints with prefix one gives three subarrays.</figcaption></figure><table>
+<thead>
+<tr>
+<th align="right">Right endpoint</th>
+<th>Earlier prefixes examined</th>
+<th>Matching left endpoints</th>
+<th align="right">Running answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>0, 1</td>
+<td>None</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>0, 1, 0</td>
+<td>0, 2</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>Each comparison takes constant time, but there are quadratically many pairs. We can rearrange <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">P[r]-P[l]=k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> into <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>l</mi><mo stretchy="false">]</mo><mo>=</mo><mi>P</mi><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">P[l]=P[r]-k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>. Instead of checking every earlier prefix, it would be useful to know how many times the required value has appeared.</p>
+<p>The <a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps">Hash tables lesson on array patterns</a> derives that faster method after introducing maps. The implementation here uses the quadratic prefix-pair method so it only depends on arrays.</p>
 <h2 id="e-difference-arrays" class="section-heading"><span class="letter">E</span><span>Difference arrays</span></h2><p>A difference array records changes rather than individual values.</p>
 <p>The relation between a sequence and its first differences is a discrete counterpart of differentiation and integration. If a payment rate increases at a date and returns to normal at a later date, we only need two change records. Adding the changes successively reconstructs the rate at every date. A difference array stores those changes rather than repeatedly updating every date inside each interval.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a2cb7d910802083811473eaf.svg" width="409" alt="A temporary increase represented by two change markers and its accumulated level" loading="lazy"><figcaption>A temporary increase represented by two change markers and its accumulated level</figcaption></figure><p>Suppose we want to increase every value between indices <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>, and we have many such updates before reading the final array. Changing every affected entry could be expensive.</p>
@@ -201,7 +219,7 @@ FOR i FROM 0 TO n-1
 FUNCTION rectangle(r1,c1,r2,c2)
     RETURN P[r2][c2]-P[r1][c2]-P[r2][c1]+P[r1][c1]</code></pre></div></details><p>Adding the totals above and to the left counts the upper-left overlap twice, so subtract it once. For a query, begin with the large prefix ending at (r2,c2), remove the rows above and columns to the left, then add back the corner removed twice. Both endpoints use the same half-open convention as one-dimensional prefix sums.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/ee5641b74ca760a9854bcf4d.svg" width="249" alt="A rectangle query is the large prefix minus its top and left strips plus their overlap" loading="lazy"><figcaption>A rectangle query is the large prefix minus its top and left strips plus their overlap</figcaption></figure><p>Building <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> needs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(RC)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mclose">)</span></span></span></span> time and storage; each rectangle sum needs constant time. This is the integral-image idea mentioned in the first patterns lesson. <a href="https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html">OpenCV&#39;s integral image documentation</a> describes this operation.</p>
-<aside class="context-box" aria-label="Fast rectangle queries"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/gimp-editor.png"><img src="/DSA-Guide/assets/photos/gimp-editor.png" alt="GIMP image editing window displaying a photograph, tools and layers" width="1233" height="663" loading="lazy" decoding="async"></a><figcaption>An image displayed in GIMP.<small class="photo-credit">Screenshot: HeWhoE; updated screenshot by Dingo1234555 · <a href="https://commons.wikimedia.org/wiki/File:GIMP_screenshot.png">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Fast rectangle queries</p><p>A photo editor can represent an image as a grid of pixel values. If it repeatedly needs the sum of pixel brightness in different rectangles, adding every pixel each time would repeat much of the same work.</p><p>An integral image stores two-dimensional prefix sums. Four values from the extra grid are enough to obtain the sum of any axis-aligned rectangle, regardless of its size. OpenCV exposes this operation as integral.</p><p class="context-reference"><a href="https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html">OpenCV: integral images</a></p></aside><h2 id="g-implementations" class="section-heading"><span class="letter">G</span><span>Implementations</span></h2><p>The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The C++ string example counts bytes; Python counts Unicode code points.</p>
+<aside class="context-box" aria-label="Fast rectangle queries"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/gimp-editor.png"><img src="/DSA-Guide/assets/photos/gimp-editor.png" alt="GIMP image editing window displaying a photograph, tools and layers" width="1233" height="663" loading="lazy" decoding="async"></a><figcaption>An image displayed in GIMP.<small class="photo-credit">Screenshot: HeWhoE; updated screenshot by Dingo1234555 · <a href="https://commons.wikimedia.org/wiki/File:GIMP_screenshot.png">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Fast rectangle queries</p><p>A photo editor can represent an image as a grid of pixel values. If it repeatedly needs the sum of pixel brightness in different rectangles, adding every pixel each time would repeat much of the same work.</p><p>An integral image stores two-dimensional prefix sums. Four values from the extra grid are enough to obtain the sum of any axis-aligned rectangle, regardless of its size. OpenCV exposes this operation as integral.</p><p class="context-reference"><a href="https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html">OpenCV: integral images</a></p></aside><h2 id="g-implementations" class="section-heading"><span class="letter">G</span><span>Implementations</span></h2><p>The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The string example assumes lowercase English letters. The prefix-pair example takes quadratic time; the map-based improvement appears in Hash tables.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -287,7 +305,26 @@ FUNCTION rectangle(r1,c1,r2,c2)
 83
 84
 85
-86</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
@@ -303,12 +340,20 @@ FUNCTION rectangle(r1,c1,r2,c2)
     <span class="hljs-keyword">return</span> write;
 }
 <span class="hljs-comment">// Shrink the window until all characters are unique.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longest_unique</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
-    array&lt;<span class="hljs-type">int</span>,256&gt; count{};<span class="hljs-type">int</span> l=<span class="hljs-number">0</span>,best=<span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> r=<span class="hljs-number">0</span>;r&lt;<span class="hljs-built_in">int</span>(s.<span class="hljs-built_in">size</span>());++r){
-        <span class="hljs-type">unsigned</span> <span class="hljs-type">char</span> c=s[r];++count[c];
-        <span class="hljs-keyword">while</span>(count[c]&gt;<span class="hljs-number">1</span>)--count[(<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>)s[l++]];
-        best=<span class="hljs-built_in">max</span>(best,r-l<span class="hljs-number">+1</span>);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longest_unique</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">count</span><span class="hljs-params">(<span class="hljs-number">26</span>, <span class="hljs-number">0</span>)</span></span>;
+    <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> best = <span class="hljs-number">0</span>;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">0</span>; right &lt; s.<span class="hljs-built_in">size</span>(); right++) {
+        <span class="hljs-type">int</span> letter = s[right] - <span class="hljs-string">&#x27;a&#x27;</span>;
+        count[letter]++;
+        <span class="hljs-keyword">while</span> (count[letter] &gt; <span class="hljs-number">1</span>) {
+            <span class="hljs-type">int</span> removed = s[left] - <span class="hljs-string">&#x27;a&#x27;</span>;
+            count[removed]--;
+            left++;
+        }
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>);
     }
     <span class="hljs-keyword">return</span> best;
 }
@@ -329,11 +374,22 @@ FUNCTION rectangle(r1,c1,r2,c2)
     <span class="hljs-keyword">if</span> (best == n + <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     <span class="hljs-keyword">return</span> best;
 }
-<span class="hljs-comment">// Count earlier prefixes differing by the target sum.</span>
-<span class="hljs-function">ll <span class="hljs-title">count_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,ll k)</span></span>{
-    unordered_map&lt;ll,ll&gt; f{{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>}};ll p=<span class="hljs-number">0</span>,ans=<span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:a){p+=x;ans+=f[p-k];++f[p];}
-    <span class="hljs-keyword">return</span> ans;
+<span class="hljs-comment">// Compare prefix sums for every pair of endpoints.</span>
+<span class="hljs-function">ll <span class="hljs-title">count_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, ll k)</span> </span>{
+    <span class="hljs-type">int</span> n = a.<span class="hljs-built_in">size</span>();
+    <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">prefix</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+        prefix[i + <span class="hljs-number">1</span>] = prefix[i] + a[i];
+    }
+    ll answer = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">1</span>; right &lt;= n; right++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> left = <span class="hljs-number">0</span>; left &lt; right; left++) {
+            <span class="hljs-keyword">if</span> (prefix[right] - prefix[left] == k) {
+                answer++;
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> answer;
 }
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">RangeUpdate</span> {
     <span class="hljs-type">int</span> left;
@@ -460,7 +516,8 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 86
 87
 88
-89</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
+89
+90</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">unique_prefix</span>(<span class="hljs-params">a</span>):
     w=<span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
@@ -471,16 +528,15 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 
 <span class="hljs-comment"># Shrink the window until all characters are unique.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_unique</span>(<span class="hljs-params">s</span>):
-    count = {}
+    count = [<span class="hljs-number">0</span>] * <span class="hljs-number">26</span>
     left = <span class="hljs-number">0</span>
     best = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(s)):
-        char = s[right]
-        <span class="hljs-keyword">if</span> char <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> count:
-            count[char] = <span class="hljs-number">0</span>
-        count[char] += <span class="hljs-number">1</span>
-        <span class="hljs-keyword">while</span> count[char] &gt; <span class="hljs-number">1</span>:
-            count[s[left]] -= <span class="hljs-number">1</span>
+        letter = <span class="hljs-built_in">ord</span>(s[right]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&#x27;a&#x27;</span>)
+        count[letter] += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> count[letter] &gt; <span class="hljs-number">1</span>:
+            removed = <span class="hljs-built_in">ord</span>(s[left]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&#x27;a&#x27;</span>)
+            count[removed] -= <span class="hljs-number">1</span>
             left += <span class="hljs-number">1</span>
         best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
     <span class="hljs-keyword">return</span> best
@@ -500,15 +556,17 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
     <span class="hljs-keyword">return</span> best
 
-<span class="hljs-comment"># Count earlier prefixes differing by the target sum.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum</span>(<span class="hljs-params">a,k</span>):
-    f={<span class="hljs-number">0</span>:<span class="hljs-number">1</span>}
-    p=ans=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-        p+=x
-        ans+=f.get(p-k,<span class="hljs-number">0</span>)
-        f[p]=f.get(p,<span class="hljs-number">0</span>)+<span class="hljs-number">1</span>
-    <span class="hljs-keyword">return</span> ans
+<span class="hljs-comment"># Compare prefix sums for every pair of endpoints.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum</span>(<span class="hljs-params">a, k</span>):
+    prefix = [<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
+        prefix.append(prefix[-<span class="hljs-number">1</span>] + value)
+    answer = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(prefix)):
+        <span class="hljs-keyword">for</span> left <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(right):
+            <span class="hljs-keyword">if</span> prefix[right] - prefix[left] == k:
+                answer += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> answer
 
 <span class="hljs-comment"># Mark range boundaries, then accumulate their effects.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">updates</span>(<span class="hljs-params">a,changes</span>):
