@@ -67,8 +67,49 @@ function diagramMarkup(diagram, diagrams) {
   );
 }
 
+function arrayVisualiserMarkup() {
+  const actions = [
+    ['append', 'Append'],
+    ['insert', 'Insert at index'],
+    ['erase', 'Delete at index'],
+    ['pop', 'Pop last'],
+    ['read', 'Read index'],
+    ['update', 'Update index'],
+    ['find', 'Search value'],
+    ['size', 'Size'],
+    ['empty', 'Empty?'],
+    ['capacity', 'Capacity'],
+    ['reset', 'Reset'],
+  ];
+  const buttons = actions
+    .map(
+      ([action, label]) =>
+        '<button type="button" data-viz-action="' + action + '">' + label + '</button>',
+    )
+    .join('');
+  return (
+    '<section class="dsa-visualiser viz-dynamic-array" data-dsa-visualiser="dynamic-array" aria-label="Dynamic array visualiser">' +
+    '<div class="viz-title">Dynamic array visualiser</div>' +
+    '<p data-viz-fallback>Enable JavaScript to try the interactive operations. The static diagrams above explain indexing, shifts and capacity.</p>' +
+    '<div data-viz-controls hidden>' +
+    '<p>Enter a value or a zero-based index, then choose an operation. Read and update require an existing index; insert also accepts the current length. Amber marks visited or shifted entries; a burgundy outline marks the selected entry.</p>' +
+    '<div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label>' +
+    '<label>Index <input data-viz-index type="number" min="0" step="1" inputmode="numeric" value="0"></label>' +
+    buttons +
+    '</div>' +
+    '<div class="viz-view"><ol class="viz-items" data-viz-items aria-label="Array slots by index"></ol></div>' +
+    '<div class="viz-size" data-viz-size>Size: 0 · Model capacity: 0 · Empty: true</div>' +
+    '<p class="viz-status" data-viz-status role="status">The array is empty.</p>' +
+    '<div class="viz-array-api"><div><strong>C++17 vector</strong><code data-viz-cpp>std::vector&lt;int&gt; a;</code></div>' +
+    '<div><strong>Python list</strong><code data-viz-python>a = []</code></div></div>' +
+    '<div class="viz-history-title">Operation history</div><ol class="viz-history" data-viz-history aria-label="Operation history"><li>No operations yet.</li></ol>' +
+    '<p class="viz-hint">The teaching model doubles capacity from 1 to 2, 4, 8 and 16; it never shrinks automatically. This is not the allocation policy of C++ vectors or Python lists. Python has no public list-capacity API. The display accepts at most 12 stored integers (C++ int range); spare slots are not valid elements. Reset starts a new empty array and clears history.</p></div></section>'
+  );
+}
+
 function visualiserMarkup(value) {
   const kind = value.trim();
+  if (kind === 'dynamic-array') return arrayVisualiserMarkup();
   const linkedActions = [
     ['insert', 'Insert at index'],
     ['erase', 'Delete at index'],
