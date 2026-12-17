@@ -117,13 +117,15 @@ The single lesson at /DSA-Guide/Stacks-and-Queues/ introduces the ADT/implementa
 
 ## Interactive visualisers
 
+The dynamic array playground in Array operations (Length and capacity) shows occupied and spare slots, zero-based access, mutations, first-match searches, shifted or inspected entries, operation history and equivalent C++ vector/Python list calls. It starts empty and uses a labelled doubling capacity model, independent of actual library allocation policies; it does not shrink automatically. Python has no public list capacity API. Values are limited to the C++ signed 32-bit integer range and the demonstration stores at most 12 entries. Static TikZ remains unchanged. The Node interaction test and desktop/mobile browser test cover mutations, capacity and invalid indices.
+
 The narrow exception to TikZ-only static diagrams is a live teaching component explicitly requested for demonstrating operations. Insert a fenced block such as:
 
 ~~~visualiser
 stack
 ~~~
 
-Use `stack`, `queue`, `deque`, `singly-linked` or `doubly-linked` as the entire block body. The generator creates a trusted, fixed interface and includes the local `visualisers.js` script only on pages with visualisers. Other values fail the build. No arbitrary HTML or scripts are accepted in lesson Markdown. Each widget starts empty, accepts safe integers, updates instantly, highlights additions and peeks, reports empty or invalid operations, and records operation results and snapshots in a scrollable history. Size and Empty? are explicit operations. Reset clears previous history and state. The display limit is 12 values per widget, not a limit of the real data structure. All three use independent state and native controls, with a static fallback when JavaScript is unavailable. The original TikZ diagrams remain mandatory.
+Use `dynamic-array`, `stack`, `queue`, `deque`, `singly-linked` or `doubly-linked` as the entire block body. The generator creates a trusted, fixed interface and includes the local `visualisers.js` script only on pages with visualisers. Other values fail the build. No arbitrary HTML or scripts are accepted in lesson Markdown. Each widget starts empty, accepts safe integers, updates instantly, highlights additions and peeks, reports empty or invalid operations, and records operation results and snapshots in a scrollable history. Size and Empty? are explicit operations. Reset clears previous history and state. The display limit is 12 values per widget, not a limit of the real data structure. All three use independent state and native controls, with a static fallback when JavaScript is unavailable. The original TikZ diagrams remain mandatory.
 
 ## Node-based data structures
 

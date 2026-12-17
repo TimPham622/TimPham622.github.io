@@ -78,6 +78,45 @@ test('DSA code controls and stack operations', async ({ page }) => {
   await expect(stack.locator('[data-viz-size]')).toContainText('Size: 1');
 });
 
+test('DSA dynamic array operations, shifts and capacity on desktop and mobile', async ({
+  page,
+}) => {
+  await page.goto('/DSA-Guide/Arrays/Operations/');
+  const array = page.getByRole('region', { name: 'Dynamic array visualiser' });
+  await expect(array).toBeVisible();
+  const value = array.getByLabel('Value');
+  const index = array.getByLabel('Index');
+  const click = (name) => array.getByRole('button', { name, exact: true }).click();
+  for (const x of ['4', '7', '2']) {
+    await value.fill(x);
+    await click('Append');
+  }
+  await expect(array.locator('[data-viz-size]')).toContainText('Model capacity: 4');
+  await expect(array.locator('.viz-spare')).toHaveCount(1);
+  await index.fill('1');
+  await value.fill('9');
+  await click('Insert at index');
+  await expect(array.locator('.viz-cell:not(.viz-spare) .viz-number')).toHaveText([
+    '4',
+    '9',
+    '7',
+    '2',
+  ]);
+  await expect(array.locator('.is-highlighted')).toHaveCount(2);
+  await expect(array.locator('[data-viz-python]')).toHaveText('a.insert(1, 9)');
+  await click('Delete at index');
+  await expect(array.getByRole('status')).toContainText('shifted 2 entries left');
+  await expect(array.locator('.viz-cell:not(.viz-spare) .viz-number')).toHaveText(['4', '7', '2']);
+  await index.fill('3');
+  await click('Read index');
+  await expect(array.getByRole('status')).toContainText('Invalid index');
+  const bounds = await array.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
+  await click('Reset');
+  await expect(array.locator('[data-viz-size]')).toContainText('Size: 0 · Model capacity: 0');
+});
+
 test('DSA systems chapter navigation and lesson code disclosure', async ({ page }) => {
   const chapter = '/DSA-Guide/Systems-in-Practice/';
   const lessons = [

@@ -222,6 +222,19 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.doesNotMatch(arrayPages[i], /leetcode\.com/);
       assert.match(arrayPages[i], /class="tikz-figure"/);
     }
+    assert.match(arrayPages[1], /data-dsa-visualiser="dynamic-array"/);
+    assert.ok(
+      arrayPages[1].indexOf('id="e-length-and-capacity"') <
+        arrayPages[1].indexOf('data-dsa-visualiser="dynamic-array"'),
+    );
+    assert.ok(
+      arrayPages[1].indexOf('data-dsa-visualiser="dynamic-array"') <
+        arrayPages[1].indexOf('id="f-operation-costs"'),
+    );
+    assert.match(arrayPages[1], /assets\/visualisers\.js/);
+    for (const [index, article] of arrayPages.entries()) {
+      if (index !== 1) assert.doesNotMatch(article, /data-dsa-visualiser=|assets\/visualisers\.js/);
+    }
     assert.match(arrayPages[3], /class="context-thumb"/);
     for (const article of arrayPages.slice(1)) {
       assert.match(article, /data-code-default="open" open><summary class="code-label">Pseudocode/);
