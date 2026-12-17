@@ -238,15 +238,20 @@
       if (!capacity) items.append(element('li', 'No allocated slots', 'viz-empty'));
       for (let i = 0; i < capacity; i++) {
         const spare = i >= values.length;
-        const cell = element('li', '', 'viz-cell' +
-          (spare ? ' viz-spare' : '') +
-          (highlighted.includes(i) ? ' is-highlighted' : '') +
-          (selected === i ? ' viz-selected' : ''));
+        const cell = element(
+          'li',
+          '',
+          'viz-cell' +
+            (spare ? ' viz-spare' : '') +
+            (highlighted.includes(i) ? ' is-highlighted' : '') +
+            (selected === i ? ' viz-selected' : ''),
+        );
         cell.append(element('span', spare ? '—' : String(values[i]), 'viz-number'));
         cell.append(element('span', 'Index ' + i + (spare ? ' · spare' : ''), 'viz-node-id'));
         items.append(cell);
       }
-      field('size').textContent = 'Size: ' + values.length + ' · Model capacity: ' + capacity + ' · Empty: ' + !values.length;
+      field('size').textContent =
+        'Size: ' + values.length + ' · Model capacity: ' + capacity + ' · Empty: ' + !values.length;
     }
 
     function record(label, result, cpp = '—', python = '—') {
@@ -254,7 +259,12 @@
       field('cpp').textContent = cpp;
       field('python').textContent = python;
       if (!steps++) history.replaceChildren();
-      history.append(element('li', label + ' — ' + result + ' | [' + values.join(', ') + '] · capacity ' + capacity));
+      history.append(
+        element(
+          'li',
+          label + ' — ' + result + ' | [' + values.join(', ') + '] · capacity ' + capacity,
+        ),
+      );
       history.scrollTop = history.scrollHeight;
       render();
     }
@@ -289,16 +299,25 @@
         return;
       }
       if (action === 'capacity') {
-        record(label, 'Model capacity: ' + capacity + '. Real library allocation may differ.', 'a.capacity()', 'No public list capacity API');
+        record(
+          label,
+          'Model capacity: ' + capacity + '. Real library allocation may differ.',
+          'a.capacity()',
+          'No public list capacity API',
+        );
         return;
       }
-      if (['insert', 'erase', 'read', 'update'].includes(action) &&
-          (i === null || i < 0 || (action === 'insert' ? i > n : i >= n))) {
+      if (
+        ['insert', 'erase', 'read', 'update'].includes(action) &&
+        (i === null || i < 0 || (action === 'insert' ? i > n : i >= n))
+      ) {
         record(label, 'Invalid index for this operation. No change.');
         return;
       }
-      if (['append', 'insert', 'update', 'find'].includes(action) &&
-          (x === null || x < -2147483648 || x > 2147483647)) {
+      if (
+        ['append', 'insert', 'update', 'find'].includes(action) &&
+        (x === null || x < -2147483648 || x > 2147483647)
+      ) {
         record(label, 'Enter an integer from -2147483648 to 2147483647. No change.');
         return;
       }
@@ -312,14 +331,33 @@
         if (n === capacity) {
           const previous = capacity;
           capacity = Math.max(1, capacity * 2);
-          growth = ' Model reallocation: capacity ' + previous + ' → ' + capacity + '; copy ' + n + ' existing entries.';
+          growth =
+            ' Model reallocation: capacity ' +
+            previous +
+            ' → ' +
+            capacity +
+            '; copy ' +
+            n +
+            ' existing entries.';
         }
         values.splice(at, 0, x);
         for (let j = at + 1; j < values.length; j++) highlighted.push(j);
         selected = at;
-        record(label, 'Inserted ' + x + ' at index ' + at + '; shifted ' + (n - at) + ' existing entries right.' + growth,
-          action === 'append' ? 'a.push_back(' + x + ');' : 'a.insert(a.begin() + ' + at + ', ' + x + ');',
-          action === 'append' ? 'a.append(' + x + ')' : 'a.insert(' + at + ', ' + x + ')');
+        record(
+          label,
+          'Inserted ' +
+            x +
+            ' at index ' +
+            at +
+            '; shifted ' +
+            (n - at) +
+            ' existing entries right.' +
+            growth,
+          action === 'append'
+            ? 'a.push_back(' + x + ');'
+            : 'a.insert(a.begin() + ' + at + ', ' + x + ');',
+          action === 'append' ? 'a.append(' + x + ')' : 'a.insert(' + at + ', ' + x + ')',
+        );
         return;
       }
       if (action === 'erase' || action === 'pop') {
@@ -330,22 +368,40 @@
         const at = action === 'pop' ? n - 1 : i;
         const [removed] = values.splice(at, 1);
         for (let j = at; j < values.length; j++) highlighted.push(j);
-        record(label, 'Removed ' + removed + ' from index ' + at + '; shifted ' + (n - at - 1) + ' entries left. Model capacity unchanged.',
+        record(
+          label,
+          'Removed ' +
+            removed +
+            ' from index ' +
+            at +
+            '; shifted ' +
+            (n - at - 1) +
+            ' entries left. Model capacity unchanged.',
           action === 'pop' ? 'a.pop_back();' : 'a.erase(a.begin() + ' + at + ');',
-          action === 'pop' ? 'a.pop()' : 'a.pop(' + at + ')');
+          action === 'pop' ? 'a.pop()' : 'a.pop(' + at + ')',
+        );
         return;
       }
       if (action === 'read') {
         selected = i;
-        record(label, 'Read ' + values[i] + ' at index ' + i + '; no entries shifted.', 'a.at(' + i + ')', 'a[' + i + ']');
+        record(
+          label,
+          'Read ' + values[i] + ' at index ' + i + '; no entries shifted.',
+          'a.at(' + i + ')',
+          'a[' + i + ']',
+        );
         return;
       }
       if (action === 'update') {
         const previous = values[i];
         values[i] = x;
         selected = i;
-        record(label, 'Replaced ' + previous + ' with ' + x + ' at index ' + i + '; no entries shifted.',
-          'a.at(' + i + ') = ' + x + ';', 'a[' + i + '] = ' + x);
+        record(
+          label,
+          'Replaced ' + previous + ' with ' + x + ' at index ' + i + '; no entries shifted.',
+          'a.at(' + i + ') = ' + x + ';',
+          'a[' + i + '] = ' + x,
+        );
         return;
       }
       if (action === 'find') {
@@ -356,9 +412,15 @@
             break;
           }
         }
-        record(label, (selected < 0 ? 'Not found' : 'First match at index ' + selected) +
-          '; inspected ' + highlighted.length + ' entries.',
-          'std::find(a.begin(), a.end(), ' + x + ')', x + ' in a  # a.index(' + x + ') if present');
+        record(
+          label,
+          (selected < 0 ? 'Not found' : 'First match at index ' + selected) +
+            '; inspected ' +
+            highlighted.length +
+            ' entries.',
+          'std::find(a.begin(), a.end(), ' + x + ')',
+          x + ' in a  # a.index(' + x + ') if present',
+        );
       }
     }
 

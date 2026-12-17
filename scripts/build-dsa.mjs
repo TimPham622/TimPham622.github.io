@@ -80,9 +80,12 @@ function arrayVisualiserMarkup() {
     ['capacity', 'Capacity'],
     ['reset', 'Reset'],
   ];
-  const buttons = actions.map(([action, label]) =>
-    '<button type="button" data-viz-action="' + action + '">' + label + '</button>',
-  ).join('');
+  const buttons = actions
+    .map(
+      ([action, label]) =>
+        '<button type="button" data-viz-action="' + action + '">' + label + '</button>',
+    )
+    .join('');
   return (
     '<section class="dsa-visualiser viz-dynamic-array" data-dsa-visualiser="dynamic-array" aria-label="Dynamic array visualiser">' +
     '<div class="viz-title">Dynamic array visualiser</div>' +
@@ -91,7 +94,8 @@ function arrayVisualiserMarkup() {
     '<p>Enter a value or a zero-based index, then choose an operation. Read and update require an existing index; insert also accepts the current length. Amber marks visited or shifted entries; a burgundy outline marks the selected entry.</p>' +
     '<div class="viz-toolbar"><label>Value <input data-viz-value type="number" step="1" inputmode="numeric" placeholder="e.g. 7"></label>' +
     '<label>Index <input data-viz-index type="number" min="0" step="1" inputmode="numeric" value="0"></label>' +
-    buttons + '</div>' +
+    buttons +
+    '</div>' +
     '<div class="viz-view"><ol class="viz-items" data-viz-items aria-label="Array slots by index"></ol></div>' +
     '<div class="viz-size" data-viz-size>Size: 0 · Model capacity: 0 · Empty: true</div>' +
     '<p class="viz-status" data-viz-status role="status">The array is empty.</p>' +

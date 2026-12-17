@@ -78,7 +78,9 @@ test('DSA code controls and stack operations', async ({ page }) => {
   await expect(stack.locator('[data-viz-size]')).toContainText('Size: 1');
 });
 
-test('DSA dynamic array operations, shifts and capacity on desktop and mobile', async ({ page }) => {
+test('DSA dynamic array operations, shifts and capacity on desktop and mobile', async ({
+  page,
+}) => {
   await page.goto('/DSA-Guide/Arrays/Operations/');
   const array = page.getByRole('region', { name: 'Dynamic array visualiser' });
   await expect(array).toBeVisible();
@@ -94,7 +96,12 @@ test('DSA dynamic array operations, shifts and capacity on desktop and mobile', 
   await index.fill('1');
   await value.fill('9');
   await click('Insert at index');
-  await expect(array.locator('.viz-cell:not(.viz-spare) .viz-number')).toHaveText(['4', '9', '7', '2']);
+  await expect(array.locator('.viz-cell:not(.viz-spare) .viz-number')).toHaveText([
+    '4',
+    '9',
+    '7',
+    '2',
+  ]);
   await expect(array.locator('.is-highlighted')).toHaveCount(2);
   await expect(array.locator('[data-viz-python]')).toHaveText('a.insert(1, 9)');
   await click('Delete at index');
