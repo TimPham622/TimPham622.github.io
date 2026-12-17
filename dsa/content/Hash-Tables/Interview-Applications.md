@@ -68,6 +68,7 @@ Before each iteration, seen contains precisely the distinct values in the previo
 #include <unordered_set>
 #include <vector>
 
+// Remember values already encountered to detect repeats.
 class Solution {
 public:
     bool containsDuplicate(std::vector<int>& nums) {
@@ -86,6 +87,7 @@ public:
 ~~~python
 from typing import List
 
+# Remember values already encountered to detect repeats.
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
         seen = set()
@@ -149,6 +151,7 @@ FUNCTION is_anagram(s, t)
 #include <string>
 #include <unordered_map>
 
+// Count characters, then consume the matching occurrences.
 class Solution {
 public:
     bool isAnagram(std::string s, std::string t) {
@@ -168,6 +171,7 @@ public:
 **Python**
 
 ~~~python
+# Count characters, then consume the matching occurrences.
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
         if len(s) != len(t):
@@ -248,6 +252,7 @@ Before each iteration the map records indices of values from the earlier portion
 #include <unordered_map>
 #include <vector>
 
+// Look up the complement before storing the current index.
 class Solution {
 public:
     std::vector<int> twoSum(std::vector<int>& nums, int target) {
@@ -268,6 +273,7 @@ public:
 ~~~python
 from typing import List
 
+# Look up the complement before storing the current index.
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
         seen = {}

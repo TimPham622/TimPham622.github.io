@@ -148,9 +148,11 @@ These programs implement the three DFS orders recursively and iteratively and im
 #include <stack>
 #include <queue>
 #include <utility>
+// Choose the visit order to suit the traversal.
 struct Node { int value; Node* left=nullptr; Node* right=nullptr; };
 enum Order { PRE, IN, POST };
 
+// Place the node visit before, between or after child visits.
 void dfs(Node* p, Order order, std::vector<int>& out) {
     if (!p) return;
     if (order==PRE) out.push_back(p->value);
@@ -160,6 +162,7 @@ void dfs(Node* p, Order order, std::vector<int>& out) {
     if (order==POST) out.push_back(p->value);
 }
 
+// Use an explicit stack to track pending traversal work.
 std::vector<int> iterative(Node* root, Order order) {
     std::vector<int> out;
     std::stack<std::pair<Node*,bool>> s;
@@ -179,6 +182,7 @@ std::vector<int> iterative(Node* root, Order order) {
     return out;
 }
 
+// Use a queue to visit one level at a time.
 std::vector<int> bfs(Node* root) {
     std::vector<int> out;
     std::queue<Node*> q;
@@ -209,10 +213,12 @@ int main(){
 
 ~~~python
 from collections import deque
+# Choose the visit order to suit the traversal.
 class Node:
     def __init__(self, value, left=None, right=None):
         self.value, self.left, self.right = value, left, right
 
+# Place the node visit before, between or after child visits.
 def dfs(root, order):
     out = []
     def walk(p):
@@ -229,6 +235,7 @@ def dfs(root, order):
     walk(root)
     return out
 
+# Use an explicit stack to track pending traversal work.
 def iterative(root, order):
     out, s = [], [(root, False)]
     while s:
@@ -245,6 +252,7 @@ def iterative(root, order):
             s.extend([(p,True),(p.right,False),(p.left,False)])
     return out
 
+# Use a queue to visit one level at a time.
 def bfs(root):
     out, q = [], deque()
     if root is not None:

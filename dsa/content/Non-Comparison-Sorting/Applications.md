@@ -33,6 +33,7 @@ Time $O(m+n)$, auxiliary space $O(1)$. The first array has already allocated the
 ~~~cpp
 #include <vector>
 using namespace std;
+// Merge backwards to avoid overwriting unread values.
 class Solution{
 public:
     void merge(vector<int>& a,int m,vector<int>& b,int n){
@@ -45,6 +46,7 @@ public:
 **Python**
 
 ~~~python
+# Merge backwards to avoid overwriting unread values.
 class Solution:
     def merge(self,a,m,b,n):
         i,j,k=m-1,n-1,m+n-1
@@ -88,6 +90,7 @@ Expected $O(n)$ time with random pivots, worst $O(n^2)$, constant auxiliary work
 #include <vector>
 #include <algorithm>
 using namespace std;
+// Partition around a pivot and keep the target region.
 class Solution{
 public:
     int findKthLargest(vector<int>& a,int k){
@@ -109,6 +112,7 @@ public:
 
 ~~~python
 import random
+# Partition around a pivot and keep the target region.
 class Solution:
     def findKthLargest(self,a,k):
         lo,hi,t=0,len(a),len(a)-k
@@ -157,6 +161,7 @@ The unexamined region shrinks every iteration: $O(n)$ time and $O(1)$ auxiliary 
 #include <vector>
 #include <algorithm>
 using namespace std;
+// Maintain regions for zeros, ones and twos.
 class Solution{
 public:
     void sortColors(vector<int>& a){
@@ -172,6 +177,7 @@ public:
 **Python**
 
 ~~~python
+# Maintain regions for zeros, ones and twos.
 class Solution:
     def sortColors(self,a):
         l=i=0;r=len(a)

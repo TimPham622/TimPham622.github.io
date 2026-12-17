@@ -34,7 +34,9 @@ $O(V^2 \alpha (V))$ time as written, $O(V)$ extra space; scanning the matrix dom
 #include <vector>
 #include <utility>
 using namespace std;
+// Join connected cities and count remaining components.
 class Solution{
+    // Compress the path to the component representative.
     int find(vector<int>& p,int x){return p[x]==x?x:p[x]=find(p,p[x]);}
 public:
     int findCircleNum(vector<vector<int>>& a){
@@ -51,9 +53,11 @@ public:
 **Python**
 
 ~~~python
+# Join connected cities and count remaining components.
 class Solution:
     def findCircleNum(self,a):
         n=len(a);p=list(range(n));s=[1]*n;count=n
+        # Compress the path to the component representative.
         def find(x):
             if p[x]!=x:p[x]=find(p[x])
             return p[x]
@@ -93,7 +97,9 @@ $O(n \alpha (n))$ amortised time and $O(n)$ working storage.
 #include <utility>
 #include <vector>
 using namespace std;
+// The first edge within one component closes a cycle.
 class Solution{
+    // Compress the path to the component representative.
     int find(vector<int>& p,int x){return p[x]==x?x:p[x]=find(p,p[x]);}
 public:
     vector<int> findRedundantConnection(vector<vector<int>>& e){
@@ -108,9 +114,11 @@ public:
 **Python**
 
 ~~~python
+# The first edge within one component closes a cycle.
 class Solution:
     def findRedundantConnection(self,e):
         p=list(range(len(e)+1));s=[1]*len(p)
+        # Compress the path to the component representative.
         def find(x):
             if p[x]!=x:p[x]=find(p[x])
             return p[x]
@@ -152,6 +160,7 @@ $O(V^2)$ time and $O(V)$ auxiliary space. For a dense complete graph this avoids
 #include <cstdlib>
 #include <vector>
 using namespace std;
+// Repeatedly connect the cheapest remaining point.
 class Solution{
 public:
     int minCostConnectPoints(vector<vector<int>>& p){
@@ -171,6 +180,7 @@ public:
 **Python**
 
 ~~~python
+# Repeatedly connect the cheapest remaining point.
 class Solution:
     def minCostConnectPoints(self,p):
         n=len(p)

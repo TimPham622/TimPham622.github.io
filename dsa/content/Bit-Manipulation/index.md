@@ -147,15 +147,20 @@ For the C++ examples use 32-bit unsigned integers and bit indices from 0 through
 #include <vector>
 using namespace std;
 using U=uint32_t;
+// Use bit masks to manipulate individual positions.
 bool test(U x,int i){return (x&(U(1)<<i))!=0;}
 U set_bit(U x,int i){return x|(U(1)<<i);}
 U clear_bit(U x,int i){return x&~(U(1)<<i);}
 U toggle(U x,int i){return x^(U(1)<<i);}
+// Clear the lowest set bit on each iteration.
 int count_bits(U x){
     int n=0;while(x){x&=x-1;++n;}return n;
 }
+// A power of two has exactly one set bit.
 bool power_two(U x){return x!=0 && (x&(x-1))==0;}
+// XOR cancels equal pairs.
 U single(const vector<U>& a){U x=0;for(U v:a)x^=v;return x;}
+// Use each mask to encode a subset.
 vector<vector<int>> subsets(int n){
     vector<vector<int>>out;
     for(U m=0;m<(U(1)<<n);++m){
@@ -176,6 +181,7 @@ int main(){
 
 ### Python
 ~~~python
+# Use bit masks to manipulate individual positions.
 MASK=(1<<32)-1
 
 def test(x,i):return (x&(1<<i))!=0
@@ -184,6 +190,7 @@ def clear_bit(x,i):return x&~(1<<i)
 def toggle(x,i):return x^(1<<i)
 def complement(x):return (~x)&MASK
 
+# Clear the lowest set bit on each iteration.
 def count_bits(x):
     n=0
     while x:
@@ -191,13 +198,16 @@ def count_bits(x):
         n+=1
     return n
 
+# A power of two has exactly one set bit.
 def power_two(x):return x>0 and (x&(x-1))==0
 
+# XOR cancels equal pairs.
 def single(a):
     x=0
     for v in a:x^=v
     return x
 
+# Use each mask to encode a subset.
 def subsets(n):
     return [[i for i in range(n) if test(m,i)] for m in range(1<<n)]
 

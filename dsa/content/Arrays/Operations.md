@@ -182,6 +182,7 @@ Python assignment $b = a$ makes both names refer to the same list. A shallow cop
 ~~~cpp
 #include <cassert>
 #include <vector>
+// Compare insertion, removal and independent copying.
 int main() {
     std::vector<int> a{4,7,2};
     a.insert(a.begin()+1,9);
@@ -199,6 +200,7 @@ int main() {
 ### Python
 
 ~~~python
+# Compare insertion, removal and independent copying.
 a = [4,7,2]
 a.insert(1,9)
 assert a == [4,9,7,2]

@@ -246,6 +246,7 @@ The examples implement recursive binary search, split sum and memoised Fibonacci
 #include <cassert>
 #include <vector>
 
+// Discard the half that cannot contain the target.
 int search(const std::vector<int>& a,int x,int lo,int hi){
     if(lo==hi) return -1;
     int mid=lo+(hi-lo)/2;
@@ -254,6 +255,7 @@ int search(const std::vector<int>& a,int x,int lo,int hi){
     return search(a,x,mid+1,hi);
 }
 
+// Split the range and combine the two partial sums.
 long long split_sum(const std::vector<int>& a,int lo,int hi){
     if(lo==hi) return 0;
     if(hi-lo==1) return a[lo];
@@ -261,6 +263,7 @@ long long split_sum(const std::vector<int>& a,int lo,int hi){
     return split_sum(a,lo,mid)+split_sum(a,mid,hi);
 }
 
+// Cache results before returning to earlier calls.
 long long fib_memo(int n,std::vector<long long>& memo){
     if(n<=1) return n;
     if(memo[n]!=-1) return memo[n];
@@ -285,6 +288,7 @@ int main(){
 ### Python
 
 ~~~python
+# Discard the half that cannot contain the target.
 def search(a,x,lo,hi):
     if lo == hi:
         return -1
@@ -295,6 +299,7 @@ def search(a,x,lo,hi):
         return search(a,x,lo,mid)
     return search(a,x,mid+1,hi)
 
+# Split the range and combine the two partial sums.
 def split_sum(a,lo,hi):
     if lo == hi:
         return 0
@@ -303,6 +308,7 @@ def split_sum(a,lo,hi):
     mid = lo + (hi-lo)//2
     return split_sum(a,lo,mid)+split_sum(a,mid,hi)
 
+# Cache results before returning to earlier calls.
 def fib_memo(n,memo):
     if n <= 1:
         return n
@@ -348,6 +354,7 @@ Time and working space are $O(\log(n+1)+1)$ for original number $n$. An iterativ
 **C++17**
 
 ~~~cpp
+// Reduce even numbers by half and odd numbers by one.
 class Solution {
 public:
     int numberOfSteps(int num){
@@ -360,6 +367,7 @@ public:
 **Python**
 
 ~~~python
+# Reduce even numbers by half and odd numbers by one.
 class Solution:
     def numberOfSteps(self,num):
         if num == 0:
@@ -396,6 +404,7 @@ Each call halves the number of candidates, so time and working space are $O(\log
 **C++17**
 
 ~~~cpp
+// Narrow the range to the greatest feasible integer root.
 class Solution {
     int solve(int x,long long lo,long long hi){
         if(lo>hi) return static_cast<int>(hi);
@@ -411,6 +420,7 @@ public:
 **Python**
 
 ~~~python
+# Narrow the range to the greatest feasible integer root.
 class Solution:
     def mySqrt(self,x):
         def solve(lo,hi):
@@ -449,6 +459,7 @@ For $n=5$, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Eac
 
 ~~~cpp
 #include <vector>
+// Memoise Fibonacci values to avoid repeated recursive work.
 class Solution {
     int solve(int n,std::vector<int>& memo){
         if(n<=1) return n;
@@ -468,6 +479,7 @@ public:
 **Python**
 
 ~~~python
+# Memoise Fibonacci values to avoid repeated recursive work.
 class Solution:
     def fib(self,n):
         memo=[-1]*(n+1)

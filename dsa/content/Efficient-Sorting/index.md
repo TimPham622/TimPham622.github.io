@@ -206,7 +206,9 @@ The random generator is seeded here so test runs are reproducible. All ranges ar
 #include <vector>
 #include <utility>
 using namespace std;
+// Partition or merge smaller regions to reduce comparisons.
 mt19937 rng(23);
+// Separate values below, equal to and above the pivot.
 pair<int,int> partition3(vector<int>& a,int lo,int hi){
     int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
     int lt=lo,i=lo,gt=hi;
@@ -217,11 +219,13 @@ pair<int,int> partition3(vector<int>& a,int lo,int hi){
     }
     return {lt,gt};
 }
+// Recurse only on regions outside the equal partition.
 void quick(vector<int>& a,int lo,int hi){
     if(hi-lo<=1)return;
     auto [lt,gt]=partition3(a,lo,hi);
     quick(a,lo,lt);quick(a,gt,hi);
 }
+// Continue only in the partition containing the target rank.
 int select_k(vector<int>& a,int k){
     int lo=0,hi=a.size();
     while(true){
@@ -229,6 +233,7 @@ int select_k(vector<int>& a,int k){
         if(k<lt)hi=lt;else if(k>=gt)lo=gt;else return a[k];
     }
 }
+// Merge two sorted halves in ascending order.
 vector<int> merge_sort(const vector<int>& a){
     if(a.size()<=1)return a;
     auto mid=a.begin()+a.size()/2;
@@ -241,6 +246,7 @@ vector<int> merge_sort(const vector<int>& a){
     while(j<r.size())out.push_back(r[j++]);
     return out;
 }
+// Move the parent down through its larger child.
 void sift(vector<int>& a,int i,int n){
     while(2*i+1<n){
         int j=2*i+1;
@@ -249,6 +255,7 @@ void sift(vector<int>& a,int i,int n){
         swap(a[i],a[j]);i=j;
     }
 }
+// Build a max-heap, then move maxima into place.
 void heap_sort(vector<int>& a){
     int n=a.size();
     for(int i=n/2-1;i>=0;--i)sift(a,i,n);
@@ -270,7 +277,9 @@ int main(){
 ### Python
 ~~~python
 import random
+# Partition or merge smaller regions to reduce comparisons.
 rng=random.Random(23)
+# Separate values below, equal to and above the pivot.
 def partition3(a,lo,hi):
     p=a[rng.randrange(lo,hi)]
     lt=i=lo
@@ -287,6 +296,7 @@ def partition3(a,lo,hi):
             i+=1
     return lt,gt
 
+# Recurse only on regions outside the equal partition.
 def quick(a,lo,hi):
     if hi-lo<=1:
         return
@@ -294,6 +304,7 @@ def quick(a,lo,hi):
     quick(a,lo,lt)
     quick(a,gt,hi)
 
+# Continue only in the partition containing the target rank.
 def select_k(a,k):
     lo,hi=0,len(a)
     while True:
@@ -305,6 +316,7 @@ def select_k(a,k):
         else:
             return a[k]
 
+# Merge two sorted halves in ascending order.
 def merge_sort(a):
     if len(a)<=1:
         return a.copy()
@@ -319,6 +331,7 @@ def merge_sort(a):
             out.append(r[j]);j+=1
     return out+l[i:]+r[j:]
 
+# Move the parent down through its larger child.
 def sift(a,i,n):
     while 2*i+1<n:
         j=2*i+1
@@ -329,6 +342,7 @@ def sift(a,i,n):
         a[i],a[j]=a[j],a[i]
         i=j
 
+# Build a max-heap, then move maxima into place.
 def heap_sort(a):
     for i in range(len(a)//2-1,-1,-1):
         sift(a,i,len(a))

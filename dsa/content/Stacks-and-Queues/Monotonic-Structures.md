@@ -126,6 +126,7 @@ The functions return indices for the next greater element, and values for window
 #include <deque>
 #include <vector>
 using namespace std;
+// Resolve pending indices when a larger value arrives.
 vector<int> next_greater(const vector<int>& a){
     vector<int> s,ans(a.size(),-1);
     for(int i=0;i<int(a.size());++i){
@@ -134,6 +135,7 @@ vector<int> next_greater(const vector<int>& a){
     }
     return ans;
 }
+// Discard entries that cannot be the nearest smaller value.
 vector<int> previous_smaller(const vector<int>& a){
     vector<int>s,ans(a.size(),-1);
     for(int i=0;i<int(a.size());++i){
@@ -143,6 +145,7 @@ vector<int> previous_smaller(const vector<int>& a){
     }
     return ans;
 }
+// Remove expired indices and dominated values.
 vector<int> window_max(const vector<int>& a,int k){
     if(k<=0 || k>int(a.size()))return {};
     deque<int>q;vector<int>out;
@@ -167,6 +170,7 @@ int main(){
 ### Python
 ~~~python
 from collections import deque
+# Resolve pending indices when a larger value arrives.
 def next_greater(a):
     s=[]
     ans=[-1]*len(a)
@@ -176,6 +180,7 @@ def next_greater(a):
         s.append(i)
     return ans
 
+# Discard entries that cannot be the nearest smaller value.
 def previous_smaller(a):
     s=[]
     ans=[-1]*len(a)
@@ -187,6 +192,7 @@ def previous_smaller(a):
         s.append(i)
     return ans
 
+# Remove expired indices and dominated values.
 def window_max(a,k):
     if not 1<=k<=len(a):
         return []

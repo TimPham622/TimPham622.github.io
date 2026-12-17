@@ -217,11 +217,13 @@ The methods below use zero-based indices. Read, insert and erase report invalid 
 ~~~cpp
 #include <cassert>
 #include <optional>
+// Maintain a chain of next references and its endpoints.
 class List {
     struct Node { int value; Node* next = nullptr; };
     Node* head = nullptr;
     Node* tail = nullptr;
     int n = 0;
+    // Walk forward from the head to the requested position.
     Node* at(int i) const {
         if (i < 0 || i >= n) return nullptr;
         Node* p = head;
@@ -239,12 +241,14 @@ public:
         if (!p) return std::nullopt;
         return p->value;
     }
+    // Return the index of the first matching value.
     int find(int x) const {
         int i = 0;
         for (Node* p=head; p; p=p->next, ++i)
             if (p->value==x) return i;
         return -1;
     }
+    // Connect the new node without losing the remaining chain.
     bool insert(int i, int x) {
         if (i<0 || i>n) return false;
         Node* p = new Node{x};
@@ -260,6 +264,7 @@ public:
         ++n;
         return true;
     }
+    // Bypass the removed node and update the endpoints.
     std::optional<int> erase(int i) {
         if (i<0 || i>=n) return std::nullopt;
         Node* prev = i==0 ? nullptr : at(i-1);
@@ -272,6 +277,7 @@ public:
         --n;
         return x;
     }
+    // Save the next node before reversing its link.
     void reverse() {
         Node* prev=nullptr;
         Node* p=head;
@@ -303,6 +309,7 @@ int main() {
 ### Python
 
 ~~~python
+# Maintain a chain of next references and its endpoints.
 class Node:
     def __init__(self, value):
         self.value = value
@@ -313,6 +320,7 @@ class LinkedList:
         self.head = self.tail = None
         self.n = 0
 
+    # Walk forward from the head to the requested position.
     def at(self, i):
         if not 0 <= i < self.n:
             return None
@@ -325,6 +333,7 @@ class LinkedList:
         p = self.at(i)
         return None if p is None else p.value
 
+    # Return the index of the first matching value.
     def find(self, x):
         p, i = self.head, 0
         while p is not None:
@@ -333,6 +342,7 @@ class LinkedList:
             p, i = p.next, i + 1
         return -1
 
+    # Connect the new node without losing the remaining chain.
     def insert(self, i, x):
         if not 0 <= i <= self.n:
             return False
@@ -349,6 +359,7 @@ class LinkedList:
         self.n += 1
         return True
 
+    # Bypass the removed node and update the endpoints.
     def erase(self, i):
         if not 0 <= i < self.n:
             return None
@@ -363,6 +374,7 @@ class LinkedList:
         self.n -= 1
         return p.value
 
+    # Save the next node before reversing its link.
     def reverse(self):
         prev, p = None, self.head
         self.tail = self.head

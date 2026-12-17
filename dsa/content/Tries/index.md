@@ -102,9 +102,11 @@ We store integer indices into a growable array of nodes in C++ (so there are no 
 #include <string>
 #include <vector>
 using namespace std;
+// Share prefix paths while marking complete words separately.
 class Trie{
     struct Node{map<char,int> child;bool terminal=false;};
     vector<Node> nodes{Node{}};
+    // Follow characters without creating missing nodes.
     int follow(const string& s)const{
         int p=0;
         for(char c:s){
@@ -114,11 +116,13 @@ class Trie{
         }
         return p;
     }
+    // Enumerate words below the current prefix.
     void collect(int p,string& s,vector<string>& out)const{
         if(nodes[p].terminal)out.push_back(s);
         for(auto [c,q]:nodes[p].child){s.push_back(c);collect(q,s,out);s.pop_back();}
     }
 public:
+    // Create missing nodes and mark the final character.
     void insert(const string& s){
         int p=0;
         for(char c:s){
@@ -129,8 +133,11 @@ public:
         }
         nodes[p].terminal=true;
     }
+    // Require a terminal marker, not just an existing path.
     bool contains(const string& s)const{int p=follow(s);return p>=0 && nodes[p].terminal;}
+    // Check whether the prefix path exists.
     bool starts_with(const string& s)const{return follow(s)>=0;}
+    // Clear the terminal marker and remove unused branches.
     bool erase(const string& s){
         int p=0;vector<int> path{0};
         for(char c:s){
@@ -148,6 +155,7 @@ public:
         }
         return true;
     }
+    // Collect complete words below the requested prefix.
     vector<string> suggest(string s)const{
         vector<string> out;int p=follow(s);if(p>=0)collect(p,s,out);return out;
     }
@@ -163,6 +171,7 @@ int main(){
 
 ### Python
 ~~~python
+# Share prefix paths while marking complete words separately.
 class Node:
     def __init__(self):
         self.child={}
@@ -172,6 +181,7 @@ class Trie:
     def __init__(self):
         self.root=Node()
 
+    # Create missing nodes and mark the final character.
     def insert(self,s):
         p=self.root
         for c in s:
@@ -180,6 +190,7 @@ class Trie:
             p=p.child[c]
         p.terminal=True
 
+    # Follow characters without creating missing nodes.
     def follow(self,s):
         p=self.root
         for c in s:
@@ -188,13 +199,16 @@ class Trie:
             p=p.child[c]
         return p
 
+    # Require a terminal marker, not just an existing path.
     def contains(self,s):
         p=self.follow(s)
         return p is not None and p.terminal
 
+    # Check whether the prefix path exists.
     def starts_with(self,s):
         return self.follow(s) is not None
 
+    # Clear the terminal marker and remove unused branches.
     def erase(self,s):
         p=self.root
         path=[]
@@ -213,9 +227,11 @@ class Trie:
             p=parent
         return True
 
+    # Collect complete words below the requested prefix.
     def suggest(self,s):
         p=self.follow(s)
         out=[]
+        # Enumerate words below the current prefix.
         def walk(p,prefix):
             if p.terminal:
                 out.append(prefix)

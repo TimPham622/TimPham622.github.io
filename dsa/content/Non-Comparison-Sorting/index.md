@@ -126,6 +126,7 @@ Counting sort returns integer values (the stable placement rule is used); radix 
 #include <cassert>
 #include <vector>
 using namespace std;
+// Use cumulative counts to place equal keys stably.
 vector<int> counting(const vector<int>& a,int k){
     vector<int> c(k),out(a.size());
     for(int x:a)++c[x];
@@ -133,6 +134,7 @@ vector<int> counting(const vector<int>& a,int k){
     for(int i=int(a.size())-1;i>=0;--i)out[--c[a[i]]]=a[i];
     return out;
 }
+// Sort stably by successive digits, least significant first.
 vector<int> radix(vector<int> a){
     if(a.empty())return a;
     int mx=*max_element(a.begin(),a.end());
@@ -145,6 +147,7 @@ vector<int> radix(vector<int> a){
     }
     return a;
 }
+// Distribute values into buckets, then sort each bucket.
 vector<double> bucket(const vector<double>& a){
     int n=a.size();
     vector<vector<double>> b(n);
@@ -172,6 +175,7 @@ int main(){
 
 ### Python
 ~~~python
+# Use cumulative counts to place equal keys stably.
 def counting(a,k):
     c=[0]*k
     out=[0]*len(a)
@@ -184,6 +188,7 @@ def counting(a,k):
         out[c[x]]=x
     return out
 
+# Sort stably by successive digits, least significant first.
 def radix(a):
     a=a.copy()
     p=1
@@ -203,6 +208,7 @@ def radix(a):
         p*=10
     return a
 
+# Distribute values into buckets, then sort each bucket.
 def bucket(a):
     n=len(a)
     b=[[] for _ in a]

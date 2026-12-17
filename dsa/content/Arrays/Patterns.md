@@ -237,6 +237,7 @@ The examples assume array lengths fit ordinary signed indices and sums fit the n
 #include <vector>
 using namespace std;
 
+// Move the pointer that can bring the sum closer.
 optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
     int l = 0, r = static_cast<int>(a.size()) - 1;
     while (l < r) {
@@ -248,6 +249,7 @@ optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
     return nullopt;
 }
 
+// Replace the outgoing entry with the incoming entry.
 optional<long long> max_window_sum(const vector<int>& a, int k) {
     int n = static_cast<int>(a.size());
     if (k < 1 || k > n) return nullopt;
@@ -262,12 +264,14 @@ optional<long long> max_window_sum(const vector<int>& a, int k) {
     return best;
 }
 
+// Store sums of all prefixes, including the empty prefix.
 vector<long long> build_prefix(const vector<int>& a) {
     vector<long long> p{0};
     for (int x : a) p.push_back(p.back()+x);
     return p;
 }
 
+// Subtract the earlier prefix to isolate the range.
 long long range_sum(const vector<long long>& p, int l, int r) {
     return p[r]-p[l];
 }
@@ -288,6 +292,7 @@ int main() {
 ### Python
 
 ~~~python
+# Move the pointer that can bring the sum closer.
 def pair_sum(a, target):
     left, right = 0, len(a)-1
     while left < right:
@@ -300,6 +305,7 @@ def pair_sum(a, target):
             right -= 1
     return None
 
+# Replace the outgoing entry with the incoming entry.
 def max_window_sum(a, k):
     if not 1 <= k <= len(a):
         return None
@@ -312,12 +318,14 @@ def max_window_sum(a, k):
         best = max(best,current)
     return best
 
+# Store sums of all prefixes, including the empty prefix.
 def build_prefix(a):
     p = [0]
     for x in a:
         p.append(p[-1]+x)
     return p
 
+# Subtract the earlier prefix to isolate the range.
 def range_sum(p,l,r):
     return p[r]-p[l]
 

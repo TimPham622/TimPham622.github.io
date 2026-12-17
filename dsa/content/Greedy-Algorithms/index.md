@@ -112,6 +112,7 @@ The interval example returns the maximum number of requests, and fractional knap
 #include <utility>
 #include <vector>
 using namespace std;
+// Keep compatible intervals in earliest-finish order.
 int intervals(vector<pair<int,int>> a){
     sort(a.begin(),a.end(),[](auto x,auto y){return x.second<y.second;});
     int end=numeric_limits<int>::min(),count=0;
@@ -119,6 +120,7 @@ int intervals(vector<pair<int,int>> a){
     return count;
 }
 struct Item{double w,v;};
+// Take items in descending value per unit weight.
 double fractional(vector<Item> a,double capacity){
     sort(a.begin(),a.end(),[](Item x,Item y){return x.v/x.w>y.v/y.w;});
     double value=0;
@@ -139,6 +141,7 @@ int main(){
 
 ### Python
 ~~~python
+# Keep compatible intervals in earliest-finish order.
 def intervals(a):
     end=float("-inf")
     count=0
@@ -148,6 +151,7 @@ def intervals(a):
             end=f
     return count
 
+# Take items in descending value per unit weight.
 def fractional(a,capacity):
     value=0.0
     for w,v in sorted(a,key=lambda x:x[1]/x[0],reverse=True):

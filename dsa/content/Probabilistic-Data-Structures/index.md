@@ -233,6 +233,7 @@ Bloom and HyperLogLog accept nonnegative integer keys fitting in 64 bits; skip l
 #include <vector>
 using namespace std;
 using U=uint64_t;
+// Use hashing or random levels to reduce storage or work.
 U mix(U x){
     x+=0x9e3779b97f4a7c15ULL;
     x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
@@ -252,6 +253,7 @@ struct Bloom{
     vector<bool> bits;
     int k;
     Bloom(int m,int k):bits(m),k(k){}
+    // Derive multiple bit positions from the key.
     size_t pos(U x,int j)const{return mix(x^mix(U(j)))%bits.size();}
     void add(U x){for(int j=0;j<k;++j)bits[pos(x,j)]=true;}
     bool contains(U x)const{
@@ -268,6 +270,7 @@ struct HLL{
         for(int bit=63-p;bit>=0 && !(rest&(U(1)<<bit));--bit)++rank;
         r[j]=max(r[j],rank);
     }
+    // Estimate cardinality from the register values.
     double estimate()const{
         double sum=0;int z=0;
         for(int v:r){sum+=ldexp(1.0,-v);if(v==0)++z;}
@@ -275,6 +278,7 @@ struct HLL{
         if(raw<=2.5*m && z>0)return m*log(double(m)/z);
         return raw;
     }
+    // Take the maximum register from either sketch.
     void merge(const HLL& other){for(int j=0;j<m;++j)r[j]=max(r[j],other.r[j]);}
 };
 class SkipList{
@@ -286,6 +290,7 @@ class SkipList{
     };
     Node head{0,L};
     mt19937 rng{23};
+    // Find the nearest predecessor at each level.
     array<Node*,L> predecessors(int x){
         array<Node*,L> u{};Node* p=&head;
         for(int i=L-1;i>=0;--i){
@@ -311,6 +316,7 @@ public:
         for(int i=0;i<l;++i){n->next[i]=u[i]->next[i];u[i]->next[i]=n;}
         return true;
     }
+    // Remove references to the deleted node at every level.
     bool erase(int x){
         auto u=predecessors(x);auto q=u[0]->next[0];
         if(!q || q->key!=x)return false;
@@ -340,6 +346,7 @@ int main(){
 ~~~python
 import math
 import random
+# Use hashing or random levels to reduce storage or work.
 MASK=(1<<64)-1
 
 def mix(x):
@@ -361,6 +368,7 @@ class Bloom:
     def __init__(self,m,k):
         self.bits=bytearray(m)
         self.k=k
+    # Derive multiple bit positions from the key.
     def positions(self,x):
         for j in range(self.k):
             yield mix(x^mix(j))%len(self.bits)
@@ -380,11 +388,13 @@ class HLL:
         j=h&(self.m-1)
         rank=1+64-self.p-(h>>self.p).bit_length()
         self.r[j]=max(self.r[j],rank)
+    # Estimate cardinality from the register values.
     def estimate(self):
         total=sum(2.0**(-v) for v in self.r)
         raw=(0.7213/(1+1.079/self.m))*self.m**2/total
         z=self.r.count(0)
         return self.m*math.log(self.m/z) if raw<=2.5*self.m and z else raw
+    # Take the maximum register from either sketch.
     def merge(self,other):
         self.r=[max(a,b) for a,b in zip(self.r,other.r)]
 
@@ -398,6 +408,7 @@ class SkipList:
     def __init__(self):
         self.head=Node(None,self.L)
         self.rng=random.Random(23)
+    # Find the nearest predecessor at each level.
     def predecessors(self,x):
         p=self.head
         u=[None]*self.L
@@ -422,6 +433,7 @@ class SkipList:
             n.next[i]=u[i].next[i]
             u[i].next[i]=n
         return True
+    # Remove references to the deleted node at every level.
     def erase(self,x):
         u=self.predecessors(x)
         q=u[0].next[0]

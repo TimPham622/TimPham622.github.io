@@ -102,6 +102,7 @@ A vector is an array that can grow. Each pair stores the original key and its va
 #include <utility>
 #include <vector>
 
+// Store colliding keys together in buckets.
 class ChainedMap {
     using Entry = std::pair<int, int>;
     std::vector<std::vector<Entry>> buckets =
@@ -115,6 +116,7 @@ class ChainedMap {
         return static_cast<std::size_t>(r < 0 ? r + static_cast<long long>(m) : r);
     }
 
+    // Rehash entries when the bucket count increases.
     void grow() {
         std::vector<std::vector<Entry>> fresh(buckets.size() * 2);
         for (const auto& bucket : buckets) {
@@ -127,6 +129,7 @@ class ChainedMap {
 public:
     std::size_t size() const { return n; }
 
+    // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
         for (const auto& e : buckets[home(key, buckets.size())])
             if (e.first == key) return e.second;
@@ -135,6 +138,7 @@ public:
 
     bool contains(int key) const { return get(key).has_value(); }
 
+    // Replace an existing value without increasing size.
     void put(int key, int value) {
         for (auto& e : buckets[home(key, buckets.size())]) {
             if (e.first == key) {
@@ -147,6 +151,7 @@ public:
         ++n;
     }
 
+    // Remove the matching key without breaking lookup.
     bool remove(int key) {
         auto& b = buckets[home(key, buckets.size())];
         for (std::size_t j = 0; j < b.size(); ++j) {
@@ -176,6 +181,7 @@ A boolean is a value that is either true or false. The first part of locate's re
 #include <utility>
 #include <vector>
 
+// Probe consecutive slots until finding a key or empty slot.
 class ProbingMap {
     enum State { EMPTY, LIVE, DELETED };
     struct Slot {
@@ -213,12 +219,14 @@ class ProbingMap {
         return {false, first_deleted};
     }
 
+    // Distinguish live entries from previously used slots.
     void insert_at(std::size_t i, int key, int value) {
         if (slots[i].state == EMPTY) ++used;
         slots[i] = {LIVE, key, value};
         ++n;
     }
 
+    // Reinsert live entries and discard tombstones.
     void rebuild(std::size_t capacity) {
         auto old = std::move(slots);
         slots = std::vector<Slot>(capacity);
@@ -232,6 +240,7 @@ class ProbingMap {
 public:
     std::size_t size() const { return n; }
 
+    // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
         auto [found, i] = locate(key);
         if (found) return slots[i].value;
@@ -240,6 +249,7 @@ public:
 
     bool contains(int key) const { return get(key).has_value(); }
 
+    // Replace an existing value without increasing size.
     void put(int key, int value) {
         auto [found, i] = locate(key);
         if (found) {
@@ -255,6 +265,7 @@ public:
         insert_at(i, key, value);
     }
 
+    // Remove the matching key without breaking lookup.
     bool remove(int key) {
         auto [found, i] = locate(key);
         if (!found) return false;
@@ -276,6 +287,7 @@ Here is a complete program demonstrating the practical API.
 #include <unordered_map>
 #include <unordered_set>
 
+// Compare map and set operations using standard containers.
 int main() {
     std::unordered_map<int, std::string> lockers;
     lockers[12] = "A31";
@@ -310,6 +322,7 @@ Each bucket must be a separate list. A list comprehension creates independent bu
 
 
 ~~~python
+# Store colliding keys together in buckets.
 class ChainedMap:
     def __init__(self):
         self.buckets = [[] for _ in range(4)]
@@ -321,6 +334,7 @@ class ChainedMap:
     def _home(self, key):
         return key % len(self.buckets)
 
+    # Rehash entries when the bucket count increases.
     def _grow(self):
         old = self.buckets
         self.buckets = [[] for _ in range(2 * len(old))]
@@ -328,6 +342,7 @@ class ChainedMap:
             for key, value in bucket:
                 self.buckets[self._home(key)].append((key, value))
 
+    # Search only the bucket or probe sequence for this key.
     def get(self, key):
         for k, value in self.buckets[self._home(key)]:
             if k == key:
@@ -337,6 +352,7 @@ class ChainedMap:
     def contains(self, key):
         return self.get(key) is not None
 
+    # Replace an existing value without increasing size.
     def put(self, key, value):
         b = self.buckets[self._home(key)]
         for j, (k, _) in enumerate(b):
@@ -348,6 +364,7 @@ class ChainedMap:
         self.buckets[self._home(key)].append((key, value))
         self.n += 1
 
+    # Remove the matching key without breaking lookup.
     def remove(self, key):
         b = self.buckets[self._home(key)]
         for j, (k, _) in enumerate(b):
@@ -365,6 +382,7 @@ Two unique objects distinguish the empty and deleted states from a live tuple. P
 
 
 ~~~python
+# Probe consecutive slots until finding a key or empty slot.
 class ProbingMap:
     EMPTY = object()
     DELETED = object()
@@ -377,6 +395,7 @@ class ProbingMap:
     def size(self):
         return self.n
 
+    # Remember the first reusable tombstone while probing.
     def _locate(self, key):
         m = len(self.slots)
         first_deleted = None
@@ -392,12 +411,14 @@ class ProbingMap:
                 return True, i
         return False, first_deleted
 
+    # Distinguish live entries from previously used slots.
     def _insert_at(self, i, key, value):
         if self.slots[i] is self.EMPTY:
             self.used += 1
         self.slots[i] = (key, value)
         self.n += 1
 
+    # Reinsert live entries and discard tombstones.
     def _rebuild(self, capacity):
         old = self.slots
         self.slots = [self.EMPTY] * capacity
@@ -407,6 +428,7 @@ class ProbingMap:
                 _, i = self._locate(s[0])
                 self._insert_at(i, s[0], s[1])
 
+    # Search only the bucket or probe sequence for this key.
     def get(self, key):
         found, i = self._locate(key)
         return self.slots[i][1] if found else None
@@ -414,6 +436,7 @@ class ProbingMap:
     def contains(self, key):
         return self.get(key) is not None
 
+    # Replace an existing value without increasing size.
     def put(self, key, value):
         found, i = self._locate(key)
         if found:
@@ -425,6 +448,7 @@ class ProbingMap:
             _, i = self._locate(key)
         self._insert_at(i, key, value)
 
+    # Remove the matching key without breaking lookup.
     def remove(self, key):
         found, i = self._locate(key)
         if not found:
@@ -438,6 +462,7 @@ class ProbingMap:
 
 
 ~~~python
+# Compare dictionary and set operations.
 lockers = {}
 lockers[12] = "A31"
 lockers[12] = "A50"

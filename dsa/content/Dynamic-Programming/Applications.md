@@ -28,6 +28,7 @@ $O(n)$ time and $O(1)$ working space for fixed-size counts.
 **C++17**
 
 ~~~cpp
+// Keep only the two preceding staircase counts.
 class Solution{
 public:
     int climbStairs(int n){
@@ -41,6 +42,7 @@ public:
 **Python**
 
 ~~~python
+# Keep only the two preceding staircase counts.
 class Solution:
     def climbStairs(self,n):
         a=b=1
@@ -74,6 +76,7 @@ $O(n)$ time, $O(1)$ working space.
 #include <algorithm>
 #include <vector>
 using namespace std;
+// Choose between skipping and taking the current house.
 class Solution{
 public:
     int rob(vector<int>& a){
@@ -87,6 +90,7 @@ public:
 **Python**
 
 ~~~python
+# Choose between skipping and taking the current house.
 class Solution:
     def rob(self,a):
         older=prev=0
@@ -123,6 +127,7 @@ $O(nW)$ time and $O(W)$ working space, pseudo-polynomial in the target sum.
 #include <numeric>
 #include <vector>
 using namespace std;
+// Scan capacities backwards so each number is used once.
 class Solution{
 public:
     bool canPartition(vector<int>& a){
@@ -137,6 +142,7 @@ public:
 **Python**
 
 ~~~python
+# Scan capacities backwards so each number is used once.
 class Solution:
     def canPartition(self,a):
         total=sum(a)

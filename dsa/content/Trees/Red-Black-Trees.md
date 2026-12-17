@@ -216,6 +216,7 @@ The following set implementations use left-leaning red-black trees with distinct
 #include <utility>
 #include <vector>
 using namespace std;
+// Maintain left-leaning red links and equal black heights.
 class RB {
     struct Node {
         int key; bool red=true;
@@ -224,7 +225,9 @@ class RB {
     };
     using P=unique_ptr<Node>;
     P root;
+    // Treat missing nodes as black.
     static bool red(const P& p){return p && p->red;}
+    // Rotate left while transferring the original parent colour.
     static P left(P h){
         P x=move(h->r);
         h->r=move(x->l);
@@ -232,6 +235,7 @@ class RB {
         x->l=move(h);
         return x;
     }
+    // Rotate right while transferring the original parent colour.
     static P right(P h){
         P x=move(h->l);
         h->l=move(x->r);
@@ -239,28 +243,33 @@ class RB {
         x->r=move(h);
         return x;
     }
+    // Exchange parent and child colours without changing black counts.
     static void flip(P& h){
         assert(h && h->l && h->r);
         h->red=!h->red;h->l->red=!h->l->red;h->r->red=!h->r->red;
     }
+    // Repair right-leaning links and consecutive red links after insertion.
     static P fix(P h){
         if(red(h->r) && !red(h->l))h=left(move(h));
         if(red(h->l) && red(h->l->l))h=right(move(h));
         if(red(h->l) && red(h->r))flip(h);
         return h;
     }
+    // Restore the left-leaning invariants after deletion.
     static P balance(P h){
         if(red(h->r))h=left(move(h));
         if(red(h->l) && red(h->l->l))h=right(move(h));
         if(red(h->l) && red(h->r))flip(h);
         return h;
     }
+    // Insert a red node, then repair on the return path.
     static P add(P h,int x){
         if(!h)return make_unique<Node>(x);
         if(x<h->key)h->l=add(move(h->l),x);
         else if(x>h->key)h->r=add(move(h->r),x);
         return fix(move(h));
     }
+    // Move a red link left before descending for deletion.
     static P move_left(P h){
         flip(h);
         if(red(h->r->l)){
@@ -269,6 +278,7 @@ class RB {
         }
         return h;
     }
+    // Move a red link right before descending for deletion.
     static P move_right(P h){
         flip(h);
         if(red(h->l->l)){h=right(move(h));flip(h);}
@@ -279,12 +289,14 @@ class RB {
         while(p->l)p=p->l.get();
         return p->key;
     }
+    // Ensure the left child can lose a key safely.
     static P remove_min(P h){
         if(!h->l)return nullptr;
         if(!red(h->l) && !red(h->l->l))h=move_left(move(h));
         h->l=remove_min(move(h->l));
         return balance(move(h));
     }
+    // Prepare the descent, delete the key and rebalance.
     static P remove(P h,int x){
         if(x<h->key){
             if(!red(h->l) && !red(h->l->l))h=move_left(move(h));
@@ -304,6 +316,7 @@ class RB {
         if(!h)return;
         walk(h->l,out);out.push_back(h->key);walk(h->r,out);
     }
+    // Check ordering, red links and equal black heights.
     static int check(const P& h,long long lo,long long hi){
         if(!h)return 1;
         assert(lo<h->key && h->key<hi);
@@ -354,15 +367,18 @@ int main(){
 ### Python
 
 ~~~python
+# Maintain left-leaning red links and equal black heights.
 class Node:
     def __init__(self,x):
         self.key=x
         self.red=True
         self.l=self.r=None
 
+# Treat missing nodes as black.
 def red(p):
     return p is not None and p.red
 
+# Rotate left while transferring the original parent colour.
 def left(h):
     x=h.r
     h.r=x.l
@@ -370,6 +386,7 @@ def left(h):
     x.l=h
     return x
 
+# Rotate right while transferring the original parent colour.
 def right(h):
     x=h.l
     h.l=x.r
@@ -377,11 +394,13 @@ def right(h):
     x.r=h
     return x
 
+# Exchange parent and child colours without changing black counts.
 def flip(h):
     h.red=not h.red
     h.l.red=not h.l.red
     h.r.red=not h.r.red
 
+# Repair right-leaning links and consecutive red links after insertion.
 def fix(h):
     if red(h.r) and not red(h.l):
         h=left(h)
@@ -391,6 +410,7 @@ def fix(h):
         flip(h)
     return h
 
+# Restore the left-leaning invariants after deletion.
 def balance(h):
     if red(h.r):
         h=left(h)
@@ -400,6 +420,7 @@ def balance(h):
         flip(h)
     return h
 
+# Insert a red node, then repair on the return path.
 def add(h,x):
     if h is None:
         return Node(x)
@@ -409,6 +430,7 @@ def add(h,x):
         h.r=add(h.r,x)
     return fix(h)
 
+# Move a red link left before descending for deletion.
 def move_left(h):
     flip(h)
     if red(h.r.l):
@@ -417,6 +439,7 @@ def move_left(h):
         flip(h)
     return h
 
+# Move a red link right before descending for deletion.
 def move_right(h):
     flip(h)
     if red(h.l.l):
@@ -429,6 +452,7 @@ def minimum(h):
         h=h.l
     return h.key
 
+# Ensure the left child can lose a key safely.
 def remove_min(h):
     if h.l is None:
         return None
@@ -437,6 +461,7 @@ def remove_min(h):
     h.l=remove_min(h.l)
     return balance(h)
 
+# Prepare the descent, delete the key and rebalance.
 def remove(h,x):
     if x<h.key:
         if not red(h.l) and not red(h.l.l):
@@ -493,6 +518,7 @@ class RB:
 
     def validate(self):
         assert not red(self.root)
+        # Check ordering, red links and equal black heights.
         def check(p,lo,hi):
             if p is None:
                 return 1

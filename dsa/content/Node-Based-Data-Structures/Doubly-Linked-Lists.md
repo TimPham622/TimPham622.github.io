@@ -181,11 +181,13 @@ The list below owns integer nodes, supports read, search, insertion and removal 
 ~~~cpp
 #include <cassert>
 #include <optional>
+// Maintain references in both directions between adjacent nodes.
 class List {
     struct Node { int value; Node* prev; Node* next; };
     Node* head=nullptr;
     Node* tail=nullptr;
     int n=0;
+    // Traverse from the closer end of the list.
     Node* at(int i) const {
         if (i<0 || i>=n) return nullptr;
         if (i<=n-1-i) {
@@ -208,12 +210,14 @@ public:
         if (!p) return std::nullopt;
         return p->value;
     }
+    // Return the index of the first matching value.
     int find(int x) const {
         int i=0;
         for(Node* p=head;p;p=p->next,++i)
             if(p->value==x) return i;
         return -1;
     }
+    // Connect the new node to both neighbours.
     bool insert(int i,int x) {
         if(i<0 || i>n) return false;
         Node* q=i==n ? nullptr : at(i);
@@ -224,6 +228,7 @@ public:
         ++n;
         return true;
     }
+    // Reconnect neighbours before removing the node.
     std::optional<int> erase(int i) {
         Node* q=at(i);
         if(!q) return std::nullopt;
@@ -234,9 +239,11 @@ public:
         --n;
         return x;
     }
+    // Use the head as the stack's top.
     void push(int x){ insert(0,x); }
     std::optional<int> pop(){ return erase(0); }
     std::optional<int> top() const { return get(0); }
+    // Append at the tail and remove from the head.
     void enqueue(int x){ insert(n,x); }
     std::optional<int> dequeue(){ return erase(0); }
     std::optional<int> front() const { return get(0); }
@@ -261,6 +268,7 @@ int main(){
 ### Python
 
 ~~~python
+# Maintain references in both directions between adjacent nodes.
 class Node:
     def __init__(self, value, prev=None, next=None):
         self.value, self.prev, self.next = value, prev, next
@@ -270,6 +278,7 @@ class LinkedList:
         self.head = self.tail = None
         self.n = 0
 
+    # Traverse from the closer end of the list.
     def at(self, i):
         if not 0 <= i < self.n:
             return None
@@ -287,6 +296,7 @@ class LinkedList:
         p = self.at(i)
         return None if p is None else p.value
 
+    # Return the index of the first matching value.
     def find(self, x):
         p, i = self.head, 0
         while p is not None:
@@ -295,6 +305,7 @@ class LinkedList:
             p, i = p.next, i+1
         return -1
 
+    # Connect the new node to both neighbours.
     def insert(self, i, x):
         if not 0 <= i <= self.n:
             return False
@@ -312,6 +323,7 @@ class LinkedList:
         self.n += 1
         return True
 
+    # Reconnect neighbours before removing the node.
     def erase(self, i):
         q = self.at(i)
         if q is None:
@@ -327,6 +339,7 @@ class LinkedList:
         self.n -= 1
         return q.value
 
+    # Use the head as the stack's top.
     def push(self, x):
         self.insert(0,x)
 
@@ -336,6 +349,7 @@ class LinkedList:
     def top(self):
         return self.get(0)
 
+    # Append at the tail and remove from the head.
     def enqueue(self, x):
         self.insert(self.n,x)
 
@@ -404,6 +418,7 @@ An empty list returns `NONE`. Each of $n$ nodes is visited once: time $O(n)$, au
 **C++17**
 
 ~~~cpp
+// Reverse each next link while preserving the unprocessed suffix.
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
@@ -422,6 +437,7 @@ public:
 **Python**
 
 ~~~python
+# Reverse each next link while preserving the unprocessed suffix.
 class Solution:
     def reverseList(self, head):
         prev = None
@@ -466,6 +482,7 @@ The smallest remaining value is always one of the two heads because both inputs 
 **C++17**
 
 ~~~cpp
+// Merge sorted chains by repeatedly taking the smaller head.
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* a,ListNode* b){
@@ -490,6 +507,7 @@ public:
 **Python**
 
 ~~~python
+# Merge sorted chains by repeatedly taking the smaller head.
 class Solution:
     def mergeTwoLists(self, a, b):
         dummy = tail = ListNode(0)
@@ -539,6 +557,7 @@ After $k$ rounds slow has moved $k$ positions and fast has moved $2k$. For $n$ n
 **C++17**
 
 ~~~cpp
+// Advance one pointer twice as fast to locate the middle.
 class Solution {
 public:
     ListNode* middleNode(ListNode* head){
@@ -556,6 +575,7 @@ public:
 **Python**
 
 ~~~python
+# Advance one pointer twice as fast to locate the middle.
 class Solution:
     def middleNode(self, head):
         slow = fast = head

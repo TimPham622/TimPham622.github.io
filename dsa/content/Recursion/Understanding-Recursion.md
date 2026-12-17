@@ -122,11 +122,13 @@ These examples accept valid inputs. The C++ factorial uses a fixed-size signed i
 #include <cassert>
 #include <vector>
 
+// Add the last entry to the smaller prefix sum.
 long long sum_first(const std::vector<int>& a,int n){
     if(n==0) return 0;
     return a[n-1]+sum_first(a,n-1);
 }
 
+// Multiply the current number by the smaller factorial.
 long long factorial(int n){
     if(n==0) return 1;
     return n*factorial(n-1);
@@ -144,11 +146,13 @@ int main(){
 ### Python
 
 ~~~python
+# Add the last entry to the smaller prefix sum.
 def sum_first(a,n):
     if n == 0:
         return 0
     return a[n-1] + sum_first(a,n-1)
 
+# Multiply the current number by the smaller factorial.
 def factorial(n):
     if n == 0:
         return 1

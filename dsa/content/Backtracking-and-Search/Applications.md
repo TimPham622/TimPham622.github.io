@@ -35,6 +35,7 @@ $O(n 2^n)$ time including output copies, $O(n)$ working space excluding the outp
 #include <functional>
 #include <vector>
 using namespace std;
+// Explore both choices for each element.
 class Solution{
 public:
     vector<vector<int>> subsets(vector<int>& a){
@@ -49,6 +50,7 @@ public:
 **Python**
 
 ~~~python
+# Explore both choices for each element.
 class Solution:
     def subsets(self,a):
         out,p=[],[]
@@ -88,6 +90,7 @@ There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $
 #include <functional>
 #include <vector>
 using namespace std;
+// Choose unused elements and undo each choice.
 class Solution{
 public:
     vector<vector<int>> permute(vector<int>& a){
@@ -103,6 +106,7 @@ public:
 **Python**
 
 ~~~python
+# Choose unused elements and undo each choice.
 class Solution:
     def permute(self,a):
         used=[False]*len(a);p=[];out=[]
@@ -144,11 +148,14 @@ Worst-case exponential in the number of blanks $e$, with a coarse $O(9^e)$ searc
 ~~~cpp
 #include <vector>
 using namespace std;
+// Try valid digits, undoing choices that fail.
 class Solution{
+    // Reject conflicts in the row, column or box.
     bool allowed(vector<vector<char>>& b,int r,int c,char x){
         for(int i=0;i<9;++i)if(b[r][i]==x||b[i][c]==x||b[r/3*3+i/3][c/3*3+i%3]==x)return false;
         return true;
     }
+    // Fill an empty cell before exploring the next.
     bool solve(vector<vector<char>>& b){
         for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(b[r][c]=='.'){
             for(char x='1';x<='9';++x)if(allowed(b,r,c,x)){
@@ -166,10 +173,13 @@ public:
 **Python**
 
 ~~~python
+# Try valid digits, undoing choices that fail.
 class Solution:
     def solveSudoku(self,b):
+        # Reject conflicts in the row, column or box.
         def allowed(r,c,x):
             return all(b[r][i]!=x and b[i][c]!=x and b[r//3*3+i//3][c//3*3+i%3]!=x for i in range(9))
+        # Fill an empty cell before exploring the next.
         def solve():
             for r in range(9):
                 for c in range(9):

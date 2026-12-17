@@ -137,15 +137,19 @@ Each edge appears once in the edge list and twice in the undirected adjacency li
 #include <vector>
 using namespace std;
 using Edge=tuple<int,int,int>;
+// Build a spanning tree without creating cycles.
 struct DSU{
     vector<int> p,s;
     DSU(int n):p(n),s(n,1){iota(p.begin(),p.end(),0);}
+    // Compress the path to the representative.
     int find(int x){return p[x]==x?x:p[x]=find(p[x]);}
+    // Join distinct components only.
     bool join(int a,int b){
         a=find(a);b=find(b);if(a==b)return false;
         if(s[a]<s[b])swap(a,b);p[b]=a;s[a]+=s[b];return true;
     }
 };
+// Consider edges in increasing weight order.
 optional<long long> kruskal(int n,vector<Edge> e){
     sort(e.begin(),e.end(),[](auto a,auto b){return get<2>(a)<get<2>(b);});
     DSU d(n);long long total=0;int count=0;
@@ -153,6 +157,7 @@ optional<long long> kruskal(int n,vector<Edge> e){
     if(n>0 && count!=n-1)return nullopt;
     return total;
 }
+// Extend the tree using the cheapest crossing edge.
 optional<long long> prim(int n,const vector<Edge>& e){
     if(!n)return 0;
     vector<vector<pair<int,int>>> g(n);
@@ -179,8 +184,10 @@ int main(){
 ### Python
 ~~~python
 import heapq
+# Consider edges in increasing weight order.
 def kruskal(n,edges):
     p=list(range(n));s=[1]*n
+    # Compress the path to the representative.
     def find(x):
         if p[x]!=x:
             p[x]=find(p[x])
@@ -196,6 +203,7 @@ def kruskal(n,edges):
         total+=w;count+=1
     return total if n==0 or count==n-1 else None
 
+# Extend the tree using the cheapest crossing edge.
 def prim(n,edges):
     if n==0:
         return 0

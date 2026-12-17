@@ -281,6 +281,7 @@ C++ `pop` operations return no value; read the corresponding end first if the va
 #include <queue>
 #include <deque>
 
+// Compare stack, queue and deque ordering.
 int main() {
     std::stack<int> s;
     s.push(4);
@@ -312,6 +313,7 @@ int main() {
 ~~~python
 from collections import deque
 
+# Compare stack, queue and deque ordering.
 s = []
 s.append(4)
 s.append(7)
@@ -383,6 +385,7 @@ Each character is read at most once and causes at most one push or pop. For $n$ 
 ~~~cpp
 #include <stack>
 #include <string>
+// Match each closing bracket with the latest unmatched opening.
 class Solution {
 public:
     bool isValid(std::string s) {
@@ -404,6 +407,7 @@ public:
 **Python**
 
 ~~~python
+# Match each closing bracket with the latest unmatched opening.
 class Solution:
     def isValid(self, s: str) -> bool:
         st = []
@@ -463,6 +467,7 @@ Each operation requires constant amortised work for the array operations. Summin
 #include <string>
 #include <vector>
 #include <numeric>
+// Keep previous scores to evaluate or undo operations.
 class Solution {
 public:
     int calPoints(std::vector<std::string>& operations) {
@@ -483,6 +488,7 @@ public:
 **Python**
 
 ~~~python
+# Keep previous scores to evaluate or undo operations.
 class Solution:
     def calPoints(self, operations: list[str]) -> int:
         scores = []
@@ -533,6 +539,7 @@ One call can remove several old timestamps, so its individual cost need not be c
 
 ~~~cpp
 #include <queue>
+// Discard requests outside the inclusive time window.
 class RecentCounter {
     std::queue<int> q;
 public:
@@ -551,6 +558,7 @@ public:
 ~~~python
 from collections import deque
 
+# Discard requests outside the inclusive time window.
 class RecentCounter:
     def __init__(self):
         self.q = deque()

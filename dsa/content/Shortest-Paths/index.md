@@ -145,9 +145,11 @@ The functions return distance arrays. Dijkstra also accepts an optional parent o
 #include <vector>
 using namespace std;
 using ll=long long;
+// Maintain the best known distance to each vertex.
 const ll INF=1LL<<60;
 using Edge=tuple<int,int,ll>;
 using Graph=vector<vector<pair<int,ll>>>;
+// Expand the closest unsettled vertex first.
 vector<ll> dijkstra(const Graph& g,int s,vector<int>* parent=nullptr){
     vector<ll>d(g.size(),INF);
     if(parent)parent->assign(g.size(),-1);
@@ -162,6 +164,7 @@ vector<ll> dijkstra(const Graph& g,int s,vector<int>* parent=nullptr){
     }
     return d;
 }
+// Relax every edge repeatedly and check for negative cycles.
 optional<vector<ll>> bellman(int n,const vector<Edge>& edges,int s){
     vector<ll>d(n,INF);d[s]=0;
     for(int k=1;k<n;++k){
@@ -190,7 +193,9 @@ int main(){
 ### Python
 ~~~python
 import heapq
+# Maintain the best known distance to each vertex.
 INF=float("inf")
+# Expand the closest unsettled vertex first.
 def dijkstra(g,s,parent=None):
     d=[INF]*len(g);d[s]=0
     if parent is not None:
@@ -208,6 +213,7 @@ def dijkstra(g,s,parent=None):
                 heapq.heappush(q,(d[v],v))
     return d
 
+# Follow predecessors backwards to reconstruct the path.
 def route(parent,d,s,t):
     if d[t]==INF:
         return []
@@ -216,6 +222,7 @@ def route(parent,d,s,t):
         path.append(parent[path[-1]])
     return path[::-1]
 
+# Relax every edge repeatedly and check for negative cycles.
 def bellman(n,edges,s):
     d=[INF]*n;d[s]=0
     for _ in range(n-1):

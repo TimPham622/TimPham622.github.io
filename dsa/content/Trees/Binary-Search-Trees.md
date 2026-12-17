@@ -188,15 +188,18 @@ Both classes implement a set of distinct integer keys. The recursive update func
 ~~~cpp
 #include <cassert>
 #include <vector>
+// Maintain smaller keys on the left and larger keys on the right.
 class BST {
     struct Node { int key; Node* left=nullptr; Node* right=nullptr; };
     Node* root=nullptr;
+    // Follow search order to find the insertion position.
     static Node* add(Node* p,int x) {
         if (!p) return new Node{x};
         if (x<p->key) p->left=add(p->left,x);
         else if (x>p->key) p->right=add(p->right,x);
         return p;
     }
+    // Replace a two-child node with its inorder successor.
     static Node* remove(Node* p,int x) {
         if (!p) return nullptr;
         if (x<p->key) p->left=remove(p->left,x);
@@ -214,6 +217,7 @@ class BST {
         }
         return p;
     }
+    // Visit keys in sorted order using inorder traversal.
     static void collect(Node* p,std::vector<int>& out) {
         if (!p) return;
         collect(p->left,out); out.push_back(p->key); collect(p->right,out);
@@ -229,6 +233,7 @@ public:
     ~BST(){ clear(root); }
     void insert(int x){ root=add(root,x); }
     void erase(int x){ root=remove(root,x); }
+    // Follow only the branch that can contain the key.
     bool contains(int x) const {
         Node* p=root;
         while(p){
@@ -256,6 +261,7 @@ int main(){
 ### Python
 
 ~~~python
+# Maintain smaller keys on the left and larger keys on the right.
 class Node:
     def __init__(self, key):
         self.key = key
@@ -266,6 +272,7 @@ class BST:
         self.root = None
 
     def insert(self, x):
+        # Follow search order to find the insertion position.
         def add(p):
             if p is None:
                 return Node(x)
@@ -277,6 +284,7 @@ class BST:
         self.root = add(self.root)
 
     def erase(self, x):
+        # Replace a two-child node with its inorder successor.
         def remove(p, key):
             if p is None:
                 return None
@@ -297,6 +305,7 @@ class BST:
             return p
         self.root = remove(self.root, x)
 
+    # Follow only the branch that can contain the key.
     def contains(self, x):
         p = self.root
         while p is not None:
@@ -307,6 +316,7 @@ class BST:
 
     def keys(self):
         out = []
+        # Visit keys in sorted order using inorder traversal.
         def walk(p):
             if p is not None:
                 walk(p.left)

@@ -189,6 +189,7 @@ The following programs use integer vertices from zero through $V-1$. Topological
 #include <vector>
 using namespace std;
 using Graph=vector<vector<int>>;
+// Record distance and predecessor on first discovery.
 pair<vector<int>,vector<int>> bfs(const Graph& g,int s){
     vector<int>d(g.size(),-1),p(g.size(),-1);queue<int>q;
     d[s]=0;q.push(s);
@@ -198,10 +199,12 @@ pair<vector<int>,vector<int>> bfs(const Graph& g,int s){
     }
     return {d,p};
 }
+// Finish each reachable branch before returning.
 void dfs(const Graph& g,int u,vector<bool>& seen,vector<int>& out){
     seen[u]=true;out.push_back(u);
     for(int v:g[u])if(!seen[v])dfs(g,v,seen,out);
 }
+// Use a stack to replace recursive calls.
 vector<int> iterative(const Graph& g,int s){
     vector<bool> seen(g.size());vector<int> out;stack<int> st;st.push(s);
     while(!st.empty()){
@@ -211,11 +214,13 @@ vector<int> iterative(const Graph& g,int s){
     }
     return out;
 }
+// Start a traversal from each unvisited component.
 int components(const Graph& g){
     vector<bool> seen(g.size());vector<int> out;int count=0;
     for(int u=0;u<int(g.size());++u)if(!seen[u]){++count;dfs(g,u,seen,out);}
     return count;
 }
+// Ignore the edge back to the parent.
 bool undirected_cycle(const Graph& g){
     vector<bool> seen(g.size());
     function<bool(int,int)> walk=[&](int u,int parent){
@@ -229,6 +234,7 @@ bool undirected_cycle(const Graph& g){
     for(int u=0;u<int(g.size());++u)if(!seen[u] && walk(u,-1))return true;
     return false;
 }
+// Detect edges into the active recursion path.
 bool directed_cycle(const Graph& g){
     vector<int> state(g.size());
     function<bool(int)> walk=[&](int u){
@@ -241,6 +247,7 @@ bool directed_cycle(const Graph& g){
     for(int u=0;u<int(g.size());++u)if(!state[u] && walk(u))return true;
     return false;
 }
+// Process vertices with no remaining incoming edges.
 optional<vector<int>> topo(const Graph& g){
     vector<int> d(g.size()),out;queue<int> q;
     for(auto& row:g)for(int v:row)++d[v];
@@ -268,6 +275,7 @@ int main(){
 ~~~python
 from collections import deque
 
+# Record distance and predecessor on first discovery.
 def bfs(g,s):
     d,p=[-1]*len(g),[-1]*len(g)
     q=deque([s]);d[s]=0
@@ -279,6 +287,7 @@ def bfs(g,s):
                 q.append(v)
     return d,p
 
+# Finish each reachable branch before returning.
 def dfs(g,u,seen,out):
     seen[u]=True
     out.append(u)
@@ -286,6 +295,7 @@ def dfs(g,u,seen,out):
         if not seen[v]:
             dfs(g,v,seen,out)
 
+# Use a stack to replace recursive calls.
 def iterative(g,s):
     seen=[False]*len(g)
     out,st=[],[s]
@@ -298,6 +308,7 @@ def iterative(g,s):
         st.extend(v for v in reversed(g[u]) if not seen[v])
     return out
 
+# Start a traversal from each unvisited component.
 def components(g):
     seen=[False]*len(g)
     count=0
@@ -307,6 +318,7 @@ def components(g):
             dfs(g,u,seen,[])
     return count
 
+# Ignore the edge back to the parent.
 def undirected_cycle(g):
     seen=[False]*len(g)
     def walk(u,parent):
@@ -319,6 +331,7 @@ def undirected_cycle(g):
         return False
     return any(not seen[u] and walk(u,-1) for u in range(len(g)))
 
+# Detect edges into the active recursion path.
 def directed_cycle(g):
     state=[0]*len(g)
     def walk(u):
@@ -330,6 +343,7 @@ def directed_cycle(g):
         return False
     return any(state[u]==0 and walk(u) for u in range(len(g)))
 
+# Process vertices with no remaining incoming edges.
 def topo(g):
     d=[0]*len(g)
     for row in g:

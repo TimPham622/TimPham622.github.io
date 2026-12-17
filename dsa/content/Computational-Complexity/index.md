@@ -169,6 +169,7 @@ These examples implement exact backtracking SAT and direct TSP enumeration for s
 #include <numeric>
 #include <vector>
 using namespace std;
+// Search partial assignments and prune unsatisfied clauses.
 bool sat(int n,const vector<vector<int>>& clauses){
     vector<int> a(n+1,-1);
     function<bool()> solve=[&](){
@@ -190,6 +191,7 @@ bool sat(int n,const vector<vector<int>>& clauses){
     };
     return solve();
 }
+// Fix the start city and enumerate remaining orders.
 long long tsp(const vector<vector<int>>& w){
     int n=w.size();if(n<=1)return 0;
     vector<int> p(n-1);iota(p.begin(),p.end(),1);
@@ -201,6 +203,7 @@ long long tsp(const vector<vector<int>>& w){
     }while(next_permutation(p.begin(),p.end()));
     return best;
 }
+// Encode graph edges as low-cost tour steps.
 vector<vector<int>> reduction(const vector<vector<int>>& adj){
     int n=adj.size();vector<vector<int>> w(n,vector<int>(n));
     for(int i=0;i<n;++i)for(int j=0;j<n;++j)
@@ -221,6 +224,7 @@ int main(){
 ~~~python
 from itertools import permutations
 
+# Search partial assignments and prune unsatisfied clauses.
 def sat(n,clauses):
     a=[None]*(n+1)
     def solve():
@@ -244,6 +248,7 @@ def sat(n,clauses):
         return False
     return solve()
 
+# Fix the start city and enumerate remaining orders.
 def tsp(w):
     n=len(w)
     if n<=1:
@@ -258,6 +263,7 @@ def tsp(w):
         best=min(best,cost+w[u][0])
     return best
 
+# Encode graph edges as low-cost tour steps.
 def reduction(adj):
     n=len(adj)
     return [[0 if i==j else (1 if adj[i][j] else 2)

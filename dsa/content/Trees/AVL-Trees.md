@@ -220,20 +220,25 @@ These owning set implementations maintain stored heights and expose insertion, d
 #include <set>
 #include <random>
 #include <climits>
+// Store heights so imbalance can be detected after updates.
 class AVL {
     struct Node { int key; Node* left=nullptr; Node* right=nullptr; int height=0; };
     Node* root=nullptr;
     static int h(Node* p){ return p ? p->height : -1; }
     static int b(Node* p){ return h(p->left)-h(p->right); }
+    // Recompute height from the taller child.
     static void update(Node* p){ p->height=1+std::max(h(p->left),h(p->right)); }
+    // Promote the left child and update affected heights.
     static Node* right(Node* p){
         Node* q=p->left; p->left=q->right; q->right=p;
         update(p); update(q); return q;
     }
+    // Promote the right child and update affected heights.
     static Node* left(Node* p){
         Node* q=p->right; p->right=q->left; q->left=p;
         update(p); update(q); return q;
     }
+    // Apply single or double rotations to restore balance.
     static Node* repair(Node* p){
         update(p);
         if(b(p)>1){
@@ -246,12 +251,14 @@ class AVL {
         }
         return p;
     }
+    // Insert in search order, repairing on the return path.
     static Node* add(Node* p,int x){
         if(!p) return new Node{x};
         if(x<p->key) p->left=add(p->left,x);
         else if(x>p->key) p->right=add(p->right,x);
         return repair(p);
     }
+    // Delete in search order, then repair the affected ancestors.
     static Node* remove(Node* p,int x){
         if(!p) return nullptr;
         if(x<p->key) p->left=remove(p->left,x);
@@ -275,6 +282,7 @@ class AVL {
         if(!p) return;
         clear(p->left); clear(p->right); delete p;
     }
+    // Verify ordering, stored heights and balance at each node.
     static int check(Node* p,long long low,long long high){
         if(!p) return -1;
         assert(low<p->key && p->key<high);
@@ -320,6 +328,7 @@ int main(){
 ### Python
 
 ~~~python
+# Store heights so imbalance can be detected after updates.
 class Node:
     def __init__(self,key):
         self.key = key
@@ -332,9 +341,11 @@ def h(p):
 def b(p):
     return h(p.left)-h(p.right)
 
+# Recompute height from the taller child.
 def update(p):
     p.height = 1+max(h(p.left),h(p.right))
 
+# Promote the left child and update affected heights.
 def rotate_right(p):
     q = p.left
     p.left, q.right = q.right, p
@@ -342,6 +353,7 @@ def rotate_right(p):
     update(q)
     return q
 
+# Promote the right child and update affected heights.
 def rotate_left(p):
     q = p.right
     p.right, q.left = q.left, p
@@ -349,6 +361,7 @@ def rotate_left(p):
     update(q)
     return q
 
+# Apply single or double rotations to restore balance.
 def repair(p):
     update(p)
     if b(p)>1:
@@ -366,6 +379,7 @@ class AVL:
         self.root = None
 
     def insert(self,x):
+        # Insert in search order, repairing on the return path.
         def add(p):
             if p is None:
                 return Node(x)
@@ -377,6 +391,7 @@ class AVL:
         self.root=add(self.root)
 
     def erase(self,x):
+        # Delete in search order, then repair the affected ancestors.
         def remove(p,key):
             if p is None:
                 return None
@@ -416,6 +431,7 @@ class AVL:
         return out
 
     def validate(self):
+        # Verify ordering, stored heights and balance at each node.
         def check(p,low,high):
             if p is None:
                 return -1

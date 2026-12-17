@@ -159,12 +159,14 @@ The trace functions collect the displayed values so that we can compare their ou
 #include <vector>
 #include <stack>
 
+// Accumulate the product without recursive calls.
 long long factorial_iterative(int n){
     long long result=1;
     for(int i=1;i<=n;++i) result*=i;
     return result;
 }
 
+// Record values before and after the recursive call.
 void trace(int n,std::vector<int>& out){
     if(n==0) return;
     out.push_back(n);
@@ -172,6 +174,7 @@ void trace(int n,std::vector<int>& out){
     out.push_back(n);
 }
 
+// Store pending work explicitly to reproduce unwinding.
 std::vector<int> trace_iterative(int n){
     std::vector<int> out;
     std::stack<int> s;
@@ -198,12 +201,14 @@ int main(){
 ### Python
 
 ~~~python
+# Accumulate the product without recursive calls.
 def factorial_iterative(n):
     result = 1
     for i in range(1,n+1):
         result *= i
     return result
 
+# Record values before and after the recursive call.
 def trace(n,out):
     if n == 0:
         return
@@ -211,6 +216,7 @@ def trace(n,out):
     trace(n-1,out)
     out.append(n)
 
+# Store pending work explicitly to reproduce unwinding.
 def trace_iterative(n):
     out, s = [], []
     for i in range(n,0,-1):

@@ -196,11 +196,13 @@ The Sudoku solver assumes valid initial clues and uses zero for empty. The searc
 #include <vector>
 using namespace std;
 using Board=vector<vector<int>>;
+// Reject conflicts in the row, column or box.
 bool allowed(const Board& b,int r,int c,int x){
     for(int i=0;i<9;++i)
         if(b[r][i]==x || b[i][c]==x || b[r/3*3+i/3][c/3*3+i%3]==x)return false;
     return true;
 }
+// Try each valid digit; undo failed choices.
 bool sudoku(Board& b){
     for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(!b[r][c]){
         for(int x=1;x<=9;++x)if(allowed(b,r,c,x)){
@@ -212,12 +214,14 @@ bool sudoku(Board& b){
     }
     return true;
 }
+// Explore inclusion and exclusion at each position.
 void subsets(const vector<int>& a,int i,vector<int>& chosen,vector<vector<int>>& out){
     if(i==int(a.size())){out.push_back(chosen);return;}
     subsets(a,i+1,chosen,out);
     chosen.push_back(a[i]);subsets(a,i+1,chosen,out);chosen.pop_back();
 }
 using Graph=vector<vector<pair<int,int>>>;
+// Prioritise the frontier using the chosen heuristic.
 long long search(const Graph& g,int s,int goal,const vector<int>& h,bool greedy){
     const long long INF=1LL<<60;
     vector<long long>d(g.size(),INF);
@@ -252,10 +256,12 @@ int main(){
 ~~~python
 import heapq
 
+# Reject conflicts in the row, column or box.
 def allowed(b,r,c,x):
     return all(b[r][i]!=x and b[i][c]!=x and
                b[r//3*3+i//3][c//3*3+i%3]!=x for i in range(9))
 
+# Try each valid digit; undo failed choices.
 def sudoku(b):
     for r in range(9):
         for c in range(9):
@@ -269,6 +275,7 @@ def sudoku(b):
                 return False
     return True
 
+# Explore inclusion and exclusion at each position.
 def subsets(a):
     chosen,out=[],[]
     def walk(i):
@@ -282,6 +289,7 @@ def subsets(a):
     walk(0)
     return out
 
+# Prioritise the frontier using the chosen heuristic.
 def search(g,s,goal,h,greedy=False):
     d=[float("inf")]*len(g)
     d[s]=0

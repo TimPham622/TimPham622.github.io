@@ -135,6 +135,7 @@ Both programs accept a batch of tasks and dependency pairs. They return a list o
 #include <utility>
 #include <vector>
 
+// Schedule ready tasks by priority, respecting dependencies.
 struct Ready {
     int priority;
     int id;
@@ -147,6 +148,7 @@ struct LowerPriority {
     }
 };
 
+// Track each task's remaining prerequisite count.
 std::optional<std::vector<int>> schedule(
     const std::vector<std::pair<int, int>>& tasks,
     const std::vector<std::pair<int, int>>& dependencies
@@ -174,11 +176,13 @@ std::optional<std::vector<int>> schedule(
     }
 
     std::vector<int> order;
+    // Run the highest-priority task with no remaining dependencies.
     while (!ready.empty()) {
         int id = ready.top().id;
         ready.pop();
         order.push_back(id);
 
+        // Release dependants only after their last prerequisite.
         for (int dependent : next[id]) {
             if (--remaining[dependent] == 0)
                 ready.push({priority.at(dependent), dependent});
@@ -230,6 +234,7 @@ int main() {
 import heapq
 
 
+# Track each task's remaining prerequisite count.
 def schedule(tasks, dependencies):
     priority = {}
     remaining = {}
@@ -253,10 +258,12 @@ def schedule(tasks, dependencies):
             heapq.heappush(ready, (-urgency, task_id))
 
     order = []
+    # Run the highest-priority task with no remaining dependencies.
     while ready:
         _, task_id = heapq.heappop(ready)
         order.append(task_id)
 
+        # Release dependants only after their last prerequisite.
         for dependent in next_tasks.get(task_id, []):
             remaining[dependent] -= 1
             if remaining[dependent] == 0:

@@ -144,6 +144,7 @@ These are complete programs. Each uses the same sentinel-node algorithm and test
 #include <optional>
 #include <unordered_map>
 
+// Combine key lookup with a list ordered by recency.
 class LRUCache {
     struct Node {
         int key;
@@ -157,11 +158,13 @@ class LRUCache {
     Node tail{0, 0};
     std::unordered_map<int, Node*> nodes;
 
+    // Detach a node without losing its neighbours.
     void unlink(Node* x) {
         x->prev->next = x->next;
         x->next->prev = x->prev;
     }
 
+    // Place the most recently used node at the tail.
     void append(Node* x) {
         x->prev = tail.prev;
         x->next = &tail;
@@ -187,6 +190,7 @@ public:
         }
     }
 
+    // Move a hit to the most recent position.
     std::optional<int> get(int key) {
         auto it = nodes.find(key);
         if (it == nodes.end()) return std::nullopt;
@@ -196,6 +200,7 @@ public:
         return x->value;
     }
 
+    // Update recency and evict the least recent entry.
     void put(int key, int value) {
         if (capacity == 0) return;
         auto it = nodes.find(key);
@@ -261,6 +266,7 @@ int main() {
 ### Python
 
 ~~~python
+# Combine key lookup with a list ordered by recency.
 class Node:
     def __init__(self, key=0, value=0):
         self.key = key
@@ -280,16 +286,19 @@ class LRUCache:
         self.head.next = self.tail
         self.tail.prev = self.head
 
+    # Detach a node without losing its neighbours.
     def _unlink(self, node):
         node.prev.next = node.next
         node.next.prev = node.prev
 
+    # Place the most recently used node at the tail.
     def _append(self, node):
         node.prev = self.tail.prev
         node.next = self.tail
         self.tail.prev.next = node
         self.tail.prev = node
 
+    # Move a hit to the most recent position.
     def get(self, key):
         node = self.nodes.get(key)
         if node is None:
@@ -298,6 +307,7 @@ class LRUCache:
         self._append(node)
         return node.value
 
+    # Update recency and evict the least recent entry.
     def put(self, key, value):
         if self.capacity == 0:
             return

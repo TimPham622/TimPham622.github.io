@@ -375,6 +375,7 @@ We now have everything needed to write the algorithm. Sift down chooses the larg
 #include <vector>
 #include <utility>
 
+// Move down through the larger child until ordered.
 void sift_down(std::vector<int>& a, std::size_t i) {
     const std::size_t n = a.size();
 
@@ -395,6 +396,7 @@ void sift_down(std::vector<int>& a, std::size_t i) {
     }
 }
 
+// Repair internal nodes from the bottom upwards.
 void build_max_heap(std::vector<int>& a) {
     // Count backwards without underflowing size_t.
     for (std::size_t i = a.size() / 2; i > 0; --i) {
@@ -426,6 +428,7 @@ The standard library also provides `std::make_heap` (in the algorithm header). I
 #include <algorithm>
 #include <vector>
 
+// Build a max-heap in place.
 std::vector<int> a{4, 10, 3, 5, 1, 8, 2};
 std::make_heap(a.begin(), a.end());
 ~~~
@@ -437,6 +440,7 @@ This library example is a snippet, rather than a complete program. Different cor
 The same algorithm translates almost line for line into Python.
 
 ~~~python
+# Move down through the larger child until ordered.
 def sift_down(a, i):
     n = len(a)
     while i < n // 2:
@@ -452,6 +456,7 @@ def sift_down(a, i):
         i = child
 
 
+# Repair internal nodes from the bottom upwards.
 def build_max_heap(a):
     for i in range(len(a) // 2 - 1, -1, -1):
         sift_down(a, i)
@@ -473,6 +478,7 @@ Python's heapq module traditionally builds **min-heaps**. Python 3.14 and later 
 ~~~python
 import heapq
 
+# Heapify in place using the default min-heap.
 a = [4, 10, 3, 5, 1, 8, 2]
 heapq.heapify(a)  # min-heap
 ~~~
@@ -482,6 +488,7 @@ For a max-heap in Python 3.14 or later:
 ~~~python
 import heapq
 
+# Heapify in place using the max-heap API.
 a = [4, 10, 3, 5, 1, 8, 2]
 heapq.heapify_max(a)
 ~~~

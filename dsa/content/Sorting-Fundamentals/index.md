@@ -177,6 +177,7 @@ Each function changes its input list. Compare all three against a library sort, 
 #include <cassert>
 #include <vector>
 using namespace std;
+// Choose the smallest remaining value for the next position.
 void selection(vector<int>& a){
     int n=a.size();
     for(int i=0;i+1<n;++i){
@@ -185,6 +186,7 @@ void selection(vector<int>& a){
         swap(a[i],a[best]);
     }
 }
+// Move larger adjacent values towards the end.
 void bubble(vector<int>& a){
     for(int end=int(a.size())-1;end>0;--end){
         bool changed=false;
@@ -194,6 +196,7 @@ void bubble(vector<int>& a){
         if(!changed)break;
     }
 }
+// Shift larger entries to insert into the sorted prefix.
 void insertion(vector<int>& a){
     for(int i=1;i<int(a.size());++i){
         int x=a[i],j=i;
@@ -201,6 +204,7 @@ void insertion(vector<int>& a){
         a[j]=x;
     }
 }
+// Find the first position whose value is not smaller.
 int lower(const vector<int>& a,int x){
     int lo=0,hi=a.size();
     while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}
@@ -217,6 +221,7 @@ int main(){
 
 ### Python
 ~~~python
+# Choose the smallest remaining value for the next position.
 def selection(a):
     for i in range(len(a)-1):
         best=i
@@ -225,6 +230,7 @@ def selection(a):
                 best=j
         a[i],a[best]=a[best],a[i]
 
+# Move larger adjacent values towards the end.
 def bubble(a):
     for end in range(len(a)-1,0,-1):
         changed=False
@@ -235,6 +241,7 @@ def bubble(a):
         if not changed:
             break
 
+# Shift larger entries to insert into the sorted prefix.
 def insertion(a):
     for i in range(1,len(a)):
         x,j=a[i],i
@@ -243,6 +250,7 @@ def insertion(a):
             j-=1
         a[j]=x
 
+# Find the first position whose value is not smaller.
 def lower(a,x):
     lo,hi=0,len(a)
     while lo<hi:

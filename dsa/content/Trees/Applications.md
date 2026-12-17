@@ -110,6 +110,7 @@ Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h
 ~~~cpp
 #include <vector>
 #include <stack>
+// Visit the left subtree, node and right subtree.
 class Solution {
 public:
     std::vector<int> inorderTraversal(TreeNode* root){
@@ -130,6 +131,7 @@ public:
 **Python**
 
 ~~~python
+# Visit the left subtree, node and right subtree.
 class Solution:
     def inorderTraversal(self, root):
         out, s = [], []
@@ -181,6 +183,7 @@ Save the queue size before each round; new children belong to the next level. Th
 
 ~~~cpp
 #include <queue>
+// Count the longest root-to-leaf path in nodes.
 class Solution {
 public:
     int maxDepth(TreeNode* root){
@@ -206,6 +209,7 @@ public:
 
 ~~~python
 from collections import deque
+# Count the longest root-to-leaf path in nodes.
 class Solution:
     def maxDepth(self, root):
         if root is None:
@@ -250,6 +254,7 @@ Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree $h$ can b
 **C++17**
 
 ~~~cpp
+// Follow only the branch that can contain the key.
 class Solution {
 public:
     TreeNode* searchBST(TreeNode* root,int val){
@@ -263,6 +268,7 @@ public:
 **Python**
 
 ~~~python
+# Follow only the branch that can contain the key.
 class Solution:
     def searchBST(self, root, val):
         while root is not None and root.val != val:
@@ -310,6 +316,7 @@ The finish action is processed only after both children have produced heights. S
 #include <utility>
 #include <algorithm>
 #include <cstdlib>
+// Compute subtree heights while propagating imbalance.
 class Solution {
 public:
     bool isBalanced(TreeNode* root){
@@ -338,6 +345,7 @@ public:
 **Python**
 
 ~~~python
+# Compute subtree heights while propagating imbalance.
 class Solution:
     def isBalanced(self, root):
         tasks, heights = [(root, False)], []
@@ -403,6 +411,7 @@ Worst-case time is $O(n)$ because every value may belong to the range. More prec
 
 ~~~cpp
 #include <stack>
+// Skip subtrees whose keys cannot lie in the range.
 class Solution {
 public:
     int rangeSumBST(TreeNode* root,int low,int high){
@@ -424,6 +433,7 @@ public:
 **Python**
 
 ~~~python
+# Skip subtrees whose keys cannot lie in the range.
 class Solution:
     def rangeSumBST(self, root, low, high):
         s, total = [root], 0

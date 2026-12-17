@@ -275,6 +275,7 @@ The following code implements the same ideas from Sections $B$ to $G$. Read the 
 #include <utility>
 #include <vector>
 
+// Store the maximum at the root of the heap.
 class MaxPriorityQueue {
     std::vector<int> a;
 
@@ -288,6 +289,7 @@ public:
         return a[0];
     }
 
+    // Append the value, then restore order towards the root.
     void push(int value) {
         a.push_back(value);
         std::size_t i = a.size() - 1;
@@ -300,6 +302,7 @@ public:
         }
     }
 
+    // Replace the root with the last value and sift down.
     int pop() {
         int result = top();
         a[0] = a.back();
@@ -339,6 +342,7 @@ int main() {
 #include <queue>
 #include <vector>
 
+// Compare the default max-heap with a min-heap.
 int main() {
     std::priority_queue<int> max_q;
     for (int p : {2, 5, 9}) max_q.push(p);
@@ -359,6 +363,7 @@ int main() {
 #include <string>
 #include <tuple>
 
+// Break priority ties by earlier arrival.
 int main() {
     using Job = std::tuple<int, int, std::string>;
     std::priority_queue<Job> jobs;
@@ -382,6 +387,7 @@ int main() {
 **From scratch.** The double slash operator performs floor division for the indices.
 
 ~~~python
+# Store the maximum at the root of the heap.
 class MaxPriorityQueue:
     def __init__(self):
         self.a = []
@@ -394,6 +400,7 @@ class MaxPriorityQueue:
             raise IndexError("empty queue")
         return self.a[0]
 
+    # Append the value, then restore order towards the root.
     def push(self, value):
         self.a.append(value)
         i = len(self.a) - 1
@@ -405,6 +412,7 @@ class MaxPriorityQueue:
             self.a[p], self.a[i] = self.a[i], self.a[p]
             i = p
 
+    # Replace the root with the last value and sift down.
     def pop(self):
         result = self.top()
         self.a[0] = self.a[-1]
@@ -437,6 +445,7 @@ assert q.empty()
 ~~~python
 import heapq
 
+# Heapify priorities before removing the smallest.
 min_q = [2, 5, 9]
 heapq.heapify(min_q)
 assert heapq.heappop(min_q) == 2
@@ -454,6 +463,7 @@ assert -heapq.heappop(max_q) == 9
 ~~~python
 import heapq
 
+# Break priority ties by earlier arrival.
 jobs = []
 for arrival, (priority, name) in enumerate([
     (2, "Backup"), (5, "Download"),
@@ -517,6 +527,7 @@ The first removal must happen before we read the second stone. Otherwise we woul
 #include <queue>
 #include <vector>
 
+// Remove the two heaviest stones; reinsert their difference.
 class Solution {
 public:
     int lastStoneWeight(std::vector<int>& stones) {
@@ -535,6 +546,7 @@ public:
 import heapq
 from typing import List
 
+# Remove the two heaviest stones; reinsert their difference.
 class Solution:
     def lastStoneWeight(self, stones: List[int]) -> int:
         q = [-x for x in stones]
@@ -593,6 +605,7 @@ For example, replacing 16 with 4 decreases the total by 12. There is no need to 
 #include <queue>
 #include <vector>
 
+// Replace the largest pile and adjust the running total.
 class Solution {
 public:
     long long pickGifts(std::vector<int>& gifts, int k) {
@@ -617,6 +630,7 @@ import heapq
 from math import isqrt
 from typing import List
 
+# Replace the largest pile and adjust the running total.
 class Solution:
     def pickGifts(self, gifts: List[int], k: int) -> int:
         q = [-x for x in gifts]
@@ -684,10 +698,12 @@ Start with an empty min-heap and call `INSERT_SCORE` for every initial score. On
 #include <queue>
 #include <vector>
 
+// Keep only the k largest values in a min-heap.
 class KthLargest {
     int k;
     std::priority_queue<int, std::vector<int>, std::greater<int>> q;
 
+    // Discard the smallest value when the heap exceeds k.
     void insert(int val) {
         q.push(val);
         if (q.size() > static_cast<std::size_t>(k)) q.pop();
@@ -709,6 +725,7 @@ public:
 import heapq
 from typing import List
 
+# Keep only the k largest values in a min-heap.
 class KthLargest:
     def __init__(self, k: int, nums: List[int]):
         self.k = k
@@ -716,6 +733,7 @@ class KthLargest:
         for x in nums:
             self._insert(x)
 
+    # Discard the smallest value when the heap exceeds k.
     def _insert(self, val: int):
         heapq.heappush(self.q, val)
         if len(self.q) > self.k:

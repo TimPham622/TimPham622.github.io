@@ -126,12 +126,15 @@ The examples use non-owning connections between separately stored nodes. This av
 ### C++17
 ~~~cpp
 #include <cassert>
+// Use different pointer speeds to detect repeated positions.
 struct Node{int value;Node* next=nullptr;};
+// Move the fast pointer two steps per slow step.
 Node* middle(Node* head){
     Node *slow=head,*fast=head;
     while(fast && fast->next){slow=slow->next;fast=fast->next->next;}
     return slow;
 }
+// A meeting inside the cycle confirms a loop.
 Node* meeting(Node* head){
     Node *slow=head,*fast=head;
     while(fast && fast->next){
@@ -140,12 +143,14 @@ Node* meeting(Node* head){
     }
     return nullptr;
 }
+// Advance equally from the head and meeting point.
 Node* cycle_entry(Node* head){
     Node* p=meeting(head);
     if(!p)return nullptr;
     while(p!=head){p=p->next;head=head->next;}
     return head;
 }
+// Count steps around the loop back to the meeting point.
 int cycle_length(Node* head){
     Node* p=meeting(head);
     if(!p)return 0;
@@ -165,11 +170,13 @@ int main(){
 
 ### Python
 ~~~python
+# Use different pointer speeds to detect repeated positions.
 class Node:
     def __init__(self,value):
         self.value=value
         self.next=None
 
+# Move the fast pointer two steps per slow step.
 def middle(head):
     slow=fast=head
     while fast is not None and fast.next is not None:
@@ -177,6 +184,7 @@ def middle(head):
         fast=fast.next.next
     return slow
 
+# A meeting inside the cycle confirms a loop.
 def meeting(head):
     slow=fast=head
     while fast is not None and fast.next is not None:
@@ -186,6 +194,7 @@ def meeting(head):
             return slow
     return None
 
+# Advance equally from the head and meeting point.
 def cycle_entry(head):
     p=meeting(head)
     if p is None:
@@ -195,6 +204,7 @@ def cycle_entry(head):
         head=head.next
     return head
 
+# Count steps around the loop back to the meeting point.
 def cycle_length(head):
     p=meeting(head)
     if p is None:

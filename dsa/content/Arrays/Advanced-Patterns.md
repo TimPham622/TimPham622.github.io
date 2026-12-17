@@ -250,11 +250,13 @@ The examples use valid ranges, positive target and positive values for the minim
 #include <vector>
 using namespace std;
 using ll=long long;
+// Keep one copy of each consecutive value.
 int unique_prefix(vector<int>& a){
     int w=0;
     for(int x:a)if(w==0 || x!=a[w-1])a[w++]=x;
     return w;
 }
+// Shrink the window until all characters are unique.
 int longest_unique(const string& s){
     array<int,256> count{};int l=0,best=0;
     for(int r=0;r<int(s.size());++r){
@@ -264,6 +266,7 @@ int longest_unique(const string& s){
     }
     return best;
 }
+// Shrink each qualifying window to minimise its length.
 int min_window(const vector<int>& a,ll target){
     int n=a.size(),l=0,best=n+1;ll sum=0;
     for(int r=0;r<n;++r){
@@ -272,17 +275,20 @@ int min_window(const vector<int>& a,ll target){
     }
     return best==n+1?0:best;
 }
+// Count earlier prefixes differing by the target sum.
 ll count_sum(const vector<int>& a,ll k){
     unordered_map<ll,ll> f{{0,1}};ll p=0,ans=0;
     for(int x:a){p+=x;ans+=f[p-k];++f[p];}
     return ans;
 }
+// Mark range boundaries, then accumulate their effects.
 vector<ll> updates(vector<ll> a,const vector<tuple<int,int,ll>>& changes){
     vector<ll>d(a.size()+1);ll run=0;
     for(auto [l,r,v]:changes){d[l]+=v;d[r]-=v;}
     for(size_t i=0;i<a.size();++i){run+=d[i];a[i]+=run;}
     return a;
 }
+// Build cumulative sums using inclusion-exclusion.
 vector<vector<ll>> prefix2(const vector<vector<int>>& a){
     int R=a.size(),C=R?a[0].size():0;
     vector<vector<ll>> p(R+1,vector<ll>(C+1));
@@ -290,6 +296,7 @@ vector<vector<ll>> prefix2(const vector<vector<int>>& a){
         p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c];
     return p;
 }
+// Subtract overlapping prefix regions to isolate the rectangle.
 ll rectangle(const vector<vector<ll>>& p,int r,int c,int R,int C){
     return p[R][C]-p[r][C]-p[R][c]+p[r][c];
 }
@@ -307,6 +314,7 @@ int main(){
 ### Python
 ~~~python
 from collections import defaultdict
+# Keep one copy of each consecutive value.
 def unique_prefix(a):
     w=0
     for x in a:
@@ -315,6 +323,7 @@ def unique_prefix(a):
             w+=1
     return w
 
+# Shrink the window until all characters are unique.
 def longest_unique(s):
     count=defaultdict(int)
     l=best=0
@@ -326,6 +335,7 @@ def longest_unique(s):
         best=max(best,r-l+1)
     return best
 
+# Shrink each qualifying window to minimise its length.
 def min_window(a,target):
     l=total=0
     best=len(a)+1
@@ -337,6 +347,7 @@ def min_window(a,target):
             l+=1
     return 0 if best>len(a) else best
 
+# Count earlier prefixes differing by the target sum.
 def count_sum(a,k):
     f={0:1}
     p=ans=0
@@ -346,6 +357,7 @@ def count_sum(a,k):
         f[p]=f.get(p,0)+1
     return ans
 
+# Mark range boundaries, then accumulate their effects.
 def updates(a,changes):
     d=[0]*(len(a)+1)
     for l,r,v in changes:
@@ -358,6 +370,7 @@ def updates(a,changes):
         out.append(x+run)
     return out
 
+# Build cumulative sums using inclusion-exclusion.
 def prefix2(a):
     R,C=len(a),len(a[0]) if a else 0
     p=[[0]*(C+1) for _ in range(R+1)]
@@ -366,6 +379,7 @@ def prefix2(a):
             p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c]
     return p
 
+# Subtract overlapping prefix regions to isolate the rectangle.
 def rectangle(p,r,c,R,C):
     return p[R][C]-p[r][C]-p[R][c]+p[r][c]
 

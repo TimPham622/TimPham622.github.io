@@ -104,11 +104,14 @@ We return true only when union changes the group partition. This makes it easy t
 #include <utility>
 #include <vector>
 using namespace std;
+// Track component representatives and sizes.
 struct DSU{
     vector<int> parent,size;
     int groups;
     DSU(int n):parent(n),size(n,1),groups(n){iota(parent.begin(),parent.end(),0);}
+    // Compress the path to the representative.
     int find(int x){return parent[x]==x?x:parent[x]=find(parent[x]);}
+    // Attach the smaller component to the larger one.
     bool unite(int a,int b){
         a=find(a);b=find(b);
         if(a==b)return false;
@@ -127,17 +130,20 @@ int main(){
 
 ### Python
 ~~~python
+# Track component representatives and sizes.
 class DSU:
     def __init__(self,n):
         self.parent=list(range(n))
         self.size=[1]*n
         self.groups=n
 
+    # Compress the path to the representative.
     def find(self,x):
         if self.parent[x]!=x:
             self.parent[x]=self.find(self.parent[x])
         return self.parent[x]
 
+    # Attach the smaller component to the larger one.
     def unite(self,a,b):
         a,b=self.find(a),self.find(b)
         if a==b:

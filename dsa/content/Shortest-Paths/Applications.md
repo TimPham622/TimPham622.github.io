@@ -34,6 +34,7 @@ $O((V+E) \log(E+2))$ time and $O(V+E)$ storage, including adjacency and the lazy
 #include <queue>
 #include <vector>
 using namespace std;
+// Relax shorter paths in increasing distance order.
 class Solution{
 public:
     int networkDelayTime(vector<vector<int>>& times,int n,int k){
@@ -54,6 +55,7 @@ public:
 
 ~~~python
 import heapq
+# Relax shorter paths in increasing distance order.
 class Solution:
     def networkDelayTime(self,times,n,k):
         g=[[] for _ in range(n+1)]
@@ -96,6 +98,7 @@ $O((k+1)(V+E))$ time, $O(V)$ auxiliary space. The copy preserves the number-of-f
 #include <algorithm>
 #include <vector>
 using namespace std;
+// Use separate distance layers to enforce the flight limit.
 class Solution{
 public:
     int findCheapestPrice(int n,vector<vector<int>>& f,int s,int t,int k){
@@ -113,6 +116,7 @@ public:
 **Python**
 
 ~~~python
+# Use separate distance layers to enforce the flight limit.
 class Solution:
     def findCheapestPrice(self,n,f,s,t,k):
         d=[float("inf")]*n;d[s]=0
@@ -159,6 +163,7 @@ There are $O(RC)$ grid vertices and edges. Time $O(RC \log(RC+1))$, working spac
 #include <tuple>
 #include <vector>
 using namespace std;
+// Minimise the largest edge effort along the path.
 class Solution{
 public:
     int minimumEffortPath(vector<vector<int>>& h){
@@ -182,6 +187,7 @@ public:
 
 ~~~python
 import heapq
+# Minimise the largest edge effort along the path.
 class Solution:
     def minimumEffortPath(self,h):
         R,C=len(h),len(h[0])

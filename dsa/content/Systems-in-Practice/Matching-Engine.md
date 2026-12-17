@@ -170,6 +170,7 @@ Both programs record trades in the order they happen. The C++ code uses `'B'` fo
 #include <unordered_set>
 #include <vector>
 
+// Match by best price, then by arrival order.
 struct Order {
     int id;
     int remaining;
@@ -190,6 +191,7 @@ class MatchingEngine {
     std::unordered_set<int> used_ids;
 
 public:
+    // Match crossing orders before resting any remaining quantity.
     std::vector<Trade> submit(int id, char side, int price, int quantity) {
         if (side != 'B' && side != 'S')
             throw std::invalid_argument("side must be B or S");
@@ -202,6 +204,7 @@ public:
         std::vector<Trade> trades;
 
         if (side == 'B') {
+            // Take the oldest order at the lowest eligible ask.
             while (remaining > 0 && !asks.empty() && asks.begin()->first <= price) {
                 auto level = asks.begin();
                 Order& resting = level->second.front();
@@ -214,6 +217,7 @@ public:
             }
             if (remaining > 0) bids[price].push_back({id, remaining});
         } else {
+            // Take the oldest order at the highest eligible bid.
             while (remaining > 0 && !bids.empty() && bids.begin()->first >= price) {
                 auto level = bids.begin();
                 Order& resting = level->second.front();
@@ -293,6 +297,7 @@ from bisect import insort
 from collections import deque
 
 
+# Match by best price, then by arrival order.
 class Order:
     def __init__(self, order_id, remaining):
         self.id = order_id
@@ -307,6 +312,7 @@ class MatchingEngine:
         self.ask_prices = []
         self.used_ids = set()
 
+    # Match crossing orders before resting any remaining quantity.
     def submit(self, order_id, side, price, quantity):
         if side not in ("B", "S"):
             raise ValueError("side must be B or S")
@@ -321,6 +327,7 @@ class MatchingEngine:
         opposite = self.asks if side == "B" else self.bids
         opposite_prices = self.ask_prices if side == "B" else self.bid_prices
 
+        # Stop matching when the best price no longer crosses.
         while remaining > 0 and opposite_prices:
             best = opposite_prices[0] if side == "B" else opposite_prices[-1]
             if side == "B" and best > price:
@@ -344,6 +351,7 @@ class MatchingEngine:
                 else:
                     opposite_prices.pop()
 
+        # Rest the unfilled quantity at its limit price.
         if remaining > 0:
             own = self.bids if side == "B" else self.asks
             own_prices = self.bid_prices if side == "B" else self.ask_prices

@@ -38,6 +38,7 @@ $O(V+E)$ time and $O(V+E)$ storage including the newly built adjacency list.
 #include <queue>
 #include <vector>
 using namespace std;
+// Explore reachable vertices without visiting any twice.
 class Solution{
 public:
     bool validPath(int n,vector<vector<int>>& edges,int s,int t){
@@ -57,6 +58,7 @@ public:
 
 ~~~python
 from collections import deque
+# Explore reachable vertices without visiting any twice.
 class Solution:
     def validPath(self,n,edges,s,t):
         g=[[] for _ in range(n)]
@@ -104,6 +106,7 @@ $O(RC)$ time for $R$ rows and $C$ columns. The stack can hold $O(RC)$ cells; the
 #include <vector>
 #include <stack>
 using namespace std;
+// Erase each visited land cell to avoid recounting islands.
 class Solution{
 public:
     int numIslands(vector<vector<char>>& g){
@@ -128,6 +131,7 @@ public:
 **Python**
 
 ~~~python
+# Erase each visited land cell to avoid recounting islands.
 class Solution:
     def numIslands(self,g):
         if not g or not g[0]:return 0
@@ -176,6 +180,7 @@ $O(V+E)$ time and $O(V+E)$ storage including adjacency.
 #include <vector>
 #include <queue>
 using namespace std;
+// Process courses whose remaining prerequisite count is zero.
 class Solution{
 public:
     bool canFinish(int n,vector<vector<int>>& p){
@@ -193,6 +198,7 @@ public:
 
 ~~~python
 from collections import deque
+# Process courses whose remaining prerequisite count is zero.
 class Solution:
     def canFinish(self,n,p):
         g=[[] for _ in range(n)];d=[0]*n

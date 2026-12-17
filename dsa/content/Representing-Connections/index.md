@@ -278,6 +278,7 @@ using Edge = tuple<int,int,int>;
 using Matrix = vector<vector<optional<int>>>;
 using Adj = vector<vector<pair<int,int>>>;
 
+// Mark each edge at its endpoint indices.
 Matrix to_matrix(int n, const vector<Edge>& edges, bool directed) {
     Matrix m(n, vector<optional<int>>(n));
     for (auto [u,v,w] : edges) {
@@ -287,6 +288,7 @@ Matrix to_matrix(int n, const vector<Edge>& edges, bool directed) {
     return m;
 }
 
+// Store neighbours together for each vertex.
 Adj to_adj(int n, const vector<Edge>& edges, bool directed) {
     Adj adj(n);
     for (auto [u,v,w] : edges) {
@@ -296,6 +298,7 @@ Adj to_adj(int n, const vector<Edge>& edges, bool directed) {
     return adj;
 }
 
+// Read each represented edge once.
 vector<Edge> from_matrix(const Matrix& m, bool directed) {
     vector<Edge> edges;
     int n = static_cast<int>(m.size());
@@ -306,6 +309,7 @@ vector<Edge> from_matrix(const Matrix& m, bool directed) {
     return edges;
 }
 
+// Avoid emitting both directions of an undirected edge.
 vector<Edge> from_adj(const Adj& adj, bool directed) {
     vector<Edge> edges;
     for (int u=0; u<static_cast<int>(adj.size()); ++u)
@@ -336,6 +340,7 @@ int main() {
 ### Python
 
 ~~~python
+# Mark each edge at its endpoint indices.
 def to_matrix(n, edges, directed=False):
     m = [[None] * n for _ in range(n)]
     for u, v, w in edges:
@@ -344,6 +349,7 @@ def to_matrix(n, edges, directed=False):
             m[v][u] = w
     return m
 
+# Store neighbours together for each vertex.
 def to_adj(n, edges, directed=False):
     adj = [[] for _ in range(n)]
     for u, v, w in edges:
@@ -352,12 +358,14 @@ def to_adj(n, edges, directed=False):
             adj[v].append((u, w))
     return adj
 
+# Read each represented edge once.
 def from_matrix(m, directed=False):
     return [(u, v, w)
             for u, row in enumerate(m)
             for v, w in enumerate(row)
             if (directed or u < v) and w is not None]
 
+# Avoid emitting both directions of an undirected edge.
 def from_adj(adj, directed=False):
     return [(u, v, w)
             for u, neighbours in enumerate(adj)

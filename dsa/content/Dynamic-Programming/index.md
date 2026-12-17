@@ -200,6 +200,7 @@ The staircase functions use small nonnegative $n$ (up to 91 for signed 64-bit co
 #include <functional>
 #include <vector>
 using namespace std;
+// Memoise each staircase count after computing it.
 long long top_down(int n){
     vector<long long> m(n+1,-1);
     function<long long(int)> f=[&](int k)->long long{
@@ -209,17 +210,20 @@ long long top_down(int n){
     };
     return f(n);
 }
+// Keep only the two preceding staircase counts.
 long long bottom_up(int n){
     long long a=1,b=1;
     for(int i=2;i<=n;++i){long long c=a+b;a=b;b=c;}
     return b;
 }
+// Extend smaller attainable amounts with one more coin.
 int coins(const vector<int>& a,int amount){
     vector<int>d(amount+1,amount+1);d[0]=0;
     for(int x=1;x<=amount;++x)
         for(int c:a)if(c<=x)d[x]=min(d[x],d[x-c]+1);
     return d[amount]>amount?-1:d[amount];
 }
+// Compare taking the item with leaving it behind.
 int knapsack_table(const vector<int>& w,const vector<int>& v,int W){
     int n=w.size();vector<vector<int>> d(n+1,vector<int>(W+1));
     for(int i=1;i<=n;++i)for(int c=0;c<=W;++c){
@@ -228,6 +232,7 @@ int knapsack_table(const vector<int>& w,const vector<int>& v,int W){
     }
     return d[n][W];
 }
+// Scan capacities backwards to avoid reusing an item.
 int knapsack(const vector<int>& w,const vector<int>& v,int W){
     vector<int>d(W+1);
     for(int i=0;i<int(w.size());++i)
@@ -247,6 +252,7 @@ int main(){
 
 ### Python
 ~~~python
+# Memoise each staircase count after computing it.
 def top_down(n):
     memo=[None]*(n+1)
     def f(k):
@@ -257,12 +263,14 @@ def top_down(n):
         return memo[k]
     return f(n)
 
+# Keep only the two preceding staircase counts.
 def bottom_up(n):
     a=b=1
     for _ in range(2,n+1):
         a,b=b,a+b
     return b
 
+# Extend smaller attainable amounts with one more coin.
 def coins(a,amount):
     d=[amount+1]*(amount+1)
     d[0]=0
@@ -272,6 +280,7 @@ def coins(a,amount):
                 d[x]=min(d[x],d[x-c]+1)
     return d[amount] if d[amount]<=amount else -1
 
+# Compare taking the item with leaving it behind.
 def knapsack_table(w,v,W):
     d=[[0]*(W+1) for _ in range(len(w)+1)]
     for i,(wi,vi) in enumerate(zip(w,v),1):
@@ -281,6 +290,7 @@ def knapsack_table(w,v,W):
                 d[i][c]=max(d[i][c],vi+d[i-1][c-wi])
     return d[-1][W]
 
+# Scan capacities backwards to avoid reusing an item.
 def knapsack(w,v,W):
     d=[0]*(W+1)
     for wi,vi in zip(w,v):

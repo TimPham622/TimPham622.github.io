@@ -115,6 +115,7 @@ Appending an existing Python row stores a reference to it; append a copy if an i
 #include <vector>
 using namespace std;
 
+// Accumulate each cell exactly once.
 long long grid_sum(const vector<vector<int>>& a) {
     long long total = 0;
     for (const auto& row : a)
@@ -136,6 +137,7 @@ int main() {
 ### Python
 
 ~~~python
+# Accumulate each cell exactly once.
 def grid_sum(a):
     total = 0
     for row in a:

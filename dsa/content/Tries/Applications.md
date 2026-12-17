@@ -31,9 +31,11 @@ $O(L)$ time for a word of length $L$; a number of nodes proportional to the tota
 #include <string>
 #include <vector>
 using namespace std;
+// Share character paths and mark complete words.
 class Trie{
     struct Node{array<int,26> next{};bool end=false;Node(){next.fill(-1);}};
     vector<Node> a{Node{}};
+    // Follow the character path until a missing link.
     int follow(const string& s){
         int p=0;for(char c:s){p=a[p].next[c-'a'];if(p<0)return -1;}return p;
     }
@@ -50,12 +52,14 @@ public:
 **Python**
 
 ~~~python
+# Share character paths and mark complete words.
 class Trie:
     def __init__(self):self.root={}
     def insert(self,s):
         p=self.root
         for c in s:p=p.setdefault(c,{})
         p[""]=True
+    # Follow the character path until a missing link.
     def follow(self,s):
         p=self.root
         for c in s:
@@ -96,9 +100,11 @@ Insertion $O(L)$. Search visits only matching prefixes, but with many dots may e
 #include <string>
 #include <vector>
 using namespace std;
+// Branch across all existing children for a wildcard.
 class WordDictionary{
     struct Node{array<int,26> ch;bool end=false;Node(){ch.fill(-1);}};
     vector<Node>a{Node{}};
+    // Explore possible character paths recursively.
     bool match(int p,const string& s,int i){
         if(i==int(s.size()))return a[p].end;
         if(s[i]=='.'){for(int q:a[p].ch)if(q>=0&&match(q,s,i+1))return true;return false;}
@@ -113,6 +119,7 @@ public:
 **Python**
 
 ~~~python
+# Branch across all existing children for a wildcard.
 class WordDictionary:
     def __init__(self):self.root={}
     def addWord(self,s):
@@ -120,6 +127,7 @@ class WordDictionary:
         for c in s:p=p.setdefault(c,{})
         p[""]=True
     def search(self,s):
+        # Explore possible character paths recursively.
         def match(p,i):
             if i==len(s):return "" in p
             if s[i]==".":return any(match(q,i+1) for c,q in p.items() if c!="")
@@ -160,6 +168,7 @@ time proportional to the total number of characters in the dictionary and senten
 #include <string>
 #include <vector>
 using namespace std;
+// Replace each word with its shortest matching dictionary root.
 class Solution{
     struct Node{array<int,26> ch;bool end=false;Node(){ch.fill(-1);}};
 public:
@@ -179,6 +188,7 @@ public:
 **Python**
 
 ~~~python
+# Replace each word with its shortest matching dictionary root.
 class Solution:
     def replaceWords(self,dictionary,sentence):
         root={}
@@ -186,6 +196,7 @@ class Solution:
             p=root
             for c in s:p=p.setdefault(c,{})
             p[""]=True
+        # Stop at the first terminal prefix.
         def replace(w):
             p=root
             for i,c in enumerate(w):

@@ -232,10 +232,12 @@ All examples assume valid input and use integer bounds. The capacity function ex
 #include <vector>
 using namespace std;
 using ll=long long;
+// Return the first matching position.
 int linear(const vector<int>& a,int x){
     for(int i=0;i<int(a.size());++i)if(a[i]==x)return i;
     return -1;
 }
+// Maintain the boundary between false and true predicates.
 int boundary(const vector<int>& a,int x,bool upper=false){
     int l=0,r=a.size();
     while(l<r){
@@ -244,10 +246,12 @@ int boundary(const vector<int>& a,int x,bool upper=false){
     }
     return l;
 }
+// Check whether the lower-bound position matches.
 int exact(const vector<int>& a,int x){
     int i=boundary(a,x);
     return i<int(a.size()) && a[i]==x?i:-1;
 }
+// Identify the sorted half before discarding a region.
 int rotated(const vector<int>& a,int x){
     int l=0,r=int(a.size())-1;
     while(l<=r){
@@ -261,6 +265,7 @@ int rotated(const vector<int>& a,int x){
     }
     return -1;
 }
+// Find the smallest capacity that meets the deadline.
 ll capacity(const vector<int>& a,int days){
     ll l=*max_element(a.begin(),a.end()),r=accumulate(a.begin(),a.end(),0LL);
     auto feasible=[&](ll cap){
@@ -271,6 +276,7 @@ ll capacity(const vector<int>& a,int days){
     while(l<r){ll m=l+(r-l)/2;if(feasible(m))r=m;else l=m+1;}
     return l;
 }
+// Find the greatest feasible spacing.
 ll max_distance(vector<int> a,int balls){
     sort(a.begin(),a.end());
     ll l=0,r=ll(a.back())-a.front();
@@ -295,11 +301,13 @@ int main(){
 
 ### Python
 ~~~python
+# Return the first matching position.
 def linear(a,x):
     for i,v in enumerate(a):
         if v==x:return i
     return -1
 
+# Maintain the boundary between false and true predicates.
 def boundary(a,x,upper=False):
     l,r=0,len(a)
     while l<r:
@@ -310,10 +318,12 @@ def boundary(a,x,upper=False):
             r=m
     return l
 
+# Check whether the lower-bound position matches.
 def exact(a,x):
     i=boundary(a,x)
     return i if i<len(a) and a[i]==x else -1
 
+# Identify the sorted half before discarding a region.
 def rotated(a,x):
     l,r=0,len(a)-1
     while l<=r:
@@ -327,6 +337,7 @@ def rotated(a,x):
             else:r=m-1
     return -1
 
+# Find the smallest capacity that meets the deadline.
 def capacity(a,days):
     l,r=max(a),sum(a)
     def feasible(cap):
@@ -344,6 +355,7 @@ def capacity(a,days):
         else:l=m+1
     return l
 
+# Find the greatest feasible spacing.
 def max_distance(a,balls):
     a=sorted(a)
     l,r=0,a[-1]-a[0]

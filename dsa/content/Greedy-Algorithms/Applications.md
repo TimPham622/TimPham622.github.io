@@ -33,6 +33,7 @@ $O(n \log n + m \log m)$ time for sorting; constant scan storage.
 #include <algorithm>
 #include <vector>
 using namespace std;
+// Give the smallest sufficient cookie to the least demanding child.
 class Solution{
 public:
     int findContentChildren(vector<int>& g,vector<int>& s){
@@ -46,6 +47,7 @@ public:
 **Python**
 
 ~~~python
+# Give the smallest sufficient cookie to the least demanding child.
 class Solution:
     def findContentChildren(self,g,s):
         g=sorted(g);i=0
@@ -82,6 +84,7 @@ $O(n \log n)$ time and constant scan storage, apart from sorting.
 #include <limits>
 #include <vector>
 using namespace std;
+// Keep the compatible interval that finishes earliest.
 class Solution{
 public:
     int eraseOverlapIntervals(vector<vector<int>>& a){
@@ -96,6 +99,7 @@ public:
 **Python**
 
 ~~~python
+# Keep the compatible interval that finishes earliest.
 class Solution:
     def eraseOverlapIntervals(self,a):
         end=float("-inf");keep=0
@@ -130,6 +134,7 @@ $O(n)$ time and $O(1)$ auxiliary space.
 #include <algorithm>
 #include <vector>
 using namespace std;
+// Track the farthest position reachable so far.
 class Solution{
 public:
     bool canJump(vector<int>& a){
@@ -143,6 +148,7 @@ public:
 **Python**
 
 ~~~python
+# Track the farthest position reachable so far.
 class Solution:
     def canJump(self,a):
         far=0
