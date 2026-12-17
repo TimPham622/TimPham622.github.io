@@ -1,0 +1,22 @@
+name: Isolated DSA formatter verification
+on:
+  push:
+    branches:
+      - dsa-formatter-verification
+permissions:
+  contents: read
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Run pinned Prettier and show exact patch
+        run: |
+          npx --no-install prettier --write scripts/build-dsa.test.mjs
+          git diff -- scripts/build-dsa.test.mjs
+          npm run format:check
