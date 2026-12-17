@@ -209,7 +209,15 @@ test('builds the actual guide including foundational analysis and all lesson dia
     );
     assert.match(overview, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Time-Complexity\/"/);
     assert.match(time, /rel="next" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
-    assert.match(space, /rel="next" href="\/DSA-Guide\/Arrays\/"/);
+    assert.match(space, /rel="next" href="\/DSA-Guide\/Introduction-to-Data-Structures\/"/);
+    const dataIntro = await readFile(
+      path.join(temp, 'DSA-Guide/Introduction-to-Data-Structures/index.html'),
+      'utf8',
+    );
+    assertSharedHeader(dataIntro, '/DSA-Guide/Introduction-to-Data-Structures/');
+    assert.match(dataIntro, /rel="prev" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
+    assert.match(dataIntro, /rel="next" href="\/DSA-Guide\/Arrays\/"/);
+    assert.doesNotMatch(dataIntro, /class="code-controls"/);
     const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional', 'Advanced-Patterns'];
     const arrayPages = await Promise.all(
       arrayRoutes.map((key) =>
@@ -524,6 +532,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const expandedRoutes = [
       'Tries',
       'Tries/Applications',
+      'Introduction-to-Algorithms',
       'Bit-Manipulation',
       'Searching',
       'Sorting-Fundamentals',
@@ -551,6 +560,12 @@ test('builds the actual guide including foundational analysis and all lesson dia
       const route = expandedRoutes[i];
       const article = await readFile(path.join(temp, 'DSA-Guide', route, 'index.html'), 'utf8');
       assertSharedHeader(article, '/DSA-Guide/' + route + '/');
+      if (route === 'Introduction-to-Algorithms') {
+        assert.doesNotMatch(article, /class="code-controls"/);
+        assert.match(article, /rel="prev" href="\/DSA-Guide\/Tries\/Applications\/"/);
+        assert.match(article, /rel="next" href="\/DSA-Guide\/Bit-Manipulation\/"/);
+        continue;
+      }
       assert.match(article, /data-code-default="open" open><summary class="code-label">Pseudocode/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">Python/);
