@@ -5,7 +5,7 @@
 <p>Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day&#39;s future observations separately.</p>
 <p>Take <code>[2,1,4,3]</code>. At each position we want the first strictly larger value to its right. If we start a separate scan from every position, a decreasing array makes us inspect nearly all the remaining entries each time.</p>
 <p>I&#39;d approach this with one scan from left to right, keeping a stack of indices we haven&#39;t found answers for yet. If the new value is greater than the value at the top index, we&#39;ve just found the first greater value for that index. Take it off the stack and record its answer. Keep doing that until the stack is empty or its top value is at least as large as the new one.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/893bf6b61e8c5a3549448008.svg" alt="Array: 2, 1, 4, 3. Highlighted indices: 2" loading="lazy"><figcaption>4 is the first greater value for both 1 and 2.</figcaption></figure><table>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/893bf6b61e8c5a3549448008.svg" width="282" alt="Array: 2, 1, 4, 3. Highlighted indices: 2" loading="lazy"><figcaption>4 is the first greater value for both 1 and 2.</figcaption></figure><table>
 <thead>
 <tr>
 <th>New value</th>
@@ -59,7 +59,7 @@
 <p>The <a href="/DSA-Guide/Arrays/Patterns/#b-sliding-windows">fixed-size window lesson</a> maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.</p>
 <p>For a window of length 3, consider <code>[4,2,5,1,3]</code>. When 5 enters, both 4 and 2 become unnecessary candidates. As long as either older entry is still in the window, 5 is also there and is greater. When 5 eventually leaves, the older entries must already have left. We can safely forget them.</p>
 <p>Keep a deque of candidate indices in decreasing value order from front to back. Before adding an entry, remove expired indices from the front and remove smaller or equal values from the back. The maximum is always the front. Keeping the newer index on ties is safe because it expires later.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/16b08a4100a556bc91a32581.svg" alt="A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front" loading="lazy"><figcaption>A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front</figcaption></figure><table>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/16b08a4100a556bc91a32581.svg" width="252" alt="A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front" loading="lazy"><figcaption>A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front</figcaption></figure><table>
 <thead>
 <tr>
 <th>New index</th>

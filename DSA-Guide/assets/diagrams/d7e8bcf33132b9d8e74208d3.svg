@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="205.951pt" height="39.724pt" viewBox="0 0 205.951 39.724">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="205.951" height="39.724" viewBox="0 0 205.951 39.724">
 <defs>
 <g>
 <g id="glyph-0-0">
@@ -64,7 +64,7 @@
 <use xlink:href="#glyph-2-0" x="145.190195" y="25.8206"/>
 </g>
 <g fill="rgb(14.509583%, 21.569824%, 26.667786%)" fill-opacity="1">
-<use xlink:href="#glyph-0-1" x="152.885638" y="25.8206"/>
+<use xlink:href="#glyph-0-1" x="152.885727" y="25.8206"/>
 </g>
 <g fill="rgb(34.999084%, 34.999084%, 34.999084%)" fill-opacity="1">
 <use xlink:href="#glyph-1-4" x="149.539973" y="10.399743"/>
