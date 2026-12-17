@@ -39,7 +39,7 @@ The important observation is that we don't need the entire array to be sorted. W
 | Sorted dynamic array (ascending) | $O(1)$ | $O(n)$ | $O(1)$ |
 | Binary max-heap | $O(1)$ | $O(\log n)$* | $O(\log n)$ |
 
-*The heap insertion bound excludes occasional dynamic-array resizing. These are worst-case operation costs unless stated otherwise. For an unordered array, removal can swap the largest value with the last element once its position is known.*
+The heap insertion bound excludes occasional dynamic-array resizing. These are worst-case operation costs unless stated otherwise. For an unordered array, removal can swap the largest value with the last element once its position is known.
 
 A heap gives us a useful compromise. Instead of sorting every pair of elements, we arrange them in a tree and impose a much weaker ordering.
 
@@ -50,7 +50,7 @@ A binary heap is a complete binary tree with a parent-child ordering rule.
 
 A knockout tournament illustrates why local comparisons can identify a global winner: if a contestant beats everyone who advanced from below, the winner of the tournament is an overall winner under a consistent score ordering. A heap uses a related idea but stores every value as a node, rather than storing duplicate winners at internal tournament positions. If every parent is at least as large as its children in a max-heap, following a path away from the root can never increase the value. The root must therefore be a maximum. Siblings need not be ordered at all.
 
-Recall from [Tree structure](/DSA-Guide/Trees/Structure/#d-shape-matters) that a **complete binary tree** fills every level except possibly the last, which fills from left to right. Unlike an AVL tree, a heap requires this specific shape. Unlike a BST, it does not require the left and right subtrees to separate smaller and larger keys.
+Recall from [Tree structure](/DSA-Guide/Trees/Structure/#d-shape-matters) that a complete binary tree fills every level except possibly the last, which fills from left to right. Unlike an AVL tree, a heap requires this specific shape. Unlike a BST, it does not require the left and right subtrees to separate smaller and larger keys.
 
 ~~~heap
 {"values":[10,5,8,4,1,3],"highlight":[5],"caption":"A complete tree with six nodes. The last level need not be full."}
@@ -85,12 +85,12 @@ Consider these two complete binary trees.
 {"values":[10,5,8,9,1,3,2],"highlight":[1,3],"caption":"Tree B. Compare the highlighted parent and child."}
 ~~~
 
-**Solution**
+Solution
 
 Tree A is a max-heap. Tree $B$ is not, even though its root contains the largest element. The parent 5 is smaller than its child 9.
 :::
 
-A **min-heap** reverses the inequality. Its root contains the smallest value. Everything we develop for max-heaps can be adapted to min-heaps by reversing the comparisons.
+A min-heap reverses the inequality. Its root contains the smallest value. Everything we develop for max-heaps can be adapted to min-heaps by reversing the comparisons.
 
 ~~~heap
 {"values":[1,4,2,10,5,8,3],"highlight":[0],"caption":"A min-heap."}
@@ -142,7 +142,7 @@ The floor symbol $\lfloor x\rfloor$ means round down to the nearest integer. For
 ::: example Parent and child indices
 In a heap of seven elements, find the children of index 2 and the parent of index 4.
 
-**Solution**
+Solution
 
 $$
 \begin{aligned}
@@ -187,7 +187,7 @@ The swap may create a new violation below. Here 4 is smaller than 5, so we swap 
 {"values":[10,5,8,4,1,3,2],"highlight":[3],"caption":"The entire tree now satisfies the max-heap property."}
 ~~~
 
-This operation is called **sift down** (sometimes called down-heap or heapify at a node).
+This operation is called sift down (sometimes called down-heap or heapify at a node).
 
 ::: rule Sift down
 Compare the current node with its existing children. If neither child is larger, stop. Otherwise swap with the larger child, move to that child's old position and repeat.
@@ -244,7 +244,7 @@ For an array with 7 values, the parents have indices 0, 1 and 2. The leaves have
 ::: example Bottom-up construction
 Build a max-heap from the original priorities $[4,10,3,5,1,8,2]$.
 
-**Solution**
+Solution
 
 There are seven elements, so the last parent is at index 2. We will sift down indices 2, 1 and 0, in that order.
 
@@ -473,7 +473,7 @@ Output:
 [10, 5, 8, 4, 1, 3, 2]
 ~~~
 
-Python's heapq module traditionally builds **min-heaps**. Python 3.14 and later also provide `heapify_max`.
+Python's heapq module traditionally builds min-heaps. Python 3.14 and later also provide `heapify_max`.
 
 ~~~python
 import heapq

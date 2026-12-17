@@ -10,20 +10,20 @@ Imagine two people want to trade the same item. One person offers to sell five u
 
 Now suppose two sellers are both asking 101. We need a rule for deciding which order trades first, and a way to handle a buyer who wants more units than that seller has.
 
-We'll use an **order book** to keep the orders that haven't traded and a **matching engine** to check whether each new order can trade against the waiting ones.
+We'll use an order book to keep the orders that haven't traded and a matching engine to check whether each new order can trade against the waiting ones.
 
-For this implementation, we'll only accept **limit orders**. Each order gives us a side (buy or sell), an integer price and a positive integer quantity. We'll use whole ticks for prices to avoid floating-point rounding issues, and process one order completely before accepting the next. There won't be cancellation, market orders, fees or simultaneous users.
+For this implementation, we'll only accept limit orders. Each order gives us a side (buy or sell), an integer price and a positive integer quantity. We'll use whole ticks for prices to avoid floating-point rounding issues, and process one order completely before accepting the next. There won't be cancellation, market orders, fees or simultaneous users.
 
 ## A. Agree on the rules first
 
-A **buy limit** means "pay no more than this price." A **sell limit** means "receive no less than this price." The incoming order is the new order; a **resting order** is already waiting in the book.
+A buy limit means "pay no more than this price." A sell limit means "receive no less than this price." The incoming order is the new order; a resting order is already waiting in the book.
 
 We apply two ordering rules:
 
-1. **Price priority.** A buyer trades with the *lowest* eligible resting sell price. A seller trades with the *highest* eligible resting buy price.
-2. **Time priority.** Among orders at the same price, the one accepted earlier trades first. This is **FIFO**, first in, first out.
+1. Price priority. A buyer trades with the lowest eligible resting sell price. A seller trades with the highest eligible resting buy price.
+2. Time priority. Among orders at the same price, the one accepted earlier trades first. This is FIFO, first in, first out.
 
-A trade uses the **resting order's price**, and its quantity is the smaller of the incoming quantity and the resting quantity. A partial fill leaves the untraded units available. If an incoming order still has quantity after all eligible matches, that remainder joins the book.
+A trade uses the resting order's price, and its quantity is the smaller of the incoming quantity and the resting quantity. A partial fill leaves the untraded units available. If an incoming order still has quantity after all eligible matches, that remainder joins the book.
 
 | Operation | Input | Result |
 | --- | --- | --- |
@@ -39,32 +39,32 @@ Suppose these orders arrive in the order listed. Both sellers are asking 101 tic
 | Arrival | Order | Book or trade |
 | --- | --- | --- |
 | 1 | Sell 5 at 101, ID 1 | Five units rest at 101 |
-| 2 | Sell 4 at 101, ID 2 | Four units join **behind** ID 1 |
+| 2 | Sell 4 at 101, ID 2 | Four units join behind ID 1 |
 | 3 | Buy 7 at 103, ID 3 | Match ID 1 for 5, then ID 2 for 2 |
 
-The engine produces two trades, both at **101**, the resting price:
+The engine produces two trades, both at 101, the resting price:
 
 | Incoming | Resting | Price | Quantity |
 | --- | --- | --- | --- |
 | 3 | 1 | 101 | 5 |
 | 3 | 2 | 101 | 2 |
 
-ID 3 has bought all seven units, so no part of it rests. ID 2 has two units still waiting at 101. We did not give ID 3 its maximum price of 103; that was the highest price it would *accept*, not the price an existing seller was asking.
+ID 3 has bought all seven units, so no part of it rests. ID 2 has two units still waiting at 101. We did not give ID 3 its maximum price of 103; that was the highest price it would accept, not the price an existing seller was asking.
 :::
 
 ## B. Price levels and FIFO
 
 Orders at the same price are processed in arrival order.
 
-A simple list of all orders would work, but finding the best compatible price could require scanning every order. Instead, gather all orders with the same price into a **price level**.
+A simple list of all orders would work, but finding the best compatible price could require scanning every order. Instead, gather all orders with the same price into a price level.
 
-Each price level holds a FIFO queue. We only need to inspect the **front** of the best opposing level. When an order is fully filled, remove it from the front. When its entire level becomes empty, remove the level itself.
+Each price level holds a FIFO queue. We only need to inspect the front of the best opposing level. When an order is fully filled, remove it from the front. When its entire level becomes empty, remove the level itself.
 
 Think about the information we need:
 
-- **Ordered prices:** find the lowest sell price or highest buy price without scanning all resting orders.
-- **A queue at each price:** preserve arrival order and remove fully filled orders from the front.
-- **A hash set of IDs:** reject a second submission with an ID we have already accepted.
+- Ordered prices: find the lowest sell price or highest buy price without scanning all resting orders.
+- A queue at each price: preserve arrival order and remove fully filled orders from the front.
+- A hash set of IDs: reject a second submission with an ID we have already accepted.
 
 In C++, `std::map` keeps price levels ordered and `std::list` stores each FIFO queue. In Python's standard library, we can use a dictionary from price to `collections.deque`, plus a sorted list of prices maintained with `bisect`. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.
 
@@ -82,7 +82,7 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
         RETURN incoming_price <= resting_price
 ~~~
 
-That comparison is important. A buy with a limit of 100 does **not** match a resting sell at 101. The order stays in the book rather than trading at a price the buyer did not agree to.
+That comparison is important. A buy with a limit of 100 does not match a resting sell at 101. The order stays in the book rather than trading at a price the buyer did not agree to.
 
 ## C. Walk through one incoming order
 
@@ -124,7 +124,7 @@ FUNCTION SUBMIT(id, side, price, quantity)
 Resting buy and sell prices do not cross. Within each price level, orders remain in arrival order. Every resting order has positive remaining quantity, and a trade never exceeds either participant's remaining quantity.
 :::
 
-The last rule also tells us when to stop. If there is no match, *do not* skip a cheaper seller or a more expensive buyer to reach a worse price. The best opposing price has already told us whether any match is possible.
+The last rule also tells us when to stop. If there is no match, do not skip a cheaper seller or a more expensive buyer to reach a worse price. The best opposing price has already told us whether any match is possible.
 
 ## D. Follow partial fills
 
@@ -134,7 +134,7 @@ Continue the earlier example. ID 2 still offers two units at 101.
 
 Now a buyer (ID 4) submits a buy for one unit at 100. The best sell price is 101, so nothing crosses. ID 4 waits as a bid at 100.
 
-Next, seller ID 5 submits two units at 100. The bid from ID 4 is compatible, so the engine trades one unit against ID 4 **at the resting bid price of 100**. ID 5 has one unit left and rests as an ask at 100.
+Next, seller ID 5 submits two units at 100. The bid from ID 4 is compatible, so the engine trades one unit against ID 4 at the resting bid price of 100. ID 5 has one unit left and rests as an ask at 100.
 
 Finally, buyer ID 6 submits two units at 101. It first takes the one unit at 100 from ID 5, then one unit at 101 from the older remaining seller ID 2. The trade prices are 100 and 101, respectively. At all times we follow the best price, then FIFO within that price.
 
@@ -148,11 +148,11 @@ Matching cost depends on how many orders trade and how price levels are maintain
 
 Let $N$ be the number of resting orders, $P$ the number of distinct resting price levels (at most the initial number plus one during a submission) and $T$ the number of trades made by one new order. Let $U$ be the number of IDs accepted over the engine's lifetime. Our duplicate-ID set keeps $O(U)$ history even after fills.
 
-In **C++**, finding or inserting a price level by key in `std::map` takes $O(\log(P+2))$ time; the extra two inside the logarithm keep the bound meaningful for an empty book. Reading the first map entry takes $O(1)$ time, and erasing it by iterator takes amortised $O(1)$ time. Removing an order from the front of a `std::list` also takes $O(1)$. Each trade performs a fixed amount of work and can remove at most one price level. Only the final unfilled remainder needs a price-level lookup or insertion. Thus the ordered-book and trade-list work takes amortised $O(T+\log(P+2))$ time, plus expected amortised $O(1)$ ID checking. The book and ID history use $O(N+P+U+1)$ storage; the returned trades use another $O(T)$.
+In C++, finding or inserting a price level by key in `std::map` takes $O(\log(P+2))$ time; the extra two inside the logarithm keep the bound meaningful for an empty book. Reading the first map entry takes $O(1)$ time, and erasing it by iterator takes amortised $O(1)$ time. Removing an order from the front of a `std::list` also takes $O(1)$. Each trade performs a fixed amount of work and can remove at most one price level. Only the final unfilled remainder needs a price-level lookup or insertion. Thus the ordered-book and trade-list work takes amortised $O(T+\log(P+2))$ time, plus expected amortised $O(1)$ ID checking. The book and ID history use $O(N+P+U+1)$ storage; the returned trades use another $O(T)$.
 
-In **Python**, `bisect` finds the insertion position of a new price in $O(\log(P+2))$ comparisons, but a built-in list may have to shift $O(P)$ entries to insert or remove a price. Deque operations at a price level take $O(1)$ time at the front or back. A submission takes at most $O((T+1)(P+1))$ time under expected, amortised constant-time dictionary and set operations; a sell removes prices from the end, so it avoids the front-removal shifts of a buy. The book and ID history use $O(N+P+U+1)$ storage, plus $O(T)$ for the returned trades. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.
+In Python, `bisect` finds the insertion position of a new price in $O(\log(P+2))$ comparisons, but a built-in list may have to shift $O(P)$ entries to insert or remove a price. Deque operations at a price level take $O(1)$ time at the front or back. A submission takes at most $O((T+1)(P+1))$ time under expected, amortised constant-time dictionary and set operations; a sell removes prices from the end, so it avoids the front-removal shifts of a buy. The book and ID history use $O(N+P+U+1)$ storage, plus $O(T)$ for the returned trades. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.
 
-The important distinction is that **binary search finds a position, but an array insertion can still be linear**. The C++ map and Python sorted-list versions implement the same matching *rules*, not identical storage costs.
+The important distinction is that binary search finds a position, but an array insertion can still be linear. The C++ map and Python sorted-list versions implement the same matching rules, not identical storage costs.
 
 ## F. Implementations
 
@@ -403,4 +403,4 @@ for side, price, quantity in [("X", 100, 1), ("B", 0, 1), ("S", 100, 0)]:
 assert bids.submit(14, "B", 100, 1) == []
 ~~~
 
-The data structures are doing different jobs. **Ordered prices tell us which level to visit; FIFO tells us which order at that level goes first; the trade loop updates both quantities until no more compatible units remain.**
+The data structures are doing different jobs. Ordered prices tell us which level to visit; FIFO tells us which order at that level goes first; the trade loop updates both quantities until no more compatible units remain.

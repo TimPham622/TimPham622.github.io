@@ -19,6 +19,8 @@ The guide is generated independently of React and the CMS. npm run build include
 
 ## Writing voice and editorial revisions
 
+Use plain text in lesson bodies: do not use Markdown bold or italics in prose, lists, tables, callout bodies or worked solutions. Keep headings, generated instructional titles, mathematical notation, inline code, fenced blocks, captions and links unchanged.
+
 Every chapter introduction, individual lesson and major conceptual subsection must open with a plain explanation of what the topic is or does, before any analogy or example. Keep it under 40 words, normally one short sentence: "Binary search repeatedly halves a sorted search range." Continue in the conversational lecturer voice after that. Keep existing formal definitions and the owner's writing verbatim; do not repeat an opening that already explains the concept. This rule does not apply to individual LeetCode problems or their solutions.
 
 Write the explanatory body as though a lecturer is working through the example with the reader. Use natural first-person language ("I'd approach this by", "we can see") and contractions where they fit. Let paragraphs follow the reasoning rather than a fixed length or sentence pattern. Avoid rhetorical questions, tangents, informal asides and repetition. Keep formal definitions, complexity tables, mathematical proofs and notation precise and unchanged in style-only revisions.

@@ -27,7 +27,7 @@ RETURN i
 
 $O(n \log n + m \log m)$ time for sorting; constant scan storage.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -44,7 +44,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Give the smallest sufficient cookie to the least demanding child.
@@ -77,7 +77,7 @@ RETURN n-keep
 
 $O(n \log n)$ time and constant scan storage, apart from sorting.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -96,7 +96,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Keep the compatible interval that finishes earliest.
@@ -128,7 +128,7 @@ RETURN true
 
 $O(n)$ time and $O(1)$ auxiliary space.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -145,7 +145,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Track the farthest position reachable so far.

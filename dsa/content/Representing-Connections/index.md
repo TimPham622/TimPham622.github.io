@@ -36,7 +36,7 @@ A tree is one particular arrangement of nodes and edges. As seen in [Tree struct
 
 ## B. Edge lists
 
-The most direct way to record the network is to write down each connected pair. This is called an **edge list**.
+The most direct way to record the network is to write down each connected pair. This is called an edge list.
 
 ~~~tikz An edge list containing pairs AB, AC, BC and BD
 \begin{tikzpicture}
@@ -143,7 +143,7 @@ The matrix reserves a position for every possible connection. Most positions may
 \end{tikzpicture}
 ~~~
 
-This representation is called an **adjacency list**. The word list describes the collection of neighbours; it does not require a linked list. A nested vector or Python `list` is usually sufficient.
+This representation is called an adjacency list. The word list describes the collection of neighbours; it does not require a linked list. A nested vector or Python `list` is usually sufficient.
 
 ~~~pseudocode
 adj ← V independent empty lists

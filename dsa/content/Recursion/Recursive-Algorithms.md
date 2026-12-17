@@ -10,7 +10,7 @@ Recursive algorithms solve smaller problems and combine their results.
 
 We can use a recurrence to work out the cost of a recursive algorithm as well as its result. If we have one smaller task and one extra action, we can write $T(n)=T(n-1)+1$. The work goes up by a fixed amount per step, much like an arithmetic sequence. Two independent recursive calls can instead produce a branching geometric sequence. I find it useful to look at the number of calls at each depth and the amount of work done by each.
 
-A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A **recurrence relation** expresses a quantity in terms of its values at smaller inputs.
+A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A recurrence relation expresses a quantity in terms of its values at smaller inputs.
 
 Let $T(n)$ be the number of calls made by `sum_first(a,n)`, including the original call. Each call with positive $n$ makes one smaller call, so
 
@@ -121,7 +121,7 @@ FUNCTION split_sum(a, lo, hi)
     RETURN left + right
 ~~~
 
-This is an example of **divide and conquer**: divide the problem into smaller parts, solve each part and combine their results.
+This is an example of divide and conquer: divide the problem into smaller parts, solve each part and combine their results.
 
 ~~~tikz The eight entries are divided into disjoint ranges until every range contains one entry
 \begin{tikzpicture}[level distance=1cm,
@@ -140,7 +140,7 @@ edge from parent/.style={dsa edge}]
 \end{tikzpicture}
 ~~~
 
-The diagram is a **recursion tree**: a node represents one call and its children represent the calls it makes. For $n=8$, the level counts are 1, 2, 4 and 8. There are 15 calls in total, but only four simultaneously active calls at the deepest point.
+The diagram is a recursion tree: a node represents one call and its children represent the calls it makes. For $n=8$, the level counts are 1, 2, 4 and 8. There are 15 calls in total, but only four simultaneously active calls at the deepest point.
 
 For $n$ a power of two, let $C(n)$ count calls, including leaves. Then
 
@@ -204,7 +204,7 @@ The call `fib(2)` appears twice. Its answer is identical both times, but the dir
 
 The number of calls satisfies $C(0)=C(1)=1$ and $C(n)=1+C(n-1)+C(n-2)$. Each non-base call creates two children; since a path has at most $n+1$ calls, the total work has the upper bound $O(2^n)$. This is an upper bound, not a tight growth rate. The longest chain is linear in $n$, so peak working space is $\Theta(n)$ for growing $n$.
 
-Unlike `split_sum`, these smaller problems overlap. We can save each answer the first time we calculate it and reuse that answer on later calls. This technique is called **memoisation**.
+Unlike `split_sum`, these smaller problems overlap. We can save each answer the first time we calculate it and reuse that answer on later calls. This technique is called memoisation.
 
 ~~~pseudocode
 FUNCTION fib_memo(n, memo)
@@ -351,7 +351,7 @@ For 14 the sequence is $14 \to  7 \to  6 \to  3 \to  2 \to  1 \to  0$. There are
 
 Time and working space are $O(\log(n+1)+1)$ for original number $n$. An iterative version could count operations using constant space.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Reduce even numbers by half and odd numbers by one.
@@ -364,7 +364,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Reduce even numbers by half and odd numbers by one.
@@ -401,7 +401,7 @@ The interval contains the boundary between valid and invalid candidates. When it
 
 Each call halves the number of candidates, so time and working space are $O(\log(x+1)+1)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Narrow the range to the greatest feasible integer root.
@@ -417,7 +417,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Narrow the range to the greatest feasible integer root.
@@ -455,7 +455,7 @@ FUNCTION fib(n)
 
 For $n=5$, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Each argument needs to be calculated only once. Time and auxiliary space are $O(n+1)$. A loop keeping the last two results can reduce the working storage to constant space; dynamic programming will explain that progression.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -476,7 +476,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Memoise Fibonacci values to avoid repeated recursive work.

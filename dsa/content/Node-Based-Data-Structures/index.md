@@ -9,7 +9,7 @@ Node-based structures connect separately stored records using references.
 
 An array gives us numbered positions. Reading a known position is fast, but inserting near the beginning may mean moving many existing entries. Can we keep a sequence without requiring its entries to occupy neighbouring positions?
 
-A **node** is a record that stores a value and one or more connections to other nodes. A linked list uses these connections to determine the order of its entries.
+A node is a record that stores a value and one or more connections to other nodes. A linked list uses these connections to determine the order of its entries.
 
 ## A. Contiguous and linked storage
 
@@ -69,7 +69,7 @@ Two nodes may contain the same value. They remain separate nodes. Comparing the 
 
 ## C. Following connections
 
-The **head** identifies the first node. If we also store a **tail**, it identifies the last node. A singly linked list has a next connection in each node; a doubly linked list also has a previous connection.
+The head identifies the first node. If we also store a tail, it identifies the last node. A singly linked list has a next connection in each node; a doubly linked list also has a previous connection.
 
 To read the third node from the head, follow two next connections. We cannot jump to an arbitrary position using an index alone. This is the main trade-off: changing a few connections can be cheap, but finding the right node can be slow.
 

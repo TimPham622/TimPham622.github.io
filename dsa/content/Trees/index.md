@@ -11,7 +11,7 @@ A probability tree helps us follow several possible outcomes of an experiment. I
 
 So far we've used linked lists, where each node takes us to the next one. Now we'll let a node lead to several other nodes. Once we arrange the collection into branches, choosing a branch can rule out a large part of the collection.
 
-A **tree** is a connected structure without cycles. In this chapter we use rooted trees: we choose one node as the starting point and organise the other nodes below it. Binary search trees use this structure to maintain a collection of keys in sorted order.
+A tree is a connected structure without cycles. In this chapter we use rooted trees: we choose one node as the starting point and organise the other nodes below it. Binary search trees use this structure to maintain a collection of keys in sorted order.
 
 ~~~tikz A binary search tree with seven nodes
 \begin{tikzpicture}

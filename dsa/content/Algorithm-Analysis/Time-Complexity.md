@@ -100,7 +100,7 @@ As $n$ increases, the two fractions approach zero. The $n^2$ term determines the
 
 The next three symbols give us precise ways to describe that growth. Think of a graph where the horizontal axis is input size and the vertical axis is work. We want to compare the shape of the work curve with a simpler function, such as $n$ or $n^2$. We are allowed to multiply the simpler function by a constant and ignore a finite number of small inputs.
 
-The word **asymptotic** means that we are interested in how functions behave as the input becomes large. It does not mean that small inputs do not matter in practice.
+The word asymptotic means that we are interested in how functions behave as the input becomes large. It does not mean that small inputs do not matter in practice.
 
 ### Big O: an eventual upper bound
 
@@ -165,7 +165,7 @@ This means that $T(n)$ has the same asymptotic order of growth as $g(n)$.
 ::: example Tight bounds
 Show that $T(n)=2n+3$ is $\Theta(n)$.
 
-**Solution**
+Solution
 
 For $n\geq 2$, we have $3\leq 2n$. Therefore
 
@@ -232,12 +232,12 @@ $$
 \lim_{n\to\infty}{\frac{n^2+5n+10}{n^2}} = \lim_{n\to\infty}{(1 + \frac{5}{n} + \frac{10}{n^2})} = 1
 $$
 
-So as $n$ increases, the contribution of $5n$ and 10 becomes negligible relative to $n^2$ as we do *asymptomatic* analysis (hence the $\infty$ in the limit).
+So as $n$ increases, the contribution of $5n$ and 10 becomes negligible relative to $n^2$ as we do asymptomatic analysis (hence the $\infty$ in the limit).
 
 ::: example Two input sizes
 A program reads every item in an array of length $n$, then every item in a second array of length $m$. It performs one operation per item. Find the time complexity.
 
-**Solution**
+Solution
 
 The first loop does $n$ operations. The second does $m$. The total is $n+m$, so the work is $\Theta(n+m)$.
 
@@ -339,7 +339,7 @@ Since there are $n$ rows and $n$ columns, we perform $n^2$ additions. Therefore,
 ::: example Loop counts
 Compare the work of two independent loops of length $n$ with two nested loops, each of length $n$.
 
-**Solution**
+Solution
 
 Independent loops run $n+n=2n$ iterations in total, giving $\Theta(n)$.
 
@@ -435,7 +435,7 @@ Since asymptotic notation ignores constant factors, we normally omit the logarit
 ::: example Doubling
 How many iterations occur when a counter starts at 1 and doubles while it is less than 32?
 
-**Solution**
+Solution
 
 The values at the beginning of the iterations are 1, 2, 4, 8 and 16. When the counter becomes 32, the condition fails. There are five iterations because $2^5=32$.
 
@@ -445,7 +445,7 @@ For an arbitrary positive limit $n$, this pattern takes $\lceil\log_2 n\rceil$ i
 ::: example Halving an odd number
 Start with 13 records. Each step divides the remaining number by 2 and rounds down. How many steps are needed to reach 1?
 
-**Solution**
+Solution
 
 ~~~pseudocode
 remaining ← 13
@@ -517,7 +517,7 @@ With one activity there are two possible plans. With two there are four, and wit
 
 By the multiplication principle, there are $2^n$ possible plans. If an algorithm visits each plan, it must perform at least $2^n$ visits.
 
-For a small demonstration we can count them by a function that calls itself. A **recursive function** calls itself. In this example each call reduces the input until a stopping condition is reached. We use it here to count the work; the [Recursion chapter](/DSA-Guide/Recursion/) will explain how to design and trace such functions after we have introduced stacks.
+For a small demonstration we can count them by a function that calls itself. A recursive function calls itself. In this example each call reduces the input until a stopping condition is reached. We use it here to count the work; the [Recursion chapter](/DSA-Guide/Recursion/) will explain how to design and trace such functions after we have introduced stacks.
 
 ~~~pseudocode
 FUNCTION count_plans(n)
@@ -661,7 +661,7 @@ $$
 ::: example Average comparisons
 Under the equally likely successful-position assumption, find the average number of comparisons.
 
-**Solution**
+Solution
 
 The possible counts are 1 through 8, with equal probability. Their sum is 36, so the expected number of comparisons is $36/8=4.5$.
 
@@ -695,7 +695,7 @@ FOR i ← 1 TO n
 END FOR
 ~~~
 
-**Solution**
+Solution
 
 The inner loop runs $\lfloor\log_2 i\rfloor$ times. Its length depends on the outer index, so the count is
 

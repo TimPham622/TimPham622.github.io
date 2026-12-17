@@ -105,7 +105,7 @@ FUNCTION inorder(root)
 
 Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h+1)$, excluding the output array.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -128,7 +128,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Visit the left subtree, node and right subtree.
@@ -179,7 +179,7 @@ FUNCTION max_depth(root)
 
 Save the queue size before each round; new children belong to the next level. The algorithm visits every node once. Time is $O(n)$ and working space is $O(w)$, where $w$ is the maximum level width. It avoids recursion on long chains.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <queue>
@@ -205,7 +205,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from collections import deque
@@ -251,7 +251,7 @@ FUNCTION search(root, target)
 
 Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree $h$ can be linear in $n$.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Follow only the branch that can contain the key.
@@ -265,7 +265,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Follow only the branch that can contain the key.
@@ -309,7 +309,7 @@ FUNCTION balanced(root)
 
 The finish action is processed only after both children have produced heights. Since the right child's height is pushed last, pop it first. A chain of three nodes fails: at its root the two child heights are 2 and 0. An empty tree is balanced. Every node is expanded and finished at most once, so time is $O(n)$ and working space is $O(h+1)$. An explicit stack also handles deep trees without recursive calls.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <stack>
@@ -342,7 +342,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Compute subtree heights while propagating imbalance.
@@ -407,7 +407,7 @@ FUNCTION range_sum(root, low, high)
 
 Worst-case time is $O(n)$ because every value may belong to the range. More precisely, the work is $O(h+1+k)$ for $k$ qualifying distinct keys. Working storage is $O(h+1)$. The endpoints are inclusive, so add the value even when it equals low or high.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <stack>
@@ -430,7 +430,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Skip subtrees whose keys cannot lie in the range.

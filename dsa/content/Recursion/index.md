@@ -13,7 +13,7 @@ This is a recurrence relation. We use much the same idea in a recursive program,
 
 Imagine we're looking for a file in a folder. We can check the files in the folder itself, but for each folder inside it we need to carry out the very same search. We're already describing the problem in terms of smaller versions of itself.
 
-**Recursion** is a technique in which a function calls itself to solve smaller instances of the same problem. We need a stopping condition, and every chain of calls must eventually reach it.
+Recursion is a technique in which a function calls itself to solve smaller instances of the same problem. We need a stopping condition, and every chain of calls must eventually reach it.
 
 ~~~tikz Searching a folder leads to smaller folder searches
 \begin{tikzpicture}

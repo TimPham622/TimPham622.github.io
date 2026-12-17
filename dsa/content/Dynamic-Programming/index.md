@@ -53,7 +53,7 @@ Top-down dynamic programming solves states recursively and caches their answers.
 Imagine a student filling in an incomplete recurrence table only when a later calculation requests an earlier cell. Once a cell is filled, it can be read by any later calculation. Top-down memoisation works in that order: start with the requested answer, discover its dependencies, and save each result when it returns. The table is not a list of function calls; it is a collection indexed by the information that determines the answer.
 
 
-A **state** is the information needed to describe a subproblem. For the staircase the state is just the number of remaining steps. If two calls have the same state, they must have the same answer. Save results in an array indexed by state.
+A state is the information needed to describe a subproblem. For the staircase the state is just the number of remaining steps. If two calls have the same state, they must have the same answer. Save results in an array indexed by state.
 
 ~~~pseudocode
 memo ← n+1 unknown entries

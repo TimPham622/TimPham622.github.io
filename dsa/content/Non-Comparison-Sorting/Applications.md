@@ -28,7 +28,7 @@ WHILE j ≥ 0
 
 Time $O(m+n)$, auxiliary space $O(1)$. The first array has already allocated the output positions.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -43,7 +43,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Merge backwards to avoid overwriting unread values.
@@ -83,7 +83,7 @@ WHILE true
 
 Expected $O(n)$ time with random pivots, worst $O(n^2)$, constant auxiliary working space; input is rearranged.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <random>
@@ -108,7 +108,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 import random
@@ -155,7 +155,7 @@ WHILE i < hi
 
 The unexamined region shrinks every iteration: $O(n)$ time and $O(1)$ auxiliary space.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -174,7 +174,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Maintain regions for zeros, ones and twos.

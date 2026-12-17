@@ -20,7 +20,7 @@ Say we've found a route to a transfer point with cost $d(u)$, and the next servi
 
 Let `d[u]` be the smallest cost of any path to $u$ discovered so far. Initially `d[start] = 0` and all other distances are infinity. If we know a route to $u$ and an edge from $u$ to $v$ with cost $w$, we have found a candidate route to $v$ with cost $d[u]+w$.
 
-If this is smaller than `d[v]`, replace `d[v]` and remember $u$ as the predecessor. This update is called **relaxation**. It is a shared idea in shortest-path algorithms.
+If this is smaller than `d[v]`, replace `d[v]` and remember $u$ as the predecessor. This update is called relaxation. It is a shared idea in shortest-path algorithms.
 
 ~~~tikz Weighted directed graph A to B cost 5, A to C cost 2, C to B cost 1, B to D cost 3, C to D cost 8
 \begin{tikzpicture}

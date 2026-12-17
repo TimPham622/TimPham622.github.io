@@ -24,7 +24,7 @@ STARTS_WITH: follow prefix; return endpoint exists
 
 $O(L)$ time for a word of length $L$; a number of nodes proportional to the total number of inserted characters, each with 26 child positions.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <array>
@@ -49,7 +49,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Share character paths and mark complete words.
@@ -93,7 +93,7 @@ FUNCTION match(node,i)
 
 Insertion $O(L)$. Search visits only matching prefixes, but with many dots may explore the entire trie up to length $L$. Working stack $O(L)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <array>
@@ -116,7 +116,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Branch across all existing children for a wildcard.
@@ -160,7 +160,7 @@ RETURN joined words
 
 time proportional to the total number of characters in the dictionary and sentence with constant-time character lookup, plus trie storage and output.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <array>
@@ -185,7 +185,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Replace each word with its shortest matching dictionary root.

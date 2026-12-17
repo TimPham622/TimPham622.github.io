@@ -11,7 +11,7 @@ In a statistics table we often count how many observations have a particular val
 
 Imagine we have a school register and we know a student's ID, but want their locker number. With an ordinary list we might have to go through every record. I'd like to organise the records so we can use the ID itself to work out where to look.
 
-A **hash table** helps us store and find information using a key, such as a student ID. It works by turning the key into a number that tells the program where to start looking in an array.
+A hash table helps us store and find information using a key, such as a student ID. It works by turning the key into a number that tells the program where to start looking in an array.
 
 For instance, we could put student ID 12 and locker number 31 into a map. The ID is our key and 31 is the associated value. If we're only tracking who submitted a form, we can use a set of IDs. In either case, we're trying to find a key quickly as the collection grows.
 

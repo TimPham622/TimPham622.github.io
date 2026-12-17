@@ -18,11 +18,11 @@ A school stores the locker assigned to each student.
 | 19 | 42 |
 | 26 | 17 |
 
-The student ID is the **key** and the locker is the **value**. Keys identify entries; different keys may have the same value.
+The student ID is the key and the locker is the value. Keys identify entries; different keys may have the same value.
 
 A key is the piece of information we already know. A value is the information we want to retrieve. If the input is student ID 19, the answer should be locker 42. If the input is 35, which is not in the list, the program should report that it did not find a record.
 
-The term **lookup** simply means finding the value for a given key. It does not refer to a particular algorithm.
+The term lookup simply means finding the value for a given key. It does not refer to a particular algorithm.
 
 If we put the records one after another in an array, we can use the following procedure to find the locker.
 
@@ -62,7 +62,7 @@ We can borrow the idea of membership from mathematical sets. For a set, we only 
 A map associates each distinct key with one value. Adding an already present key updates its value rather than adding a second entry for that key.
 :::
 
-A **set** stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.
+A set stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.
 
 Recall from [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/) that an abstract data type (ADT) describes the operations and their behaviour, rather than the storage. Maps and sets are ADTs too. Unlike stacks and queues, they select entries by key rather than arrival order. A hash table is one way to implement a map or a set.
 
@@ -106,7 +106,7 @@ lockers.CONTAINS(26)
 lockers.REMOVE(19)
 ~~~
 
-**Solution**
+Solution
 
 | Operation | Resulting associations or returned value |
 | --- | --- |
@@ -141,7 +141,7 @@ Reading one indexed cell takes constant time. Inserting or removing a value also
 
 For ID 4, read cell 4 and return 42. There is no need to compare the ID with the keys in cells 0, 1, 2 or 3. To change the locker for ID 4, replace the contents of cell 4. If ID 3 has no locker, its cell needs a special marker for an unused position.
 
-This approach is called **direct addressing**: the key itself gives the address (array index) of the value.
+This approach is called direct addressing: the key itself gives the address (array index) of the value.
 
 But suppose IDs can be any integer from 0 to 999,999, even if the school has only a small number of students. We would need a million positions regardless of how many are used.
 
@@ -164,7 +164,7 @@ A clock illustrates the remainder operation. Adding twelve hours returns to the 
 \end{tikzpicture}
 ~~~
 
-Instead of reserving a slot for every possible key, we choose an array of $m$ positions (the **capacity**) and calculate a position from each key.
+Instead of reserving a slot for every possible key, we choose an array of $m$ positions (the capacity) and calculate a position from each key.
 
 For integer keys, a simple teaching function is
 
@@ -181,7 +181,7 @@ Even negative keys can be assigned a nonnegative remainder: $-1=7(-1)+6$, so the
 ::: example Hash indices
 Let $m=7$. Find the home indices for keys 12, 19 and 26.
 
-**Solution**
+Solution
 
 $$
 \begin{aligned}
@@ -209,7 +209,7 @@ All three have home index 5.
 ~~~
 :::
 
-We have compressed a large key universe into a small array. The price is that different keys can produce the same index. This is a **collision**.
+We have compressed a large key universe into a small array. The price is that different keys can produce the same index. This is a collision.
 
 A collision is not evidence that the hash function is broken. Whenever the number of possible keys exceeds the number of slots, some keys must share an index. A hash table must deal with this correctly.
 
@@ -248,7 +248,7 @@ For a teaching example, use ASCII character codes $A = 65$, $C = 67$ and $T = 84
 ::: example Hashing CAT and ACT
 Using the recurrence above, calculate the indices of CAT and ACT.
 
-**Solution**
+Solution
 
 | Character processed | CAT running remainder | ACT running remainder |
 | --- | --- | --- |

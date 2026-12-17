@@ -8,7 +8,7 @@ A task scheduler chooses which ready task runs next.
 
 Suppose a computer needs to prepare data, send a report and clean up some old files. The report is urgent, but it cannot be sent until the data has been prepared. Cleanup is independent of both jobs.
 
-If I simply sort all tasks by urgency, I might try to send the report first and discover that its input does not exist. If I only follow dependencies, I may run a low-priority task while a more urgent *ready* task waits. We need to respect both rules at the same time.
+If I simply sort all tasks by urgency, I might try to send the report first and discover that its input does not exist. If I only follow dependencies, I may run a low-priority task while a more urgent ready task waits. We need to respect both rules at the same time.
 
 I'll keep this scheduler fairly simple. We'll run the tasks one after another and return the order we chose, without running them in parallel, estimating durations, interrupting tasks or using a clock.
 
@@ -16,7 +16,7 @@ I'll keep this scheduler fairly simple. We'll run the tasks one after another an
 
 A priority scheduler chooses the most urgent task whose dependencies are complete.
 
-Represent each task by a unique integer ID and an integer priority. A larger priority means greater urgency. Each dependency is a pair **before → after**: before must finish before after can start.
+Represent each task by a unique integer ID and an integer priority. A larger priority means greater urgency. Each dependency is a pair before → after: before must finish before after can start.
 
 We will provide one operation:
 
@@ -26,7 +26,7 @@ We will provide one operation:
 
 An empty task list with no dependencies has a valid, empty result. Duplicate task IDs and dependencies that name unknown tasks are invalid input. For equal priorities, choose the smaller task ID first, making the output reproducible.
 
-Pay attention to the word **ready** here. We can only call a task ready once all of its prerequisites have finished. The task with the highest priority in the input may not be ready at the moment we want to choose the next one.
+Pay attention to the word ready here. We can only call a task ready once all of its prerequisites have finished. The task with the highest priority in the input may not be ready at the moment we want to choose the next one.
 
 ::: example Three jobs
 
@@ -44,7 +44,7 @@ Look at the initial state. Task 2 is the most urgent, but we can't run it yet. W
 | 2 | 1 | 1 | Task 2 has no prerequisites left |
 | 3 | 2 | 2 | All work is complete |
 
-The schedule is **3, 1, 2**. That is a valid dependency order, and at each step we chose the highest-priority task we were actually allowed to run.
+The schedule is 3, 1, 2. That is a valid dependency order, and at each step we chose the highest-priority task we were actually allowed to run.
 :::
 
 ## B. Let the graph describe what is blocked
@@ -53,17 +53,17 @@ A directed graph records dependencies between tasks.
 
 The dependency pairs form a [directed graph](/DSA-Guide/Representing-Connections/). An edge from task $u$ to task $v$ means that completing $u$ helps unlock $v$.
 
-For every task, count how many incoming prerequisite edges it still has. This count is called its **in-degree**. A task with in-degree zero is ready.
+For every task, count how many incoming prerequisite edges it still has. This count is called its in-degree. A task with in-degree zero is ready.
 
 Imagine removing a completed task from the graph. Every outgoing edge from that task disappears, so the in-degree of its dependent tasks decreases by one. If one of those counts reaches zero, a new task becomes ready.
 
-This is the mechanism of **Kahn's topological sorting algorithm**, introduced in the [graph traversal worked problems](/DSA-Guide/Graphs/Applications/). Ordinary Kahn's algorithm uses a FIFO queue. We will replace that queue with a priority queue.
+This is the mechanism of Kahn's topological sorting algorithm, introduced in the [graph traversal worked problems](/DSA-Guide/Graphs/Applications/). Ordinary Kahn's algorithm uses a FIFO queue. We will replace that queue with a priority queue.
 
 ## C. Let the heap choose among ready tasks
 
 A heap selects the highest-priority ready task.
 
-We do not put every task in the heap. We put **only tasks whose remaining in-degree is zero**. A high-priority blocked task cannot jump the queue because it is not in that queue yet.
+We do not put every task in the heap. We put only tasks whose remaining in-degree is zero. A high-priority blocked task cannot jump the queue because it is not in that queue yet.
 
 The priority queue stores a pair of priority and ID. The highest priority wins. If priorities are equal, the smaller ID wins. A binary heap handles insertion and removal without sorting the entire ready set after every completion.
 
@@ -74,7 +74,7 @@ We therefore maintain three pieces of information:
 - A priority queue of tasks that are currently ready.
 
 ::: rule Scheduling invariant
-At the start of each iteration, the heap contains every **unprocessed task with zero remaining prerequisites**, and contains no blocked or completed task.
+At the start of each iteration, the heap contains every unprocessed task with zero remaining prerequisites, and contains no blocked or completed task.
 :::
 
 ~~~pseudocode
@@ -104,7 +104,7 @@ Notice why we count completed tasks at the end. A directed cycle such as $1 \to 
 
 ## D. Priorities do not override dependencies
 
-Here is a subtle distinction. This is **not** a globally optimal schedule by completion time. We have defined a local rule: *among all currently ready tasks, run the one with highest priority*. That rule is precise and easy to check, but it does not account for how long each task runs or whether completing a modest-priority task would unlock many urgent tasks later.
+Here is a subtle distinction. This is not a globally optimal schedule by completion time. We have defined a local rule: among all currently ready tasks, run the one with highest priority. That rule is precise and easy to check, but it does not account for how long each task runs or whether completing a modest-priority task would unlock many urgent tasks later.
 
 Suppose tasks 4 and 7 are both ready and both have priority 5. Our tie-breaker runs task 4 first, regardless of which task was listed first in the input. This gives the same result for the same IDs, priorities and dependencies.
 
@@ -118,7 +118,7 @@ Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs. 
 
 The combined bound is expected $O(n+m+n\log(n+1))$ time under those hash-table assumptions and $O(n+m)$ space, counting the graph, maps, heap and returned order. This is distinct from the $O(n+m)$ time of an unprioritised FIFO topological sort.
 
-In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are `dict`, `list` and `heapq`. Python's `heapq` is a min-heap, so we insert a **negative priority** to make a larger original priority come out first.
+In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are `dict`, `list` and `heapq`. Python's `heapq` is a min-heap, so we insert a negative priority to make a larger original priority come out first.
 
 ## F. Implementations
 
@@ -293,4 +293,4 @@ except ValueError:
     pass
 ~~~
 
-A scheduler works because it keeps the two rules separate. **The graph decides whether a task is allowed to run; the heap decides which allowed task runs next.**
+A scheduler works because it keeps the two rules separate. The graph decides whether a task is allowed to run; the heap decides which allowed task runs next.

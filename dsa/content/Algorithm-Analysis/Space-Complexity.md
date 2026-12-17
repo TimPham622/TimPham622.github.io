@@ -44,12 +44,12 @@ Some references count newly allocated output as auxiliary space. In this chapter
 
 Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space. The summation program has $\Theta(n)$ total space and $\Theta(1)$ auxiliary space. Its scalar result also occupies $\Theta(1)$ space.
 
-The word **scalar** means a single value, such as a number, rather than an array of values.
+The word scalar means a single value, such as a number, rather than an array of values.
 
 ::: example Input, working and output space
 Suppose the input contains 100 marks and the program keeps a running total. For illustration, count one storage cell per mark and one for the total, ignoring a few fixed-size loop variables.
 
-**Solution**
+Solution
 
 | Kind of storage | Number of cells |
 | --- | --- |
@@ -105,7 +105,7 @@ The newly allocated array grows to $n$ elements. If the array is the required ou
 
 The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
 
-An append adds an item at the end of an array that can grow. Occasionally the array needs a larger allocation and the old values must be copied. When capacity grows by a fixed factor, these occasional costs spread over many appends, giving constant average cost per append over the sequence. We call this **amortised** constant time. It is different from averaging over random inputs. The hash table lesson will explain this idea using a concrete doubling example.
+An append adds an item at the end of an array that can grow. Occasionally the array needs a larger allocation and the old values must be copied. When capacity grows by a fixed factor, these occasional costs spread over many appends, giving constant average cost per append over the sequence. We call this amortised constant time. It is different from averaging over random inputs. The hash table lesson will explain this idea using a concrete doubling example.
 
 ::: rule Counting storage
 Count values that are simultaneously retained. Do not add the storage used by every iteration unless those values all remain in memory.
@@ -161,7 +161,7 @@ If we only want a count of matching pairs, keeping the entire table is unnecessa
 ::: example Time and space
 One program compares every ordered pair of marks and counts equal pairs. Another stores the result of every comparison in a table. Compare the time and space requirements.
 
-**Solution**
+Solution
 
 Both make $n^2$ comparisons and take $\Theta(n^2)$ time.
 
@@ -173,7 +173,7 @@ The diagram above assumes four distinct marks, so only comparisons of a student 
 ::: example Comparison table
 For marks `[7, 4, 7]`, construct the comparison table.
 
-**Solution**
+Solution
 
 | Row / column | 0 | 1 | 2 |
 | --- | --- | --- | --- |
@@ -224,7 +224,7 @@ Active function calls occupy space on the call stack.
 
 We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
 
-A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a **stack frame**.
+A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a stack frame.
 
 A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
 
@@ -366,7 +366,7 @@ For the two scalar recursion examples, the input itself occupies a constant numb
 ::: example Temporary arrays
 Suppose a program builds a temporary array of $n$ values for each of $n$ passes, using it and discarding it before the next pass. Compare this with keeping every array until all passes finish.
 
-**Solution**
+Solution
 
 Both programs construct $n$ arrays of length $n$, so the construction work is $\Theta(n^2)$.
 

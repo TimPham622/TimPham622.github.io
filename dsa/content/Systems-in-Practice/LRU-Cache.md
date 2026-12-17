@@ -8,7 +8,7 @@ An LRU cache evicts the least recently used entry when it runs out of room.
 
 Imagine a small cache with room for two web pages. You open page A and then page B. Next you return to A. Now page C arrives and there is no space left. Which page should go?
 
-If we always remove the oldest *inserted* page, we would remove A. But you just used A. Page B is the one you have gone longest without using. That is the idea behind **least recently used**, or **LRU**, eviction.
+If we always remove the oldest inserted page, we would remove A. But you just used A. Page B is the one you have gone longest without using. That is the idea behind least recently used, or LRU, eviction.
 
 We'll build a cache with integer keys and values. I'll limit the number of entries rather than the number of bytes, and leave out expiry times and persistent storage. What we need to work out is how to find a key and update its recency without going through the other entries.
 
@@ -23,13 +23,13 @@ We need only two operations:
 | GET(key) | Stored value or missing | A successful read makes the entry most recent |
 | PUT(key, value) | Store or replace a value | The inserted or updated entry becomes most recent |
 
-When PUT introduces a new key into a full cache, remove the **least recently used** entry first or immediately after inserting the new entry. A failed GET does not change the ordering. Updating an existing key must not create a duplicate.
+When PUT introduces a new key into a full cache, remove the least recently used entry first or immediately after inserting the new entry. A failed GET does not change the ordering. Updating an existing key must not create a duplicate.
 
 The C++ version reports a missing value using an optional result. The Python version returns `None`. We store integers, so `None` cannot be mistaken for a valid cached value.
 
 ::: example Three pages
 
-Read the order below from **least recent** on the left to **most recent** on the right.
+Read the order below from least recent on the left to most recent on the right.
 
 | Operation | Cache order | Explanation |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Read the order below from **least recent** on the left to **most recent** on the
 | GET(B) | A, C | A miss changes nothing |
 | PUT(A, 11) | C, A | The value changes; no extra A appears |
 
-Notice that recency measures **use**, not insertion time. We also need a clear rule for an empty cache and a capacity of zero: every GET misses, and PUT stores nothing.
+Notice that recency measures use, not insertion time. We also need a clear rule for an empty cache and a capacity of zero: every GET misses, and PUT stores nothing.
 :::
 
 ## B. Why one data structure is insufficient
@@ -53,16 +53,16 @@ Now try a list ordered from least recent to most recent. Eviction is easy: remov
 
 So let each structure handle the part it does well:
 
-- The **hash map** associates each key with its actual list node.
-- The **doubly linked list** keeps the recency order. Its front is least recent; its back is most recent.
+- The hash map associates each key with its actual list node.
+- The doubly linked list keeps the recency order. Its front is least recent; its back is most recent.
 
-The map does not point to a copy of the entry. It points to the *same node* that is in the list. When that node moves, the map reference remains valid.
+The map does not point to a copy of the entry. It points to the same node that is in the list. When that node moves, the map reference remains valid.
 
 ## C. The two links we must maintain
 
 The map and linked list must refer to the same entries.
 
-Each list node stores its key, value, previous node and next node. We will place two permanent, empty sentinel nodes at the ends, called **head** and **tail**. Real entries always sit between them.
+Each list node stores its key, value, previous node and next node. We will place two permanent, empty sentinel nodes at the ends, called head and tail. Real entries always sit between them.
 
 Why include these apparently empty nodes? When the cache has no entries, head connects directly to tail. Inserting or removing the first or last real entry then uses exactly the same pointer changes as inserting or removing a middle entry. We do not need a different algorithm for every boundary.
 
@@ -81,7 +81,7 @@ PROCEDURE APPEND_MOST_RECENT(x)
 ~~~
 
 ::: rule Recency invariant
-Every stored key appears **once** in the map and **once** in the linked list. The map points to that list node. From head to tail, real nodes run from least recently used to most recently used.
+Every stored key appears once in the map and once in the linked list. The map points to that list node. From head to tail, real nodes run from least recently used to most recently used.
 :::
 
 ## D. Put the operations together
@@ -126,7 +126,7 @@ The eviction order matters: we must erase the map entry for the evicted key. Oth
 
 A map and doubly linked list allow expected constant-time cache operations.
 
-Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup is **expected** $O(1)$ under normal hashing assumptions. Unlinking and appending a known node each take $O(1)$. Consequently, GET takes expected $O(1)$ time and PUT takes expected amortised $O(1)$ time: an occasional hash-table resize can make one insertion slower, but its cost is spread across insertions. An individual hash lookup can still be worse in an adverse collision case.
+Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup is expected $O(1)$ under normal hashing assumptions. Unlinking and appending a known node each take $O(1)$. Consequently, GET takes expected $O(1)$ time and PUT takes expected amortised $O(1)$ time: an occasional hash-table resize can make one insertion slower, but its cost is spread across insertions. An individual hash lookup can still be worse in an adverse collision case.
 
 The cache stores at most $k$ entries, so its entry storage is $O(k)$. That includes the nodes and map, but not the values' external storage.
 
@@ -364,4 +364,4 @@ empty.put(5, 50)
 assert empty.get(5) is None
 ~~~
 
-The essential idea is not the syntax of either language. It is this: **find the entry by key, move that exact entry to the most-recent end, and always remove the oldest entry from both structures together**.
+The essential idea is not the syntax of either language. It is this: find the entry by key, move that exact entry to the most-recent end, and always remove the oldest entry from both structures together.

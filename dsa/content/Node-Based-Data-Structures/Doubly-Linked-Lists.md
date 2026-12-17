@@ -415,7 +415,7 @@ FUNCTION reverse(head)
 
 An empty list returns `NONE`. Each of $n$ nodes is visited once: time $O(n)$, auxiliary space $O(1)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Reverse each next link while preserving the unprocessed suffix.
@@ -434,7 +434,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Reverse each next link while preserving the unprocessed suffix.
@@ -479,7 +479,7 @@ FUNCTION merge(a,b)
 
 The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths $m$ and $n$ the time is $O(m+n)$ and auxiliary space is $O(1)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Merge sorted chains by repeatedly taking the smaller head.
@@ -504,7 +504,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Merge sorted chains by repeatedly taking the smaller head.
@@ -554,7 +554,7 @@ FUNCTION middle(head)
 
 After $k$ rounds slow has moved $k$ positions and fast has moved $2k$. For $n$ nodes, there are $\operatorname{floor}(n/2)$ rounds. Time is $O(n)$ and auxiliary space is $O(1)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Advance one pointer twice as fast to locate the middle.
@@ -572,7 +572,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Advance one pointer twice as fast to locate the middle.

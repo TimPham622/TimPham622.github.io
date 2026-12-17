@@ -23,7 +23,7 @@ An abstract data type (ADT) describes the values a collection can store, the ope
 
 Suppose I want a collection that always gives me back the last item I added when I remove something. I could keep an array and take its last entry, or use a completely different way of storing the items. As long as the behaviour is the same, both implementations represent the same ADT.
 
-The **interface**, or API, tells us how to use the collection. The implementation tells us how the operations are carried out. A complexity guarantee requires knowing the implementation; an ADT's ordering rule alone does not guarantee fast operations.
+The interface, or API, tells us how to use the collection. The implementation tells us how the operations are carried out. A complexity guarantee requires knowing the implementation; an ADT's ordering rule alone does not guarantee fast operations.
 
 There's a reason to restrict the operations we allow. Imagine an undo function that could remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. With a clear rule about the order of removal, the rest of the program can rely on that behaviour.
 
@@ -33,7 +33,7 @@ A stack removes the most recently added item first.
 
 When working backwards through a chain of algebraic substitutions, we undo the last substitution first. The intermediate statements are nested: we cannot return to the earlier problem until the current one is resolved. A stack records that order. Imagine writing each unfinished substitution on a separate slip, placing it on top of the previous slip and removing the top one when the answer is ready. This idea will explain the call stack in Recursion.
 
-Imagine placing books in a pile. The newest book sits at the top and can be removed first. A stack follows this rule: **last in, first out (LIFO)**.
+Imagine placing books in a pile. The newest book sits at the top and can be removed first. A stack follows this rule: last in, first out (LIFO).
 
 ~~~tikz A stack with the most recently added item at the top
 \begin{tikzpicture}
@@ -139,7 +139,7 @@ At a school canteen with one service counter, people normally join the back of t
 
 A printer receives document A, then $B$, then $C$. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
 
-A queue follows **first in, first out (FIFO)**. Add new items at the back, and remove the oldest waiting item from the front.
+A queue follows first in, first out (FIFO). Add new items at the back, and remove the oldest waiting item from the front.
 
 ~~~tikz A queue with A at the front and C at the back
 \begin{tikzpicture}
@@ -211,7 +211,7 @@ FUNCTION next_job()
 
 ## D. Double-ended queues
 
-Sometimes we want to add or remove an item at either end. A **deque**, pronounced deck, is a double-ended queue. Its operations include `PUSH_FRONT`, `PUSH_BACK`, `POP_FRONT`, `POP_BACK`, `FRONT`, `BACK`, `SIZE` and `EMPTY`.
+Sometimes we want to add or remove an item at either end. A deque, pronounced deck, is a double-ended queue. Its operations include `PUSH_FRONT`, `PUSH_BACK`, `POP_FRONT`, `POP_BACK`, `FRONT`, `BACK`, `SIZE` and `EMPTY`.
 
 ~~~array
 {"values":[4,7,2],"highlight":[0,2],"caption":"A deque allows additions and removals at either end."}
@@ -380,7 +380,7 @@ FUNCTION valid(s)
 
 Each character is read at most once and causes at most one push or pop. For $n$ characters, time is $O(n)$, and extra storage is $O(n)$ because all characters might be openings.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <stack>
@@ -404,7 +404,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Match each closing bracket with the latest unmatched opening.
@@ -461,7 +461,7 @@ FUNCTION score(operations)
 
 Each operation requires constant amortised work for the array operations. Summing the remaining record takes at most another $n$ visits for $n$ input operations. Time is $O(n)$ and auxiliary space is $O(n)$ under the fixed-size arithmetic model.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <string>
@@ -485,7 +485,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Keep previous scores to evaluate or undo operations.
@@ -535,7 +535,7 @@ FUNCTION ping(t)
 
 One call can remove several old timestamps, so its individual cost need not be constant. Across $n$ calls, each timestamp is inserted once and removed at most once. There are at most $2n$ such operations, giving $O(1)$ amortised time per call. Extra space is proportional to the number of timestamps kept. Because this problem uses distinct integer milliseconds and an inclusive 3000 ms interval, at most 3001 timestamps can remain after a call.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <queue>
@@ -553,7 +553,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from collections import deque

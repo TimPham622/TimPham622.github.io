@@ -68,7 +68,7 @@ Think of the ordered keys stored by a black node and its red child as a small so
 
 Rotations preserve the ordering of keys, as we saw in AVL trees. They change which node is the parent without changing the order in which an inorder traversal reads the keys.
 
-For the implementation we use a **left-leaning red-black tree (LLRB)**. It is a red-black tree with an extra restriction: red connections lean left. We think of a node's colour as the colour of the connection from its parent. A black node and its red left child can be viewed as one larger search node containing two ordered keys. This interpretation helps us understand why splitting and combining these groups preserves the black-node count.
+For the implementation we use a left-leaning red-black tree (LLRB). It is a red-black tree with an extra restriction: red connections lean left. We think of a node's colour as the colour of the connection from its parent. A black node and its red left child can be viewed as one larger search node containing two ordered keys. This interpretation helps us understand why splitting and combining these groups preserves the black-node count.
 
 ~~~tikz Rotate a red right child left so the smaller key becomes a red left child
 \begin{tikzpicture}

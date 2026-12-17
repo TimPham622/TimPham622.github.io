@@ -15,7 +15,7 @@ Keys with the same prefix follow the same initial path.
 
 A probability tree also shares common beginnings. The outcomes SFS and SFF have the same first two outcomes, so we draw those two edges only once. A trie uses the same principle for characters. Words beginning with the same letters can share the same path, and branch only when their next letters differ. Unlike a probability tree, not every possible sequence needs to exist, and a complete word can end at a node that still has children.
 
-A prefix is the beginning of a string. The words cat, car and care share the prefix ca. A **trie**, pronounced like "try", represents each prefix as a path from a root. Store one connection for each next character.
+A prefix is the beginning of a string. The words cat, car and care share the prefix ca. A trie, pronounced like "try", represents each prefix as a path from a root. Store one connection for each next character.
 
 ~~~tikz Trie containing cat, car, care and dog; amber nodes mark completed words
 \begin{tikzpicture}

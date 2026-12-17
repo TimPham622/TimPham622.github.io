@@ -9,13 +9,13 @@ Imagine a competition with many scores arriving at different times. We do not ne
 
 Imagine that a computer has several jobs waiting to run, and each job has an urgency score. It needs to select the most urgent job, then select the next most urgent job after new jobs arrive. Sorting the entire waiting list after every change would do more work than necessary.
 
-A **heap** is a way to organise values so that the largest or smallest is always easy to find. Recall the binary tree terminology from [Tree structure](/DSA-Guide/Trees/Structure/). A binary heap uses a complete binary tree with a weaker ordering rule than a BST: it compares parents with children, rather than placing all smaller keys in one subtree and all larger keys in the other.
+A heap is a way to organise values so that the largest or smallest is always easy to find. Recall the binary tree terminology from [Tree structure](/DSA-Guide/Trees/Structure/). A binary heap uses a complete binary tree with a weaker ordering rule than a BST: it compares parents with children, rather than placing all smaller keys in one subtree and all larger keys in the other.
 
 ~~~heap
 {"values":[18,12,7,5,9,2],"highlight":[0],"caption":"A max-heap. The largest value is stored at the root."}
 ~~~
 
-In a **max-heap**, a parent is at least as large as either of its children. In a **min-heap**, a parent is at most as large as either child.
+In a max-heap, a parent is at least as large as either of its children. In a min-heap, a parent is at most as large as either child.
 
 A heap is not necessarily sorted. Its ordering is just strong enough to make one extreme value immediately available.
 

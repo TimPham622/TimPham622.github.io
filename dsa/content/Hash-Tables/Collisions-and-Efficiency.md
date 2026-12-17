@@ -22,7 +22,7 @@ Whichever we choose, a key still needs to have at most one value in the map. Whe
 
 ## B. Separate chaining
 
-Each array position is a **bucket** containing a collection of entries. A bucket can use a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a short resizable array. Both let us store multiple keys at one index. Our teaching implementation uses resizable arrays, so its deletion method below uses replacement by the last entry rather than changing node references. Keys mapping to the same position are stored together.
+Each array position is a bucket containing a collection of entries. A bucket can use a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a short resizable array. Both let us store multiple keys at one index. Our teaching implementation uses resizable arrays, so its deletion method below uses replacement by the last entry rather than changing node references. Keys mapping to the same position are stored together.
 
 ~~~tikz Separate chaining stores keys 12, 19 and 26 in bucket 5 without overwriting any record.
 \begin{tikzpicture}
@@ -82,7 +82,7 @@ FUNCTION REMOVE(key)
 ::: example Bucket lookup
 In bucket 5, the entries appear in the order (12,31), (19,42), (26,17). Find key 19 and then remove key 12.
 
-**Solution**
+Solution
 
 Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, replaces its entry with the final entry (26,17), then deletes the last position. The bucket now contains (26,17) and (19,42). Both remaining keys are still accessible.
 :::
@@ -105,7 +105,7 @@ Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, re
 
 ## C. Linear probing
 
-Instead of keeping a collection inside every bucket, we can use one entry per array cell. This family of strategies is called **open addressing**.
+Instead of keeping a collection inside every bucket, we can use one entry per array cell. This family of strategies is called open addressing.
 
 With linear probing, if the home position is occupied by a different key, we try the next position, wrapping from the last cell back to the first. For probe number $t=0,1,2,\ldots$,
 
@@ -116,7 +116,7 @@ $$
 ::: example Linear probing
 Use capacity 5 and the keys 4, 9 and 14, all with home index 4. Ignore resizing for this illustrative table.
 
-**Solution**
+Solution
 
 Key 4 occupies slot 4. Key 9 tries slot 4, then wraps to slot 0. Key 14 tries 4, 0 and finally 1.
 
@@ -133,7 +133,7 @@ Key 4 occupies slot 4. Key 9 tries slot 4, then wraps to slot 0. Key 14 tries 4,
 
 The order is determined by the probe sequence, not the numeric order of the keys.
 
-The word **probe** means one attempt to check a position. The first probe checks $h(k)$; the second checks $(h(k)+1)\bmod m$; the third checks $(h(k)+2)\bmod m$.
+The word probe means one attempt to check a position. The first probe checks $h(k)$; the second checks $(h(k)+1)\bmod m$; the third checks $(h(k)+2)\bmod m$.
 
 For key 14 and capacity 5, those positions are 4, 0 and 1. They are not positions 14 or 15; modulo keeps the position within the array.
 
@@ -162,7 +162,7 @@ The solution is to distinguish three states:
 | LIVE | Compare the key; continue if different |
 | DELETED | Previously occupied; continue probing |
 
-The DELETED marker is commonly called a **tombstone**.
+The DELETED marker is commonly called a tombstone.
 
 ~~~tikz A tombstone at slot 0 preserves the probe path from slot 4 to key 14 at slot 1.
 \begin{tikzpicture}
@@ -209,7 +209,7 @@ The load factor measures the average number of entries per bucket.
 
 In statistics, the mean of a frequency distribution is a useful summary but does not tell us every observation. The load factor $n/m$ is the mean number of stored records per slot. A mean of one does not guarantee that every slot holds one record. Some may be empty and others crowded. The distribution of collisions, as well as the mean, matters to search time.
 
-Let $n$ be the number of live entries and $m$ the number of buckets or slots. The **load factor** is
+Let $n$ be the number of live entries and $m$ the number of buckets or slots. The load factor is
 
 $$
 \alpha=\frac{n}{m}.
@@ -238,7 +238,7 @@ If a table becomes too crowded, allocate a larger array and insert every live en
 ::: example Rehashing
 A key 12 has index 5 in a table of capacity 7. If the capacity doubles to 14, its new home index is 12.
 
-**Solution**
+Solution
 
 $$
 12\bmod 7=5,\qquad 12\bmod 14=12.

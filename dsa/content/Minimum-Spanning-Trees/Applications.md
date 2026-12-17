@@ -27,7 +27,7 @@ RETURN number of groups
 
 $O(V^2 \alpha (V))$ time as written, $O(V)$ extra space; scanning the matrix dominates in ordinary use.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <numeric>
@@ -50,7 +50,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Join connected cities and count remaining components.
@@ -90,7 +90,7 @@ FOR edge (u,v) IN input
 
 $O(n \alpha (n))$ amortised time and $O(n)$ working storage.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <numeric>
@@ -111,7 +111,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # The first edge within one component closes a cycle.
@@ -153,7 +153,7 @@ RETURN total
 
 $O(V^2)$ time and $O(V)$ auxiliary space. For a dense complete graph this avoids the cost of sorting all edges.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -177,7 +177,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Repeatedly connect the cheapest remaining point.

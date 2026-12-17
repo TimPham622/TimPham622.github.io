@@ -12,7 +12,7 @@ Depth-first traversal follows branches; breadth-first traversal visits levels.
 
 When we read a probability tree, we can follow one sequence of outcomes all the way to its end, then return to try another. Alternatively, we could look at all the first-stage possibilities before moving down to the second stage. We call these approaches depth-first and breadth-first respectively. We'll visit the same nodes with either method, but we'll see their information in a different order.
 
-Reading a linked list has an obvious order: follow next until it is `NONE`. At a tree node we may have two branches. A **traversal** is a procedure that visits every node in a chosen order.
+Reading a linked list has an obvious order: follow next until it is `NONE`. At a tree node we may have two branches. A traversal is a procedure that visits every node in a chosen order.
 
 ~~~tikz Example tree used for all traversal orders
 \begin{tikzpicture}

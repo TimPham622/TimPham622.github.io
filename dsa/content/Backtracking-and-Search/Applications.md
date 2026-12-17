@@ -29,7 +29,7 @@ FUNCTION walk(i)
 
 $O(n 2^n)$ time including output copies, $O(n)$ working space excluding the output.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <functional>
@@ -47,7 +47,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Explore both choices for each element.
@@ -84,7 +84,7 @@ FUNCTION walk()
 
 There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $O(n)$ working space.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <functional>
@@ -103,7 +103,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Choose unused elements and undo each choice.
@@ -143,7 +143,7 @@ FUNCTION solve(board)
 
 Worst-case exponential in the number of blanks $e$, with a coarse $O(9^e)$ search bound for the fixed $9\cdot 9$ board. Stack space $O(e)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -170,7 +170,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Try valid digits, undoing choices that fail.

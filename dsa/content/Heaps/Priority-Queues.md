@@ -20,7 +20,7 @@ Imagine three jobs waiting to run on a computer. A backup arrives first, a file 
 | File download | 2 | 5 |
 | User request | 3 | 9 |
 
-An ordinary [queue](/DSA-Guide/Stacks-and-Queues/) follows **first in, first out (FIFO)**. A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
+An ordinary [queue](/DSA-Guide/Stacks-and-Queues/) follows first in, first out (FIFO). A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
 
 Think of the ordinary queue as a line at a checkout. A person joins the back of the line and waits for everyone ahead. A priority queue uses a different rule: a more urgent item can move ahead of earlier arrivals. For our three jobs, an ordinary queue selects Backup first, whereas the max-priority queue selects User request first. The first job does not need to have the largest number merely because it arrived first.
 
@@ -235,7 +235,7 @@ Four jobs arrive in the following order.
 | User request | 9 | 2 |
 | Print report | 5 | 3 |
 
-**Solution**
+Solution
 
 The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first.
 
@@ -266,7 +266,7 @@ The following code implements the same ideas from Sections $B$ to $G$. Read the 
 
 ### C++ implementation
 
-**From scratch.** The parent index is calculated with integer division. The condition that the left child exists is equivalent to $i$ being less than half the array length, rounded down. Check whether the right child exists before reading it.
+From scratch. The parent index is calculated with integer division. The condition that the left child exists is equivalent to $i$ being less than half the array length, rounded down. Check whether the right child exists before reading it.
 
 ~~~cpp
 #include <cassert>
@@ -334,7 +334,7 @@ int main() {
 }
 ~~~
 
-**Standard library.** The default `priority_queue` selects the largest value. To select the smallest, specify greater as the comparison function.
+Standard library. The default `priority_queue` selects the largest value. To select the smallest, specify greater as the comparison function.
 
 ~~~cpp
 #include <cassert>
@@ -355,7 +355,7 @@ int main() {
 }
 ~~~
 
-**Named jobs.** Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.
+Named jobs. Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.
 
 ~~~cpp
 #include <cassert>
@@ -384,7 +384,7 @@ int main() {
 
 ### Python implementation
 
-**From scratch.** The double slash operator performs floor division for the indices.
+From scratch. The double slash operator performs floor division for the indices.
 
 ~~~python
 # Store the maximum at the root of the heap.
@@ -440,7 +440,7 @@ assert [q.pop() for _ in range(8)] == [12, 10, 8, 5, 4, 3, 2, 1]
 assert q.empty()
 ~~~
 
-**Standard library.** heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide `heapify_max`, `heappush_max` and `heappop_max`.
+Standard library. heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide `heapify_max`, `heappush_max` and `heappop_max`.
 
 ~~~python
 import heapq
@@ -458,7 +458,7 @@ for p in [2, 5, 9]:
 assert -heapq.heappop(max_q) == 9
 ~~~
 
-**Named jobs.** Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.
+Named jobs. Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.
 
 ~~~python
 import heapq
@@ -492,7 +492,7 @@ These are three Easy problems in which a heap is a natural fit. Try each problem
 Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.
 
 ::: solution Solution — Last Stone Weight
-**Idea.** A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive.
+Idea. A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive.
 
 Take stones of weights 9, 6, 4 and 3.
 
@@ -559,7 +559,7 @@ class Solution:
         return -q[0] if q else 0
 ~~~
 
-**Complexity:** $O(n\log(n+1))$ time, including linear heap construction, and $O(n)$ extra storage.
+Complexity: $O(n\log(n+1))$ time, including linear heap construction, and $O(n)$ extra storage.
 :::
 
 ### 2558. Take Gifts From the Richest Pile
@@ -569,7 +569,7 @@ class Solution:
 For each of $k$ operations, replace a largest pile of gifts with the integer part of its square root. Return the total number of gifts left.
 
 ::: solution Solution — Take Gifts
-**Idea.** The next pile to update is always the largest. Remove the root, replace its value with the floor of its square root, and put the result back into the max-heap.
+Idea. The next pile to update is always the largest. Remove the root, replace its value with the floor of its square root, and put the result back into the max-heap.
 
 For piles 16, 9 and 4 with $k=3$:
 
@@ -646,7 +646,7 @@ class Solution:
 
 The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root.
 
-**Complexity:** $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
+Complexity: $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
 :::
 
 ### 703. Kth Largest Element in a Stream
@@ -656,7 +656,7 @@ The running total may exceed the range of a C++ `int`, so use `long long`. Pytho
 Maintain a collection of scores arriving over time. After each new score, report the $k$th largest score among all those seen so far, counting duplicates.
 
 ::: solution Solution — Kth Largest
-**Idea.** Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first $k$ scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
+Idea. Keep only the $k$ largest scores seen so far in a min-heap. The smallest of these is the $k$th largest overall. Imagine sorting the scores from largest to smallest: the first $k$ scores are the ones we need to keep, and the last of those is the answer. A min-heap gives us that last value directly. A max-heap would instead give the largest kept score, which is not the value we are being asked for.
 
 Let $k=3$ and start with scores 2, 5 and 8.
 
@@ -744,7 +744,7 @@ class KthLargest:
         return self.q[0]
 ~~~
 
-**Complexity:** For $n$ initial scores, construction takes $O(n\log(k+1))$ time. Each add takes $O(\log(k+1))$ time, and the queue stores $O(k)$ scores. We use $\log(k+1)$ to include the constant-time case $k=1$.
+Complexity: For $n$ initial scores, construction takes $O(n\log(k+1))$ time. Each add takes $O(\log(k+1))$ time, and the queue stores $O(k)$ scores. We use $\log(k+1)$ to include the constant-time case $k=1$.
 :::
 
 The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters.

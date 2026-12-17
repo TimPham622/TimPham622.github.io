@@ -13,7 +13,7 @@ We can also look at a time-series table this way. Each time has a corresponding 
 
 Imagine we're recording a temperature every day at a weather station. We might want the reading from a particular day, or we might want to add tomorrow's reading and find the warmest three-day period. If we gave each day its own variable, we'd have to keep changing the program as the number of days grew.
 
-An **array** stores values in numbered positions. Knowing a position lets us read or change its value directly.
+An array stores values in numbered positions. Knowing a position lets us read or change its value directly.
 
 ~~~array
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The third reading is at index 2."}

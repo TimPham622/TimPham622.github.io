@@ -60,9 +60,9 @@ FUNCTION contains_duplicate(nums)
 
 Before each iteration, seen contains precisely the distinct values in the previously inspected portion. Therefore, finding the current value in the set proves that it appeared at an earlier position. If we finish the whole loop without finding any repeated value, all values are different.
 
-**Complexity:** Expected $O(n)$ total time and $O(n)$ auxiliary space in the worst case for the number of stored keys. With severe collisions, the worst-case time can be $O(n^2)$. Early termination is possible.
+Complexity: Expected $O(n)$ total time and $O(n)$ auxiliary space in the worst case for the number of stored keys. With severe collisions, the worst-case time can be $O(n^2)$. Early termination is possible.
 
-**C++**
+C++
 
 ~~~cpp
 #include <unordered_set>
@@ -82,7 +82,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from typing import List
@@ -143,9 +143,9 @@ FUNCTION is_anagram(s, t)
 
 `GET_OR_DEFAULT` is shorthand for a lookup returning a chosen value when the key is absent.
 
-**Complexity:** For equal-length strings of length $n$, expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the first string. LeetCode's fixed lowercase English alphabet bounds $u$ by 26, so the auxiliary space is $O(1)$ for that alphabet. An array of 26 counters is also a natural implementation; the map approach generalises to larger alphabets.
+Complexity: For equal-length strings of length $n$, expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the first string. LeetCode's fixed lowercase English alphabet bounds $u$ by 26, so the auxiliary space is $O(1)$ for that alphabet. An array of 26 counters is also a natural implementation; the map approach generalises to larger alphabets.
 
-**C++**
+C++
 
 ~~~cpp
 #include <string>
@@ -168,7 +168,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Count characters, then consume the matching occurrences.
@@ -200,7 +200,7 @@ $$
 y=T-x.
 $$
 
-This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the **complement**: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier.
+This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the complement: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier.
 
 Instead of scanning the previous values to find $y$, store each previous value as a key and its index as the associated value.
 
@@ -244,9 +244,9 @@ If we inserted before looking up the complement, the first 5 could incorrectly f
 
 Before each iteration the map records indices of values from the earlier portion of the array. If a valid pair exists, its later index will eventually be examined while the earlier value is present. Returning the stored index and the current index is therefore correct.
 
-**Complexity:** Expected $O(n)$ time and $O(n)$ auxiliary space. The worst-case time with pathological collisions can be $O(n^2)$.
+Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The worst-case time with pathological collisions can be $O(n^2)$.
 
-**C++**
+C++
 
 ~~~cpp
 #include <unordered_map>
@@ -268,7 +268,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from typing import List

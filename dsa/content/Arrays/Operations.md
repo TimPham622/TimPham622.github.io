@@ -18,7 +18,7 @@ Store five daily temperatures in an array called A.
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The highlighted value is 19 at index 2."}
 ~~~
 
-An **index** is the number of a position. Both C++ and Python start counting positions at 0. If there are $n$ values, the valid nonnegative indices run from 0 to $n-1$.
+An index is the number of a position. Both C++ and Python start counting positions at 0. If there are $n$ values, the valid nonnegative indices run from 0 to $n-1$.
 
 ~~~pseudocode
 A ← [18, 21, 19, 24, 22]

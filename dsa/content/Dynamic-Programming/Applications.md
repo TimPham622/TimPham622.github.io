@@ -25,7 +25,7 @@ RETURN b
 
 $O(n)$ time and $O(1)$ working space for fixed-size counts.
 
-**C++17**
+C++17
 
 ~~~cpp
 // Keep only the two preceding staircase counts.
@@ -39,7 +39,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Keep only the two preceding staircase counts.
@@ -70,7 +70,7 @@ RETURN previous
 
 $O(n)$ time, $O(1)$ working space.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -87,7 +87,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Choose between skipping and taking the current house.
@@ -121,7 +121,7 @@ RETURN possible[W]
 
 $O(nW)$ time and $O(W)$ working space, pseudo-polynomial in the target sum.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <numeric>
@@ -139,7 +139,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Scan capacities backwards so each number is used once.

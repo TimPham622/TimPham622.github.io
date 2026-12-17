@@ -26,7 +26,7 @@ On paper, if we're evaluating $f(g(h(2)))$, we'd start with $h(2)$. We still hav
 \end{tikzpicture}
 ~~~
 
-When a function calls another function, the caller has to remember where to continue and the values it still needs. A **call frame** represents this information for one invocation of a function. It includes its own local variables, parameters and the information needed to resume the caller.
+When a function calls another function, the caller has to remember where to continue and the values it still needs. A call frame represents this information for one invocation of a function. It includes its own local variables, parameters and the information needed to resume the caller.
 
 The [stack ADT](/DSA-Guide/Stacks-and-Queues/) uses last-in, first-out ordering. Function calls follow that ordering: the most recent unfinished call returns first.
 
@@ -70,7 +70,7 @@ When `factorial(0)` returns 1, its frame is no longer needed. `factorial(1)` res
 \end{tikzpicture}
 ~~~
 
-This process of finishing calls and returning to their callers is called **unwinding**. Work can happen before the recursive call, after it returns, or both.
+This process of finishing calls and returning to their callers is called unwinding. Work can happen before the recursive call, after it returns, or both.
 
 ~~~pseudocode
 PROCEDURE trace(n)

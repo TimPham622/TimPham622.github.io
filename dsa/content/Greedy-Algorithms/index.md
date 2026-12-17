@@ -7,7 +7,7 @@ order: 24
 A greedy algorithm commits to a locally chosen option at each step.
 
 
-Suppose a program must choose which requests to schedule, which item to take next or which connection to build. Sometimes a decision that looks best right now can be made permanently, without reconsidering it later. A **greedy algorithm** makes such choices one at a time.
+Suppose a program must choose which requests to schedule, which item to take next or which connection to build. Sometimes a decision that looks best right now can be made permanently, without reconsidering it later. A greedy algorithm makes such choices one at a time.
 
 ## A. When local choices work
 

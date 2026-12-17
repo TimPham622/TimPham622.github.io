@@ -26,7 +26,7 @@ RETURN maximum distance
 
 $O((V+E) \log(E+2))$ time and $O(V+E)$ storage, including adjacency and the lazy heap.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -51,7 +51,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 import heapq
@@ -92,7 +92,7 @@ RETURN d[target] or -1
 
 $O((k+1)(V+E))$ time, $O(V)$ auxiliary space. The copy preserves the number-of-flights restriction.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -113,7 +113,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Use separate distance layers to enforce the flight limit.
@@ -153,7 +153,7 @@ WHILE pq not empty
 
 There are $O(RC)$ grid vertices and edges. Time $O(RC \log(RC+1))$, working space $O(RC)$.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <algorithm>
@@ -183,7 +183,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 import heapq

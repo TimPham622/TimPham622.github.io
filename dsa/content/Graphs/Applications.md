@@ -32,7 +32,7 @@ RETURN false
 
 $O(V+E)$ time and $O(V+E)$ storage including the newly built adjacency list.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <queue>
@@ -54,7 +54,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from collections import deque
@@ -100,7 +100,7 @@ RETURN count
 
 $O(RC)$ time for $R$ rows and $C$ columns. The stack can hold $O(RC)$ cells; the implementation marks the input grid in place.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -128,7 +128,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 # Erase each visited land cell to avoid recounting islands.
@@ -174,7 +174,7 @@ RETURN finished = V
 
 $O(V+E)$ time and $O(V+E)$ storage including adjacency.
 
-**C++17**
+C++17
 
 ~~~cpp
 #include <vector>
@@ -194,7 +194,7 @@ public:
 };
 ~~~
 
-**Python**
+Python
 
 ~~~python
 from collections import deque
