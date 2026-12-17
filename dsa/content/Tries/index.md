@@ -96,12 +96,9 @@ We store integer indices into a growable array of nodes in C++ (so there are no 
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <map>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Share prefix paths while marking complete words separately.
 class Trie{
     struct Node{map<char,int> child;bool terminal=false;};

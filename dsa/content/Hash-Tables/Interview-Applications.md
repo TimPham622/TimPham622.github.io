@@ -65,8 +65,8 @@ Complexity: Expected $O(n)$ total time and $O(n)$ auxiliary space in the worst c
 C++
 
 ~~~cpp
-#include <unordered_set>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Remember values already encountered to detect repeats.
 class Solution {
@@ -148,8 +148,8 @@ Complexity: For equal-length strings of length $n$, expected $O(n)$ time and $O(
 C++
 
 ~~~cpp
-#include <string>
-#include <unordered_map>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Count characters, then consume the matching occurrences.
 class Solution {
@@ -249,8 +249,8 @@ Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The worst-case time
 C++
 
 ~~~cpp
-#include <unordered_map>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Look up the complement before storing the current index.
 class Solution {

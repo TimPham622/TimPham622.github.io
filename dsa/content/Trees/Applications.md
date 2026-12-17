@@ -108,8 +108,9 @@ Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h
 C++17
 
 ~~~cpp
-#include <vector>
-#include <stack>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Visit the left subtree, node and right subtree.
 class Solution {
 public:
@@ -182,7 +183,9 @@ Save the queue size before each round; new children belong to the next level. Th
 C++17
 
 ~~~cpp
-#include <queue>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Count the longest root-to-leaf path in nodes.
 class Solution {
 public:
@@ -255,6 +258,9 @@ Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree $h$ can b
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Follow only the branch that can contain the key.
 class Solution {
 public:
@@ -316,10 +322,9 @@ The finish action is processed only after both children have produced heights. S
 C++17
 
 ~~~cpp
-#include <stack>
-#include <utility>
-#include <algorithm>
-#include <cstdlib>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Compute subtree heights while propagating imbalance.
 class Solution {
 public:
@@ -414,7 +419,9 @@ Worst-case time is $O(n)$ because every value may belong to the range. More prec
 C++17
 
 ~~~cpp
-#include <stack>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Skip subtrees whose keys cannot lie in the range.
 class Solution {
 public:

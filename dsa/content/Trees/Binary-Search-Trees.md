@@ -186,8 +186,9 @@ Both classes implement a set of distinct integer keys. The recursive update func
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Maintain smaller keys on the left and larger keys on the right.
 class BST {
     struct Node { int key; Node* left=nullptr; Node* right=nullptr; };

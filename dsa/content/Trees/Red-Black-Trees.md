@@ -209,13 +209,9 @@ The following set implementations use left-leaning red-black trees with distinct
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <memory>
-#include <random>
-#include <set>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Maintain left-leaning red links and equal black heights.
 class RB {
     struct Node {

@@ -137,13 +137,9 @@ The functions return distance arrays. Dijkstra also accepts an optional parent o
 
 ### C++17
 ~~~cpp
-#include <cassert>
-#include <functional>
-#include <optional>
-#include <queue>
-#include <tuple>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using ll=long long;
 // Maintain the best known distance to each vertex.
 const ll INF=1LL<<60;

@@ -269,11 +269,8 @@ The following code implements the same ideas from Sections $B$ to $G$. Read the 
 From scratch. The parent index is calculated with integer division. The condition that the left child exists is equivalent to $i$ being less than half the array length, rounded down. Check whether the right child exists before reading it.
 
 ~~~cpp
-#include <cassert>
-#include <cstddef>
-#include <stdexcept>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Store the maximum at the root of the heap.
 class MaxPriorityQueue {
@@ -337,10 +334,8 @@ int main() {
 Standard library. The default `priority_queue` selects the largest value. To select the smallest, specify greater as the comparison function.
 
 ~~~cpp
-#include <cassert>
-#include <functional>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Compare the default max-heap with a min-heap.
 int main() {
@@ -358,10 +353,8 @@ int main() {
 Named jobs. Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.
 
 ~~~cpp
-#include <cassert>
-#include <queue>
-#include <string>
-#include <tuple>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Break priority ties by earlier arrival.
 int main() {
@@ -527,8 +520,8 @@ FUNCTION last_stone_weight(stones)
 The first removal must happen before we read the second stone. Otherwise we would read the same maximum twice. Each round removes two stones and adds back at most one, so it always makes progress.
 
 ~~~cpp
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Remove the two heaviest stones; reinsert their difference.
 class Solution {
@@ -607,10 +600,8 @@ FUNCTION pick_gifts(gifts, k)
 For example, replacing 16 with 4 decreases the total by 12. There is no need to add every pile again after each change. Unlike the stone problem, one pile is always put back, so the number of piles stays the same.
 
 ~~~cpp
-#include <cmath>
-#include <numeric>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Replace the largest pile and adjust the running total.
 class Solution {
@@ -708,9 +699,8 @@ FUNCTION ADD(value)
 Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
 
 ~~~cpp
-#include <functional>
-#include <queue>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Keep only the k largest values in a min-heap.
 class KthLargest {

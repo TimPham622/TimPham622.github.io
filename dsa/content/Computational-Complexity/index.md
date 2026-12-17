@@ -161,13 +161,9 @@ These examples implement exact backtracking SAT and direct TSP enumeration for s
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <cstdlib>
-#include <limits>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Search partial assignments and prune unsatisfied clauses.
 bool solve_sat(const vector<vector<int>>& clauses, vector<int>& assignment) {
     bool allSatisfied = true;

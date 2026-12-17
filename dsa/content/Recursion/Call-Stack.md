@@ -155,9 +155,8 @@ The trace functions collect the displayed values so that we can compare their ou
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
-#include <stack>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Accumulate the product without recursive calls.
 long long factorial_iterative(int n){

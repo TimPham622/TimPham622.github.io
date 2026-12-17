@@ -200,12 +200,9 @@ The random generator is seeded here so test runs are reproducible. All ranges ar
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <random>
-#include <vector>
-#include <utility>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Partition or merge smaller regions to reduce comparisons.
 mt19937 rng(23);
 // Separate values below, equal to and above the pivot.

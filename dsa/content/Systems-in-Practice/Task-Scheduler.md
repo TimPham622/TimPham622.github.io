@@ -127,13 +127,8 @@ Both programs accept a batch of tasks and dependency pairs. They return a list o
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <optional>
-#include <queue>
-#include <stdexcept>
-#include <unordered_map>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Schedule ready tasks by priority, respecting dependencies.
 struct Ready {

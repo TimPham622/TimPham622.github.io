@@ -223,15 +223,9 @@ Bloom and HyperLogLog accept nonnegative integer keys fitting in 64 bits; skip l
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <array>
-#include <cassert>
-#include <cmath>
-#include <cstdint>
-#include <memory>
-#include <random>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using U=uint64_t;
 // Use hashing or random levels to reduce storage or work.
 U mix(U x){

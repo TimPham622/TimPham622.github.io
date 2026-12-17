@@ -226,11 +226,9 @@ All examples assume valid input and use integer bounds. The capacity function ex
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using ll=long long;
 // Return the first matching position.
 int linear(const vector<int>& a,int x){

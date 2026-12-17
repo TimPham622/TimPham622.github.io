@@ -99,11 +99,9 @@ We return true only when union changes the group partition. This makes it easy t
 
 ### C++17
 ~~~cpp
-#include <cassert>
-#include <numeric>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Track component representatives and sizes.
 struct DSU{
     vector<int> parent,size;

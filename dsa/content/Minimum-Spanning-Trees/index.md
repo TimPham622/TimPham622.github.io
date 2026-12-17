@@ -127,15 +127,9 @@ Each edge appears once in the edge list and twice in the undirected adjacency li
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <functional>
-#include <numeric>
-#include <optional>
-#include <queue>
-#include <tuple>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 struct Edge {
     int u;
     int v;

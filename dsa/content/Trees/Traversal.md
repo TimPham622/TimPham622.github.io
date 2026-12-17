@@ -143,11 +143,9 @@ These programs implement the three DFS orders recursively and iteratively and im
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
-#include <stack>
-#include <queue>
-#include <utility>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Choose the visit order to suit the traversal.
 struct Node { int value; Node* left=nullptr; Node* right=nullptr; };
 enum Order { PRE, IN, POST };

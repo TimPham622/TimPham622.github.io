@@ -371,9 +371,8 @@ The worst-case number of operations grows linearly with the array length. Using 
 We now have everything needed to write the algorithm. Sift down chooses the larger existing child and swaps only when necessary. The outer loop starts at the last parent and works backwards.
 
 ~~~cpp
-#include <iostream>
-#include <vector>
-#include <utility>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Move down through the larger child until ordered.
 void sift_down(std::vector<int>& a, std::size_t i) {
@@ -425,8 +424,8 @@ The outer loop does nothing for an empty array or an array with a single element
 The standard library also provides `std::make_heap` (in the algorithm header). Its default ordering constructs a max-heap.
 
 ~~~cpp
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Build a max-heap in place.
 std::vector<int> a{4, 10, 3, 5, 1, 8, 2};

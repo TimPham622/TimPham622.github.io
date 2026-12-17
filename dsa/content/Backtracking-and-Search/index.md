@@ -188,13 +188,9 @@ The Sudoku solver assumes valid initial clues and uses zero for empty. The searc
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <functional>
-#include <queue>
-#include <tuple>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using Board=vector<vector<int>>;
 // Reject conflicts in the row, column or box.
 bool allowed(const Board& b,int r,int c,int x){

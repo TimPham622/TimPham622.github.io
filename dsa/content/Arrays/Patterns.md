@@ -230,11 +230,7 @@ The examples assume array lengths fit ordinary signed indices and sums fit the n
 ### C++17
 
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <optional>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
 // Move the pointer that can bring the sum closer.

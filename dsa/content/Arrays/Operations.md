@@ -180,8 +180,9 @@ Python assignment $b = a$ makes both names refer to the same list. A shallow cop
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Compare insertion, removal and independent copying.
 int main() {
     std::vector<int> a{4,7,2};

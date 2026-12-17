@@ -122,10 +122,9 @@ Counting sort returns integer values (the stable placement rule is used); radix 
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Use cumulative counts to place equal keys stably.
 vector<int> counting(const vector<int>& a,int k){
     vector<int> c(k),out(a.size());

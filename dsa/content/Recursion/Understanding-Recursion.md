@@ -119,8 +119,8 @@ These examples accept valid inputs. The C++ factorial uses a fixed-size signed i
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Add the last entry to the smaller prefix sum.
 long long sum_first(const std::vector<int>& a,int n){

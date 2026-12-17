@@ -28,6 +28,9 @@ $O(n)$ time and $O(1)$ working space for fixed-size counts.
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Keep only the two preceding staircase counts.
 class Solution{
 public:
@@ -73,9 +76,9 @@ $O(n)$ time, $O(1)$ working space.
 C++17
 
 ~~~cpp
-#include <algorithm>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Choose between skipping and taking the current house.
 class Solution{
 public:
@@ -124,9 +127,9 @@ $O(nW)$ time and $O(W)$ working space, pseudo-polynomial in the target sum.
 C++17
 
 ~~~cpp
-#include <numeric>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Scan capacities backwards so each number is used once.
 class Solution{
 public:

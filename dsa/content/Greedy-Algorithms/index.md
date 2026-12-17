@@ -105,13 +105,9 @@ The interval example returns the maximum number of requests, and fractional knap
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <cmath>
-#include <limits>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 bool earlier_finish(const pair<int, int>& a, const pair<int, int>& b) {
     return a.second < b.second;
 }

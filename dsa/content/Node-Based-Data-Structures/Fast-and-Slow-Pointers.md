@@ -125,7 +125,9 @@ The examples use non-owning connections between separately stored nodes. This av
 
 ### C++17
 ~~~cpp
-#include <cassert>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Use different pointer speeds to detect repeated positions.
 struct Node{int value;Node* next=nullptr;};
 // Move the fast pointer two steps per slow step.

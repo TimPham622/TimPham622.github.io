@@ -241,14 +241,9 @@ The examples use valid ranges, positive target and positive values for the minim
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <array>
-#include <cassert>
-#include <string>
-#include <unordered_map>
-#include <tuple>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using ll=long long;
 // Keep one copy of each consecutive value.
 int unique_prefix(vector<int>& a){

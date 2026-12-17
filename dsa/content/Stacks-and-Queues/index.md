@@ -276,10 +276,8 @@ C++ `pop` operations return no value; read the corresponding end first if the va
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <stack>
-#include <queue>
-#include <deque>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Compare stack, queue and deque ordering.
 int main() {
@@ -383,8 +381,9 @@ Each character is read at most once and causes at most one push or pop. For $n$ 
 C++17
 
 ~~~cpp
-#include <stack>
-#include <string>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Match each closing bracket with the latest unmatched opening.
 class Solution {
 public:
@@ -464,9 +463,9 @@ Each operation requires constant amortised work for the array operations. Summin
 C++17
 
 ~~~cpp
-#include <string>
-#include <vector>
-#include <numeric>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Keep previous scores to evaluate or undo operations.
 class Solution {
 public:
@@ -545,7 +544,9 @@ One call can remove several old timestamps, so its individual cost need not be c
 C++17
 
 ~~~cpp
-#include <queue>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Discard requests outside the inclusive time window.
 class RecentCounter {
     std::queue<int> q;

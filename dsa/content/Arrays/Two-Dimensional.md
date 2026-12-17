@@ -111,8 +111,7 @@ Appending an existing Python row stores a reference to it; append a copy if an i
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
 // Accumulate each cell exactly once.

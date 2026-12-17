@@ -139,10 +139,8 @@ These are complete programs. Each uses the same sentinel-node algorithm and test
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <cstddef>
-#include <optional>
-#include <unordered_map>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Combine key lookup with a list ordered by recency.
 class LRUCache {

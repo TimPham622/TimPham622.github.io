@@ -266,12 +266,7 @@ The following functions convert a weighted edge list to a matrix or adjacency li
 ### C++17
 
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <optional>
-#include <tuple>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
 
 using Edge = tuple<int,int,int>;

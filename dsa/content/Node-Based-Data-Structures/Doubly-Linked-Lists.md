@@ -179,8 +179,9 @@ The list below owns integer nodes, supports read, search, insertion and removal 
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <optional>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Maintain references in both directions between adjacent nodes.
 class List {
     struct Node { int value; Node* prev; Node* next; };
@@ -426,6 +427,9 @@ An empty list returns `NONE`. Each of $n$ nodes is visited once: time $O(n)$, au
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Reverse each next link while preserving the unprocessed suffix.
 class Solution {
 public:
@@ -490,6 +494,9 @@ The smallest remaining value is always one of the two heads because both inputs 
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Merge sorted chains by repeatedly taking the smaller head.
 class Solution {
 public:
@@ -565,6 +572,9 @@ After $k$ rounds slow has moved $k$ positions and fast has moved $2k$. For $n$ n
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Advance one pointer twice as fast to locate the middle.
 class Solution {
 public:

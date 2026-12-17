@@ -243,8 +243,8 @@ The examples implement recursive binary search, split sum and memoised Fibonacci
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Discard the half that cannot contain the target.
 int search(const std::vector<int>& a,int x,int lo,int hi){
@@ -354,6 +354,9 @@ Time and working space are $O(\log(n+1)+1)$ for original number $n$. An iterativ
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Reduce even numbers by half and odd numbers by one.
 class Solution {
 public:
@@ -406,6 +409,9 @@ Each call halves the number of candidates, so time and working space are $O(\log
 C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
 // Narrow the range to the greatest feasible integer root.
 class Solution {
     int solve(int x,long long lo,long long hi){
@@ -460,7 +466,9 @@ For $n=5$, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Eac
 C++17
 
 ~~~cpp
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Memoise Fibonacci values to avoid repeated recursive work.
 class Solution {
     int solve(int n,std::vector<int>& memo){

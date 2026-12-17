@@ -122,10 +122,9 @@ The functions return indices for the next greater element, and values for window
 
 ### C++17
 ~~~cpp
-#include <cassert>
-#include <deque>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Resolve pending indices when a larger value arrives.
 vector<int> next_greater(const vector<int>& a){
     vector<int> s,ans(a.size(),-1);

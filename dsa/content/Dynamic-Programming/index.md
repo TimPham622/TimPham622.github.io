@@ -195,10 +195,9 @@ The staircase functions use small nonnegative $n$ (up to 91 for signed 64-bit co
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Memoise each staircase count after computing it.
 long long ways(int n, vector<long long>& memo) {
     if (n <= 1) return 1;

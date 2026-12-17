@@ -27,10 +27,9 @@ $O(L)$ time for a word of length $L$; a number of nodes proportional to the tota
 C++17
 
 ~~~cpp
-#include <array>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Share character paths and mark complete words.
 class Trie{
     struct Node{array<int,26> next{};bool end=false;Node(){next.fill(-1);}};
@@ -99,10 +98,9 @@ Insertion $O(L)$. Search visits only matching prefixes, but with many dots may e
 C++17
 
 ~~~cpp
-#include <array>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Branch across all existing children for a wildcard.
 class WordDictionary{
     struct Node{array<int,26> ch;bool end=false;Node(){ch.fill(-1);}};
@@ -175,11 +173,9 @@ time proportional to the total number of characters in the dictionary and senten
 C++17
 
 ~~~cpp
-#include <array>
-#include <sstream>
-#include <string>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Replace each word with its shortest matching dictionary root.
 class Solution{
     struct Node{array<int,26> ch;bool end=false;Node(){ch.fill(-1);}};

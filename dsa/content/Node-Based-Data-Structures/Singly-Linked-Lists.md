@@ -215,8 +215,9 @@ The methods below use zero-based indices. Read, insert and erase report invalid 
 ### C++17
 
 ~~~cpp
-#include <cassert>
-#include <optional>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Maintain a chain of next references and its endpoints.
 class List {
     struct Node { int value; Node* next = nullptr; };

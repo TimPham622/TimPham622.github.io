@@ -96,11 +96,8 @@ A vector is an array that can grow. Each pair stores the original key and its va
 
 
 ~~~cpp
-#include <cassert>
-#include <cstddef>
-#include <optional>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Store colliding keys together in buckets.
 class ChainedMap {
@@ -175,11 +172,8 @@ A boolean is a value that is either true or false. The first part of locate's re
 
 
 ~~~cpp
-#include <cassert>
-#include <cstddef>
-#include <optional>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Probe consecutive slots until finding a key or empty slot.
 class ProbingMap {
@@ -289,10 +283,8 @@ Here is a complete program demonstrating the practical API.
 
 
 ~~~cpp
-#include <cassert>
-#include <string>
-#include <unordered_map>
-#include <unordered_set>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Compare map and set operations using standard containers.
 int main() {

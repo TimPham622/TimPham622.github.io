@@ -161,14 +161,8 @@ Both programs record trades in the order they happen. The C++ code uses `'B'` fo
 ### C++17
 
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <functional>
-#include <list>
-#include <map>
-#include <stdexcept>
-#include <unordered_set>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 
 // Match by best price, then by arrival order.
 struct Order {

@@ -142,10 +142,9 @@ For the C++ examples use 32-bit unsigned integers and bit indices from 0 through
 
 ### C++17
 ~~~cpp
-#include <cassert>
-#include <cstdint>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using U=uint32_t;
 // Use bit masks to manipulate individual positions.
 bool test(U x,int i){return (x&(U(1)<<i))!=0;}

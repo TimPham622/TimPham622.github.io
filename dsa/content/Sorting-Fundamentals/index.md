@@ -173,10 +173,9 @@ Each function changes its input list. Compare all three against a library sort, 
 
 ### C++17
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 // Choose the smallest remaining value for the next position.
 void selection(vector<int>& a){
     int n=a.size();

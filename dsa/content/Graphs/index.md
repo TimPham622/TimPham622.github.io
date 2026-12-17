@@ -181,12 +181,9 @@ The following programs use integer vertices from zero through $V-1$. Topological
 
 ### C++17
 ~~~cpp
-#include <cassert>
-#include <optional>
-#include <queue>
-#include <stack>
-#include <vector>
+#include <bits/stdc++.h>
 using namespace std;
+
 using Graph=vector<vector<int>>;
 // Record distance and predecessor on first discovery.
 pair<vector<int>,vector<int>> bfs(const Graph& g,int s){

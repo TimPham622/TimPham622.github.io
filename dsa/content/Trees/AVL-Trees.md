@@ -214,12 +214,9 @@ These owning set implementations maintain stored heights and expose insertion, d
 ### C++17
 
 ~~~cpp
-#include <algorithm>
-#include <cassert>
-#include <vector>
-#include <set>
-#include <random>
-#include <climits>
+#include <bits/stdc++.h>
+using namespace std;
+
 // Store heights so imbalance can be detected after updates.
 class AVL {
     struct Node { int key; Node* left=nullptr; Node* right=nullptr; int height=0; };
