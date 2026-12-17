@@ -4,10 +4,14 @@ group: Algorithms
 order: 24
 ---
 
+A greedy algorithm commits to a locally chosen option at each step.
+
 
 Suppose a program must choose which requests to schedule, which item to take next or which connection to build. Sometimes a decision that looks best right now can be made permanently, without reconsidering it later. A **greedy algorithm** makes such choices one at a time.
 
 ## A. When local choices work
+
+A greedy choice is safe when it can be part of an optimal solution.
 
 Mathematical optimisation asks for the best answer over a set of allowed choices. In calculus we might compare stationary points and endpoints; in linear programming we might compare vertices of a feasible region. Those methods do not assume that a small improvement at the current position automatically reaches the best overall answer.
 
@@ -32,6 +36,8 @@ Choosing the long request gives one booking. Choosing the earliest finishing req
 
 ## B. Interval scheduling
 
+Interval scheduling selects compatible requests in earliest finishing order.
+
 Sort requests by finishing time. Keep the finish time of the last accepted request. A new request is compatible if its starting time is at least that finish time. We treat intervals as half-open: $[1,3)$ and $[3,5)$ do not overlap.
 
 ~~~pseudocode
@@ -50,6 +56,8 @@ Why is the earliest finish safe? Take any optimal schedule and look at its first
 Sorting takes $O(n \log n)$ time; scanning takes $O(n)$. A sorted input needs only the scan. Output storage depends on how many bookings we keep.
 
 ## C. Fractional knapsack
+
+Fractional knapsack prioritises items by value per unit of weight.
 
 Consider the resource constraints in a simple linear programming model. Let $x_i$ be the amount of each item taken, bounded between zero and its available weight. If the value per unit weight is $r_i$, the total value is $\sum_i r_i x_i$ and the total weight is $\sum_i x_i$. There is a single shared capacity constraint.
 
@@ -80,6 +88,8 @@ RETURN total
 Assume positive weights, nonnegative values and capacity. Time is $O(n \log n)$ for sorting and $O(n)$ for the scan. Use cross-products to compare ratios exactly when integer arithmetic is wide enough.
 
 ## D. When greedy fails
+
+Greedy methods fail when local choices can exclude the global optimum.
 
 The distinction is like a non-integer vertex in a linear programming problem. The continuous model may allow a fractional solution, but a real choice such as purchasing an indivisible device may require an integer. Rounding or choosing the highest immediate ratio is not automatically optimal. We need a method that considers the alternatives imposed by the indivisibility constraint. That is the motivation for the $0/1$ knapsack dynamic programming state.
 

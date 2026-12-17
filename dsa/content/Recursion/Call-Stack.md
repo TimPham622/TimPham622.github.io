@@ -4,7 +4,11 @@ order: 20
 description: Follow call frames, suspended work, returning values and iterative alternatives.
 ---
 
+The call stack keeps track of active function calls.
+
 ## A. What a function call remembers
+
+Each active function call has its own frame.
 
 On paper, if we're evaluating $f(g(h(2)))$, we'd start with $h(2)$. We still have to apply $g$ and then $f$ once that value comes back. That's the order of work in a nested function call too, although the computer may also have local variables, parameters and a program location to keep track of.
 
@@ -46,6 +50,8 @@ At the deepest point we have `factorial(3)`, `factorial(2)`, `factorial(1)` and 
 
 ## B. Unwinding
 
+Unwinding returns control through unfinished calls.
+
 When `factorial(0)` returns 1, its frame is no longer needed. `factorial(1)` resumes, computes $1 \cdot  1$ and returns 1. Then `factorial(2)` resumes and returns 2. Finally `factorial(3)` returns 6.
 
 ~~~tikz Three successive stack states during unwinding, with the returned values one and two shown between them
@@ -83,6 +89,8 @@ When we run trace(3), we see the first print as each call begins and the second 
 
 ## C. Recursion depth and space
 
+Recursion depth measures how many calls are active at once.
+
 If the first call starts at $n$ and each call subtracts one until zero, there are $n+1$ calls. They are simultaneously active immediately before the base case returns.
 
 With constant-size frames, the peak auxiliary space is therefore $\Theta(n+1)$. Each frame performs a fixed amount of work, so the time is also $\Theta(n+1)$. For growing positive $n$ these are usually written $\Theta(n)$.
@@ -109,6 +117,8 @@ Python enforces a recursion limit and normally raises `RecursionError` when it i
 ~~~
 
 ## D. Replacing recursion with iteration
+
+Iteration can evaluate some recursive computations without retaining call frames.
 
 When a recurrence calculates a loan balance, a calculator can fill a table forwards instead of requesting month twelve, then month eleven, and so on. Both orders evaluate the same recurrence. The forwards version knows the initial balance and only needs the previous result at each step. A recursive program might have to remember many suspended requests. This is one reason a loop can be simpler for a linear sequence even when recursion is an attractive mathematical description.
 

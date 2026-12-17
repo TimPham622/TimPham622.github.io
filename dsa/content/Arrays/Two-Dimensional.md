@@ -4,6 +4,8 @@ order: 30
 description: Represent rows and columns, visit grid values, and create independent rows.
 ---
 
+A two-dimensional array stores values in rows and columns.
+
 ## A. Rows and columns
 
 Matrices can organise information about connections, costs and changes between states. In a matrix of bus fares, a row may identify the starting suburb and a column the destination. The entry at their intersection gives the fare. A two-dimensional array stores such a table directly. It is a representation, not necessarily a matrix in the algebraic sense: it can contain names, pixels or any other values, and we need not multiply it by another matrix.
@@ -39,6 +41,8 @@ The first index selects row 1, the second selects column 2. The value is 5. For 
 We don't have to make every row the same length in a nested list or vector. You'll sometimes hear this called a jagged array. For now, we'll stick to rectangular grids unless I specify otherwise.
 
 ## B. Visiting a grid
+
+We can visit a grid using one loop for each dimension.
 
 Imagine shading a rectangle on graph paper one square at a time. With $R$ rows and $C$ columns there are $RC$ squares, because each of the $R$ choices of row can be paired with each of the $C$ choices of column. This product explains the nested-loop operation count even when the grid is not square. The row and column act like coordinates, but we use integer positions rather than continuous points.
 
@@ -91,6 +95,8 @@ FUNCTION make_grid(R, C)
 After we've built the grid, I want a change to `A[0][1]` to leave `A[1][1]` alone. In Python, repeating a list that contains an inner list just repeats references to that object. A list comprehension gives us a separate row each time.
 
 ## D. Standard library API
+
+Nested vectors and lists provide the usual grid operations.
 
 | Operation | C++17 nested vector | Python nested list |
 | --- | --- | --- |

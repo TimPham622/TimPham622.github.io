@@ -4,7 +4,11 @@ order: 10
 description: Understand array access, changes, searching, growing storage and the vector and list APIs.
 ---
 
+Array operations read, search or change an indexed sequence.
+
 ## A. Positions and values
+
+An index identifies a position; the value is what we store there.
 
 A function table has inputs and outputs. An array can be viewed as a function from a finite set of integer indices to stored values. Unlike a formula such as $f(x)=2x+1$, the values need not follow a pattern: the computer remembers each entry separately. Knowing the index is enough to read the corresponding value. Knowing the value is not necessarily enough to recover an index, because several indices may contain equal values.
 
@@ -76,6 +80,8 @@ Repeated values are allowed. The procedure returns the first match or a separate
 
 ## D. Inserting and removing
 
+Insertion and removal may require shifting other entries.
+
 Picture a ranked results table with no empty rows. When a late result belongs near the top, we have to move all the rows beneath it down to make room. Compare that with changing a name in a row that's already there. Nothing else needs to move. That's the difference between an array update by index, which can take constant time, and a middle insertion, which may take linear time.
 
 Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
@@ -102,6 +108,8 @@ If order is unimportant, replace a value at a known index with the last value an
 
 ## E. Length and capacity
 
+Length counts stored entries; capacity counts available slots.
+
 A spreadsheet might have room for more observations than it currently contains. The count of meaningful observations and the amount of reserved room are two different numbers. Growing a dynamic array occasionally is like expanding the sheet in blocks rather than requesting one additional row every time. Doubling capacity gives a geometric sequence of allocations; the earlier small copies do not add up to quadratic work over a long sequence of appends.
 
 A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ `vector` and Python `list` provide growing-sequence behaviour.
@@ -127,6 +135,8 @@ C++ vectors of ordinary element types store elements next to each other. In CPyt
 
 ## F. Operation costs
 
+An operation's cost depends on how many entries it touches.
+
 Assume fixed-cost values or references and comparisons. Let $n$ be the length.
 
 | Operation | Time |
@@ -142,6 +152,8 @@ Assume fixed-cost values or references and comparisons. Let $n$ be the length.
 The sequence uses storage proportional to its allocated capacity. Under ordinary growth policies, append-only construction uses $O(n)$ storage. Deletions may leave spare room; Python objects referenced by the list can require additional storage.
 
 ## G. Standard library API
+
+C++ vectors and Python lists provide common array operations.
 
 | Operation | C++17 vector | Python `list` |
 | --- | --- | --- |

@@ -4,7 +4,11 @@ order: 40
 description: Recognise membership, frequency counting and complement lookup through three Easy LeetCode problems.
 ---
 
+Hash tables help us check membership, count occurrences and find complements.
+
 ## A. Choosing what to remember
+
+Choose what to store according to what each lookup needs to return.
 
 These problems resemble three familiar operations on a data set: checking whether a value has already appeared, building a frequency table, and solving an equation for a missing term. The reason to use hashing is different in each case. We save precisely the information that will answer the next question, instead of repeatedly inspecting the entire earlier data set.
 

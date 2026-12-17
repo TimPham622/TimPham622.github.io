@@ -4,10 +4,14 @@ order: 30
 description: Find the middle, detect cycles and locate their entry without storing visited nodes.
 ---
 
+Fast and slow pointers traverse the same structure at different speeds.
+
 
 If I want to reach the middle of a linked list, I can't just jump to its middle index. I could count the nodes first and then walk halfway along the list. Instead, we can make two references move through the nodes at different speeds.
 
 ## A. The middle node
+
+Moving one pointer twice as fast locates the middle of a list.
 
 Start slow and fast at the head. On each step we'll move slow along one connection and fast along two. Once fast has reached the end, slow has gone half as far. We stop when fast is `NONE` or `fast.next` is `NONE`.
 
@@ -33,6 +37,8 @@ FUNCTION middle(head)
 With five nodes, slow stops at index two. With six nodes, it stops at index three, the second of the two middle nodes. With zero nodes, it returns `NONE`. Time is $O(n)$ and working space $O(1)$. The method assumes the list ends; a cycle would prevent it from reaching that stopping condition.
 
 ## B. Detecting a cycle
+
+Floyd's cycle detection uses two pointers to detect a loop.
 
 Relative motion on a circular track explains why Floyd's algorithm detects a cycle. Imagine two runners on a circular track of circumference $L$, one moving one marker per step and the other two markers. Once both are on the track, the faster runner gains one marker per step. The gap, measured around the circle, eventually becomes zero. No knowledge of the circumference is necessary to detect that they have met.
 
@@ -88,6 +94,8 @@ FUNCTION meeting(head)
 This is Floyd's cycle detection algorithm, also called the tortoise and hare algorithm. It needs linear time in the number of distinct reachable nodes and constant extra storage. Once both pointers are inside a cycle of length $L$, they meet within $L$ more iterations.
 
 ## C. Finding the cycle entry
+
+After detecting a cycle, we can locate its entry using equally paced pointers.
 
 The entry calculation is a distance problem, rather than a guess about where the collision occurred. The faster pointer's extra distance must be a whole number of laps. Consequently the slower pointer's total distance must also be a whole number of laps. Split that distance into the approach to the loop and the travel around the loop. The unused part of a lap explains why restarting one pointer at the head and moving both at equal speed finds the entrance.
 

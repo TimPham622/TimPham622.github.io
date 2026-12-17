@@ -5,6 +5,8 @@ order: 5
 description: Solve smaller versions of a problem, understand call frames and analyse recursive algorithms.
 ---
 
+Recursion solves a problem by calling the same function on smaller inputs.
+
 Consider a savings account with an initial balance $B_0$. Each month earns interest at rate $r$ and receives a deposit $d$. The next balance is $B_{n+1}=(1+r)B_n+d$. To find month three, we need month two; to find month two, we need month one. Eventually we reach the initial balance, which is already known.
 
 This is a recurrence relation. We use much the same idea in a recursive program, except that the computer also has to remember what we were doing before asking for the smaller result. We'll look at the mathematical idea first and then follow what happens to those unfinished calls.

@@ -3,6 +3,8 @@ title: Connectivity and spanning-tree worked problems
 order: 90
 ---
 
+These problems use connectivity and minimum-cost connections.
+
 These problems use the mathematical idea of connected groups in different ways. Counting provinces asks how many separate groups remain. A redundant connection joins vertices already linked by another route, creating a cycle. Connecting points adds an objective function: minimise the sum of selected edge lengths. Once we distinguish membership in a connected component from the cost of connecting components, the reason for choosing union-find or Prim becomes clearer.
 
 ## A. 547. Number of Provinces

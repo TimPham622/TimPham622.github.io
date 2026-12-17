@@ -4,10 +4,14 @@ group: Algorithms
 order: 16
 ---
 
+Non-comparison sorts use properties of keys to determine their order.
+
 
 So far we've worked out the order by comparing entries. If we're given integers within a small range, we can do something different: use those values as indices themselves. We'll make use of that extra information here.
 
 ## A. Counting sort
+
+Counting sort uses frequencies to place integer keys in order.
 
 A frequency table records how many observations have each possible value. When the possible values are small integers, the row labels themselves can be used as counter indices. Reading the rows from smallest to largest and writing each value its recorded number of times reconstructs the sorted data. There is no need to compare every pair of observations. The method depends on the number of possible labels: a huge range with only a few observations may waste considerable space.
 
@@ -55,6 +59,8 @@ Here $k$ is the number of possible integer values, not the number of entries. Re
 
 ## B. Radix sort
 
+Radix sort orders keys one digit or group of digits at a time.
+
 Decimal place value tells us that the tens digit matters more than the units digit when comparing two-digit numbers. If two numbers have the same tens digit, their units digits decide their order. Radix sort builds that relationship one digit at a time. Sort by units first, then by tens without disturbing units order among equal tens. Each stable pass preserves the information needed to break ties in the next pass.
 
 For nonnegative integers with many digits, sorting by one digit at a time avoids a counter for every possible number. Consider `[170,45,75,90,2,802]`. Sort stably by the units digit, then tens, then hundreds. Missing leading digits count as zero.
@@ -78,6 +84,8 @@ For $d$ digits and base $b$, each stable pass takes $O(n+b)$ time. Total time is
 
 ## C. Bucket sort
 
+Bucket sort distributes values into ordered ranges and sorts within each range.
+
 Grouping continuous observations into class intervals is common when constructing a histogram. If the intervals do not overlap, every observation in an earlier class is smaller than every observation in a later class. Bucket sort uses that property to separate a large sorting task into several smaller tasks. The frequency of each class determines the remaining work. A data set concentrated in one interval does not benefit from the division.
 
 Suppose we know that $n$ numbers lie in $[0,1)$. Divide the interval into $n$ equal-width buckets. A value $x$ goes in bucket $\operatorname{floor}(nx)$. Sort each bucket separately, then concatenate buckets in increasing order. Values in an earlier bucket cannot be greater than values in a later bucket.
@@ -95,6 +103,8 @@ RETURN out
 If values are independently spread uniformly through the interval, the expected total work of sorting small buckets is linear: each bucket receives about one value on average, and the expected sum of squared bucket sizes is $O(n)$. More precisely, count ordered pairs that land in the same bucket: each pair has probability $1/n$, giving expected $O(n)$ such pairs. If all entries land in one bucket, insertion sort costs quadratic time. The buckets and output require linear storage. Real distributions matter.
 
 ## D. Choosing a sort
+
+The key distribution determines whether a non-comparison sort is worthwhile.
 
 A comparison algorithm needs enough comparisons to distinguish the $n!$ possible orderings of $n$ distinct keys. Each yes/no comparison has two outcomes; after $c$ comparisons there can be at most $2^c$ outcome sequences. Thus a worst-case lower bound is $\log_2 (n!)$, which grows as $\Theta(n\log n)$. For the lower bound, the last half of the factors in $n!$ are at least $n/2$. Counting and radix sorting can avoid this limit because they use key values as indices rather than learning order only through comparisons.
 

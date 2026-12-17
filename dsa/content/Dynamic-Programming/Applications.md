@@ -3,6 +3,8 @@ title: Dynamic programming worked problems
 order: 90
 ---
 
+Dynamic programming can count solutions, maximise values or test feasibility.
+
 Think of a recurrence table with an exact meaning for every entry. For stairs the entry is a count of ways. For nonadjacent selection it is a maximum value. For equal-sum partition it is a yes/no answer. The arithmetic changes, but the reasoning is the same: split the possibilities into cases, express each using previously solved states, and combine them using addition, maximum or logical OR as appropriate.
 
 ## A. 70. Climbing Stairs

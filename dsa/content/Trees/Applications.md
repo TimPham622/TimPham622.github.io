@@ -4,7 +4,11 @@ order: 50
 description: Choose ordered collections and practise traversal, tree height, search, balancing and range queries.
 ---
 
+Search trees support ordered collections and range queries.
+
 ## A. Ordered collections
+
+An ordered collection keeps keys available in sorted order.
 
 Consider a results table where students can arrive with new marks throughout the day. If all we need is a particular student's record, a map keyed by student ID may be sufficient. If we need every mark within a range, the order itself is useful information. On a number line, a range query identifies a connected interval. An ordered tree can skip subtrees lying outside that interval and report the keys inside it. That is the reason to pay for maintaining an ordered structure.
 
@@ -45,6 +49,8 @@ PROCEDURE report_range(p, low, high)
 For distinct keys and a valid range, this reports the keys in sorted order. The traversal visits the matching nodes and at most two boundary paths, so its time is $O(h+1+k)$ for $k$ reported keys. For an AVL tree this is $O(\log(n+1)+k)$. The result takes space proportional to $k$ and the recursive calls take $O(h+1)$ working space.
 
 ## B. Library choices
+
+Choose a library structure according to the operations you need.
 
 | Need | Suitable structure | Typical cost |
 | --- | --- | --- |

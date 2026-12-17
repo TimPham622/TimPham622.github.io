@@ -4,10 +4,14 @@ group: Algorithms
 order: 27
 ---
 
+A minimum spanning tree connects every vertex at minimum total edge cost.
+
 
 Imagine we're connecting a collection of buildings with cables. Every building needs to be able to communicate with the others, but we don't need a direct cable between every pair. Each possible connection has a cost, and we'd like to choose the cheapest collection of cables that connects everyone.
 
 ## A. Spanning trees
+
+A spanning tree connects all vertices without forming a cycle.
 
 This is a minimum-cost connection problem. Imagine connecting several buildings with fibre-optic cables. The goal is to make the entire network connected while minimising the amount of cable installed. It is not necessary for every building to have a direct cable to every other building, and the cheapest connected network need not give the shortest route between every pair.
 
@@ -34,6 +38,8 @@ Add the selected costs and we get 6. Compare this with the shortest-path trees w
 
 ## B. The safe edge idea
 
+A safe edge can be added without ruling out a minimum spanning tree.
+
 Suppose a group of buildings has already been connected and must now be joined to the rest. Every complete network must contain at least one edge crossing the boundary. If an expensive crossing is chosen, there is a natural question: can we replace it with a cheaper crossing while keeping the network connected? The exchange argument answers yes for the chosen cut and an appropriate tree. It is the same principle as comparing two feasible solutions with one changed decision.
 
 ~~~tikz A cut divides vertices into two groups; crossing edges compete to connect them
@@ -57,6 +63,8 @@ Divide the vertices into two groups. An edge crossing between the groups connect
 To see why, start with an MST not containing the chosen edge. Adding the edge creates a cycle. That cycle must cross the boundary again, so it contains another crossing edge. Remove that other edge. Connectivity is preserved, and the cost cannot increase because the new edge was cheapest. This exchange argument explains why the greedy algorithms below work.
 
 ## C. Prim's algorithm
+
+Prim's algorithm grows a tree using the cheapest edge crossing its boundary.
 
 Imagine extending an existing connected cable installation one building at a time. Only cables with exactly one endpoint in the connected region can expand it. The cheapest among those cables is the next candidate. Prim remembers the expanding region, while its priority queue maintains possible additions. Kruskal takes a different approach: consider cables in cost order across the entire site and refuse a cable whose endpoints are already connected. Both approaches are justified by the same safe-edge reasoning, not by a rule that every cheapest edge is always useful.
 
@@ -90,6 +98,8 @@ RETURN total
 The artificial first edge of cost zero adds the start vertex. A heap entry stores the weight of a single edge, not a path distance; this is the difference from Dijkstra. We can also keep its source to reconstruct the actual selected edges. Time is $O((V+E) \log(E+2))$ with the lazy heap.
 
 ## D. Kruskal's algorithm
+
+Kruskal's algorithm considers edges by increasing weight and skips cycles.
 
 Sort every edge by weight. Initially each vertex is a separate group. For each edge in order, accept it only if its endpoints belong to different groups. A DSU tells us whether the connection would close a cycle.
 

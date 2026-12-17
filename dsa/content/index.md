@@ -2,6 +2,8 @@
 title: DSA Guide
 ---
 
+Data structures organise information; algorithms process it.
+
 Many mathematical ideas have direct applications in algorithms: an exponential function describes repeated halving, a recurrence calculates a balance, a moving average reuses observations, and a network represents connections. Data structures and algorithms turn such ideas into procedures that a computer can carry out. Throughout the guide, familiar mathematical situations and everyday examples motivate the method before the formal rules and implementation.
 
 A data structure is a way of organising information so that a program can use it efficiently. An algorithm is a set of instructions for solving a problem using that information.

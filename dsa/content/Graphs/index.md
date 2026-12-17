@@ -4,6 +4,8 @@ group: Algorithms
 order: 23
 ---
 
+Graph algorithms explore connections and dependencies between vertices.
+
 
 In [Representing connections](/DSA-Guide/Representing-Connections/) we worked out how to store a network. Now we'll use that information. I'd like to be able to tell whether a message can reach another computer and how many direct connections it needs to cross at a minimum. We'll also use graphs to order tasks so their prerequisites are completed first.
 
@@ -27,6 +29,8 @@ A path is a sequence of vertices with an edge between consecutive vertices. A cy
 There's a difference from our tree traversals that we need to account for here. A graph may give us several routes to the same vertex. If we just keep following edges, we could return to A over and over. So we'll keep track of the vertices we've already visited.
 
 ## B. Breadth-first search (BFS)
+
+Breadth-first search explores vertices in increasing distance from a starting vertex.
 
 Imagine drawing circles around a starting station according to the number of railway connections needed to reach each station. The first circle contains stations one connection away, the next circle stations two connections away, and so on. These are not geographical circles; they are layers in the network. Once the first layer has been explored, there cannot be an undiscovered station requiring only one connection. BFS creates these layers using a queue.
 
@@ -77,6 +81,8 @@ To reconstruct a path to $D$, follow parent references $D \to  B \to  A$ and rev
 
 ## C. Depth-first search (DFS)
 
+Depth-first search follows a branch before backtracking.
+
 Imagine exploring a maze with junctions. Follow a passage until it ends or reaches a previously visited junction. Then return to the most recent junction with an unexplored passage. This is the depth-first rule. The stack of unfinished junctions is similar to the sequence of nested calls we saw in recursion. Marking visited junctions is essential in a maze with loops, because returning to an earlier junction otherwise looks like a new passage to explore.
 
 DFS follows one branch as far as possible, then returns to try another branch. We already used recursive DFS in [Tree traversal](/DSA-Guide/Trees/Traversal/); now the visited set prevents repeated work.
@@ -97,6 +103,8 @@ An explicit stack can replace recursion. Push the start; pop a vertex, skip it i
 For BFS each vertex enters the queue once. For DFS each vertex is expanded once. Each adjacency entry is checked once. Time is $O(V+E)$ and BFS/recursive DFS use $O(V)$ working space. The explicit pop-mark DFS below can use $O(V+E)$ pending storage. With a matrix, scanning neighbours costs $O(V^2)$ in the worst case.
 
 ## D. Components and cycles
+
+Traversal can identify connected components and cycles.
 
 Run DFS from each as-yet-unvisited vertex. Every new start identifies another component in an undirected graph. For the example, start at A, discover A $B$ $C$ $D$, then start at $E$; the count is two.
 
@@ -119,6 +127,8 @@ FUNCTION cycle(u)
 Run this function from every unvisited vertex. Each vertex becomes active and finished at most once, giving $O(V+E)$ time and $O(V)$ working space.
 
 ## E. Directed acyclic graphs (DAGs)
+
+A directed acyclic graph has directed edges but no directed cycles.
 
 A critical path network represents activities and their prerequisites. You cannot start painting a wall before the relevant preparation has finished. The direction of each arrow captures an ordering constraint, rather than a physical road. If the arrows form a directed cycle, each activity in the cycle would need another activity to be completed first. No valid starting order exists.
 

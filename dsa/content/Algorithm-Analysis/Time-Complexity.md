@@ -4,7 +4,11 @@ order: 10
 description: Derive common growth rates from operation counts, including asymptotic notation and input-dependent cases.
 ---
 
+Time complexity describes how an algorithm's work grows with input size.
+
 ## A. Counting the work
+
+We estimate work by counting operations.
 
 Imagine a school printing certificates. One clerk takes a pile of student records and prints one certificate for each student. Another job compares every pair of students to check for duplicate registrations. Adding one student adds one certificate, but also adds a possible comparison with every student already enrolled.
 
@@ -81,6 +85,8 @@ The input size is a quantity that measures the amount of input. Here $n$ is the 
 This will be important especially when we compare different algorithms even if they are the same time complexity.
 
 ## B. Growth rates
+
+Growth rates describe how operation counts change as inputs grow.
 
 Suppose two implementations have operation counts $3n+5$ and $20n+100$. One performs more work in this model, but both grow proportionally to $n$ as the input becomes large.
 
@@ -194,6 +200,8 @@ We will now explain the types of time complexity there will be.
 
 ## C. Constant and linear time
 
+Constant work stays fixed; linear work grows proportionally with input size.
+
 Sometimes a program needs just the first mark, rather than every mark. Assuming the array is not empty:
 
 ~~~pseudocode
@@ -237,6 +245,8 @@ We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $
 :::
 
 ## D. Quadratic time
+
+Quadratic work grows with the square of the input size.
 
 Think of forming a round-robin tournament. Every player plays every other player once. The first player has $n-1$ opponents, the next has $n-2$ opponents whose games have not yet been counted, and so on. The pattern is an arithmetic series. Counting both directions would count each match twice, giving
 
@@ -339,6 +349,8 @@ Nested loops are not automatically quadratic. Their actual iteration counts dete
 :::
 
 ## E. Logarithmic time
+
+Logarithmic work increases by a constant amount whenever input size doubles.
 
 In an exponential decay model, a quantity halving at each step has the form $N_k=N_0(1/2)^k$. Searching a range by repeatedly discarding half of its candidates has exactly this structure. Ask the inverse question: how many halvings are needed before the remaining quantity is at most one? Taking logarithms undoes the exponent, so the number of steps grows with $\log_2 N_0$.
 
@@ -449,6 +461,8 @@ More generally, after $k$ steps the remaining size is $\lfloor n/2^k\rfloor$. Th
 
 ## F. Linearithmic time
 
+Linearithmic work combines linear processing with logarithmically many levels.
+
 What happens if we need to process every one of $n$ records at each level of a repeated halving process? We can model this with an outer loop that counts levels and an inner loop that visits all records.
 
 Linearithmic time can very much be boiled down to either 'doing a logarithmic operation when a passthrough requires linear time' or 'doing a linear time operation when a passthrough is in logarithmic time'
@@ -477,6 +491,8 @@ For eight records there are three levels, so 24 visits occur. The expression is 
 If we instead processed only the remaining half at each round, the total would be $n+n/2+n/4+\cdots$, which is less than $2n$ for powers of two. That is linear, not $n\log n$. The difference is how much work we perform inside each round.
 
 ## G. Exponential time
+
+Exponential work multiplies by a fixed factor as input size increases by one.
 
 Suppose a school is considering whether to offer each of $n$ optional activities. For each activity there are two choices: include it or exclude it.
 
@@ -525,6 +541,8 @@ If we only want the number of plans, we should calculate $2^n$ directly instead 
 
 
 ## H. Comparing growth rates
+
+Comparing growth rates helps us predict which algorithms scale better.
 
 The following table compares representative functions. These are operation-count models, not measured runtimes.
 
@@ -598,6 +616,8 @@ This is why a better time complexity does not necessarily mean a faster algorith
 
 ## I. Best, average and worst cases
 
+Best, average and worst cases describe different input-dependent costs.
+
 Expected value gives a way to reason about an average case. Let $X$ be the number of comparisons in a search. If a sought item is equally likely to be at any one of $n$ positions, then $X$ takes values $1,2,\ldots,n$ with probability $1/n$ each. The expected count is
 
 $$
@@ -657,6 +677,8 @@ $$
 We cannot infer an average-case bound from best and worst cases alone. When no case is specified in a coding problem, a worst-case upper bound is a common convention; state your assumption.
 
 ## J. Putting the method together
+
+We can count loop iterations and simplify the resulting expression.
 
 ::: example Dependent loops
 Find the growth of this code, where $n$ is a positive integer and visits is a counter.

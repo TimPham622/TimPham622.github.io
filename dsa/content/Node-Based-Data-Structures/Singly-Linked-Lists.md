@@ -69,6 +69,8 @@ Follow $4 \to  7 \to  2$ through the calls. The last one returns zero; as we wor
 
 ## C. Insertion
 
+Insertion connects a new node into the existing chain.
+
 Imagine a one-way walking trail whose signposts identify the next stop. To insert a new stop after $B$, remember the stop that $B$ used to point to. The new stop should point there, and $B$ should point to the new stop. You do not need to rewrite the rest of the trail. Losing the old destination before saving it would leave the remainder of the route inaccessible. This is why the order of the two assignment steps matters.
 
 To insert at the front, first make a new node that points to the old head, then change head to refer to the new node.
@@ -182,6 +184,8 @@ singly-linked
 ~~~
 
 ## F. Reversing connections
+
+Reversing a singly linked list changes the direction of every next reference.
 
 In a directed network, reversing each arrow reverses the direction of travel. A singly linked list is a particularly simple directed path. We can turn its arrows around one at a time, but after changing an arrow we need some other way to reach the still-unprocessed part. Keep three pieces of information: the already reversed prefix, the current node and the original next node. The last of these preserves our route into the remaining list.
 

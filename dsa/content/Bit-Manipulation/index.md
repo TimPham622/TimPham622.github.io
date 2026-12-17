@@ -5,10 +5,14 @@ order: 12
 description: Work with binary digits, masks, flags, XOR and set bits.
 ---
 
+Bit manipulation works directly with the bits of an integer.
+
 
 Say we're writing a program that keeps track of whether a file is readable, writable or executable. Each property is a yes or no. We could use a separate boolean for each, but we can also put them into individual bits of one integer. We'll look at how to read and change those bits.
 
 ## A. Binary representation
+
+Binary represents integers using powers of two.
 
 When we expand a decimal number as a polynomial in powers of ten, each digit contributes its place value. Binary uses powers of two instead. Polynomial notation makes the structure clear: if the digits are $b_0,b_1,\ldots,b_{w-1}$, the represented nonnegative value is
 
@@ -54,6 +58,8 @@ The operations below compare matching bits independently. AND gives one only whe
 In C++ and Python the operators are `&`, `|` and `^`. NOT (`~`) flips every bit in the chosen width. Do not confuse bitwise AND with logical AND (`&&` in C++, `and` in Python): logical operations test truth values, while bitwise operations produce integer bit patterns. In Python, `~x` equals $-x-1$; to see the four-bit complement of $x$, use `(~x) & 15`.
 
 ## C. Shifts and masks
+
+Shifts move bits; masks select or modify particular bits.
 
 Moving a nonnegative integer's binary digits one position left multiplies its value by two, provided no significant bits are lost. Moving right discards the lowest bit and divides by two, rounding down. Write `x << i` and `x >> i` for these shifts. In C++ use unsigned values and shift counts smaller than the width.
 
@@ -121,6 +127,8 @@ FUNCTION count_bits(x)
 The loop runs once per set bit, at most $w$ times for a $w$-bit number. A positive power of two has exactly one set bit. Therefore $x$ is a power of two precisely when $x$ is positive and `x AND (x-1)` is zero. The positivity check matters because zero also gives zero in that expression.
 
 ## F. Bitsets and subsets
+
+A bitset represents membership using one bit per possible element.
 
 Think of a survey with yes/no answers for several activities. Each respondent's selections can be represented by a set, or by a row of zeroes and ones. The bit pattern is just the second representation packed into an integer. Testing whether two people both chose an activity corresponds to intersection (AND); whether either chose it corresponds to union (OR). This gives a direct computational meaning to set operations rather than treating the bitwise symbols as isolated tricks.
 

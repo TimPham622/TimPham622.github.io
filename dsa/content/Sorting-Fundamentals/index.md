@@ -4,10 +4,14 @@ group: Algorithms
 order: 14
 ---
 
+Sorting arranges values in a specified order.
+
 
 Imagine opening a folder with hundreds of downloads. I might sort by date to bring the recent files together, or by name to make a particular file easier to find. In either case we're changing the order according to a key, without adding or losing any records.
 
 ## A. What does sorted mean?
+
+A sorted sequence follows a consistent ordering rule.
 
 Statistics often starts by putting data in increasing order. Finding a median or identifying the lower quartile depends on rank rather than the original order of observations. Before looking at sorting methods, notice that ordering a list must retain its frequency distribution. If a value occurs twice, it must still occur twice after sorting. We are changing the arrangement, not the data set.
 
@@ -37,6 +41,8 @@ Stability matters when several records have equal keys. Suppose the records (Ada
 
 ## B. Selection sort
 
+Selection sort repeatedly selects the smallest remaining value.
+
 Imagine awarding places in a competition when the scores arrive in no particular order. Find the highest score, assign first place, then find the highest of the remaining scores. Selection sort applies that simple repeated choice to an array. Once a rank is assigned, it need not be reconsidered. The cost comes from the number of remaining scores we inspect at each stage, which decreases like an arithmetic sequence.
 
 Start with `[5,2,4,1]`. We want the smallest value in position zero. Scan the entire unsorted portion, remembering the index of the smallest value seen. Only after the scan ends do we swap that value into position zero. We never need to touch that position again.
@@ -63,6 +69,8 @@ FOR i FROM 0 TO n-2
 The first scan compares $n-1$ entries, the next $n-2$, and so on. The sum is $\frac{n(n-1)}{2}$, hence time is $\Theta(n^2)$ even if the input is already sorted. There are at most $n-1$ swaps and $O(1)$ auxiliary space. Swapping across equal records can change their order, so this version is not stable.
 
 ## C. Bubble sort
+
+Bubble sort swaps adjacent entries that are out of order.
 
 Imagine a row of people arranging themselves by height when they can compare only with the person beside them. Each out-of-order pair exchanges places. A tall person keeps moving past shorter neighbours, so after a full pass one tallest remaining person reaches the far end. This describes the local operation that makes a full pass useful. The repeated movement may still require much more work than choosing the tallest person directly.
 
@@ -95,6 +103,8 @@ Worst-case time is quadratic, as a reverse-ordered array needs many swaps. The e
 
 ## D. Insertion sort
 
+Insertion sort extends a sorted prefix one entry at a time.
+
 Think of building a sorted list of exam marks one at a time as papers are graded. You already have an ordered list. When another mark arrives, you do not need to order the old entries again; you only need to find where the new mark fits and make room. This is the useful invariant behind insertion sort. If each new mark is near its correct place, only a few entries move.
 
 Suppose the first three entries are already sorted: `[2,4,5,1]`. To extend that sorted prefix, remember the next value (1). Shift larger entries one position right until there is room for it. We save the value first because shifting overwrites its original position.
@@ -123,6 +133,8 @@ If the input is nearly sorted, only a few shifts are needed. In the worst case e
 
 ## E. Comparing the methods
 
+These three sorts differ in their work and stability.
+
 | Algorithm | Best time | Worst time | Stable? |
 | --- | --- | --- | --- |
 | Selection | $\Theta(n^2)$ | $\Theta(n^2)$ | No |
@@ -132,6 +144,8 @@ If the input is nearly sorted, only a few shifts are needed. In the worst case e
 For larger unsorted collections we usually need a different approach. C++ `std::sort` and Python `sorted` are preferable for ordinary software; the elementary algorithms teach the mechanics of ordering and moving entries. Try [VisuAlgo sorting](https://visualgo.net/en/sorting).
 
 ## F. Binary search boundaries
+
+Binary search can locate a boundary in sorted data.
 
 The [Searching algorithms chapter](/DSA-Guide/Searching/) explains exact matches, both boundaries and binary search on the answer. Here we recall how sorted order supports insertion positions.
 

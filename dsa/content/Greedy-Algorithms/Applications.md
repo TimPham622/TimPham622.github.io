@@ -3,6 +3,8 @@ title: Greedy worked problems
 order: 90
 ---
 
+These problems use greedy choices to maximise an attainable result.
+
 An optimisation question in mathematics often begins by identifying what must be maximised and what constraints must remain true. The same habit helps with these problems. Look for a choice that cannot reduce the best attainable result. For cookies it is an allocation choice; for intervals it is the earliest finishing time; for jumps it is a reachable boundary. The explanation of why a choice is safe is more useful than the label greedy on its own.
 
 ## A. 455. Assign Cookies

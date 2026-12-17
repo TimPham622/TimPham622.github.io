@@ -4,10 +4,14 @@ group: Data structures
 order: 11
 ---
 
+A trie stores keys by sharing their common prefixes.
+
 
 Think about typing "ca" into a search box. We'd like suggestions starting with those letters without checking the entire dictionary. A hash table can tell us whether a complete word is present, but it doesn't naturally give us all the words with that beginning.
 
 ## A. Sharing prefixes
+
+Keys with the same prefix follow the same initial path.
 
 A probability tree also shares common beginnings. The outcomes SFS and SFF have the same first two outcomes, so we draw those two edges only once. A trie uses the same principle for characters. Words beginning with the same letters can share the same path, and branch only when their next letters differ. Unlike a probability tree, not every possible sequence needs to exist, and a complete word can end at a node that still has children.
 
@@ -59,6 +63,8 @@ To test exact membership, follow the entire word and check terminal. To test whe
 To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.
 
 ## C. Autocomplete
+
+Autocomplete finds stored keys extending a given prefix.
 
 Think about narrowing down an address by entering its postcode, then its street name. Each piece of information narrows the candidates. A trie narrows a prefix one character at a time. Once we reach the node representing the typed prefix, no word outside its descendants can start with that prefix. We have turned searching a large collection into searching only the relevant branch.
 

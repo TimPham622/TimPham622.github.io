@@ -3,6 +3,8 @@ title: Prefix search worked problems
 order: 90
 ---
 
+Tries support prefix queries, exact membership and wildcard searches.
+
 These tasks differ in the type of question being asked of a branching collection. Exact membership asks whether a path ends at a marked node. Prefix membership asks only whether the path exists. A wildcard is like an unknown outcome in a probability tree: several next branches may need checking. For shortest-root replacement, we stop at the first marked node because all later matches on that path are longer.
 
 ## A. 208. Implement Trie (Prefix Tree)

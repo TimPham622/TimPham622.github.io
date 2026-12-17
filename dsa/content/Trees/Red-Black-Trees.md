@@ -4,9 +4,13 @@ order: 45
 description: Understand colour rules, left-leaning red-black balancing, insertion, deletion and comparison with AVL trees.
 ---
 
+A red-black tree uses node colours to maintain balance.
+
 The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how a binary search tree can use heights to decide when to rotate. A red-black tree uses a different rule. Each node stores a colour rather than a height. The colours restrict how uneven the paths through the tree can become.
 
 ## A. Why colours help
+
+Colour rules prevent any path from becoming excessively long.
 
 Imagine a road network with compulsory checkpoints. Every route from a junction to an exit must pass through the same number of checkpoints, but some routes may have an extra ordinary junction between checkpoints. If ordinary junctions cannot occur consecutively, the longest route cannot be arbitrarily longer than a short one. Black nodes are the checkpoints in this mental model; red nodes are the optional intermediate junctions. This explains the purpose of both colour restrictions before we consider the operations that enforce them.
 
@@ -40,6 +44,8 @@ Look at the path through 4 and 2. It contains black nodes 8 and 2, then the miss
 
 ## B. Height and the black-node count
 
+Equal black counts constrain the difference between path lengths.
+
 Imagine the shortest and longest paths from the root to a missing child. Each path contains the same number of black nodes. Since two red nodes cannot follow one another, there can be at most one extra red node between successive black nodes. The longest path can therefore be at most twice as long as the shortest, up to the choice of whether we count the missing leaf.
 
 Let $b$ be the number of black actual nodes on a root-to-missing-child path. A tree with that black count has at least $2^b-1$ actual nodes: each black level needs two descendant branches, and adding red nodes cannot reduce that minimum. Thus, with $n$ actual nodes,
@@ -55,6 +61,8 @@ $$
 There are at most $2b$ actual nodes along any path, since the root is black and consecutive red nodes are forbidden. So the height grows no faster than a constant times $\log_2 (n+1)$. This is enough for logarithmic worst-case searching, insertion and deletion. It is not necessary to remember the exact numerical height bound when using a library.
 
 ## C. Rotating and recolouring
+
+Rotations and recolouring restore balance while preserving key order.
 
 Think of the ordered keys stored by a black node and its red child as a small sorted group. A rotation changes which member of the group is drawn at the top; a colour flip changes how keys are grouped across levels. Neither operation is permission to change the sorted sequence. By checking both the ordering and the black-node count after a transformation, we can understand why the operation is useful, rather than memorising colours without knowing their purpose.
 
@@ -177,6 +185,8 @@ For example, start with black 8 and black children 4 and 12. To remove 4, tempor
 Deletion is the most delicate operation here. Rather than memorise a sequence of cases, trace what happens to the black-node count and the direction of each red connection. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) shows conventional red-black balancing; its exact intermediate shapes can differ from the left-leaning version.
 
 ## F. AVL versus red-black trees
+
+AVL and red-black trees balance using different rules.
 
 | Property | AVL | Red-black |
 | --- | --- | --- |

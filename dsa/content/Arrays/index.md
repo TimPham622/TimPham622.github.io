@@ -5,6 +5,8 @@ order: 3
 description: Use indexed sequences, common operations, two pointers, sliding windows, prefix sums and grids.
 ---
 
+An array stores a sequence of values that we access by index.
+
 When you enter measurements into a calculator's statistics list, each observation gets a position. You can refer to the third observation without naming every observation separately. An array is the same idea made available to a program.
 
 We can also look at a time-series table this way. Each time has a corresponding measurement. If the measurements are equally spaced in time, we can often store the values in order and use their indices to tell which time they belong to.

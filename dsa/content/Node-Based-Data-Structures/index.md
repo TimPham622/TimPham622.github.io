@@ -5,11 +5,15 @@ order: 6
 description: Understand linked storage, references and singly and doubly linked lists.
 ---
 
+Node-based structures connect separately stored records using references.
+
 An array gives us numbered positions. Reading a known position is fast, but inserting near the beginning may mean moving many existing entries. Can we keep a sequence without requiring its entries to occupy neighbouring positions?
 
 A **node** is a record that stores a value and one or more connections to other nodes. A linked list uses these connections to determine the order of its entries.
 
 ## A. Contiguous and linked storage
+
+Contiguous storage places entries together; linked storage connects entries by reference.
 
 Think about a set of numbered equations on separate pages. One solution step might refer to another equation by its label rather than requiring that equation to sit on the next page. We can move the pages without changing the mathematical relationships, as long as the labels still identify the correct equations. A linked structure gives a program that kind of freedom. A node's position in the logical sequence comes from its links, not its physical location in storage.
 
@@ -39,6 +43,8 @@ Now imagine allocating each node separately. Rather than calculating where the n
 We can still read the sequence as 12, 7, 19, 4, wherever those nodes happen to be in memory. The picture is showing their logical order, rather than their actual addresses.
 
 ## B. References
+
+A reference identifies a particular object.
 
 A school may have two students with exactly the same mark. The mark is a value; the student is the record to which the value belongs. Changing one student's mark must not silently change the other. Similarly, two nodes holding the same value are distinct objects. A reference identifies a particular node, just as a student ID identifies a particular record rather than a particular mark.
 
