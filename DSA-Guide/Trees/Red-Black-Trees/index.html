@@ -325,13 +325,27 @@ FUNCTION erase(h,x)
 137
 138
 139
-140</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;memory&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Maintain left-leaning red links and equal black heights.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">RB</span> {
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
         <span class="hljs-type">int</span> key; <span class="hljs-type">bool</span> red=<span class="hljs-literal">true</span>;
@@ -340,7 +354,9 @@ FUNCTION erase(h,x)
     };
     <span class="hljs-keyword">using</span> P=unique_ptr&lt;Node&gt;;
     P root;
+    <span class="hljs-comment">// Treat missing nodes as black.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">bool</span> <span class="hljs-title">red</span><span class="hljs-params">(<span class="hljs-type">const</span> P&amp; p)</span></span>{<span class="hljs-keyword">return</span> p &amp;&amp; p-&gt;red;}
+    <span class="hljs-comment">// Rotate left while transferring the original parent colour.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">left</span><span class="hljs-params">(P h)</span></span>{
         P x=<span class="hljs-built_in">move</span>(h-&gt;r);
         h-&gt;r=<span class="hljs-built_in">move</span>(x-&gt;l);
@@ -348,6 +364,7 @@ FUNCTION erase(h,x)
         x-&gt;l=<span class="hljs-built_in">move</span>(h);
         <span class="hljs-keyword">return</span> x;
     }
+    <span class="hljs-comment">// Rotate right while transferring the original parent colour.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">right</span><span class="hljs-params">(P h)</span></span>{
         P x=<span class="hljs-built_in">move</span>(h-&gt;l);
         h-&gt;l=<span class="hljs-built_in">move</span>(x-&gt;r);
@@ -355,28 +372,33 @@ FUNCTION erase(h,x)
         x-&gt;r=<span class="hljs-built_in">move</span>(h);
         <span class="hljs-keyword">return</span> x;
     }
+    <span class="hljs-comment">// Exchange parent and child colours without changing black counts.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">flip</span><span class="hljs-params">(P&amp; h)</span></span>{
         <span class="hljs-built_in">assert</span>(h &amp;&amp; h-&gt;l &amp;&amp; h-&gt;r);
         h-&gt;red=!h-&gt;red;h-&gt;l-&gt;red=!h-&gt;l-&gt;red;h-&gt;r-&gt;red=!h-&gt;r-&gt;red;
     }
+    <span class="hljs-comment">// Repair right-leaning links and consecutive red links after insertion.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">fix</span><span class="hljs-params">(P h)</span></span>{
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;r) &amp;&amp; !<span class="hljs-built_in">red</span>(h-&gt;l))h=<span class="hljs-built_in">left</span>(<span class="hljs-built_in">move</span>(h));
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; <span class="hljs-built_in">red</span>(h-&gt;l-&gt;l))h=<span class="hljs-built_in">right</span>(<span class="hljs-built_in">move</span>(h));
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; <span class="hljs-built_in">red</span>(h-&gt;r))<span class="hljs-built_in">flip</span>(h);
         <span class="hljs-keyword">return</span> h;
     }
+    <span class="hljs-comment">// Restore the left-leaning invariants after deletion.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">balance</span><span class="hljs-params">(P h)</span></span>{
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;r))h=<span class="hljs-built_in">left</span>(<span class="hljs-built_in">move</span>(h));
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; <span class="hljs-built_in">red</span>(h-&gt;l-&gt;l))h=<span class="hljs-built_in">right</span>(<span class="hljs-built_in">move</span>(h));
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; <span class="hljs-built_in">red</span>(h-&gt;r))<span class="hljs-built_in">flip</span>(h);
         <span class="hljs-keyword">return</span> h;
     }
+    <span class="hljs-comment">// Insert a red node, then repair on the return path.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">add</span><span class="hljs-params">(P h,<span class="hljs-type">int</span> x)</span></span>{
         <span class="hljs-keyword">if</span>(!h)<span class="hljs-keyword">return</span> <span class="hljs-built_in">make_unique</span>&lt;Node&gt;(x);
         <span class="hljs-keyword">if</span>(x&lt;h-&gt;key)h-&gt;l=<span class="hljs-built_in">add</span>(<span class="hljs-built_in">move</span>(h-&gt;l),x);
         <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(x&gt;h-&gt;key)h-&gt;r=<span class="hljs-built_in">add</span>(<span class="hljs-built_in">move</span>(h-&gt;r),x);
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">fix</span>(<span class="hljs-built_in">move</span>(h));
     }
+    <span class="hljs-comment">// Move a red link left before descending for deletion.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">move_left</span><span class="hljs-params">(P h)</span></span>{
         <span class="hljs-built_in">flip</span>(h);
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;r-&gt;l)){
@@ -385,6 +407,7 @@ FUNCTION erase(h,x)
         }
         <span class="hljs-keyword">return</span> h;
     }
+    <span class="hljs-comment">// Move a red link right before descending for deletion.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">move_right</span><span class="hljs-params">(P h)</span></span>{
         <span class="hljs-built_in">flip</span>(h);
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">red</span>(h-&gt;l-&gt;l)){h=<span class="hljs-built_in">right</span>(<span class="hljs-built_in">move</span>(h));<span class="hljs-built_in">flip</span>(h);}
@@ -395,12 +418,14 @@ FUNCTION erase(h,x)
         <span class="hljs-keyword">while</span>(p-&gt;l)p=p-&gt;l.<span class="hljs-built_in">get</span>();
         <span class="hljs-keyword">return</span> p-&gt;key;
     }
+    <span class="hljs-comment">// Ensure the left child can lose a key safely.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">remove_min</span><span class="hljs-params">(P h)</span></span>{
         <span class="hljs-keyword">if</span>(!h-&gt;l)<span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
         <span class="hljs-keyword">if</span>(!<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; !<span class="hljs-built_in">red</span>(h-&gt;l-&gt;l))h=<span class="hljs-built_in">move_left</span>(<span class="hljs-built_in">move</span>(h));
         h-&gt;l=<span class="hljs-built_in">remove_min</span>(<span class="hljs-built_in">move</span>(h-&gt;l));
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">balance</span>(<span class="hljs-built_in">move</span>(h));
     }
+    <span class="hljs-comment">// Prepare the descent, delete the key and rebalance.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> P <span class="hljs-title">remove</span><span class="hljs-params">(P h,<span class="hljs-type">int</span> x)</span></span>{
         <span class="hljs-keyword">if</span>(x&lt;h-&gt;key){
             <span class="hljs-keyword">if</span>(!<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; !<span class="hljs-built_in">red</span>(h-&gt;l-&gt;l))h=<span class="hljs-built_in">move_left</span>(<span class="hljs-built_in">move</span>(h));
@@ -420,6 +445,7 @@ FUNCTION erase(h,x)
         <span class="hljs-keyword">if</span>(!h)<span class="hljs-keyword">return</span>;
         <span class="hljs-built_in">walk</span>(h-&gt;l,out);out.<span class="hljs-built_in">push_back</span>(h-&gt;key);<span class="hljs-built_in">walk</span>(h-&gt;r,out);
     }
+    <span class="hljs-comment">// Check ordering, red links and equal black heights.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">const</span> P&amp; h,<span class="hljs-type">long</span> <span class="hljs-type">long</span> lo,<span class="hljs-type">long</span> <span class="hljs-type">long</span> hi)</span></span>{
         <span class="hljs-keyword">if</span>(!h)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
         <span class="hljs-built_in">assert</span>(lo&lt;h-&gt;key &amp;&amp; h-&gt;key&lt;hi);
@@ -640,15 +666,31 @@ FUNCTION erase(h,x)
 174
 175
 176
-177</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190</pre><pre><code><span class="hljs-comment"># Maintain left-leaning red links and equal black heights.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,x</span>):
         <span class="hljs-variable language_">self</span>.key=x
         <span class="hljs-variable language_">self</span>.red=<span class="hljs-literal">True</span>
         <span class="hljs-variable language_">self</span>.l=<span class="hljs-variable language_">self</span>.r=<span class="hljs-literal">None</span>
 
+<span class="hljs-comment"># Treat missing nodes as black.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">red</span>(<span class="hljs-params">p</span>):
     <span class="hljs-keyword">return</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> p.red
 
+<span class="hljs-comment"># Rotate left while transferring the original parent colour.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">left</span>(<span class="hljs-params">h</span>):
     x=h.r
     h.r=x.l
@@ -656,6 +698,7 @@ FUNCTION erase(h,x)
     x.l=h
     <span class="hljs-keyword">return</span> x
 
+<span class="hljs-comment"># Rotate right while transferring the original parent colour.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">right</span>(<span class="hljs-params">h</span>):
     x=h.l
     h.l=x.r
@@ -663,11 +706,13 @@ FUNCTION erase(h,x)
     x.r=h
     <span class="hljs-keyword">return</span> x
 
+<span class="hljs-comment"># Exchange parent and child colours without changing black counts.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">flip</span>(<span class="hljs-params">h</span>):
     h.red=<span class="hljs-keyword">not</span> h.red
     h.l.red=<span class="hljs-keyword">not</span> h.l.red
     h.r.red=<span class="hljs-keyword">not</span> h.r.red
 
+<span class="hljs-comment"># Repair right-leaning links and consecutive red links after insertion.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">fix</span>(<span class="hljs-params">h</span>):
     <span class="hljs-keyword">if</span> red(h.r) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> red(h.l):
         h=left(h)
@@ -677,6 +722,7 @@ FUNCTION erase(h,x)
         flip(h)
     <span class="hljs-keyword">return</span> h
 
+<span class="hljs-comment"># Restore the left-leaning invariants after deletion.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">balance</span>(<span class="hljs-params">h</span>):
     <span class="hljs-keyword">if</span> red(h.r):
         h=left(h)
@@ -686,6 +732,7 @@ FUNCTION erase(h,x)
         flip(h)
     <span class="hljs-keyword">return</span> h
 
+<span class="hljs-comment"># Insert a red node, then repair on the return path.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">h,x</span>):
     <span class="hljs-keyword">if</span> h <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         <span class="hljs-keyword">return</span> Node(x)
@@ -695,6 +742,7 @@ FUNCTION erase(h,x)
         h.r=add(h.r,x)
     <span class="hljs-keyword">return</span> fix(h)
 
+<span class="hljs-comment"># Move a red link left before descending for deletion.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">move_left</span>(<span class="hljs-params">h</span>):
     flip(h)
     <span class="hljs-keyword">if</span> red(h.r.l):
@@ -703,6 +751,7 @@ FUNCTION erase(h,x)
         flip(h)
     <span class="hljs-keyword">return</span> h
 
+<span class="hljs-comment"># Move a red link right before descending for deletion.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">move_right</span>(<span class="hljs-params">h</span>):
     flip(h)
     <span class="hljs-keyword">if</span> red(h.l.l):
@@ -715,6 +764,7 @@ FUNCTION erase(h,x)
         h=h.l
     <span class="hljs-keyword">return</span> h.key
 
+<span class="hljs-comment"># Ensure the left child can lose a key safely.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove_min</span>(<span class="hljs-params">h</span>):
     <span class="hljs-keyword">if</span> h.l <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
@@ -723,6 +773,7 @@ FUNCTION erase(h,x)
     h.l=remove_min(h.l)
     <span class="hljs-keyword">return</span> balance(h)
 
+<span class="hljs-comment"># Prepare the descent, delete the key and rebalance.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">h,x</span>):
     <span class="hljs-keyword">if</span> x&lt;h.key:
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> red(h.l) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> red(h.l.l):
@@ -779,6 +830,7 @@ FUNCTION erase(h,x)
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">self</span>):
         <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> red(<span class="hljs-variable language_">self</span>.root)
+        <span class="hljs-comment"># Check ordering, red links and equal black heights.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">p,lo,hi</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>

@@ -161,7 +161,11 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
 55
 56
 57
-58</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+58
+59
+60
+61
+62</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
@@ -169,11 +173,13 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 <span class="hljs-keyword">using</span> Board=vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
+<span class="hljs-comment">// Reject conflicts in the row, column or box.</span>
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">allowed</span><span class="hljs-params">(<span class="hljs-type">const</span> Board&amp; b,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> c,<span class="hljs-type">int</span> x)</span></span>{
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">9</span>;++i)
         <span class="hljs-keyword">if</span>(b[r][i]==x || b[i][c]==x || b[r/<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i/<span class="hljs-number">3</span>][c/<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i%<span class="hljs-number">3</span>]==x)<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
+<span class="hljs-comment">// Try each valid digit; undo failed choices.</span>
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">sudoku</span><span class="hljs-params">(Board&amp; b)</span></span>{
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> r=<span class="hljs-number">0</span>;r&lt;<span class="hljs-number">9</span>;++r)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;<span class="hljs-number">9</span>;++c)<span class="hljs-keyword">if</span>(!b[r][c]){
         <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x=<span class="hljs-number">1</span>;x&lt;=<span class="hljs-number">9</span>;++x)<span class="hljs-keyword">if</span>(<span class="hljs-built_in">allowed</span>(b,r,c,x)){
@@ -185,12 +191,14 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
+<span class="hljs-comment">// Explore inclusion and exclusion at each position.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">subsets</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> i,vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen,vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; out)</span></span>{
     <span class="hljs-keyword">if</span>(i==<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>())){out.<span class="hljs-built_in">push_back</span>(chosen);<span class="hljs-keyword">return</span>;}
     <span class="hljs-built_in">subsets</span>(a,i<span class="hljs-number">+1</span>,chosen,out);
     chosen.<span class="hljs-built_in">push_back</span>(a[i]);<span class="hljs-built_in">subsets</span>(a,i<span class="hljs-number">+1</span>,chosen,out);chosen.<span class="hljs-built_in">pop_back</span>();
 }
 <span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt;;
+<span class="hljs-comment">// Prioritise the frontier using the chosen heuristic.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">search</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s,<span class="hljs-type">int</span> goal,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; h,<span class="hljs-type">bool</span> greedy)</span></span>{
     <span class="hljs-type">const</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> INF=<span class="hljs-number">1LL</span>&lt;&lt;<span class="hljs-number">60</span>;
     vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;<span class="hljs-built_in">d</span>(g.<span class="hljs-built_in">size</span>(),INF);
@@ -274,12 +282,18 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
 54
 55
 56
-57</pre><pre><code><span class="hljs-keyword">import</span> heapq
+57
+58
+59
+60
+61</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
+<span class="hljs-comment"># Reject conflicts in the row, column or box.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">allowed</span>(<span class="hljs-params">b,r,c,x</span>):
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(b[r][i]!=x <span class="hljs-keyword">and</span> b[i][c]!=x <span class="hljs-keyword">and</span>
                b[r//<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i//<span class="hljs-number">3</span>][c//<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i%<span class="hljs-number">3</span>]!=x <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>))
 
+<span class="hljs-comment"># Try each valid digit; undo failed choices.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">sudoku</span>(<span class="hljs-params">b</span>):
     <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>):
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>):
@@ -293,6 +307,7 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
 
+<span class="hljs-comment"># Explore inclusion and exclusion at each position.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">subsets</span>(<span class="hljs-params">a</span>):
     chosen,out=[],[]
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">i</span>):
@@ -306,6 +321,7 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
     walk(<span class="hljs-number">0</span>)
     <span class="hljs-keyword">return</span> out
 
+<span class="hljs-comment"># Prioritise the frontier using the chosen heuristic.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">g,s,goal,h,greedy=<span class="hljs-literal">False</span></span>):
     d=[<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)]*<span class="hljs-built_in">len</span>(g)
     d[s]=<span class="hljs-number">0</span>

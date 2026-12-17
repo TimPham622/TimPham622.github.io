@@ -31,11 +31,15 @@ RETURN number of groups</code></pre></div></details><p><span class="katex"><span
 13
 14
 15
-16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Join connected cities and count remaining components.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+    <span class="hljs-comment">// Compress the path to the component representative.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; p,<span class="hljs-type">int</span> x)</span></span>{<span class="hljs-keyword">return</span> p[x]==x?x:p[x]=<span class="hljs-built_in">find</span>(p,p[x]);}
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findCircleNum</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; a)</span></span>{
@@ -60,9 +64,13 @@ RETURN number of groups</code></pre></div></details><p><span class="katex"><span
 11
 12
 13
-14</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+14
+15
+16</pre><pre><code><span class="hljs-comment"># Join connected cities and count remaining components.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">findCircleNum</span>(<span class="hljs-params">self,a</span>):
         n=<span class="hljs-built_in">len</span>(a);p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n));s=[<span class="hljs-number">1</span>]*n;count=n
+        <span class="hljs-comment"># Compress the path to the component representative.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
             <span class="hljs-keyword">if</span> p[x]!=x:p[x]=find(p[x])
             <span class="hljs-keyword">return</span> p[x]
@@ -97,11 +105,15 @@ FOR edge (u,v) IN input
 11
 12
 13
-14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
+14
+15
+16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// The first edge within one component closes a cycle.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+    <span class="hljs-comment">// Compress the path to the component representative.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; p,<span class="hljs-type">int</span> x)</span></span>{<span class="hljs-keyword">return</span> p[x]==x?x:p[x]=<span class="hljs-built_in">find</span>(p,p[x]);}
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">findRedundantConnection</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; e)</span></span>{
@@ -121,9 +133,13 @@ FOR edge (u,v) IN input
 8
 9
 10
-11</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+11
+12
+13</pre><pre><code><span class="hljs-comment"># The first edge within one component closes a cycle.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">findRedundantConnection</span>(<span class="hljs-params">self,e</span>):
         p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(e)+<span class="hljs-number">1</span>));s=[<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(p)
+        <span class="hljs-comment"># Compress the path to the component representative.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
             <span class="hljs-keyword">if</span> p[x]!=x:p[x]=find(p[x])
             <span class="hljs-keyword">return</span> p[x]
@@ -169,10 +185,12 @@ RETURN total</code></pre></div></details><p><span class="katex"><span class="kat
 15
 16
 17
-18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+18
+19</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Repeatedly connect the cheapest remaining point.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minCostConnectPoints</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; p)</span></span>{
@@ -197,7 +215,9 @@ RETURN total</code></pre></div></details><p><span class="katex"><span class="kat
 8
 9
 10
-11</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+11
+12</pre><pre><code><span class="hljs-comment"># Repeatedly connect the cheapest remaining point.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">minCostConnectPoints</span>(<span class="hljs-params">self,p</span>):
         n=<span class="hljs-built_in">len</span>(p)
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> n:<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>

@@ -172,9 +172,13 @@ C(n)&amp;=1+2+\cdots+2^h\\
 34
 35
 36
-37</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+37
+38
+39
+40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
+<span class="hljs-comment">// Discard the half that cannot contain the target.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">search</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
     <span class="hljs-keyword">if</span>(lo==hi) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
     <span class="hljs-type">int</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;
@@ -183,6 +187,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">search</span>(a,x,mid<span class="hljs-number">+1</span>,hi);
 }
 
+<span class="hljs-comment">// Split the range and combine the two partial sums.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">split_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
     <span class="hljs-keyword">if</span>(lo==hi) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     <span class="hljs-keyword">if</span>(hi-lo==<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> a[lo];
@@ -190,6 +195,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">split_sum</span>(a,lo,mid)+<span class="hljs-built_in">split_sum</span>(a,mid,hi);
 }
 
+<span class="hljs-comment">// Cache results before returning to earlier calls.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">fib_memo</span><span class="hljs-params">(<span class="hljs-type">int</span> n,std::vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; memo)</span></span>{
     <span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n;
     <span class="hljs-keyword">if</span>(memo[n]!=<span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> memo[n];
@@ -241,7 +247,11 @@ C(n)&amp;=1+2+\cdots+2^h\\
 31
 32
 33
-34</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">a,x,lo,hi</span>):
+34
+35
+36
+37</pre><pre><code><span class="hljs-comment"># Discard the half that cannot contain the target.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">a,x,lo,hi</span>):
     <span class="hljs-keyword">if</span> lo == hi:
         <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
     mid = lo + (hi-lo)//<span class="hljs-number">2</span>
@@ -251,6 +261,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
         <span class="hljs-keyword">return</span> search(a,x,lo,mid)
     <span class="hljs-keyword">return</span> search(a,x,mid+<span class="hljs-number">1</span>,hi)
 
+<span class="hljs-comment"># Split the range and combine the two partial sums.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">split_sum</span>(<span class="hljs-params">a,lo,hi</span>):
     <span class="hljs-keyword">if</span> lo == hi:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
@@ -259,6 +270,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
     mid = lo + (hi-lo)//<span class="hljs-number">2</span>
     <span class="hljs-keyword">return</span> split_sum(a,lo,mid)+split_sum(a,mid,hi)
 
+<span class="hljs-comment"># Cache results before returning to earlier calls.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_memo</span>(<span class="hljs-params">n,memo</span>):
     <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span> n
@@ -296,7 +308,9 @@ memo = [<span class="hljs-literal">None</span>]*<span class="hljs-number">11</sp
 4
 5
 6
-7</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+7
+8</pre><pre><code><span class="hljs-comment">// Reduce even numbers by half and odd numbers by one.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">numberOfSteps</span><span class="hljs-params">(<span class="hljs-type">int</span> num)</span></span>{
         <span class="hljs-keyword">if</span>(num==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
@@ -307,7 +321,9 @@ memo = [<span class="hljs-literal">None</span>]*<span class="hljs-number">11</sp
 2
 3
 4
-5</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+5
+6</pre><pre><code><span class="hljs-comment"># Reduce even numbers by half and odd numbers by one.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">numberOfSteps</span>(<span class="hljs-params">self,num</span>):
         <span class="hljs-keyword">if</span> num == <span class="hljs-number">0</span>:
             <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
@@ -342,7 +358,9 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 7
 8
 9
-10</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+10
+11</pre><pre><code><span class="hljs-comment">// Narrow the range to the greatest feasible integer root.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">long</span> <span class="hljs-type">long</span> lo,<span class="hljs-type">long</span> <span class="hljs-type">long</span> hi)</span></span>{
         <span class="hljs-keyword">if</span>(lo&gt;hi) <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(hi);
         <span class="hljs-type">long</span> <span class="hljs-type">long</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;
@@ -361,7 +379,9 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 7
 8
 9
-10</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+10
+11</pre><pre><code><span class="hljs-comment"># Narrow the range to the greatest feasible integer root.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">mySqrt</span>(<span class="hljs-params">self,x</span>):
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>(<span class="hljs-params">lo,hi</span>):
             <span class="hljs-keyword">if</span> lo&gt;hi:
@@ -401,7 +421,9 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 12
 13
 14
-15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+15
+16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-comment">// Memoise Fibonacci values to avoid repeated recursive work.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n,std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; memo)</span></span>{
         <span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n;
@@ -425,7 +447,9 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 7
 8
 9
-10</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+10
+11</pre><pre><code><span class="hljs-comment"># Memoise Fibonacci values to avoid repeated recursive work.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">self,n</span>):
         memo=[-<span class="hljs-number">1</span>]*(n+<span class="hljs-number">1</span>)
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>(<span class="hljs-params">k</span>):

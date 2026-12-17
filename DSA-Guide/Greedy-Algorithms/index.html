@@ -110,13 +110,16 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
 27
 28
 29
-30</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+30
+31
+32</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Keep compatible intervals in earliest-finish order.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">intervals</span><span class="hljs-params">(vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt; a)</span></span>{
     <span class="hljs-built_in">sort</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>(),[](<span class="hljs-keyword">auto</span> x,<span class="hljs-keyword">auto</span> y){<span class="hljs-keyword">return</span> x.second&lt;y.second;});
     <span class="hljs-type">int</span> end=numeric_limits&lt;<span class="hljs-type">int</span>&gt;::<span class="hljs-built_in">min</span>(),count=<span class="hljs-number">0</span>;
@@ -124,6 +127,7 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
     <span class="hljs-keyword">return</span> count;
 }
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Item</span>{<span class="hljs-type">double</span> w,v;};
+<span class="hljs-comment">// Take items in descending value per unit weight.</span>
 <span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">fractional</span><span class="hljs-params">(vector&lt;Item&gt; a,<span class="hljs-type">double</span> capacity)</span></span>{
     <span class="hljs-built_in">sort</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>(),[](Item x,Item y){<span class="hljs-keyword">return</span> x.v/x.w&gt;y.v/y.w;});
     <span class="hljs-type">double</span> value=<span class="hljs-number">0</span>;
@@ -161,7 +165,10 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
 20
 21
 22
-23</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">intervals</span>(<span class="hljs-params">a</span>):
+23
+24
+25</pre><pre><code><span class="hljs-comment"># Keep compatible intervals in earliest-finish order.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">intervals</span>(<span class="hljs-params">a</span>):
     end=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>)
     count=<span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> s,f <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(a,key=<span class="hljs-keyword">lambda</span> x:x[<span class="hljs-number">1</span>]):
@@ -170,6 +177,7 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
             end=f
     <span class="hljs-keyword">return</span> count
 
+<span class="hljs-comment"># Take items in descending value per unit weight.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">fractional</span>(<span class="hljs-params">a,capacity</span>):
     value=<span class="hljs-number">0.0</span>
     <span class="hljs-keyword">for</span> w,v <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(a,key=<span class="hljs-keyword">lambda</span> x:x[<span class="hljs-number">1</span>]/x[<span class="hljs-number">0</span>],reverse=<span class="hljs-literal">True</span>):

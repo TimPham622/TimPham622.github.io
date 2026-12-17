@@ -241,10 +241,13 @@
 36
 37
 38
-39</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+39
+40
+41</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 
+<span class="hljs-comment">// Move down through the larger child until ordered.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sift_down</span><span class="hljs-params">(std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, std::<span class="hljs-type">size_t</span> i)</span> </span>{
     <span class="hljs-type">const</span> std::<span class="hljs-type">size_t</span> n = a.<span class="hljs-built_in">size</span>();
 
@@ -265,6 +268,7 @@
     }
 }
 
+<span class="hljs-comment">// Repair internal nodes from the bottom upwards.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build_max_heap</span><span class="hljs-params">(std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span> </span>{
     <span class="hljs-comment">// Count backwards without underflowing size_t.</span>
     <span class="hljs-keyword">for</span> (std::<span class="hljs-type">size_t</span> i = a.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>; i &gt; <span class="hljs-number">0</span>; --i) {
@@ -286,9 +290,11 @@
 2
 3
 4
-5</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+5
+6</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
+<span class="hljs-comment">// Build a max-heap in place.</span>
 std::vector&lt;<span class="hljs-type">int</span>&gt; a{<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>};
 std::<span class="hljs-built_in">make_heap</span>(a.<span class="hljs-built_in">begin</span>(), a.<span class="hljs-built_in">end</span>());</code></pre></div></details><p>This library example is a snippet, rather than a complete program. Different correct heap implementations need not produce identical arrays.</p>
 <h2 id="h-python-implementation" class="section-heading"><span class="letter">H</span><span>Python implementation</span></h2><p>The same algorithm translates almost line for line into Python.</p>
@@ -314,7 +320,10 @@ std::<span class="hljs-built_in">make_heap</span>(a.<span class="hljs-built_in">
 20
 21
 22
-23</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">sift_down</span>(<span class="hljs-params">a, i</span>):
+23
+24
+25</pre><pre><code><span class="hljs-comment"># Move down through the larger child until ordered.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sift_down</span>(<span class="hljs-params">a, i</span>):
     n = <span class="hljs-built_in">len</span>(a)
     <span class="hljs-keyword">while</span> i &lt; n // <span class="hljs-number">2</span>:
         child = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>
@@ -329,6 +338,7 @@ std::<span class="hljs-built_in">make_heap</span>(a.<span class="hljs-built_in">
         i = child
 
 
+<span class="hljs-comment"># Repair internal nodes from the bottom upwards.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">build_max_heap</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a) // <span class="hljs-number">2</span> - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
         sift_down(a, i)
@@ -341,15 +351,19 @@ build_max_heap(a)
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
-4</pre><pre><code><span class="hljs-keyword">import</span> heapq
+4
+5</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
+<span class="hljs-comment"># Heapify in place using the default min-heap.</span>
 a = [<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>]
 heapq.heapify(a)  <span class="hljs-comment"># min-heap</span></code></pre></div></details><p>For a max-heap in Python 3.14 or later:</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
-4</pre><pre><code><span class="hljs-keyword">import</span> heapq
+4
+5</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
+<span class="hljs-comment"># Heapify in place using the max-heap API.</span>
 a = [<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>]
 heapq.heapify_max(a)</code></pre></div></details><p>A heap gives us fast access to one extreme value without sorting everything. Building the initial heap is the first step; maintaining the heap as values arrive or leave uses related operations, sift up and sift down. The <a href="/DSA-Guide/Heaps/Priority-Queues/">next lesson, Priority queues</a>, derives these operations and shows how to use them in programs.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Heaps/">« Heaps</a></span><span><a rel="next" href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Heaps/Construction.md">View Markdown source</a></footer></article></main></div></body></html>

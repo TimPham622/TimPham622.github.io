@@ -273,11 +273,17 @@ PROCEDURE PUT(key, value)
 114
 115
 116
-117</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+117
+118
+119
+120
+121
+122</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_map&gt;</span></span>
 
+<span class="hljs-comment">// Combine key lookup with a list ordered by recency.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">LRUCache</span> {
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
         <span class="hljs-type">int</span> key;
@@ -291,11 +297,13 @@ PROCEDURE PUT(key, value)
     Node tail{<span class="hljs-number">0</span>, <span class="hljs-number">0</span>};
     std::unordered_map&lt;<span class="hljs-type">int</span>, Node*&gt; nodes;
 
+    <span class="hljs-comment">// Detach a node without losing its neighbours.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">unlink</span><span class="hljs-params">(Node* x)</span> </span>{
         x-&gt;prev-&gt;next = x-&gt;next;
         x-&gt;next-&gt;prev = x-&gt;prev;
     }
 
+    <span class="hljs-comment">// Place the most recently used node at the tail.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">append</span><span class="hljs-params">(Node* x)</span> </span>{
         x-&gt;prev = tail.prev;
         x-&gt;next = &amp;tail;
@@ -321,6 +329,7 @@ PROCEDURE PUT(key, value)
         }
     }
 
+    <span class="hljs-comment">// Move a hit to the most recent position.</span>
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
         <span class="hljs-keyword">auto</span> it = nodes.<span class="hljs-built_in">find</span>(key);
         <span class="hljs-keyword">if</span> (it == nodes.<span class="hljs-built_in">end</span>()) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
@@ -330,6 +339,7 @@ PROCEDURE PUT(key, value)
         <span class="hljs-keyword">return</span> x-&gt;value;
     }
 
+    <span class="hljs-comment">// Update recency and evict the least recent entry.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
         <span class="hljs-keyword">if</span> (capacity == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
         <span class="hljs-keyword">auto</span> it = nodes.<span class="hljs-built_in">find</span>(key);
@@ -479,7 +489,13 @@ PROCEDURE PUT(key, value)
 88
 89
 90
-91</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+91
+92
+93
+94
+95
+96</pre><pre><code><span class="hljs-comment"># Combine key lookup with a list ordered by recency.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, key=<span class="hljs-number">0</span>, value=<span class="hljs-number">0</span></span>):
         <span class="hljs-variable language_">self</span>.key = key
         <span class="hljs-variable language_">self</span>.value = value
@@ -498,16 +514,19 @@ PROCEDURE PUT(key, value)
         <span class="hljs-variable language_">self</span>.head.<span class="hljs-built_in">next</span> = <span class="hljs-variable language_">self</span>.tail
         <span class="hljs-variable language_">self</span>.tail.prev = <span class="hljs-variable language_">self</span>.head
 
+    <span class="hljs-comment"># Detach a node without losing its neighbours.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_unlink</span>(<span class="hljs-params">self, node</span>):
         node.prev.<span class="hljs-built_in">next</span> = node.<span class="hljs-built_in">next</span>
         node.<span class="hljs-built_in">next</span>.prev = node.prev
 
+    <span class="hljs-comment"># Place the most recently used node at the tail.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_append</span>(<span class="hljs-params">self, node</span>):
         node.prev = <span class="hljs-variable language_">self</span>.tail.prev
         node.<span class="hljs-built_in">next</span> = <span class="hljs-variable language_">self</span>.tail
         <span class="hljs-variable language_">self</span>.tail.prev.<span class="hljs-built_in">next</span> = node
         <span class="hljs-variable language_">self</span>.tail.prev = node
 
+    <span class="hljs-comment"># Move a hit to the most recent position.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
         node = <span class="hljs-variable language_">self</span>.nodes.get(key)
         <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
@@ -516,6 +535,7 @@ PROCEDURE PUT(key, value)
         <span class="hljs-variable language_">self</span>._append(node)
         <span class="hljs-keyword">return</span> node.value
 
+    <span class="hljs-comment"># Update recency and evict the least recent entry.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
         <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.capacity == <span class="hljs-number">0</span>:
             <span class="hljs-keyword">return</span>

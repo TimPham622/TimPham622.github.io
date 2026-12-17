@@ -27,13 +27,17 @@ STARTS_WITH: follow prefix; return endpoint exists</code></pre></div></details><
 15
 16
 17
-18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+18
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Share character paths and mark complete words.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>{
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; next{};<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){next.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
     vector&lt;Node&gt; a{Node{}};
+    <span class="hljs-comment">// Follow the character path until a missing link.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">follow</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
         <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){p=a[p].next[c-<span class="hljs-string">&#x27;a&#x27;</span>];<span class="hljs-keyword">if</span>(p&lt;<span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;}<span class="hljs-keyword">return</span> p;
     }
@@ -60,12 +64,16 @@ STARTS_WITH: follow prefix; return endpoint exists</code></pre></div></details><
 13
 14
 15
-16</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
+16
+17
+18</pre><pre><code><span class="hljs-comment"># Share character paths and mark complete words.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<span class="hljs-variable language_">self</span>.root={}
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
         p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
+    <span class="hljs-comment"># Follow the character path until a missing link.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">follow</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
@@ -105,13 +113,17 @@ STARTS_WITH: follow prefix; return endpoint exists</code></pre></div></details><
 13
 14
 15
-16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Branch across all existing children for a wildcard.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">WordDictionary</span>{
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; ch;<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){ch.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
     vector&lt;Node&gt;a{Node{}};
+    <span class="hljs-comment">// Explore possible character paths recursively.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">match</span><span class="hljs-params">(<span class="hljs-type">int</span> p,<span class="hljs-type">const</span> string&amp; s,<span class="hljs-type">int</span> i)</span></span>{
         <span class="hljs-keyword">if</span>(i==<span class="hljs-built_in">int</span>(s.<span class="hljs-built_in">size</span>()))<span class="hljs-keyword">return</span> a[p].end;
         <span class="hljs-keyword">if</span>(s[i]==<span class="hljs-string">&#x27;.&#x27;</span>){<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> q:a[p].ch)<span class="hljs-keyword">if</span>(q&gt;=<span class="hljs-number">0</span>&amp;&amp;<span class="hljs-built_in">match</span>(q,s,i<span class="hljs-number">+1</span>))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;}
@@ -132,13 +144,17 @@ STARTS_WITH: follow prefix; return endpoint exists</code></pre></div></details><
 9
 10
 11
-12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">WordDictionary</span>:
+12
+13
+14</pre><pre><code><span class="hljs-comment"># Branch across all existing children for a wildcard.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">WordDictionary</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):<span class="hljs-variable language_">self</span>.root={}
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">addWord</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
         p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self,s</span>):
+        <span class="hljs-comment"># Explore possible character paths recursively.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">match</span>(<span class="hljs-params">p,i</span>):
             <span class="hljs-keyword">if</span> i==<span class="hljs-built_in">len</span>(s):<span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span> <span class="hljs-keyword">in</span> p
             <span class="hljs-keyword">if</span> s[i]==<span class="hljs-string">&quot;.&quot;</span>:<span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(<span class="hljs-keyword">match</span>(q,i+<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> c,q <span class="hljs-keyword">in</span> p.items() <span class="hljs-keyword">if</span> c!=<span class="hljs-string">&quot;&quot;</span>)
@@ -184,11 +200,13 @@ RETURN joined words</code></pre></div></details><p>time proportional to the tota
 16
 17
 18
-19</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;array&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Replace each word with its shortest matching dictionary root.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{array&lt;<span class="hljs-type">int</span>,26&gt; ch;<span class="hljs-type">bool</span> end=<span class="hljs-literal">false</span>;<span class="hljs-built_in">Node</span>(){ch.<span class="hljs-built_in">fill</span>(<span class="hljs-number">-1</span>);}};
 <span class="hljs-keyword">public</span>:
@@ -217,13 +235,17 @@ RETURN joined words</code></pre></div></details><p>time proportional to the tota
 12
 13
 14
-15</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+15
+16
+17</pre><pre><code><span class="hljs-comment"># Replace each word with its shortest matching dictionary root.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">replaceWords</span>(<span class="hljs-params">self,dictionary,sentence</span>):
         root={}
         <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> dictionary:
             p=root
             <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:p=p.setdefault(c,{})
             p[<span class="hljs-string">&quot;&quot;</span>]=<span class="hljs-literal">True</span>
+        <span class="hljs-comment"># Stop at the first terminal prefix.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">replace</span>(<span class="hljs-params">w</span>):
             p=root
             <span class="hljs-keyword">for</span> i,c <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(w):

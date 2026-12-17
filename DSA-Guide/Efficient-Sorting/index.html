@@ -244,13 +244,22 @@ FOR end FROM n-1 DOWN TO 1
 62
 63
 64
-65</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+65
+66
+67
+68
+69
+70
+71
+72</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Partition or merge smaller regions to reduce comparisons.</span>
 <span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
+<span class="hljs-comment">// Separate values below, equal to and above the pivot.</span>
 <span class="hljs-function">pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt; <span class="hljs-title">partition3</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
     <span class="hljs-type">int</span> p=a[<span class="hljs-built_in">uniform_int_distribution</span>&lt;<span class="hljs-type">int</span>&gt;(lo,hi<span class="hljs-number">-1</span>)(rng)];
     <span class="hljs-type">int</span> lt=lo,i=lo,gt=hi;
@@ -261,11 +270,13 @@ FOR end FROM n-1 DOWN TO 1
     }
     <span class="hljs-keyword">return</span> {lt,gt};
 }
+<span class="hljs-comment">// Recurse only on regions outside the equal partition.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">quick</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
     <span class="hljs-keyword">if</span>(hi-lo&lt;=<span class="hljs-number">1</span>)<span class="hljs-keyword">return</span>;
     <span class="hljs-keyword">auto</span> [lt,gt]=<span class="hljs-built_in">partition3</span>(a,lo,hi);
     <span class="hljs-built_in">quick</span>(a,lo,lt);<span class="hljs-built_in">quick</span>(a,gt,hi);
 }
+<span class="hljs-comment">// Continue only in the partition containing the target rank.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">select_k</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> k)</span></span>{
     <span class="hljs-type">int</span> lo=<span class="hljs-number">0</span>,hi=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">while</span>(<span class="hljs-literal">true</span>){
@@ -273,6 +284,7 @@ FOR end FROM n-1 DOWN TO 1
         <span class="hljs-keyword">if</span>(k&lt;lt)hi=lt;<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(k&gt;=gt)lo=gt;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> a[k];
     }
 }
+<span class="hljs-comment">// Merge two sorted halves in ascending order.</span>
 <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">merge_sort</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
     <span class="hljs-keyword">if</span>(a.<span class="hljs-built_in">size</span>()&lt;=<span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> a;
     <span class="hljs-keyword">auto</span> mid=a.<span class="hljs-built_in">begin</span>()+a.<span class="hljs-built_in">size</span>()/<span class="hljs-number">2</span>;
@@ -285,6 +297,7 @@ FOR end FROM n-1 DOWN TO 1
     <span class="hljs-keyword">while</span>(j&lt;r.<span class="hljs-built_in">size</span>())out.<span class="hljs-built_in">push_back</span>(r[j++]);
     <span class="hljs-keyword">return</span> out;
 }
+<span class="hljs-comment">// Move the parent down through its larger child.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sift</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> n)</span></span>{
     <span class="hljs-keyword">while</span>(<span class="hljs-number">2</span>*i<span class="hljs-number">+1</span>&lt;n){
         <span class="hljs-type">int</span> j=<span class="hljs-number">2</span>*i<span class="hljs-number">+1</span>;
@@ -293,6 +306,7 @@ FOR end FROM n-1 DOWN TO 1
         <span class="hljs-built_in">swap</span>(a[i],a[j]);i=j;
     }
 }
+<span class="hljs-comment">// Build a max-heap, then move maxima into place.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">heap_sort</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
     <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n/<span class="hljs-number">2</span><span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;--i)<span class="hljs-built_in">sift</span>(a,i,n);
@@ -382,8 +396,17 @@ FOR end FROM n-1 DOWN TO 1
 72
 73
 74
-75</pre><pre><code><span class="hljs-keyword">import</span> random
+75
+76
+77
+78
+79
+80
+81
+82</pre><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-comment"># Partition or merge smaller regions to reduce comparisons.</span>
 rng=random.Random(<span class="hljs-number">23</span>)
+<span class="hljs-comment"># Separate values below, equal to and above the pivot.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">partition3</span>(<span class="hljs-params">a,lo,hi</span>):
     p=a[rng.randrange(lo,hi)]
     lt=i=lo
@@ -400,6 +423,7 @@ rng=random.Random(<span class="hljs-number">23</span>)
             i+=<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> lt,gt
 
+<span class="hljs-comment"># Recurse only on regions outside the equal partition.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">quick</span>(<span class="hljs-params">a,lo,hi</span>):
     <span class="hljs-keyword">if</span> hi-lo&lt;=<span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span>
@@ -407,6 +431,7 @@ rng=random.Random(<span class="hljs-number">23</span>)
     quick(a,lo,lt)
     quick(a,gt,hi)
 
+<span class="hljs-comment"># Continue only in the partition containing the target rank.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">select_k</span>(<span class="hljs-params">a,k</span>):
     lo,hi=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a)
     <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
@@ -418,6 +443,7 @@ rng=random.Random(<span class="hljs-number">23</span>)
         <span class="hljs-keyword">else</span>:
             <span class="hljs-keyword">return</span> a[k]
 
+<span class="hljs-comment"># Merge two sorted halves in ascending order.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_sort</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(a)&lt;=<span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span> a.copy()
@@ -432,6 +458,7 @@ rng=random.Random(<span class="hljs-number">23</span>)
             out.append(r[j]);j+=<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> out+l[i:]+r[j:]
 
+<span class="hljs-comment"># Move the parent down through its larger child.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">sift</span>(<span class="hljs-params">a,i,n</span>):
     <span class="hljs-keyword">while</span> <span class="hljs-number">2</span>*i+<span class="hljs-number">1</span>&lt;n:
         j=<span class="hljs-number">2</span>*i+<span class="hljs-number">1</span>
@@ -442,6 +469,7 @@ rng=random.Random(<span class="hljs-number">23</span>)
         a[i],a[j]=a[j],a[i]
         i=j
 
+<span class="hljs-comment"># Build a max-heap, then move maxima into place.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">heap_sort</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)//<span class="hljs-number">2</span>-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>):
         sift(a,i,<span class="hljs-built_in">len</span>(a))

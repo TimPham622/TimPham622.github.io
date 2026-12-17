@@ -221,13 +221,18 @@ FUNCTION range_sum(P, l, r)
 50
 51
 52
-53</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+53
+54
+55
+56
+57</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
+<span class="hljs-comment">// Move the pointer that can bring the sum closer.</span>
 optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">pair_sum</span>(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> target) {
     <span class="hljs-type">int</span> l = <span class="hljs-number">0</span>, r = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(a.<span class="hljs-built_in">size</span>()) - <span class="hljs-number">1</span>;
     <span class="hljs-keyword">while</span> (l &lt; r) {
@@ -239,6 +244,7 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
     <span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
 }
 
+<span class="hljs-comment">// Replace the outgoing entry with the incoming entry.</span>
 <span class="hljs-function">optional&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">max_window_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> k)</span> </span>{
     <span class="hljs-type">int</span> n = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(a.<span class="hljs-built_in">size</span>());
     <span class="hljs-keyword">if</span> (k &lt; <span class="hljs-number">1</span> || k &gt; n) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
@@ -253,12 +259,14 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
     <span class="hljs-keyword">return</span> best;
 }
 
+<span class="hljs-comment">// Store sums of all prefixes, including the empty prefix.</span>
 <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">build_prefix</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span> </span>{
     vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; p{<span class="hljs-number">0</span>};
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) p.<span class="hljs-built_in">push_back</span>(p.<span class="hljs-built_in">back</span>()+x);
     <span class="hljs-keyword">return</span> p;
 }
 
+<span class="hljs-comment">// Subtract the earlier prefix to isolate the range.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">range_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; p, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
     <span class="hljs-keyword">return</span> p[r]-p[l];
 }
@@ -313,7 +321,12 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
 38
 39
 40
-41</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">pair_sum</span>(<span class="hljs-params">a, target</span>):
+41
+42
+43
+44
+45</pre><pre><code><span class="hljs-comment"># Move the pointer that can bring the sum closer.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">pair_sum</span>(<span class="hljs-params">a, target</span>):
     left, right = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>
     <span class="hljs-keyword">while</span> left &lt; right:
         s = a[left]+a[right]
@@ -325,6 +338,7 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
             right -= <span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
 
+<span class="hljs-comment"># Replace the outgoing entry with the incoming entry.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">max_window_sum</span>(<span class="hljs-params">a, k</span>):
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">1</span> &lt;= k &lt;= <span class="hljs-built_in">len</span>(a):
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
@@ -337,12 +351,14 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
         best = <span class="hljs-built_in">max</span>(best,current)
     <span class="hljs-keyword">return</span> best
 
+<span class="hljs-comment"># Store sums of all prefixes, including the empty prefix.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">build_prefix</span>(<span class="hljs-params">a</span>):
     p = [<span class="hljs-number">0</span>]
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
         p.append(p[-<span class="hljs-number">1</span>]+x)
     <span class="hljs-keyword">return</span> p
 
+<span class="hljs-comment"># Subtract the earlier prefix to isolate the range.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">range_sum</span>(<span class="hljs-params">p,l,r</span>):
     <span class="hljs-keyword">return</span> p[r]-p[l]
 

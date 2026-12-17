@@ -136,7 +136,10 @@
 51
 52
 53
-54</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+54
+55
+56
+57</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
@@ -144,6 +147,7 @@
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Search partial assignments and prune unsatisfied clauses.</span>
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">sat</span><span class="hljs-params">(<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; clauses)</span></span>{
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n<span class="hljs-number">+1</span>,<span class="hljs-number">-1</span>)</span></span>;
     function&lt;<span class="hljs-type">bool</span>()&gt; solve=[&amp;](){
@@ -165,6 +169,7 @@
     };
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>();
 }
+<span class="hljs-comment">// Fix the start city and enumerate remaining orders.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">tsp</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; w)</span></span>{
     <span class="hljs-type">int</span> n=w.<span class="hljs-built_in">size</span>();<span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">p</span><span class="hljs-params">(n<span class="hljs-number">-1</span>)</span></span>;<span class="hljs-built_in">iota</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>(),<span class="hljs-number">1</span>);
@@ -176,6 +181,7 @@
     }<span class="hljs-keyword">while</span>(<span class="hljs-built_in">next_permutation</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>()));
     <span class="hljs-keyword">return</span> best;
 }
+<span class="hljs-comment">// Encode graph edges as low-cost tour steps.</span>
 vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">reduction</span>(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; adj){
     <span class="hljs-type">int</span> n=adj.<span class="hljs-built_in">size</span>();vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">w</span>(n,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(n));
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;++j)
@@ -238,8 +244,12 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
 47
 48
 49
-50</pre><pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
+50
+51
+52
+53</pre><pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
 
+<span class="hljs-comment"># Search partial assignments and prune unsatisfied clauses.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">sat</span>(<span class="hljs-params">n,clauses</span>):
     a=[<span class="hljs-literal">None</span>]*(n+<span class="hljs-number">1</span>)
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>():
@@ -263,6 +273,7 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
     <span class="hljs-keyword">return</span> solve()
 
+<span class="hljs-comment"># Fix the start city and enumerate remaining orders.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">tsp</span>(<span class="hljs-params">w</span>):
     n=<span class="hljs-built_in">len</span>(w)
     <span class="hljs-keyword">if</span> n&lt;=<span class="hljs-number">1</span>:
@@ -277,6 +288,7 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
         best=<span class="hljs-built_in">min</span>(best,cost+w[u][<span class="hljs-number">0</span>])
     <span class="hljs-keyword">return</span> best
 
+<span class="hljs-comment"># Encode graph edges as low-cost tour steps.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">reduction</span>(<span class="hljs-params">adj</span>):
     n=<span class="hljs-built_in">len</span>(adj)
     <span class="hljs-keyword">return</span> [[<span class="hljs-number">0</span> <span class="hljs-keyword">if</span> i==j <span class="hljs-keyword">else</span> (<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> adj[i][j] <span class="hljs-keyword">else</span> <span class="hljs-number">2</span>)

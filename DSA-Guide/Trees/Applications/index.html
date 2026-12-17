@@ -134,8 +134,10 @@
 14
 15
 16
-17</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-comment">// Visit the left subtree, node and right subtree.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">inorderTraversal</span><span class="hljs-params">(TreeNode* root)</span></span>{
@@ -162,7 +164,9 @@
 9
 10
 11
-12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+12
+13</pre><pre><code><span class="hljs-comment"># Visit the left subtree, node and right subtree.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">inorderTraversal</span>(<span class="hljs-params">self, root</span>):
         out, s = [], []
         p = root
@@ -228,7 +232,9 @@
 17
 18
 19
-20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+20
+21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-comment">// Count the longest root-to-leaf path in nodes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">maxDepth</span><span class="hljs-params">(TreeNode* root)</span></span>{
@@ -262,7 +268,9 @@
 12
 13
 14
-15</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+15
+16</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+<span class="hljs-comment"># Count the longest root-to-leaf path in nodes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">maxDepth</span>(<span class="hljs-params">self, root</span>):
         <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
@@ -306,7 +314,9 @@
 5
 6
 7
-8</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+8
+9</pre><pre><code><span class="hljs-comment">// Follow only the branch that can contain the key.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">TreeNode* <span class="hljs-title">searchBST</span><span class="hljs-params">(TreeNode* root,<span class="hljs-type">int</span> val)</span></span>{
         <span class="hljs-keyword">while</span>(root &amp;&amp; root-&gt;val!=val)
@@ -318,7 +328,9 @@
 2
 3
 4
-5</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+5
+6</pre><pre><code><span class="hljs-comment"># Follow only the branch that can contain the key.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">searchBST</span>(<span class="hljs-params">self, root, val</span>):
         <span class="hljs-keyword">while</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> root.val != val:
             root = root.left <span class="hljs-keyword">if</span> val &lt; root.val <span class="hljs-keyword">else</span> root.right
@@ -387,10 +399,12 @@
 24
 25
 26
-27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+27
+28</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-comment">// Compute subtree heights while propagating imbalance.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">isBalanced</span><span class="hljs-params">(TreeNode* root)</span></span>{
@@ -428,7 +442,9 @@
 12
 13
 14
-15</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+15
+16</pre><pre><code><span class="hljs-comment"># Compute subtree heights while propagating imbalance.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">isBalanced</span>(<span class="hljs-params">self, root</span>):
         tasks, heights = [(root, <span class="hljs-literal">False</span>)], []
         <span class="hljs-keyword">while</span> tasks:
@@ -490,7 +506,9 @@
 14
 15
 16
-17</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-comment">// Skip subtrees whose keys cannot lie in the range.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rangeSumBST</span><span class="hljs-params">(TreeNode* root,<span class="hljs-type">int</span> low,<span class="hljs-type">int</span> high)</span></span>{
@@ -520,7 +538,9 @@
 11
 12
 13
-14</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+14
+15</pre><pre><code><span class="hljs-comment"># Skip subtrees whose keys cannot lie in the range.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">rangeSumBST</span>(<span class="hljs-params">self, root, low, high</span>):
         s, total = [root], <span class="hljs-number">0</span>
         <span class="hljs-keyword">while</span> s:

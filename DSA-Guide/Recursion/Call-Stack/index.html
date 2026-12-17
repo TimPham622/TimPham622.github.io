@@ -89,16 +89,21 @@
 35
 36
 37
-38</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+38
+39
+40
+41</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
 
+<span class="hljs-comment">// Accumulate the product without recursive calls.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">factorial_iterative</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
     <span class="hljs-type">long</span> <span class="hljs-type">long</span> result=<span class="hljs-number">1</span>;
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;++i) result*=i;
     <span class="hljs-keyword">return</span> result;
 }
 
+<span class="hljs-comment">// Record values before and after the recursive call.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">trace</span><span class="hljs-params">(<span class="hljs-type">int</span> n,std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span></span>{
     <span class="hljs-keyword">if</span>(n==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
     out.<span class="hljs-built_in">push_back</span>(n);
@@ -106,6 +111,7 @@
     out.<span class="hljs-built_in">push_back</span>(n);
 }
 
+<span class="hljs-comment">// Store pending work explicitly to reproduce unwinding.</span>
 <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">trace_iterative</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
     std::vector&lt;<span class="hljs-type">int</span>&gt; out;
     std::stack&lt;<span class="hljs-type">int</span>&gt; s;
@@ -152,12 +158,17 @@
 24
 25
 26
-27</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">factorial_iterative</span>(<span class="hljs-params">n</span>):
+27
+28
+29
+30</pre><pre><code><span class="hljs-comment"># Accumulate the product without recursive calls.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">factorial_iterative</span>(<span class="hljs-params">n</span>):
     result = <span class="hljs-number">1</span>
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,n+<span class="hljs-number">1</span>):
         result *= i
     <span class="hljs-keyword">return</span> result
 
+<span class="hljs-comment"># Record values before and after the recursive call.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">trace</span>(<span class="hljs-params">n,out</span>):
     <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
         <span class="hljs-keyword">return</span>
@@ -165,6 +176,7 @@
     trace(n-<span class="hljs-number">1</span>,out)
     out.append(n)
 
+<span class="hljs-comment"># Store pending work explicitly to reproduce unwinding.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">trace_iterative</span>(<span class="hljs-params">n</span>):
     out, s = [], []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n,<span class="hljs-number">0</span>,-<span class="hljs-number">1</span>):

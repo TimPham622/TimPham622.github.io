@@ -134,7 +134,12 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
 44
 45
 46
-47</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+47
+48
+49
+50
+51
+52</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
@@ -144,15 +149,19 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 <span class="hljs-keyword">using</span> Edge=tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;;
+<span class="hljs-comment">// Build a spanning tree without creating cycles.</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">DSU</span>{
     vector&lt;<span class="hljs-type">int</span>&gt; p,s;
     <span class="hljs-built_in">DSU</span>(<span class="hljs-type">int</span> n):<span class="hljs-built_in">p</span>(n),<span class="hljs-built_in">s</span>(n,<span class="hljs-number">1</span>){<span class="hljs-built_in">iota</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0</span>);}
+    <span class="hljs-comment">// Compress the path to the representative.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{<span class="hljs-keyword">return</span> p[x]==x?x:p[x]=<span class="hljs-built_in">find</span>(p[x]);}
+    <span class="hljs-comment">// Join distinct components only.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">join</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span></span>{
         a=<span class="hljs-built_in">find</span>(a);b=<span class="hljs-built_in">find</span>(b);<span class="hljs-keyword">if</span>(a==b)<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
         <span class="hljs-keyword">if</span>(s[a]&lt;s[b])<span class="hljs-built_in">swap</span>(a,b);p[b]=a;s[a]+=s[b];<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
 };
+<span class="hljs-comment">// Consider edges in increasing weight order.</span>
 <span class="hljs-function">optional&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">kruskal</span><span class="hljs-params">(<span class="hljs-type">int</span> n,vector&lt;Edge&gt; e)</span></span>{
     <span class="hljs-built_in">sort</span>(e.<span class="hljs-built_in">begin</span>(),e.<span class="hljs-built_in">end</span>(),[](<span class="hljs-keyword">auto</span> a,<span class="hljs-keyword">auto</span> b){<span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>&lt;<span class="hljs-number">2</span>&gt;(a)&lt;<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">2</span>&gt;(b);});
     <span class="hljs-function">DSU <span class="hljs-title">d</span><span class="hljs-params">(n)</span></span>;<span class="hljs-type">long</span> <span class="hljs-type">long</span> total=<span class="hljs-number">0</span>;<span class="hljs-type">int</span> count=<span class="hljs-number">0</span>;
@@ -160,6 +169,7 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
     <span class="hljs-keyword">if</span>(n&gt;<span class="hljs-number">0</span> &amp;&amp; count!=n<span class="hljs-number">-1</span>)<span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
     <span class="hljs-keyword">return</span> total;
 }
+<span class="hljs-comment">// Extend the tree using the cheapest crossing edge.</span>
 <span class="hljs-function">optional&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">prim</span><span class="hljs-params">(<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; e)</span></span>{
     <span class="hljs-keyword">if</span>(!n)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt; <span class="hljs-built_in">g</span>(n);
@@ -222,9 +232,14 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
 40
 41
 42
-43</pre><pre><code><span class="hljs-keyword">import</span> heapq
+43
+44
+45
+46</pre><pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-comment"># Consider edges in increasing weight order.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">kruskal</span>(<span class="hljs-params">n,edges</span>):
     p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n));s=[<span class="hljs-number">1</span>]*n
+    <span class="hljs-comment"># Compress the path to the representative.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
         <span class="hljs-keyword">if</span> p[x]!=x:
             p[x]=find(p[x])
@@ -240,6 +255,7 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
         total+=w;count+=<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> total <span class="hljs-keyword">if</span> n==<span class="hljs-number">0</span> <span class="hljs-keyword">or</span> count==n-<span class="hljs-number">1</span> <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
 
+<span class="hljs-comment"># Extend the tree using the cheapest crossing edge.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">prim</span>(<span class="hljs-params">n,edges</span>):
     <span class="hljs-keyword">if</span> n==<span class="hljs-number">0</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>

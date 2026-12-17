@@ -281,26 +281,39 @@ FUNCTION erase(p, x)
 98
 99
 100
-101</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+101
+102
+103
+104
+105
+106
+107
+108
+109</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;climits&gt;</span></span>
+<span class="hljs-comment">// Store heights so imbalance can be detected after updates.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">AVL</span> {
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> key; Node* left=<span class="hljs-literal">nullptr</span>; Node* right=<span class="hljs-literal">nullptr</span>; <span class="hljs-type">int</span> height=<span class="hljs-number">0</span>; };
     Node* root=<span class="hljs-literal">nullptr</span>;
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">h</span><span class="hljs-params">(Node* p)</span></span>{ <span class="hljs-keyword">return</span> p ? p-&gt;height : <span class="hljs-number">-1</span>; }
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">b</span><span class="hljs-params">(Node* p)</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">h</span>(p-&gt;left)-<span class="hljs-built_in">h</span>(p-&gt;right); }
+    <span class="hljs-comment">// Recompute height from the taller child.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(Node* p)</span></span>{ p-&gt;height=<span class="hljs-number">1</span>+std::<span class="hljs-built_in">max</span>(<span class="hljs-built_in">h</span>(p-&gt;left),<span class="hljs-built_in">h</span>(p-&gt;right)); }
+    <span class="hljs-comment">// Promote the left child and update affected heights.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">right</span><span class="hljs-params">(Node* p)</span></span>{
         Node* q=p-&gt;left; p-&gt;left=q-&gt;right; q-&gt;right=p;
         <span class="hljs-built_in">update</span>(p); <span class="hljs-built_in">update</span>(q); <span class="hljs-keyword">return</span> q;
     }
+    <span class="hljs-comment">// Promote the right child and update affected heights.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">left</span><span class="hljs-params">(Node* p)</span></span>{
         Node* q=p-&gt;right; p-&gt;right=q-&gt;left; q-&gt;left=p;
         <span class="hljs-built_in">update</span>(p); <span class="hljs-built_in">update</span>(q); <span class="hljs-keyword">return</span> q;
     }
+    <span class="hljs-comment">// Apply single or double rotations to restore balance.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">repair</span><span class="hljs-params">(Node* p)</span></span>{
         <span class="hljs-built_in">update</span>(p);
         <span class="hljs-keyword">if</span>(<span class="hljs-built_in">b</span>(p)&gt;<span class="hljs-number">1</span>){
@@ -313,12 +326,14 @@ FUNCTION erase(p, x)
         }
         <span class="hljs-keyword">return</span> p;
     }
+    <span class="hljs-comment">// Insert in search order, repairing on the return path.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">add</span><span class="hljs-params">(Node* p,<span class="hljs-type">int</span> x)</span></span>{
         <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Node{x};
         <span class="hljs-keyword">if</span>(x&lt;p-&gt;key) p-&gt;left=<span class="hljs-built_in">add</span>(p-&gt;left,x);
         <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(x&gt;p-&gt;key) p-&gt;right=<span class="hljs-built_in">add</span>(p-&gt;right,x);
         <span class="hljs-keyword">return</span> <span class="hljs-built_in">repair</span>(p);
     }
+    <span class="hljs-comment">// Delete in search order, then repair the affected ancestors.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">remove</span><span class="hljs-params">(Node* p,<span class="hljs-type">int</span> x)</span></span>{
         <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
         <span class="hljs-keyword">if</span>(x&lt;p-&gt;key) p-&gt;left=<span class="hljs-built_in">remove</span>(p-&gt;left,x);
@@ -342,6 +357,7 @@ FUNCTION erase(p, x)
         <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span>;
         <span class="hljs-built_in">clear</span>(p-&gt;left); <span class="hljs-built_in">clear</span>(p-&gt;right); <span class="hljs-keyword">delete</span> p;
     }
+    <span class="hljs-comment">// Verify ordering, stored heights and balance at each node.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(Node* p,<span class="hljs-type">long</span> <span class="hljs-type">long</span> low,<span class="hljs-type">long</span> <span class="hljs-type">long</span> high)</span></span>{
         <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
         <span class="hljs-built_in">assert</span>(low&lt;p-&gt;key &amp;&amp; p-&gt;key&lt;high);
@@ -504,7 +520,16 @@ FUNCTION erase(p, x)
 121
 122
 123
-124</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+124
+125
+126
+127
+128
+129
+130
+131
+132</pre><pre><code><span class="hljs-comment"># Store heights so imbalance can be detected after updates.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,key</span>):
         <span class="hljs-variable language_">self</span>.key = key
         <span class="hljs-variable language_">self</span>.left = <span class="hljs-variable language_">self</span>.right = <span class="hljs-literal">None</span>
@@ -516,9 +541,11 @@ FUNCTION erase(p, x)
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">b</span>(<span class="hljs-params">p</span>):
     <span class="hljs-keyword">return</span> h(p.left)-h(p.right)
 
+<span class="hljs-comment"># Recompute height from the taller child.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">update</span>(<span class="hljs-params">p</span>):
     p.height = <span class="hljs-number">1</span>+<span class="hljs-built_in">max</span>(h(p.left),h(p.right))
 
+<span class="hljs-comment"># Promote the left child and update affected heights.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_right</span>(<span class="hljs-params">p</span>):
     q = p.left
     p.left, q.right = q.right, p
@@ -526,6 +553,7 @@ FUNCTION erase(p, x)
     update(q)
     <span class="hljs-keyword">return</span> q
 
+<span class="hljs-comment"># Promote the right child and update affected heights.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_left</span>(<span class="hljs-params">p</span>):
     q = p.right
     p.right, q.left = q.left, p
@@ -533,6 +561,7 @@ FUNCTION erase(p, x)
     update(q)
     <span class="hljs-keyword">return</span> q
 
+<span class="hljs-comment"># Apply single or double rotations to restore balance.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">repair</span>(<span class="hljs-params">p</span>):
     update(p)
     <span class="hljs-keyword">if</span> b(p)&gt;<span class="hljs-number">1</span>:
@@ -550,6 +579,7 @@ FUNCTION erase(p, x)
         <span class="hljs-variable language_">self</span>.root = <span class="hljs-literal">None</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self,x</span>):
+        <span class="hljs-comment"># Insert in search order, repairing on the return path.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">p</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> Node(x)
@@ -561,6 +591,7 @@ FUNCTION erase(p, x)
         <span class="hljs-variable language_">self</span>.root=add(<span class="hljs-variable language_">self</span>.root)
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self,x</span>):
+        <span class="hljs-comment"># Delete in search order, then repair the affected ancestors.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">p,key</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
@@ -600,6 +631,7 @@ FUNCTION erase(p, x)
         <span class="hljs-keyword">return</span> out
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-comment"># Verify ordering, stored heights and balance at each node.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">p,low,high</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>

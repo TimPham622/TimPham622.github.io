@@ -26,8 +26,10 @@ WHILE j ≥ 0
 6
 7
 8
-9</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+9
+10</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Merge backwards to avoid overwriting unread values.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> m,vector&lt;<span class="hljs-type">int</span>&gt;&amp; b,<span class="hljs-type">int</span> n)</span></span>{
@@ -43,7 +45,9 @@ WHILE j ≥ 0
 6
 7
 8
-9</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+9
+10</pre><pre><code><span class="hljs-comment"># Merge backwards to avoid overwriting unread values.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">self,a,m,b,n</span>):
         i,j,k=m-<span class="hljs-number">1</span>,n-<span class="hljs-number">1</span>,m+n-<span class="hljs-number">1</span>
         <span class="hljs-keyword">while</span> j&gt;=<span class="hljs-number">0</span>:
@@ -92,10 +96,12 @@ WHILE true
 16
 17
 18
-19</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;random&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Partition around a pivot and keep the target region.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findKthLargest</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> k)</span></span>{
@@ -128,7 +134,9 @@ WHILE true
 15
 16
 17
-18</pre><pre><code><span class="hljs-keyword">import</span> random
+18
+19</pre><pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-comment"># Partition around a pivot and keep the target region.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">findKthLargest</span>(<span class="hljs-params">self,a,k</span>):
         lo,hi,t=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a),<span class="hljs-built_in">len</span>(a)-k
@@ -176,9 +184,11 @@ WHILE i &lt; hi
 10
 11
 12
-13</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+13
+14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Maintain regions for zeros, ones and twos.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sortColors</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
@@ -197,7 +207,9 @@ WHILE i &lt; hi
 6
 7
 8
-9</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+9
+10</pre><pre><code><span class="hljs-comment"># Maintain regions for zeros, ones and twos.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">sortColors</span>(<span class="hljs-params">self,a</span>):
         l=i=<span class="hljs-number">0</span>;r=<span class="hljs-built_in">len</span>(a)
         <span class="hljs-keyword">while</span> i&lt;r:

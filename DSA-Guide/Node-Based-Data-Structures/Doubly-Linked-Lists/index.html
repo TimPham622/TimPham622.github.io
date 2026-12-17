@@ -247,13 +247,22 @@ FUNCTION dequeue()
 74
 75
 76
-77</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+77
+78
+79
+80
+81
+82
+83
+84</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
+<span class="hljs-comment">// Maintain references in both directions between adjacent nodes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">List</span> {
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> value; Node* prev; Node* next; };
     Node* head=<span class="hljs-literal">nullptr</span>;
     Node* tail=<span class="hljs-literal">nullptr</span>;
     <span class="hljs-type">int</span> n=<span class="hljs-number">0</span>;
+    <span class="hljs-comment">// Traverse from the closer end of the list.</span>
     <span class="hljs-function">Node* <span class="hljs-title">at</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> <span class="hljs-type">const</span> </span>{
         <span class="hljs-keyword">if</span> (i&lt;<span class="hljs-number">0</span> || i&gt;=n) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
         <span class="hljs-keyword">if</span> (i&lt;=n<span class="hljs-number">-1</span>-i) {
@@ -276,12 +285,14 @@ FUNCTION dequeue()
         <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
         <span class="hljs-keyword">return</span> p-&gt;value;
     }
+    <span class="hljs-comment">// Return the index of the first matching value.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> <span class="hljs-type">const</span> </span>{
         <span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;
         <span class="hljs-keyword">for</span>(Node* p=head;p;p=p-&gt;next,++i)
             <span class="hljs-keyword">if</span>(p-&gt;value==x) <span class="hljs-keyword">return</span> i;
         <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
     }
+    <span class="hljs-comment">// Connect the new node to both neighbours.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> x)</span> </span>{
         <span class="hljs-keyword">if</span>(i&lt;<span class="hljs-number">0</span> || i&gt;n) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
         Node* q=i==n ? <span class="hljs-literal">nullptr</span> : <span class="hljs-built_in">at</span>(i);
@@ -292,6 +303,7 @@ FUNCTION dequeue()
         ++n;
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
+    <span class="hljs-comment">// Reconnect neighbours before removing the node.</span>
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">erase</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span> </span>{
         Node* q=<span class="hljs-built_in">at</span>(i);
         <span class="hljs-keyword">if</span>(!q) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
@@ -302,9 +314,11 @@ FUNCTION dequeue()
         --n;
         <span class="hljs-keyword">return</span> x;
     }
+    <span class="hljs-comment">// Use the head as the stack&#x27;s top.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ <span class="hljs-built_in">insert</span>(<span class="hljs-number">0</span>,x); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">pop</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">top</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>); }
+    <span class="hljs-comment">// Append at the tail and remove from the head.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">enqueue</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ <span class="hljs-built_in">insert</span>(n,x); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">dequeue</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">front</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>); }
@@ -425,7 +439,15 @@ FUNCTION dequeue()
 100
 101
 102
-103</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+103
+104
+105
+106
+107
+108
+109
+110</pre><pre><code><span class="hljs-comment"># Maintain references in both directions between adjacent nodes.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, prev=<span class="hljs-literal">None</span>, <span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span></span>):
         <span class="hljs-variable language_">self</span>.value, <span class="hljs-variable language_">self</span>.prev, <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">next</span> = value, prev, <span class="hljs-built_in">next</span>
 
@@ -434,6 +456,7 @@ FUNCTION dequeue()
         <span class="hljs-variable language_">self</span>.head = <span class="hljs-variable language_">self</span>.tail = <span class="hljs-literal">None</span>
         <span class="hljs-variable language_">self</span>.n = <span class="hljs-number">0</span>
 
+    <span class="hljs-comment"># Traverse from the closer end of the list.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">at</span>(<span class="hljs-params">self, i</span>):
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt;= i &lt; <span class="hljs-variable language_">self</span>.n:
             <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
@@ -451,6 +474,7 @@ FUNCTION dequeue()
         p = <span class="hljs-variable language_">self</span>.at(i)
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> p.value
 
+    <span class="hljs-comment"># Return the index of the first matching value.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">self, x</span>):
         p, i = <span class="hljs-variable language_">self</span>.head, <span class="hljs-number">0</span>
         <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
@@ -459,6 +483,7 @@ FUNCTION dequeue()
             p, i = p.<span class="hljs-built_in">next</span>, i+<span class="hljs-number">1</span>
         <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
 
+    <span class="hljs-comment"># Connect the new node to both neighbours.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, i, x</span>):
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-number">0</span> &lt;= i &lt;= <span class="hljs-variable language_">self</span>.n:
             <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
@@ -476,6 +501,7 @@ FUNCTION dequeue()
         <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
         <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
 
+    <span class="hljs-comment"># Reconnect neighbours before removing the node.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self, i</span>):
         q = <span class="hljs-variable language_">self</span>.at(i)
         <span class="hljs-keyword">if</span> q <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
@@ -491,6 +517,7 @@ FUNCTION dequeue()
         <span class="hljs-variable language_">self</span>.n -= <span class="hljs-number">1</span>
         <span class="hljs-keyword">return</span> q.value
 
+    <span class="hljs-comment"># Use the head as the stack&#x27;s top.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">push</span>(<span class="hljs-params">self, x</span>):
         <span class="hljs-variable language_">self</span>.insert(<span class="hljs-number">0</span>,x)
 
@@ -500,6 +527,7 @@ FUNCTION dequeue()
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">top</span>(<span class="hljs-params">self</span>):
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(<span class="hljs-number">0</span>)
 
+    <span class="hljs-comment"># Append at the tail and remove from the head.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">enqueue</span>(<span class="hljs-params">self, x</span>):
         <span class="hljs-variable language_">self</span>.insert(<span class="hljs-variable language_">self</span>.n,x)
 
@@ -582,7 +610,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 10
 11
 12
-13</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+13
+14</pre><pre><code><span class="hljs-comment">// Reverse each next link while preserving the unprocessed suffix.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">ListNode* <span class="hljs-title">reverseList</span><span class="hljs-params">(ListNode* head)</span> </span>{
         ListNode* prev=<span class="hljs-literal">nullptr</span>;
@@ -602,7 +632,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 5
 6
 7
-8</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+8
+9</pre><pre><code><span class="hljs-comment"># Reverse each next link while preserving the unprocessed suffix.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">reverseList</span>(<span class="hljs-params">self, head</span>):
         prev = <span class="hljs-literal">None</span>
         <span class="hljs-keyword">while</span> head <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
@@ -662,7 +694,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 16
 17
 18
-19</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+19
+20</pre><pre><code><span class="hljs-comment">// Merge sorted chains by repeatedly taking the smaller head.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">ListNode* <span class="hljs-title">mergeTwoLists</span><span class="hljs-params">(ListNode* a,ListNode* b)</span></span>{
         <span class="hljs-function">ListNode <span class="hljs-title">dummy</span><span class="hljs-params">(<span class="hljs-number">0</span>)</span></span>;
@@ -691,7 +725,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 8
 9
 10
-11</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+11
+12</pre><pre><code><span class="hljs-comment"># Merge sorted chains by repeatedly taking the smaller head.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">mergeTwoLists</span>(<span class="hljs-params">self, a, b</span>):
         dummy = tail = ListNode(<span class="hljs-number">0</span>)
         <span class="hljs-keyword">while</span> a <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> b <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
@@ -760,7 +796,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 9
 10
 11
-12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+12
+13</pre><pre><code><span class="hljs-comment">// Advance one pointer twice as fast to locate the middle.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">ListNode* <span class="hljs-title">middleNode</span><span class="hljs-params">(ListNode* head)</span></span>{
         ListNode* slow=head;
@@ -778,7 +816,9 @@ s.enqueue(<span class="hljs-number">6</span>)
 4
 5
 6
-7</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+7
+8</pre><pre><code><span class="hljs-comment"># Advance one pointer twice as fast to locate the middle.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">middleNode</span>(<span class="hljs-params">self, head</span>):
         slow = fast = head
         <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> fast.<span class="hljs-built_in">next</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:

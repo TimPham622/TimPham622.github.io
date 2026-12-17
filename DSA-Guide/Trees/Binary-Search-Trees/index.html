@@ -195,17 +195,25 @@ FUNCTION erase(p, x)
 62
 63
 64
-65</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+65
+66
+67
+68
+69
+70</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-comment">// Maintain smaller keys on the left and larger keys on the right.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">BST</span> {
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> key; Node* left=<span class="hljs-literal">nullptr</span>; Node* right=<span class="hljs-literal">nullptr</span>; };
     Node* root=<span class="hljs-literal">nullptr</span>;
+    <span class="hljs-comment">// Follow search order to find the insertion position.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">add</span><span class="hljs-params">(Node* p,<span class="hljs-type">int</span> x)</span> </span>{
         <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Node{x};
         <span class="hljs-keyword">if</span> (x&lt;p-&gt;key) p-&gt;left=<span class="hljs-built_in">add</span>(p-&gt;left,x);
         <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&gt;p-&gt;key) p-&gt;right=<span class="hljs-built_in">add</span>(p-&gt;right,x);
         <span class="hljs-keyword">return</span> p;
     }
+    <span class="hljs-comment">// Replace a two-child node with its inorder successor.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">remove</span><span class="hljs-params">(Node* p,<span class="hljs-type">int</span> x)</span> </span>{
         <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
         <span class="hljs-keyword">if</span> (x&lt;p-&gt;key) p-&gt;left=<span class="hljs-built_in">remove</span>(p-&gt;left,x);
@@ -223,6 +231,7 @@ FUNCTION erase(p, x)
         }
         <span class="hljs-keyword">return</span> p;
     }
+    <span class="hljs-comment">// Visit keys in sorted order using inorder traversal.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">collect</span><span class="hljs-params">(Node* p,std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span> </span>{
         <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span>;
         <span class="hljs-built_in">collect</span>(p-&gt;left,out); out.<span class="hljs-built_in">push_back</span>(p-&gt;key); <span class="hljs-built_in">collect</span>(p-&gt;right,out);
@@ -238,6 +247,7 @@ FUNCTION erase(p, x)
     ~<span class="hljs-built_in">BST</span>(){ <span class="hljs-built_in">clear</span>(root); }
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ root=<span class="hljs-built_in">add</span>(root,x); }
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">erase</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ root=<span class="hljs-built_in">remove</span>(root,x); }
+    <span class="hljs-comment">// Follow only the branch that can contain the key.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> <span class="hljs-type">const</span> </span>{
         Node* p=root;
         <span class="hljs-keyword">while</span>(p){
@@ -329,7 +339,13 @@ FUNCTION erase(p, x)
 68
 69
 70
-71</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+71
+72
+73
+74
+75
+76</pre><pre><code><span class="hljs-comment"># Maintain smaller keys on the left and larger keys on the right.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-variable language_">self</span>.key = key
         <span class="hljs-variable language_">self</span>.left = <span class="hljs-variable language_">self</span>.right = <span class="hljs-literal">None</span>
@@ -339,6 +355,7 @@ FUNCTION erase(p, x)
         <span class="hljs-variable language_">self</span>.root = <span class="hljs-literal">None</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-comment"># Follow search order to find the insertion position.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">p</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> Node(x)
@@ -350,6 +367,7 @@ FUNCTION erase(p, x)
         <span class="hljs-variable language_">self</span>.root = add(<span class="hljs-variable language_">self</span>.root)
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-comment"># Replace a two-child node with its inorder successor.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">p, key</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
@@ -370,6 +388,7 @@ FUNCTION erase(p, x)
             <span class="hljs-keyword">return</span> p
         <span class="hljs-variable language_">self</span>.root = remove(<span class="hljs-variable language_">self</span>.root, x)
 
+    <span class="hljs-comment"># Follow only the branch that can contain the key.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, x</span>):
         p = <span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
@@ -380,6 +399,7 @@ FUNCTION erase(p, x)
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">keys</span>(<span class="hljs-params">self</span>):
         out = []
+        <span class="hljs-comment"># Visit keys in sorted order using inorder traversal.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">p</span>):
             <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
                 walk(p.left)

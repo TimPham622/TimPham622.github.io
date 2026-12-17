@@ -105,15 +105,25 @@ FUNCTION follow(prefix)
 60
 61
 62
-63</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+63
+64
+65
+66
+67
+68
+69
+70
+71</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Share prefix paths while marking complete words separately.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>{
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{map&lt;<span class="hljs-type">char</span>,<span class="hljs-type">int</span>&gt; child;<span class="hljs-type">bool</span> terminal=<span class="hljs-literal">false</span>;};
     vector&lt;Node&gt; nodes{Node{}};
+    <span class="hljs-comment">// Follow characters without creating missing nodes.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">follow</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span><span class="hljs-type">const</span></span>{
         <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;
         <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){
@@ -123,11 +133,13 @@ FUNCTION follow(prefix)
         }
         <span class="hljs-keyword">return</span> p;
     }
+    <span class="hljs-comment">// Enumerate words below the current prefix.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">collect</span><span class="hljs-params">(<span class="hljs-type">int</span> p,string&amp; s,vector&lt;string&gt;&amp; out)</span><span class="hljs-type">const</span></span>{
         <span class="hljs-keyword">if</span>(nodes[p].terminal)out.<span class="hljs-built_in">push_back</span>(s);
         <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> [c,q]:nodes[p].child){s.<span class="hljs-built_in">push_back</span>(c);<span class="hljs-built_in">collect</span>(q,s,out);s.<span class="hljs-built_in">pop_back</span>();}
     }
 <span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// Create missing nodes and mark the final character.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
         <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;
         <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){
@@ -138,8 +150,11 @@ FUNCTION follow(prefix)
         }
         nodes[p].terminal=<span class="hljs-literal">true</span>;
     }
+    <span class="hljs-comment">// Require a terminal marker, not just an existing path.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span><span class="hljs-type">const</span></span>{<span class="hljs-type">int</span> p=<span class="hljs-built_in">follow</span>(s);<span class="hljs-keyword">return</span> p&gt;=<span class="hljs-number">0</span> &amp;&amp; nodes[p].terminal;}
+    <span class="hljs-comment">// Check whether the prefix path exists.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">starts_with</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span><span class="hljs-type">const</span></span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">follow</span>(s)&gt;=<span class="hljs-number">0</span>;}
+    <span class="hljs-comment">// Clear the terminal marker and remove unused branches.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">erase</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
         <span class="hljs-type">int</span> p=<span class="hljs-number">0</span>;vector&lt;<span class="hljs-type">int</span>&gt; path{<span class="hljs-number">0</span>};
         <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> c:s){
@@ -157,6 +172,7 @@ FUNCTION follow(prefix)
         }
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
+    <span class="hljs-comment">// Collect complete words below the requested prefix.</span>
     <span class="hljs-function">vector&lt;string&gt; <span class="hljs-title">suggest</span><span class="hljs-params">(string s)</span><span class="hljs-type">const</span></span>{
         vector&lt;string&gt; out;<span class="hljs-type">int</span> p=<span class="hljs-built_in">follow</span>(s);<span class="hljs-keyword">if</span>(p&gt;=<span class="hljs-number">0</span>)<span class="hljs-built_in">collect</span>(p,s,out);<span class="hljs-keyword">return</span> out;
     }
@@ -237,7 +253,16 @@ FUNCTION follow(prefix)
 68
 69
 70
-71</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+71
+72
+73
+74
+75
+76
+77
+78
+79</pre><pre><code><span class="hljs-comment"># Share prefix paths while marking complete words separately.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.child={}
         <span class="hljs-variable language_">self</span>.terminal=<span class="hljs-literal">False</span>
@@ -246,6 +271,7 @@ FUNCTION follow(prefix)
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.root=Node()
 
+    <span class="hljs-comment"># Create missing nodes and mark the final character.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
@@ -254,6 +280,7 @@ FUNCTION follow(prefix)
             p=p.child[c]
         p.terminal=<span class="hljs-literal">True</span>
 
+    <span class="hljs-comment"># Follow characters without creating missing nodes.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">follow</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
@@ -262,13 +289,16 @@ FUNCTION follow(prefix)
             p=p.child[c]
         <span class="hljs-keyword">return</span> p
 
+    <span class="hljs-comment"># Require a terminal marker, not just an existing path.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.follow(s)
         <span class="hljs-keyword">return</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> p.terminal
 
+    <span class="hljs-comment"># Check whether the prefix path exists.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">starts_with</span>(<span class="hljs-params">self,s</span>):
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.follow(s) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
 
+    <span class="hljs-comment"># Clear the terminal marker and remove unused branches.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.root
         path=[]
@@ -287,9 +317,11 @@ FUNCTION follow(prefix)
             p=parent
         <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
 
+    <span class="hljs-comment"># Collect complete words below the requested prefix.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">suggest</span>(<span class="hljs-params">self,s</span>):
         p=<span class="hljs-variable language_">self</span>.follow(s)
         out=[]
+        <span class="hljs-comment"># Enumerate words below the current prefix.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">p,prefix</span>):
             <span class="hljs-keyword">if</span> p.terminal:
                 out.append(prefix)

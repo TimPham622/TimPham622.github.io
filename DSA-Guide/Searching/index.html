@@ -245,16 +245,24 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
 62
 63
 64
-65</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+65
+66
+67
+68
+69
+70
+71</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;numeric&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 <span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-comment">// Return the first matching position.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">linear</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x)</span></span>{
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>());++i)<span class="hljs-keyword">if</span>(a[i]==x)<span class="hljs-keyword">return</span> i;
     <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
+<span class="hljs-comment">// Maintain the boundary between false and true predicates.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">boundary</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x,<span class="hljs-type">bool</span> upper=<span class="hljs-literal">false</span>)</span></span>{
     <span class="hljs-type">int</span> l=<span class="hljs-number">0</span>,r=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">while</span>(l&lt;r){
@@ -263,10 +271,12 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
     }
     <span class="hljs-keyword">return</span> l;
 }
+<span class="hljs-comment">// Check whether the lower-bound position matches.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">exact</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x)</span></span>{
     <span class="hljs-type">int</span> i=<span class="hljs-built_in">boundary</span>(a,x);
     <span class="hljs-keyword">return</span> i&lt;<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>()) &amp;&amp; a[i]==x?i:<span class="hljs-number">-1</span>;
 }
+<span class="hljs-comment">// Identify the sorted half before discarding a region.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rotated</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x)</span></span>{
     <span class="hljs-type">int</span> l=<span class="hljs-number">0</span>,r=<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>())<span class="hljs-number">-1</span>;
     <span class="hljs-keyword">while</span>(l&lt;=r){
@@ -280,6 +290,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
     }
     <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
+<span class="hljs-comment">// Find the smallest capacity that meets the deadline.</span>
 <span class="hljs-function">ll <span class="hljs-title">capacity</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> days)</span></span>{
     ll l=*<span class="hljs-built_in">max_element</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>()),r=<span class="hljs-built_in">accumulate</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0LL</span>);
     <span class="hljs-keyword">auto</span> feasible=[&amp;](ll cap){
@@ -290,6 +301,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
     <span class="hljs-keyword">while</span>(l&lt;r){ll m=l+(r-l)/<span class="hljs-number">2</span>;<span class="hljs-keyword">if</span>(<span class="hljs-built_in">feasible</span>(m))r=m;<span class="hljs-keyword">else</span> l=m<span class="hljs-number">+1</span>;}
     <span class="hljs-keyword">return</span> l;
 }
+<span class="hljs-comment">// Find the greatest feasible spacing.</span>
 <span class="hljs-function">ll <span class="hljs-title">max_distance</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt; a,<span class="hljs-type">int</span> balls)</span></span>{
     <span class="hljs-built_in">sort</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>());
     ll l=<span class="hljs-number">0</span>,r=<span class="hljs-built_in">ll</span>(a.<span class="hljs-built_in">back</span>())-a.<span class="hljs-built_in">front</span>();
@@ -380,11 +392,19 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
 69
 70
 71
-72</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">linear</span>(<span class="hljs-params">a,x</span>):
+72
+73
+74
+75
+76
+77
+78</pre><pre><code><span class="hljs-comment"># Return the first matching position.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">linear</span>(<span class="hljs-params">a,x</span>):
     <span class="hljs-keyword">for</span> i,v <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
         <span class="hljs-keyword">if</span> v==x:<span class="hljs-keyword">return</span> i
     <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
 
+<span class="hljs-comment"># Maintain the boundary between false and true predicates.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">boundary</span>(<span class="hljs-params">a,x,upper=<span class="hljs-literal">False</span></span>):
     l,r=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a)
     <span class="hljs-keyword">while</span> l&lt;r:
@@ -395,10 +415,12 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
             r=m
     <span class="hljs-keyword">return</span> l
 
+<span class="hljs-comment"># Check whether the lower-bound position matches.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">exact</span>(<span class="hljs-params">a,x</span>):
     i=boundary(a,x)
     <span class="hljs-keyword">return</span> i <span class="hljs-keyword">if</span> i&lt;<span class="hljs-built_in">len</span>(a) <span class="hljs-keyword">and</span> a[i]==x <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>
 
+<span class="hljs-comment"># Identify the sorted half before discarding a region.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">rotated</span>(<span class="hljs-params">a,x</span>):
     l,r=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>
     <span class="hljs-keyword">while</span> l&lt;=r:
@@ -412,6 +434,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
             <span class="hljs-keyword">else</span>:r=m-<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
 
+<span class="hljs-comment"># Find the smallest capacity that meets the deadline.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">capacity</span>(<span class="hljs-params">a,days</span>):
     l,r=<span class="hljs-built_in">max</span>(a),<span class="hljs-built_in">sum</span>(a)
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">feasible</span>(<span class="hljs-params">cap</span>):
@@ -429,6 +452,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
         <span class="hljs-keyword">else</span>:l=m+<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> l
 
+<span class="hljs-comment"># Find the greatest feasible spacing.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">max_distance</span>(<span class="hljs-params">a,balls</span>):
     a=<span class="hljs-built_in">sorted</span>(a)
     l,r=<span class="hljs-number">0</span>,a[-<span class="hljs-number">1</span>]-a[<span class="hljs-number">0</span>]

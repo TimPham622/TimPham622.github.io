@@ -150,20 +150,30 @@ RETURN answer</code></pre></div></details><p>For <code>[6,4,6]</code>, the two 6
 27
 28
 29
-30</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+30
+31
+32
+33
+34
+35</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdint&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 <span class="hljs-keyword">using</span> U=<span class="hljs-type">uint32_t</span>;
+<span class="hljs-comment">// Use bit masks to manipulate individual positions.</span>
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">test</span><span class="hljs-params">(U x,<span class="hljs-type">int</span> i)</span></span>{<span class="hljs-keyword">return</span> (x&amp;(<span class="hljs-built_in">U</span>(<span class="hljs-number">1</span>)&lt;&lt;i))!=<span class="hljs-number">0</span>;}
 <span class="hljs-function">U <span class="hljs-title">set_bit</span><span class="hljs-params">(U x,<span class="hljs-type">int</span> i)</span></span>{<span class="hljs-keyword">return</span> x|(<span class="hljs-built_in">U</span>(<span class="hljs-number">1</span>)&lt;&lt;i);}
 <span class="hljs-function">U <span class="hljs-title">clear_bit</span><span class="hljs-params">(U x,<span class="hljs-type">int</span> i)</span></span>{<span class="hljs-keyword">return</span> x&amp;~(<span class="hljs-built_in">U</span>(<span class="hljs-number">1</span>)&lt;&lt;i);}
 <span class="hljs-function">U <span class="hljs-title">toggle</span><span class="hljs-params">(U x,<span class="hljs-type">int</span> i)</span></span>{<span class="hljs-keyword">return</span> x^(<span class="hljs-built_in">U</span>(<span class="hljs-number">1</span>)&lt;&lt;i);}
+<span class="hljs-comment">// Clear the lowest set bit on each iteration.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">count_bits</span><span class="hljs-params">(U x)</span></span>{
     <span class="hljs-type">int</span> n=<span class="hljs-number">0</span>;<span class="hljs-keyword">while</span>(x){x&amp;=x<span class="hljs-number">-1</span>;++n;}<span class="hljs-keyword">return</span> n;
 }
+<span class="hljs-comment">// A power of two has exactly one set bit.</span>
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">power_two</span><span class="hljs-params">(U x)</span></span>{<span class="hljs-keyword">return</span> x!=<span class="hljs-number">0</span> &amp;&amp; (x&amp;(x<span class="hljs-number">-1</span>))==<span class="hljs-number">0</span>;}
+<span class="hljs-comment">// XOR cancels equal pairs.</span>
 <span class="hljs-function">U <span class="hljs-title">single</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;U&gt;&amp; a)</span></span>{U x=<span class="hljs-number">0</span>;<span class="hljs-keyword">for</span>(U v:a)x^=v;<span class="hljs-keyword">return</span> x;}
+<span class="hljs-comment">// Use each mask to encode a subset.</span>
 vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">subsets</span>(<span class="hljs-type">int</span> n){
     vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;out;
     <span class="hljs-keyword">for</span>(U m=<span class="hljs-number">0</span>;m&lt;(<span class="hljs-built_in">U</span>(<span class="hljs-number">1</span>)&lt;&lt;n);++m){
@@ -209,7 +219,13 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
 28
 29
 30
-31</pre><pre><code>MASK=(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">32</span>)-<span class="hljs-number">1</span>
+31
+32
+33
+34
+35
+36</pre><pre><code><span class="hljs-comment"># Use bit masks to manipulate individual positions.</span>
+MASK=(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">32</span>)-<span class="hljs-number">1</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">test</span>(<span class="hljs-params">x,i</span>):<span class="hljs-keyword">return</span> (x&amp;(<span class="hljs-number">1</span>&lt;&lt;i))!=<span class="hljs-number">0</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">set_bit</span>(<span class="hljs-params">x,i</span>):<span class="hljs-keyword">return</span> x|(<span class="hljs-number">1</span>&lt;&lt;i)
@@ -217,6 +233,7 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">toggle</span>(<span class="hljs-params">x,i</span>):<span class="hljs-keyword">return</span> x^(<span class="hljs-number">1</span>&lt;&lt;i)
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">complement</span>(<span class="hljs-params">x</span>):<span class="hljs-keyword">return</span> (~x)&amp;MASK
 
+<span class="hljs-comment"># Clear the lowest set bit on each iteration.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">count_bits</span>(<span class="hljs-params">x</span>):
     n=<span class="hljs-number">0</span>
     <span class="hljs-keyword">while</span> x:
@@ -224,13 +241,16 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
         n+=<span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> n
 
+<span class="hljs-comment"># A power of two has exactly one set bit.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">power_two</span>(<span class="hljs-params">x</span>):<span class="hljs-keyword">return</span> x&gt;<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> (x&amp;(x-<span class="hljs-number">1</span>))==<span class="hljs-number">0</span>
 
+<span class="hljs-comment"># XOR cancels equal pairs.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">single</span>(<span class="hljs-params">a</span>):
     x=<span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> a:x^=v
     <span class="hljs-keyword">return</span> x
 
+<span class="hljs-comment"># Use each mask to encode a subset.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">subsets</span>(<span class="hljs-params">n</span>):
     <span class="hljs-keyword">return</span> [[i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n) <span class="hljs-keyword">if</span> test(m,i)] <span class="hljs-keyword">for</span> m <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>&lt;&lt;n)]
 

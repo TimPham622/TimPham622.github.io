@@ -166,7 +166,10 @@ RETURN d</code></pre></div></details><p>A negative cycle is a directed cycle who
 45
 46
 47
-48</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+48
+49
+50
+51</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
@@ -174,9 +177,11 @@ RETURN d</code></pre></div></details><p>A negative cycle is a directed cycle who
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 <span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-comment">// Maintain the best known distance to each vertex.</span>
 <span class="hljs-type">const</span> ll INF=<span class="hljs-number">1LL</span>&lt;&lt;<span class="hljs-number">60</span>;
 <span class="hljs-keyword">using</span> Edge=tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,ll&gt;;
 <span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,ll&gt;&gt;&gt;;
+<span class="hljs-comment">// Expand the closest unsettled vertex first.</span>
 <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s,vector&lt;<span class="hljs-type">int</span>&gt;* parent=<span class="hljs-literal">nullptr</span>)</span></span>{
     vector&lt;ll&gt;<span class="hljs-built_in">d</span>(g.<span class="hljs-built_in">size</span>(),INF);
     <span class="hljs-keyword">if</span>(parent)parent-&gt;<span class="hljs-built_in">assign</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>);
@@ -191,6 +196,7 @@ RETURN d</code></pre></div></details><p>A negative cycle is a directed cycle who
     }
     <span class="hljs-keyword">return</span> d;
 }
+<span class="hljs-comment">// Relax every edge repeatedly and check for negative cycles.</span>
 optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; edges,<span class="hljs-type">int</span> s){
     vector&lt;ll&gt;<span class="hljs-built_in">d</span>(n,INF);d[s]=<span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;k&lt;n;++k){
@@ -264,8 +270,14 @@ optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<spa
 49
 50
 51
-52</pre><pre><code><span class="hljs-keyword">import</span> heapq
+52
+53
+54
+55
+56</pre><pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-comment"># Maintain the best known distance to each vertex.</span>
 INF=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+<span class="hljs-comment"># Expand the closest unsettled vertex first.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">dijkstra</span>(<span class="hljs-params">g,s,parent=<span class="hljs-literal">None</span></span>):
     d=[INF]*<span class="hljs-built_in">len</span>(g);d[s]=<span class="hljs-number">0</span>
     <span class="hljs-keyword">if</span> parent <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
@@ -283,6 +295,7 @@ INF=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf
                 heapq.heappush(q,(d[v],v))
     <span class="hljs-keyword">return</span> d
 
+<span class="hljs-comment"># Follow predecessors backwards to reconstruct the path.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">route</span>(<span class="hljs-params">parent,d,s,t</span>):
     <span class="hljs-keyword">if</span> d[t]==INF:
         <span class="hljs-keyword">return</span> []
@@ -291,6 +304,7 @@ INF=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf
         path.append(parent[path[-<span class="hljs-number">1</span>]])
     <span class="hljs-keyword">return</span> path[::-<span class="hljs-number">1</span>]
 
+<span class="hljs-comment"># Relax every edge repeatedly and check for negative cycles.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bellman</span>(<span class="hljs-params">n,edges,s</span>):
     d=[INF]*n;d[s]=<span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n-<span class="hljs-number">1</span>):

@@ -217,14 +217,20 @@
 57
 58
 59
-60</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+60
+61
+62
+63
+64</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-comment">// Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> value; Node* left=<span class="hljs-literal">nullptr</span>; Node* right=<span class="hljs-literal">nullptr</span>; };
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Order</span> { PRE, IN, POST };
 
+<span class="hljs-comment">// Place the node visit before, between or after child visits.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(Node* p, Order order, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span> </span>{
     <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span>;
     <span class="hljs-keyword">if</span> (order==PRE) out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
@@ -234,6 +240,7 @@
     <span class="hljs-keyword">if</span> (order==POST) out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
 }
 
+<span class="hljs-comment">// Use an explicit stack to track pending traversal work.</span>
 <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(Node* root, Order order)</span> </span>{
     std::vector&lt;<span class="hljs-type">int</span>&gt; out;
     std::stack&lt;std::pair&lt;Node*,<span class="hljs-type">bool</span>&gt;&gt; s;
@@ -253,6 +260,7 @@
     <span class="hljs-keyword">return</span> out;
 }
 
+<span class="hljs-comment">// Use a queue to visit one level at a time.</span>
 <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">bfs</span><span class="hljs-params">(Node* root)</span> </span>{
     std::vector&lt;<span class="hljs-type">int</span>&gt; out;
     std::queue&lt;Node*&gt; q;
@@ -333,11 +341,17 @@
 55
 56
 57
-58</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+58
+59
+60
+61
+62</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+<span class="hljs-comment"># Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, left=<span class="hljs-literal">None</span>, right=<span class="hljs-literal">None</span></span>):
         <span class="hljs-variable language_">self</span>.value, <span class="hljs-variable language_">self</span>.left, <span class="hljs-variable language_">self</span>.right = value, left, right
 
+<span class="hljs-comment"># Place the node visit before, between or after child visits.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">root, order</span>):
     out = []
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">p</span>):
@@ -354,6 +368,7 @@
     walk(root)
     <span class="hljs-keyword">return</span> out
 
+<span class="hljs-comment"># Use an explicit stack to track pending traversal work.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">root, order</span>):
     out, s = [], [(root, <span class="hljs-literal">False</span>)]
     <span class="hljs-keyword">while</span> s:
@@ -370,6 +385,7 @@
             s.extend([(p,<span class="hljs-literal">True</span>),(p.right,<span class="hljs-literal">False</span>),(p.left,<span class="hljs-literal">False</span>)])
     <span class="hljs-keyword">return</span> out
 
+<span class="hljs-comment"># Use a queue to visit one level at a time.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">root</span>):
     out, q = [], deque()
     <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:

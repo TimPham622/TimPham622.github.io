@@ -192,12 +192,18 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 61
 62
 63
-64</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+64
+65
+66
+67
+68
+69</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
+<span class="hljs-comment">// Store colliding keys together in buckets.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">ChainedMap</span> {
     <span class="hljs-keyword">using</span> Entry = std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
     std::vector&lt;std::vector&lt;Entry&gt;&gt; buckets =
@@ -211,6 +217,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(r &lt; <span class="hljs-number">0</span> ? r + <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;(m) : r);
     }
 
+    <span class="hljs-comment">// Rehash entries when the bucket count increases.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">grow</span><span class="hljs-params">()</span> </span>{
         std::vector&lt;std::vector&lt;Entry&gt;&gt; <span class="hljs-built_in">fresh</span>(buckets.<span class="hljs-built_in">size</span>() * <span class="hljs-number">2</span>);
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; bucket : buckets) {
@@ -223,6 +230,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">std::<span class="hljs-type">size_t</span> <span class="hljs-title">size</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> n; }
 
+    <span class="hljs-comment">// Search only the bucket or probe sequence for this key.</span>
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; e : buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())])
             <span class="hljs-keyword">if</span> (e.first == key) <span class="hljs-keyword">return</span> e.second;
@@ -231,6 +239,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(key).<span class="hljs-built_in">has_value</span>(); }
 
+    <span class="hljs-comment">// Replace an existing value without increasing size.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
         <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; e : buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())]) {
             <span class="hljs-keyword">if</span> (e.first == key) {
@@ -243,6 +252,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         ++n;
     }
 
+    <span class="hljs-comment">// Remove the matching key without breaking lookup.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">remove</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
         <span class="hljs-keyword">auto</span>&amp; b = buckets[<span class="hljs-built_in">home</span>(key, buckets.<span class="hljs-built_in">size</span>())];
         <span class="hljs-keyword">for</span> (std::<span class="hljs-type">size_t</span> j = <span class="hljs-number">0</span>; j &lt; b.<span class="hljs-built_in">size</span>(); ++j) {
@@ -349,12 +359,19 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 90
 91
 92
-93</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+93
+94
+95
+96
+97
+98
+99</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstddef&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;optional&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
+<span class="hljs-comment">// Probe consecutive slots until finding a key or empty slot.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">ProbingMap</span> {
     <span class="hljs-keyword">enum</span> <span class="hljs-title class_">State</span> { EMPTY, LIVE, DELETED };
     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Slot</span> {
@@ -392,12 +409,14 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         <span class="hljs-keyword">return</span> {<span class="hljs-literal">false</span>, first_deleted};
     }
 
+    <span class="hljs-comment">// Distinguish live entries from previously used slots.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert_at</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> i, <span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
         <span class="hljs-keyword">if</span> (slots[i].state == EMPTY) ++used;
         slots[i] = {LIVE, key, value};
         ++n;
     }
 
+    <span class="hljs-comment">// Reinsert live entries and discard tombstones.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">rebuild</span><span class="hljs-params">(std::<span class="hljs-type">size_t</span> capacity)</span> </span>{
         <span class="hljs-keyword">auto</span> old = std::<span class="hljs-built_in">move</span>(slots);
         slots = std::<span class="hljs-built_in">vector</span>&lt;Slot&gt;(capacity);
@@ -411,6 +430,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function">std::<span class="hljs-type">size_t</span> <span class="hljs-title">size</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> n; }
 
+    <span class="hljs-comment">// Search only the bucket or probe sequence for this key.</span>
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{
         <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
         <span class="hljs-keyword">if</span> (found) <span class="hljs-keyword">return</span> slots[i].value;
@@ -419,6 +439,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(key).<span class="hljs-built_in">has_value</span>(); }
 
+    <span class="hljs-comment">// Replace an existing value without increasing size.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
         <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
         <span class="hljs-keyword">if</span> (found) {
@@ -434,6 +455,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         <span class="hljs-built_in">insert_at</span>(i, key, value);
     }
 
+    <span class="hljs-comment">// Remove the matching key without breaking lookup.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">remove</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
         <span class="hljs-keyword">auto</span> [found, i] = <span class="hljs-built_in">locate</span>(key);
         <span class="hljs-keyword">if</span> (!found) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
@@ -468,11 +490,13 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 24
 25
 26
-27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+27
+28</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_map&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_set&gt;</span></span>
 
+<span class="hljs-comment">// Compare map and set operations using standard containers.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
     std::unordered_map&lt;<span class="hljs-type">int</span>, std::string&gt; lockers;
     lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>;
@@ -542,7 +566,13 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 44
 45
 46
-47</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">ChainedMap</span>:
+47
+48
+49
+50
+51
+52</pre><pre><code><span class="hljs-comment"># Store colliding keys together in buckets.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ChainedMap</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.buckets = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)]
         <span class="hljs-variable language_">self</span>.n = <span class="hljs-number">0</span>
@@ -553,6 +583,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_home</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-keyword">return</span> key % <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.buckets)
 
+    <span class="hljs-comment"># Rehash entries when the bucket count increases.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_grow</span>(<span class="hljs-params">self</span>):
         old = <span class="hljs-variable language_">self</span>.buckets
         <span class="hljs-variable language_">self</span>.buckets = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span> * <span class="hljs-built_in">len</span>(old))]
@@ -560,6 +591,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
             <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> bucket:
                 <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)].append((key, value))
 
+    <span class="hljs-comment"># Search only the bucket or probe sequence for this key.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-keyword">for</span> k, value <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]:
             <span class="hljs-keyword">if</span> k == key:
@@ -569,6 +601,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(key) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
 
+    <span class="hljs-comment"># Replace an existing value without increasing size.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
         b = <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]
         <span class="hljs-keyword">for</span> j, (k, _) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(b):
@@ -580,6 +613,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
         <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)].append((key, value))
         <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
 
+    <span class="hljs-comment"># Remove the matching key without breaking lookup.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, key</span>):
         b = <span class="hljs-variable language_">self</span>.buckets[<span class="hljs-variable language_">self</span>._home(key)]
         <span class="hljs-keyword">for</span> j, (k, _) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(b):
@@ -655,7 +689,15 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 64
 65
 66
-67</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">ProbingMap</span>:
+67
+68
+69
+70
+71
+72
+73
+74</pre><pre><code><span class="hljs-comment"># Probe consecutive slots until finding a key or empty slot.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ProbingMap</span>:
     EMPTY = <span class="hljs-built_in">object</span>()
     DELETED = <span class="hljs-built_in">object</span>()
 
@@ -667,6 +709,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">size</span>(<span class="hljs-params">self</span>):
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.n
 
+    <span class="hljs-comment"># Remember the first reusable tombstone while probing.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_locate</span>(<span class="hljs-params">self, key</span>):
         m = <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.slots)
         first_deleted = <span class="hljs-literal">None</span>
@@ -682,12 +725,14 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>, i
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>, first_deleted
 
+    <span class="hljs-comment"># Distinguish live entries from previously used slots.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_insert_at</span>(<span class="hljs-params">self, i, key, value</span>):
         <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.slots[i] <span class="hljs-keyword">is</span> <span class="hljs-variable language_">self</span>.EMPTY:
             <span class="hljs-variable language_">self</span>.used += <span class="hljs-number">1</span>
         <span class="hljs-variable language_">self</span>.slots[i] = (key, value)
         <span class="hljs-variable language_">self</span>.n += <span class="hljs-number">1</span>
 
+    <span class="hljs-comment"># Reinsert live entries and discard tombstones.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">_rebuild</span>(<span class="hljs-params">self, capacity</span>):
         old = <span class="hljs-variable language_">self</span>.slots
         <span class="hljs-variable language_">self</span>.slots = [<span class="hljs-variable language_">self</span>.EMPTY] * capacity
@@ -697,6 +742,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
                 _, i = <span class="hljs-variable language_">self</span>._locate(s[<span class="hljs-number">0</span>])
                 <span class="hljs-variable language_">self</span>._insert_at(i, s[<span class="hljs-number">0</span>], s[<span class="hljs-number">1</span>])
 
+    <span class="hljs-comment"># Search only the bucket or probe sequence for this key.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">self, key</span>):
         found, i = <span class="hljs-variable language_">self</span>._locate(key)
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.slots[i][<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> found <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
@@ -704,6 +750,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(key) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
 
+    <span class="hljs-comment"># Replace an existing value without increasing size.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">put</span>(<span class="hljs-params">self, key, value</span>):
         found, i = <span class="hljs-variable language_">self</span>._locate(key)
         <span class="hljs-keyword">if</span> found:
@@ -715,6 +762,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
             _, i = <span class="hljs-variable language_">self</span>._locate(key)
         <span class="hljs-variable language_">self</span>._insert_at(i, key, value)
 
+    <span class="hljs-comment"># Remove the matching key without breaking lookup.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, key</span>):
         found, i = <span class="hljs-variable language_">self</span>._locate(key)
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> found:
@@ -738,7 +786,9 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>With the initial
 15
 16
 17
-18</pre><pre><code>lockers = {}
+18
+19</pre><pre><code><span class="hljs-comment"># Compare dictionary and set operations.</span>
+lockers = {}
 lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A31&quot;</span>
 lockers[<span class="hljs-number">12</span>] = <span class="hljs-string">&quot;A50&quot;</span>
 <span class="hljs-keyword">assert</span> lockers.get(<span class="hljs-number">12</span>) == <span class="hljs-string">&quot;A50&quot;</span>

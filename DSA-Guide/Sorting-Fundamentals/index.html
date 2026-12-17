@@ -169,10 +169,15 @@
 37
 38
 39
-40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+40
+41
+42
+43
+44</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">// Choose the smallest remaining value for the next position.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">selection</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
     <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i<span class="hljs-number">+1</span>&lt;n;++i){
@@ -181,6 +186,7 @@
         <span class="hljs-built_in">swap</span>(a[i],a[best]);
     }
 }
+<span class="hljs-comment">// Move larger adjacent values towards the end.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bubble</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> end=<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>())<span class="hljs-number">-1</span>;end&gt;<span class="hljs-number">0</span>;--end){
         <span class="hljs-type">bool</span> changed=<span class="hljs-literal">false</span>;
@@ -190,6 +196,7 @@
         <span class="hljs-keyword">if</span>(!changed)<span class="hljs-keyword">break</span>;
     }
 }
+<span class="hljs-comment">// Shift larger entries to insert into the sorted prefix.</span>
 <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insertion</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>());++i){
         <span class="hljs-type">int</span> x=a[i],j=i;
@@ -197,6 +204,7 @@
         a[j]=x;
     }
 }
+<span class="hljs-comment">// Find the first position whose value is not smaller.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lower</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x)</span></span>{
     <span class="hljs-type">int</span> lo=<span class="hljs-number">0</span>,hi=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">while</span>(lo&lt;hi){<span class="hljs-type">int</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;<span class="hljs-keyword">if</span>(a[mid]&lt;x)lo=mid<span class="hljs-number">+1</span>;<span class="hljs-keyword">else</span> hi=mid;}
@@ -247,7 +255,12 @@
 37
 38
 39
-40</pre><pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">selection</span>(<span class="hljs-params">a</span>):
+40
+41
+42
+43
+44</pre><pre><code><span class="hljs-comment"># Choose the smallest remaining value for the next position.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">selection</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>):
         best=i
         <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i+<span class="hljs-number">1</span>,<span class="hljs-built_in">len</span>(a)):
@@ -255,6 +268,7 @@
                 best=j
         a[i],a[best]=a[best],a[i]
 
+<span class="hljs-comment"># Move larger adjacent values towards the end.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bubble</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> end <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,-<span class="hljs-number">1</span>):
         changed=<span class="hljs-literal">False</span>
@@ -265,6 +279,7 @@
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> changed:
             <span class="hljs-keyword">break</span>
 
+<span class="hljs-comment"># Shift larger entries to insert into the sorted prefix.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">insertion</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,<span class="hljs-built_in">len</span>(a)):
         x,j=a[i],i
@@ -273,6 +288,7 @@
             j-=<span class="hljs-number">1</span>
         a[j]=x
 
+<span class="hljs-comment"># Find the first position whose value is not smaller.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">lower</span>(<span class="hljs-params">a,x</span>):
     lo,hi=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a)
     <span class="hljs-keyword">while</span> lo&lt;hi:
