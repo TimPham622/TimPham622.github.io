@@ -276,7 +276,7 @@ figure {
 }
 figure.tikz-figure img {
   display: block;
-  /* The generated width is twice the intrinsic SVG width, capped at 690px. */
+  width: auto;
   max-width: min(100%, 690px);
   height: auto;
   margin: auto;
