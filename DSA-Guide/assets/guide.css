@@ -276,7 +276,7 @@ figure {
 }
 figure.tikz-figure img {
   display: block;
-  width: auto;
+  /* The generated width is twice the intrinsic SVG width, capped at 690px. */
   max-width: min(100%, 690px);
   height: auto;
   margin: auto;
@@ -1066,4 +1066,31 @@ figure.tikz-figure {
 }
 [data-viz-index] {
   width: 5em !important;
+}
+
+/* Dynamic array: spare model slots and the public API equivalents. */
+.viz-dynamic-array .viz-spare .viz-number {
+  background: #fff;
+  border-style: dashed;
+  color: #666;
+}
+.viz-array-api {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.viz-array-api > div {
+  min-width: 0;
+  background: white;
+  border: 1px solid #c5c8cc;
+  padding: 6px 8px;
+}
+.viz-array-api strong,
+.viz-array-api code {
+  display: block;
+}
+.viz-array-api code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
