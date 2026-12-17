@@ -6,6 +6,7 @@ import { Marked } from 'marked';
 import katex from 'katex';
 import { contextMarkup, publishPhotos } from './dsa/context.mjs';
 import { heapTikz, rawTikz, diagramId } from './dsa/tikz.mjs';
+import { diagramDisplayWidth, sizeDiagramImages } from './dsa/diagram-sizing.mjs';
 import {
   compileCachedDiagram,
   configuredDiagramCache,
@@ -670,15 +671,18 @@ export async function buildGuide({
   await publishPhotos(photos, path.join(assets, 'photos'));
   const diagrams = diagramsFor(pages);
   let hits = 0;
-  for (const diagram of diagrams.values()) {
-    if (await compileCachedDiagram(diagram, path.join(assets, 'diagrams'), cache, { cacheOnly }))
-      hits++;
+  const widths = new Map();
+  const diagramDirectory = path.join(assets, 'diagrams');
+  for (const [id, diagram] of diagrams) {
+    if (await compileCachedDiagram(diagram, diagramDirectory, cache, { cacheOnly })) hits++;
+    const svg = await readFile(path.join(diagramDirectory, id + '.svg'), 'utf8');
+    widths.set(id, diagramDisplayWidth(svg));
   }
   console.log('TikZ diagrams: ' + hits + ' cached, ' + (diagrams.size - hits) + ' compiled');
   for (const page of pages) {
     const directory = path.join(output, page.key);
     await mkdir(directory, { recursive: true });
-    const html = htmlPage(page, pages);
+    const html = sizeDiagramImages(htmlPage(page, pages), widths);
     assertSharedHeader(html, urlFor(page.key));
     await writeFile(path.join(directory, 'index.html'), html);
   }
