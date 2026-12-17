@@ -126,13 +126,51 @@ With random bits, the probability of $r$ leading zeros is $2^{-r}$. A maximum of
 \end{tikzpicture}
 ~~~
 
-The standard raw estimate combines all registers using a harmonic-style average, which reduces the influence of unusually large maxima:
+### From one register to several
+
+Start with just one register. If the longest run of leading zeros is three, a rough scale for the number of distinct hashes is $2^3=8$. But even a small set could contain a lucky hash with three zeros, and a larger set could contain none. A single extreme observation is unreliable. Keeping registers for separate groups of hashes gives us more observations to combine.
+
+For a small trace, use six-bit hashes and four registers ($m=4$, $p=2$). The two rightmost bits select the register. The four remaining bits determine the rank: count leading zeros, then add one. Each register starts at zero.
+
+| Hash (remaining bits / group bits) | Group | Rank | Registers after update |
+| --- | ---: | ---: | --- |
+| 0100 / 00 | 0 | 2 | [2, 0, 0, 0] |
+| 1010 / 01 | 1 | 1 | [2, 1, 0, 0] |
+| 0010 / 11 | 3 | 3 | [2, 1, 0, 3] |
+| 1100 / 00 | 0 | 1 | [2, 1, 0, 3] |
+| 0110 / 11 | 3 | 2 | [2, 1, 0, 3] |
+| 0100 / 00 (repeat) | 0 | 2 | [2, 1, 0, 3] |
+
+There are five distinct hashes in this trace. The register array cannot recover that exact count: lower ranks do not replace larger ones, and repeated hashes leave it unchanged.
+
+### Mathematical details (optional)
+
+The standard raw estimate combines the registers using a harmonic-style average. A large rank implies a large possible cardinality, but its contribution to the denominator is small. This prevents one unusually long run from dominating the estimate.
 
 $$
 \widehat N=\alpha_m\frac{m^2}{\sum_{j=0}^{m-1}2^{-R_j}}.
 $$
 
 $R_j$ is register $j$ and $\alpha_m$ is a correction constant. For small counts many registers are still zero; if $z$ are zero, use the small-range estimate $m\ln(m/z)$ when the raw estimate is small enough. This estimates how many independent choices were needed to fill the observed fraction of buckets.
+
+::: example Calculate the estimate
+Use the four registers above. For this illustration use the same approximation for $\alpha_m$ as the teaching implementation, $\alpha_m=0.7213/(1+1.079/m)$. With $m=4$, it is approximately 0.5681 (this small register count is for illustration, not practical estimation).
+
+| Register $R_j$ | Contribution $2^{-R_j}$ |
+| ---: | ---: |
+| 2 | 0.25 |
+| 1 | 0.5 |
+| 0 | 1 |
+| 3 | 0.125 |
+
+The denominator is $0.25+0.5+1+0.125=1.875$. The raw estimate is
+
+$$
+\widehat N\approx\frac{0.5681\times16}{1.875}\approx4.85.
+$$
+
+There is one empty register ($z=1$), and the raw estimate is less than $2.5m=10$. Applying the small-range correction gives $4\ln(4/1)\approx5.55$. Here $\ln$ is the natural logarithm. The true count of distinct hashes is 5. The difference is expected: the register array stores evidence about the count rather than the identifiers themselves.
+:::
 
 Typical relative standard error is about $1.04/\sqrt{m}$ under uniform hashing. It is a standard deviation, not a maximum guaranteed error. Larger register arrays reduce the typical error. Updating a register needs constant work for fixed-width hashes; estimating reads all $m$ registers. To combine two HLL summaries with the same hash and precision, take the maximum of each corresponding register. The summary cannot list the actual keys.
 

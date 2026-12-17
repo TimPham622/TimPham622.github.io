@@ -61,7 +61,7 @@ $$
 T(n)=3n+2
 $$
 
-There will be three units of work for each mark and two units to set up and finish the loop. When the input increases by one mark, the count increases by three. What we have learned in calculus is that the work grows in direct proportion to the number of marks. 
+There will be three units of work for each mark and two units to set up and finish the loop. When the input increases by one mark, the count increases by three. The work grows linearly with the number of marks, with two fixed units of overhead. 
 
 ::: definition Input size
 The input size is a quantity that measures the amount of input. Here $n$ is the number of marks. In another problem it might count characters, rows, or some other clearly specified quantity.
@@ -86,66 +86,49 @@ This will be important especially when we compare different algorithms even if t
 
 ## B. Growth rates
 
-Growth rates describe how operation counts change as inputs grow.
+Growth rates describe how the number of operations changes with input size.
 
-Suppose two implementations have operation counts $3n+5$ and $20n+100$. One performs more work in this model, but both grow proportionally to $n$ as the input becomes large.
+Return to the array of $n$ marks. Suppose we want to read the first mark, add every mark, or compare every mark with every mark (including itself). Count the reads, additions or comparisons respectively. Assume $n\geq1$.
 
-Now consider a program whose work is $n^2+3n+5$. Dividing by $n^2$ gives
+~~~pseudocode
+first ← marks[0]
 
-$$
-\frac{n^2+3n+5}{n^2}=1+\frac{3}{n}+\frac{5}{n^2}.
-$$
+total ← 0
+FOR EACH mark IN marks
+    total ← total + mark
+END FOR
 
-As $n$ increases, the two fractions approach zero. The $n^2$ term determines the eventual growth. The same reasoning shows why constant multipliers do not change a growth class. Remember when doing calculus, the constant fizzles out. Same goes for here, because remember, calculus studies rate of change. 
+FOR EACH x IN marks
+    FOR EACH y IN marks
+        COMPARE x AND y
+    END FOR
+END FOR
+~~~
 
-The next three symbols give us precise ways to describe that growth. Think of a graph where the horizontal axis is input size and the vertical axis is work. We want to compare the shape of the work curve with a simpler function, such as $n$ or $n^2$. We are allowed to multiply the simpler function by a constant and ignore a finite number of small inputs.
+The first task performs one read, the second performs $n$ additions and the third performs $n^2$ comparisons. These counts measure different tasks; they illustrate growth, rather than comparing algorithms for the same problem.
 
-The word asymptotic means that we are interested in how functions behave as the input becomes large. It does not mean that small inputs do not matter in practice.
+| Number of marks $n$ | One read | Add all marks | Compare all ordered pairs |
+| ---: | ---: | ---: | ---: |
+| 4 | 1 | 4 | 16 |
+| 8 | 1 | 8 | 64 |
+| 16 | 1 | 16 | 256 |
+| 32 | 1 | 32 | 1024 |
+
+Doubling $n$ leaves the first count unchanged, doubles the second and quadruples the third. We call these constant, linear and quadratic growth.
+
+Real loops have other operations too. Suppose the total work is $T(n)=2n+3$: two units per mark and three fixed setup operations. Doubling the input does not exactly double this count, but it remains proportional to $n$ for sufficiently large inputs. We want a way to describe that growth without recording every small operation.
 
 ### Big O: an eventual upper bound
 
-::: definition Big O
-For nonnegative functions $T(n)$ and $g(n)$, we write $T(n)=O(g(n))$ if there exist constants $c>0$ and $n_0$ such that
-
-$$
-0\leq T(n)\leq c\,g(n)\qquad\text{for all integers }n\geq n_0.
-$$
-
-In words, a fixed multiple of $g(n)$ eventually bounds the work from above.
-:::
-
-The multiple $c$ and threshold $n_0$ are fixed; neither is allowed to grow with $n$. The notation does not mean that the two functions are equal.
-
-For example, let $T(n)=3n+5$. Choose $c=4$ and $n_0=5$. For every $n\geq5$, the extra 5 is no larger than $n$, so $3n+5\leq4n$. This proves $T(n)=O(n)$. We did not have to find the smallest possible constant; any fixed constant that works is enough.
-
-Choosing $c=n$ would not prove a linear upper bound, because the multiplier would then change whenever the input size changed.
+Big O describes an upper bound on growth, not a time limit in seconds. For $T(n)=2n+3$, four units per mark are enough to cover the total work whenever $n\geq2$. Thus $T(n)=O(n)$.
 
 ### Big Omega: an eventual lower bound
 
-::: definition Big Omega
-We write $T(n)=\Omega(g(n))$ if there exist constants $c>0$ and $n_0$ such that
-
-$$
-0\leq c\,g(n)\leq T(n)\qquad\text{for all integers }n\geq n_0.
-$$
-
-A fixed positive multiple of $g(n)$ eventually bounds the work from below.
-:::
-
-For the same $T(n)=3n+5$, we have $T(n)\geq 3n$ for every positive $n$. Therefore $T(n)=\Omega(n)$. A lower bound says the work cannot grow more slowly than this comparison function, apart from constant factors.
+Big Omega describes a lower bound on growth. The same loop performs at least one unit of work per mark, so $T(n)\geq n$ for $n\geq1$. Thus $T(n)=\Omega(n)$.
 
 ### Big Theta: a tight growth bound
 
-::: definition Big Theta
-We write $T(n)=\Theta(g(n))$ if there exist constants $c_1,c_2>0$ and $n_0$ such that
-
-$$
-0\leq c_1g(n)\leq T(n)\leq c_2g(n)
-\qquad(n\geq n_0).
-$$
-
-This means that $T(n)$ has the same asymptotic order of growth as $g(n)$.
-:::
+Big Theta means that both bounds use the same growth function. For $n\geq2$, our work lies between $n$ and $4n$.
 
 ~~~tikz The function T(n)=2n+3 lies between n and 4n for every integer n at least 2.
 \begin{tikzpicture}[x=0.85cm,y=0.23cm]
@@ -162,41 +145,65 @@ This means that $T(n)$ has the same asymptotic order of growth as $g(n)$.
 \end{tikzpicture}
 ~~~
 
-::: example Tight bounds
-Show that $T(n)=2n+3$ is $\Theta(n)$.
+The horizontal axis counts marks and the vertical axis counts operations. The blue lines are lower and upper bounds; the amber line is the actual count. All three grow linearly, so $T(n)=\Theta(n)$.
 
-Solution
+| Notation | Meaning |
+| --- | --- |
+| $O(g(n))$ | At most a constant multiple of $g(n)$ for sufficiently large $n$. |
+| $\Omega(g(n))$ | At least a positive constant multiple of $g(n)$ for sufficiently large $n$. |
+| $\Theta(g(n))$ | Between two positive constant multiples of $g(n)$ for sufficiently large $n$. |
 
-For $n\geq 2$, we have $3\leq 2n$. Therefore
+Here $g(n)$ is a simpler comparison function, such as $1$, $n$ or $n^2$. A linear function is also $O(n^2)$, but that bound is less informative than $\Theta(n)$.
+
+### Mathematical details (optional)
+
+For nonnegative functions $T(n)$ and $g(n)$, the formal definitions use constants that do not depend on $n$.
+
+::: definition Big O
+$T(n)=O(g(n))$ if there are constants $c>0$ and $n_0$ such that
 
 $$
-n\leq 2n+3\leq 4n.
+0\leq T(n)\leq c\,g(n)\qquad\text{for all integers }n\geq n_0.
 $$
-
-We can choose $c_1=1$, $c_2=4$ and $n_0=2$. This establishes both an upper and a lower bound of order $n$, so $T(n)=\Theta(n)$.
 :::
 
-The same function is also $O(n^2)$, since a quadratic eventually bounds a linear function. That upper bound is valid but less informative. Programmers often say "Big O of $n$" when they mean a tight upper bound. In this guide we use $\Theta$ when we have established matching upper and lower bounds.
+::: definition Big Omega
+$T(n)=\Omega(g(n))$ if there are constants $c>0$ and $n_0$ such that
 
-Here is how to read the three conclusions for $T(n)=2n+3$:
+$$
+0\leq c\,g(n)\leq T(n)\qquad\text{for all integers }n\geq n_0.
+$$
+:::
 
-| Statement | What it says |
-| --- | --- |
-| $O(n)$ | Grows no faster than $n$. |
-| $\Omega(n)$ | Grows no slower than $n$. |
-| $\Theta(n)$ | Grows at the same rate as $n$. |
+::: definition Big Theta
+$T(n)=\Theta(g(n))$ if there are constants $c_1,c_2>0$ and $n_0$ such that
 
-Going back to the marking total analogy, where there are $n$ marks, $O(n)$ would be that each calculation will take at most 2 minutes to finish. $\Omega(n)$ is that it takes at least 1 minute to finish, and $\Theta(n)$ is that the marking will take between 1 and 2 minutes to finish. 
+$$
+0\leq c_1g(n)\leq T(n)\leq c_2g(n)\qquad(n\geq n_0).
+$$
+:::
+
+::: example Tight bounds
+For $T(n)=2n+3$, choose $c_1=1$, $c_2=4$ and $n_0=2$. Since $3\leq 2n$ whenever $n\geq2$,
+
+$$
+n\leq2n+3\leq4n.
+$$
+
+Both bounds hold for every integer $n\geq2$, proving $T(n)=\Theta(n)$.
+:::
+
+No calculus is needed. For example, when $n\geq1$, both $n$ and $1$ are at most $n^2$. Therefore
+
+$$
+n^2\leq n^2+3n+5\leq9n^2.
+$$
+
+This gives $\Theta(n^2)$ directly. A fixed multiplier or a lower-order term does not change this growth class.
 
 ::: note Bounds vs cases
-Big O is not a synonym for worst case. Big Omega is not a synonym for best case. Each is a type of mathematical bound. We can describe the growth of a best-case, worst-case or average-case function using any of these notations.
+Big O is not a synonym for worst case, and Big Omega is not a synonym for best case. We can describe any best-case, worst-case or average-case operation count using any of these bounds. Section I develops that distinction.
 :::
-
-You often hear Big O more than Omega and Theta, and the answer is simple. We care more about how bad an algorithm's performance can get than how good it can get. 
-
-If I was that teacher's boss, I would play devil's advocate and blame their inefficiency on her worst performance and not their best. For a better analogy, you can describe it as periods of their rate of working, and not necessarily if they just had a hard time thinking about one time they took a while. Perhaps the calculator app was down for like 4 seconds. 
-
-We will now explain the types of time complexity there will be. 
 
 ## C. Constant and linear time
 
@@ -218,21 +225,13 @@ What if we need two passes, one to compute the total and another to count the ma
 Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall growth.
 :::
 
-Think of limits going to infinity in calculus. If you don't know limits, they can start quite intuitive, so I will assume you already know it. When evaluating a polynomial as $n \rightarrow \infty$, the highest degree term eventually dominates everything else. 
-
-Suppose 3 consectuive operations have a combined cost of:
+For example, three consecutive operations may have total cost $T(n)=n^2+5n+10$. When $n\geq1$, we know $n\leq n^2$ and $1\leq n^2$, so
 
 $$
-T(n) = n^2 + 5n+10
+n^2\leq T(n)\leq16n^2.
 $$
 
-Dividing by the fastest growing term:
-
-$$
-\lim_{n\to\infty}{\frac{n^2+5n+10}{n^2}} = \lim_{n\to\infty}{(1 + \frac{5}{n} + \frac{10}{n^2})} = 1
-$$
-
-So as $n$ increases, the contribution of $5n$ and 10 becomes negligible relative to $n^2$ as we do asymptomatic analysis (hence the $\infty$ in the limit).
+The total is $\Theta(n^2)$. The two smaller terms still contribute work, but they do not change the growth class.
 
 ::: example Two input sizes
 A program reads every item in an array of length $n$, then every item in a second array of length $m$. It performs one operation per item. Find the time complexity.

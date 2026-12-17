@@ -49,33 +49,36 @@ The returned length tells us how much of the array is meaningful; the remaining 
 
 A variable-size window expands or shrinks to satisfy a condition.
 
-Suppose you are comparing stretches of a time series, but the length is not fixed. You want the longest run of observations meeting a condition. If adding a new observation breaks the rule, and removing observations from the beginning can restore it, the earlier window already contains most of the information needed for the next candidate. The important question is whether shrinking a window can actually repair the condition. Unlike a fixed moving average, a variable window chooses its own length.
+Find the longest substring without repeated characters. Start with lowercase English letters, so an array of 26 counters can record how many times each letter occurs. Counter zero belongs to a, counter one to b, and so on. No hash table is needed.
 
-With a fixed window, we've decided on its length before the scan starts. For a longest consecutive range satisfying a rule, we can instead use the right index to extend the window, then remove entries at the left until the rule holds again.
+A straightforward method starts at each character, then extends to the right until a character repeats. There can be up to $n$ extensions for each of $n$ starting positions, giving $O(n^2)$ time if the alphabet is allowed to grow with the input. Much of the work is repeated between neighbouring starting positions.
 
-Suppose we want the longest consecutive sequence of characters with no repeated character. For "abca", start with an empty window. Add `a`, `b` and `c`. The fourth character repeats `a`. Remove characters from the left until that `a` is gone, leaving "bca". We can record counts of characters to know when the window contains a repeat.
+Instead, keep the current valid window. For "abca", add a, b and c. Adding the last a gives two occurrences of a, so remove characters from the left until the duplicate is gone. The window "bca" is now the longest valid window ending at that position.
 
-| Added character | Window before repair | Window after repair |
-| --- | --- | --- |
-| `a` | `a` | `a` |
-| `b` | `ab` | `ab` |
-| `c` | `abc` | `abc` |
-| `a` | `abca` | `bca` |
+| Right index | Added | Counts of a, b, c before repair | Removed | Window after repair | Best length |
+| ---: | --- | --- | --- | --- | ---: |
+| 0 | a | 1, 0, 0 | None | a | 1 |
+| 1 | b | 1, 1, 0 | None | ab | 2 |
+| 2 | c | 1, 1, 1 | None | abc | 3 |
+| 3 | a | 2, 1, 1 | a | bca | 3 |
 
 ~~~pseudocode
 FUNCTION longest_unique(s)
-    left ← 0; best ← 0
-    counts ← empty map with default zero
+    left ← 0
+    best ← 0
+    counts ← array of 26 zeros
     FOR right FROM 0 TO LENGTH(s)-1
-        counts[s[right]] ← counts[s[right]]+1
-        WHILE counts[s[right]] > 1
-            counts[s[left]] ← counts[s[left]]-1
+        i ← alphabet index of s[right]
+        counts[i] ← counts[i]+1
+        WHILE counts[i] > 1
+            j ← alphabet index of s[left]
+            counts[j] ← counts[j]-1
             left ← left+1
         best ← MAX(best,right-left+1)
     RETURN best
 ~~~
 
-Before adding a character the window contains no duplicate. Only the new character can make it invalid. Removing from the left eventually makes it valid again, and the remaining window is the longest valid window ending at `right`. Every character enters once and leaves at most once. The nested loop therefore does at most $n$ removals in total, giving expected $O(n)$ time with a hash map, or worst-case $O(n)$ for a fixed byte alphabet and an array of counts.
+Each character enters the window once and leaves at most once. The total number of additions and removals is therefore at most twice the string length. This gives $O(n)$ time and $O(1)$ extra space for a fixed alphabet. The same idea works for larger alphabets with the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps).
 
 ## C. When shrinking a window works
 
@@ -106,43 +109,41 @@ Negative numbers break that reasoning. For target 4 and array `[-2,5]`, the tota
 
 Prefix sums let us find ranges with unknown endpoints.
 
-A bank statement may contain both deposits and withdrawals. To find all periods in which the balance increased by exactly $k$, do not require every individual transaction to be positive. The balance at the start must be $k$ less than the balance at the end. Think of drawing the cumulative balance as a time-series plot: at each new point we are looking for earlier points on the horizontal line at height $P[r]-k$. A hash table counts how often that height has appeared. This is how an algebraic rearrangement becomes an algorithm.
-
-The earlier prefix sum formula is $P[r]-P[l]$. Suppose we want to count every nonempty subarray whose sum is $k$, including arrays containing negative values. We do not know $l$ in advance.
-
-Rearrange the formula:
-
-$$
-P[r]-P[l]=k
-$$
-
-$$
-P[l]=P[r]-k.
-$$
-
-At each new right endpoint, ask how many earlier prefix sums equal the current prefix sum minus $k$. A map from prefix sum to occurrence count answers that question. Start with one occurrence of zero to represent the empty prefix before index zero.
-
-For `[1,-1,1]` and $k=1$:
-
-| Right endpoint $r$ | `P[r]` | Needed earlier prefix | New matches |
-| --- | ---: | ---: | ---: |
-| 1 | 1 | 0 | 1 |
-| 2 | 0 | -1 | 0 |
-| 3 | 1 | 0 | 2 |
-
-There are three matching ranges. Insert the current prefix into the map only after counting earlier matches; otherwise $k=0$ would also count the empty range at the current endpoint.
+Suppose we want to count every nonempty subarray whose sum is $k$, including negative values. If a range begins at index $l$ and ends just before index $r$, the prefix sum formula is $P[r]-P[l]$. Build the prefix array once and then examine every pair of endpoints.
 
 ~~~pseudocode
-freq ← map containing (0,1)
-prefix ← 0; answer ← 0
-FOR EACH x IN a
-    prefix ← prefix+x
-    answer ← answer+freq.get(prefix-k,0)
-    freq[prefix] ← freq.get(prefix,0)+1
+P ← prefix sums of a, starting with zero
+answer ← 0
+FOR r FROM 1 TO LENGTH(a)
+    FOR l FROM 0 TO r-1
+        IF P[r]-P[l] = k
+            answer ← answer+1
 RETURN answer
 ~~~
 
-Time and extra storage are expected $O(n)$ and $O(n)$, respectively. The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) explains the map used here. It is fine to read this example again after learning hash tables.
+For [1,-1,1] and $k=1$, the prefix sums are [0,1,0,1].
+
+~~~tikz Matching earlier prefixes of zero to right endpoints with prefix one gives three subarrays.
+\begin{tikzpicture}[x=1.6cm,y=.8cm]
+\foreach \i/\v in {0/0,1/1,2/0,3/1}{
+\node[dsa cell] (p\i) at (\i,0) {\v};
+\node[dsa index] at (\i,.65) {\i};
+}
+\draw[dsa arrow] (p0.south) to[bend right=25] (p1.south);
+\draw[dsa arrow] (p2.south) to[bend right=25] (p3.south);
+\draw[dsa arrow] (p0.north) to[bend left=35] (p3.north);
+\end{tikzpicture}
+~~~
+
+| Right endpoint | Earlier prefixes examined | Matching left endpoints | Running answer |
+| ---: | --- | --- | ---: |
+| 1 | 0 | 0 | 1 |
+| 2 | 0, 1 | None | 1 |
+| 3 | 0, 1, 0 | 0, 2 | 3 |
+
+Each comparison takes constant time, but there are quadratically many pairs. We can rearrange $P[r]-P[l]=k$ into $P[l]=P[r]-k$. Instead of checking every earlier prefix, it would be useful to know how many times the required value has appeared.
+
+The [Hash tables lesson on array patterns](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps) derives that faster method after introducing maps. The implementation here uses the quadratic prefix-pair method so it only depends on arrays.
 
 ## E. Difference arrays
 
@@ -237,7 +238,7 @@ Building $P$ needs $O(RC)$ time and storage; each rectangle sum needs constant t
 
 ## G. Implementations
 
-The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The C++ string example counts bytes; Python counts Unicode code points.
+The examples use valid ranges, positive target and positive values for the minimum-window function, and rectangular grids. The string example assumes lowercase English letters. The prefix-pair example takes quadratic time; the map-based improvement appears in Hash tables.
 
 ### C++17
 ~~~cpp
@@ -257,12 +258,20 @@ int unique_prefix(vector<int>& a){
     return write;
 }
 // Shrink the window until all characters are unique.
-int longest_unique(const string& s){
-    array<int,256> count{};int l=0,best=0;
-    for(int r=0;r<int(s.size());++r){
-        unsigned char c=s[r];++count[c];
-        while(count[c]>1)--count[(unsigned char)s[l++]];
-        best=max(best,r-l+1);
+int longest_unique(const string& s) {
+    vector<int> count(26, 0);
+    int left = 0;
+    int best = 0;
+
+    for (int right = 0; right < s.size(); right++) {
+        int letter = s[right] - 'a';
+        count[letter]++;
+        while (count[letter] > 1) {
+            int removed = s[left] - 'a';
+            count[removed]--;
+            left++;
+        }
+        best = max(best, right - left + 1);
     }
     return best;
 }
@@ -283,11 +292,22 @@ int min_window(const vector<int>& a,ll target){
     if (best == n + 1) return 0;
     return best;
 }
-// Count earlier prefixes differing by the target sum.
-ll count_sum(const vector<int>& a,ll k){
-    unordered_map<ll,ll> f{{0,1}};ll p=0,ans=0;
-    for(int x:a){p+=x;ans+=f[p-k];++f[p];}
-    return ans;
+// Compare prefix sums for every pair of endpoints.
+ll count_sum(const vector<int>& a, ll k) {
+    int n = a.size();
+    vector<ll> prefix(n + 1, 0);
+    for (int i = 0; i < n; i++) {
+        prefix[i + 1] = prefix[i] + a[i];
+    }
+    ll answer = 0;
+    for (int right = 1; right <= n; right++) {
+        for (int left = 0; left < right; left++) {
+            if (prefix[right] - prefix[left] == k) {
+                answer++;
+            }
+        }
+    }
+    return answer;
 }
 struct RangeUpdate {
     int left;
@@ -342,16 +362,15 @@ def unique_prefix(a):
 
 # Shrink the window until all characters are unique.
 def longest_unique(s):
-    count = {}
+    count = [0] * 26
     left = 0
     best = 0
     for right in range(len(s)):
-        char = s[right]
-        if char not in count:
-            count[char] = 0
-        count[char] += 1
-        while count[char] > 1:
-            count[s[left]] -= 1
+        letter = ord(s[right]) - ord('a')
+        count[letter] += 1
+        while count[letter] > 1:
+            removed = ord(s[left]) - ord('a')
+            count[removed] -= 1
             left += 1
         best = max(best, right - left + 1)
     return best
@@ -371,15 +390,17 @@ def min_window(a,target):
         return 0
     return best
 
-# Count earlier prefixes differing by the target sum.
-def count_sum(a,k):
-    f={0:1}
-    p=ans=0
-    for x in a:
-        p+=x
-        ans+=f.get(p-k,0)
-        f[p]=f.get(p,0)+1
-    return ans
+# Compare prefix sums for every pair of endpoints.
+def count_sum(a, k):
+    prefix = [0]
+    for value in a:
+        prefix.append(prefix[-1] + value)
+    answer = 0
+    for right in range(1, len(prefix)):
+        for left in range(right):
+            if prefix[right] - prefix[left] == k:
+                answer += 1
+    return answer
 
 # Mark range boundaries, then accumulate their effects.
 def updates(a,changes):

@@ -279,6 +279,9 @@ public:
 
 ### Using the standard library
 
+The following examples implement the [array patterns with maps](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps) using a standard hash map. The C++ string version counts bytes and the Python version counts Unicode code points. Both also demonstrate basic map and set operations.
+
+
 Here is a complete program demonstrating the practical API.
 
 
@@ -286,8 +289,44 @@ Here is a complete program demonstrating the practical API.
 #include <bits/stdc++.h>
 using namespace std;
 
+// Keep one count per character in the current window.
+int longest_unique(const string& s) {
+    unordered_map<char, int> counts;
+    int left = 0;
+    int best = 0;
+    for (int right = 0; right < s.size(); right++) {
+        char letter = s[right];
+        counts[letter]++;
+        while (counts[letter] > 1) {
+            counts[s[left]]--;
+            left++;
+        }
+        best = max(best, right - left + 1);
+    }
+    return best;
+}
+
+// Look up earlier prefixes with the required sum.
+long long count_sum(const vector<int>& a, long long target) {
+    unordered_map<long long, long long> frequency;
+    frequency[0] = 1;
+    long long prefix = 0;
+    long long answer = 0;
+    for (int value : a) {
+        prefix += value;
+        answer += frequency[prefix - target];
+        frequency[prefix]++;
+    }
+    return answer;
+}
+
 // Compare map and set operations using standard containers.
 int main() {
+    assert(longest_unique("abca") == 3);
+    assert(longest_unique("") == 0);
+    assert(count_sum({1, -1, 1}, 1) == 3);
+    assert(count_sum({0, 0}, 0) == 3);
+
     std::unordered_map<int, std::string> lockers;
     lockers[12] = "A31";
     lockers.insert_or_assign(12, "A50");
@@ -472,6 +511,40 @@ class ProbingMap:
 
 
 ~~~python
+# Keep one count per character in the current window.
+def longest_unique(s):
+    counts = {}
+    left = 0
+    best = 0
+    for right in range(len(s)):
+        letter = s[right]
+        if letter not in counts:
+            counts[letter] = 0
+        counts[letter] += 1
+        while counts[letter] > 1:
+            counts[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+
+# Look up earlier prefixes with the required sum.
+def count_sum(a, target):
+    frequency = {0: 1}
+    prefix = 0
+    answer = 0
+    for value in a:
+        prefix += value
+        answer += frequency.get(prefix - target, 0)
+        if prefix not in frequency:
+            frequency[prefix] = 0
+        frequency[prefix] += 1
+    return answer
+
+assert longest_unique("abca") == 3
+assert longest_unique("") == 0
+assert count_sum([1, -1, 1], 1) == 3
+assert count_sum([0, 0], 0) == 3
+
 # Compare dictionary and set operations.
 lockers = {}
 lockers[12] = "A31"

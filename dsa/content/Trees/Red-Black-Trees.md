@@ -180,9 +180,85 @@ FUNCTION erase(h,x)
 
 The deletion balance operation is almost the same as insertion fix: rotate a red right connection left, rotate consecutive left-red connections right, and flip two red children. Before deleting, check that the key exists. If the root has two black children, temporarily colour it red to let the helpers move red connections down. After the operation, colour the remaining root black.
 
-For example, start with black 8 and black children 4 and 12. To remove 4, temporarily colour 8 red and flip colours to make its children red. Remove the now-red 4. A red right child remains, so rotate left and recolour the root black. We end with black 12 and red left child 8. Both paths still contain the same black count.
+### Trace: delete a black leaf
 
-Deletion is the most delicate operation here. Rather than memorise a sequence of cases, trace what happens to the black-node count and the direction of each red connection. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) shows conventional red-black balancing; its exact intermediate shapes can differ from the left-leaning version.
+Start with black 8 and black children 4 and 12. Count black actual nodes on every path from the root to a missing child; we do not count the missing child itself.
+
+~~~tikz Black root and two black leaves; temporarily making the root red lowers every path count equally.
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {8};
+\node[rbblack] (b) at (-1,-1.2) {4};
+\node[rbblack] (c) at (1,-1.2) {12};
+\draw[dsa edge] (a)--(b); \draw[dsa edge] (a)--(c);
+\node[dsa index] at (0,-2) {2 black nodes per path};
+\draw[dsa arrow] (1.6,-.6)--(2.5,-.6);
+\node[rbred] (d) at (4,0) {8};
+\node[rbblack] (e) at (3,-1.2) {4};
+\node[rbblack] (f) at (5,-1.2) {12};
+\draw[dsa edge] (d)--(e); \draw[dsa edge] (d)--(f);
+\node[dsa index] at (4,-2) {1 black node per path};
+\end{tikzpicture}
+~~~
+
+We cannot simply remove black 4: the left path would lose a black node while the right path would not. Since both children are black, the implementation temporarily makes the root red. Flipping all three colours makes 4 red and leaves the same number of black nodes on each path.
+
+~~~tikz Flip colours, then delete red 4; the right red connection is still waiting to be repaired.
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {8};
+\node[rbred] (b) at (-1,-1.2) {4};
+\node[rbred] (c) at (1,-1.2) {12};
+\draw[dsa edge] (a)--(b); \draw[dsa edge] (a)--(c);
+\node[dsa index] at (0,-2) {Flip colours};
+\draw[dsa arrow] (1.6,-.6)--(2.5,-.6);
+\node[rbblack] (d) at (4,0) {8};
+\node[rbred] (e) at (5,-1.2) {12};
+\draw[dsa edge] (d)--(e);
+\node[dsa index] at (4,-2) {Remove 4};
+\end{tikzpicture}
+~~~
+
+Removing a red leaf does not alter the black count. However, the red connection now leans right. On the way back up, the balance helper rotates left.
+
+~~~tikz Left rotation promotes black 12 and makes 8 its red left child.
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {8};
+\node[rbred] (b) at (1,-1.2) {12};
+\draw[dsa edge] (a)--(b);
+\draw[dsa arrow] (1.7,-.5)--(2.8,-.5);
+\node[rbblack] (c) at (4.1,0) {12};
+\node[rbred] (d) at (3.1,-1.2) {8};
+\draw[dsa edge] (c)--(d);
+\end{tikzpicture}
+~~~
+
+| State | Black actual nodes on each path | Reason |
+| --- | ---: | --- |
+| Original tree | 2 | Root and child are black |
+| Root temporarily red | 1 | Every path loses one black node |
+| After colour flip | 1 | Black root, red children |
+| After deleting 4 | 1 | Only a red node is removed |
+| After rotating left | 1 | Promoted root is black |
+
+The final tree has a black root, a red left child and equal black counts. Its black height has decreased uniformly.
+
+### Trace: borrowing from the right sibling
+
+Consider black root 8, black left leaf 4, and black right child 12 with red left child 10. We want to delete 4. After the root becomes red, the following operations prepare the left branch.
+
+| Step | Local subtree after the step | Black actual nodes per path |
+| --- | --- | ---: |
+| Flip colours | Black 8, red 4 and 12, red 10 under 12 | 1 |
+| Rotate right at 12 | Red 10 above red 12, attached to black 8 | 1 |
+| Rotate left at 8 | Black 10 above red 8 and 12; 4 is red under 8 | 1 |
+| Flip colours at 10 | Red 10 above black 8 and 12; 4 remains red | 1 |
+| Delete red 4, then make root black | Black 10 with black children 8 and 12 | 2 |
+
+The middle states temporarily violate the red-link rules. That is why the helper performs all four changes before the recursive call. The corresponding rightward helper borrows from a red left grandchild. In both directions, the aim is to reach a removable red leaf without changing just one path's black count.
+
+When following the implementation below, locate `move_left` and `move_right`, then `remove_min`, `remove` and `balance`. These implement the same operations as the pseudocode. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) uses conventional red-black balancing, so use the traces above to study the exact left-leaning algorithm.
 
 ## F. AVL versus red-black trees
 

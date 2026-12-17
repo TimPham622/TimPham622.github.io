@@ -288,3 +288,37 @@ FUNCTION GET(key)
 We have not yet defined how `find_matching_entry` works. That is the problem solved by the collision strategies in the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/).
 
 Maps and sets can also store neighbours of named objects. See [Adjacency lists](/DSA-Guide/Representing-Connections/#d-adjacency-lists) for a later application.
+
+## G. Array patterns with maps
+
+A frequency map stores a count for each key that has appeared. In the [array sliding-window example](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows), 26 counters were enough for lowercase letters. If the alphabet is large, use a map instead: the character is the key and its current count is the value. Missing keys have count zero. The window still advances in linear time under the usual expected constant-time hash-table operations, but it can use up to $O(n)$ extra storage.
+
+### Count subarrays with a target sum
+
+The [prefix-pair method](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) examines all earlier endpoints for each new right endpoint. We can replace that inner loop with one frequency lookup.
+
+Let $P[r]$ be the sum of the first $r$ values. A range ending at $r$ has sum $k$ when $P[l]=P[r]-k$, where $l<r$. Store how many times each earlier prefix sum has occurred. Initially the map contains one occurrence of zero, representing the empty prefix.
+
+For [1,-1,1] and target 1:
+
+| Index of value | Current prefix | Frequency map before lookup | Needed prefix | New matches | Running answer |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 0 | 1 | {0: 1} | 0 | 1 | 1 |
+| 1 | 0 | {0: 1, 1: 1} | -1 | 0 | 1 |
+| 2 | 1 | {0: 2, 1: 1} | 0 | 2 | 3 |
+
+At the final row, the two earlier zero prefixes correspond to left endpoints 0 and 2. They give two different subarrays ending at the last value. Count matches before inserting the current prefix; otherwise a target of zero would also count an empty subarray.
+
+~~~pseudocode
+freq ← map containing (0,1)
+prefix ← 0
+answer ← 0
+FOR EACH x IN a
+    prefix ← prefix+x
+    answer ← answer+freq.get(prefix-k,0)
+    freq[prefix] ← freq.get(prefix,0)+1
+RETURN answer
+~~~
+
+We have replaced a quadratic search with one scan. The expected time is $O(n)$ and the extra space is $O(n)$ because the map may hold a distinct prefix for every position.
+
