@@ -170,7 +170,7 @@ jobs:
           DSA_DIAGRAM_CACHE_ONLY: ${{ steps.diagrams.outputs.missing == '0' && '1' || '0' }}
         run: npm run build:dsa
       - name: Validate production output and legacy TMDB build configuration
-        if: github.event_name == 'pull_request' && steps.scope.outputs.mode == 'full'
+        if: steps.scope.outputs.mode == 'full'
         env:
           CMS_BLOG_SOURCE: browser-tests/fixtures/blog
           REACT_APP_TMDB_API_KEY: ci-legacy-tmdb-key
@@ -178,8 +178,8 @@ jobs:
         run: |
           npm run build
           npm run build:smoke
-      - name: Exercise warm-cache build on pull requests
-        if: github.event_name == 'pull_request' && steps.scope.outputs.mode == 'full'
+      - name: Exercise warm-cache guide build
+        if: steps.scope.outputs.mode == 'full'
         env:
           BUILD_PATH: build-ci
           DSA_DIAGRAM_CACHE_ONLY: '1'
@@ -229,7 +229,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: needs.quality.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: success() && needs.quality.result == 'success' && needs.quality.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: quality
     runs-on: ubuntu-latest
     permissions:

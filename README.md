@@ -41,7 +41,7 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci` and `npm 
 | `npm run build:dsa` | Generate the guide |
 | `npm run test:ci` | Run all unit and integration tests without watch mode |
 | `npm run build:ci` | Build an isolated deterministic fixture site |
-| `npm run build:smoke` | Validate production directory structure after the PR smoke build |
+| `npm run build:smoke` | Validate production directory structure after the production smoke build |
 | `npm run test:browser` | Run Playwright desktop and mobile tests |
 | `npm run hooks:install` | Enable the tracked local pre-commit hook (one-time setup) |
 | `npm run format:staged` | Format and re-stage only staged supported source files |
@@ -72,6 +72,8 @@ The deployed sitemap is [https://timpham622.github.io/sitemap.xml](https://timph
 To verify a CMS update, publish a post, wait for **Publish CMS content** to succeed, and check that its URL appears in the live sitemap. Unpublish the post and verify the URL disappears after the next successful workflow. The same workflow commits `blog/` and `sitemap.xml` together to `gh-pages`.
 
 ## Deploy and test
+
+For ordinary authorised DSA changes, commit and push directly to `main`. No PR, merge approval, manual deploy command or scheduled follow-up is required. GitHub Actions verifies the commit and publishes only the guide after success. If verification fails, main retains the source change but the live guide stays at its last successful deployment; fix the issue and push again. The next push after a failed or unverified predecessor uses full verification. Full main runs retain production-path smoke checks and cache-only guide rebuilds. See [CONTRIBUTING.md](CONTRIBUTING.md#direct-to-main-workflow) for the direct-push rules. The command below is still for manually deploying the whole website, not routine guide edits.
 
 The website's GitHub Pages source is the `gh-pages` branch. With the existing `.env.local` values in place, run:
 
@@ -109,6 +111,6 @@ The quality workflow runs on every push to main and pull request. Full verificat
 
 ## Vite build and test migration
 
-Vite builds the React client from the root `index.html` into `build/`. The DSA and CMS blog generators keep their existing entry points and direct article URLs. `npm run build:ci` emits isolated fixture content to `build-ci/`; do not deploy it. Vitest runs React unit tests; Playwright validates desktop and mobile browser behaviour and compares reviewed screenshot baselines. Pull-request CI also builds to the actual `build/` production directory with fixture CMS data and synthetic legacy client keys, then checks routes, public assets and TMDB key substitution. This build is never deployed. Vite requires Node 22.12 or later; the repository uses Node 22.
+Vite builds the React client from the root `index.html` into `build/`. The DSA and CMS blog generators keep their existing entry points and direct article URLs. `npm run build:ci` emits isolated fixture content to `build-ci/`; do not deploy it. Vitest runs React unit tests; Playwright validates desktop and mobile browser behaviour and compares reviewed screenshot baselines. Full CI also builds to the actual `build/` production directory with fixture CMS data and synthetic legacy client keys, then checks routes, public assets and TMDB key substitution. This build is never deployed. Vite requires Node 22.12 or later; the repository uses Node 22.
 
 New local configuration should use `VITE_*` client variables. `REACT_APP_*` is accepted as a migration fallback, but all variables embedded in the browser bundle are public and must not contain private service credentials. Keep the current TMDB integration working; the Last.fm provider restriction is a known pre-existing issue. An empty published CMS blog feed is expected and supported.
