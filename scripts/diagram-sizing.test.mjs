@@ -13,7 +13,8 @@ test('small and medium diagrams double their intrinsic width, with the existing 
 });
 
 test('only generated TikZ figure images receive display widths', () => {
-  const diagram = '<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/abc.svg" alt="Example"></figure>';
+  const diagram =
+    '<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/abc.svg" alt="Example"></figure>';
   const photo = '<img src="/DSA-Guide/assets/photos/example.jpg" alt="Photo">';
   const widget = '<section data-dsa-visualiser="stack"></section>';
   const html = diagram + photo + widget;

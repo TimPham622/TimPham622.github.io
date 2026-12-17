@@ -146,7 +146,9 @@ for (const [name, route, selector] of [
   });
 }
 
-test('DSA TikZ diagrams scale proportionally within the available reading width', async ({ page }) => {
+test('DSA TikZ diagrams scale proportionally within the available reading width', async ({
+  page,
+}) => {
   for (const route of ['/DSA-Guide/Arrays/Operations/', '/DSA-Guide/Disjoint-Set-Union/']) {
     await page.goto(route);
     const image = page.locator('figure.tikz-figure img').first();
@@ -166,6 +168,8 @@ test('DSA TikZ diagrams scale proportionally within the available reading width'
     const expected = Math.min(2 * metrics.naturalWidth, 690, metrics.available);
     expect(Math.abs(metrics.width - expected)).toBeLessThanOrEqual(2);
     expect(metrics.width).toBeLessThanOrEqual(metrics.available + 1);
-    expect(Math.abs(metrics.width / metrics.height - metrics.naturalWidth / metrics.naturalHeight)).toBeLessThan(0.1);
+    expect(
+      Math.abs(metrics.width / metrics.height - metrics.naturalWidth / metrics.naturalHeight),
+    ).toBeLessThan(0.1);
   }
 });

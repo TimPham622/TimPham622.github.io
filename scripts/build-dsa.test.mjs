@@ -170,7 +170,10 @@ test('builds the actual guide including foundational analysis and all lesson dia
         assert.match(tag, /\balt="[^"\s][^"]*"/, route.key);
         const id = tag.match(/assets\/diagrams\/([a-f0-9]+)\.svg/);
         assert.ok(id, route.key + ': missing diagram asset path');
-        const svg = await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id[1] + '.svg'), 'utf8');
+        const svg = await readFile(
+          path.join(temp, 'DSA-Guide/assets/diagrams', id[1] + '.svg'),
+          'utf8',
+        );
         assert.match(svg, /<svg\b/);
         assert.ok(tag.includes('width="' + diagramDisplayWidth(svg) + '"'), route.key);
       }
