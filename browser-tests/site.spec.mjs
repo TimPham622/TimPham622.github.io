@@ -145,3 +145,27 @@ for (const [name, route, selector] of [
     }
   });
 }
+
+test('DSA TikZ diagrams scale proportionally within the available reading width', async ({ page }) => {
+  for (const route of ['/DSA-Guide/Arrays/Operations/', '/DSA-Guide/Disjoint-Set-Union/']) {
+    await page.goto(route);
+    const image = page.locator('figure.tikz-figure img').first();
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    const metrics = await image.evaluate((img) => {
+      const bounds = img.getBoundingClientRect();
+      const figure = img.closest('figure').getBoundingClientRect();
+      return {
+        width: bounds.width,
+        height: bounds.height,
+        naturalWidth: img.naturalWidth,
+        naturalHeight: img.naturalHeight,
+        available: figure.width,
+      };
+    });
+    const expected = Math.min(2 * metrics.naturalWidth, 690, metrics.available);
+    expect(Math.abs(metrics.width - expected)).toBeLessThanOrEqual(2);
+    expect(metrics.width).toBeLessThanOrEqual(metrics.available + 1);
+    expect(Math.abs(metrics.width / metrics.height - metrics.naturalWidth / metrics.naturalHeight)).toBeLessThan(0.1);
+  }
+});

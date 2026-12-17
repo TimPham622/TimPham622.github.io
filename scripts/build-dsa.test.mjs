@@ -10,6 +10,7 @@ import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
 import { verifyProgram } from './dsa/executable-cache.mjs';
 import { configuredDiagramCache } from './dsa/diagram-cache.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
+import { diagramDisplayWidth } from './dsa/diagram-sizing.mjs';
 
 test('renders mathematics, headings, numbered callouts, safe HTML and highlighted code', () => {
   const source = [
@@ -169,10 +170,9 @@ test('builds the actual guide including foundational analysis and all lesson dia
         assert.match(tag, /\balt="[^"\s][^"]*"/, route.key);
         const id = tag.match(/assets\/diagrams\/([a-f0-9]+)\.svg/);
         assert.ok(id, route.key + ': missing diagram asset path');
-        assert.match(
-          await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id[1] + '.svg'), 'utf8'),
-          /<svg\b/,
-        );
+        const svg = await readFile(path.join(temp, 'DSA-Guide/assets/diagrams', id[1] + '.svg'), 'utf8');
+        assert.match(svg, /<svg\b/);
+        assert.ok(tag.includes('width="' + diagramDisplayWidth(svg) + '"'), route.key);
       }
       const disclosures = [
         ...rendered.matchAll(
