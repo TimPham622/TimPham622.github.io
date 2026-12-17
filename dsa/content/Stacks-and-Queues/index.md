@@ -5,9 +5,13 @@ order: 4
 description: Introduce abstract data types, stacks, queues and deques through practical examples and standard library operations.
 ---
 
+Stacks and queues restrict the order in which we remove items.
+
 Imagine a text editor that must undo its most recent change, and a printer that must process the oldest waiting document first. Both programs store a collection of items, but they need different rules for deciding which item to remove. An array can store either collection. The difference is in the operations we allow.
 
 ## A. Abstract data types
+
+An abstract data type describes behaviour independently of storage.
 
 A mathematics function is described by what it accepts and what it returns. We can evaluate it using a formula, a table or a different equivalent method. A data type's public operations play a similar role: they describe the permitted behaviour. A stack can be implemented with an array or linked nodes; whichever representation we choose, removing an entry must return the most recently added one.
 
@@ -24,6 +28,8 @@ The **interface**, or API, tells us how to use the collection. The implementatio
 There's a reason to restrict the operations we allow. Imagine an undo function that could remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. With a clear rule about the order of removal, the rest of the program can rely on that behaviour.
 
 ## B. Stacks
+
+A stack removes the most recently added item first.
 
 When working backwards through a chain of algebraic substitutions, we undo the last substitution first. The intermediate statements are nested: we cannot return to the earlier problem until the current one is resolved. A stack records that order. Imagine writing each unfinished substitution on a separate slip, placing it on top of the previous slip and removing the top one when the answer is ready. This idea will explain the call stack in Recursion.
 
@@ -126,6 +132,8 @@ At each closing bracket, compare it with the stack's top and remove the matching
 ~~~
 
 ## C. Queues
+
+A queue removes the earliest added item first.
 
 At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. Time-series data can record that waiting count, but the queue itself must also remember which person is next.
 
@@ -237,6 +245,8 @@ moves. That is quadratic work just to empty the queue. We instead use a containe
 These bounds assume fixed-cost values or references, and the default C++ `stack` and queue backed by `std::deque`. With $n$ stored items, entry storage is proportional to $n$, apart from spare storage and library overhead. A Python `list` may retain some extra capacity. Avoid using Python `list.pop(0)` for an efficient FIFO queue.
 
 ## F. Standard library APIs
+
+The standard libraries provide stack, queue and deque operations.
 
 | Operation | C++ `stack` | Python `list` stack |
 | --- | --- | --- |

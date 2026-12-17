@@ -4,6 +4,8 @@ order: 20
 description: Derive total and auxiliary memory requirements, including temporary arrays and recursion stacks.
 ---
 
+Space complexity describes how memory requirements grow with input size.
+
 ## A. Counting stored values
 
 The easiest way to understand space complexity is to distinguish how many times we use memory from how much memory we need at any one time.
@@ -60,6 +62,8 @@ The running total is also the final answer, so it is not necessary to count it t
 
 ## B. Why we count the peak
 
+Peak storage is the greatest amount of memory needed at one time.
+
 Suppose you are solving a long problem on a calculator and have one sheet of working paper. You can erase and reuse the space once a calculation is finished. The amount of paper required depends on the greatest amount of working that must be visible at one time, not the total number of symbols you wrote throughout the afternoon.
 
 A program can reuse memory in the same way. A time-series graph can record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused.
@@ -110,6 +114,8 @@ Count values that are simultaneously retained. Do not add the storage used by ev
 We count storage cells rather than exact bytes. An implementation may store a number directly, or store a reference that tells it where to find the number. A growing array may also reserve extra positions for future additions. These details affect the number of bytes, but a fixed-size value still contributes a fixed amount of storage in our model. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
 
 ## C. Constant, linear and quadratic storage
+
+Storage can remain fixed, grow linearly or grow quadratically.
 
 We have seen constant extra storage for a running total and linear storage for a copy of the input. What would cause quadratic storage?
 
@@ -180,6 +186,8 @@ For example, row 0 column 2 is 1 because the marks at positions 0 and 2 are both
 
 ## D. Reusing storage and modifying an input
 
+Reusing memory can reduce extra space requirements.
+
 A recurrence relation for a reducing-balance account uses the previous balance to find the next one. If we only need the final balance, we can replace the old balance once the new one has been calculated. If we need a statement of every balance, we must retain the history. The calculation is the same, but the requested output changes the memory requirement. This distinction will return in dynamic programming.
 
 If the caller permits changing the original marks, there may be no need to allocate a second array at all.
@@ -211,6 +219,8 @@ Temporary storage can also be reused. If we create a temporary array, finish usi
 ~~~
 
 ## E. Function calls and the call stack
+
+Active function calls occupy space on the call stack.
 
 We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
 
@@ -270,6 +280,8 @@ Some implementations may eliminate or change function calls through optimisation
 :::
 
 ## F. Logarithmic and branching recursion
+
+Recursive space depends on the maximum number of simultaneously active calls.
 
 What if a function divides its argument by two on each call?
 
@@ -332,6 +344,8 @@ For sequential recursion, count the maximum number of simultaneously active call
 :::
 
 ## G. Combining time and space analysis
+
+Time and space measure different resource requirements.
 
 For the following examples, the input is an already stored array of $n$ fixed-size values unless otherwise stated. Required output is reported separately.
 

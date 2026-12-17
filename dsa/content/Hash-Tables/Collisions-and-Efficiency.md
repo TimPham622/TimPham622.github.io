@@ -4,7 +4,11 @@ order: 20
 description: Understand separate chaining, linear probing, deletion, load factors and the cost of resizing.
 ---
 
+A collision occurs when different keys map to the same table position.
+
 ## A. Why collisions matter
+
+Collisions affect how much work a lookup requires.
 
 Imagine distributing records independently into $m$ equally likely pigeonholes. For a fixed pair of distinct records, the first chooses some hole, and the second matches it with probability $1/m$. With many records, there are many possible pairs, so some collision can be quite likely even before the average hole is full. This is a probability model for a well-distributed hash function, not an assertion that all real keys are independent random outcomes.
 
@@ -146,6 +150,8 @@ Why can we stop there? When that key was inserted, it would have used the first 
 
 ## D. Deletion and tombstones
 
+A tombstone marks a deleted entry without interrupting a probe sequence.
+
 Suppose we delete key 9 from slot 0 in the previous example. If we mark that slot as never occupied, a lookup for key 14 starts at slot 4, sees the empty slot 0 and stops incorrectly.
 
 The solution is to distinguish three states:
@@ -199,6 +205,8 @@ The upper limit of capacity checks ensures that the search cannot go around the 
 
 ## E. Load factor
 
+The load factor measures the average number of entries per bucket.
+
 In statistics, the mean of a frequency distribution is a useful summary but does not tell us every observation. The load factor $n/m$ is the mean number of stored records per slot. A mean of one does not guarantee that every slot holds one record. Some may be empty and others crowded. The distribution of collisions, as well as the mean, matters to search time.
 
 Let $n$ be the number of live entries and $m$ the number of buckets or slots. The **load factor** is
@@ -220,6 +228,8 @@ Chaining can have $\alpha>1$ because a bucket can store several entries. Linear 
 ~~~
 
 ## F. Resizing and rehashing
+
+Resizing changes capacity and rehashing redistributes the entries.
 
 The cost of repeatedly increasing capacity by a fixed amount can be understood through an arithmetic sum. Increasing by a factor instead produces a geometric sum. Suppose capacities double. Working backwards from the largest completed copy of size $c$, the earlier copy sizes are at most $c/2,c/4,\ldots$. Their total is bounded by a constant multiple of $c$. A large individual resize is still expensive; the bound concerns the total over many insertions.
 

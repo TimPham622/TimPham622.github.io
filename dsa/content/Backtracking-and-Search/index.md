@@ -4,10 +4,14 @@ group: Algorithms
 order: 29
 ---
 
+Backtracking and informed search explore possible solutions selectively.
+
 
 Sometimes there are so many possible answers that I'd rather not construct every complete one. We can build an answer piece by piece and check whether the choices we've made still allow us to finish it. If they don't, there's no reason to keep exploring that branch.
 
 ## A. Backtracking
+
+Backtracking builds a solution incrementally and abandons invalid branches.
 
 When solving simultaneous equations, we do not normally test every possible pair of values. We use constraints to eliminate choices that cannot work. Backtracking applies a related idea to problems whose unknowns have discrete possible values. Imagine choosing subjects for a timetable: after selecting a subject, discard any later choice that clashes with it. If no remaining choice is legal, undo the earlier decision and try another subject.
 
@@ -45,6 +49,8 @@ PROCEDURE subsets(i)
 There are $2^n$ possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
 
 ## B. Sudoku
+
+Sudoku can be solved by trying legal values and undoing unsuccessful choices.
 
 Think of each empty cell as an unknown with a small domain: the digits that are still possible. Filling one cell changes the allowed values of other cells in its row, column and box. A cell with no remaining allowed value is like an inconsistent set of equations. Rather than continuing to fill the board, return to the most recent choice that may have caused the inconsistency. The solver keeps the valid part of the working and changes only what is necessary.
 
@@ -87,11 +93,15 @@ The algorithm never tries an immediately illegal move. It can still take exponen
 
 ## C. Best-first search
 
+Best-first search explores the most promising candidate next.
+
 For pathfinding, we often want to choose the next location based on how promising it looks. BFS uses a queue, DFS a stack and Dijkstra a priority queue ordered by known cost. Best-first search is a broader family in which a priority determines the next state explored.
 
 Let $h(u)$ estimate how far a vertex $u$ is from the goal. Greedy best-first search chooses the vertex with the smallest $h$. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
 
 ## D. A* search
+
+A* combines the cost so far with an estimate of the remaining cost.
 
 The magnitude of a displacement vector provides a lower bound on path length. Suppose a path goes from point A to point $B$ through several intermediate points. Adding the displacement vectors produces the direct displacement from A to $B$. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
 

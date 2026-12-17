@@ -10,6 +10,8 @@ A search problem asks us to locate information. Sometimes the information is a p
 
 ## A. Linear search
 
+Linear search checks entries one at a time.
+
 Take the unsorted sequence `[8,2,5,3]` and suppose we're looking for 5. Seeing the first entry doesn't tell us where 5 could be, since we know nothing about the order. We'll check the entries one at a time until we find a match or reach the end. This is linear search.
 
 ~~~pseudocode
@@ -23,6 +25,8 @@ FUNCTION linear_search(a,x)
 A search may finish immediately, but an absent target requires $n$ comparisons. Worst-case time is $O(n)$ and working storage $O(1)$. If we repeatedly search the same data by key, a hash table may be a better choice. If we also need ordered information, sorting can help.
 
 ## B. Binary search
+
+Binary search repeatedly halves a sorted search range.
 
 Imagine an increasing continuous function crossing a target value. If we evaluate it in the middle of an interval and get something too small, we know the crossing cannot be on the left. Repeated halving gives us an approximation of the crossing, as in numerical bisection. We'll use the same reasoning on integer positions in an ordered array. Here we can stop exactly, either when the range is empty or when we find the element. We only need ordering, rather than a continuous function or a derivative.
 
@@ -71,6 +75,8 @@ Each unsuccessful comparison removes at least half of the candidate positions, r
 
 ## C. Searching for a boundary
 
+A boundary search finds the first or last position satisfying an ordered condition.
+
 If there are several copies of $x$, finding any copy may not answer the question. For `[1,4,4,4,7]`, the first index whose value is at least 4 is 1; the first index whose value is greater than 4 is 4. The copies occupy the half-open range $[1,4)$.
 
 The first index satisfying a rule is a useful general problem. For a sorted array, the condition $a[i]\ge x$ is false for a prefix and true for the rest. Such a condition is called a monotonic predicate. Here a predicate means a yes/no test; monotonic means its truth value changes direction at most once.
@@ -99,6 +105,8 @@ C++ offers `std::lower_bound` and `std::upper_bound` for ordered ranges; Python 
 
 ## D. Searching a rotated sorted array
 
+A rotated sorted array still has a sorted half at each search step.
+
 Suppose a sorted array of distinct values has been rotated, giving `[6,8,9,1,2,4]`. We cannot simply discard one half by comparing the target with the middle. However, at least one of the two halves is still sorted.
 
 If $a[\text{lo}]\le a[\text{mid}]$, the left half is sorted. Check whether $x$ lies between `a[lo]` and `a[mid]` (excluding `mid`, which we already tested). If so, search that half. Otherwise search the right half. If the left half is not sorted, the right half must be sorted; use its endpoints instead.
@@ -126,6 +134,8 @@ FUNCTION rotated(a,x)
 Here we use inclusive endpoints because the test reads `a[hi]`. The interval becomes empty when `lo > hi`. Distinct keys let us identify the sorted half from the endpoints. With duplicates such as `[1,1,1,3,1]`, equal endpoints can hide the rotation; a version that shrinks ambiguous endpoints may take linear time.
 
 ## E. Binary search on the answer
+
+Binary search on the answer finds a boundary between feasible and infeasible values.
 
 A linear programming problem describes a feasible region: some choices satisfy every inequality, and others do not. Here we have only one unknown number, the capacity. For any proposed capacity, the constraints determine whether a delivery schedule is possible. If a capacity works, increasing it cannot make the old schedule invalid. This is the precise reason the feasible choices form an interval.
 
@@ -182,6 +192,8 @@ RETURN lo
 The feasibility test costs $O(n)$, and the candidate interval contains at most $S$ integers where $S$ is the total weight. Time is $O(n \log(S+1))$ and auxiliary space $O(1)$, assuming positive integer weights and at least one trip. The search finds an answer without enumerating every capacity.
 
 ## F. Maximum feasible answer
+
+For a maximum feasible answer, search for the last value that satisfies the condition.
 
 A maximum feasible answer reverses the boundary. Imagine a budget: if a certain number of items fits within it, fewer items also fit, assuming identical nonnegative unit prices. But buying more may fail. The truth values now go from yes to no. This explains why the update rules are reversed and why an upper midpoint is convenient when we want the last successful candidate. The monotonic condition, rather than the story about the items, determines the search method.
 

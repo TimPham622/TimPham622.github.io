@@ -4,6 +4,8 @@ order: 30
 description: Analyse recursive work using recurrences, call trees and a preview of memoisation.
 ---
 
+Recursive algorithms solve smaller problems and combine their results.
+
 ## A. Counting recursive work
 
 We can use a recurrence to work out the cost of a recursive algorithm as well as its result. If we have one smaller task and one extra action, we can write $T(n)=T(n-1)+1$. The work goes up by a fixed amount per step, much like an arithmetic sequence. Two independent recursive calls can instead produce a branching geometric sequence. I find it useful to look at the number of calls at each depth and the amount of work done by each.
@@ -31,6 +33,8 @@ $$
 Since each call performs constant work, the time is $\Theta(n+1)$ and so is the peak working space. These bounds assume fixed-size values and no copying of the input array.
 
 ## B. Reducing the problem by half
+
+Binary search halves the search range after each unsuccessful comparison.
 
 Suppose our array is sorted. I'd compare the target with its middle entry first. If the target is smaller, it can only be in the left half; if it's larger, we only need to look in the right half.
 
@@ -85,6 +89,8 @@ $$
 Thus the worst-case number of comparisons grows logarithmically. The recursive version uses $O(\log(n+1))$ time and working space, with a constant amount of work for the empty case. The iterative version keeps just the bounds and uses constant working space.
 
 ## C. Branching recursion and divide and conquer
+
+Divide and conquer splits a problem into smaller independent parts.
 
 Suppose a long list of measurements is divided between two students. Each calculates the sum of their half and then we add the two answers. Neither student needs to know the individual values in the other's half. We can repeat this division until each person has one measurement. At each depth the halves are disjoint; their lengths add to the original length. This partition into independent tasks is why branching does not automatically imply exponential work.
 
@@ -160,6 +166,8 @@ In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort w
 
 ## D. Repeated subproblems
 
+Memoisation stores answers to repeated subproblems.
+
 Contrast that division with a recurrence where the next term uses the previous two terms. Writing the entire expression out repeatedly can ask for the same earlier term many times. A calculator's sequence table avoids that by keeping the terms it has already calculated. The computer can also keep a table of previously returned results. The distinction is not recursion versus loops; it is independent work versus repeatedly evaluating the same state.
 
 The Fibonacci sequence begins with F(0)=0 and F(1)=1. Each later term is the sum of the previous two:
@@ -215,6 +223,8 @@ Start with $n+1$ unknown entries. Each non-base argument is calculated only once
 ~~~
 
 ## E. Comparing recursive patterns
+
+Recursive time and space depend on branching and depth.
 
 | Pattern | Example | Time | Peak working space |
 | --- | --- | --- | --- |

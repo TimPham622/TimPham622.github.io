@@ -3,7 +3,11 @@ title: Constructing a binary heap
 order: 10
 ---
 
+Heap construction rearranges an array to satisfy the heap property.
+
 ## A. Why use a heap?
+
+A heap keeps its highest or lowest value readily accessible.
 
 Suppose we're writing a task scheduler. Every task has a priority, and we want to process the task with the highest priority first.
 
@@ -41,6 +45,8 @@ A heap gives us a useful compromise. Instead of sorting every pair of elements, 
 
 
 ## B. The shape and ordering of a heap
+
+A binary heap is a complete binary tree with a parent-child ordering rule.
 
 A knockout tournament illustrates why local comparisons can identify a global winner: if a contestant beats everyone who advanced from below, the winner of the tournament is an overall winner under a consistent score ordering. A heap uses a related idea but stores every value as a node, rather than storing duplicate winners at internal tournament positions. If every parent is at least as large as its children in a max-heap, following a path away from the root can never increase the value. The root must therefore be a maximum. Siblings need not be ordered at all.
 
@@ -91,6 +97,8 @@ A **min-heap** reverses the inequality. Its root contains the smallest value. Ev
 ~~~
 
 ## C. Storing the tree in an array
+
+A binary heap can store its tree positions in a single array.
 
 A complete tree numbers positions like a regular grid that changes width at every level. At level $d$, there can be $2^d$ positions; the levels before it contain $2^d-1$ positions. Numbering left to right makes each parent's two children consecutive positions. The simple index formulas below follow from that regular shape. They would not work for an arbitrary linked tree with missing interior nodes.
 
@@ -158,6 +166,8 @@ $$
 There is no need to store the tree separately. The array positions tell us where to find the children.
 
 ## D. Repairing a heap: sift down
+
+Sift down repairs a node by moving it towards the leaves.
 
 Imagine that both child subtrees already satisfy the heap property, but their parent is too small.
 
@@ -293,6 +303,8 @@ If the array is empty or contains only one item, the starting index is negative,
 ~~~
 
 ## F. How much work does construction take?
+
+Bottom-up heap construction takes linear time.
 
 Imagine the layers of a triangular stack of boxes: many objects are near the bottom and few are near the top. For bottom-up heap construction the expensive repairs happen only at nodes with room to move down many levels. Approximately half the nodes are leaves and require no downward moves. The next group is roughly half as large and can move down at most one level. As we go up, the possible work per node grows, but the group size falls geometrically. We need to count work across all groups instead of multiplying the worst single repair by every node.
 

@@ -4,10 +4,14 @@ order: 40
 description: Extend two pointers, variable windows and prefix sums to practical problems.
 ---
 
+These techniques extend array scans to changing ranges and repeated updates.
+
 
 In the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/), we used two pointers, fixed-length windows and running totals. I'd like to build on those ideas here by looking at what we can carry forward from the part of the array we've already processed. That way, we don't have to redo the whole calculation at each position.
 
 ## A. Two pointers moving in the same direction
+
+Read and write pointers let us update a sequence in place.
 
 In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself.
 
@@ -43,6 +47,8 @@ The returned length tells us how much of the array is meaningful; the remaining 
 
 ## B. Variable-size sliding windows
 
+A variable-size window expands or shrinks to satisfy a condition.
+
 Suppose you are comparing stretches of a time series, but the length is not fixed. You want the longest run of observations meeting a condition. If adding a new observation breaks the rule, and removing observations from the beginning can restore it, the earlier window already contains most of the information needed for the next candidate. The important question is whether shrinking a window can actually repair the condition. Unlike a fixed moving average, a variable window chooses its own length.
 
 With a fixed window, we've decided on its length before the scan starts. For a longest consecutive range satisfying a rule, we can instead use the right index to extend the window, then remove entries at the left until the rule holds again.
@@ -73,6 +79,8 @@ Before adding a character the window contains no duplicate. Only the new charact
 
 ## C. When shrinking a window works
 
+Shrinking works when removing entries changes the condition predictably.
+
 Consider finding the shortest nonempty consecutive range with sum at least target, when every entry is positive and target is positive. Extend right until the sum is large enough. Then repeatedly remove the leftmost entry while the sum is still large enough, recording the lengths before each removal.
 
 ~~~array
@@ -95,6 +103,8 @@ Removing a positive value can only decrease the sum. Once the sum is too small, 
 Negative numbers break that reasoning. For target 4 and array `[-2,5]`, the total is 3, but the one-entry range `[5]` qualifies. A routine that only shrinks when its total reaches the target would miss it. Do not apply a sliding window just because a problem mentions consecutive entries. Check whether the condition behaves predictably when the window grows or shrinks.
 
 ## D. Prefix sums and unknown endpoints
+
+Prefix sums let us find ranges with unknown endpoints.
 
 A bank statement may contain both deposits and withdrawals. To find all periods in which the balance increased by exactly $k$, do not require every individual transaction to be positive. The balance at the start must be $k$ less than the balance at the end. Think of drawing the cumulative balance as a time-series plot: at each new point we are looking for earlier points on the horizontal line at height $P[r]-k$. A hash table counts how often that height has appeared. This is how an algebraic rearrangement becomes an algorithm.
 
@@ -136,6 +146,8 @@ Time and extra storage are expected $O(n)$ and $O(n)$, respectively. The [Hash T
 
 ## E. Difference arrays
 
+A difference array records changes rather than individual values.
+
 The relation between a sequence and its first differences is a discrete counterpart of differentiation and integration. If a payment rate increases at a date and returns to normal at a later date, we only need two change records. Adding the changes successively reconstructs the rate at every date. A difference array stores those changes rather than repeatedly updating every date inside each interval.
 
 ~~~tikz A temporary increase represented by two change markers and its accumulated level
@@ -176,6 +188,8 @@ FOR i FROM 0 TO n-1
 The two markers cost constant work per update. With $q$ updates, the complete operation needs $O(n+q)$ time and $O(n)$ auxiliary space. This works when we can process all updates before answering the final values. If sums must be queried between updates, a more specialised structure such as a Fenwick tree may be appropriate.
 
 ## F. Two-dimensional prefix sums
+
+Two-dimensional prefix sums let us calculate rectangular totals.
 
 Think of the familiar area problem where a large region is trimmed by removing strips. If the strips overlap, the overlap is removed twice. Adding it back once corrects the result. In a pixel grid, a rectangular sum uses the same inclusion-exclusion idea, with discrete cells rather than continuous area. This reasoning explains the signs in the formula before we implement it.
 

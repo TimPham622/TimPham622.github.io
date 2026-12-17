@@ -4,10 +4,14 @@ group: Algorithms
 order: 28
 ---
 
+Dynamic programming stores and reuses solutions to subproblems.
+
 
 We've already used recursion to express an answer in terms of smaller answers. Sometimes, though, several branches of the computation need exactly the same result. Instead of calculating it every time, we can store it when we first work it out. That's the idea we'll develop into dynamic programming (DP).
 
 ## A. The problem with repeated recursion
+
+Repeated recursive calls can calculate the same result many times.
 
 Think of calculating a loan balance month by month. Once we've worked out the balance for month one, we can use it to find month two. I'd keep those balances in a table rather than calculate months zero through eleven again whenever I need another result.
 
@@ -44,6 +48,8 @@ The two `ways(2)` calls have identical inputs and identical answers. The direct 
 
 ## B. Top-down dynamic programming
 
+Top-down dynamic programming solves states recursively and caches their answers.
+
 Imagine a student filling in an incomplete recurrence table only when a later calculation requests an earlier cell. Once a cell is filled, it can be read by any later calculation. Top-down memoisation works in that order: start with the requested answer, discover its dependencies, and save each result when it returns. The table is not a list of function calls; it is a collection indexed by the information that determines the answer.
 
 
@@ -63,6 +69,8 @@ FUNCTION ways(n)
 This is memoisation, first introduced in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/). It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are $n+1$ states, so time and memory are $O(n)$. The stack still has linear depth.
 
 ## C. Bottom-up dynamic programming
+
+Bottom-up dynamic programming solves states in dependency order.
 
 A spreadsheet that calculates monthly account balances uses the opposite order. Fill the initial row, then fill rows in increasing month order. When a formula needs an earlier row, the answer already exists. In dynamic programming we can do the same whenever there is an order in which every required smaller state comes first.
 
@@ -101,6 +109,8 @@ There are no suspended calls. Every table entry refers only to earlier entries. 
 
 ## D. Designing states and transitions
 
+A state records the information needed to determine a subproblem's answer.
+
 In financial mathematics the current balance is sufficient to calculate the next balance if the interest rate and payment are fixed. We do not need the entire history of deposits to determine the next state. That is a good model for choosing a dynamic programming state: keep every part of the past that can affect future choices, but discard details that cannot affect the answer.
 
 If two partial solutions have the same remaining capacity and the same set of items still available, their future options are identical. We can keep the best result for that state instead of preserving every different history that reached it. Choosing a state that forgets an important constraint, however, would merge questions with different answers.
@@ -125,6 +135,8 @@ RETURN dp[W]
 If there are $c$ coin denominations, time is $O(Wc)$ and auxiliary space is $O(W)$. This is polynomial in the numerical amount, not necessarily its number of binary digits.
 
 ## E. The 0/1 knapsack problem
+
+The 0/1 knapsack problem selects whole items within a capacity limit.
 
 A linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.
 

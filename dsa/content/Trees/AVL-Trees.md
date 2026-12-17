@@ -4,7 +4,11 @@ order: 40
 description: Derive balancing, rotations and logarithmic height; implement AVL insertion and deletion.
 ---
 
+An AVL tree is a binary search tree that balances itself by subtree height.
+
 ## A. Keeping paths short
+
+Balancing keeps search paths short.
 
 Imagine designing a classification questionnaire. A useful yes-or-no question divides the remaining possibilities into reasonably sized groups. If it always separates just one possibility, the next question still has almost the entire problem to solve. A search tree can deteriorate in exactly that way. AVL balancing does not guarantee equal numbers of nodes on both sides, but it prevents a large difference in their heights, which is the quantity that controls the length of a search.
 
@@ -29,6 +33,8 @@ At every node, the balance factor must be -1, 0 or 1. The two child subtrees may
 The distinction I want to make here is that we're measuring heights, rather than counting nodes. The tree doesn't have to be complete. We'll keep the height in each node, so to check its balance we don't need to visit both subtrees. When something changes, we can update the height using the values stored in its children.
 
 ## B. Rotations
+
+Rotations change the tree's shape without changing its key order.
 
 Write three keys in increasing order, $a<b<c$. If $c$ is the root and $b$ and $a$ form a long left branch, we can make $b$ the new root. The inequality stays the same: $a$ is still smaller and $c$ is still larger. A rotation generalises that rearrangement to whole subtrees. The subtrees contain intervals of possible keys, so each has a uniquely determined place in the new arrangement. This is why we can change the shape without re-sorting the keys.
 
@@ -171,6 +177,8 @@ FUNCTION erase(p, x)
 The replacement child in a zero- or one-child deletion is already balanced. All ancestors must still be checked, because the shorter subtree can make its parent unbalanced. Insertion may need one single or double rotation at the first unbalanced ancestor; deletion can require repairs at several ancestors. The same repair function handles both.
 
 ## E. Why height stays logarithmic
+
+The AVL balance rule keeps height logarithmic in node count.
 
 The minimum possible number of nodes at each height is a recurrence relation. To create a tree of height $h$ with as few nodes as possible, one child needs height $h-1$, and the AVL condition allows the other child to be no shorter than $h-2$. These are two smaller instances of the same minimum-node question. The recurrence resembles a Fibonacci sequence. Its growth supplies the reason a tree with a fixed number of keys cannot acquire an arbitrarily large height.
 

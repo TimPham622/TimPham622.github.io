@@ -4,7 +4,11 @@ order: 20
 description: Derive recursive and iterative depth-first traversal and queue-based breadth-first traversal.
 ---
 
+Tree traversal visits nodes in a chosen order.
+
 ## A. Choosing an order
+
+Depth-first traversal follows branches; breadth-first traversal visits levels.
 
 When we read a probability tree, we can follow one sequence of outcomes all the way to its end, then return to try another. Alternatively, we could look at all the first-stage possibilities before moving down to the second stage. We call these approaches depth-first and breadth-first respectively. We'll visit the same nodes with either method, but we'll see their information in a different order.
 
@@ -58,6 +62,8 @@ Inorder gives sorted values for a binary search tree, but not for every binary t
 
 ## C. Iterative depth-first search
 
+Iterative depth-first search uses an explicit stack.
+
 The [call stack](/DSA-Guide/Recursion/Call-Stack/) remembers unfinished recursive calls. We can represent that same work explicitly using a stack.
 
 A convenient general method stores pairs (node, emit). A false emit flag means expand this node; a true flag means visit its value. Push actions in reverse of the order in which we want them to run, because a stack removes the most recently pushed item first.
@@ -90,6 +96,8 @@ For preorder, the visit action is pushed last and therefore runs first. The left
 
 ## D. Breadth-first search
 
+Breadth-first search visits nodes level by level.
+
 Suppose you want to find the nearest descendant in a family tree with a particular characteristic. The root's children are one edge away, grandchildren two edges away, and so on. Checking a great-grandchild before another child could return a more distant match. By visiting every level before the next, breadth-first search guarantees that the first matching level is the nearest one in edge count. This idea later extends to networks with cycles.
 
 Breadth-first search (BFS) visits a tree level by level. Use a queue so the nodes discovered earliest are processed first.
@@ -121,6 +129,8 @@ PROCEDURE bfs(root)
 The queue contains discovered but not yet visited nodes. Since every node in a tree has only one parent, we do not need a separate visited set here. Graph traversal later will need a way to handle repeated connections.
 
 ## E. Work and memory
+
+Traversal time depends on node count; working space depends on the structure.
 
 Let $n$ be the number of nodes, $h$ the height, and $w$ the maximum number of nodes on any level. Each traversal visits all $n$ nodes and examines at most two children per node. Its time is $\Theta(n)$ for a nonempty tree.
 

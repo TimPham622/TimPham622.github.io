@@ -4,10 +4,14 @@ group: Algorithms
 order: 26
 ---
 
+Disjoint-set union tracks groups that can be merged.
+
 
 Say we're connecting computers with cables, one at a time. After each cable is added we'd like to know whether two computers belong to the same connected group. We could run BFS again for every addition, but we'd keep doing work we've already done. I'd rather keep track of the groups as they change.
 
 ## A. Groups and representatives
+
+Each disjoint set has a representative identifying its group.
 
 Picture a class where every student starts out working alone. When two study groups merge, everyone in either group now belongs to the combined group. Instead of updating every student's record, we'll give each group a representative and link one old representative to the other. We can then follow those links to find a student's group. In mathematical terms the groups form a partition of a set: each element belongs to exactly one group.
 
@@ -31,6 +35,8 @@ We'll store parent links, with each representative pointing to itself. To find t
 
 ## B. Union by size and rank
 
+Union by size or rank keeps the representative trees shallow.
+
 Think of a geometric sequence. When a small group is attached to a group at least as large, its members become part of a group at least twice their previous size. For any one member to gain another level in the representative tree, another doubling must occur. After $k$ such increases its group must contain at least $2^k$ members. Since the entire collection contains only $n$ elements, $2^k\le n$ and hence $k\le\log_2 n$. That is the reason attaching the smaller group to the larger one prevents a long chain.
 
 ::: why Doubling and depth
@@ -45,6 +51,8 @@ Attaching a large tree below a small tree could make many paths longer. Store th
 Union by rank is an alternative: maintain an upper estimate of tree height, attach lower rank to higher rank, and increase the winning rank only when ranks tie. Do not confuse rank with the actual height after path compression.
 
 ## C. Path compression
+
+Path compression shortens the links traversed during future searches.
 
 When `find(x)` follows a chain to the root, we have learned that every node on that chain belongs to the same group. Make each of those nodes point straight to the root. Future searches are shorter.
 

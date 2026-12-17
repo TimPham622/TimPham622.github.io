@@ -5,6 +5,8 @@ order: 17
 description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
 ---
 
+We can represent connections using edge lists, matrices or adjacency lists.
+
 A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
 
 Imagine we have five computers, A, $B$, $C$, $D$ and $E$, on a network with direct connections between some of them. We might want to check whether A is connected directly to $C$, find the computers that can receive data directly from $B$, or work out how much memory we need to represent the network.
@@ -65,6 +67,8 @@ We store $E$ pairs and $V$ node records, using $O(V+E)$ space. When all node IDs
 
 ## C. Adjacency matrices
 
+An adjacency matrix records connections in a table indexed by two vertices.
+
 Consider a connectivity matrix. In an unweighted network, use a 1 if a direct connection exists and a 0 if it does not. A row represents the starting vertex and a column represents the destination. Reading one row is like reading all the possible next moves from one location.
 
 ::: why Two-step connections
@@ -121,6 +125,8 @@ The [Two-dimensional arrays lesson](/DSA-Guide/Arrays/Two-Dimensional/) explains
 
 ## D. Adjacency lists
 
+An adjacency list stores the neighbours of each vertex.
+
 The matrix reserves a position for every possible connection. Most positions may be zero. Instead, keep a separate collection of existing neighbours for each node.
 
 ~~~tikz Adjacency list with A connected to B and C, B to A C and D, C to A and B, D to B, and E empty
@@ -163,6 +169,8 @@ If a program frequently asks whether two nodes are connected, it can use a hash 
 ~~~
 
 ## E. Direction and cost
+
+Edges can have a direction and a weight.
 
 ### Directed connections
 
@@ -212,6 +220,8 @@ For weighted matrices, use a separate missing-edge marker such as `NONE`, rather
 A self-loop connects a node to itself. If allowed, it uses a diagonal matrix position or a neighbour entry referring to the same node. Our undirected examples store such an entry once. Repeated edges between the same two nodes require a convention: an edge list can store several records, while a single matrix cell cannot distinguish them unless it stores a collection or count. The following conversion routines assume at most one edge per ordered pair, and no self-loops, so no information is lost.
 
 ## F. Comparing representations
+
+The best representation depends on the number of edges and the operations needed.
 
 For $V$ nodes with no self-loops, each node could connect to $V-1$ others. That gives $V(V-1)$ possible ordered pairs. In a two-way network each pair would be counted twice, so at most $V(V-1)/2$ distinct edges are possible.
 

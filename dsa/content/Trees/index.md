@@ -5,6 +5,8 @@ order: 8
 description: Learn tree structure, traversal, binary search trees and AVL balancing.
 ---
 
+A tree connects nodes in a branching hierarchy.
+
 A probability tree helps us follow several possible outcomes of an experiment. Instead of writing one long list of possibilities, we draw a branch for each choice and attach the next choices to that branch. A computer tree organises information in much the same shape. The links need not represent probabilities; they might represent folders, ranges of keys or parts of a calculation. The useful feature is that a large problem can be separated into smaller branches.
 
 So far we've used linked lists, where each node takes us to the next one. Now we'll let a node lead to several other nodes. Once we arrange the collection into branches, choosing a branch can rule out a large part of the collection.

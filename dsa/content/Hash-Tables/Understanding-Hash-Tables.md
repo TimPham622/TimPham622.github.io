@@ -4,7 +4,11 @@ order: 10
 description: Derive key-value lookup, direct addressing, hashing and the basic map and set operations.
 ---
 
+Hash tables turn keys into positions where we can look for entries.
+
 ## A. Looking up information
+
+A lookup retrieves information associated with a key.
 
 A school stores the locker assigned to each student.
 
@@ -49,6 +53,8 @@ If the ID isn't there, we'll end up inspecting all $n$ records. The worst-case t
 ~~~
 
 ## B. Maps and sets
+
+A map associates keys with values; a set records membership.
 
 We can borrow the idea of membership from mathematical sets. For a set, we only need to know whether an element is present, irrespective of how often it was written down. A map is closer to a function with a finite domain: each stored key has one associated value. Different keys can share a value, but each key identifies its own entry. That's how I'd decide between a set for membership and a map for lookup or frequency counting.
 
@@ -116,6 +122,8 @@ The final size is 1. Updating key 12 did not create a second entry.
 
 ## C. Direct addressing
 
+Direct addressing uses the key itself as an array index.
+
 Imagine a different school where student IDs are consecutive integers from 0 to 7. We could create eight array cells, one for each possible ID. The ID itself is the index.
 
 ~~~tikz Direct addressing uses a student ID as the array index; a dash denotes an unused cell.
@@ -140,6 +148,8 @@ But suppose IDs can be any integer from 0 to 999,999, even if the school has onl
 Let $U$ be the number of possible keys and $n$ be the number of keys actually stored. Direct addressing uses $\Theta(U)$ space, not $\Theta(n)$. For the school with a million possible IDs, the same million cells are needed whether 10 students or 1,000 students attend. Most cells would be empty. This is wasteful when $n$ is much smaller than $U$. It also does not directly accommodate arbitrary strings such as student names.
 
 ## D. Compressing keys into indices
+
+A hash function helps map a key to a position in a finite table.
 
 A clock illustrates the remainder operation. Adding twelve hours returns to the same numbered position on a twelve-hour clock. The hour number has not uniquely identified the original elapsed time, but it gives us a position in a fixed range. For a table with $m$ slots, taking the remainder after division by $m$ does the same thing. Keys separated by a multiple of $m$ share a slot.
 
@@ -216,6 +226,8 @@ For a fixed table configuration, equal keys must produce equal hash codes. Unequ
 A useful hash function spreads typical keys across the available positions. Modulo alone may distribute some data poorly: a sequence of keys that differ by multiples of $m$ maps to a single position.
 
 ## E. Hashing strings
+
+String hashing combines character codes into a numeric hash.
 
 Treat a string's character codes as coefficients of a polynomial, with powers of a chosen base as place values. Instead of separately constructing every power, evaluate from left to right: multiply the accumulated value by the base, then add the next character code. This is the same place-value reasoning as reading a decimal number. Taking remainders during each step keeps the running value manageable; the hash is a storage aid, not a unique representation of the string.
 

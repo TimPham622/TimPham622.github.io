@@ -4,7 +4,11 @@ order: 10
 description: Derive base cases, recursive cases and correct termination.
 ---
 
+A recursive function needs a smaller subproblem and a stopping case.
+
 ## A. A smaller version of the same problem
+
+A recursive case expresses the answer using a smaller instance of the problem.
 
 Suppose we want the total cost of a row of numbered items. If we know the cost of all except the last, we only need to add the final item. Let $S_n$ be the sum of the first $n$ costs. Then
 
@@ -87,6 +91,8 @@ For $n=3$ the answer is 3 times the result for 2, which is 2 times the result fo
 :::
 
 ## D. Termination and correctness
+
+A recursive algorithm must terminate and return the correct result.
 
 Mathematical induction provides a way to check a recursive algorithm. For a nonnegative integer input, first check the base result. Next assume the function works for the smaller size it calls. Under that assumption, show that its remaining work produces the correct larger answer. For the sum above, if $S_{n-1}$ really is the sum of the first $n-1$ values, adding the next value gives exactly the first $n$.
 

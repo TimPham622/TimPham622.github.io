@@ -4,10 +4,14 @@ group: Algorithms
 order: 15
 ---
 
+Efficient sorting reduces the work needed to order large collections.
+
 
 We've seen that selection, bubble and insertion sort can all take quadratic work. I'd now like to use what we know about recursion and heaps to deal with larger inputs, without going through nearly the whole array again and again.
 
 ## A. Partitioning
+
+Partitioning groups values according to a pivot.
 
 A statistics problem may ask which observations fall below a chosen cut-off, equal it or above it. To answer that question we do not need a fully ordered data set. We need only three groups defined by an inequality. Partitioning performs that grouping in the original array. For a pivot $p$, every value belongs in exactly one of the sets $x<p$, $x=p$ or $x>p$. Once the grouping is finished, a comparison between any member of the first and last groups is unnecessary: we already know their order relative to one another.
 
@@ -59,6 +63,8 @@ Each iteration shrinks the unexamined region by one, giving linear work and cons
 
 ## B. Quicksort
 
+Quicksort recursively sorts the partitions around a pivot.
+
 Suppose a large batch of marked work is distributed among several graders. First divide the marks into those below, equal to and above a cut-off. The two remaining groups can be ordered independently, and we already know which group belongs first. That is the recursive step of quicksort. If a cut-off puts almost everything into one group, the next stage has nearly as much work as the first. The sizes of the groups determine whether division really saves time.
 
 After partitioning, recursively sort the smaller and larger regions. Leave the equal region alone. A range of length zero or one is already sorted.
@@ -93,6 +99,8 @@ If every split is roughly even, each level of calls processes about $n$ entries 
 
 ## C. Quickselect
 
+Quickselect finds an entry of a specified rank without sorting everything.
+
 Finding a median is a rank question. If all we need is the middle observation, arranging the smallest half internally has no effect on the answer. Once a partition shows that the middle rank falls in one group, the other group can be left unordered. This is the extra saving of quickselect compared with quicksort. The argument works for any requested rank, including a quartile position.
 
 Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based $k$, if `lt <= k < gt`, the answer is the pivot. If $k$ is smaller than `lt`, continue only on the smaller region. Otherwise continue on the larger region.
@@ -113,6 +121,8 @@ FUNCTION quickselect(a,k)
 With balanced partitions the work is $n+n/2+n/4+\cdots$, less than $2n$. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.
 
 ## D. Merge sort
+
+Merge sort recursively sorts halves and merges them.
 
 Imagine two school classes that have already put their results in ascending order. To combine their lists, you only need to compare the first unused result from each class. All later results in each class must be at least as large as its first unused result. This establishes a very useful local decision: the smaller front value is the next overall value. Repeating it produces an ordered combination without sorting all the values again.
 
@@ -151,6 +161,8 @@ FUNCTION merge_sort(a)
 A merge of $m$ entries performs at most $m-1$ comparisons and writes $m$ entries. At a level, all ranges together contain $n$ entries; each level costs linear work and the number of levels grows logarithmically. Time is $\Theta(n\log n)$, auxiliary space $O(n)$ for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.
 
 ## E. Heapsort
+
+Heapsort repeatedly extracts an extreme value from a heap.
 
 Think of selecting successive winners from a competition. Instead of rechecking every score after announcing a winner, maintain the heap property that makes the highest remaining score easy to find. Move that score to its final rank and repair only the affected path. This changes selection sort's repeated full scans into repeated logarithmic repairs.
 

@@ -13,11 +13,13 @@ Install a TeX distribution with TikZ and standalone, plus Poppler (pdftocairo), 
 - Callouts begin with ::: example Title, ::: definition Title, ::: rule Title, ::: note Title or ::: why Title and end with ::: on its own line. Examples are numbered automatically.
 - Static tree and array diagrams compile through TikZ. Use a fenced heap block containing JSON: {"values":[9,5,7],"highlight":[0],"caption":"A max-heap."}. Optional arrayOnly: true draws only the array. Highlight indices refer to zero-based array positions. Values must be finite numbers; diagrams support 1–15 nodes.
 - Only actual Markdown pages appear in navigation. Chapter and guide contents lists are generated automatically. No placeholder or broken links.
-- Content and illustrations should be original. Start with the problem or concept, derive the mechanism, use worked examples, and introduce mathematical notation when it helps. No exercises or generic prologues.
+- Content and illustrations should be original. State the concept directly, then introduce the problem and derive the mechanism, use worked examples, and introduce mathematical notation when it helps. No exercises or generic prologues.
 
 The guide is generated independently of React and the CMS. npm run build includes it automatically. Do not edit generated files in build/ or gh-pages.
 
 ## Writing voice and editorial revisions
+
+Every chapter introduction, individual lesson and major conceptual subsection must open with a plain explanation of what the topic is or does, before any analogy or example. Keep it under 40 words, normally one short sentence: "Binary search repeatedly halves a sorted search range." Continue in the conversational lecturer voice after that. Keep existing formal definitions and the owner's writing verbatim; do not repeat an opening that already explains the concept. This rule does not apply to individual LeetCode problems or their solutions.
 
 Write the explanatory body as though a lecturer is working through the example with the reader. Use natural first-person language ("I'd approach this by", "we can see") and contractions where they fit. Let paragraphs follow the reasoning rather than a fixed length or sentence pattern. Avoid rhetorical questions, tangents, informal asides and repetition. Keep formal definitions, complexity tables, mathematical proofs and notation precise and unchanged in style-only revisions.
 
@@ -85,7 +87,7 @@ When planning a new chapter, actively seek relevant Commons photographs for natu
 
 ## Clarity audit for new and revised lessons
 
-Use ordinary wording before introducing technical terms. Explain the problem, derive a simple solution, trace its behaviour on a small input, show why a faster method is needed, and introduce the faster method in pseudocode before language-specific code. Define mathematical symbols before using them; show intermediate steps, conditions, and boundary cases. A clear longer explanation is preferred to skipping reasoning. Check that diagrams, example tables, pseudocode and implementations agree. Keep the existing URLs and contextual Commons photographs; no fixed image quota or new exercises. The detailed permanent requirements are in AGENTS.md.
+Use a short, direct concept opening before any analogy. Explain technical terms in ordinary wording. Explain the problem, derive a simple solution, trace its behaviour on a small input, show why a faster method is needed, and introduce the faster method in pseudocode before language-specific code. Define mathematical symbols before using them; show intermediate steps, conditions, and boundary cases. A clear longer explanation is preferred to skipping reasoning. Check that diagrams, example tables, pseudocode and implementations agree. Keep the existing URLs and contextual Commons photographs; no fixed image quota or new exercises. The detailed permanent requirements are in AGENTS.md.
 
 ## Collapsible code blocks (all lessons)
 

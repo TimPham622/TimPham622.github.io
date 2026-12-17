@@ -4,7 +4,11 @@ order: 30
 description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
 ---
 
+We can implement a hash map using chaining or probing.
+
 ## A. What our map must do
+
+Both map implementations must support lookup, insertion, updates and removal.
 
 Picture two ways of filing the same student register. With chaining, a labelled drawer can hold several folders. With probing, if the drawer is full we follow a rule for checking other drawers. Either way, I'd still check the full student ID before returning a record. The drawer number alone doesn't identify the student.
 
@@ -81,6 +85,8 @@ Before reading the code, connect the fields in both classes to the earlier diagr
 The C++ and Python sections are independent implementations of the same design. You can read just the one that matches your preferred language.
 
 ## C. C++ implementations
+
+The C++ implementations store integer keys and values.
 
 ### Separate chaining
 
@@ -295,6 +301,8 @@ int main() {
 ~~~
 
 ## D. Python implementations
+
+The Python implementations follow the same collision strategies.
 
 ### Separate chaining
 

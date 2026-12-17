@@ -4,10 +4,14 @@ group: Algorithms
 order: 25
 ---
 
+Shortest-path algorithms find routes with minimum cost.
+
 
 Imagine we're writing a navigation program and have several ways of reaching a destination. A route along two slow roads might take longer than a route along three fast ones. In this case, counting connections isn't enough. We need to add up the edge weights.
 
 ## A. Distances and relaxation
+
+Relaxation improves a distance estimate using a newly considered route.
 
 In a network, the route with the fewest connections need not have the lowest total cost. Imagine travelling by bus. A direct service might take longer than two shorter services. Adding travel times gives the cost of a complete route; the number of services alone cannot determine it.
 
@@ -35,6 +39,8 @@ If this is smaller than `d[v]`, replace `d[v]` and remember $u$ as the predecess
 A direct edge $A\to B$ costs 5. Through $C$ it costs $2+1=3$, so relaxation changes B's distance to 3. Through $B$ we can then reach $D$ with cost 6.
 
 ## B. Dijkstra's algorithm
+
+Dijkstra's algorithm finds shortest paths with nonnegative edge weights.
 
 Imagine a wave spreading through a transport network, where moving along each connection takes its nonnegative travel time. The first arrival at a location is the cheapest arrival. Once the next earliest arrival is chosen, continuing from a later arrival cannot go backwards in time and beat it. Dijkstra simulates this ordering with tentative distances and a priority queue. The wave is a model of accumulated cost, not physical distance.
 
@@ -86,6 +92,8 @@ Each settled vertex scans its edges once; each successful relaxation adds an ent
 Zero-weight edges are fine. Negative weights break the argument. For example, $A\to B$ costs 2, $A\to C$ costs 5 and $C\to B$ costs -10. $B$ appears cheapest first but the later path costs -5. Do not settle $B$ using Dijkstra.
 
 ## C. Bellman–Ford
+
+Bellman–Ford repeatedly relaxes edges and can handle negative weights.
 
 Consider a balance that changes by additions and deductions along a sequence of transactions. A later deduction can make a route that looked expensive earlier end up cheaper. That is exactly what breaks the earliest-arrival reasoning when edges have negative weights. Instead of finalising a vertex permanently, Bellman–Ford repeatedly checks whether combining a known route with another edge improves the answer. The number of edges allowed in a route gives us a useful sequence of smaller questions.
 

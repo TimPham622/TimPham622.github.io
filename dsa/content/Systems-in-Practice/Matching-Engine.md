@@ -4,6 +4,8 @@ order: 2
 description: Build a small limit-order book with price priority, FIFO queues and partial fills.
 ---
 
+A matching engine pairs compatible buy and sell orders.
+
 Imagine two people want to trade the same item. One person offers to sell five units for 101 price ticks each. Another is willing to buy up to seven units and pay as much as 103 ticks. A trade can happen because the buyer's limit is at least the seller's price.
 
 Now suppose two sellers are both asking 101. We need a rule for deciding which order trades first, and a way to handle a buyer who wants more units than that seller has.
@@ -52,6 +54,8 @@ ID 3 has bought all seven units, so no part of it rests. ID 2 has two units stil
 
 ## B. Price levels and FIFO
 
+Orders at the same price are processed in arrival order.
+
 A simple list of all orders would work, but finding the best compatible price could require scanning every order. Instead, gather all orders with the same price into a **price level**.
 
 Each price level holds a FIFO queue. We only need to inspect the **front** of the best opposing level. When an order is fully filled, remove it from the front. When its entire level becomes empty, remove the level itself.
@@ -81,6 +85,8 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 That comparison is important. A buy with a limit of 100 does **not** match a resting sell at 101. The order stays in the book rather than trading at a price the buyer did not agree to.
 
 ## C. Walk through one incoming order
+
+An incoming order trades against compatible resting orders until it is filled or blocked.
 
 Now add the loop. Start with the incoming quantity. While it is positive, look at the best opposing level. If there is no such level, or the prices do not cross, stop matching.
 
@@ -122,6 +128,8 @@ The last rule also tells us when to stop. If there is no match, *do not* skip a 
 
 ## D. Follow partial fills
 
+A partial fill reduces an order's remaining quantity.
+
 Continue the earlier example. ID 2 still offers two units at 101.
 
 Now a buyer (ID 4) submits a buy for one unit at 100. The best sell price is 101, so nothing crosses. ID 4 waits as a bid at 100.
@@ -135,6 +143,8 @@ A real exchange must also deal with cancellations, amendments, order types, trad
 :::
 
 ## E. Cost and standard libraries
+
+Matching cost depends on how many orders trade and how price levels are maintained.
 
 Let $N$ be the number of resting orders, $P$ the number of distinct resting price levels (at most the initial number plus one during a submission) and $T$ the number of trades made by one new order. Let $U$ be the number of IDs accepted over the engine's lifetime. Our duplicate-ID set keeps $O(U)$ history even after fills.
 

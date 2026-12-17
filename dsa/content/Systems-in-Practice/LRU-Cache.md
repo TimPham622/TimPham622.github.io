@@ -4,6 +4,8 @@ order: 1
 description: Combine a hash map and a doubly linked list to keep recently used entries.
 ---
 
+An LRU cache evicts the least recently used entry when it runs out of room.
+
 Imagine a small cache with room for two web pages. You open page A and then page B. Next you return to A. Now page C arrives and there is no space left. Which page should go?
 
 If we always remove the oldest *inserted* page, we would remove A. But you just used A. Page B is the one you have gone longest without using. That is the idea behind **least recently used**, or **LRU**, eviction.
@@ -11,6 +13,8 @@ If we always remove the oldest *inserted* page, we would remove A. But you just 
 We'll build a cache with integer keys and values. I'll limit the number of entries rather than the number of bytes, and leave out expiry times and persistent storage. What we need to work out is how to find a key and update its recency without going through the other entries.
 
 ## A. Behaviour before storage
+
+Cache reads and writes update the order of use.
 
 We need only two operations:
 
@@ -41,6 +45,8 @@ Notice that recency measures **use**, not insertion time. We also need a clear r
 
 ## B. Why one data structure is insufficient
 
+A hash map finds entries; a linked list tracks recency.
+
 I'd start with a hash map. Recall from [Hash tables](/DSA-Guide/Hash-Tables/) that we can find a key in expected constant time. That doesn't tell us which entry was used longest ago, though. We could give each entry a timestamp and search for the oldest one whenever we're out of space, but that costs $O(n)$ time for $n$ stored entries.
 
 Now try a list ordered from least recent to most recent. Eviction is easy: remove the first entry. If we already have a reference to some node, we can move it to the end quickly. But finding a particular key by walking the list can still take $O(n)$ time.
@@ -53,6 +59,8 @@ So let each structure handle the part it does well:
 The map does not point to a copy of the entry. It points to the *same node* that is in the list. When that node moves, the map reference remains valid.
 
 ## C. The two links we must maintain
+
+The map and linked list must refer to the same entries.
 
 Each list node stores its key, value, previous node and next node. We will place two permanent, empty sentinel nodes at the ends, called **head** and **tail**. Real entries always sit between them.
 
@@ -115,6 +123,8 @@ PROCEDURE PUT(key, value)
 The eviction order matters: we must erase the map entry for the evicted key. Otherwise, a later GET would find a pointer to an entry that is no longer part of the cache. In C++, that could be a dangling pointer.
 
 ## E. Cost and standard libraries
+
+A map and doubly linked list allow expected constant-time cache operations.
 
 Let $n$ be the number of stored entries and $k$ the capacity. A hash-map lookup is **expected** $O(1)$ under normal hashing assumptions. Unlinking and appending a known node each take $O(1)$. Consequently, GET takes expected $O(1)$ time and PUT takes expected amortised $O(1)$ time: an occasional hash-table resize can make one insertion slower, but its cost is spread across insertions. An individual hash lookup can still be worse in an adverse collision case.
 

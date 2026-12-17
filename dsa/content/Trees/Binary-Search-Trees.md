@@ -4,7 +4,11 @@ order: 30
 description: Search, insert and delete distinct keys using the ordering of entire subtrees.
 ---
 
+A binary search tree stores keys in left-to-right order.
+
 ## A. Finding a key
+
+Search uses the ordering rule to discard one subtree.
 
 Think of an inequality on a number line. If a chosen boundary is $b$, every number smaller than $b$ belongs on its left, and every greater number belongs on its right. A binary search tree makes that division repeatedly. At a node with key $b$, the ordering condition applies to the entire subtree, not just to its immediate children. A search for a smaller key can therefore ignore the whole right subtree.
 
@@ -82,6 +86,8 @@ In the pictured tree, 5 is smaller than 8, larger than 4 and smaller than 6. It 
 :::
 
 ## C. Deletion
+
+Deletion removes a key while preserving search-tree order.
 
 Removing a boundary value must leave the lower and upper groups in order. If both groups exist, the smallest value in the upper group is the next possible boundary. Every remaining value on the left is still smaller, and every remaining value on the right is greater. That explains why the inorder successor is a valid replacement rather than an arbitrary descendant.
 

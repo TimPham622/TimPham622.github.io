@@ -4,7 +4,11 @@ order: 20
 description: Apply binary heaps to priority queues, implement their operations, and solve introductory heap problems.
 ---
 
+A priority queue retrieves items according to priority.
+
 ## A. What is a priority queue?
+
+A priority queue selects items by priority rather than arrival time.
 
 A queue at a hospital reception might initially follow arrival order, but a triage system has a different goal: the most urgent case should be selected next. A priority queue stores items with a comparable priority. It does not need to know the complete order of every waiting item just to identify the next one. The heap is one way to implement this behaviour. Equal priorities need a tie-breaking rule if arrival order matters.
 
@@ -76,6 +80,8 @@ In the example above, reading the top returns 10. If we read the top again witho
 
 ## C. Inserting an item: sift up
 
+Sift up moves a newly inserted item towards its correct position.
+
 Imagine adding a new score to the bottom of a hierarchy whose rule is that no child outranks its parent. Only the new score can have broken the rule. If it outranks its parent, exchange them and check the next ancestor. Everywhere off that path remains valid. This is a local repair: there is no reason to revisit an unrelated branch.
 
 If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
@@ -111,6 +117,8 @@ Only the path from the inserted node to the root can require repair. Other subtr
 At every swap the inserted value is larger than its old parent. Moving the larger value upward preserves its relationship with the other child of that parent: the other child was no larger than the old parent, so it cannot be larger than the new one. The old parent also remains at least as large as the nodes below its new position, because they were below it before the insertion. The only possible remaining problem is with the new value's next parent. That is why we do not need to check unrelated parts of the tree.
 
 ## D. Removing the highest-priority item: sift down
+
+Removing the root requires restoring the heap property.
 
 Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root's position and delete its old position. This preserves completeness.
 
@@ -192,6 +200,8 @@ An array that grows may occasionally need to copy all its values into a larger a
 
 ## F. Standard library priority queues
 
+Standard libraries provide ready-made priority queues.
+
 In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
 
 | Operation | C++ `std::priority_queue` | Python heapq |
@@ -208,6 +218,8 @@ C++ requires reading top before calling pop if we need the removed value. Python
 The difference between the two default orderings matters. A min-heap can be used for maximum priorities by storing the negative of each priority. If $a>b$, then $-a<-b$, so the smallest negative number represents the largest original number. Convert back by negating again when reading it. Newer Python versions also have explicit max-heap operations.
 
 ## G. Application: scheduling named jobs
+
+A scheduler can use priorities and arrival order to select waiting jobs.
 
 So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.
 

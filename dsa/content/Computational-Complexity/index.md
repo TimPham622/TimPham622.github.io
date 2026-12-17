@@ -4,10 +4,14 @@ group: Advanced topics
 order: 31
 ---
 
+Computational complexity studies the resources needed to solve and verify problems.
+
 
 We've covered ways to sort, search, connect networks and reuse calculations. Even with all of these techniques, we'll encounter problems that are difficult to solve. I want to distinguish two things now: the work involved in finding an answer and the work involved in checking an answer we've been given.
 
 ## A. Decision problems
+
+A decision problem asks for a yes-or-no answer.
 
 Consider a linear programming problem where we're trying to maximise profit subject to several inequalities. Instead of finding the maximum, we could ask whether some feasible choice gives us at least a particular profit. If someone gives us a choice, we can substitute it into the inequalities and the objective function to check it. Finding that choice in the first place may be considerably harder, especially when the choices are indivisible or combinatorial.
 
@@ -19,6 +23,8 @@ When we're measuring input size here, we mean the amount of information needed t
 A polynomial running time is bounded by a fixed power of input length, such as $n^2$ or $n^3$. Polynomial time does not mean instant or practical for every input. It describes how the bound grows as input size increases.
 
 ## B. P and NP
+
+P concerns efficient solving; NP concerns efficient verification of yes-instance certificates.
 
 A completed Sudoku board provides a familiar certificate. We can check that all clues and row, column and box constraints are satisfied by inspecting the board. Producing a solution from a partially filled board is a different task. The complexity classes are about families of inputs of increasing size, not the fixed 9-by-9 puzzle alone. Generalised Sudoku illustrates why efficient checking does not automatically give an efficient way of finding a solution.
 
@@ -46,6 +52,8 @@ NP-hard means at least as hard as every problem in NP under polynomial-time redu
 
 ## C. Reductions
 
+A reduction transforms one problem into another.
+
 Substitution sometimes converts an unfamiliar equation into a form for which we already have a solution method. A reduction uses a related idea, but the transformation applies to whole problems. If every instance of A can be converted into an instance of $B$ in polynomial time, preserving its yes/no answer, then a solver for $B$ also solves A. When proving hardness, the known difficult problem must be the starting point. Reversing the arrow would establish a different statement.
 
 
@@ -66,6 +74,8 @@ The arrow goes from A to $B$. To show $B$ is hard, start with a known hard probl
 The transformation must preserve both yes and no answers and must not do the original exponential search itself. If any NP-complete problem has a polynomial-time algorithm, every problem in NP does.
 
 ## D. SAT
+
+SAT asks whether a Boolean formula can be made true.
 
 A Boolean variable is true or false. A literal is a variable or its negation. A clause is an OR of literals. A formula in conjunctive normal form is an AND of clauses.
 
@@ -116,6 +126,8 @@ A related reduction explains why the clique decision problem is hard. Given a fo
 ~~~
 
 ## E. Travelling salesperson problem
+
+The travelling salesperson problem seeks a minimum-cost tour visiting every vertex.
 
 A Hamiltonian cycle differs from an ordinary route. A tour that visits every vertex has much more structure than a route between two chosen vertices. With $n$ distinct locations, fix one as the start. There are $n-1$ choices for the next location, then $n-2$, and so on. The multiplication principle gives $(n-1)!$ possible orders before taking account of any equivalent reversed tours. Finding a cheap edge locally does not decide which complete order gives the lowest total cost. That is why the growth in candidate tours matters.
 

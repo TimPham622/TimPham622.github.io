@@ -5,6 +5,8 @@ order: 40
 description: Combine familiar data structures into three small working systems.
 ---
 
+Real systems combine data structures to manage several operations efficiently.
+
 Suppose we now stop asking what a hash table or heap does *on its own* and ask what we can build by combining them. We already know how to find a key, preserve arrival order, and choose an item by priority. The next step is to decide which behaviour the system needs, then give each part of that behaviour a suitable data structure.
 
 Now we'll bring some of these ideas together in three small systems. In each one, we'll use two structures: **one finds or orders records; the other tells us what to do next**. As we work through the operations, we'll need to make sure the two structures still agree after every change.

@@ -4,10 +4,14 @@ group: Advanced topics
 order: 30
 ---
 
+Probabilistic structures use randomness to trade memory, accuracy or expected work.
+
 
 Imagine an online service receiving millions of requests. Storing every distinct identifier might become quite expensive. In some situations we still need an exact answer, but in others an estimate or a quick way to rule out possibilities will do. We'll also look at how randomness can help us perform exact operations efficiently on average, which is a separate idea.
 
 ## A. Hashing and randomness
+
+Randomised hashing reduces the risk of repeatedly encountering poor key distributions.
 
 A probability distribution describes the possible outcomes of a random experiment and their probabilities. When analysing hashing, imagine selecting a function from a family of functions before any records are inserted. The random choice is the function, not the answer to every lookup. For a fixed pair of different keys, we can study the probability that the chosen function places them together.
 
@@ -27,6 +31,8 @@ Here $m$ is the number of buckets. The first remainder spreads the keys over $p$
 Randomised algorithms can still always return correct results. Randomised quicksort is an example: random choices affect the running time, not whether the final array is sorted. Such algorithms are called Las Vegas algorithms. Monte Carlo algorithms instead allow some probability of an incorrect or approximate answer in exchange for a useful bound on time or space. A Bloom filter has a one-sided error; HyperLogLog gives an estimate. Neither is a replacement for exact storage when exact answers are required.
 
 ## B. Bloom filters
+
+A Bloom filter tests membership approximately without false negatives under its insertion-only model.
 
 The complementary probability rule explains why we begin by counting zero bits instead of one bits. A particular bit remains zero only when none of the hash positions has selected it. If each selection independently chooses one of $m$ positions uniformly, a single selection misses the bit with probability $1-1/m$. Repeated independent misses multiply. Subtracting the resulting probability from one gives the probability that the bit has become one.
 
@@ -82,6 +88,8 @@ The independence approximation becomes less exact for tiny filters. Increasing $
 
 
 ## C. HyperLogLog
+
+HyperLogLog estimates the number of distinct values in a collection.
 
 Think about tossing a fair coin until the first heads. Getting at least one tails before heads has probability one-half; getting at least two has probability one-quarter. The chance of a longer initial run decays geometrically. If a collection of independent trials contains an unusually long run, that suggests that many trials may have occurred. It does not tell us their exact count.
 
@@ -153,6 +161,8 @@ The implementation below is a teaching HLL for moderate cardinalities with 1024 
 
 ## D. Skip lists
 
+A skip list uses randomly chosen levels to speed up ordered search.
+
 Imagine a bus route with local services that stop at every station and express services that stop at only some stations. To reach a distant station, travel on an express service until continuing would take you past your stop, then switch to a more local service. A skip list maintains several levels of forward links with a similar purpose. Random coin flips decide which entries become express stops; each further level contains about half as many entries in expectation. This geometric decrease is the source of the expected logarithmic search cost. It is not a guarantee that every realised skip list has a perfectly balanced arrangement.
 
 
@@ -197,6 +207,8 @@ PROCEDURE insert(x)
 With sufficiently many possible levels, expected search, insert and removal time is $O(\log n)$, worst case $O(n)$. The expected total links per node are $1+1/2+1/4+\cdots$, less than two, giving expected $O(n)$ storage plus the header. Our fixed cap of 32 levels is intended for practical teaching-sized collections. Randomness affects performance, not correctness.
 
 ## E. Comparing probabilistic choices
+
+Choose a structure according to whether you need exact or approximate answers.
 
 | Structure | Question | Result |
 | --- | --- | --- |

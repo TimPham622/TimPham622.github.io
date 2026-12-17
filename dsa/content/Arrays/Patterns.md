@@ -4,7 +4,11 @@ order: 20
 description: Learn two pointers, fixed-size sliding windows and prefix sums.
 ---
 
+Array patterns reuse information to avoid unnecessary work.
+
 ## A. Two pointers
+
+Two pointers track two positions as we scan an array.
 
 In algebra, solving $a+b=T$ means that choosing one value determines what the other value must be. Suppose we have a sorted list of allowed values. Rather than try every ordered pair, compare the smallest and largest remaining values. If their sum is too small, even pairing the smallest with any smaller partner cannot reach the target. We can rule out the smallest value entirely. This is the same sort of inequality reasoning used to eliminate impossible solutions in a mathematics problem.
 
@@ -69,6 +73,8 @@ This reasoning requires sorted values. Sorting an unsorted array adds its own ti
 
 ## B. Sliding windows
 
+A sliding window maintains information about a moving range.
+
 We can see the same idea when calculating a moving average. Say we're following a three-day average of daily sales. Tomorrow's average will have two of today's observations in it, so it makes sense to keep today's total. Subtract the oldest reading and add the newest. We only need to divide by three when we actually want the average.
 
 ~~~tikz Two consecutive three-observation windows share their middle observations
@@ -124,6 +130,8 @@ The first loop adds $k$ values and the second moves the window $n-k$ times. Sinc
 Initialise best with the first actual sum rather than zero, since every window could have a negative sum. This fixed-size method works with negative numbers. A variable-size window requires separate reasoning.
 
 ## C. Prefix sums
+
+Prefix sums store running totals for fast range sums.
 
 The Fundamental Theorem of Calculus gives a familiar reason for storing running totals. Suppose $v(t)$ is a car's speed and $S(t)$ is accumulated distance. We find the distance over a selected time interval by subtracting the accumulated distance at its beginning from the accumulated distance at its end:
 
@@ -204,6 +212,8 @@ Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range 
 ~~~
 
 ## D. Choosing a method
+
+Choose a method according to what information we need.
 
 | Problem | Method | Condition |
 | --- | --- | --- |

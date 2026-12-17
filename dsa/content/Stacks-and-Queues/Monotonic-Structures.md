@@ -4,10 +4,14 @@ order: 10
 description: Keep only useful candidates for next-greater and sliding-window queries.
 ---
 
+Monotonic stacks and deques maintain an ordered sequence of candidates.
+
 
 A normal stack remembers values in arrival order. Sometimes we can remove values that will never be useful again, even before a query asks for them. A monotonic stack keeps its entries in increasing or decreasing order. A monotonic queue uses a deque to maintain a similar order while allowing old entries to leave from the front.
 
 ## A. Finding the next greater element
+
+The next greater element is the first larger value to the right.
 
 Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day's future observations separately.
 
@@ -49,6 +53,8 @@ A single new entry can remove many indices. But no index can be removed twice: e
 To find a previous smaller value, scan in the same direction but discard candidates at least as large as the current value; then the top is the closest earlier smaller entry. Push the current index after reading its answer. Whether equal values remain depends on whether the condition is strict.
 
 ## C. Sliding-window maximum
+
+A monotonic deque keeps track of the largest value in a moving window.
 
 A moving maximum is similar to a moving average, but there is no sum to subtract from. Imagine tracking the highest river level over the last week. A newer, higher observation dominates an older, lower one: while the old observation remains in the window, the newer high is present too. Keeping both as maximum candidates is unnecessary. This is the reasoning behind removing entries from the back of the deque, and expiry explains why the front can also be removed.
 

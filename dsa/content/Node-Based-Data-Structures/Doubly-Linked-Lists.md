@@ -4,7 +4,11 @@ order: 20
 description: Link nodes in both directions, implement stacks and queues, and practise common linked-list techniques.
 ---
 
+A doubly linked list stores references to both neighbouring nodes.
+
 ## A. Connections in both directions
+
+Each node has a previous and a next reference.
 
 A railway line whose trains travel in either direction has two useful neighbouring stations for each interior station. A one-way route description can tell us the next station, but it cannot tell us the preceding station without tracing from the beginning. Recording both directions trades extra storage for faster movement backwards. In a doubly linked list each pair of neighbouring nodes must agree about the connection, just as a station listed immediately after another must list it immediately before itself.
 
@@ -33,6 +37,8 @@ A doubly linked list solves this problem by storing two references per node: nex
 Keep both references in mind as we work through the operations. If `a.next` refers to $b$, then `b.prev` must refer to a. When they agree, we can travel forwards from head or backwards from tail.
 
 ## B. Insertion and deletion
+
+Insertion and deletion must repair links in both directions.
 
 Imagine taking a stop out of an ordered itinerary. We'd join the stop before it to the stop after it. Leaving either direction pointing to the removed stop would give us a different itinerary depending on which way we're travelling. This is why we have to repair both neighbouring references when we delete a node.
 
@@ -102,6 +108,8 @@ doubly-linked
 
 ## D. Stacks and queues using nodes
 
+Linked nodes can implement stacks, queues and deques.
+
 The [container lesson](/DSA-Guide/Stacks-and-Queues/) defined a stack by LIFO behaviour and a queue by FIFO behaviour. Neither definition requires an array or a particular library container. A singly linked list with both head and tail is already enough to implement both efficiently.
 
 | ADT operation | Linked-list operation |
@@ -144,6 +152,8 @@ The doubly linked list also supports removing the tail in constant time, so it c
 ~~~
 
 ## E. Comparing costs
+
+Linked-list operation costs depend on whether we already know the node.
 
 Here $n$ is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.
 
