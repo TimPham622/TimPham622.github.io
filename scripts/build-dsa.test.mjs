@@ -215,7 +215,10 @@ test('builds the actual guide including foundational analysis and all lesson dia
       'utf8',
     );
     assertSharedHeader(dataIntro, '/DSA-Guide/Introduction-to-Data-Structures/');
-    assert.match(dataIntro, /rel="prev" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/);
+    assert.match(
+      dataIntro,
+      /rel="prev" href="\/DSA-Guide\/Algorithm-Analysis\/Space-Complexity\/"/,
+    );
     assert.match(dataIntro, /rel="next" href="\/DSA-Guide\/Arrays\/"/);
     assert.doesNotMatch(dataIntro, /class="code-controls"/);
     const arrayRoutes = ['', 'Operations', 'Patterns', 'Two-Dimensional', 'Advanced-Patterns'];
