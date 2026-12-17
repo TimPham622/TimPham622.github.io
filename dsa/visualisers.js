@@ -214,8 +214,174 @@
     field('controls').hidden = false;
     field('fallback').hidden = true;
   }
+  function arrayWidget(widget) {
+    const field = (key) => widget.querySelector('[data-viz-' + key + ']');
+    const valueInput = field('value');
+    const indexInput = field('index');
+    const items = field('items');
+    const history = field('history');
+    let values = [];
+    let capacity = 0;
+    let highlighted = [];
+    let selected = -1;
+    let steps = 0;
+
+    function element(tag, text, cls) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    }
+
+    function render() {
+      items.replaceChildren();
+      if (!capacity) items.append(element('li', 'No allocated slots', 'viz-empty'));
+      for (let i = 0; i < capacity; i++) {
+        const spare = i >= values.length;
+        const cell = element('li', '', 'viz-cell' +
+          (spare ? ' viz-spare' : '') +
+          (highlighted.includes(i) ? ' is-highlighted' : '') +
+          (selected === i ? ' viz-selected' : ''));
+        cell.append(element('span', spare ? '—' : String(values[i]), 'viz-number'));
+        cell.append(element('span', 'Index ' + i + (spare ? ' · spare' : ''), 'viz-node-id'));
+        items.append(cell);
+      }
+      field('size').textContent = 'Size: ' + values.length + ' · Model capacity: ' + capacity + ' · Empty: ' + !values.length;
+    }
+
+    function record(label, result, cpp = '—', python = '—') {
+      field('status').textContent = label + ': ' + result;
+      field('cpp').textContent = cpp;
+      field('python').textContent = python;
+      if (!steps++) history.replaceChildren();
+      history.append(element('li', label + ' — ' + result + ' | [' + values.join(', ') + '] · capacity ' + capacity));
+      history.scrollTop = history.scrollHeight;
+      render();
+    }
+
+    function integer(input) {
+      const raw = input.value.trim();
+      const x = Number(raw);
+      return raw && Number.isSafeInteger(x) ? x : null;
+    }
+
+    function operate(action, label) {
+      highlighted = [];
+      selected = -1;
+      const n = values.length;
+      const i = integer(indexInput);
+      const x = integer(valueInput);
+      if (action === 'reset') {
+        values = [];
+        capacity = 0;
+        steps = 0;
+        valueInput.value = '';
+        indexInput.value = '0';
+        record(label, 'Array and previous history cleared.', 'std::vector<int> a;', 'a = []');
+        return;
+      }
+      if (action === 'size') {
+        record(label, String(n), 'a.size()', 'len(a)');
+        return;
+      }
+      if (action === 'empty') {
+        record(label, String(!n), 'a.empty()', 'not a');
+        return;
+      }
+      if (action === 'capacity') {
+        record(label, 'Model capacity: ' + capacity + '. Real library allocation may differ.', 'a.capacity()', 'No public list capacity API');
+        return;
+      }
+      if (['insert', 'erase', 'read', 'update'].includes(action) &&
+          (i === null || i < 0 || (action === 'insert' ? i > n : i >= n))) {
+        record(label, 'Invalid index for this operation. No change.');
+        return;
+      }
+      if (['append', 'insert', 'update', 'find'].includes(action) &&
+          (x === null || x < -2147483648 || x > 2147483647)) {
+        record(label, 'Enter an integer from -2147483648 to 2147483647. No change.');
+        return;
+      }
+      if (action === 'append' || action === 'insert') {
+        if (n >= limit) {
+          record(label, 'Display limit of 12 entries reached. No change.');
+          return;
+        }
+        const at = action === 'append' ? n : i;
+        let growth = '';
+        if (n === capacity) {
+          const previous = capacity;
+          capacity = Math.max(1, capacity * 2);
+          growth = ' Model reallocation: capacity ' + previous + ' → ' + capacity + '; copy ' + n + ' existing entries.';
+        }
+        values.splice(at, 0, x);
+        for (let j = at + 1; j < values.length; j++) highlighted.push(j);
+        selected = at;
+        record(label, 'Inserted ' + x + ' at index ' + at + '; shifted ' + (n - at) + ' existing entries right.' + growth,
+          action === 'append' ? 'a.push_back(' + x + ');' : 'a.insert(a.begin() + ' + at + ', ' + x + ');',
+          action === 'append' ? 'a.append(' + x + ')' : 'a.insert(' + at + ', ' + x + ')');
+        return;
+      }
+      if (action === 'erase' || action === 'pop') {
+        if (!n) {
+          record(label, 'The array is empty. No change.');
+          return;
+        }
+        const at = action === 'pop' ? n - 1 : i;
+        const [removed] = values.splice(at, 1);
+        for (let j = at; j < values.length; j++) highlighted.push(j);
+        record(label, 'Removed ' + removed + ' from index ' + at + '; shifted ' + (n - at - 1) + ' entries left. Model capacity unchanged.',
+          action === 'pop' ? 'a.pop_back();' : 'a.erase(a.begin() + ' + at + ');',
+          action === 'pop' ? 'a.pop()' : 'a.pop(' + at + ')');
+        return;
+      }
+      if (action === 'read') {
+        selected = i;
+        record(label, 'Read ' + values[i] + ' at index ' + i + '; no entries shifted.', 'a.at(' + i + ')', 'a[' + i + ']');
+        return;
+      }
+      if (action === 'update') {
+        const previous = values[i];
+        values[i] = x;
+        selected = i;
+        record(label, 'Replaced ' + previous + ' with ' + x + ' at index ' + i + '; no entries shifted.',
+          'a.at(' + i + ') = ' + x + ';', 'a[' + i + '] = ' + x);
+        return;
+      }
+      if (action === 'find') {
+        for (let j = 0; j < n; j++) {
+          highlighted.push(j);
+          if (values[j] === x) {
+            selected = j;
+            break;
+          }
+        }
+        record(label, (selected < 0 ? 'Not found' : 'First match at index ' + selected) +
+          '; inspected ' + highlighted.length + ' entries.',
+          'std::find(a.begin(), a.end(), ' + x + ')', x + ' in a  # a.index(' + x + ') if present');
+      }
+    }
+
+    for (const button of widget.querySelectorAll('[data-viz-action]')) {
+      button.addEventListener('click', () => operate(button.dataset.vizAction, button.textContent));
+    }
+    valueInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        operate('append', 'Append');
+      }
+    });
+    render();
+    field('controls').hidden = false;
+    field('fallback').hidden = true;
+  }
+
   for (const widget of document.querySelectorAll('[data-dsa-visualiser]')) {
     const kind = widget.dataset.dsaVisualiser;
+    if (kind === 'dynamic-array') {
+      arrayWidget(widget);
+      continue;
+    }
     if (kind === 'singly-linked' || kind === 'doubly-linked') {
       linkedWidget(widget, kind === 'doubly-linked');
       continue;

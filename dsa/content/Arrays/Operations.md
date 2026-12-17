@@ -133,6 +133,12 @@ When space runs out, a larger allocation may be needed and existing entries may 
 
 C++ vectors of ordinary element types store elements next to each other. In CPython, lists store adjacent references to objects; the objects themselves need not be adjacent. Both support fast indexed access. We do not need to calculate memory addresses or implement allocation ourselves.
 
+Try the operations below. Compare a read or update with insertion and deletion, then append until the model needs more capacity.
+
+~~~visualiser
+dynamic-array
+~~~
+
 ## F. Operation costs
 
 An operation's cost depends on how many entries it touches.
