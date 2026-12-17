@@ -164,37 +164,48 @@ These examples implement exact backtracking SAT and direct TSP enumeration for s
 #include <algorithm>
 #include <cassert>
 #include <cstdlib>
-#include <functional>
 #include <limits>
 #include <numeric>
 #include <vector>
 using namespace std;
 // Search partial assignments and prune unsatisfied clauses.
-bool sat(int n,const vector<vector<int>>& clauses){
-    vector<int> a(n+1,-1);
-    function<bool()> solve=[&](){
-        bool all=true;
-        for(auto& c:clauses){
-            bool ok=false,unknown=false;
-            for(int lit:c){
-                int v=a[abs(lit)];
-                if(v<0)unknown=true;
-                else if((lit>0 && v==1)||(lit<0 && v==0))ok=true;
-            }
-            if(!ok && !unknown)return false;
-            if(!ok)all=false;
+bool solve_sat(const vector<vector<int>>& clauses, vector<int>& assignment) {
+    bool allSatisfied = true;
+    for (const vector<int>& clause : clauses) {
+        bool satisfied = false;
+        bool unknown = false;
+        for (int literal : clause) {
+            int value = assignment[abs(literal)];
+            if (value == -1) unknown = true;
+            else if ((literal > 0 && value == 1) ||
+                     (literal < 0 && value == 0)) satisfied = true;
         }
-        if(all)return true;
-        int x=1;while(a[x]!=-1)++x;
-        for(int v:{0,1}){a[x]=v;if(solve())return true;}
-        a[x]=-1;return false;
-    };
-    return solve();
+        if (!satisfied && !unknown) return false;
+        if (!satisfied) allSatisfied = false;
+    }
+    if (allSatisfied) return true;
+
+    int variable = 1;
+    while (assignment[variable] != -1) variable++;
+    for (int value = 0; value <= 1; value++) {
+        assignment[variable] = value;
+        if (solve_sat(clauses, assignment)) return true;
+    }
+    assignment[variable] = -1;
+    return false;
+}
+
+bool sat(int n, const vector<vector<int>>& clauses) {
+    vector<int> assignment(n + 1, -1);
+    return solve_sat(clauses, assignment);
 }
 // Fix the start city and enumerate remaining orders.
 long long tsp(const vector<vector<int>>& w){
     int n=w.size();if(n<=1)return 0;
-    vector<int> p(n-1);iota(p.begin(),p.end(),1);
+    vector<int> p;
+    for (int city = 1; city < n; city++) {
+        p.push_back(city);
+    }
     long long best=numeric_limits<long long>::max();
     do{
         long long cost=0;int u=0;
@@ -226,27 +237,36 @@ from itertools import permutations
 
 # Search partial assignments and prune unsatisfied clauses.
 def sat(n,clauses):
-    a=[None]*(n+1)
-    def solve():
-        all_true=True
-        for clause in clauses:
-            ok=any(a[abs(lit)] is not None and
-                   a[abs(lit)]==(lit>0) for lit in clause)
-            unknown=any(a[abs(lit)] is None for lit in clause)
-            if not ok and not unknown:
-                return False
-            if not ok:
-                all_true=False
-        if all_true:
+    assignment = [None] * (n + 1)
+    return solve_sat(clauses, assignment)
+
+def solve_sat(clauses, assignment):
+    all_satisfied = True
+    for clause in clauses:
+        satisfied = False
+        unknown = False
+        for literal in clause:
+            value = assignment[abs(literal)]
+            if value is None:
+                unknown = True
+            elif value == (literal > 0):
+                satisfied = True
+        if not satisfied and not unknown:
+            return False
+        if not satisfied:
+            all_satisfied = False
+    if all_satisfied:
+        return True
+
+    variable = 1
+    while assignment[variable] is not None:
+        variable += 1
+    for value in [False, True]:
+        assignment[variable] = value
+        if solve_sat(clauses, assignment):
             return True
-        x=next(i for i in range(1,n+1) if a[i] is None)
-        for value in [False,True]:
-            a[x]=value
-            if solve():
-                return True
-        a[x]=None
-        return False
-    return solve()
+    assignment[variable] = None
+    return False
 
 # Fix the start city and enumerate remaining orders.
 def tsp(w):
@@ -266,8 +286,18 @@ def tsp(w):
 # Encode graph edges as low-cost tour steps.
 def reduction(adj):
     n=len(adj)
-    return [[0 if i==j else (1 if adj[i][j] else 2)
-             for j in range(n)] for i in range(n)]
+    weights = []
+    for i in range(n):
+        row = []
+        for j in range(n):
+            if i == j:
+                row.append(0)
+            elif adj[i][j]:
+                row.append(1)
+            else:
+                row.append(2)
+        weights.append(row)
+    return weights
 
 assert sat(3,[[1,2],[-1,3]])
 assert not sat(1,[[1],[-1]]) and not sat(0,[[]]) and sat(0,[])

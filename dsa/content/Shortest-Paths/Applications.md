@@ -39,12 +39,25 @@ class Solution{
 public:
     int networkDelayTime(vector<vector<int>>& times,int n,int k){
         vector<vector<pair<int,int>>>g(n+1);
-        for(auto& e:times)g[e[0]].push_back({e[1],e[2]});
+        for (const vector<int>& edge : times) {
+            g[edge[0]].push_back({edge[1], edge[2]});
+        }
         const int INF=1000000000;vector<int>d(n+1,INF);d[k]=0;
         priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>q;q.push({0,k});
         while(!q.empty()){
-            auto [du,u]=q.top();q.pop();if(du!=d[u])continue;
-            for(auto [v,w]:g[u])if(du+w<d[v]){d[v]=du+w;q.push({d[v],v});}
+            pair<int, int> entry = q.top();
+            q.pop();
+            int distance = entry.first;
+            int u = entry.second;
+            if (distance != d[u]) continue;
+            for (const pair<int, int>& edge : g[u]) {
+                int v = edge.first;
+                int weight = edge.second;
+                if (distance + weight < d[v]) {
+                    d[v] = distance + weight;
+                    q.push({d[v], v});
+                }
+            }
         }
         int ans=*max_element(d.begin()+1,d.end());return ans==INF?-1:ans;
     }
@@ -58,16 +71,25 @@ import heapq
 # Relax shorter paths in increasing distance order.
 class Solution:
     def networkDelayTime(self,times,n,k):
-        g=[[] for _ in range(n+1)]
-        for u,v,w in times:g[u].append((v,w))
-        d=[float("inf")]*(n+1);d[k]=0;q=[(0,k)]
+        g = []
+        for i in range(n + 1):
+            g.append([])
+        for u, v, w in times:
+            g[u].append((v, w))
+        d = [float("inf")] * (n + 1)
+        d[k] = 0
+        q = [(0, k)]
         while q:
             du,u=heapq.heappop(q)
             if du!=d[u]:continue
             for v,w in g[u]:
-                if du+w<d[v]:d[v]=du+w;heapq.heappush(q,(d[v],v))
+                if du + w < d[v]:
+                    d[v] = du + w
+                    heapq.heappush(q, (d[v], v))
         ans=max(d[1:])
-        return -1 if ans==float("inf") else ans
+        if ans == float("inf"):
+            return -1
+        return ans
 ~~~
 :::
 
@@ -104,8 +126,15 @@ public:
     int findCheapestPrice(int n,vector<vector<int>>& f,int s,int t,int k){
         const int INF=1000000000;vector<int>d(n,INF);d[s]=0;
         for(int i=0;i<=k;++i){
-            auto next=d;
-            for(auto& e:f)if(d[e[0]]!=INF)next[e[1]]=min(next[e[1]],d[e[0]]+e[2]);
+            vector<int> next = d;
+            for (const vector<int>& flight : f) {
+                int u = flight[0];
+                int v = flight[1];
+                int price = flight[2];
+                if (d[u] != INF) {
+                    next[v] = min(next[v], d[u] + price);
+                }
+            }
             d.swap(next);
         }
         return d[t]==INF?-1:d[t];
@@ -122,9 +151,12 @@ class Solution:
         d=[float("inf")]*n;d[s]=0
         for _ in range(k+1):
             next_d=d.copy()
-            for u,v,w in f:next_d[v]=min(next_d[v],d[u]+w)
+            for u, v, price in f:
+                next_d[v] = min(next_d[v], d[u] + price)
             d=next_d
-        return -1 if d[t]==float("inf") else d[t]
+        if d[t] == float("inf"):
+            return -1
+        return d[t]
 ~~~
 :::
 
@@ -191,7 +223,11 @@ import heapq
 class Solution:
     def minimumEffortPath(self,h):
         R,C=len(h),len(h[0])
-        d=[[float("inf")]*C for _ in h];d[0][0]=0;q=[(0,0,0)]
+        d = []
+        for row in range(R):
+            d.append([float("inf")] * C)
+        d[0][0] = 0
+        q = [(0, 0, 0)]
         while q:
             cost,r,c=heapq.heappop(q)
             if cost!=d[r][c]:continue
@@ -199,6 +235,8 @@ class Solution:
             for x,y in [(r+1,c),(r-1,c),(r,c+1),(r,c-1)]:
                 if 0<=x<R and 0<=y<C:
                     nd=max(cost,abs(h[x][y]-h[r][c]))
-                    if nd<d[x][y]:d[x][y]=nd;heapq.heappush(q,(nd,x,y))
+                    if nd < d[x][y]:
+                        d[x][y] = nd
+                        heapq.heappush(q, (nd, x, y))
 ~~~
 :::

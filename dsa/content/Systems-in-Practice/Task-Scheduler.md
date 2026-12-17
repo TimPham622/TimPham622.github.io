@@ -157,13 +157,18 @@ std::optional<std::vector<int>> schedule(
     std::unordered_map<int, int> remaining;
     std::unordered_map<int, std::vector<int>> next;
 
-    for (auto [id, urgency] : tasks) {
-        if (!priority.emplace(id, urgency).second)
+    for (const std::pair<int, int>& task : tasks) {
+        int id = task.first;
+        int urgency = task.second;
+        if (priority.count(id) != 0)
             throw std::invalid_argument("duplicate task ID");
+        priority[id] = urgency;
         remaining[id] = 0;
     }
 
-    for (auto [before, after] : dependencies) {
+    for (const std::pair<int, int>& dependency : dependencies) {
+        int before = dependency.first;
+        int after = dependency.second;
         if (!priority.count(before) || !priority.count(after))
             throw std::invalid_argument("unknown dependency endpoint");
         next[before].push_back(after);
@@ -171,7 +176,9 @@ std::optional<std::vector<int>> schedule(
     }
 
     std::priority_queue<Ready, std::vector<Ready>, LowerPriority> ready;
-    for (const auto& [id, urgency] : priority) {
+    for (const std::pair<int, int>& task : tasks) {
+        int id = task.first;
+        int urgency = task.second;
         if (remaining[id] == 0) ready.push({urgency, id});
     }
 
@@ -184,8 +191,10 @@ std::optional<std::vector<int>> schedule(
 
         // Release dependants only after their last prerequisite.
         for (int dependent : next[id]) {
-            if (--remaining[dependent] == 0)
-                ready.push({priority.at(dependent), dependent});
+            remaining[dependent]--;
+            if (remaining[dependent] == 0) {
+                ready.push({priority[dependent], dependent});
+            }
         }
     }
 
@@ -245,11 +254,12 @@ def schedule(tasks, dependencies):
             raise ValueError("duplicate task ID")
         priority[task_id] = urgency
         remaining[task_id] = 0
+        next_tasks[task_id] = []
 
     for before, after in dependencies:
         if before not in priority or after not in priority:
             raise ValueError("unknown dependency endpoint")
-        next_tasks.setdefault(before, []).append(after)
+        next_tasks[before].append(after)
         remaining[after] += 1
 
     ready = []
@@ -264,12 +274,14 @@ def schedule(tasks, dependencies):
         order.append(task_id)
 
         # Release dependants only after their last prerequisite.
-        for dependent in next_tasks.get(task_id, []):
+        for dependent in next_tasks[task_id]:
             remaining[dependent] -= 1
             if remaining[dependent] == 0:
                 heapq.heappush(ready, (-priority[dependent], dependent))
 
-    return order if len(order) == len(tasks) else None
+    if len(order) != len(tasks):
+        return None
+    return order
 
 
 assert schedule([(1, 1), (2, 9), (3, 5)], [(1, 2)]) == [3, 1, 2]

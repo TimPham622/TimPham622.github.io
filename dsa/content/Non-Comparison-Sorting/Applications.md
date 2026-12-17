@@ -38,7 +38,16 @@ class Solution{
 public:
     void merge(vector<int>& a,int m,vector<int>& b,int n){
         int i=m-1,j=n-1,k=m+n-1;
-        while(j>=0)a[k--]=(i>=0 && a[i]>b[j])?a[i--]:b[j--];
+        while (j >= 0) {
+            if (i >= 0 && a[i] > b[j]) {
+                a[k] = a[i];
+                i--;
+            } else {
+                a[k] = b[j];
+                j--;
+            }
+            k--;
+        }
     }
 };
 ~~~
@@ -99,8 +108,16 @@ public:
             int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
             int l=lo,i=lo,r=hi;
             while(i<r){
-                if(a[i]<p)swap(a[l++],a[i++]);
-                else if(a[i]>p)swap(a[i],a[--r]);else ++i;
+                if (a[i] < p) {
+                    swap(a[l], a[i]);
+                    l++;
+                    i++;
+                } else if (a[i] > p) {
+                    r--;
+                    swap(a[i], a[r]);
+                } else {
+                    i++;
+                }
             }
             if(t<l)hi=l;else if(t>=r)lo=r;else return a[t];
         }
@@ -165,10 +182,20 @@ using namespace std;
 class Solution{
 public:
     void sortColors(vector<int>& a){
-        int l=0,i=0,r=a.size();
-        while(i<r){
-            if(a[i]==0)swap(a[l++],a[i++]);
-            else if(a[i]==2)swap(a[i],a[--r]);else ++i;
+        int left = 0;
+        int i = 0;
+        int right = a.size();
+        while (i < right) {
+            if (a[i] == 0) {
+                swap(a[left], a[i]);
+                left++;
+                i++;
+            } else if (a[i] == 2) {
+                right--;
+                swap(a[i], a[right]);
+            } else {
+                i++;
+            }
         }
     }
 };
@@ -180,12 +207,18 @@ Python
 # Maintain regions for zeros, ones and twos.
 class Solution:
     def sortColors(self,a):
-        l=i=0;r=len(a)
-        while i<r:
-            if a[i]==0:
-                a[l],a[i]=a[i],a[l];l+=1;i+=1
-            elif a[i]==2:
-                r-=1;a[i],a[r]=a[r],a[i]
-            else:i+=1
+        left = 0
+        i = 0
+        right = len(a)
+        while i < right:
+            if a[i] == 0:
+                a[left], a[i] = a[i], a[left]
+                left += 1
+                i += 1
+            elif a[i] == 2:
+                right -= 1
+                a[i], a[right] = a[right], a[i]
+            else:
+                i += 1
 ~~~
 :::

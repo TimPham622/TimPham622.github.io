@@ -119,8 +119,8 @@ class ChainedMap {
     // Rehash entries when the bucket count increases.
     void grow() {
         std::vector<std::vector<Entry>> fresh(buckets.size() * 2);
-        for (const auto& bucket : buckets) {
-            for (const auto& e : bucket)
+        for (const std::vector<Entry>& bucket : buckets) {
+            for (const Entry& e : bucket)
                 fresh[home(e.first, fresh.size())].push_back(e);
         }
         buckets.swap(fresh);
@@ -131,7 +131,7 @@ public:
 
     // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
-        for (const auto& e : buckets[home(key, buckets.size())])
+        for (const Entry& e : buckets[home(key, buckets.size())])
             if (e.first == key) return e.second;
         return std::nullopt;
     }
@@ -140,7 +140,7 @@ public:
 
     // Replace an existing value without increasing size.
     void put(int key, int value) {
-        for (auto& e : buckets[home(key, buckets.size())]) {
+        for (Entry& e : buckets[home(key, buckets.size())]) {
             if (e.first == key) {
                 e.second = value;
                 return;
@@ -153,7 +153,7 @@ public:
 
     // Remove the matching key without breaking lookup.
     bool remove(int key) {
-        auto& b = buckets[home(key, buckets.size())];
+        std::vector<Entry>& b = buckets[home(key, buckets.size())];
         for (std::size_t j = 0; j < b.size(); ++j) {
             if (b[j].first == key) {
                 b[j] = b.back();
@@ -228,10 +228,11 @@ class ProbingMap {
 
     // Reinsert live entries and discard tombstones.
     void rebuild(std::size_t capacity) {
-        auto old = std::move(slots);
+        std::vector<Slot> old;
+        old.swap(slots);
         slots = std::vector<Slot>(capacity);
         n = used = 0;
-        for (const auto& s : old) {
+        for (const Slot& s : old) {
             if (s.state == LIVE)
                 insert_at(locate(s.key).second, s.key, s.value);
         }
@@ -242,7 +243,9 @@ public:
 
     // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
-        auto [found, i] = locate(key);
+        std::pair<bool, std::size_t> result = locate(key);
+        bool found = result.first;
+        std::size_t i = result.second;
         if (found) return slots[i].value;
         return std::nullopt;
     }
@@ -251,7 +254,9 @@ public:
 
     // Replace an existing value without increasing size.
     void put(int key, int value) {
-        auto [found, i] = locate(key);
+        std::pair<bool, std::size_t> result = locate(key);
+        bool found = result.first;
+        std::size_t i = result.second;
         if (found) {
             slots[i].value = value;
             return;
@@ -267,7 +272,9 @@ public:
 
     // Remove the matching key without breaking lookup.
     bool remove(int key) {
-        auto [found, i] = locate(key);
+        std::pair<bool, std::size_t> result = locate(key);
+        bool found = result.first;
+        std::size_t i = result.second;
         if (!found) return false;
         slots[i].state = DELETED;
         --n;
@@ -293,12 +300,12 @@ int main() {
     lockers[12] = "A31";
     lockers.insert_or_assign(12, "A50");
 
-    auto it = lockers.find(12);
+    std::unordered_map<int, std::string>::iterator it = lockers.find(12);
     assert(it != lockers.end() && it->second == "A50");
     assert(lockers.find(19) == lockers.end());
     assert(lockers.size() == 1);
-    for (const auto& [key, value] : lockers) {
-        assert(key == 12 && value == "A50");
+    for (const std::pair<const int, std::string>& entry : lockers) {
+        assert(entry.first == 12 && entry.second == "A50");
     }
     lockers.erase(12);
 
@@ -325,7 +332,9 @@ Each bucket must be a separate list. A list comprehension creates independent bu
 # Store colliding keys together in buckets.
 class ChainedMap:
     def __init__(self):
-        self.buckets = [[] for _ in range(4)]
+        self.buckets = []
+        for i in range(4):
+            self.buckets.append([])
         self.n = 0
 
     def size(self):
@@ -337,7 +346,9 @@ class ChainedMap:
     # Rehash entries when the bucket count increases.
     def _grow(self):
         old = self.buckets
-        self.buckets = [[] for _ in range(2 * len(old))]
+        self.buckets = []
+        for i in range(2 * len(old)):
+            self.buckets.append([])
         for bucket in old:
             for key, value in bucket:
                 self.buckets[self._home(key)].append((key, value))
@@ -355,8 +366,8 @@ class ChainedMap:
     # Replace an existing value without increasing size.
     def put(self, key, value):
         b = self.buckets[self._home(key)]
-        for j, (k, _) in enumerate(b):
-            if k == key:
+        for j in range(len(b)):
+            if b[j][0] == key:
                 b[j] = (key, value)
                 return
         if self.n == len(self.buckets):
@@ -367,8 +378,8 @@ class ChainedMap:
     # Remove the matching key without breaking lookup.
     def remove(self, key):
         b = self.buckets[self._home(key)]
-        for j, (k, _) in enumerate(b):
-            if k == key:
+        for j in range(len(b)):
+            if b[j][0] == key:
                 b[j] = b[-1]
                 b.pop()
                 self.n -= 1
@@ -403,7 +414,9 @@ class ProbingMap:
             i = (key % m + t) % m
             s = self.slots[i]
             if s is self.EMPTY:
-                return False, i if first_deleted is None else first_deleted
+                if first_deleted is None:
+                    return False, i
+                return False, first_deleted
             if s is self.DELETED:
                 if first_deleted is None:
                     first_deleted = i
@@ -431,7 +444,9 @@ class ProbingMap:
     # Search only the bucket or probe sequence for this key.
     def get(self, key):
         found, i = self._locate(key)
-        return self.slots[i][1] if found else None
+        if found:
+            return self.slots[i][1]
+        return None
 
     def contains(self, key):
         return self.get(key) is not None
@@ -444,7 +459,10 @@ class ProbingMap:
             return
         m = len(self.slots)
         if self.slots[i] is self.EMPTY and self.used >= m // 2:
-            self._rebuild(m if self.n + 1 <= m // 4 else 2 * m)
+            if self.n + 1 <= m // 4:
+                self._rebuild(m)
+            else:
+                self._rebuild(2 * m)
             _, i = self._locate(key)
         self._insert_at(i, key, value)
 

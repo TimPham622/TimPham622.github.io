@@ -331,7 +331,9 @@ class LinkedList:
 
     def get(self, i):
         p = self.at(i)
-        return None if p is None else p.value
+        if p is None:
+            return None
+        return p.value
 
     # Return the index of the first matching value.
     def find(self, x):
@@ -351,7 +353,10 @@ class LinkedList:
             p.next = self.head
             self.head = p
         else:
-            prev = self.tail if i == self.n else self.at(i-1)
+            if i == self.n:
+                prev = self.tail
+            else:
+                prev = self.at(i - 1)
             p.next = prev.next
             prev.next = p
         if i == self.n:
@@ -363,8 +368,12 @@ class LinkedList:
     def erase(self, i):
         if not 0 <= i < self.n:
             return None
-        prev = None if i == 0 else self.at(i-1)
-        p = self.head if prev is None else prev.next
+        prev = None
+        if i == 0:
+            p = self.head
+        else:
+            prev = self.at(i - 1)
+            p = prev.next
         if prev is None:
             self.head = p.next
         else:
@@ -381,7 +390,8 @@ class LinkedList:
         while p is not None:
             following = p.next
             p.next = prev
-            prev, p = p, following
+            prev = p
+            p = following
         self.head = prev
 
 a = LinkedList()

@@ -213,37 +213,65 @@ pair<int,int> partition3(vector<int>& a,int lo,int hi){
     int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
     int lt=lo,i=lo,gt=hi;
     while(i<gt){
-        if(a[i]<p)swap(a[lt++],a[i++]);
-        else if(a[i]>p)swap(a[i],a[--gt]);
-        else ++i;
+        if (a[i] < p) {
+            swap(a[lt], a[i]);
+            lt++;
+            i++;
+        } else if (a[i] > p) {
+            gt--;
+            swap(a[i], a[gt]);
+        } else {
+            i++;
+        }
     }
     return {lt,gt};
 }
 // Recurse only on regions outside the equal partition.
 void quick(vector<int>& a,int lo,int hi){
     if(hi-lo<=1)return;
-    auto [lt,gt]=partition3(a,lo,hi);
+    pair<int, int> bounds = partition3(a, lo, hi);
+    int lt = bounds.first;
+    int gt = bounds.second;
     quick(a,lo,lt);quick(a,gt,hi);
 }
 // Continue only in the partition containing the target rank.
 int select_k(vector<int>& a,int k){
     int lo=0,hi=a.size();
     while(true){
-        auto [lt,gt]=partition3(a,lo,hi);
+        pair<int, int> bounds = partition3(a, lo, hi);
+        int lt = bounds.first;
+        int gt = bounds.second;
         if(k<lt)hi=lt;else if(k>=gt)lo=gt;else return a[k];
     }
 }
 // Merge two sorted halves in ascending order.
 vector<int> merge_sort(const vector<int>& a){
     if(a.size()<=1)return a;
-    auto mid=a.begin()+a.size()/2;
-    auto l=merge_sort(vector<int>(a.begin(),mid));
-    auto r=merge_sort(vector<int>(mid,a.end()));
-    vector<int> out;size_t i=0,j=0;
-    while(i<l.size() && j<r.size())
-        out.push_back(l[i]<=r[j]?l[i++]:r[j++]);
-    while(i<l.size())out.push_back(l[i++]);
-    while(j<r.size())out.push_back(r[j++]);
+    int mid = a.size() / 2;
+    vector<int> left(a.begin(), a.begin() + mid);
+    vector<int> right(a.begin() + mid, a.end());
+    left = merge_sort(left);
+    right = merge_sort(right);
+    vector<int> out;
+    int i = 0;
+    int j = 0;
+    while (i < left.size() && j < right.size()) {
+        if (left[i] <= right[j]) {
+            out.push_back(left[i]);
+            i++;
+        } else {
+            out.push_back(right[j]);
+            j++;
+        }
+    }
+    while (i < left.size()) {
+        out.push_back(left[i]);
+        i++;
+    }
+    while (j < right.size()) {
+        out.push_back(right[j]);
+        j++;
+    }
     return out;
 }
 // Move the parent down through its larger child.
@@ -265,8 +293,11 @@ int main(){
     for(int n=0;n<80;++n){
         vector<int> a(n);
         for(int& x:a)x=int(rng()%21)-10;
-        auto expected=a;sort(expected.begin(),expected.end());
-        auto b=a;quick(b,0,n);assert(b==expected);
+        vector<int> expected = a;
+        sort(expected.begin(), expected.end());
+        vector<int> b = a;
+        quick(b, 0, n);
+        assert(b == expected);
         b=a;heap_sort(b);assert(b==expected);
         assert(merge_sort(a)==expected);
         for(int k=0;k<n;++k){b=a;assert(select_k(b,k)==expected[k]);}
@@ -321,15 +352,25 @@ def merge_sort(a):
     if len(a)<=1:
         return a.copy()
     mid=len(a)//2
-    l,r=merge_sort(a[:mid]),merge_sort(a[mid:])
-    i=j=0
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    i = 0
+    j = 0
     out=[]
-    while i<len(l) and j<len(r):
-        if l[i]<=r[j]:
-            out.append(l[i]);i+=1
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            out.append(left[i])
+            i += 1
         else:
-            out.append(r[j]);j+=1
-    return out+l[i:]+r[j:]
+            out.append(right[j])
+            j += 1
+    while i < len(left):
+        out.append(left[i])
+        i += 1
+    while j < len(right):
+        out.append(right[j])
+        j += 1
+    return out
 
 # Move the parent down through its larger child.
 def sift(a,i,n):

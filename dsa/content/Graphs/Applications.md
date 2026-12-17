@@ -43,7 +43,12 @@ class Solution{
 public:
     bool validPath(int n,vector<vector<int>>& edges,int s,int t){
         vector<vector<int>>g(n);
-        for(auto e:edges){g[e[0]].push_back(e[1]);g[e[1]].push_back(e[0]);}
+        for (const vector<int>& edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
+            g[u].push_back(v);
+            g[v].push_back(u);
+        }
         vector<bool>seen(n);queue<int>q;q.push(s);seen[s]=true;
         while(!q.empty()){
             int u=q.front();q.pop();if(u==t)return true;
@@ -185,7 +190,12 @@ class Solution{
 public:
     bool canFinish(int n,vector<vector<int>>& p){
         vector<vector<int>>g(n);vector<int>d(n);queue<int>q;
-        for(auto e:p){g[e[1]].push_back(e[0]);++d[e[0]];}
+        for (const vector<int>& edge : p) {
+            int course = edge[0];
+            int prerequisite = edge[1];
+            g[prerequisite].push_back(course);
+            d[course]++;
+        }
         for(int i=0;i<n;++i)if(!d[i])q.push(i);
         int count=0;
         while(!q.empty()){int u=q.front();q.pop();++count;for(int v:g[u])if(--d[v]==0)q.push(v);}
@@ -203,7 +213,11 @@ class Solution:
     def canFinish(self,n,p):
         g=[[] for _ in range(n)];d=[0]*n
         for v,u in p:g[u].append(v);d[v]+=1
-        q=deque(i for i in range(n) if d[i]==0);count=0
+        q = deque()
+        for i in range(n):
+            if d[i] == 0:
+                q.append(i)
+        count = 0
         while q:
             u=q.popleft();count+=1
             for v in g[u]:

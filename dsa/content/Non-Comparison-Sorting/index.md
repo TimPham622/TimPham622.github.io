@@ -153,7 +153,7 @@ vector<double> bucket(const vector<double>& a){
     vector<vector<double>> b(n);
     for(double x:a)b[min(n-1,int(n*x))].push_back(x);
     vector<double> out;
-    for(auto& row:b){
+    for (vector<double>& row : b){
         for(int i=1;i<int(row.size());++i){
             double x=row[i];int j=i;
             while(j>0 && row[j-1]>x){row[j]=row[j-1];--j;}
@@ -211,7 +211,9 @@ def radix(a):
 # Distribute values into buckets, then sort each bucket.
 def bucket(a):
     n=len(a)
-    b=[[] for _ in a]
+    b = []
+    for i in range(n):
+        b.append([])
     for x in a:
         b[min(n-1,int(n*x))].append(x)
     out=[]

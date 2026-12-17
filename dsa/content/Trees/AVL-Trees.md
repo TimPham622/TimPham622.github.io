@@ -336,7 +336,9 @@ class Node:
         self.height = 0
 
 def h(p):
-    return -1 if p is None else p.height
+    if p is None:
+        return -1
+    return p.height
 
 def b(p):
     return h(p.left)-h(p.right)
@@ -417,7 +419,10 @@ class AVL:
         while p is not None:
             if x==p.key:
                 return True
-            p=p.left if x<p.key else p.right
+            if x < p.key:
+                p = p.left
+            else:
+                p = p.right
         return False
 
     def keys(self):

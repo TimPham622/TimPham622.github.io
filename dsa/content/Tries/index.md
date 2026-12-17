@@ -119,7 +119,11 @@ class Trie{
     // Enumerate words below the current prefix.
     void collect(int p,string& s,vector<string>& out)const{
         if(nodes[p].terminal)out.push_back(s);
-        for(auto [c,q]:nodes[p].child){s.push_back(c);collect(q,s,out);s.pop_back();}
+        for (const pair<const char, int>& child : nodes[p].child) {
+            s.push_back(child.first);
+            collect(child.second, s, out);
+            s.pop_back();
+        }
     }
 public:
     // Create missing nodes and mark the final character.
@@ -161,7 +165,10 @@ public:
     }
 };
 int main(){
-    Trie t;for(auto s:{"cat","car","care","dog"})t.insert(s);
+    Trie t;
+    for (string word : {"cat", "car", "care", "dog"}) {
+        t.insert(word);
+    }
     assert(t.starts_with("ca") && !t.contains("ca"));
     assert((t.suggest("ca")==vector<string>{"car","care","cat"}));
     assert(t.erase("car") && !t.contains("car") && t.contains("care"));

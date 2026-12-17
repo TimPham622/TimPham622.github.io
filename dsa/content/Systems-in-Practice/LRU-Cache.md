@@ -192,9 +192,8 @@ public:
 
     // Move a hit to the most recent position.
     std::optional<int> get(int key) {
-        auto it = nodes.find(key);
-        if (it == nodes.end()) return std::nullopt;
-        Node* x = it->second;
+        if (nodes.count(key) == 0) return std::nullopt;
+        Node* x = nodes[key];
         unlink(x);
         append(x);
         return x->value;
@@ -203,9 +202,8 @@ public:
     // Update recency and evict the least recent entry.
     void put(int key, int value) {
         if (capacity == 0) return;
-        auto it = nodes.find(key);
-        if (it != nodes.end()) {
-            Node* x = it->second;
+        if (nodes.count(key) != 0) {
+            Node* x = nodes[key];
             x->value = value;
             unlink(x);
             append(x);

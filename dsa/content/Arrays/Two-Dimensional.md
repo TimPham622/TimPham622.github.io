@@ -118,8 +118,11 @@ using namespace std;
 // Accumulate each cell exactly once.
 long long grid_sum(const vector<vector<int>>& a) {
     long long total = 0;
-    for (const auto& row : a)
-        for (int x : row) total += x;
+    for (const vector<int>& row : a) {
+        for (int value : row) {
+            total += value;
+        }
+    }
     return total;
 }
 
@@ -149,7 +152,9 @@ a = [[2,4,1],[3,0,5]]
 assert a[1][2]==5
 assert grid_sum(a)==15
 assert grid_sum([])==0
-grid = [[0]*3 for _ in range(2)]
+grid = []
+for row in range(2):
+    grid.append([0, 0, 0])
 grid[0][1]=7
 assert grid[1][1]==0
 ~~~

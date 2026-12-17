@@ -37,10 +37,18 @@ using namespace std;
 // Join connected cities and count remaining components.
 class Solution{
     // Compress the path to the component representative.
-    int find(vector<int>& p,int x){return p[x]==x?x:p[x]=find(p,p[x]);}
+    int find(vector<int>& p, int x) {
+        if (p[x] != x) {
+            p[x] = find(p, p[x]);
+        }
+        return p[x];
+    }
 public:
     int findCircleNum(vector<vector<int>>& a){
-        int n=a.size(),count=n;vector<int>p(n),s(n,1);iota(p.begin(),p.end(),0);
+        int n = a.size();
+        int count = n;
+        vector<int> p(n), s(n, 1);
+        for (int i = 0; i < n; i++) p[i] = i;
         for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)if(a[i][j]){
             int x=find(p,i),y=find(p,j);if(x==y)continue;
             if(s[x]<s[y])swap(x,y);p[y]=x;s[x]+=s[y];--count;
@@ -100,12 +108,24 @@ using namespace std;
 // The first edge within one component closes a cycle.
 class Solution{
     // Compress the path to the component representative.
-    int find(vector<int>& p,int x){return p[x]==x?x:p[x]=find(p,p[x]);}
+    int find(vector<int>& p, int x) {
+        if (p[x] != x) {
+            p[x] = find(p, p[x]);
+        }
+        return p[x];
+    }
 public:
     vector<int> findRedundantConnection(vector<vector<int>>& e){
-        vector<int>p(e.size()+1),s(p.size(),1);iota(p.begin(),p.end(),0);
-        for(auto& a:e){int u=find(p,a[0]),v=find(p,a[1]);if(u==v)return a;
-            if(s[u]<s[v])swap(u,v);p[v]=u;s[u]+=s[v];}
+        vector<int> p(e.size() + 1), s(p.size(), 1);
+        for (int i = 0; i < p.size(); i++) p[i] = i;
+        for (const vector<int>& edge : e) {
+            int u = find(p, edge[0]);
+            int v = find(p, edge[1]);
+            if (u == v) return edge;
+            if (s[u] < s[v]) swap(u, v);
+            p[v] = u;
+            s[u] += s[v];
+        }
         return {};
     }
 };
@@ -187,8 +207,12 @@ class Solution:
         if not n:return 0
         d=[float("inf")]*n;d[0]=0;seen=[False]*n;total=0
         for _ in range(n):
-            u=min((v for v in range(n) if not seen[v]),key=lambda v:d[v])
-            seen[u]=True;total+=d[u]
+            u = -1
+            for v in range(n):
+                if not seen[v] and (u == -1 or d[v] < d[u]):
+                    u = v
+            seen[u] = True
+            total += d[u]
             for v in range(n):
                 if not seen[v]:d[v]=min(d[v],abs(p[u][0]-p[v][0])+abs(p[u][1]-p[v][1]))
         return total

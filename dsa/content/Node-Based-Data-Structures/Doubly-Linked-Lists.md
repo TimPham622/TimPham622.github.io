@@ -271,7 +271,9 @@ int main(){
 # Maintain references in both directions between adjacent nodes.
 class Node:
     def __init__(self, value, prev=None, next=None):
-        self.value, self.prev, self.next = value, prev, next
+        self.value = value
+        self.prev = prev
+        self.next = next
 
 class LinkedList:
     def __init__(self):
@@ -294,7 +296,9 @@ class LinkedList:
 
     def get(self, i):
         p = self.at(i)
-        return None if p is None else p.value
+        if p is None:
+            return None
+        return p.value
 
     # Return the index of the first matching value.
     def find(self, x):
@@ -309,8 +313,12 @@ class LinkedList:
     def insert(self, i, x):
         if not 0 <= i <= self.n:
             return False
-        q = None if i == self.n else self.at(i)
-        p = self.tail if q is None else q.prev
+        if i == self.n:
+            q = None
+            p = self.tail
+        else:
+            q = self.at(i)
+            p = q.prev
         fresh = Node(x, p, q)
         if p is None:
             self.head = fresh

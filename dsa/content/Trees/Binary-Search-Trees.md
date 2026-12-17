@@ -311,7 +311,10 @@ class BST:
         while p is not None:
             if x == p.key:
                 return True
-            p = p.left if x < p.key else p.right
+            if x < p.key:
+                p = p.left
+            else:
+                p = p.right
         return False
 
     def keys(self):

@@ -321,14 +321,15 @@ vector<Edge> from_adj(const Adj& adj, bool directed) {
 
 int main() {
     vector<Edge> edges{{0,1,5},{0,2,1},{1,2,0},{1,3,-2}};
-    auto m = to_matrix(5,edges,false);
-    auto adj = to_adj(5,edges,false);
+    Matrix m = to_matrix(5, edges, false);
+    Adj adj = to_adj(5, edges, false);
     assert(m[1][2]==0 && m[2][1]==0 && !m[0][4]);
     assert(adj[4].empty() && adj[1].size()==3);
-    auto a = from_matrix(m,false), b = from_adj(adj,false);
+    vector<Edge> a = from_matrix(m, false);
+    vector<Edge> b = from_adj(adj, false);
     sort(a.begin(),a.end()); sort(b.begin(),b.end());
     assert(a==edges && b==edges);
-    auto dm = to_matrix(5,edges,true);
+    Matrix dm = to_matrix(5, edges, true);
     assert(!dm[1][0] && dm[0][1]==5);
     assert(from_matrix(dm,true)==edges);
     assert(from_adj(to_adj(5,edges,true),true)==edges);
@@ -342,7 +343,9 @@ int main() {
 ~~~python
 # Mark each edge at its endpoint indices.
 def to_matrix(n, edges, directed=False):
-    m = [[None] * n for _ in range(n)]
+    m = []
+    for i in range(n):
+        m.append([None] * n)
     for u, v, w in edges:
         m[u][v] = w
         if not directed:
@@ -351,7 +354,9 @@ def to_matrix(n, edges, directed=False):
 
 # Store neighbours together for each vertex.
 def to_adj(n, edges, directed=False):
-    adj = [[] for _ in range(n)]
+    adj = []
+    for i in range(n):
+        adj.append([])
     for u, v, w in edges:
         adj[u].append((v, w))
         if not directed:
@@ -360,17 +365,22 @@ def to_adj(n, edges, directed=False):
 
 # Read each represented edge once.
 def from_matrix(m, directed=False):
-    return [(u, v, w)
-            for u, row in enumerate(m)
-            for v, w in enumerate(row)
-            if (directed or u < v) and w is not None]
+    edges = []
+    for u in range(len(m)):
+        for v in range(len(m[u])):
+            weight = m[u][v]
+            if weight is not None and (directed or u < v):
+                edges.append((u, v, weight))
+    return edges
 
 # Avoid emitting both directions of an undirected edge.
 def from_adj(adj, directed=False):
-    return [(u, v, w)
-            for u, neighbours in enumerate(adj)
-            for v, w in neighbours
-            if directed or u < v]
+    edges = []
+    for u in range(len(adj)):
+        for v, weight in adj[u]:
+            if directed or u < v:
+                edges.append((u, v, weight))
+    return edges
 
 edges = [(0,1,5), (0,2,1), (1,2,0), (1,3,-2)]
 m = to_matrix(5, edges)

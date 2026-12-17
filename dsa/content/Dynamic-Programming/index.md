@@ -197,24 +197,31 @@ The staircase functions use small nonnegative $n$ (up to 91 for signed 64-bit co
 ~~~cpp
 #include <algorithm>
 #include <cassert>
-#include <functional>
 #include <vector>
 using namespace std;
 // Memoise each staircase count after computing it.
-long long top_down(int n){
-    vector<long long> m(n+1,-1);
-    function<long long(int)> f=[&](int k)->long long{
-        if(k<=1)return 1;
-        if(m[k]<0)m[k]=f(k-1)+f(k-2);
-        return m[k];
-    };
-    return f(n);
+long long ways(int n, vector<long long>& memo) {
+    if (n <= 1) return 1;
+    if (memo[n] == -1) {
+        memo[n] = ways(n - 1, memo) + ways(n - 2, memo);
+    }
+    return memo[n];
+}
+
+long long top_down(int n) {
+    vector<long long> memo(n + 1, -1);
+    return ways(n, memo);
 }
 // Keep only the two preceding staircase counts.
 long long bottom_up(int n){
-    long long a=1,b=1;
-    for(int i=2;i<=n;++i){long long c=a+b;a=b;b=c;}
-    return b;
+    long long previous = 1;
+    long long current = 1;
+    for (int i = 2; i <= n; i++) {
+        long long next = previous + current;
+        previous = current;
+        current = next;
+    }
+    return current;
 }
 // Extend smaller attainable amounts with one more coin.
 int coins(const vector<int>& a,int amount){
@@ -254,21 +261,25 @@ int main(){
 ~~~python
 # Memoise each staircase count after computing it.
 def top_down(n):
-    memo=[None]*(n+1)
-    def f(k):
-        if k<=1:
-            return 1
-        if memo[k] is None:
-            memo[k]=f(k-1)+f(k-2)
-        return memo[k]
-    return f(n)
+    memo = [None] * (n + 1)
+    return ways(n, memo)
+
+def ways(n, memo):
+    if n <= 1:
+        return 1
+    if memo[n] is None:
+        memo[n] = ways(n - 1, memo) + ways(n - 2, memo)
+    return memo[n]
 
 # Keep only the two preceding staircase counts.
 def bottom_up(n):
-    a=b=1
-    for _ in range(2,n+1):
-        a,b=b,a+b
-    return b
+    previous = 1
+    current = 1
+    for i in range(2, n + 1):
+        next_count = previous + current
+        previous = current
+        current = next_count
+    return current
 
 # Extend smaller attainable amounts with one more coin.
 def coins(a,amount):
@@ -278,12 +289,18 @@ def coins(a,amount):
         for c in a:
             if c<=x:
                 d[x]=min(d[x],d[x-c]+1)
-    return d[amount] if d[amount]<=amount else -1
+    if d[amount] > amount:
+        return -1
+    return d[amount]
 
 # Compare taking the item with leaving it behind.
 def knapsack_table(w,v,W):
-    d=[[0]*(W+1) for _ in range(len(w)+1)]
-    for i,(wi,vi) in enumerate(zip(w,v),1):
+    d = []
+    for i in range(len(w) + 1):
+        d.append([0] * (W + 1))
+    for i in range(1, len(w) + 1):
+        wi = w[i - 1]
+        vi = v[i - 1]
         for c in range(W+1):
             d[i][c]=d[i-1][c]
             if wi<=c:
@@ -293,7 +310,9 @@ def knapsack_table(w,v,W):
 # Scan capacities backwards to avoid reusing an item.
 def knapsack(w,v,W):
     d=[0]*(W+1)
-    for wi,vi in zip(w,v):
+    for i in range(len(w)):
+        wi = w[i]
+        vi = v[i]
         for c in range(W,wi-1,-1):
             d[c]=max(d[c],vi+d[c-wi])
     return d[W]

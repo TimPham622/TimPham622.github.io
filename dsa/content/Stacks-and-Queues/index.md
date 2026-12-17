@@ -480,7 +480,11 @@ public:
                 scores.push_back(scores[n-1] + scores[n-2]);
             } else scores.push_back(std::stoi(op));
         }
-        return std::accumulate(scores.begin(), scores.end(), 0LL);
+        long long total = 0;
+        for (int score : scores) {
+            total += score;
+        }
+        return total;
     }
 };
 ~~~
@@ -501,7 +505,10 @@ class Solution:
                 scores.append(scores[-1] + scores[-2])
             else:
                 scores.append(int(op))
-        return sum(scores)
+        total = 0
+        for score in scores:
+            total += score
+        return total
 ~~~
 :::
 

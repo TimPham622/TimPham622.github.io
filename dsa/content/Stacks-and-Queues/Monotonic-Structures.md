@@ -174,7 +174,8 @@ from collections import deque
 def next_greater(a):
     s=[]
     ans=[-1]*len(a)
-    for i,x in enumerate(a):
+    for i in range(len(a)):
+        x = a[i]
         while s and a[s[-1]]<x:
             ans[s.pop()]=i
         s.append(i)
@@ -184,7 +185,8 @@ def next_greater(a):
 def previous_smaller(a):
     s=[]
     ans=[-1]*len(a)
-    for i,x in enumerate(a):
+    for i in range(len(a)):
+        x = a[i]
         while s and a[s[-1]]>=x:
             s.pop()
         if s:
@@ -198,7 +200,8 @@ def window_max(a,k):
         return []
     q=deque()
     out=[]
-    for i,x in enumerate(a):
+    for i in range(len(a)):
+        x = a[i]
         while q and q[0]<=i-k:
             q.popleft()
         while q and a[q[-1]]<=x:

@@ -168,15 +168,24 @@ std::vector<int> iterative(Node* root, Order order) {
     std::stack<std::pair<Node*,bool>> s;
     s.push({root,false});
     while (!s.empty()) {
-        auto [p,emit]=s.top(); s.pop();
+        std::pair<Node*, bool> task = s.top();
+        s.pop();
+        Node* p = task.first;
+        bool emit = task.second;
         if (!p) continue;
         if (emit) { out.push_back(p->value); continue; }
         if (order==PRE) {
-            s.push({p->right,false}); s.push({p->left,false}); s.push({p,true});
+            s.push({p->right,false});
+            s.push({p->left,false});
+            s.push({p,true});
         } else if (order==IN) {
-            s.push({p->right,false}); s.push({p,true}); s.push({p->left,false});
+            s.push({p->right,false});
+            s.push({p,true});
+            s.push({p->left,false});
         } else {
-            s.push({p,true}); s.push({p->right,false}); s.push({p->left,false});
+            s.push({p,true});
+            s.push({p->right,false});
+            s.push({p->left,false});
         }
     }
     return out;

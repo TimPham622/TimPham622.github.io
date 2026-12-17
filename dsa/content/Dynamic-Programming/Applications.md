@@ -131,7 +131,11 @@ using namespace std;
 class Solution{
 public:
     bool canPartition(vector<int>& a){
-        int sum=accumulate(a.begin(),a.end(),0);if(sum%2)return false;
+        int sum = 0;
+        for (int value : a) {
+            sum += value;
+        }
+        if (sum % 2 != 0) return false;
         int W=sum/2;vector<bool>d(W+1);d[0]=true;
         for(int x:a)for(int c=W;c>=x;--c)d[c]=d[c]||d[c-x];
         return d[W];
@@ -145,7 +149,9 @@ Python
 # Scan capacities backwards so each number is used once.
 class Solution:
     def canPartition(self,a):
-        total=sum(a)
+        total = 0
+        for value in a:
+            total += value
         if total%2:return False
         W=total//2;d=[False]*(W+1);d[0]=True
         for x in a:

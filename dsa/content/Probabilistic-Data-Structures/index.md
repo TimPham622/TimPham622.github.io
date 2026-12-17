@@ -368,15 +368,21 @@ class Bloom:
     def __init__(self,m,k):
         self.bits=bytearray(m)
         self.k=k
-    # Derive multiple bit positions from the key.
-    def positions(self,x):
+    # Derive each bit position from the key.
+    def position(self, x, j):
+        return mix(x ^ mix(j)) % len(self.bits)
+
+    def add(self, x):
         for j in range(self.k):
-            yield mix(x^mix(j))%len(self.bits)
-    def add(self,x):
-        for i in self.positions(x):
-            self.bits[i]=1
-    def contains(self,x):
-        return all(self.bits[i] for i in self.positions(x))
+            i = self.position(x, j)
+            self.bits[i] = 1
+
+    def contains(self, x):
+        for j in range(self.k):
+            i = self.position(x, j)
+            if self.bits[i] == 0:
+                return False
+        return True
 
 class HLL:
     p=10
@@ -390,13 +396,20 @@ class HLL:
         self.r[j]=max(self.r[j],rank)
     # Estimate cardinality from the register values.
     def estimate(self):
-        total=sum(2.0**(-v) for v in self.r)
-        raw=(0.7213/(1+1.079/self.m))*self.m**2/total
-        z=self.r.count(0)
-        return self.m*math.log(self.m/z) if raw<=2.5*self.m and z else raw
+        total = 0.0
+        zeros = 0
+        for rank in self.r:
+            total += 2.0 ** (-rank)
+            if rank == 0:
+                zeros += 1
+        raw = (0.7213 / (1 + 1.079 / self.m)) * self.m ** 2 / total
+        if raw <= 2.5 * self.m and zeros > 0:
+            return self.m * math.log(self.m / zeros)
+        return raw
     # Take the maximum register from either sketch.
     def merge(self,other):
-        self.r=[max(a,b) for a,b in zip(self.r,other.r)]
+        for i in range(self.m):
+            self.r[i] = max(self.r[i], other.r[i])
 
 class Node:
     def __init__(self,key,level):
@@ -454,7 +467,10 @@ a,c,whole=HLL(),HLL(),HLL()
 assert a.estimate()==0
 for i in range(10000):
     whole.add(i)
-    (a if i<5000 else c).add(i)
+    if i < 5000:
+        a.add(i)
+    else:
+        c.add(i)
 a.merge(c)
 assert a.r==whole.r
 old=a.r.copy()

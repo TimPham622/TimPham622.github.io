@@ -108,7 +108,11 @@ using namespace std;
 struct DSU{
     vector<int> parent,size;
     int groups;
-    DSU(int n):parent(n),size(n,1),groups(n){iota(parent.begin(),parent.end(),0);}
+    DSU(int n) : parent(n), size(n, 1), groups(n) {
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
     // Compress the path to the representative.
     int find(int x){return parent[x]==x?x:parent[x]=find(parent[x]);}
     // Attach the smaller component to the larger one.

@@ -112,19 +112,33 @@ The interval example returns the maximum number of requests, and fractional knap
 #include <utility>
 #include <vector>
 using namespace std;
+bool earlier_finish(const pair<int, int>& a, const pair<int, int>& b) {
+    return a.second < b.second;
+}
 // Keep compatible intervals in earliest-finish order.
 int intervals(vector<pair<int,int>> a){
-    sort(a.begin(),a.end(),[](auto x,auto y){return x.second<y.second;});
+    sort(a.begin(), a.end(), earlier_finish);
     int end=numeric_limits<int>::min(),count=0;
-    for(auto [s,f]:a)if(s>=end){++count;end=f;}
+    for (const pair<int, int>& interval : a) {
+        int start = interval.first;
+        int finish = interval.second;
+        if (start >= end) {
+            count++;
+            end = finish;
+        }
+    }
     return count;
 }
-struct Item{double w,v;};
+struct Item { double w, v; };
+
+bool higher_ratio(Item a, Item b) {
+    return a.v / a.w > b.v / b.w;
+}
 // Take items in descending value per unit weight.
 double fractional(vector<Item> a,double capacity){
-    sort(a.begin(),a.end(),[](Item x,Item y){return x.v/x.w>y.v/y.w;});
+    sort(a.begin(), a.end(), higher_ratio);
     double value=0;
-    for(auto x:a){
+    for (Item x : a) {
         double take=min(capacity,x.w);
         value+=take*x.v/x.w;capacity-=take;
         if(capacity<=0)break;
@@ -145,7 +159,9 @@ int main(){
 def intervals(a):
     end=float("-inf")
     count=0
-    for s,f in sorted(a,key=lambda x:x[1]):
+    def finish(interval):
+        return interval[1]
+    for s, f in sorted(a, key=finish):
         if s>=end:
             count+=1
             end=f
@@ -154,7 +170,9 @@ def intervals(a):
 # Take items in descending value per unit weight.
 def fractional(a,capacity):
     value=0.0
-    for w,v in sorted(a,key=lambda x:x[1]/x[0],reverse=True):
+    def ratio(item):
+        return item[1] / item[0]
+    for w, v in sorted(a, key=ratio, reverse=True):
         take=min(capacity,w)
         value+=take*v/w
         capacity-=take

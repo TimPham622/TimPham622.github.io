@@ -249,7 +249,8 @@ int boundary(const vector<int>& a,int x,bool upper=false){
 // Check whether the lower-bound position matches.
 int exact(const vector<int>& a,int x){
     int i=boundary(a,x);
-    return i<int(a.size()) && a[i]==x?i:-1;
+    if (i < a.size() && a[i] == x) return i;
+    return -1;
 }
 // Identify the sorted half before discarding a region.
 int rotated(const vector<int>& a,int x){
@@ -266,27 +267,62 @@ int rotated(const vector<int>& a,int x){
     return -1;
 }
 // Find the smallest capacity that meets the deadline.
-ll capacity(const vector<int>& a,int days){
-    ll l=*max_element(a.begin(),a.end()),r=accumulate(a.begin(),a.end(),0LL);
-    auto feasible=[&](ll cap){
-        ll load=0;int trips=1;
-        for(int x:a){if(load+x>cap){++trips;load=0;}load+=x;}
-        return trips<=days;
-    };
-    while(l<r){ll m=l+(r-l)/2;if(feasible(m))r=m;else l=m+1;}
-    return l;
+bool can_ship(const vector<int>& weights, int days, ll capacity) {
+    ll load = 0;
+    int trips = 1;
+    for (int weight : weights) {
+        if (load + weight > capacity) {
+            trips++;
+            load = 0;
+        }
+        load += weight;
+    }
+    return trips <= days;
+}
+
+ll capacity(const vector<int>& a, int days) {
+    ll left = 0;
+    ll right = 0;
+    for (int weight : a) {
+        if (weight > left) left = weight;
+        right += weight;
+    }
+    while (left < right) {
+        ll mid = left + (right - left) / 2;
+        if (can_ship(a, days, mid)) {
+            right = mid;
+        } else {
+            left = mid + 1;
+        }
+    }
+    return left;
 }
 // Find the greatest feasible spacing.
-ll max_distance(vector<int> a,int balls){
-    sort(a.begin(),a.end());
-    ll l=0,r=ll(a.back())-a.front();
-    auto feasible=[&](ll d){
-        int count=1;ll last=a.front();
-        for(int i=1;i<int(a.size());++i)if(a[i]-last>=d){last=a[i];++count;}
-        return count>=balls;
-    };
-    while(l<r){ll m=l+(r-l+1)/2;if(feasible(m))l=m;else r=m-1;}
-    return l;
+bool can_place(const vector<int>& positions, int balls, ll distance) {
+    int count = 1;
+    ll last = positions[0];
+    for (int i = 1; i < positions.size(); i++) {
+        if (positions[i] - last >= distance) {
+            last = positions[i];
+            count++;
+        }
+    }
+    return count >= balls;
+}
+
+ll max_distance(vector<int> a, int balls) {
+    sort(a.begin(), a.end());
+    ll left = 0;
+    ll right = ll(a.back()) - a.front();
+    while (left < right) {
+        ll mid = left + (right - left + 1) / 2;
+        if (can_place(a, balls, mid)) {
+            left = mid;
+        } else {
+            right = mid - 1;
+        }
+    }
+    return left;
 }
 int main(){
     vector<int>a{1,4,4,4,7};
@@ -303,8 +339,9 @@ int main(){
 ~~~python
 # Return the first matching position.
 def linear(a,x):
-    for i,v in enumerate(a):
-        if v==x:return i
+    for i in range(len(a)):
+        if a[i] == x:
+            return i
     return -1
 
 # Maintain the boundary between false and true predicates.
@@ -321,7 +358,9 @@ def boundary(a,x,upper=False):
 # Check whether the lower-bound position matches.
 def exact(a,x):
     i=boundary(a,x)
-    return i if i<len(a) and a[i]==x else -1
+    if i < len(a) and a[i] == x:
+        return i
+    return -1
 
 # Identify the sorted half before discarding a region.
 def rotated(a,x):
@@ -338,39 +377,48 @@ def rotated(a,x):
     return -1
 
 # Find the smallest capacity that meets the deadline.
-def capacity(a,days):
-    l,r=max(a),sum(a)
-    def feasible(cap):
-        load=0
-        trips=1
-        for x in a:
-            if load+x>cap:
-                trips+=1
-                load=0
-            load+=x
-        return trips<=days
-    while l<r:
-        m=l+(r-l)//2
-        if feasible(m):r=m
-        else:l=m+1
-    return l
+def can_ship(weights, days, capacity):
+    load = 0
+    trips = 1
+    for weight in weights:
+        if load + weight > capacity:
+            trips += 1
+            load = 0
+        load += weight
+    return trips <= days
+
+def capacity(a, days):
+    left = max(a)
+    right = sum(a)
+    while left < right:
+        mid = left + (right - left) // 2
+        if can_ship(a, days, mid):
+            right = mid
+        else:
+            left = mid + 1
+    return left
 
 # Find the greatest feasible spacing.
-def max_distance(a,balls):
-    a=sorted(a)
-    l,r=0,a[-1]-a[0]
-    def feasible(d):
-        count,last=1,a[0]
-        for x in a[1:]:
-            if x-last>=d:
-                last=x
-                count+=1
-        return count>=balls
-    while l<r:
-        m=l+(r-l+1)//2
-        if feasible(m):l=m
-        else:r=m-1
-    return l
+def can_place(positions, balls, distance):
+    count = 1
+    last = positions[0]
+    for i in range(1, len(positions)):
+        if positions[i] - last >= distance:
+            last = positions[i]
+            count += 1
+    return count >= balls
+
+def max_distance(a, balls):
+    a = sorted(a)
+    left = 0
+    right = a[-1] - a[0]
+    while left < right:
+        mid = left + (right - left + 1) // 2
+        if can_place(a, balls, mid):
+            left = mid
+        else:
+            right = mid - 1
+    return left
 
 a=[1,4,4,4,7]
 assert linear(a,4)==exact(a,4)==1 and exact(a,8)==-1

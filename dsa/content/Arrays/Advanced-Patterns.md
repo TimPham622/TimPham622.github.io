@@ -252,9 +252,14 @@ using namespace std;
 using ll=long long;
 // Keep one copy of each consecutive value.
 int unique_prefix(vector<int>& a){
-    int w=0;
-    for(int x:a)if(w==0 || x!=a[w-1])a[w++]=x;
-    return w;
+    int write = 0;
+    for (int value : a) {
+        if (write == 0 || value != a[write - 1]) {
+            a[write] = value;
+            write++;
+        }
+    }
+    return write;
 }
 // Shrink the window until all characters are unique.
 int longest_unique(const string& s){
@@ -268,12 +273,20 @@ int longest_unique(const string& s){
 }
 // Shrink each qualifying window to minimise its length.
 int min_window(const vector<int>& a,ll target){
-    int n=a.size(),l=0,best=n+1;ll sum=0;
-    for(int r=0;r<n;++r){
-        sum+=a[r];
-        while(sum>=target){best=min(best,r-l+1);sum-=a[l++];}
+    int n = a.size();
+    int left = 0;
+    int best = n + 1;
+    ll sum = 0;
+    for (int right = 0; right < n; right++) {
+        sum += a[right];
+        while (sum >= target) {
+            best = min(best, right - left + 1);
+            sum -= a[left];
+            left++;
+        }
     }
-    return best==n+1?0:best;
+    if (best == n + 1) return 0;
+    return best;
 }
 // Count earlier prefixes differing by the target sum.
 ll count_sum(const vector<int>& a,ll k){
@@ -281,10 +294,20 @@ ll count_sum(const vector<int>& a,ll k){
     for(int x:a){p+=x;ans+=f[p-k];++f[p];}
     return ans;
 }
+struct RangeUpdate {
+    int left;
+    int right;
+    ll value;
+};
+
 // Mark range boundaries, then accumulate their effects.
-vector<ll> updates(vector<ll> a,const vector<tuple<int,int,ll>>& changes){
-    vector<ll>d(a.size()+1);ll run=0;
-    for(auto [l,r,v]:changes){d[l]+=v;d[r]-=v;}
+vector<ll> updates(vector<ll> a, const vector<RangeUpdate>& changes) {
+    vector<ll> d(a.size() + 1);
+    ll run = 0;
+    for (const RangeUpdate& change : changes) {
+        d[change.left] += change.value;
+        d[change.right] -= change.value;
+    }
     for(size_t i=0;i<a.size();++i){run+=d[i];a[i]+=run;}
     return a;
 }
@@ -306,14 +329,13 @@ int main(){
     assert(min_window({2,3,1,2,4,3},7)==2 && min_window({1},2)==0);
     assert(count_sum({1,-1,1},1)==3 && count_sum({0,0},0)==3);
     assert((updates({0,0,0,0,0},{{1,4,3}})==vector<ll>{0,3,3,3,0}));
-    auto p=prefix2({{1,2,3},{4,5,6}});
+    vector<vector<ll>> p = prefix2({{1,2,3},{4,5,6}});
     assert(rectangle(p,0,1,2,3)==16 && rectangle(p,1,1,1,3)==0);
 }
 ~~~
 
 ### Python
 ~~~python
-from collections import defaultdict
 # Keep one copy of each consecutive value.
 def unique_prefix(a):
     w=0
@@ -325,27 +347,34 @@ def unique_prefix(a):
 
 # Shrink the window until all characters are unique.
 def longest_unique(s):
-    count=defaultdict(int)
-    l=best=0
-    for r,c in enumerate(s):
-        count[c]+=1
-        while count[c]>1:
-            count[s[l]]-=1
-            l+=1
-        best=max(best,r-l+1)
+    count = {}
+    left = 0
+    best = 0
+    for right in range(len(s)):
+        char = s[right]
+        if char not in count:
+            count[char] = 0
+        count[char] += 1
+        while count[char] > 1:
+            count[s[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
     return best
 
 # Shrink each qualifying window to minimise its length.
 def min_window(a,target):
-    l=total=0
-    best=len(a)+1
-    for r,x in enumerate(a):
-        total+=x
-        while total>=target:
-            best=min(best,r-l+1)
-            total-=a[l]
-            l+=1
-    return 0 if best>len(a) else best
+    left = 0
+    total = 0
+    best = len(a) + 1
+    for right in range(len(a)):
+        total += a[right]
+        while total >= target:
+            best = min(best, right - left + 1)
+            total -= a[left]
+            left += 1
+    if best > len(a):
+        return 0
+    return best
 
 # Count earlier prefixes differing by the target sum.
 def count_sum(a,k):
@@ -372,8 +401,13 @@ def updates(a,changes):
 
 # Build cumulative sums using inclusion-exclusion.
 def prefix2(a):
-    R,C=len(a),len(a[0]) if a else 0
-    p=[[0]*(C+1) for _ in range(R+1)]
+    R = len(a)
+    C = 0
+    if R > 0:
+        C = len(a[0])
+    p = []
+    for row in range(R + 1):
+        p.append([0] * (C + 1))
     for r in range(R):
         for c in range(C):
             p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c]

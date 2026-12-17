@@ -198,8 +198,16 @@ using namespace std;
 using Board=vector<vector<int>>;
 // Reject conflicts in the row, column or box.
 bool allowed(const Board& b,int r,int c,int x){
-    for(int i=0;i<9;++i)
-        if(b[r][i]==x || b[i][c]==x || b[r/3*3+i/3][c/3*3+i%3]==x)return false;
+    for (int i = 0; i < 9; i++) {
+        if (b[r][i] == x || b[i][c] == x) return false;
+    }
+    int boxRow = (r / 3) * 3;
+    int boxCol = (c / 3) * 3;
+    for (int row = boxRow; row < boxRow + 3; row++) {
+        for (int col = boxCol; col < boxCol + 3; col++) {
+            if (b[row][col] == x) return false;
+        }
+    }
     return true;
 }
 // Try each valid digit; undo failed choices.
@@ -258,8 +266,16 @@ import heapq
 
 # Reject conflicts in the row, column or box.
 def allowed(b,r,c,x):
-    return all(b[r][i]!=x and b[i][c]!=x and
-               b[r//3*3+i//3][c//3*3+i%3]!=x for i in range(9))
+    for i in range(9):
+        if b[r][i] == x or b[i][c] == x:
+            return False
+    box_row = (r // 3) * 3
+    box_col = (c // 3) * 3
+    for row in range(box_row, box_row + 3):
+        for col in range(box_col, box_col + 3):
+            if b[row][col] == x:
+                return False
+    return True
 
 # Try each valid digit; undo failed choices.
 def sudoku(b):
@@ -303,7 +319,10 @@ def search(g,s,goal,h,greedy=False):
         for v,w in g[u]:
             if cost+w<d[v]:
                 d[v]=cost+w
-                heapq.heappush(q,((0 if greedy else d[v])+h[v],d[v],v))
+                priority = h[v]
+                if not greedy:
+                    priority += d[v]
+                heapq.heappush(q, (priority, d[v], v))
     return -1
 
 assert len(subsets([1,2,3]))==8 and subsets([])==[[]]

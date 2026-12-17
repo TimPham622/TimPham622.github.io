@@ -239,12 +239,17 @@ using namespace std;
 
 // Move the pointer that can bring the sum closer.
 optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
-    int l = 0, r = static_cast<int>(a.size()) - 1;
-    while (l < r) {
-        long long s = static_cast<long long>(a[l]) + a[r];
-        if (s == target) return pair<int,int>{l,r};
-        if (s < target) ++l;
-        else --r;
+    int left = 0;
+    int right = int(a.size()) - 1;
+    while (left < right) {
+        long long sum = a[left];
+        sum += a[right];
+        if (sum == target) return pair<int, int>{left, right};
+        if (sum < target) {
+            left++;
+        } else {
+            right--;
+        }
     }
     return nullopt;
 }
@@ -277,13 +282,13 @@ long long range_sum(const vector<long long>& p, int l, int r) {
 }
 
 int main() {
-    auto result = pair_sum({1,3,4,7,9},11);
+    optional<pair<int, int>> result = pair_sum({1, 3, 4, 7, 9}, 11);
     assert(result && result->first==2 && result->second==3);
     assert(!pair_sum({},11));
     assert(max_window_sum({2,1,5,3,4},3)==12);
     assert(max_window_sum({-5,-2,-7},2)==-7);
     assert(!max_window_sum({1},2));
-    auto p = build_prefix({2,1,5,3,4});
+    vector<long long> p = build_prefix({2, 1, 5, 3, 4});
     assert(range_sum(p,1,4)==9);
     assert(range_sum(p,2,2)==0);
 }

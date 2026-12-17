@@ -57,7 +57,10 @@ class Trie:
     def __init__(self):self.root={}
     def insert(self,s):
         p=self.root
-        for c in s:p=p.setdefault(c,{})
+        for c in s:
+            if c not in p:
+                p[c] = {}
+            p = p[c]
         p[""]=True
     # Follow the character path until a missing link.
     def follow(self,s):
@@ -124,14 +127,23 @@ class WordDictionary:
     def __init__(self):self.root={}
     def addWord(self,s):
         p=self.root
-        for c in s:p=p.setdefault(c,{})
+        for c in s:
+            if c not in p:
+                p[c] = {}
+            p = p[c]
         p[""]=True
     def search(self,s):
         # Explore possible character paths recursively.
         def match(p,i):
             if i==len(s):return "" in p
-            if s[i]==".":return any(match(q,i+1) for c,q in p.items() if c!="")
-            return s[i] in p and match(p[s[i]],i+1)
+            if s[i] == ".":
+                for char in p:
+                    if char != "" and match(p[char], i + 1):
+                        return True
+                return False
+            if s[i] not in p:
+                return False
+            return match(p[s[i]], i + 1)
         return match(self.root,0)
 ~~~
 :::
@@ -194,16 +206,23 @@ class Solution:
         root={}
         for s in dictionary:
             p=root
-            for c in s:p=p.setdefault(c,{})
+            for c in s:
+                if c not in p:
+                    p[c] = {}
+                p = p[c]
             p[""]=True
         # Stop at the first terminal prefix.
         def replace(w):
             p=root
-            for i,c in enumerate(w):
+            for i in range(len(w)):
+                c = w[i]
                 if c not in p:break
                 p=p[c]
                 if "" in p:return w[:i+1]
             return w
-        return " ".join(replace(w) for w in sentence.split())
+        words = []
+        for word in sentence.split():
+            words.append(replace(word))
+        return " ".join(words)
 ~~~
 :::

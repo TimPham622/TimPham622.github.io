@@ -239,18 +239,18 @@ int main() {
     assert(engine.submit(1, 'S', 101, 5).empty());
     assert(engine.submit(2, 'S', 101, 4).empty());
 
-    auto first = engine.submit(3, 'B', 103, 7);
+    std::vector<Trade> first = engine.submit(3, 'B', 103, 7);
     assert(first.size() == 2);
     assert(first[0].resting == 1 && first[0].price == 101 && first[0].quantity == 5);
     assert(first[1].resting == 2 && first[1].price == 101 && first[1].quantity == 2);
 
     assert(engine.submit(4, 'B', 100, 1).empty());
-    auto second = engine.submit(5, 'S', 100, 2);
+    std::vector<Trade> second = engine.submit(5, 'S', 100, 2);
     assert(second.size() == 1);
     assert(second[0].resting == 4 && second[0].price == 100);
     assert(second[0].quantity == 1);
 
-    auto third = engine.submit(6, 'B', 101, 2);
+    std::vector<Trade> third = engine.submit(6, 'B', 101, 2);
     assert(third.size() == 2);
     assert(third[0].resting == 5 && third[0].price == 100);
     assert(third[0].quantity == 1);
@@ -270,14 +270,14 @@ int main() {
     assert(bids.submit(10, 'B', 99, 1).empty());
     assert(bids.submit(11, 'B', 105, 2).empty());
     assert(bids.submit(12, 'B', 105, 2).empty());
-    auto sell = bids.submit(13, 'S', 98, 5);
+    std::vector<Trade> sell = bids.submit(13, 'S', 98, 5);
     assert(sell.size() == 3);
     assert(sell[0].resting == 11 && sell[0].price == 105 && sell[0].quantity == 2);
     assert(sell[1].resting == 12 && sell[1].price == 105 && sell[1].quantity == 2);
     assert(sell[2].resting == 10 && sell[2].price == 99 && sell[2].quantity == 1);
 
     // Invalid submissions must not reserve their IDs.
-    for (auto invalid : {'X', 'B', 'S'}) {
+    for (char invalid : {'X', 'B', 'S'}) {
         rejected = false;
         try {
             bids.submit(14, invalid, invalid == 'B' ? 0 : 100, invalid == 'S' ? 0 : 1);
@@ -324,12 +324,19 @@ class MatchingEngine:
 
         remaining = quantity
         trades = []
-        opposite = self.asks if side == "B" else self.bids
-        opposite_prices = self.ask_prices if side == "B" else self.bid_prices
+        if side == "B":
+            opposite = self.asks
+            opposite_prices = self.ask_prices
+        else:
+            opposite = self.bids
+            opposite_prices = self.bid_prices
 
         # Stop matching when the best price no longer crosses.
         while remaining > 0 and opposite_prices:
-            best = opposite_prices[0] if side == "B" else opposite_prices[-1]
+            if side == "B":
+                best = opposite_prices[0]
+            else:
+                best = opposite_prices[-1]
             if side == "B" and best > price:
                 break
             if side == "S" and best < price:
@@ -353,8 +360,12 @@ class MatchingEngine:
 
         # Rest the unfilled quantity at its limit price.
         if remaining > 0:
-            own = self.bids if side == "B" else self.asks
-            own_prices = self.bid_prices if side == "B" else self.ask_prices
+            if side == "B":
+                own = self.bids
+                own_prices = self.bid_prices
+            else:
+                own = self.asks
+                own_prices = self.ask_prices
             if price not in own:
                 own[price] = deque()
                 insort(own_prices, price)

@@ -213,8 +213,17 @@ int lower(const vector<int>& a,int x){
 int main(){
     assert(lower({2,4,4,7},4)==1 && lower({2,4,4,7},8)==4 && lower({},2)==0);
     for(vector<int> a:vector<vector<int>>{{},{5},{5,2,4,1},{3,-1,3,0},{1,2,3}}){
-        auto expected=a;sort(expected.begin(),expected.end());
-        for(auto f:{selection,bubble,insertion}){auto b=a;f(b);assert(b==expected);}
+        vector<int> expected = a;
+        sort(expected.begin(), expected.end());
+        vector<int> b = a;
+        selection(b);
+        assert(b == expected);
+        b = a;
+        bubble(b);
+        assert(b == expected);
+        b = a;
+        insertion(b);
+        assert(b == expected);
     }
 }
 ~~~

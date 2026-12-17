@@ -136,13 +136,28 @@ Each edge appears once in the edge list and twice in the undirected adjacency li
 #include <tuple>
 #include <vector>
 using namespace std;
-using Edge=tuple<int,int,int>;
+struct Edge {
+    int u;
+    int v;
+    int weight;
+};
+
+bool lighter(const Edge& a, const Edge& b) {
+    return a.weight < b.weight;
+}
 // Build a spanning tree without creating cycles.
 struct DSU{
     vector<int> p,s;
-    DSU(int n):p(n),s(n,1){iota(p.begin(),p.end(),0);}
+    DSU(int n) : p(n), s(n, 1) {
+        for (int i = 0; i < n; i++) p[i] = i;
+    }
     // Compress the path to the representative.
-    int find(int x){return p[x]==x?x:p[x]=find(p[x]);}
+    int find(int x) {
+        if (p[x] != x) {
+            p[x] = find(p[x]);
+        }
+        return p[x];
+    }
     // Join distinct components only.
     bool join(int a,int b){
         a=find(a);b=find(b);if(a==b)return false;
@@ -151,9 +166,14 @@ struct DSU{
 };
 // Consider edges in increasing weight order.
 optional<long long> kruskal(int n,vector<Edge> e){
-    sort(e.begin(),e.end(),[](auto a,auto b){return get<2>(a)<get<2>(b);});
+    sort(e.begin(), e.end(), lighter);
     DSU d(n);long long total=0;int count=0;
-    for(auto [u,v,w]:e)if(d.join(u,v)){total+=w;++count;}
+    for (const Edge& edge : e) {
+        if (d.join(edge.u, edge.v)) {
+            total += edge.weight;
+            count++;
+        }
+    }
     if(n>0 && count!=n-1)return nullopt;
     return total;
 }
@@ -161,13 +181,26 @@ optional<long long> kruskal(int n,vector<Edge> e){
 optional<long long> prim(int n,const vector<Edge>& e){
     if(!n)return 0;
     vector<vector<pair<int,int>>> g(n);
-    for(auto [u,v,w]:e){g[u].push_back({v,w});g[v].push_back({u,w});}
+    for (const Edge& edge : e) {
+        g[edge.u].push_back({edge.v, edge.weight});
+        g[edge.v].push_back({edge.u, edge.weight});
+    }
     priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>q;
     vector<bool> seen(n);q.push({0,0});long long total=0;int count=0;
     while(!q.empty()){
-        auto [w,u]=q.top();q.pop();if(seen[u])continue;
-        seen[u]=true;total+=w;++count;
-        for(auto [v,c]:g[u])if(!seen[v])q.push({c,v});
+        pair<int, int> entry = q.top();
+        q.pop();
+        int weight = entry.first;
+        int u = entry.second;
+        if (seen[u]) continue;
+        seen[u] = true;
+        total += weight;
+        count++;
+        for (const pair<int, int>& edge : g[u]) {
+            int v = edge.first;
+            int cost = edge.second;
+            if (!seen[v]) q.push({cost, v});
+        }
     }
     if(count!=n)return nullopt;
     return total;
@@ -192,8 +225,11 @@ def kruskal(n,edges):
         if p[x]!=x:
             p[x]=find(p[x])
         return p[x]
-    total=count=0
-    for u,v,w in sorted(edges,key=lambda e:e[2]):
+    def weight(edge):
+        return edge[2]
+    total = 0
+    count = 0
+    for u, v, w in sorted(edges, key=weight):
         a,b=find(u),find(v)
         if a==b:
             continue
@@ -201,13 +237,17 @@ def kruskal(n,edges):
             a,b=b,a
         p[b]=a;s[a]+=s[b]
         total+=w;count+=1
-    return total if n==0 or count==n-1 else None
+    if n > 0 and count != n - 1:
+        return None
+    return total
 
 # Extend the tree using the cheapest crossing edge.
 def prim(n,edges):
     if n==0:
         return 0
-    g=[[] for _ in range(n)]
+    g = []
+    for i in range(n):
+        g.append([])
     for u,v,w in edges:
         g[u].append((v,w));g[v].append((u,w))
     seen=[False]*n
@@ -222,7 +262,9 @@ def prim(n,edges):
         for v,c in g[u]:
             if not seen[v]:
                 heapq.heappush(q,(c,v))
-    return total if count==n else None
+    if count != n:
+        return None
+    return total
 
 e=[(0,1,1),(0,2,2),(1,3,3),(1,2,4),(2,3,5)]
 assert prim(4,e)==kruskal(4,e)==6

@@ -192,9 +192,10 @@ public:
         q.push(root);
         int depth=0;
         while(!q.empty()){
-            auto count=q.size();
-            while(count--){
-                auto p=q.front();q.pop();
+            int count = q.size();
+            for (int i = 0; i < count; i++) {
+                TreeNode* p = q.front();
+                q.pop();
                 if(p->left)q.push(p->left);
                 if(p->right)q.push(p->right);
             }
@@ -272,7 +273,10 @@ Python
 class Solution:
     def searchBST(self, root, val):
         while root is not None and root.val != val:
-            root = root.left if val < root.val else root.right
+            if val < root.val:
+                root = root.left
+            else:
+                root = root.right
         return root
 ~~~
 :::
@@ -419,7 +423,8 @@ public:
         s.push(root);
         int total=0;
         while(!s.empty()){
-            auto p=s.top();s.pop();
+            TreeNode* p = s.top();
+            s.pop();
             if(!p)continue;
             if(low<=p->val && p->val<=high)total+=p->val;
             if(p->val>low)s.push(p->left);

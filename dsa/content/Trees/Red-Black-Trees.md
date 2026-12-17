@@ -490,7 +490,10 @@ class RB:
         while p is not None:
             if x==p.key:
                 return True
-            p=p.l if x<p.key else p.r
+            if x < p.key:
+                p = p.l
+            else:
+                p = p.r
         return False
 
     def insert(self,x):

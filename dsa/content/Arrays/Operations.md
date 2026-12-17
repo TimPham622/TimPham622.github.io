@@ -191,7 +191,7 @@ int main() {
     a.push_back(8);
     assert(a.size()==4 && a.back()==8);
     a.pop_back();
-    auto b = a;
+    std::vector<int> b = a;
     b.at(0) = 10;
     assert(a[0]==4);
 }

@@ -32,17 +32,30 @@ $O(n 2^n)$ time including output copies, $O(n)$ working space excluding the outp
 C++17
 
 ~~~cpp
-#include <functional>
 #include <vector>
 using namespace std;
-// Explore both choices for each element.
-class Solution{
+
+class Solution {
+    // Explore both choices for each element.
+    void visit(const vector<int>& a, int index, vector<int>& chosen,
+               vector<vector<int>>& result) {
+        if (index == a.size()) {
+            result.push_back(chosen);
+            return;
+        }
+        visit(a, index + 1, chosen, result);
+
+        chosen.push_back(a[index]);
+        visit(a, index + 1, chosen, result);
+        chosen.pop_back();
+    }
+
 public:
-    vector<vector<int>> subsets(vector<int>& a){
-        vector<vector<int>>out;vector<int>p;
-        function<void(int)>f=[&](int i){if(i==int(a.size())){out.push_back(p);return;}
-            f(i+1);p.push_back(a[i]);f(i+1);p.pop_back();};
-        f(0);return out;
+    vector<vector<int>> subsets(vector<int>& a) {
+        vector<vector<int>> result;
+        vector<int> chosen;
+        visit(a, 0, chosen, result);
+        return result;
     }
 };
 ~~~
@@ -50,15 +63,23 @@ public:
 Python
 
 ~~~python
-# Explore both choices for each element.
 class Solution:
-    def subsets(self,a):
-        out,p=[],[]
-        def f(i):
-            if i==len(a):out.append(p.copy());return
-            f(i+1);p.append(a[i]);f(i+1);p.pop()
-        f(0)
-        return out
+    def subsets(self, a):
+        result = []
+        chosen = []
+        self.visit(a, 0, chosen, result)
+        return result
+
+    # Explore both choices for each element.
+    def visit(self, a, index, chosen, result):
+        if index == len(a):
+            result.append(chosen.copy())
+            return
+
+        self.visit(a, index + 1, chosen, result)
+        chosen.append(a[index])
+        self.visit(a, index + 1, chosen, result)
+        chosen.pop()
 ~~~
 :::
 
@@ -87,18 +108,35 @@ There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $
 C++17
 
 ~~~cpp
-#include <functional>
 #include <vector>
 using namespace std;
-// Choose unused elements and undo each choice.
-class Solution{
+
+class Solution {
+    // Choose unused elements and undo each choice.
+    void visit(const vector<int>& a, vector<bool>& used,
+               vector<int>& chosen, vector<vector<int>>& result) {
+        if (chosen.size() == a.size()) {
+            result.push_back(chosen);
+            return;
+        }
+
+        for (int i = 0; i < a.size(); i++) {
+            if (used[i]) continue;
+            used[i] = true;
+            chosen.push_back(a[i]);
+            visit(a, used, chosen, result);
+            chosen.pop_back();
+            used[i] = false;
+        }
+    }
+
 public:
-    vector<vector<int>> permute(vector<int>& a){
-        vector<vector<int>>out;vector<int>p;vector<bool>used(a.size());
-        function<void()>f=[&](){if(p.size()==a.size()){out.push_back(p);return;}
-            for(int i=0;i<int(a.size());++i)if(!used[i]){
-                used[i]=true;p.push_back(a[i]);f();p.pop_back();used[i]=false;}};
-        f();return out;
+    vector<vector<int>> permute(vector<int>& a) {
+        vector<vector<int>> result;
+        vector<int> chosen;
+        vector<bool> used(a.size(), false);
+        visit(a, used, chosen, result);
+        return result;
     }
 };
 ~~~
@@ -106,17 +144,28 @@ public:
 Python
 
 ~~~python
-# Choose unused elements and undo each choice.
 class Solution:
-    def permute(self,a):
-        used=[False]*len(a);p=[];out=[]
-        def f():
-            if len(p)==len(a):out.append(p.copy());return
-            for i,x in enumerate(a):
-                if not used[i]:
-                    used[i]=True;p.append(x);f();p.pop();used[i]=False
-        f()
-        return out
+    def permute(self, a):
+        used = [False] * len(a)
+        chosen = []
+        result = []
+        self.visit(a, used, chosen, result)
+        return result
+
+    # Choose unused elements and undo each choice.
+    def visit(self, a, used, chosen, result):
+        if len(chosen) == len(a):
+            result.append(chosen.copy())
+            return
+
+        for i in range(len(a)):
+            if used[i]:
+                continue
+            used[i] = True
+            chosen.append(a[i])
+            self.visit(a, used, chosen, result)
+            chosen.pop()
+            used[i] = False
 ~~~
 :::
 
@@ -178,7 +227,16 @@ class Solution:
     def solveSudoku(self,b):
         # Reject conflicts in the row, column or box.
         def allowed(r,c,x):
-            return all(b[r][i]!=x and b[i][c]!=x and b[r//3*3+i//3][c//3*3+i%3]!=x for i in range(9))
+            for i in range(9):
+                if b[r][i] == x or b[i][c] == x:
+                    return False
+            box_row = (r // 3) * 3
+            box_col = (c // 3) * 3
+            for row in range(box_row, box_row + 3):
+                for col in range(box_col, box_col + 3):
+                    if b[row][col] == x:
+                        return False
+            return True
         # Fill an empty cell before exploring the next.
         def solve():
             for r in range(9):

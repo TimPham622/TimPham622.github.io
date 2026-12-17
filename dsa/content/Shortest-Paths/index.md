@@ -147,7 +147,11 @@ using namespace std;
 using ll=long long;
 // Maintain the best known distance to each vertex.
 const ll INF=1LL<<60;
-using Edge=tuple<int,int,ll>;
+struct Edge {
+    int from;
+    int to;
+    ll weight;
+};
 using Graph=vector<vector<pair<int,ll>>>;
 // Expand the closest unsettled vertex first.
 vector<ll> dijkstra(const Graph& g,int s,vector<int>* parent=nullptr){
@@ -156,10 +160,20 @@ vector<ll> dijkstra(const Graph& g,int s,vector<int>* parent=nullptr){
     priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>>q;
     d[s]=0;q.push({0,s});
     while(!q.empty()){
-        auto [du,u]=q.top();q.pop();
-        if(du!=d[u])continue;
-        for(auto [v,w]:g[u])if(du+w<d[v]){
-            d[v]=du+w;if(parent)(*parent)[v]=u;q.push({d[v],v});
+        pair<ll, int> entry = q.top();
+        q.pop();
+        ll distance = entry.first;
+        int u = entry.second;
+        if (distance != d[u]) continue;
+        for (const pair<int, ll>& edge : g[u]) {
+            int v = edge.first;
+            ll weight = edge.second;
+            ll candidate = distance + weight;
+            if (candidate < d[v]) {
+                d[v] = candidate;
+                if (parent) (*parent)[v] = u;
+                q.push({d[v], v});
+            }
         }
     }
     return d;
@@ -169,19 +183,32 @@ optional<vector<ll>> bellman(int n,const vector<Edge>& edges,int s){
     vector<ll>d(n,INF);d[s]=0;
     for(int k=1;k<n;++k){
         bool changed=false;
-        for(auto [u,v,w]:edges)if(d[u]!=INF && d[u]+w<d[v]){
-            d[v]=d[u]+w;changed=true;
+        for (const Edge& edge : edges) {
+            int u = edge.from;
+            int v = edge.to;
+            if (d[u] != INF && d[u] + edge.weight < d[v]) {
+                d[v] = d[u] + edge.weight;
+                changed = true;
+            }
         }
         if(!changed)break;
     }
-    for(auto [u,v,w]:edges)if(d[u]!=INF && d[u]+w<d[v])return nullopt;
+    for (const Edge& edge : edges) {
+        int u = edge.from;
+        int v = edge.to;
+        if (d[u] != INF && d[u] + edge.weight < d[v]) return nullopt;
+    }
     return d;
 }
 int main(){
     vector<Edge> e{{0,1,5},{0,2,2},{2,1,1},{1,3,3},{2,3,8}};
-    Graph g(5);for(auto [u,v,w]:e)g[u].push_back({v,w});
+    Graph g(5);
+    for (const Edge& edge : e) {
+        g[edge.from].push_back({edge.to, edge.weight});
+    }
     vector<int> parent;
-    auto d=dijkstra(g,0,&parent);assert((d==vector<ll>{0,3,2,6,INF}));
+    vector<ll> d = dijkstra(g, 0, &parent);
+    assert((d == vector<ll>{0, 3, 2, 6, INF}));
     assert(parent[3]==1 && parent[1]==2 && parent[2]==0 && parent[4]==-1);
     assert(bellman(5,e,0).value()==d);
     assert(bellman(3,{{0,1,2},{0,2,5},{2,1,-10}},0).value()[1]==-5);
@@ -233,12 +260,15 @@ def bellman(n,edges,s):
                 changed=True
         if not changed:
             break
-    if any(d[u]!=INF and d[u]+w<d[v] for u,v,w in edges):
-        return None
+    for u, v, w in edges:
+        if d[u] != INF and d[u] + w < d[v]:
+            return None
     return d
 
 e=[(0,1,5),(0,2,2),(2,1,1),(1,3,3),(2,3,8)]
-g=[[] for _ in range(5)]
+g = []
+for i in range(5):
+    g.append([])
 for u,v,w in e:
     g[u].append((v,w))
 parent=[]

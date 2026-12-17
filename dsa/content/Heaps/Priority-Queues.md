@@ -436,7 +436,10 @@ for x in [4, 10, 3, 5, 1, 8, 2, 12]:
     q.push(x)
 
 assert q.top() == 12
-assert [q.pop() for _ in range(8)] == [12, 10, 8, 5, 4, 3, 2, 1]
+result = []
+for i in range(8):
+    result.append(q.pop())
+assert result == [12, 10, 8, 5, 4, 3, 2, 1]
 assert q.empty()
 ~~~
 
@@ -549,14 +552,18 @@ from typing import List
 # Remove the two heaviest stones; reinsert their difference.
 class Solution:
     def lastStoneWeight(self, stones: List[int]) -> int:
-        q = [-x for x in stones]
+        q = []
+        for stone in stones:
+            q.append(-stone)
         heapq.heapify(q)
         while len(q) > 1:
             a = -heapq.heappop(q)
             b = -heapq.heappop(q)
             if a != b:
                 heapq.heappush(q, -(a - b))
-        return -q[0] if q else 0
+        if not q:
+            return 0
+        return -q[0]
 ~~~
 
 Complexity: $O(n\log(n+1))$ time, including linear heap construction, and $O(n)$ extra storage.
@@ -610,9 +617,13 @@ class Solution {
 public:
     long long pickGifts(std::vector<int>& gifts, int k) {
         std::priority_queue<int> q(gifts.begin(), gifts.end());
-        long long total = std::accumulate(gifts.begin(), gifts.end(), 0LL);
-        while (k--) {
-            int x = q.top(); q.pop();
+        long long total = 0;
+        for (int gift : gifts) {
+            total += gift;
+        }
+        for (int i = 0; i < k; i++) {
+            int x = q.top();
+            q.pop();
             int y = static_cast<int>(std::sqrt(x));
             // Correct any floating-point rounding at the boundary.
             while (1LL * (y + 1) * (y + 1) <= x) ++y;
@@ -633,9 +644,12 @@ from typing import List
 # Replace the largest pile and adjust the running total.
 class Solution:
     def pickGifts(self, gifts: List[int], k: int) -> int:
-        q = [-x for x in gifts]
+        q = []
+        total = 0
+        for gift in gifts:
+            q.append(-gift)
+            total += gift
         heapq.heapify(q)
-        total = sum(gifts)
         for _ in range(k):
             x = -heapq.heappop(q)
             y = isqrt(x)

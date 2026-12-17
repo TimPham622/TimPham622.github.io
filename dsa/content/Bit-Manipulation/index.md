@@ -154,7 +154,12 @@ U clear_bit(U x,int i){return x&~(U(1)<<i);}
 U toggle(U x,int i){return x^(U(1)<<i);}
 // Clear the lowest set bit on each iteration.
 int count_bits(U x){
-    int n=0;while(x){x&=x-1;++n;}return n;
+    int count = 0;
+    while (x != 0) {
+        x = x & (x - 1);
+        count++;
+    }
+    return count;
 }
 // A power of two has exactly one set bit.
 bool power_two(U x){return x!=0 && (x&(x-1))==0;}
@@ -164,7 +169,12 @@ U single(const vector<U>& a){U x=0;for(U v:a)x^=v;return x;}
 vector<vector<int>> subsets(int n){
     vector<vector<int>>out;
     for(U m=0;m<(U(1)<<n);++m){
-        vector<int>s;for(int i=0;i<n;++i)if(test(m,i))s.push_back(i);
+        vector<int> s;
+        for (int i = 0; i < n; i++) {
+            if (test(m, i)) {
+                s.push_back(i);
+            }
+        }
         out.push_back(s);
     }
     return out;
@@ -184,11 +194,20 @@ int main(){
 # Use bit masks to manipulate individual positions.
 MASK=(1<<32)-1
 
-def test(x,i):return (x&(1<<i))!=0
-def set_bit(x,i):return x|(1<<i)
-def clear_bit(x,i):return x&~(1<<i)
-def toggle(x,i):return x^(1<<i)
-def complement(x):return (~x)&MASK
+def test(x, i):
+    return (x & (1 << i)) != 0
+
+def set_bit(x, i):
+    return x | (1 << i)
+
+def clear_bit(x, i):
+    return x & ~(1 << i)
+
+def toggle(x, i):
+    return x ^ (1 << i)
+
+def complement(x):
+    return (~x) & MASK
 
 # Clear the lowest set bit on each iteration.
 def count_bits(x):
@@ -209,7 +228,14 @@ def single(a):
 
 # Use each mask to encode a subset.
 def subsets(n):
-    return [[i for i in range(n) if test(m,i)] for m in range(1<<n)]
+    result = []
+    for mask in range(1 << n):
+        chosen = []
+        for i in range(n):
+            if test(mask, i):
+                chosen.append(i)
+        result.append(chosen)
+    return result
 
 assert test(11,1) and not test(11,2)
 assert set_bit(11,2)==15 and clear_bit(11,1)==9 and toggle(11,2)==15

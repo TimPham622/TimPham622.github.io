@@ -85,12 +85,20 @@ C++17
 #include <vector>
 using namespace std;
 // Keep the compatible interval that finishes earliest.
-class Solution{
+class Solution {
+    static bool earlierFinish(const vector<int>& a, const vector<int>& b) {
+        return a[1] < b[1];
+    }
 public:
     int eraseOverlapIntervals(vector<vector<int>>& a){
-        sort(a.begin(),a.end(),[](auto& x,auto& y){return x[1]<y[1];});
+        sort(a.begin(), a.end(), earlierFinish);
         int end=numeric_limits<int>::min(),keep=0;
-        for(auto& x:a)if(x[0]>=end){++keep;end=x[1];}
+        for (const vector<int>& interval : a) {
+            if (interval[0] >= end) {
+                keep++;
+                end = interval[1];
+            }
+        }
         return int(a.size())-keep;
     }
 };
@@ -102,9 +110,14 @@ Python
 # Keep the compatible interval that finishes earliest.
 class Solution:
     def eraseOverlapIntervals(self,a):
-        end=float("-inf");keep=0
-        for s,f in sorted(a,key=lambda x:x[1]):
-            if s>=end:keep+=1;end=f
+        end = float("-inf")
+        keep = 0
+        def finish(interval):
+            return interval[1]
+        for start, finish_time in sorted(a, key=finish):
+            if start >= end:
+                keep += 1
+                end = finish_time
         return len(a)-keep
 ~~~
 :::
@@ -152,9 +165,10 @@ Python
 class Solution:
     def canJump(self,a):
         far=0
-        for i,x in enumerate(a):
-            if i>far:return False
-            far=max(far,i+x)
+        for i in range(len(a)):
+            if i > far:
+                return False
+            far = max(far, i + a[i])
         return True
 ~~~
 :::

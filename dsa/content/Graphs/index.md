@@ -182,7 +182,6 @@ The following programs use integer vertices from zero through $V-1$. Topological
 ### C++17
 ~~~cpp
 #include <cassert>
-#include <functional>
 #include <optional>
 #include <queue>
 #include <stack>
@@ -210,7 +209,10 @@ vector<int> iterative(const Graph& g,int s){
     while(!st.empty()){
         int u=st.top();st.pop();if(seen[u])continue;
         seen[u]=true;out.push_back(u);
-        for(auto it=g[u].rbegin();it!=g[u].rend();++it)if(!seen[*it])st.push(*it);
+        for (int i = int(g[u].size()) - 1; i >= 0; i--) {
+            int v = g[u][i];
+            if (!seen[v]) st.push(v);
+        }
     }
     return out;
 }
@@ -221,36 +223,49 @@ int components(const Graph& g){
     return count;
 }
 // Ignore the edge back to the parent.
-bool undirected_cycle(const Graph& g){
-    vector<bool> seen(g.size());
-    function<bool(int,int)> walk=[&](int u,int parent){
-        seen[u]=true;
-        for(int v:g[u]){
-            if(v==parent)continue;
-            if(seen[v] || walk(v,u))return true;
-        }
-        return false;
-    };
-    for(int u=0;u<int(g.size());++u)if(!seen[u] && walk(u,-1))return true;
+bool undirected_visit(const Graph& g, int u, int parent, vector<bool>& seen) {
+    seen[u] = true;
+    for (int v : g[u]) {
+        if (v == parent) continue;
+        if (seen[v]) return true;
+        if (undirected_visit(g, v, u, seen)) return true;
+    }
+    return false;
+}
+
+bool undirected_cycle(const Graph& g) {
+    vector<bool> seen(g.size(), false);
+    for (int u = 0; u < g.size(); u++) {
+        if (!seen[u] && undirected_visit(g, u, -1, seen)) return true;
+    }
     return false;
 }
 // Detect edges into the active recursion path.
-bool directed_cycle(const Graph& g){
-    vector<int> state(g.size());
-    function<bool(int)> walk=[&](int u){
-        state[u]=1;
-        for(int v:g[u]){
-            if(state[v]==1 || (state[v]==0 && walk(v)))return true;
-        }
-        state[u]=2;return false;
-    };
-    for(int u=0;u<int(g.size());++u)if(!state[u] && walk(u))return true;
+bool directed_visit(const Graph& g, int u, vector<int>& state) {
+    state[u] = 1;
+    for (int v : g[u]) {
+        if (state[v] == 1) return true;
+        if (state[v] == 0 && directed_visit(g, v, state)) return true;
+    }
+    state[u] = 2;
+    return false;
+}
+
+bool directed_cycle(const Graph& g) {
+    vector<int> state(g.size(), 0);
+    for (int u = 0; u < g.size(); u++) {
+        if (state[u] == 0 && directed_visit(g, u, state)) return true;
+    }
     return false;
 }
 // Process vertices with no remaining incoming edges.
 optional<vector<int>> topo(const Graph& g){
     vector<int> d(g.size()),out;queue<int> q;
-    for(auto& row:g)for(int v:row)++d[v];
+    for (const vector<int>& row : g) {
+        for (int v : row) {
+            d[v]++;
+        }
+    }
     for(int u=0;u<int(g.size());++u)if(!d[u])q.push(u);
     while(!q.empty()){
         int u=q.front();q.pop();out.push_back(u);
@@ -305,7 +320,10 @@ def iterative(g,s):
             continue
         seen[u]=True
         out.append(u)
-        st.extend(v for v in reversed(g[u]) if not seen[v])
+        for i in range(len(g[u]) - 1, -1, -1):
+            v = g[u][i]
+            if not seen[v]:
+                st.append(v)
     return out
 
 # Start a traversal from each unvisited component.
@@ -329,7 +347,10 @@ def undirected_cycle(g):
             if seen[v] or walk(v,u):
                 return True
         return False
-    return any(not seen[u] and walk(u,-1) for u in range(len(g)))
+    for u in range(len(g)):
+        if not seen[u] and walk(u, -1):
+            return True
+    return False
 
 # Detect edges into the active recursion path.
 def directed_cycle(g):
@@ -341,7 +362,10 @@ def directed_cycle(g):
                 return True
         state[u]=2
         return False
-    return any(state[u]==0 and walk(u) for u in range(len(g)))
+    for u in range(len(g)):
+        if state[u] == 0 and walk(u):
+            return True
+    return False
 
 # Process vertices with no remaining incoming edges.
 def topo(g):
@@ -349,7 +373,10 @@ def topo(g):
     for row in g:
         for v in row:
             d[v]+=1
-    q=deque(u for u in range(len(g)) if d[u]==0)
+    q = deque()
+    for u in range(len(g)):
+        if d[u] == 0:
+            q.append(u)
     out=[]
     while q:
         u=q.popleft()
@@ -358,7 +385,9 @@ def topo(g):
             d[v]-=1
             if d[v]==0:
                 q.append(v)
-    return out if len(out)==len(g) else None
+    if len(out) != len(g):
+        return None
+    return out
 
 g=[[1,2],[0,2,3],[0,1],[1],[]]
 d,p=bfs(g,0)
