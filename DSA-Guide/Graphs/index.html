@@ -228,17 +228,7 @@
 87
 88
 89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+90</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
@@ -327,16 +317,6 @@ optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hl
     }
     <span class="hljs-keyword">if</span>(out.<span class="hljs-built_in">size</span>()!=g.<span class="hljs-built_in">size</span>())<span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
     <span class="hljs-keyword">return</span> out;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    Graph g{{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">1</span>},{}};
-    <span class="hljs-keyword">auto</span> [d,p]=<span class="hljs-built_in">bfs</span>(g,<span class="hljs-number">0</span>);<span class="hljs-built_in">assert</span>((d==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">-1</span>}));<span class="hljs-built_in">assert</span>(p[<span class="hljs-number">3</span>]==<span class="hljs-number">1</span>);
-    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(<span class="hljs-number">5</span>)</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;<span class="hljs-built_in">dfs</span>(g,<span class="hljs-number">0</span>,seen,out);
-    <span class="hljs-built_in">assert</span>(out==<span class="hljs-built_in">iterative</span>(g,<span class="hljs-number">0</span>));<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">components</span>(g)==<span class="hljs-number">2</span>);<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">undirected_cycle</span>(g));
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">undirected_cycle</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">1</span>}}));
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">topo</span>(Graph{{<span class="hljs-number">2</span>},{<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>},{}}).<span class="hljs-built_in">value</span>()==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}));
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">topo</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>}}));<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">topo</span>(Graph{})-&gt;<span class="hljs-built_in">empty</span>());
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">directed_cycle</span>(Graph{{<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>}}));<span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">directed_cycle</span>(Graph{{<span class="hljs-number">2</span>},{<span class="hljs-number">2</span>},{<span class="hljs-number">3</span>},{}}));
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -436,19 +416,7 @@ optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hl
 97
 98
 99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+100</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
 
 <span class="hljs-comment"># Record distance and predecessor on first discovery.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">g,s</span>):
@@ -547,16 +515,4 @@ optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hl
                 q.append(v)
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(out) != <span class="hljs-built_in">len</span>(g):
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
-    <span class="hljs-keyword">return</span> out
-
-g=[[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">1</span>],[]]
-d,p=bfs(g,<span class="hljs-number">0</span>)
-<span class="hljs-keyword">assert</span> d==[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,-<span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> p[<span class="hljs-number">3</span>]==<span class="hljs-number">1</span>
-out=[]
-dfs(g,<span class="hljs-number">0</span>,[<span class="hljs-literal">False</span>]*<span class="hljs-number">5</span>,out)
-<span class="hljs-keyword">assert</span> out==iterative(g,<span class="hljs-number">0</span>)
-<span class="hljs-keyword">assert</span> components(g)==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> undirected_cycle(g)
-<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> undirected_cycle([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">2</span>],[<span class="hljs-number">1</span>]])
-<span class="hljs-keyword">assert</span> topo([[<span class="hljs-number">2</span>],[<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>],[]])==[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]
-<span class="hljs-keyword">assert</span> topo([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>]]) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> topo([])==[]
-<span class="hljs-keyword">assert</span> directed_cycle([[<span class="hljs-number">1</span>],[<span class="hljs-number">0</span>]]) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> directed_cycle([[<span class="hljs-number">2</span>],[<span class="hljs-number">2</span>],[<span class="hljs-number">3</span>],[]])</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/index.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> out</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/index.md">View Markdown source</a></footer></article></main></div></body></html>

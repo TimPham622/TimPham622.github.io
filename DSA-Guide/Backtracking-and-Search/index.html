@@ -157,19 +157,7 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
 51
 52
 53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+54</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> Board=vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
@@ -222,18 +210,6 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
         }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    vector&lt;<span class="hljs-type">int</span>&gt; chosen;vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; out;
-    <span class="hljs-built_in">subsets</span>({<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>},<span class="hljs-number">0</span>,chosen,out);<span class="hljs-built_in">assert</span>(out.<span class="hljs-built_in">size</span>()==<span class="hljs-number">8</span> &amp;&amp; chosen.<span class="hljs-built_in">empty</span>());
-    Board b{{<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">9</span>,<span class="hljs-number">5</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">9</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>},
-      {<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">4</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>},
-      {<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>,<span class="hljs-number">9</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">5</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">7</span>,<span class="hljs-number">9</span>}};
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">sudoku</span>(b) &amp;&amp; b[<span class="hljs-number">0</span>][<span class="hljs-number">2</span>]==<span class="hljs-number">4</span> &amp;&amp; b[<span class="hljs-number">8</span>][<span class="hljs-number">0</span>]==<span class="hljs-number">3</span>);
-    Graph g{{{<span class="hljs-number">1</span>,<span class="hljs-number">10</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">1</span>}},{{<span class="hljs-number">3</span>,<span class="hljs-number">1</span>}},{{<span class="hljs-number">3</span>,<span class="hljs-number">3</span>}},{}};
-    vector&lt;<span class="hljs-type">int</span>&gt; h{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>};
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">search</span>(g,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,h,<span class="hljs-literal">false</span>)==<span class="hljs-number">4</span> &amp;&amp; <span class="hljs-built_in">search</span>(g,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,h,<span class="hljs-literal">true</span>)==<span class="hljs-number">11</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">search</span>(g,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,h,<span class="hljs-literal">false</span>)==<span class="hljs-number">-1</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -295,17 +271,7 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
 59
 60
 61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72</pre><pre><code><span class="hljs-keyword">import</span> heapq
+62</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
 <span class="hljs-comment"># Reject conflicts in the row, column or box.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">allowed</span>(<span class="hljs-params">b,r,c,x</span>):
@@ -366,14 +332,4 @@ RETURN NO_PATH</code></pre></div></details><p>Setting <span class="katex"><span 
                 <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> greedy:
                     priority += d[v]
                 heapq.heappush(q, (priority, d[v], v))
-    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
-
-<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(subsets([<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]))==<span class="hljs-number">8</span> <span class="hljs-keyword">and</span> subsets([])==[[]]
-b=[[<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">9</span>,<span class="hljs-number">5</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">9</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>],
-   [<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">7</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">6</span>],
-   [<span class="hljs-number">0</span>,<span class="hljs-number">6</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>,<span class="hljs-number">9</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">5</span>],[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">7</span>,<span class="hljs-number">9</span>]]
-<span class="hljs-keyword">assert</span> sudoku(b) <span class="hljs-keyword">and</span> b[<span class="hljs-number">0</span>][<span class="hljs-number">2</span>]==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> b[<span class="hljs-number">8</span>][<span class="hljs-number">0</span>]==<span class="hljs-number">3</span>
-g=[[(<span class="hljs-number">1</span>,<span class="hljs-number">10</span>),(<span class="hljs-number">2</span>,<span class="hljs-number">1</span>)],[(<span class="hljs-number">3</span>,<span class="hljs-number">1</span>)],[(<span class="hljs-number">3</span>,<span class="hljs-number">3</span>)],[]]
-h=[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>]
-<span class="hljs-keyword">assert</span> search(g,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,h)==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> search(g,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,h,<span class="hljs-literal">True</span>)==<span class="hljs-number">11</span>
-<span class="hljs-keyword">assert</span> search(g,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,h)==-<span class="hljs-number">1</span></code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Dynamic-Programming/Applications/">« Dynamic programming worked problems</a></span><span><a rel="next" href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Backtracking-and-Search/index.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span></code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Dynamic-Programming/Applications/">« Dynamic programming worked problems</a></span><span><a rel="next" href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Backtracking-and-Search/index.md">View Markdown source</a></footer></article></main></div></body></html>

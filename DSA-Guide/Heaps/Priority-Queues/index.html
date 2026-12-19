@@ -287,16 +287,7 @@ FUNCTION POP()
 48
 49
 50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+51</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Store the maximum at the root of the heap.</span>
@@ -346,16 +337,7 @@ FUNCTION POP()
         <span class="hljs-keyword">return</span> result;
     }
 };
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    MaxPriorityQueue q;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : {<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">12</span>}) q.<span class="hljs-built_in">push</span>(x);
-    <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">12</span>);
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : {<span class="hljs-number">12</span>, <span class="hljs-number">10</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>}) {
-        <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">pop</span>() == x);
-    }
-    <span class="hljs-built_in">assert</span>(q.<span class="hljs-built_in">empty</span>());
-}</code></pre></div></details><p>Standard library. The default <code>priority_queue</code> selects the largest value. To select the smallest, specify greater as the comparison function.</p>
+</code></pre></div></details><p>Standard library. The default <code>priority_queue</code> selects the largest value. To select the smallest, specify greater as the comparison function.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -376,12 +358,12 @@ FUNCTION POP()
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
     std::priority_queue&lt;<span class="hljs-type">int</span>&gt; max_q;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) max_q.<span class="hljs-built_in">push</span>(p);
-    <span class="hljs-built_in">assert</span>(max_q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">9</span>);
+    <span class="hljs-type">int</span> largest = max_q.<span class="hljs-built_in">top</span>();
     max_q.<span class="hljs-built_in">pop</span>();
 
     std::priority_queue&lt;<span class="hljs-type">int</span>, std::vector&lt;<span class="hljs-type">int</span>&gt;, std::greater&lt;<span class="hljs-type">int</span>&gt;&gt; min_q;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) min_q.<span class="hljs-built_in">push</span>(p);
-    <span class="hljs-built_in">assert</span>(min_q.<span class="hljs-built_in">top</span>() == <span class="hljs-number">2</span>);
+    <span class="hljs-type">int</span> smallest = min_q.<span class="hljs-built_in">top</span>();
 }</code></pre></div></details><p>Named jobs. Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -416,9 +398,9 @@ FUNCTION POP()
     jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">9</span>, -arrival++, <span class="hljs-string">&quot;User request&quot;</span>);
     jobs.<span class="hljs-built_in">emplace</span>(<span class="hljs-number">5</span>, -arrival++, <span class="hljs-string">&quot;Print report&quot;</span>);
 
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> std::string name :
-         {<span class="hljs-string">&quot;User request&quot;</span>, <span class="hljs-string">&quot;Download&quot;</span>, <span class="hljs-string">&quot;Print report&quot;</span>, <span class="hljs-string">&quot;Backup&quot;</span>}) {
-        <span class="hljs-built_in">assert</span>(std::<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">2</span>&gt;(jobs.<span class="hljs-built_in">top</span>()) == name);
+    std::vector&lt;std::string&gt; order;
+    <span class="hljs-keyword">while</span> (!jobs.<span class="hljs-built_in">empty</span>()) {
+        order.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">get</span>&lt;<span class="hljs-number">2</span>&gt;(jobs.<span class="hljs-built_in">top</span>()));
         jobs.<span class="hljs-built_in">pop</span>();
     }
 }</code></pre></div></details><h3 id="python-implementation">Python implementation</h3><p>From scratch. The double slash operator performs floor division for the indices.</p>
@@ -463,19 +445,7 @@ FUNCTION POP()
 39
 40
 41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54</pre><pre><code><span class="hljs-comment"># Store the maximum at the root of the heap.</span>
+42</pre><pre><code><span class="hljs-comment"># Store the maximum at the root of the heap.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MaxPriorityQueue</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.a = []
@@ -516,19 +486,7 @@ FUNCTION POP()
                 <span class="hljs-keyword">break</span>
             <span class="hljs-variable language_">self</span>.a[i], <span class="hljs-variable language_">self</span>.a[child] = <span class="hljs-variable language_">self</span>.a[child], <span class="hljs-variable language_">self</span>.a[i]
             i = child
-        <span class="hljs-keyword">return</span> result
-
-
-q = MaxPriorityQueue()
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">4</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">1</span>, <span class="hljs-number">8</span>, <span class="hljs-number">2</span>, <span class="hljs-number">12</span>]:
-    q.push(x)
-
-<span class="hljs-keyword">assert</span> q.top() == <span class="hljs-number">12</span>
-result = []
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">8</span>):
-    result.append(q.pop())
-<span class="hljs-keyword">assert</span> result == [<span class="hljs-number">12</span>, <span class="hljs-number">10</span>, <span class="hljs-number">8</span>, <span class="hljs-number">5</span>, <span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>]
-<span class="hljs-keyword">assert</span> q.empty()</code></pre></div></details><p>Standard library. heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide <code>heapify_max</code>, <code>heappush_max</code> and <code>heappop_max</code>.</p>
+        <span class="hljs-keyword">return</span> result</code></pre></div></details><p>Standard library. heapq is a min-heap by default. Negating priorities works across Python versions. Python 3.14 and later also provide <code>heapify_max</code>, <code>heappush_max</code> and <code>heappop_max</code>.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -546,14 +504,14 @@ result = []
 <span class="hljs-comment"># Heapify priorities before removing the smallest.</span>
 min_q = [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]
 heapq.heapify(min_q)
-<span class="hljs-keyword">assert</span> heapq.heappop(min_q) == <span class="hljs-number">2</span>
+smallest = heapq.heappop(min_q)
 
 <span class="hljs-comment"># Negate integer priorities to simulate a max-heap.</span>
 max_q = []
 <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]:
     heapq.heappush(max_q, -p)
 
-<span class="hljs-keyword">assert</span> -heapq.heappop(max_q) == <span class="hljs-number">9</span></code></pre></div></details><p>Named jobs. Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.</p>
+largest = -heapq.heappop(max_q)</code></pre></div></details><p>Named jobs. Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -568,8 +526,7 @@ max_q = []
 12
 13
 14
-15
-16</pre><pre><code><span class="hljs-keyword">import</span> heapq
+15</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
 <span class="hljs-comment"># Break priority ties by earlier arrival.</span>
 jobs = []
@@ -583,8 +540,7 @@ order = []
 <span class="hljs-keyword">while</span> jobs:
     _, _, name = heapq.heappop(jobs)
     order.append(name)
-
-<span class="hljs-keyword">assert</span> order == [<span class="hljs-string">&quot;User request&quot;</span>, <span class="hljs-string">&quot;Download&quot;</span>, <span class="hljs-string">&quot;Print report&quot;</span>, <span class="hljs-string">&quot;Backup&quot;</span>]</code></pre></div></details><p>The arrival number is unique in both implementations, so the job name is never needed to break a tie. These examples choose the next waiting job; deciding whether to interrupt a job that is already running is a separate scheduling decision.</p>
+</code></pre></div></details><p>The arrival number is unique in both implementations, so the job name is never needed to break a tie. These examples choose the next waiting job; deciding whether to interrupt a job that is already running is a separate scheduling decision.</p>
 <h2 id="i-three-introductory-leetcode-problems" class="section-heading"><span class="letter">I</span><span>Three introductory LeetCode problems</span></h2><p>These are three Easy problems in which a heap is a natural fit. Try each problem before opening its worked solution. The examples below are original, small inputs; follow the links for the official statements and constraints.</p>
 <h3 id="1046-last-stone-weight">1046. Last Stone Weight</h3><p><a href="https://leetcode.com/problems/last-stone-weight/">Open problem on LeetCode</a></p>
 <p>Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.</p>

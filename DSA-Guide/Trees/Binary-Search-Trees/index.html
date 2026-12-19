@@ -191,17 +191,7 @@ FUNCTION erase(p, x)
 58
 59
 60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+61</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Maintain smaller keys on the left and larger keys on the right.</span>
@@ -261,17 +251,7 @@ FUNCTION erase(p, x)
     <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">keys</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
         std::vector&lt;<span class="hljs-type">int</span>&gt; out; <span class="hljs-built_in">collect</span>(root,out); <span class="hljs-keyword">return</span> out;
     }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    BST t;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:{<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">12</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">14</span>,<span class="hljs-number">6</span>}) t.<span class="hljs-built_in">insert</span>(x);
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">contains</span>(<span class="hljs-number">6</span>) &amp;&amp; !t.<span class="hljs-built_in">contains</span>(<span class="hljs-number">5</span>));
-    t.<span class="hljs-built_in">erase</span>(<span class="hljs-number">2</span>); t.<span class="hljs-built_in">erase</span>(<span class="hljs-number">4</span>); t.<span class="hljs-built_in">erase</span>(<span class="hljs-number">8</span>); t.<span class="hljs-built_in">erase</span>(<span class="hljs-number">99</span>);
-    <span class="hljs-built_in">assert</span>((t.<span class="hljs-built_in">keys</span>()==std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>}));
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:{<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>}) t.<span class="hljs-built_in">erase</span>(x);
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>().<span class="hljs-built_in">empty</span>());
-    t.<span class="hljs-built_in">insert</span>(<span class="hljs-number">3</span>); <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">contains</span>(<span class="hljs-number">3</span>));
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -336,20 +316,7 @@ FUNCTION erase(p, x)
 63
 64
 65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79</pre><pre><code><span class="hljs-comment"># Maintain smaller keys on the left and larger keys on the right.</span>
+66</pre><pre><code><span class="hljs-comment"># Maintain smaller keys on the left and larger keys on the right.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-variable language_">self</span>.key = key
@@ -414,17 +381,4 @@ FUNCTION erase(p, x)
                 out.append(p.key)
                 walk(p.right)
         walk(<span class="hljs-variable language_">self</span>.root)
-        <span class="hljs-keyword">return</span> out
-
-t = BST()
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">12</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">14</span>,<span class="hljs-number">6</span>]:
-    t.insert(x)
-<span class="hljs-keyword">assert</span> t.contains(<span class="hljs-number">6</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> t.contains(<span class="hljs-number">5</span>)
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">8</span>,<span class="hljs-number">99</span>]:
-    t.erase(x)
-<span class="hljs-keyword">assert</span> t.keys() == [<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>]
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">6</span>,<span class="hljs-number">10</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>]:
-    t.erase(x)
-<span class="hljs-keyword">assert</span> t.keys() == []
-t.insert(<span class="hljs-number">3</span>)
-<span class="hljs-keyword">assert</span> t.contains(<span class="hljs-number">3</span>)</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Binary-Search-Trees.md">View Markdown source</a></footer></article></main></div></body></html>
+        <span class="hljs-keyword">return</span> out</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Binary-Search-Trees.md">View Markdown source</a></footer></article></main></div></body></html>

@@ -159,14 +159,7 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
 69
 70
 71
-72
-73
-74
-75
-76
-77
-78
-79</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+72</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span> {
@@ -237,13 +230,6 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
     }
     <span class="hljs-keyword">if</span>(count!=n)<span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
     <span class="hljs-keyword">return</span> total;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    vector&lt;Edge&gt; e{{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>}};
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">prim</span>(<span class="hljs-number">4</span>,e)==<span class="hljs-number">6</span> &amp;&amp; <span class="hljs-built_in">kruskal</span>(<span class="hljs-number">4</span>,e)==<span class="hljs-number">6</span>);
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">prim</span>(<span class="hljs-number">5</span>,e) &amp;&amp; !<span class="hljs-built_in">kruskal</span>(<span class="hljs-number">5</span>,e));
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">prim</span>(<span class="hljs-number">0</span>,{})==<span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">kruskal</span>(<span class="hljs-number">0</span>,{})==<span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">prim</span>(<span class="hljs-number">2</span>,{{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">-3</span>}})==<span class="hljs-number">-3</span> &amp;&amp; <span class="hljs-built_in">kruskal</span>(<span class="hljs-number">2</span>,{{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">-3</span>}})==<span class="hljs-number">-3</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -292,13 +278,7 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
 46
 47
 48
-49
-50
-51
-52
-53
-54
-55</pre><pre><code><span class="hljs-keyword">import</span> heapq
+49</pre><pre><code><span class="hljs-keyword">import</span> heapq
 <span class="hljs-comment"># Consider edges in increasing weight order.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">kruskal</span>(<span class="hljs-params">n,edges</span>):
     p=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n));s=[<span class="hljs-number">1</span>]*n
@@ -346,10 +326,4 @@ RETURN total</code></pre></div></details><p>When an edge joins two different gro
                 heapq.heappush(q,(c,v))
     <span class="hljs-keyword">if</span> count != n:
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
-    <span class="hljs-keyword">return</span> total
-
-e=[(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>),(<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>),(<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>),(<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>),(<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>)]
-<span class="hljs-keyword">assert</span> prim(<span class="hljs-number">4</span>,e)==kruskal(<span class="hljs-number">4</span>,e)==<span class="hljs-number">6</span>
-<span class="hljs-keyword">assert</span> prim(<span class="hljs-number">5</span>,e) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> kruskal(<span class="hljs-number">5</span>,e) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> prim(<span class="hljs-number">0</span>,[])==kruskal(<span class="hljs-number">0</span>,[])==<span class="hljs-number">0</span>
-<span class="hljs-keyword">assert</span> prim(<span class="hljs-number">2</span>,[(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,-<span class="hljs-number">3</span>)])==kruskal(<span class="hljs-number">2</span>,[(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,-<span class="hljs-number">3</span>)])==-<span class="hljs-number">3</span></code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Disjoint-Set-Union/">« Disjoint-set union</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Minimum-Spanning-Trees/index.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> total</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Disjoint-Set-Union/">« Disjoint-set union</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Minimum-Spanning-Trees/index.md">View Markdown source</a></footer></article></main></div></body></html>

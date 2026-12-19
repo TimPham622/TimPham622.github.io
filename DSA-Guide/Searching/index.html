@@ -276,16 +276,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
 93
 94
 95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+96</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
@@ -380,15 +371,6 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
         }
     }
     <span class="hljs-keyword">return</span> left;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    vector&lt;<span class="hljs-type">int</span>&gt;a{<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>};
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">linear</span>(a,<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> &amp;&amp; <span class="hljs-built_in">exact</span>(a,<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> &amp;&amp; <span class="hljs-built_in">exact</span>(a,<span class="hljs-number">8</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">boundary</span>(a,<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> &amp;&amp; <span class="hljs-built_in">boundary</span>(a,<span class="hljs-number">4</span>,<span class="hljs-literal">true</span>)==<span class="hljs-number">4</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">boundary</span>({},<span class="hljs-number">3</span>)==<span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">exact</span>({},<span class="hljs-number">3</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">rotated</span>({<span class="hljs-number">6</span>,<span class="hljs-number">8</span>,<span class="hljs-number">9</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>},<span class="hljs-number">2</span>)==<span class="hljs-number">4</span> &amp;&amp; <span class="hljs-built_in">rotated</span>({},<span class="hljs-number">2</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">capacity</span>({<span class="hljs-number">3</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>},<span class="hljs-number">2</span>)==<span class="hljs-number">6</span> &amp;&amp; <span class="hljs-built_in">capacity</span>({<span class="hljs-number">5</span>},<span class="hljs-number">1</span>)==<span class="hljs-number">5</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">max_distance</span>({<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">8</span>,<span class="hljs-number">9</span>},<span class="hljs-number">3</span>)==<span class="hljs-number">3</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -470,15 +452,7 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
 79
 80
 81
-82
-83
-84
-85
-86
-87
-88
-89
-90</pre><pre><code><span class="hljs-comment"># Return the first matching position.</span>
+82</pre><pre><code><span class="hljs-comment"># Return the first matching position.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">linear</span>(<span class="hljs-params">a,x</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)):
         <span class="hljs-keyword">if</span> a[i] == x:
@@ -559,13 +533,5 @@ RETURN lo</code></pre></div></details><p>For the example, placing at 1,4,8 gives
             left = mid
         <span class="hljs-keyword">else</span>:
             right = mid - <span class="hljs-number">1</span>
-    <span class="hljs-keyword">return</span> left
-
-a=[<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>]
-<span class="hljs-keyword">assert</span> linear(a,<span class="hljs-number">4</span>)==exact(a,<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> exact(a,<span class="hljs-number">8</span>)==-<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> boundary(a,<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> boundary(a,<span class="hljs-number">4</span>,<span class="hljs-literal">True</span>)==<span class="hljs-number">4</span>
-<span class="hljs-keyword">assert</span> boundary([],<span class="hljs-number">3</span>)==<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> exact([],<span class="hljs-number">3</span>)==-<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> rotated([<span class="hljs-number">6</span>,<span class="hljs-number">8</span>,<span class="hljs-number">9</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>],<span class="hljs-number">2</span>)==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> rotated([],<span class="hljs-number">2</span>)==-<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> capacity([<span class="hljs-number">3</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>],<span class="hljs-number">2</span>)==<span class="hljs-number">6</span> <span class="hljs-keyword">and</span> capacity([<span class="hljs-number">5</span>],<span class="hljs-number">1</span>)==<span class="hljs-number">5</span>
-<span class="hljs-keyword">assert</span> max_distance([<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">8</span>,<span class="hljs-number">9</span>],<span class="hljs-number">3</span>)==<span class="hljs-number">3</span></code></pre></div></details><p>Continue to <a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a>.</p>
+    <span class="hljs-keyword">return</span> left</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a>.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Bit-Manipulation/">« Bit manipulation</a></span><span><a rel="next" href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Searching/index.md">View Markdown source</a></footer></article></main></div></body></html>

@@ -164,18 +164,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
 26
 27
 28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+29</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Discard the half that cannot contain the target.</span>
@@ -203,18 +192,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
     <span class="hljs-type">long</span> <span class="hljs-type">long</span> right=<span class="hljs-built_in">fib_memo</span>(n<span class="hljs-number">-2</span>,memo);
     <span class="hljs-keyword">return</span> memo[n]=left+right;
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    std::vector&lt;<span class="hljs-type">int</span>&gt; a{<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>,<span class="hljs-number">9</span>,<span class="hljs-number">12</span>,<span class="hljs-number">15</span>,<span class="hljs-number">18</span>,<span class="hljs-number">22</span>};
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">search</span>(a,<span class="hljs-number">9</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>)==<span class="hljs-number">3</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">search</span>(a,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">search</span>(a,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">split_sum</span>(a,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>)==<span class="hljs-number">85</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">split_sum</span>(a,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>)==<span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">split_sum</span>(a,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>)==<span class="hljs-number">9</span>);
-    <span class="hljs-function">std::vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">memo</span><span class="hljs-params">(<span class="hljs-number">11</span>,<span class="hljs-number">-1</span>)</span></span>;
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">fib_memo</span>(<span class="hljs-number">10</span>,memo)==<span class="hljs-number">55</span> &amp;&amp; <span class="hljs-built_in">fib_memo</span>(<span class="hljs-number">0</span>,memo)==<span class="hljs-number">0</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -240,17 +218,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
 24
 25
 26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37</pre><pre><code><span class="hljs-comment"># Discard the half that cannot contain the target.</span>
+27</pre><pre><code><span class="hljs-comment"># Discard the half that cannot contain the target.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">a,x,lo,hi</span>):
     <span class="hljs-keyword">if</span> lo == hi:
         <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
@@ -276,17 +244,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
         <span class="hljs-keyword">return</span> n
     <span class="hljs-keyword">if</span> memo[n] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         memo[n] = fib_memo(n-<span class="hljs-number">1</span>,memo)+fib_memo(n-<span class="hljs-number">2</span>,memo)
-    <span class="hljs-keyword">return</span> memo[n]
-
-a = [<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>,<span class="hljs-number">9</span>,<span class="hljs-number">12</span>,<span class="hljs-number">15</span>,<span class="hljs-number">18</span>,<span class="hljs-number">22</span>]
-<span class="hljs-keyword">assert</span> search(a,<span class="hljs-number">9</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>) == <span class="hljs-number">3</span>
-<span class="hljs-keyword">assert</span> search(a,<span class="hljs-number">8</span>,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>) == -<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> search(a,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>) == -<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> split_sum(a,<span class="hljs-number">0</span>,<span class="hljs-number">8</span>) == <span class="hljs-number">85</span>
-<span class="hljs-keyword">assert</span> split_sum(a,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>) == <span class="hljs-number">0</span>
-<span class="hljs-keyword">assert</span> split_sum(a,<span class="hljs-number">0</span>,<span class="hljs-number">3</span>) == <span class="hljs-number">9</span>
-memo = [<span class="hljs-literal">None</span>]*<span class="hljs-number">11</span>
-<span class="hljs-keyword">assert</span> fib_memo(<span class="hljs-number">10</span>,memo) == <span class="hljs-number">55</span> <span class="hljs-keyword">and</span> fib_memo(<span class="hljs-number">0</span>,memo) == <span class="hljs-number">0</span></code></pre></div></details><h2 id="g-worked-problems" class="section-heading"><span class="letter">G</span><span>Worked problems</span></h2><h3 id="1342-number-of-steps-to-reduce-a-number-to-zero">1342. Number of Steps to Reduce a Number to Zero</h3><p><a href="https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/">LeetCode 1342 — Easy</a></p>
+    <span class="hljs-keyword">return</span> memo[n]</code></pre></div></details><h2 id="g-worked-problems" class="section-heading"><span class="letter">G</span><span>Worked problems</span></h2><h3 id="1342-number-of-steps-to-reduce-a-number-to-zero">1342. Number of Steps to Reduce a Number to Zero</h3><p><a href="https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/">LeetCode 1342 — Easy</a></p>
 <p>Starting with a nonnegative integer, halve it when it is even and subtract one when it is odd. Return the number of operations required to reach zero.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>When num is zero no operations remain. Otherwise perform one operation and add one to the answer for the smaller number.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1

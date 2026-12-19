@@ -168,24 +168,18 @@ A[2] ← 20</code></pre></div></details><p>This means that <code>A[2]</code> wou
 10
 11
 12
-13
-14
-15
-16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+13</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Compare insertion, removal and independent copying.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
     std::vector&lt;<span class="hljs-type">int</span>&gt; a{<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>};
     a.<span class="hljs-built_in">insert</span>(a.<span class="hljs-built_in">begin</span>()<span class="hljs-number">+1</span>,<span class="hljs-number">9</span>);
-    <span class="hljs-built_in">assert</span>((a == std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">4</span>,<span class="hljs-number">9</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>}));
     a.<span class="hljs-built_in">erase</span>(a.<span class="hljs-built_in">begin</span>()<span class="hljs-number">+1</span>);
     a.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">8</span>);
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">size</span>()==<span class="hljs-number">4</span> &amp;&amp; a.<span class="hljs-built_in">back</span>()==<span class="hljs-number">8</span>);
     a.<span class="hljs-built_in">pop_back</span>();
     <span class="hljs-keyword">auto</span> b = a;
     b.<span class="hljs-built_in">at</span>(<span class="hljs-number">0</span>) = <span class="hljs-number">10</span>;
-    <span class="hljs-built_in">assert</span>(a[<span class="hljs-number">0</span>]==<span class="hljs-number">4</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -193,18 +187,12 @@ A[2] ← 20</code></pre></div></details><p>This means that <code>A[2]</code> wou
 5
 6
 7
-8
-9
-10
-11</pre><pre><code><span class="hljs-comment"># Compare insertion, removal and independent copying.</span>
+8</pre><pre><code><span class="hljs-comment"># Compare insertion, removal and independent copying.</span>
 a = [<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>]
 a.insert(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>)
-<span class="hljs-keyword">assert</span> a == [<span class="hljs-number">4</span>,<span class="hljs-number">9</span>,<span class="hljs-number">7</span>,<span class="hljs-number">2</span>]
-<span class="hljs-keyword">assert</span> a.pop(<span class="hljs-number">1</span>) == <span class="hljs-number">9</span>
+removed = a.pop(<span class="hljs-number">1</span>)
 a.append(<span class="hljs-number">8</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(a) == <span class="hljs-number">4</span> <span class="hljs-keyword">and</span> a[-<span class="hljs-number">1</span>] == <span class="hljs-number">8</span>
 a.pop()
 b = a.copy()
-b[<span class="hljs-number">0</span>] = <span class="hljs-number">10</span>
-<span class="hljs-keyword">assert</span> a[<span class="hljs-number">0</span>] == <span class="hljs-number">4</span></code></pre></div></details><p>The <a href="/DSA-Guide/Arrays/Patterns/">next lesson</a> uses positions to avoid repeating work.</p>
+b[<span class="hljs-number">0</span>] = <span class="hljs-number">10</span></code></pre></div></details><p>The <a href="/DSA-Guide/Arrays/Patterns/">next lesson</a> uses positions to avoid repeating work.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/">« Arrays</a></span><span><a rel="next" href="/DSA-Guide/Arrays/Patterns/">Array patterns »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Operations.md">View Markdown source</a></footer></article></main></div></body></html>

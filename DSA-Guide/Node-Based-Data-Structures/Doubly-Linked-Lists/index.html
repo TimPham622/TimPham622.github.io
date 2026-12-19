@@ -241,21 +241,7 @@ FUNCTION dequeue()
 68
 69
 70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+71</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Maintain references in both directions between adjacent nodes.</span>
@@ -325,21 +311,7 @@ FUNCTION dequeue()
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">dequeue</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">front</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>); }
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">pop_back</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">erase</span>(n<span class="hljs-number">-1</span>); }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    List s;
-    s.<span class="hljs-built_in">push</span>(<span class="hljs-number">4</span>); s.<span class="hljs-built_in">push</span>(<span class="hljs-number">7</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">top</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">pop</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">pop</span>()==<span class="hljs-number">4</span>);
-    <span class="hljs-built_in">assert</span>(!s.<span class="hljs-built_in">pop</span>());
-    s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">4</span>); s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">7</span>); s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">2</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">front</span>()==<span class="hljs-number">4</span> &amp;&amp; s.<span class="hljs-built_in">dequeue</span>()==<span class="hljs-number">4</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">pop_back</span>()==<span class="hljs-number">2</span> &amp;&amp; s.<span class="hljs-built_in">front</span>()==<span class="hljs-number">7</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) &amp;&amp; s.<span class="hljs-built_in">find</span>(<span class="hljs-number">9</span>)==<span class="hljs-number">1</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">8</span>) &amp;&amp; s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">8</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span> &amp;&amp; s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>);
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">dequeue</span>()==<span class="hljs-number">7</span> &amp;&amp; s.<span class="hljs-built_in">size</span>()==<span class="hljs-number">0</span>);
-    s.<span class="hljs-built_in">enqueue</span>(<span class="hljs-number">6</span>); <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">pop_back</span>()==<span class="hljs-number">6</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -439,24 +411,7 @@ FUNCTION dequeue()
 98
 99
 100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118</pre><pre><code><span class="hljs-comment"># Maintain references in both directions between adjacent nodes.</span>
+101</pre><pre><code><span class="hljs-comment"># Maintain references in both directions between adjacent nodes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, prev=<span class="hljs-literal">None</span>, <span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span></span>):
         <span class="hljs-variable language_">self</span>.value = value
@@ -556,24 +511,7 @@ FUNCTION dequeue()
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.get(<span class="hljs-number">0</span>)
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">pop_back</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.erase(<span class="hljs-variable language_">self</span>.n-<span class="hljs-number">1</span>)
-
-s = LinkedList()
-s.push(<span class="hljs-number">4</span>)
-s.push(<span class="hljs-number">7</span>)
-<span class="hljs-keyword">assert</span> s.top()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.pop()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.pop()==<span class="hljs-number">4</span>
-<span class="hljs-keyword">assert</span> s.pop() <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-s.enqueue(<span class="hljs-number">4</span>)
-s.enqueue(<span class="hljs-number">7</span>)
-s.enqueue(<span class="hljs-number">2</span>)
-<span class="hljs-keyword">assert</span> s.front()==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> s.dequeue()==<span class="hljs-number">4</span>
-<span class="hljs-keyword">assert</span> s.pop_back()==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> s.front()==<span class="hljs-number">7</span>
-<span class="hljs-keyword">assert</span> s.insert(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) <span class="hljs-keyword">and</span> s.find(<span class="hljs-number">9</span>)==<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> s.insert(<span class="hljs-number">1</span>,<span class="hljs-number">8</span>) <span class="hljs-keyword">and</span> s.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">8</span>
-<span class="hljs-keyword">assert</span> s.get(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span> <span class="hljs-keyword">and</span> s.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>
-<span class="hljs-keyword">assert</span> s.dequeue()==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> s.n==<span class="hljs-number">0</span>
-s.enqueue(<span class="hljs-number">6</span>)
-<span class="hljs-keyword">assert</span> s.pop_back()==<span class="hljs-number">6</span></code></pre></div></details><p>The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.</p>
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.erase(<span class="hljs-variable language_">self</span>.n-<span class="hljs-number">1</span>)</code></pre></div></details><p>The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.</p>
 <h2 id="g-worked-problems" class="section-heading"><span class="letter">G</span><span>Worked problems</span></h2><p>LeetCode supplies a ListNode type with a val field and a next reference. Unlike our owning C++ classes, these solutions operate on nodes supplied by the problem&#39;s caller. They rearrange references without deleting the supplied nodes.</p>
 <h3 id="206-reverse-linked-list">206. Reverse Linked List</h3><p><a href="https://leetcode.com/problems/reverse-linked-list/">LeetCode 206 — Easy</a></p>
 <p>Given the head of a singly linked list, reverse its order and return the new head.</p>

@@ -116,13 +116,7 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
 33
 34
 35
-36
-37
-38
-39
-40
-41
-42</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+36</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">earlier_finish</span><span class="hljs-params">(<span class="hljs-type">const</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">const</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; b)</span> </span>{
@@ -157,12 +151,6 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
         <span class="hljs-keyword">if</span>(capacity&lt;=<span class="hljs-number">0</span>)<span class="hljs-keyword">break</span>;
     }
     <span class="hljs-keyword">return</span> value;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">intervals</span>({{<span class="hljs-number">0</span>,<span class="hljs-number">7</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">5</span>},{<span class="hljs-number">5</span>,<span class="hljs-number">7</span>}})==<span class="hljs-number">3</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">intervals</span>({})==<span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">abs</span>(<span class="hljs-built_in">fractional</span>({{<span class="hljs-number">10</span>,<span class="hljs-number">60</span>},{<span class="hljs-number">20</span>,<span class="hljs-number">100</span>},{<span class="hljs-number">30</span>,<span class="hljs-number">120</span>}},<span class="hljs-number">50</span>)<span class="hljs-number">-240</span>)&lt;<span class="hljs-number">1e-9</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">fractional</span>({},<span class="hljs-number">10</span>)==<span class="hljs-number">0</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -186,12 +174,7 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
 21
 22
 23
-24
-25
-26
-27
-28
-29</pre><pre><code><span class="hljs-comment"># Keep compatible intervals in earliest-finish order.</span>
+24</pre><pre><code><span class="hljs-comment"># Keep compatible intervals in earliest-finish order.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">intervals</span>(<span class="hljs-params">a</span>):
     end=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>)
     count=<span class="hljs-number">0</span>
@@ -214,10 +197,5 @@ RETURN total</code></pre></div></details><p>Assume positive weights, nonnegative
         capacity-=take
         <span class="hljs-keyword">if</span> capacity&lt;=<span class="hljs-number">0</span>:
             <span class="hljs-keyword">break</span>
-    <span class="hljs-keyword">return</span> value
-
-<span class="hljs-keyword">assert</span> intervals([(<span class="hljs-number">0</span>,<span class="hljs-number">7</span>),(<span class="hljs-number">1</span>,<span class="hljs-number">3</span>),(<span class="hljs-number">3</span>,<span class="hljs-number">5</span>),(<span class="hljs-number">5</span>,<span class="hljs-number">7</span>)])==<span class="hljs-number">3</span>
-<span class="hljs-keyword">assert</span> intervals([])==<span class="hljs-number">0</span>
-<span class="hljs-keyword">assert</span> <span class="hljs-built_in">abs</span>(fractional([(<span class="hljs-number">10</span>,<span class="hljs-number">60</span>),(<span class="hljs-number">20</span>,<span class="hljs-number">100</span>),(<span class="hljs-number">30</span>,<span class="hljs-number">120</span>)],<span class="hljs-number">50</span>)-<span class="hljs-number">240</span>)&lt;<span class="hljs-number">1e-9</span>
-<span class="hljs-keyword">assert</span> fractional([],<span class="hljs-number">10</span>)==<span class="hljs-number">0</span></code></pre></div></details><p>The next chapters use greedy decisions to select routes and connections. They explain why those choices work rather than assuming that any locally cheapest choice is always correct.</p>
+    <span class="hljs-keyword">return</span> value</code></pre></div></details><p>The next chapters use greedy decisions to select routes and connections. They explain why those choices work rather than assuming that any locally cheapest choice is always correct.</p>
 <section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Graphs/Applications/">« Graph traversal worked problems</a></span><span><a rel="next" href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Greedy-Algorithms/index.md">View Markdown source</a></footer></article></main></div></body></html>

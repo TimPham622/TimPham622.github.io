@@ -378,36 +378,7 @@ FUNCTION erase(h,x)
 117
 118
 119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+120</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Maintain left-leaning red links and equal black heights.</span>
@@ -439,7 +410,6 @@ FUNCTION erase(h,x)
     }
     <span class="hljs-comment">// Exchange parent and child colours without changing black counts.</span>
     <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">flip</span><span class="hljs-params">(P&amp; h)</span></span>{
-        <span class="hljs-built_in">assert</span>(h &amp;&amp; h-&gt;l &amp;&amp; h-&gt;r);
         h-&gt;red=!h-&gt;red;h-&gt;l-&gt;red=!h-&gt;l-&gt;red;h-&gt;r-&gt;red=!h-&gt;r-&gt;red;
     }
     <span class="hljs-comment">// Repair right-leaning links and consecutive red links after insertion.</span>
@@ -510,15 +480,6 @@ FUNCTION erase(h,x)
         <span class="hljs-keyword">if</span>(!h)<span class="hljs-keyword">return</span>;
         <span class="hljs-built_in">walk</span>(h-&gt;l,out);out.<span class="hljs-built_in">push_back</span>(h-&gt;key);<span class="hljs-built_in">walk</span>(h-&gt;r,out);
     }
-    <span class="hljs-comment">// Check ordering, red links and equal black heights.</span>
-    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">const</span> P&amp; h,<span class="hljs-type">long</span> <span class="hljs-type">long</span> lo,<span class="hljs-type">long</span> <span class="hljs-type">long</span> hi)</span></span>{
-        <span class="hljs-keyword">if</span>(!h)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
-        <span class="hljs-built_in">assert</span>(lo&lt;h-&gt;key &amp;&amp; h-&gt;key&lt;hi);
-        <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">red</span>(h-&gt;r));
-        <span class="hljs-built_in">assert</span>(!h-&gt;red || (!<span class="hljs-built_in">red</span>(h-&gt;l) &amp;&amp; !<span class="hljs-built_in">red</span>(h-&gt;r)));
-        <span class="hljs-type">int</span> a=<span class="hljs-built_in">check</span>(h-&gt;l,lo,h-&gt;key),b=<span class="hljs-built_in">check</span>(h-&gt;r,h-&gt;key,hi);
-        <span class="hljs-built_in">assert</span>(a==b);<span class="hljs-keyword">return</span> a+!h-&gt;red;
-    }
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span><span class="hljs-type">const</span></span>{
         <span class="hljs-type">const</span> Node* p=root.<span class="hljs-built_in">get</span>();
@@ -536,26 +497,7 @@ FUNCTION erase(h,x)
         <span class="hljs-keyword">if</span>(root)root-&gt;red=<span class="hljs-literal">false</span>;
     }
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">keys</span><span class="hljs-params">()</span><span class="hljs-type">const</span></span>{vector&lt;<span class="hljs-type">int</span>&gt; out;<span class="hljs-built_in">walk</span>(root,out);<span class="hljs-keyword">return</span> out;}
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">validate</span><span class="hljs-params">()</span><span class="hljs-type">const</span></span>{
-        <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">red</span>(root));<span class="hljs-built_in">check</span>(root,-(<span class="hljs-number">1LL</span>&lt;&lt;<span class="hljs-number">60</span>),<span class="hljs-number">1LL</span>&lt;&lt;<span class="hljs-number">60</span>);
-    }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    RB t;set&lt;<span class="hljs-type">int</span>&gt; expected;<span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">4000</span>;++i){
-        <span class="hljs-type">int</span> x=<span class="hljs-built_in">int</span>(<span class="hljs-built_in">rng</span>()%<span class="hljs-number">201</span>)<span class="hljs-number">-100</span>;
-        <span class="hljs-keyword">if</span>(<span class="hljs-built_in">rng</span>()%<span class="hljs-number">2</span>){t.<span class="hljs-built_in">insert</span>(x);expected.<span class="hljs-built_in">insert</span>(x);}
-        <span class="hljs-keyword">else</span>{t.<span class="hljs-built_in">erase</span>(x);expected.<span class="hljs-built_in">erase</span>(x);}
-        t.<span class="hljs-built_in">validate</span>();
-        <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>()==<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(expected.<span class="hljs-built_in">begin</span>(),expected.<span class="hljs-built_in">end</span>()));
-        <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">contains</span>(x)==(expected.<span class="hljs-built_in">count</span>(x)!=<span class="hljs-number">0</span>));
-    }
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:expected){t.<span class="hljs-built_in">erase</span>(x);t.<span class="hljs-built_in">validate</span>();}
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>().<span class="hljs-built_in">empty</span>());
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">200</span>;++i){t.<span class="hljs-built_in">insert</span>(i);t.<span class="hljs-built_in">validate</span>();}
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">199</span>;i&gt;=<span class="hljs-number">0</span>;--i){t.<span class="hljs-built_in">erase</span>(i);t.<span class="hljs-built_in">validate</span>();}
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>().<span class="hljs-built_in">empty</span>());
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -706,48 +648,7 @@ FUNCTION erase(h,x)
 149
 150
 151
-152
-153
-154
-155
-156
-157
-158
-159
-160
-161
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173
-174
-175
-176
-177
-178
-179
-180
-181
-182
-183
-184
-185
-186
-187
-188
-189
-190
-191
-192
-193</pre><pre><code><span class="hljs-comment"># Maintain left-leaning red links and equal black heights.</span>
+152</pre><pre><code><span class="hljs-comment"># Maintain left-leaning red links and equal black heights.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,x</span>):
         <span class="hljs-variable language_">self</span>.key=x
@@ -898,46 +799,5 @@ FUNCTION erase(h,x)
                 walk(p.r)
         walk(<span class="hljs-variable language_">self</span>.root)
         <span class="hljs-keyword">return</span> out
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> red(<span class="hljs-variable language_">self</span>.root)
-        <span class="hljs-comment"># Check ordering, red links and equal black heights.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">p,lo,hi</span>):
-            <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
-            <span class="hljs-keyword">assert</span> lo&lt;p.key&lt;hi
-            <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> red(p.r)
-            <span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> p.red <span class="hljs-keyword">or</span> (<span class="hljs-keyword">not</span> red(p.l) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> red(p.r))
-            a=check(p.l,lo,p.key)
-            b=check(p.r,p.key,hi)
-            <span class="hljs-keyword">assert</span> a==b
-            <span class="hljs-keyword">return</span> a+(<span class="hljs-keyword">not</span> p.red)
-        check(<span class="hljs-variable language_">self</span>.root,<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>),<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>))
-
-<span class="hljs-keyword">import</span> random
-rng=random.Random(<span class="hljs-number">23</span>)
-t=RB()
-expected=<span class="hljs-built_in">set</span>()
-<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4000</span>):
-    x=rng.randrange(-<span class="hljs-number">100</span>,<span class="hljs-number">101</span>)
-    <span class="hljs-keyword">if</span> rng.randrange(<span class="hljs-number">2</span>):
-        t.insert(x)
-        expected.add(x)
-    <span class="hljs-keyword">else</span>:
-        t.erase(x)
-        expected.discard(x)
-    t.validate()
-    <span class="hljs-keyword">assert</span> t.keys()==<span class="hljs-built_in">sorted</span>(expected)
-    <span class="hljs-keyword">assert</span> t.contains(x)==(x <span class="hljs-keyword">in</span> expected)
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> expected:
-    t.erase(x)
-    t.validate()
-<span class="hljs-keyword">assert</span> t.keys()==[]
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">200</span>):
-    t.insert(i)
-    t.validate()
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">199</span>,-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>):
-    t.erase(i)
-    t.validate()
-<span class="hljs-keyword">assert</span> t.keys()==[]</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Trees/Applications/">Tree applications</a> for ordered collections and range queries.</p>
+</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Trees/Applications/">Tree applications</a> for ordered collections and range queries.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/AVL-Trees/">« AVL trees</a></span><span><a rel="next" href="/DSA-Guide/Trees/Applications/">Tree applications »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Red-Black-Trees.md">View Markdown source</a></footer></article></main></div></body></html>

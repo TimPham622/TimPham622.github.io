@@ -238,43 +238,7 @@ PROCEDURE PUT(key, value)
 79
 80
 81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+82</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Combine key lookup with a list ordered by recency.</span>
@@ -355,43 +319,7 @@ PROCEDURE PUT(key, value)
         }
     }
 };
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    <span class="hljs-function">LRUCache <span class="hljs-title">cache</span><span class="hljs-params">(<span class="hljs-number">2</span>)</span></span>;
-    cache.<span class="hljs-built_in">put</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>);
-    cache.<span class="hljs-built_in">put</span>(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>);
-    <span class="hljs-built_in">assert</span>(cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>) == <span class="hljs-number">10</span>);
-    cache.<span class="hljs-built_in">put</span>(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>);
-    <span class="hljs-built_in">assert</span>(!cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">2</span>));
-    <span class="hljs-built_in">assert</span>(cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">3</span>) == <span class="hljs-number">30</span>);
-    cache.<span class="hljs-built_in">put</span>(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>);
-    <span class="hljs-built_in">assert</span>(cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>) == <span class="hljs-number">11</span>);
-    cache.<span class="hljs-built_in">put</span>(<span class="hljs-number">4</span>, <span class="hljs-number">40</span>);
-    <span class="hljs-built_in">assert</span>(!cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">3</span>));
-    <span class="hljs-built_in">assert</span>(cache.<span class="hljs-built_in">get</span>(<span class="hljs-number">4</span>) == <span class="hljs-number">40</span>);
-
-    <span class="hljs-comment">// A miss must not change which entry is evicted next.</span>
-    <span class="hljs-function">LRUCache <span class="hljs-title">misses</span><span class="hljs-params">(<span class="hljs-number">2</span>)</span></span>;
-    misses.<span class="hljs-built_in">put</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
-    misses.<span class="hljs-built_in">put</span>(<span class="hljs-number">1</span>, <span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(!misses.<span class="hljs-built_in">get</span>(<span class="hljs-number">99</span>));
-    misses.<span class="hljs-built_in">put</span>(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>);
-    <span class="hljs-built_in">assert</span>(!misses.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>));
-    <span class="hljs-built_in">assert</span>(misses.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>) == <span class="hljs-number">-1</span>);
-
-    <span class="hljs-function">LRUCache <span class="hljs-title">single</span><span class="hljs-params">(<span class="hljs-number">1</span>)</span></span>;
-    single.<span class="hljs-built_in">put</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(single.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>) == <span class="hljs-number">0</span>);
-    single.<span class="hljs-built_in">put</span>(<span class="hljs-number">0</span>, <span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(single.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>) == <span class="hljs-number">-1</span>);
-    single.<span class="hljs-built_in">put</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
-    <span class="hljs-built_in">assert</span>(!single.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>));
-    <span class="hljs-built_in">assert</span>(single.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>) == <span class="hljs-number">1</span>);
-
-    <span class="hljs-function">LRUCache <span class="hljs-title">empty</span><span class="hljs-params">(<span class="hljs-number">0</span>)</span></span>;
-    empty.<span class="hljs-built_in">put</span>(<span class="hljs-number">5</span>, <span class="hljs-number">50</span>);
-    <span class="hljs-built_in">assert</span>(!empty.<span class="hljs-built_in">get</span>(<span class="hljs-number">5</span>));
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -450,43 +378,7 @@ PROCEDURE PUT(key, value)
 57
 58
 59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96</pre><pre><code><span class="hljs-comment"># Combine key lookup with a list ordered by recency.</span>
+60</pre><pre><code><span class="hljs-comment"># Combine key lookup with a list ordered by recency.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, key=<span class="hljs-number">0</span>, value=<span class="hljs-number">0</span></span>):
         <span class="hljs-variable language_">self</span>.key = key
@@ -545,41 +437,5 @@ PROCEDURE PUT(key, value)
         <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.nodes) &gt; <span class="hljs-variable language_">self</span>.capacity:
             oldest = <span class="hljs-variable language_">self</span>.head.<span class="hljs-built_in">next</span>
             <span class="hljs-variable language_">self</span>._unlink(oldest)
-            <span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.nodes[oldest.key]
-
-
-cache = LRUCache(<span class="hljs-number">2</span>)
-cache.put(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>)
-cache.put(<span class="hljs-number">2</span>, <span class="hljs-number">20</span>)
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">1</span>) == <span class="hljs-number">10</span>
-cache.put(<span class="hljs-number">3</span>, <span class="hljs-number">30</span>)
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">2</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">3</span>) == <span class="hljs-number">30</span>
-cache.put(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>)
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">1</span>) == <span class="hljs-number">11</span>
-cache.put(<span class="hljs-number">4</span>, <span class="hljs-number">40</span>)
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">3</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> cache.get(<span class="hljs-number">4</span>) == <span class="hljs-number">40</span>
-
-<span class="hljs-comment"># A miss must not change which entry is evicted next.</span>
-misses = LRUCache(<span class="hljs-number">2</span>)
-misses.put(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
-misses.put(<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>)
-<span class="hljs-keyword">assert</span> misses.get(<span class="hljs-number">99</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-misses.put(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>)
-<span class="hljs-keyword">assert</span> misses.get(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> misses.get(<span class="hljs-number">1</span>) == -<span class="hljs-number">1</span>
-
-single = LRUCache(<span class="hljs-number">1</span>)
-single.put(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
-<span class="hljs-keyword">assert</span> single.get(<span class="hljs-number">0</span>) == <span class="hljs-number">0</span>
-single.put(<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>)
-<span class="hljs-keyword">assert</span> single.get(<span class="hljs-number">0</span>) == -<span class="hljs-number">1</span>
-single.put(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
-<span class="hljs-keyword">assert</span> single.get(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> single.get(<span class="hljs-number">1</span>) == <span class="hljs-number">1</span>
-
-empty = LRUCache(<span class="hljs-number">0</span>)
-empty.put(<span class="hljs-number">5</span>, <span class="hljs-number">50</span>)
-<span class="hljs-keyword">assert</span> empty.get(<span class="hljs-number">5</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span></code></pre></div></details><p>The essential idea is not the syntax of either language. It is this: find the entry by key, move that exact entry to the most-recent end, and always remove the oldest entry from both structures together.</p>
+            <span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.nodes[oldest.key]</code></pre></div></details><p>The essential idea is not the syntax of either language. It is this: find the entry by key, move that exact entry to the most-recent end, and always remove the oldest entry from both structures together.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Systems-in-Practice/">« Building small systems</a></span><span><a rel="next" href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Systems-in-Practice/LRU-Cache.md">View Markdown source</a></footer></article></main></div></body></html>

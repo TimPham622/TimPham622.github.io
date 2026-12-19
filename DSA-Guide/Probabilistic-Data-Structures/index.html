@@ -316,23 +316,7 @@ PROCEDURE insert(x)
 92
 93
 94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+95</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> U=<span class="hljs-type">uint64_t</span>;
@@ -426,23 +410,7 @@ PROCEDURE insert(x)
         <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-built_in">int</span>(q-&gt;next.<span class="hljs-built_in">size</span>());++i)u[i]-&gt;next[i]=q-&gt;next[i];
         <span class="hljs-keyword">delete</span> q;<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-function">mt19937_64 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">42</span>)</span></span>;<span class="hljs-function">UniversalHash <span class="hljs-title">h</span><span class="hljs-params">(<span class="hljs-number">97</span>,rng)</span></span>;<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">h</span>(<span class="hljs-number">10</span>)&lt;<span class="hljs-number">97</span> &amp;&amp; <span class="hljs-built_in">h</span>(<span class="hljs-number">10</span>)==<span class="hljs-built_in">h</span>(<span class="hljs-number">10</span>));
-    <span class="hljs-function">Bloom <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">10000</span>,<span class="hljs-number">7</span>)</span></span>;
-    <span class="hljs-built_in">assert</span>(!b.<span class="hljs-built_in">contains</span>(<span class="hljs-number">5</span>));
-    <span class="hljs-keyword">for</span>(U i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">1000</span>;++i)b.<span class="hljs-built_in">add</span>(i);
-    <span class="hljs-keyword">for</span>(U i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">1000</span>;++i)<span class="hljs-built_in">assert</span>(b.<span class="hljs-built_in">contains</span>(i));
-    HLL a,c,all;<span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">estimate</span>()==<span class="hljs-number">0</span>);
-    <span class="hljs-keyword">for</span>(U i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">10000</span>;++i){all.<span class="hljs-built_in">add</span>(i);(i&lt;<span class="hljs-number">5000</span>?a:c).<span class="hljs-built_in">add</span>(i);}
-    a.<span class="hljs-built_in">merge</span>(c);<span class="hljs-built_in">assert</span>(a.r==all.r);
-    <span class="hljs-keyword">auto</span> old=a.r;a.<span class="hljs-built_in">add</span>(<span class="hljs-number">123</span>);<span class="hljs-built_in">assert</span>(old==a.r);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">abs</span>(a.<span class="hljs-built_in">estimate</span>()<span class="hljs-number">-10000</span>)&lt;<span class="hljs-number">1500</span>);
-    SkipList s;
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">-2</span>) &amp;&amp; s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">5</span>) &amp;&amp; s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">0</span>));
-    <span class="hljs-built_in">assert</span>(!s.<span class="hljs-built_in">insert</span>(<span class="hljs-number">5</span>) &amp;&amp; s.<span class="hljs-built_in">contains</span>(<span class="hljs-number">-2</span>) &amp;&amp; !s.<span class="hljs-built_in">contains</span>(<span class="hljs-number">7</span>));
-    <span class="hljs-built_in">assert</span>(s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>) &amp;&amp; !s.<span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>) &amp;&amp; !s.<span class="hljs-built_in">contains</span>(<span class="hljs-number">0</span>));
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -552,32 +520,7 @@ PROCEDURE insert(x)
 108
 109
 110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136</pre><pre><code><span class="hljs-keyword">import</span> math
+111</pre><pre><code><span class="hljs-keyword">import</span> math
 <span class="hljs-keyword">import</span> random
 <span class="hljs-comment"># Use hashing or random levels to reduce storage or work.</span>
 MASK=(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">64</span>)-<span class="hljs-number">1</span>
@@ -687,29 +630,4 @@ MASK=(<span class="hljs-number">1</span>&lt;&lt;<span class="hljs-number">64</sp
             <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
         <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(q.<span class="hljs-built_in">next</span>)):
             u[i].<span class="hljs-built_in">next</span>[i]=q.<span class="hljs-built_in">next</span>[i]
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
-
-h=UniversalHash(<span class="hljs-number">97</span>,random.Random(<span class="hljs-number">42</span>))
-<span class="hljs-keyword">assert</span> <span class="hljs-number">0</span>&lt;=h(<span class="hljs-number">10</span>)&lt;<span class="hljs-number">97</span> <span class="hljs-keyword">and</span> h(<span class="hljs-number">10</span>)==h(<span class="hljs-number">10</span>)
-b=Bloom(<span class="hljs-number">10000</span>,<span class="hljs-number">7</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> b.contains(<span class="hljs-number">5</span>)
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>):
-    b.add(i)
-<span class="hljs-keyword">assert</span> <span class="hljs-built_in">all</span>(b.contains(i) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>))
-a,c,whole=HLL(),HLL(),HLL()
-<span class="hljs-keyword">assert</span> a.estimate()==<span class="hljs-number">0</span>
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10000</span>):
-    whole.add(i)
-    <span class="hljs-keyword">if</span> i &lt; <span class="hljs-number">5000</span>:
-        a.add(i)
-    <span class="hljs-keyword">else</span>:
-        c.add(i)
-a.merge(c)
-<span class="hljs-keyword">assert</span> a.r==whole.r
-old=a.r.copy()
-a.add(<span class="hljs-number">123</span>)
-<span class="hljs-keyword">assert</span> a.r==old <span class="hljs-keyword">and</span> <span class="hljs-built_in">abs</span>(a.estimate()-<span class="hljs-number">10000</span>)&lt;<span class="hljs-number">1500</span>
-s=SkipList()
-<span class="hljs-keyword">assert</span> s.insert(-<span class="hljs-number">2</span>) <span class="hljs-keyword">and</span> s.insert(<span class="hljs-number">5</span>) <span class="hljs-keyword">and</span> s.insert(<span class="hljs-number">0</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> s.insert(<span class="hljs-number">5</span>) <span class="hljs-keyword">and</span> s.contains(-<span class="hljs-number">2</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> s.contains(<span class="hljs-number">7</span>)
-<span class="hljs-keyword">assert</span> s.erase(<span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> s.erase(<span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> s.contains(<span class="hljs-number">0</span>)</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Backtracking-and-Search/Applications/">« Backtracking worked problems</a></span><span><a rel="next" href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Probabilistic-Data-Structures/index.md">View Markdown source</a></footer></article></main></div></body></html>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Backtracking-and-Search/Applications/">« Backtracking worked problems</a></span><span><a rel="next" href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Probabilistic-Data-Structures/index.md">View Markdown source</a></footer></article></main></div></body></html>

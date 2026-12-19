@@ -107,17 +107,7 @@ FUNCTION follow(prefix)
 62
 63
 64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+65</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Share prefix paths while marking complete words separately.</span>
@@ -181,17 +171,7 @@ FUNCTION follow(prefix)
     <span class="hljs-function">vector&lt;string&gt; <span class="hljs-title">suggest</span><span class="hljs-params">(string s)</span><span class="hljs-type">const</span></span>{
         vector&lt;string&gt; out;<span class="hljs-type">int</span> p=<span class="hljs-built_in">follow</span>(s);<span class="hljs-keyword">if</span>(p&gt;=<span class="hljs-number">0</span>)<span class="hljs-built_in">collect</span>(p,s,out);<span class="hljs-keyword">return</span> out;
     }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    Trie t;
-    <span class="hljs-keyword">for</span> (string word : {<span class="hljs-string">&quot;cat&quot;</span>, <span class="hljs-string">&quot;car&quot;</span>, <span class="hljs-string">&quot;care&quot;</span>, <span class="hljs-string">&quot;dog&quot;</span>}) {
-        t.<span class="hljs-built_in">insert</span>(word);
-    }
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">starts_with</span>(<span class="hljs-string">&quot;ca&quot;</span>) &amp;&amp; !t.<span class="hljs-built_in">contains</span>(<span class="hljs-string">&quot;ca&quot;</span>));
-    <span class="hljs-built_in">assert</span>((t.<span class="hljs-built_in">suggest</span>(<span class="hljs-string">&quot;ca&quot;</span>)==vector&lt;string&gt;{<span class="hljs-string">&quot;car&quot;</span>,<span class="hljs-string">&quot;care&quot;</span>,<span class="hljs-string">&quot;cat&quot;</span>}));
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">erase</span>(<span class="hljs-string">&quot;car&quot;</span>) &amp;&amp; !t.<span class="hljs-built_in">contains</span>(<span class="hljs-string">&quot;car&quot;</span>) &amp;&amp; t.<span class="hljs-built_in">contains</span>(<span class="hljs-string">&quot;care&quot;</span>));
-    <span class="hljs-built_in">assert</span>(!t.<span class="hljs-built_in">erase</span>(<span class="hljs-string">&quot;car&quot;</span>));t.<span class="hljs-built_in">insert</span>(<span class="hljs-string">&quot;&quot;</span>);<span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">contains</span>(<span class="hljs-string">&quot;&quot;</span>));
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -259,17 +239,7 @@ FUNCTION follow(prefix)
 66
 67
 68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79</pre><pre><code><span class="hljs-comment"># Share prefix paths while marking complete words separately.</span>
+69</pre><pre><code><span class="hljs-comment"># Share prefix paths while marking complete words separately.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.child={}
@@ -337,15 +307,5 @@ FUNCTION follow(prefix)
                 walk(p.child[c],prefix+c)
         <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
             walk(p,s)
-        <span class="hljs-keyword">return</span> out
-
-t=Trie()
-<span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;cat&quot;</span>,<span class="hljs-string">&quot;car&quot;</span>,<span class="hljs-string">&quot;care&quot;</span>,<span class="hljs-string">&quot;dog&quot;</span>]:
-    t.insert(s)
-<span class="hljs-keyword">assert</span> t.starts_with(<span class="hljs-string">&quot;ca&quot;</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> t.contains(<span class="hljs-string">&quot;ca&quot;</span>)
-<span class="hljs-keyword">assert</span> t.suggest(<span class="hljs-string">&quot;ca&quot;</span>)==[<span class="hljs-string">&quot;car&quot;</span>,<span class="hljs-string">&quot;care&quot;</span>,<span class="hljs-string">&quot;cat&quot;</span>]
-<span class="hljs-keyword">assert</span> t.erase(<span class="hljs-string">&quot;car&quot;</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> t.contains(<span class="hljs-string">&quot;car&quot;</span>) <span class="hljs-keyword">and</span> t.contains(<span class="hljs-string">&quot;care&quot;</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-keyword">not</span> t.erase(<span class="hljs-string">&quot;car&quot;</span>)
-t.insert(<span class="hljs-string">&quot;&quot;</span>)
-<span class="hljs-keyword">assert</span> t.contains(<span class="hljs-string">&quot;&quot;</span>)</code></pre></div></details><p>The C++ example uses ordered maps so its per-character lookup costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span> for a children, rather than expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Both deletion functions remember the path so they can remove unused connections without searching again. Their additional path storage grows linearly in the word length. A prefix search matches only from the beginning; finding a substring anywhere in a string is a different question. The allocated node slots are retained for the lifetime of the C++ trie.</p>
+        <span class="hljs-keyword">return</span> out</code></pre></div></details><p>The C++ example uses ordered maps so its per-character lookup costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log a)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span></span></span></span> for a children, rather than expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Both deletion functions remember the path so they can remove unused connections without searching again. Their additional path storage grows linearly in the word length. A prefix search matches only from the beginning; finding a substring anywhere in a string is a different question. The allocated node slots are retained for the lifetime of the C++ trie.</p>
 <section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Heaps/Priority-Queues/">« Priority queues</a></span><span><a rel="next" href="/DSA-Guide/Tries/Applications/">Prefix search worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Tries/index.md">View Markdown source</a></footer></article></main></div></body></html>

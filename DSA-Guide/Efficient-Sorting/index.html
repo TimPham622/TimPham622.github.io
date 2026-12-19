@@ -265,21 +265,7 @@ FOR end FROM n-1 DOWN TO 1
 83
 84
 85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+86</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Partition or merge smaller regions to reduce comparisons.</span>
@@ -364,20 +350,6 @@ FOR end FROM n-1 DOWN TO 1
     <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n/<span class="hljs-number">2</span><span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;--i)<span class="hljs-built_in">sift</span>(a,i,n);
     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> end=n<span class="hljs-number">-1</span>;end&gt;<span class="hljs-number">0</span>;--end){<span class="hljs-built_in">swap</span>(a[<span class="hljs-number">0</span>],a[end]);<span class="hljs-built_in">sift</span>(a,<span class="hljs-number">0</span>,end);}
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> n=<span class="hljs-number">0</span>;n&lt;<span class="hljs-number">80</span>;++n){
-        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n)</span></span>;
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span>&amp; x:a)x=<span class="hljs-built_in">int</span>(<span class="hljs-built_in">rng</span>()%<span class="hljs-number">21</span>)<span class="hljs-number">-10</span>;
-        vector&lt;<span class="hljs-type">int</span>&gt; expected = a;
-        <span class="hljs-built_in">sort</span>(expected.<span class="hljs-built_in">begin</span>(), expected.<span class="hljs-built_in">end</span>());
-        vector&lt;<span class="hljs-type">int</span>&gt; b = a;
-        <span class="hljs-built_in">quick</span>(b, <span class="hljs-number">0</span>, n);
-        <span class="hljs-built_in">assert</span>(b == expected);
-        b=a;<span class="hljs-built_in">heap_sort</span>(b);<span class="hljs-built_in">assert</span>(b==expected);
-        <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">merge_sort</span>(a)==expected);
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">0</span>;k&lt;n;++k){b=a;<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">select_k</span>(b,k)==expected[k]);}
-    }
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -460,16 +432,7 @@ FOR end FROM n-1 DOWN TO 1
 80
 81
 82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92</pre><pre><code><span class="hljs-keyword">import</span> random
+83</pre><pre><code><span class="hljs-keyword">import</span> random
 <span class="hljs-comment"># Partition or merge smaller regions to reduce comparisons.</span>
 rng=random.Random(<span class="hljs-number">23</span>)
 <span class="hljs-comment"># Separate values below, equal to and above the pivot.</span>
@@ -551,14 +514,5 @@ rng=random.Random(<span class="hljs-number">23</span>)
         sift(a,i,<span class="hljs-built_in">len</span>(a))
     <span class="hljs-keyword">for</span> end <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,-<span class="hljs-number">1</span>):
         a[<span class="hljs-number">0</span>],a[end]=a[end],a[<span class="hljs-number">0</span>]
-        sift(a,<span class="hljs-number">0</span>,end)
-
-<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">80</span>):
-    a=[rng.randrange(-<span class="hljs-number">10</span>,<span class="hljs-number">11</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
-    expected=<span class="hljs-built_in">sorted</span>(a)
-    b=a.copy();quick(b,<span class="hljs-number">0</span>,n);<span class="hljs-keyword">assert</span> b==expected
-    b=a.copy();heap_sort(b);<span class="hljs-keyword">assert</span> b==expected
-    <span class="hljs-keyword">assert</span> merge_sort(a)==expected
-    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
-        <span class="hljs-keyword">assert</span> select_k(a.copy(),k)==expected[k]</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a>.</p>
+        sift(a,<span class="hljs-number">0</span>,end)</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a>.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Sorting-Fundamentals/">« Sorting fundamentals</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Efficient-Sorting/index.md">View Markdown source</a></footer></article></main></div></body></html>

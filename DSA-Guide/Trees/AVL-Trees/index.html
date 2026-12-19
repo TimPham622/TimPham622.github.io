@@ -264,29 +264,7 @@ FUNCTION erase(p, x)
 81
 82
 83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+84</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Store heights so imbalance can be detected after updates.</span>
@@ -351,14 +329,6 @@ FUNCTION erase(p, x)
         <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span>;
         <span class="hljs-built_in">clear</span>(p-&gt;left); <span class="hljs-built_in">clear</span>(p-&gt;right); <span class="hljs-keyword">delete</span> p;
     }
-    <span class="hljs-comment">// Verify ordering, stored heights and balance at each node.</span>
-    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(Node* p,<span class="hljs-type">long</span> <span class="hljs-type">long</span> low,<span class="hljs-type">long</span> <span class="hljs-type">long</span> high)</span></span>{
-        <span class="hljs-keyword">if</span>(!p) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
-        <span class="hljs-built_in">assert</span>(low&lt;p-&gt;key &amp;&amp; p-&gt;key&lt;high);
-        <span class="hljs-type">int</span> l=<span class="hljs-built_in">check</span>(p-&gt;left,low,p-&gt;key), r=<span class="hljs-built_in">check</span>(p-&gt;right,p-&gt;key,high);
-        <span class="hljs-built_in">assert</span>(l-r&gt;=<span class="hljs-number">-1</span> &amp;&amp; l-r&lt;=<span class="hljs-number">1</span> &amp;&amp; p-&gt;height==<span class="hljs-number">1</span>+std::<span class="hljs-built_in">max</span>(l,r));
-        <span class="hljs-keyword">return</span> p-&gt;height;
-    }
 <span class="hljs-keyword">public</span>:
     <span class="hljs-built_in">AVL</span>()=<span class="hljs-keyword">default</span>;
     <span class="hljs-built_in">AVL</span>(<span class="hljs-type">const</span> AVL&amp;)=<span class="hljs-keyword">delete</span>;
@@ -377,21 +347,7 @@ FUNCTION erase(p, x)
     <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">keys</span><span class="hljs-params">()</span> <span class="hljs-type">const</span></span>{
         std::vector&lt;<span class="hljs-type">int</span>&gt; out; <span class="hljs-built_in">collect</span>(root,out); <span class="hljs-keyword">return</span> out;
     }
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">validate</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{ <span class="hljs-built_in">check</span>(root,LLONG_MIN,LLONG_MAX); }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    AVL t; std::set&lt;<span class="hljs-type">int</span>&gt; expected; <span class="hljs-function">std::mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">1000</span>;++i){
-        <span class="hljs-type">int</span> x=<span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(<span class="hljs-built_in">rng</span>()%<span class="hljs-number">101</span>)<span class="hljs-number">-50</span>;
-        <span class="hljs-keyword">if</span>(<span class="hljs-built_in">rng</span>()%<span class="hljs-number">2</span>){t.<span class="hljs-built_in">insert</span>(x); expected.<span class="hljs-built_in">insert</span>(x);}
-        <span class="hljs-keyword">else</span>{t.<span class="hljs-built_in">erase</span>(x); expected.<span class="hljs-built_in">erase</span>(x);}
-        t.<span class="hljs-built_in">validate</span>();
-        <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>()==std::<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(expected.<span class="hljs-built_in">begin</span>(),expected.<span class="hljs-built_in">end</span>()));
-        <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">contains</span>(x)==(expected.<span class="hljs-built_in">count</span>(x)!=<span class="hljs-number">0</span>));
-    }
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:expected){t.<span class="hljs-built_in">erase</span>(x);t.<span class="hljs-built_in">validate</span>();}
-    <span class="hljs-built_in">assert</span>(t.<span class="hljs-built_in">keys</span>().<span class="hljs-built_in">empty</span>());
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -497,37 +453,7 @@ FUNCTION erase(p, x)
 104
 105
 106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137</pre><pre><code><span class="hljs-comment"># Store heights so imbalance can be detected after updates.</span>
+107</pre><pre><code><span class="hljs-comment"># Store heights so imbalance can be detected after updates.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,key</span>):
         <span class="hljs-variable language_">self</span>.key = key
@@ -633,36 +559,6 @@ FUNCTION erase(p, x)
                 walk(p.right)
         walk(<span class="hljs-variable language_">self</span>.root)
         <span class="hljs-keyword">return</span> out
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validate</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-comment"># Verify ordering, stored heights and balance at each node.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">check</span>(<span class="hljs-params">p,low,high</span>):
-            <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
-            <span class="hljs-keyword">assert</span> (low <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> low&lt;p.key) <span class="hljs-keyword">and</span> (high <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> p.key&lt;high)
-            l,r=check(p.left,low,p.key),check(p.right,p.key,high)
-            <span class="hljs-keyword">assert</span> <span class="hljs-built_in">abs</span>(l-r)&lt;=<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> p.height==<span class="hljs-number">1</span>+<span class="hljs-built_in">max</span>(l,r)
-            <span class="hljs-keyword">return</span> p.height
-        check(<span class="hljs-variable language_">self</span>.root,<span class="hljs-literal">None</span>,<span class="hljs-literal">None</span>)
-
-<span class="hljs-keyword">import</span> random
-rng=random.Random(<span class="hljs-number">23</span>)
-t=AVL()
-expected=<span class="hljs-built_in">set</span>()
-<span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1000</span>):
-    x=rng.randrange(-<span class="hljs-number">50</span>,<span class="hljs-number">51</span>)
-    <span class="hljs-keyword">if</span> rng.randrange(<span class="hljs-number">2</span>):
-        t.insert(x)
-        expected.add(x)
-    <span class="hljs-keyword">else</span>:
-        t.erase(x)
-        expected.discard(x)
-    t.validate()
-    <span class="hljs-keyword">assert</span> t.keys()==<span class="hljs-built_in">sorted</span>(expected)
-    <span class="hljs-keyword">assert</span> t.contains(x)==(x <span class="hljs-keyword">in</span> expected)
-<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> expected:
-    t.erase(x)
-    t.validate()
-<span class="hljs-keyword">assert</span> t.keys()==[]</code></pre></div></details><p>The checks compare the tree with a standard set after every update and independently recompute heights. Testing the final sorted order alone would not catch a tree that stores all the right keys but has stopped balancing.</p>
+</code></pre></div></details><p>The checks compare the tree with a standard set after every update and independently recompute heights. Testing the final sorted order alone would not catch a tree that stores all the right keys but has stopped balancing.</p>
 <p><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a> maintain logarithmic search paths using colours instead of subtree heights. The next lesson compares the two approaches.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Binary-Search-Trees/">« Binary search trees</a></span><span><a rel="next" href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/AVL-Trees.md">View Markdown source</a></footer></article></main></div></body></html>

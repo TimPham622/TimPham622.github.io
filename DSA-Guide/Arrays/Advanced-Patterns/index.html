@@ -315,16 +315,7 @@ FUNCTION rectangle(r1,c1,r2,c2)
 93
 94
 95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+96</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
@@ -419,15 +410,6 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 <span class="hljs-comment">// Subtract overlapping prefix regions to isolate the rectangle.</span>
 <span class="hljs-function">ll <span class="hljs-title">rectangle</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;ll&gt;&gt;&amp; p,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> c,<span class="hljs-type">int</span> R,<span class="hljs-type">int</span> C)</span></span>{
     <span class="hljs-keyword">return</span> p[R][C]-p[r][C]-p[R][c]+p[r][c];
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    vector&lt;<span class="hljs-type">int</span>&gt;a{<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>};<span class="hljs-type">int</span> n=<span class="hljs-built_in">unique_prefix</span>(a);<span class="hljs-built_in">assert</span>(n==<span class="hljs-number">3</span> &amp;&amp; a[<span class="hljs-number">2</span>]==<span class="hljs-number">4</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">longest_unique</span>(<span class="hljs-string">&quot;abca&quot;</span>)==<span class="hljs-number">3</span> &amp;&amp; <span class="hljs-built_in">longest_unique</span>(<span class="hljs-string">&quot;&quot;</span>)==<span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">min_window</span>({<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">3</span>},<span class="hljs-number">7</span>)==<span class="hljs-number">2</span> &amp;&amp; <span class="hljs-built_in">min_window</span>({<span class="hljs-number">1</span>},<span class="hljs-number">2</span>)==<span class="hljs-number">0</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">count_sum</span>({<span class="hljs-number">1</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">1</span>},<span class="hljs-number">1</span>)==<span class="hljs-number">3</span> &amp;&amp; <span class="hljs-built_in">count_sum</span>({<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},<span class="hljs-number">0</span>)==<span class="hljs-number">3</span>);
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">updates</span>({<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{{<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">3</span>}})==vector&lt;ll&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>}));
-    vector&lt;vector&lt;ll&gt;&gt; p = <span class="hljs-built_in">prefix2</span>({{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>},{<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>}});
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">rectangle</span>(p,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>)==<span class="hljs-number">16</span> &amp;&amp; <span class="hljs-built_in">rectangle</span>(p,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">3</span>)==<span class="hljs-number">0</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -508,16 +490,7 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 78
 79
 80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
+81</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">unique_prefix</span>(<span class="hljs-params">a</span>):
     w=<span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
@@ -597,13 +570,4 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 
 <span class="hljs-comment"># Subtract overlapping prefix regions to isolate the rectangle.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">rectangle</span>(<span class="hljs-params">p,r,c,R,C</span>):
-    <span class="hljs-keyword">return</span> p[R][C]-p[r][C]-p[R][c]+p[r][c]
-
-a=[<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>]
-<span class="hljs-keyword">assert</span> unique_prefix(a)==<span class="hljs-number">3</span> <span class="hljs-keyword">and</span> a[:<span class="hljs-number">3</span>]==[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>]
-<span class="hljs-keyword">assert</span> longest_unique(<span class="hljs-string">&quot;abca&quot;</span>)==<span class="hljs-number">3</span> <span class="hljs-keyword">and</span> longest_unique(<span class="hljs-string">&quot;&quot;</span>)==<span class="hljs-number">0</span>
-<span class="hljs-keyword">assert</span> min_window([<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">3</span>],<span class="hljs-number">7</span>)==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> min_window([<span class="hljs-number">1</span>],<span class="hljs-number">2</span>)==<span class="hljs-number">0</span>
-<span class="hljs-keyword">assert</span> count_sum([<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>,<span class="hljs-number">1</span>],<span class="hljs-number">1</span>)==<span class="hljs-number">3</span> <span class="hljs-keyword">and</span> count_sum([<span class="hljs-number">0</span>,<span class="hljs-number">0</span>],<span class="hljs-number">0</span>)==<span class="hljs-number">3</span>
-<span class="hljs-keyword">assert</span> updates([<span class="hljs-number">0</span>]*<span class="hljs-number">5</span>,[(<span class="hljs-number">1</span>,<span class="hljs-number">4</span>,<span class="hljs-number">3</span>)])==[<span class="hljs-number">0</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>]
-p=prefix2([[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>]])
-<span class="hljs-keyword">assert</span> rectangle(p,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>)==<span class="hljs-number">16</span> <span class="hljs-keyword">and</span> rectangle(p,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">3</span>)==<span class="hljs-number">0</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Two-Dimensional/">« Two-dimensional arrays</a></span><span><a rel="next" href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Advanced-Patterns.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> p[R][C]-p[r][C]-p[R][c]+p[r][c]</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Two-Dimensional/">« Two-dimensional arrays</a></span><span><a rel="next" href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Advanced-Patterns.md">View Markdown source</a></footer></article></main></div></body></html>

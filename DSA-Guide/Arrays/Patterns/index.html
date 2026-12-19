@@ -246,18 +246,7 @@ FUNCTION range_sum(P, l, r)
 44
 45
 46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+47</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Move the pointer that can bring the sum closer.</span>
@@ -303,18 +292,7 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">range_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; p, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span> </span>{
     <span class="hljs-keyword">return</span> p[r]-p[l];
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    <span class="hljs-keyword">auto</span> result = <span class="hljs-built_in">pair_sum</span>({<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">9</span>},<span class="hljs-number">11</span>);
-    <span class="hljs-built_in">assert</span>(result &amp;&amp; result-&gt;first==<span class="hljs-number">2</span> &amp;&amp; result-&gt;second==<span class="hljs-number">3</span>);
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">pair_sum</span>({},<span class="hljs-number">11</span>));
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">max_window_sum</span>({<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>},<span class="hljs-number">3</span>)==<span class="hljs-number">12</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">max_window_sum</span>({<span class="hljs-number">-5</span>,<span class="hljs-number">-2</span>,<span class="hljs-number">-7</span>},<span class="hljs-number">2</span>)==<span class="hljs-number">-7</span>);
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">max_window_sum</span>({<span class="hljs-number">1</span>},<span class="hljs-number">2</span>));
-    <span class="hljs-keyword">auto</span> p = <span class="hljs-built_in">build_prefix</span>({<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>});
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">range_sum</span>(p,<span class="hljs-number">1</span>,<span class="hljs-number">4</span>)==<span class="hljs-number">9</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">range_sum</span>(p,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>)==<span class="hljs-number">0</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -349,16 +327,7 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
 33
 34
 35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45</pre><pre><code><span class="hljs-comment"># Move the pointer that can bring the sum closer.</span>
+36</pre><pre><code><span class="hljs-comment"># Move the pointer that can bring the sum closer.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">pair_sum</span>(<span class="hljs-params">a, target</span>):
     left, right = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>
     <span class="hljs-keyword">while</span> left &lt; right:
@@ -393,16 +362,7 @@ optional&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">i
 
 <span class="hljs-comment"># Subtract the earlier prefix to isolate the range.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">range_sum</span>(<span class="hljs-params">p,l,r</span>):
-    <span class="hljs-keyword">return</span> p[r]-p[l]
-
-<span class="hljs-keyword">assert</span> pair_sum([<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>,<span class="hljs-number">9</span>],<span class="hljs-number">11</span>)==(<span class="hljs-number">2</span>,<span class="hljs-number">3</span>)
-<span class="hljs-keyword">assert</span> pair_sum([],<span class="hljs-number">11</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> max_window_sum([<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>],<span class="hljs-number">3</span>)==<span class="hljs-number">12</span>
-<span class="hljs-keyword">assert</span> max_window_sum([-<span class="hljs-number">5</span>,-<span class="hljs-number">2</span>,-<span class="hljs-number">7</span>],<span class="hljs-number">2</span>)==-<span class="hljs-number">7</span>
-<span class="hljs-keyword">assert</span> max_window_sum([<span class="hljs-number">1</span>],<span class="hljs-number">2</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-p = build_prefix([<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>])
-<span class="hljs-keyword">assert</span> range_sum(p,<span class="hljs-number">1</span>,<span class="hljs-number">4</span>)==<span class="hljs-number">9</span>
-<span class="hljs-keyword">assert</span> range_sum(p,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>)==<span class="hljs-number">0</span></code></pre></div></details><p>The <a href="/DSA-Guide/Arrays/Two-Dimensional/">next lesson</a> extends indexed access to rows and columns.</p>
+    <span class="hljs-keyword">return</span> p[r]-p[l]</code></pre></div></details><p>The <a href="/DSA-Guide/Arrays/Two-Dimensional/">next lesson</a> extends indexed access to rows and columns.</p>
 <p>The <a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a> lesson develops ordering and search boundaries. Sorting first can make two-pointer algorithms easier to apply; include the sorting work in the total complexity.</p>
 <p>Continue to <a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a> after the two-dimensional arrays lesson for variable windows, read/write pointers, counting subarray sums and difference arrays.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Operations/">« Array operations</a></span><span><a rel="next" href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Patterns.md">View Markdown source</a></footer></article></main></div></body></html>

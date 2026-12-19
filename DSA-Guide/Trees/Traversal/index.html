@@ -217,18 +217,7 @@
 57
 58
 59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+60</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Choose the visit order to suit the traversal.</span>
@@ -287,18 +276,7 @@
     }
     <span class="hljs-keyword">return</span> out;
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    Node a{<span class="hljs-number">2</span>}, b{<span class="hljs-number">6</span>}, c{<span class="hljs-number">14</span>}, d{<span class="hljs-number">4</span>,&amp;a,&amp;b}, e{<span class="hljs-number">12</span>,<span class="hljs-literal">nullptr</span>,&amp;c}, root{<span class="hljs-number">8</span>,&amp;d,&amp;e};
-    std::vector&lt;<span class="hljs-type">int</span>&gt; expected[]={{<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">6</span>,<span class="hljs-number">8</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>},{<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">4</span>,<span class="hljs-number">14</span>,<span class="hljs-number">12</span>,<span class="hljs-number">8</span>}};
-    <span class="hljs-keyword">for</span> (Order order : {PRE,IN,POST}) {
-        std::vector&lt;<span class="hljs-type">int</span>&gt; out;
-        <span class="hljs-built_in">dfs</span>(&amp;root,order,out);
-        <span class="hljs-built_in">assert</span>(out==expected[order] &amp;&amp; <span class="hljs-built_in">iterative</span>(&amp;root,order)==out);
-    }
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">bfs</span>(&amp;root)==std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">12</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">14</span>}));
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">bfs</span>(<span class="hljs-literal">nullptr</span>).<span class="hljs-built_in">empty</span>() &amp;&amp; <span class="hljs-built_in">iterative</span>(<span class="hljs-literal">nullptr</span>,IN).<span class="hljs-built_in">empty</span>());
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -350,16 +328,7 @@
 50
 51
 52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+53</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
 <span class="hljs-comment"># Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, left=<span class="hljs-literal">None</span>, right=<span class="hljs-literal">None</span></span>):
@@ -411,16 +380,7 @@
             q.append(p.left)
         <span class="hljs-keyword">if</span> p.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
             q.append(p.right)
-    <span class="hljs-keyword">return</span> out
-
-root = Node(<span class="hljs-number">8</span>,Node(<span class="hljs-number">4</span>,Node(<span class="hljs-number">2</span>),Node(<span class="hljs-number">6</span>)),Node(<span class="hljs-number">12</span>,<span class="hljs-literal">None</span>,Node(<span class="hljs-number">14</span>)))
-<span class="hljs-keyword">for</span> order, expected <span class="hljs-keyword">in</span> [
-    (<span class="hljs-string">&quot;pre&quot;</span>,[<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>]), (<span class="hljs-string">&quot;in&quot;</span>,[<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">6</span>,<span class="hljs-number">8</span>,<span class="hljs-number">12</span>,<span class="hljs-number">14</span>]),
-    (<span class="hljs-string">&quot;post&quot;</span>,[<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">4</span>,<span class="hljs-number">14</span>,<span class="hljs-number">12</span>,<span class="hljs-number">8</span>])
-]:
-    <span class="hljs-keyword">assert</span> dfs(root,order) == iterative(root,order) == expected
-<span class="hljs-keyword">assert</span> bfs(root) == [<span class="hljs-number">8</span>,<span class="hljs-number">4</span>,<span class="hljs-number">12</span>,<span class="hljs-number">2</span>,<span class="hljs-number">6</span>,<span class="hljs-number">14</span>]
-<span class="hljs-keyword">assert</span> bfs(<span class="hljs-literal">None</span>) == iterative(<span class="hljs-literal">None</span>,<span class="hljs-string">&quot;in&quot;</span>) == []</code></pre></div></details><p>Very deep trees can exceed the language&#39;s recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.</p>
+    <span class="hljs-keyword">return</span> out</code></pre></div></details><p>Very deep trees can exceed the language&#39;s recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.</p>
 <p>Try the inorder operation in <a href="https://visualgo.net/en/bst">VisuAlgo</a> to see the visits on a different tree.</p>
 <p><a href="/DSA-Guide/Graphs/">Graphs</a> revisits both DFS and BFS for networks with cycles and multiple routes. The extra visited state prevents returning to an already discovered node.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Structure/">« Tree structure</a></span><span><a rel="next" href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Traversal.md">View Markdown source</a></footer></article></main></div></body></html>

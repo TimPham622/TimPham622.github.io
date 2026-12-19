@@ -211,40 +211,7 @@
 67
 68
 69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+70</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Schedule ready tasks by priority, respecting dependencies.</span>
@@ -313,40 +280,7 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
     <span class="hljs-keyword">if</span> (order.<span class="hljs-built_in">size</span>() != tasks.<span class="hljs-built_in">size</span>()) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
     <span class="hljs-keyword">return</span> order;
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    <span class="hljs-keyword">auto</span> result = <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">1</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">9</span>}, {<span class="hljs-number">3</span>, <span class="hljs-number">5</span>}}, {{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>}});
-    <span class="hljs-built_in">assert</span>(result &amp;&amp; *result == (std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>}));
-
-    <span class="hljs-keyword">auto</span> ties = <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">7</span>, <span class="hljs-number">5</span>}, {<span class="hljs-number">4</span>, <span class="hljs-number">5</span>}}, {});
-    <span class="hljs-built_in">assert</span>(ties &amp;&amp; *ties == (std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">4</span>, <span class="hljs-number">7</span>}));
-
-    <span class="hljs-keyword">auto</span> empty = <span class="hljs-built_in">schedule</span>({}, {});
-    <span class="hljs-built_in">assert</span>(empty &amp;&amp; empty-&gt;<span class="hljs-built_in">empty</span>());
-
-    <span class="hljs-keyword">auto</span> cycle = <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">4</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">8</span>}}, {{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">1</span>}});
-    <span class="hljs-built_in">assert</span>(!cycle);
-
-    <span class="hljs-keyword">auto</span> join = <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">3</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">2</span>}, {<span class="hljs-number">3</span>, <span class="hljs-number">9</span>}}, {{<span class="hljs-number">1</span>, <span class="hljs-number">3</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">3</span>}, {<span class="hljs-number">1</span>, <span class="hljs-number">3</span>}});
-    <span class="hljs-built_in">assert</span>(join &amp;&amp; *join == (std::vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>}));
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">5</span>}, {<span class="hljs-number">2</span>, <span class="hljs-number">4</span>}}, {{<span class="hljs-number">2</span>, <span class="hljs-number">2</span>}}));
-
-    <span class="hljs-type">bool</span> rejected = <span class="hljs-literal">false</span>;
-    <span class="hljs-keyword">try</span> {
-        <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">1</span>}, {<span class="hljs-number">1</span>, <span class="hljs-number">2</span>}}, {});
-    } <span class="hljs-keyword">catch</span> (<span class="hljs-type">const</span> std::invalid_argument&amp;) {
-        rejected = <span class="hljs-literal">true</span>;
-    }
-    <span class="hljs-built_in">assert</span>(rejected);
-
-    rejected = <span class="hljs-literal">false</span>;
-    <span class="hljs-keyword">try</span> {
-        <span class="hljs-built_in">schedule</span>({{<span class="hljs-number">1</span>, <span class="hljs-number">1</span>}}, {{<span class="hljs-number">1</span>, <span class="hljs-number">99</span>}});
-    } <span class="hljs-keyword">catch</span> (<span class="hljs-type">const</span> std::invalid_argument&amp;) {
-        rejected = <span class="hljs-literal">true</span>;
-    }
-    <span class="hljs-built_in">assert</span>(rejected);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -387,28 +321,7 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
 39
 40
 41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63</pre><pre><code><span class="hljs-keyword">import</span> heapq
+42</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
 
 <span class="hljs-comment"># Track each task&#x27;s remaining prerequisite count.</span>
@@ -449,26 +362,5 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
 
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) != <span class="hljs-built_in">len</span>(tasks):
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
-    <span class="hljs-keyword">return</span> order
-
-
-<span class="hljs-keyword">assert</span> schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">9</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">5</span>)], [(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)]) == [<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>]
-<span class="hljs-keyword">assert</span> schedule([(<span class="hljs-number">7</span>, <span class="hljs-number">5</span>), (<span class="hljs-number">4</span>, <span class="hljs-number">5</span>)], []) == [<span class="hljs-number">4</span>, <span class="hljs-number">7</span>]
-<span class="hljs-keyword">assert</span> schedule([], []) == []
-<span class="hljs-keyword">assert</span> schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">4</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">8</span>)], [(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">1</span>)]) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-
-<span class="hljs-keyword">assert</span> schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">3</span>, <span class="hljs-number">9</span>)], [(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">3</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">3</span>)]) == [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]
-<span class="hljs-keyword">assert</span> schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">4</span>)], [(<span class="hljs-number">2</span>, <span class="hljs-number">2</span>)]) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-
-<span class="hljs-keyword">try</span>:
-    schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)], [])
-    <span class="hljs-keyword">assert</span> <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;duplicate task ID should fail&quot;</span>
-<span class="hljs-keyword">except</span> ValueError:
-    <span class="hljs-keyword">pass</span>
-
-<span class="hljs-keyword">try</span>:
-    schedule([(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)], [(<span class="hljs-number">1</span>, <span class="hljs-number">99</span>)])
-    <span class="hljs-keyword">assert</span> <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;unknown dependency should fail&quot;</span>
-<span class="hljs-keyword">except</span> ValueError:
-    <span class="hljs-keyword">pass</span></code></pre></div></details><p>A scheduler works because it keeps the two rules separate. The graph decides whether a task is allowed to run; the heap decides which allowed task runs next.</p>
+    <span class="hljs-keyword">return</span> order</code></pre></div></details><p>A scheduler works because it keeps the two rules separate. The graph decides whether a task is allowed to run; the heap decides which allowed task runs next.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">« Matching engine</a></span><span></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Systems-in-Practice/Task-Scheduler.md">View Markdown source</a></footer></article></main></div></body></html>

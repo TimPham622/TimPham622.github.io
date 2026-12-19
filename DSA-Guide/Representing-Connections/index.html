@@ -177,24 +177,7 @@ FOR EACH (u, v) IN edges
 45
 46
 47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+48</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">using</span> Edge = tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;;
@@ -241,24 +224,7 @@ FOR EACH (u, v) IN edges
                 edges.<span class="hljs-built_in">emplace_back</span>(u,v,w);
     <span class="hljs-keyword">return</span> edges;
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    vector&lt;Edge&gt; edges{{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">-2</span>}};
-    Matrix m = <span class="hljs-built_in">to_matrix</span>(<span class="hljs-number">5</span>, edges, <span class="hljs-literal">false</span>);
-    Adj adj = <span class="hljs-built_in">to_adj</span>(<span class="hljs-number">5</span>, edges, <span class="hljs-literal">false</span>);
-    <span class="hljs-built_in">assert</span>(m[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>]==<span class="hljs-number">0</span> &amp;&amp; m[<span class="hljs-number">2</span>][<span class="hljs-number">1</span>]==<span class="hljs-number">0</span> &amp;&amp; !m[<span class="hljs-number">0</span>][<span class="hljs-number">4</span>]);
-    <span class="hljs-built_in">assert</span>(adj[<span class="hljs-number">4</span>].<span class="hljs-built_in">empty</span>() &amp;&amp; adj[<span class="hljs-number">1</span>].<span class="hljs-built_in">size</span>()==<span class="hljs-number">3</span>);
-    vector&lt;Edge&gt; a = <span class="hljs-built_in">from_matrix</span>(m, <span class="hljs-literal">false</span>);
-    vector&lt;Edge&gt; b = <span class="hljs-built_in">from_adj</span>(adj, <span class="hljs-literal">false</span>);
-    <span class="hljs-built_in">sort</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>()); <span class="hljs-built_in">sort</span>(b.<span class="hljs-built_in">begin</span>(),b.<span class="hljs-built_in">end</span>());
-    <span class="hljs-built_in">assert</span>(a==edges &amp;&amp; b==edges);
-    Matrix dm = <span class="hljs-built_in">to_matrix</span>(<span class="hljs-number">5</span>, edges, <span class="hljs-literal">true</span>);
-    <span class="hljs-built_in">assert</span>(!dm[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] &amp;&amp; dm[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]==<span class="hljs-number">5</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">from_matrix</span>(dm,<span class="hljs-literal">true</span>)==edges);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">from_adj</span>(<span class="hljs-built_in">to_adj</span>(<span class="hljs-number">5</span>,edges,<span class="hljs-literal">true</span>),<span class="hljs-literal">true</span>)==edges);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">to_adj</span>(<span class="hljs-number">3</span>,{},<span class="hljs-literal">false</span>).<span class="hljs-built_in">size</span>()==<span class="hljs-number">3</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">to_matrix</span>(<span class="hljs-number">0</span>,{},<span class="hljs-literal">true</span>).<span class="hljs-built_in">empty</span>());
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -297,21 +263,7 @@ FOR EACH (u, v) IN edges
 37
 38
 39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54</pre><pre><code><span class="hljs-comment"># Mark each edge at its endpoint indices.</span>
+40</pre><pre><code><span class="hljs-comment"># Mark each edge at its endpoint indices.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_matrix</span>(<span class="hljs-params">n, edges, directed=<span class="hljs-literal">False</span></span>):
     m = []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
@@ -350,19 +302,5 @@ FOR EACH (u, v) IN edges
         <span class="hljs-keyword">for</span> v, weight <span class="hljs-keyword">in</span> adj[u]:
             <span class="hljs-keyword">if</span> directed <span class="hljs-keyword">or</span> u &lt; v:
                 edges.append((u, v, weight))
-    <span class="hljs-keyword">return</span> edges
-
-edges = [(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">5</span>), (<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>), (<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">0</span>), (<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,-<span class="hljs-number">2</span>)]
-m = to_matrix(<span class="hljs-number">5</span>, edges)
-adj = to_adj(<span class="hljs-number">5</span>, edges)
-<span class="hljs-keyword">assert</span> m[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>] == m[<span class="hljs-number">2</span>][<span class="hljs-number">1</span>] == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> m[<span class="hljs-number">0</span>][<span class="hljs-number">4</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> adj[<span class="hljs-number">4</span>] == [] <span class="hljs-keyword">and</span> <span class="hljs-built_in">len</span>(adj[<span class="hljs-number">1</span>]) == <span class="hljs-number">3</span>
-<span class="hljs-keyword">assert</span> <span class="hljs-built_in">sorted</span>(from_matrix(m)) == <span class="hljs-built_in">sorted</span>(from_adj(adj)) == edges
-
-dm = to_matrix(<span class="hljs-number">5</span>, edges, <span class="hljs-literal">True</span>)
-<span class="hljs-keyword">assert</span> dm[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> dm[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] == <span class="hljs-number">5</span>
-<span class="hljs-keyword">assert</span> from_matrix(dm, <span class="hljs-literal">True</span>) == edges
-<span class="hljs-keyword">assert</span> from_adj(to_adj(<span class="hljs-number">5</span>, edges, <span class="hljs-literal">True</span>), <span class="hljs-literal">True</span>) == edges
-<span class="hljs-keyword">assert</span> to_adj(<span class="hljs-number">3</span>, []) == [[], [], []]
-<span class="hljs-keyword">assert</span> to_matrix(<span class="hljs-number">0</span>, []) == []</code></pre></div></details><p>The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. Continue to <a href="/DSA-Guide/Graphs/">Graphs</a>, where we develop those algorithms.</p>
+    <span class="hljs-keyword">return</span> edges</code></pre></div></details><p>The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. Continue to <a href="/DSA-Guide/Graphs/">Graphs</a>, where we develop those algorithms.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Non-Comparison-Sorting/Applications/">« Sorting worked problems</a></span><span><a rel="next" href="/DSA-Guide/Graphs/">Graphs and graph searching »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Representing-Connections/index.md">View Markdown source</a></footer></article></main></div></body></html>

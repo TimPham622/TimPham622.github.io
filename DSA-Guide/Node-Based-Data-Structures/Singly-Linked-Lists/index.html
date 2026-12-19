@@ -226,20 +226,7 @@ FUNCTION find(value)
 74
 75
 76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+77</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Maintain a chain of next references and its endpoints.</span>
@@ -315,20 +302,7 @@ FUNCTION find(value)
         }
         head=prev;
     }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    List a;
-    <span class="hljs-built_in">assert</span>(!a.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>) &amp;&amp; !a.<span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>));
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">insert</span>(<span class="hljs-number">0</span>,<span class="hljs-number">4</span>) &amp;&amp; a.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">7</span>));
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">insert</span>(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) &amp;&amp; a.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>);
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">find</span>(<span class="hljs-number">7</span>)==<span class="hljs-number">2</span> &amp;&amp; a.<span class="hljs-built_in">find</span>(<span class="hljs-number">8</span>)==<span class="hljs-number">-1</span>);
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>);
-    a.<span class="hljs-built_in">reverse</span>();
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>)==<span class="hljs-number">7</span> &amp;&amp; a.<span class="hljs-built_in">get</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">4</span>);
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">erase</span>(<span class="hljs-number">1</span>)==<span class="hljs-number">4</span> &amp;&amp; a.<span class="hljs-built_in">erase</span>(<span class="hljs-number">0</span>)==<span class="hljs-number">7</span>);
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">size</span>()==<span class="hljs-number">0</span> &amp;&amp; a.<span class="hljs-built_in">insert</span>(<span class="hljs-number">0</span>,<span class="hljs-number">2</span>));
-    <span class="hljs-built_in">assert</span>(a.<span class="hljs-built_in">get</span>(<span class="hljs-number">0</span>)==<span class="hljs-number">2</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -411,19 +385,7 @@ FUNCTION find(value)
 81
 82
 83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96</pre><pre><code><span class="hljs-comment"># Maintain a chain of next references and its endpoints.</span>
+84</pre><pre><code><span class="hljs-comment"># Maintain a chain of next references and its endpoints.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value</span>):
         <span class="hljs-variable language_">self</span>.value = value
@@ -506,18 +468,6 @@ FUNCTION find(value)
             p.<span class="hljs-built_in">next</span> = prev
             prev = p
             p = following
-        <span class="hljs-variable language_">self</span>.head = prev
-
-a = LinkedList()
-<span class="hljs-keyword">assert</span> a.get(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> a.erase(<span class="hljs-number">0</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> a.insert(<span class="hljs-number">0</span>,<span class="hljs-number">4</span>) <span class="hljs-keyword">and</span> a.insert(<span class="hljs-number">1</span>,<span class="hljs-number">7</span>)
-<span class="hljs-keyword">assert</span> a.insert(<span class="hljs-number">1</span>,<span class="hljs-number">9</span>) <span class="hljs-keyword">and</span> a.get(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>
-<span class="hljs-keyword">assert</span> a.find(<span class="hljs-number">7</span>)==<span class="hljs-number">2</span> <span class="hljs-keyword">and</span> a.find(<span class="hljs-number">8</span>)==-<span class="hljs-number">1</span>
-<span class="hljs-keyword">assert</span> a.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">9</span>
-a.reverse()
-<span class="hljs-keyword">assert</span> a.get(<span class="hljs-number">0</span>)==<span class="hljs-number">7</span> <span class="hljs-keyword">and</span> a.get(<span class="hljs-number">1</span>)==<span class="hljs-number">4</span>
-<span class="hljs-keyword">assert</span> a.erase(<span class="hljs-number">1</span>)==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> a.erase(<span class="hljs-number">0</span>)==<span class="hljs-number">7</span>
-<span class="hljs-keyword">assert</span> a.n==<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> a.insert(<span class="hljs-number">0</span>,<span class="hljs-number">2</span>)
-<span class="hljs-keyword">assert</span> a.get(<span class="hljs-number">0</span>)==<span class="hljs-number">2</span></code></pre></div></details><p>In the <a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">next lesson</a>, we add a previous connection to each node and use linked storage to implement stacks and queues.</p>
+        <span class="hljs-variable language_">self</span>.head = prev</code></pre></div></details><p>In the <a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">next lesson</a>, we add a previous connection to each node and use linked storage to implement stacks and queues.</p>
 <p>The <a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers lesson</a> examines the middle of a list and what happens when a next connection leads back to an earlier node.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/">« Node-based data structures</a></span><span><a rel="next" href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/Singly-Linked-Lists.md">View Markdown source</a></footer></article></main></div></body></html>

@@ -141,15 +141,7 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
 37
 38
 39
-40
-41
-42
-43
-44
-45
-46
-47
-48</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Use cumulative counts to place equal keys stably.</span>
@@ -188,14 +180,6 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
         out.<span class="hljs-built_in">insert</span>(out.<span class="hljs-built_in">end</span>(),row.<span class="hljs-built_in">begin</span>(),row.<span class="hljs-built_in">end</span>());
     }
     <span class="hljs-keyword">return</span> out;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">counting</span>({<span class="hljs-number">3</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>},<span class="hljs-number">4</span>)==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}));
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">counting</span>({},<span class="hljs-number">0</span>).<span class="hljs-built_in">empty</span>());
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">radix</span>({<span class="hljs-number">170</span>,<span class="hljs-number">45</span>,<span class="hljs-number">75</span>,<span class="hljs-number">90</span>,<span class="hljs-number">2</span>,<span class="hljs-number">802</span>})==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">2</span>,<span class="hljs-number">45</span>,<span class="hljs-number">75</span>,<span class="hljs-number">90</span>,<span class="hljs-number">170</span>,<span class="hljs-number">802</span>}));
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">radix</span>({<span class="hljs-number">0</span>,<span class="hljs-number">2147483647</span>,<span class="hljs-number">0</span>})==vector&lt;<span class="hljs-type">int</span>&gt;{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2147483647</span>}));
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">bucket</span>({}).<span class="hljs-built_in">empty</span>());
-    <span class="hljs-built_in">assert</span>((<span class="hljs-built_in">bucket</span>({<span class="hljs-number">.7</span>,<span class="hljs-number">.1</span>,<span class="hljs-number">.3</span>,<span class="hljs-number">.1</span>})==vector&lt;<span class="hljs-type">double</span>&gt;{<span class="hljs-number">.1</span>,<span class="hljs-number">.1</span>,<span class="hljs-number">.3</span>,<span class="hljs-number">.7</span>}));
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -246,14 +230,7 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
 48
 49
 50
-51
-52
-53
-54
-55
-56
-57
-58</pre><pre><code><span class="hljs-comment"># Use cumulative counts to place equal keys stably.</span>
+51</pre><pre><code><span class="hljs-comment"># Use cumulative counts to place equal keys stably.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">counting</span>(<span class="hljs-params">a,k</span>):
     c=[<span class="hljs-number">0</span>]*k
     out=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(a)
@@ -303,11 +280,4 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
                 j-=<span class="hljs-number">1</span>
             row[j]=x
         out.extend(row)
-    <span class="hljs-keyword">return</span> out
-
-<span class="hljs-keyword">assert</span> counting([<span class="hljs-number">3</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>],<span class="hljs-number">4</span>)==[<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]
-<span class="hljs-keyword">assert</span> counting([],<span class="hljs-number">0</span>)==[]
-<span class="hljs-keyword">assert</span> radix([<span class="hljs-number">170</span>,<span class="hljs-number">45</span>,<span class="hljs-number">75</span>,<span class="hljs-number">90</span>,<span class="hljs-number">2</span>,<span class="hljs-number">802</span>])==[<span class="hljs-number">2</span>,<span class="hljs-number">45</span>,<span class="hljs-number">75</span>,<span class="hljs-number">90</span>,<span class="hljs-number">170</span>,<span class="hljs-number">802</span>]
-<span class="hljs-keyword">assert</span> radix([<span class="hljs-number">0</span>,<span class="hljs-number">2147483647</span>,<span class="hljs-number">0</span>])==[<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">2147483647</span>]
-<span class="hljs-keyword">assert</span> bucket([])==[]
-<span class="hljs-keyword">assert</span> bucket([<span class="hljs-number">.7</span>,<span class="hljs-number">.1</span>,<span class="hljs-number">.3</span>,<span class="hljs-number">.1</span>])==[<span class="hljs-number">.1</span>,<span class="hljs-number">.1</span>,<span class="hljs-number">.3</span>,<span class="hljs-number">.7</span>]</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Efficient-Sorting/">« Efficient sorting and selection</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Non-Comparison-Sorting/index.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> out</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Efficient-Sorting/">« Efficient sorting and selection</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Non-Comparison-Sorting/index.md">View Markdown source</a></footer></article></main></div></body></html>

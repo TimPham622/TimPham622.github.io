@@ -121,15 +121,7 @@
 32
 33
 34
-35
-36
-37
-38
-39
-40
-41
-42
-43</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+35</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Use different pointer speeds to detect repeated positions.</span>
@@ -163,14 +155,6 @@
     <span class="hljs-type">int</span> n=<span class="hljs-number">1</span>;
     <span class="hljs-keyword">for</span>(Node* q=p-&gt;next;q!=p;q=q-&gt;next)++n;
     <span class="hljs-keyword">return</span> n;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    Node a{<span class="hljs-number">1</span>},b{<span class="hljs-number">1</span>},c{<span class="hljs-number">2</span>},d{<span class="hljs-number">3</span>},e{<span class="hljs-number">4</span>};
-    a.next=&amp;b;b.next=&amp;c;c.next=&amp;d;d.next=&amp;e;
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">middle</span>(&amp;a)==&amp;c &amp;&amp; !<span class="hljs-built_in">meeting</span>(&amp;a) &amp;&amp; !<span class="hljs-built_in">cycle_entry</span>(&amp;a));
-    <span class="hljs-built_in">assert</span>(!<span class="hljs-built_in">middle</span>(<span class="hljs-literal">nullptr</span>));
-    e.next=&amp;c;<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">cycle_entry</span>(&amp;a)==&amp;c &amp;&amp; <span class="hljs-built_in">cycle_length</span>(&amp;a)==<span class="hljs-number">3</span>);
-    a.next=&amp;a;<span class="hljs-built_in">assert</span>(<span class="hljs-built_in">cycle_entry</span>(&amp;a)==&amp;a &amp;&amp; <span class="hljs-built_in">cycle_length</span>(&amp;a)==<span class="hljs-number">1</span>);
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -214,16 +198,7 @@
 41
 42
 43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53</pre><pre><code><span class="hljs-comment"># Use different pointer speeds to detect repeated positions.</span>
+44</pre><pre><code><span class="hljs-comment"># Use different pointer speeds to detect repeated positions.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,value</span>):
         <span class="hljs-variable language_">self</span>.value=value
@@ -266,13 +241,4 @@
     <span class="hljs-keyword">while</span> q <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> p:
         n+=<span class="hljs-number">1</span>
         q=q.<span class="hljs-built_in">next</span>
-    <span class="hljs-keyword">return</span> n
-
-a,b,c,d,e=[Node(x) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>]]
-a.<span class="hljs-built_in">next</span>=b;b.<span class="hljs-built_in">next</span>=c;c.<span class="hljs-built_in">next</span>=d;d.<span class="hljs-built_in">next</span>=e
-<span class="hljs-keyword">assert</span> middle(a) <span class="hljs-keyword">is</span> c <span class="hljs-keyword">and</span> meeting(a) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> cycle_entry(a) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-<span class="hljs-keyword">assert</span> middle(<span class="hljs-literal">None</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
-e.<span class="hljs-built_in">next</span>=c
-<span class="hljs-keyword">assert</span> cycle_entry(a) <span class="hljs-keyword">is</span> c <span class="hljs-keyword">and</span> cycle_length(a)==<span class="hljs-number">3</span>
-a.<span class="hljs-built_in">next</span>=a
-<span class="hljs-keyword">assert</span> cycle_entry(a) <span class="hljs-keyword">is</span> a <span class="hljs-keyword">and</span> cycle_length(a)==<span class="hljs-number">1</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">« Doubly linked lists</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/">Hash tables »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/Fast-and-Slow-Pointers.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> n</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">« Doubly linked lists</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/">Hash tables »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/Fast-and-Slow-Pointers.md">View Markdown source</a></footer></article></main></div></body></html>

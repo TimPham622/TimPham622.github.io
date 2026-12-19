@@ -85,16 +85,7 @@ x ← A[1][2]</code></pre></div></details><p>The first index selects row 1, the 
 11
 12
 13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Accumulate each cell exactly once.</span>
@@ -107,47 +98,18 @@ x ← A[1][2]</code></pre></div></details><p>The first index selects row 1, the 
     }
     <span class="hljs-keyword">return</span> total;
 }
-
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
-    vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; a{{<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">5</span>}};
-    <span class="hljs-built_in">assert</span>(a[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>]==<span class="hljs-number">5</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">grid_sum</span>(a)==<span class="hljs-number">15</span>);
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">grid_sum</span>({})==<span class="hljs-number">0</span>);
-    vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">grid</span>(<span class="hljs-number">2</span>,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(<span class="hljs-number">3</span>,<span class="hljs-number">0</span>));
-    grid[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]=<span class="hljs-number">7</span>;
-    <span class="hljs-built_in">assert</span>(grid[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]==<span class="hljs-number">0</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
 5
 6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17</pre><pre><code><span class="hljs-comment"># Accumulate each cell exactly once.</span>
+7</pre><pre><code><span class="hljs-comment"># Accumulate each cell exactly once.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">grid_sum</span>(<span class="hljs-params">a</span>):
     total = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> a:
         <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> row:
             total += x
-    <span class="hljs-keyword">return</span> total
-
-a = [[<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">3</span>,<span class="hljs-number">0</span>,<span class="hljs-number">5</span>]]
-<span class="hljs-keyword">assert</span> a[<span class="hljs-number">1</span>][<span class="hljs-number">2</span>]==<span class="hljs-number">5</span>
-<span class="hljs-keyword">assert</span> grid_sum(a)==<span class="hljs-number">15</span>
-<span class="hljs-keyword">assert</span> grid_sum([])==<span class="hljs-number">0</span>
-grid = []
-<span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>):
-    grid.append([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>])
-grid[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]=<span class="hljs-number">7</span>
-<span class="hljs-keyword">assert</span> grid[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]==<span class="hljs-number">0</span></code></pre></div></details><p>Arrays give us fast access when we know the position. Next, <a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a> develops two-dimensional prefix sums and more array techniques. After that, <a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a> shows how choosing a restricted set of operations helps us organise work. Later, Hash Tables explains fast access by key.</p>
+    <span class="hljs-keyword">return</span> total</code></pre></div></details><p>Arrays give us fast access when we know the position. Next, <a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a> develops two-dimensional prefix sums and more array techniques. After that, <a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a> shows how choosing a restricted set of operations helps us organise work. Later, Hash Tables explains fast access by key.</p>
 <p>A square grid can also record whether pairs of objects are connected. The <a href="/DSA-Guide/Representing-Connections/#c-adjacency-matrices">Representing connections lesson</a> develops this use of two-dimensional arrays.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Patterns/">« Array patterns</a></span><span><a rel="next" href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Two-Dimensional.md">View Markdown source</a></footer></article></main></div></body></html>

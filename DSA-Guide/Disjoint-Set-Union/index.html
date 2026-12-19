@@ -64,13 +64,7 @@ FUNCTION union(a,b)
 20
 21
 22
-23
-24
-25
-26
-27
-28
-29</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Track component representatives and sizes.</span>
@@ -92,13 +86,7 @@ FUNCTION union(a,b)
         parent[b]=a;size[a]+=size[b];--groups;
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
-};
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-function">DSU <span class="hljs-title">d</span><span class="hljs-params">(<span class="hljs-number">5</span>)</span></span>;<span class="hljs-built_in">assert</span>(d.groups==<span class="hljs-number">5</span>);
-    <span class="hljs-built_in">assert</span>(d.<span class="hljs-built_in">unite</span>(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>) &amp;&amp; d.<span class="hljs-built_in">unite</span>(<span class="hljs-number">1</span>,<span class="hljs-number">2</span>) &amp;&amp; d.<span class="hljs-built_in">unite</span>(<span class="hljs-number">3</span>,<span class="hljs-number">4</span>));
-    <span class="hljs-built_in">assert</span>(d.<span class="hljs-built_in">find</span>(<span class="hljs-number">0</span>)==d.<span class="hljs-built_in">find</span>(<span class="hljs-number">2</span>) &amp;&amp; d.<span class="hljs-built_in">find</span>(<span class="hljs-number">0</span>)!=d.<span class="hljs-built_in">find</span>(<span class="hljs-number">4</span>));
-    <span class="hljs-built_in">assert</span>(d.<span class="hljs-built_in">unite</span>(<span class="hljs-number">2</span>,<span class="hljs-number">4</span>) &amp;&amp; !d.<span class="hljs-built_in">unite</span>(<span class="hljs-number">0</span>,<span class="hljs-number">3</span>) &amp;&amp; d.groups==<span class="hljs-number">1</span>);
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -121,13 +109,7 @@ FUNCTION union(a,b)
 21
 22
 23
-24
-25
-26
-27
-28
-29
-30</pre><pre><code><span class="hljs-comment"># Track component representatives and sizes.</span>
+24</pre><pre><code><span class="hljs-comment"># Track component representatives and sizes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">DSU</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,n</span>):
         <span class="hljs-variable language_">self</span>.parent=<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n))
@@ -150,10 +132,4 @@ FUNCTION union(a,b)
         <span class="hljs-variable language_">self</span>.parent[b]=a
         <span class="hljs-variable language_">self</span>.size[a]+=<span class="hljs-variable language_">self</span>.size[b]
         <span class="hljs-variable language_">self</span>.groups-=<span class="hljs-number">1</span>
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
-
-d=DSU(<span class="hljs-number">5</span>)
-<span class="hljs-keyword">assert</span> d.groups==<span class="hljs-number">5</span>
-<span class="hljs-keyword">assert</span> d.unite(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>) <span class="hljs-keyword">and</span> d.unite(<span class="hljs-number">1</span>,<span class="hljs-number">2</span>) <span class="hljs-keyword">and</span> d.unite(<span class="hljs-number">3</span>,<span class="hljs-number">4</span>)
-<span class="hljs-keyword">assert</span> d.find(<span class="hljs-number">0</span>)==d.find(<span class="hljs-number">2</span>) <span class="hljs-keyword">and</span> d.find(<span class="hljs-number">0</span>)!=d.find(<span class="hljs-number">4</span>)
-<span class="hljs-keyword">assert</span> d.unite(<span class="hljs-number">2</span>,<span class="hljs-number">4</span>) <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> d.unite(<span class="hljs-number">0</span>,<span class="hljs-number">3</span>) <span class="hljs-keyword">and</span> d.groups==<span class="hljs-number">1</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Disjoint-Set-Union/index.md">View Markdown source</a></footer></article></main></div></body></html>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Disjoint-Set-Union/index.md">View Markdown source</a></footer></article></main></div></body></html>

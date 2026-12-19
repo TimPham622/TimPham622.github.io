@@ -165,23 +165,7 @@
 33
 34
 35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+36</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Choose the smallest remaining value for the next position.</span>
@@ -216,22 +200,6 @@
     <span class="hljs-type">int</span> lo=<span class="hljs-number">0</span>,hi=a.<span class="hljs-built_in">size</span>();
     <span class="hljs-keyword">while</span>(lo&lt;hi){<span class="hljs-type">int</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;<span class="hljs-keyword">if</span>(a[mid]&lt;x)lo=mid<span class="hljs-number">+1</span>;<span class="hljs-keyword">else</span> hi=mid;}
     <span class="hljs-keyword">return</span> lo;
-}
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
-    <span class="hljs-built_in">assert</span>(<span class="hljs-built_in">lower</span>({<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>},<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> &amp;&amp; <span class="hljs-built_in">lower</span>({<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>},<span class="hljs-number">8</span>)==<span class="hljs-number">4</span> &amp;&amp; <span class="hljs-built_in">lower</span>({},<span class="hljs-number">2</span>)==<span class="hljs-number">0</span>);
-    <span class="hljs-keyword">for</span>(vector&lt;<span class="hljs-type">int</span>&gt; a:vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;{{},{<span class="hljs-number">5</span>},{<span class="hljs-number">5</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">3</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>}}){
-        vector&lt;<span class="hljs-type">int</span>&gt; expected = a;
-        <span class="hljs-built_in">sort</span>(expected.<span class="hljs-built_in">begin</span>(), expected.<span class="hljs-built_in">end</span>());
-        vector&lt;<span class="hljs-type">int</span>&gt; b = a;
-        <span class="hljs-built_in">selection</span>(b);
-        <span class="hljs-built_in">assert</span>(b == expected);
-        b = a;
-        <span class="hljs-built_in">bubble</span>(b);
-        <span class="hljs-built_in">assert</span>(b == expected);
-        b = a;
-        <span class="hljs-built_in">insertion</span>(b);
-        <span class="hljs-built_in">assert</span>(b == expected);
-    }
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -268,14 +236,7 @@
 34
 35
 36
-37
-38
-39
-40
-41
-42
-43
-44</pre><pre><code><span class="hljs-comment"># Choose the smallest remaining value for the next position.</span>
+37</pre><pre><code><span class="hljs-comment"># Choose the smallest remaining value for the next position.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">selection</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)-<span class="hljs-number">1</span>):
         best=i
@@ -311,12 +272,5 @@
         mid=lo+(hi-lo)//<span class="hljs-number">2</span>
         <span class="hljs-keyword">if</span> a[mid]&lt;x:lo=mid+<span class="hljs-number">1</span>
         <span class="hljs-keyword">else</span>:hi=mid
-    <span class="hljs-keyword">return</span> lo
-
-<span class="hljs-keyword">assert</span> lower([<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>],<span class="hljs-number">4</span>)==<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> lower([<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">4</span>,<span class="hljs-number">7</span>],<span class="hljs-number">8</span>)==<span class="hljs-number">4</span> <span class="hljs-keyword">and</span> lower([],<span class="hljs-number">2</span>)==<span class="hljs-number">0</span>
-<span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> [[],[<span class="hljs-number">5</span>],[<span class="hljs-number">5</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>,<span class="hljs-number">1</span>],[<span class="hljs-number">3</span>,-<span class="hljs-number">1</span>,<span class="hljs-number">3</span>,<span class="hljs-number">0</span>],[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>]]:
-    <span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> [selection,bubble,insertion]:
-        b=a.copy()
-        f(b)
-        <span class="hljs-keyword">assert</span> b==<span class="hljs-built_in">sorted</span>(a)</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting</a>.</p>
+    <span class="hljs-keyword">return</span> lo</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting</a>.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Searching/">« Searching algorithms</a></span><span><a rel="next" href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Sorting-Fundamentals/index.md">View Markdown source</a></footer></article></main></div></body></html>
