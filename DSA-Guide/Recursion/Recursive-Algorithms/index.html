@@ -164,35 +164,61 @@ C(n)&amp;=1+2+\cdots+2^h\\
 26
 27
 28
-29</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Discard the half that cannot contain the target.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">search</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
-    <span class="hljs-keyword">if</span>(lo==hi) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
-    <span class="hljs-type">int</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;
-    <span class="hljs-keyword">if</span>(a[mid]==x) <span class="hljs-keyword">return</span> mid;
-    <span class="hljs-keyword">if</span>(x&lt;a[mid]) <span class="hljs-keyword">return</span> <span class="hljs-built_in">search</span>(a,x,lo,mid);
-    <span class="hljs-keyword">return</span> <span class="hljs-built_in">search</span>(a,x,mid<span class="hljs-number">+1</span>,hi);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">search</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> x, <span class="hljs-type">int</span> lower_limit, <span class="hljs-type">int</span> upper_limit)</span> </span>{
+    <span class="hljs-keyword">if</span> (lower_limit == upper_limit) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    }
+    <span class="hljs-type">int</span> mid = lower_limit + (upper_limit - lower_limit) / <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">if</span> (a[mid] == x) {
+        <span class="hljs-keyword">return</span> mid;
+    }
+    <span class="hljs-keyword">if</span> (x &lt; a[mid]) {
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">search</span>(a, x, lower_limit, mid);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">search</span>(a, x, mid + <span class="hljs-number">1</span>, upper_limit);
 }
 
 <span class="hljs-comment">// Split the range and combine the two partial sums.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">split_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> lo,<span class="hljs-type">int</span> hi)</span></span>{
-    <span class="hljs-keyword">if</span>(lo==hi) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-    <span class="hljs-keyword">if</span>(hi-lo==<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> a[lo];
-    <span class="hljs-type">int</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;
-    <span class="hljs-keyword">return</span> <span class="hljs-built_in">split_sum</span>(a,lo,mid)+<span class="hljs-built_in">split_sum</span>(a,mid,hi);
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">split_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> lower_limit, <span class="hljs-type">int</span> upper_limit)</span> </span>{
+    <span class="hljs-keyword">if</span> (lower_limit == upper_limit) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+    <span class="hljs-keyword">if</span> (upper_limit - lower_limit == <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> a[lower_limit];
+    }
+    <span class="hljs-type">int</span> mid = lower_limit + (upper_limit - lower_limit) / <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">split_sum</span>(a, lower_limit, mid) + <span class="hljs-built_in">split_sum</span>(a, mid, upper_limit);
 }
 
 <span class="hljs-comment">// Cache results before returning to earlier calls.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">fib_memo</span><span class="hljs-params">(<span class="hljs-type">int</span> n,std::vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; memo)</span></span>{
-    <span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n;
-    <span class="hljs-keyword">if</span>(memo[n]!=<span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> memo[n];
-    <span class="hljs-type">long</span> <span class="hljs-type">long</span> left=<span class="hljs-built_in">fib_memo</span>(n<span class="hljs-number">-1</span>,memo);
-    <span class="hljs-type">long</span> <span class="hljs-type">long</span> right=<span class="hljs-built_in">fib_memo</span>(n<span class="hljs-number">-2</span>,memo);
-    <span class="hljs-keyword">return</span> memo[n]=left+right;
-}
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">fib_memo</span><span class="hljs-params">(<span class="hljs-type">int</span> n, std::vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; memo)</span> </span>{
+    <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> n;
+    }
+    <span class="hljs-keyword">if</span> (memo[n] != <span class="hljs-number">-1</span>) {
+        <span class="hljs-keyword">return</span> memo[n];
+    }
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> left = <span class="hljs-built_in">fib_memo</span>(n - <span class="hljs-number">1</span>, memo);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> right = <span class="hljs-built_in">fib_memo</span>(n - <span class="hljs-number">2</span>, memo);
+    <span class="hljs-keyword">return</span> memo[n] = left + right;
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -218,32 +244,36 @@ C(n)&amp;=1+2+\cdots+2^h\\
 24
 25
 26
-27</pre><pre><code><span class="hljs-comment"># Discard the half that cannot contain the target.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">a,x,lo,hi</span>):
-    <span class="hljs-keyword">if</span> lo == hi:
+27
+28
+29</pre><pre><code><span class="hljs-comment"># Discard the half that cannot contain the target.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">a, x, lower_limit, upper_limit</span>):
+    <span class="hljs-keyword">if</span> lower_limit == upper_limit:
         <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
-    mid = lo + (hi-lo)//<span class="hljs-number">2</span>
+    mid = lower_limit + (upper_limit - lower_limit) // <span class="hljs-number">2</span>
     <span class="hljs-keyword">if</span> a[mid] == x:
         <span class="hljs-keyword">return</span> mid
     <span class="hljs-keyword">if</span> x &lt; a[mid]:
-        <span class="hljs-keyword">return</span> search(a,x,lo,mid)
-    <span class="hljs-keyword">return</span> search(a,x,mid+<span class="hljs-number">1</span>,hi)
+        <span class="hljs-keyword">return</span> search(a, x, lower_limit, mid)
+    <span class="hljs-keyword">return</span> search(a, x, mid + <span class="hljs-number">1</span>, upper_limit)
+
 
 <span class="hljs-comment"># Split the range and combine the two partial sums.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">split_sum</span>(<span class="hljs-params">a,lo,hi</span>):
-    <span class="hljs-keyword">if</span> lo == hi:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">split_sum</span>(<span class="hljs-params">a, lower_limit, upper_limit</span>):
+    <span class="hljs-keyword">if</span> lower_limit == upper_limit:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-    <span class="hljs-keyword">if</span> hi-lo == <span class="hljs-number">1</span>:
-        <span class="hljs-keyword">return</span> a[lo]
-    mid = lo + (hi-lo)//<span class="hljs-number">2</span>
-    <span class="hljs-keyword">return</span> split_sum(a,lo,mid)+split_sum(a,mid,hi)
+    <span class="hljs-keyword">if</span> upper_limit - lower_limit == <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> a[lower_limit]
+    mid = lower_limit + (upper_limit - lower_limit) // <span class="hljs-number">2</span>
+    <span class="hljs-keyword">return</span> split_sum(a, lower_limit, mid) + split_sum(a, mid, upper_limit)
+
 
 <span class="hljs-comment"># Cache results before returning to earlier calls.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_memo</span>(<span class="hljs-params">n,memo</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_memo</span>(<span class="hljs-params">n, memo</span>):
     <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span> n
     <span class="hljs-keyword">if</span> memo[n] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-        memo[n] = fib_memo(n-<span class="hljs-number">1</span>,memo)+fib_memo(n-<span class="hljs-number">2</span>,memo)
+        memo[n] = fib_memo(n - <span class="hljs-number">1</span>, memo) + fib_memo(n - <span class="hljs-number">2</span>, memo)
     <span class="hljs-keyword">return</span> memo[n]</code></pre></div></details><h2 id="g-worked-problems" class="section-heading"><span class="letter">G</span><span>Worked problems</span></h2><h3 id="1342-number-of-steps-to-reduce-a-number-to-zero">1342. Number of Steps to Reduce a Number to Zero</h3><p><a href="https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/">LeetCode 1342 — Easy</a></p>
 <p>Starting with a nonnegative integer, halve it when it is even and subtract one when it is odd. Return the number of operations required to reach zero.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>When num is zero no operations remain. Otherwise perform one operation and add one to the answer for the smaller number.</p>
@@ -270,15 +300,25 @@ C(n)&amp;=1+2+\cdots+2^h\\
 8
 9
 10
-11</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+11
+12
+13
+14
+15
+16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Reduce even numbers by half and odd numbers by one.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">numberOfSteps</span><span class="hljs-params">(<span class="hljs-type">int</span> num)</span></span>{
-        <span class="hljs-keyword">if</span>(num==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>+<span class="hljs-built_in">numberOfSteps</span>(num%<span class="hljs-number">2</span>==<span class="hljs-number">0</span> ? num/<span class="hljs-number">2</span> : num<span class="hljs-number">-1</span>);
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">numberOfSteps</span><span class="hljs-params">(<span class="hljs-type">int</span> num)</span> </span>{
+        <span class="hljs-keyword">if</span> (num == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-keyword">if</span> (num % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">numberOfSteps</span>(num / <span class="hljs-number">2</span>);
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">numberOfSteps</span>(num - <span class="hljs-number">1</span>);
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -290,7 +330,7 @@ C(n)&amp;=1+2+\cdots+2^h\\
 7
 8</pre><pre><code><span class="hljs-comment"># Reduce even numbers by half and odd numbers by one.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">numberOfSteps</span>(<span class="hljs-params">self,num</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">numberOfSteps</span>(<span class="hljs-params">self, num</span>):
         <span class="hljs-keyword">if</span> num == <span class="hljs-number">0</span>:
             <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
         <span class="hljs-keyword">if</span> num % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>:
@@ -330,19 +370,33 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 11
 12
 13
-14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+14
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Narrow the range to the greatest feasible integer root.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">long</span> <span class="hljs-type">long</span> lo,<span class="hljs-type">long</span> <span class="hljs-type">long</span> hi)</span></span>{
-        <span class="hljs-keyword">if</span>(lo&gt;hi) <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(hi);
-        <span class="hljs-type">long</span> <span class="hljs-type">long</span> mid=lo+(hi-lo)/<span class="hljs-number">2</span>;
-        <span class="hljs-keyword">if</span>(mid*mid&lt;=x) <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x,mid<span class="hljs-number">+1</span>,hi);
-        <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x,lo,mid<span class="hljs-number">-1</span>);
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> lower_limit, <span class="hljs-type">long</span> <span class="hljs-type">long</span> upper_limit)</span> </span>{
+        <span class="hljs-keyword">if</span> (lower_limit &gt; upper_limit) {
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(upper_limit);
+        }
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> mid = lower_limit + (upper_limit - lower_limit) / <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">if</span> (mid * mid &lt;= x) {
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x, mid + <span class="hljs-number">1</span>, upper_limit);
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x, lower_limit, mid - <span class="hljs-number">1</span>);
     }
+
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mySqrt</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x,<span class="hljs-number">0</span>,x); }
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mySqrt</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(x, <span class="hljs-number">0</span>, x);
+    }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -354,17 +408,19 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 8
 9
 10
-11</pre><pre><code><span class="hljs-comment"># Narrow the range to the greatest feasible integer root.</span>
+11
+12</pre><pre><code><span class="hljs-comment"># Narrow the range to the greatest feasible integer root.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">mySqrt</span>(<span class="hljs-params">self,x</span>):
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>(<span class="hljs-params">lo,hi</span>):
-            <span class="hljs-keyword">if</span> lo&gt;hi:
-                <span class="hljs-keyword">return</span> hi
-            mid=lo+(hi-lo)//<span class="hljs-number">2</span>
-            <span class="hljs-keyword">if</span> mid*mid&lt;=x:
-                <span class="hljs-keyword">return</span> solve(mid+<span class="hljs-number">1</span>,hi)
-            <span class="hljs-keyword">return</span> solve(lo,mid-<span class="hljs-number">1</span>)
-        <span class="hljs-keyword">return</span> solve(<span class="hljs-number">0</span>,x)</code></pre></div></details></div></details><h3 id="509-fibonacci-number">509. Fibonacci Number</h3><p><a href="https://leetcode.com/problems/fibonacci-number/">LeetCode 509 — Easy</a></p>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">mySqrt</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>(<span class="hljs-params">lower_limit, upper_limit</span>):
+            <span class="hljs-keyword">if</span> lower_limit &gt; upper_limit:
+                <span class="hljs-keyword">return</span> upper_limit
+            mid = lower_limit + (upper_limit - lower_limit) // <span class="hljs-number">2</span>
+            <span class="hljs-keyword">if</span> mid * mid &lt;= x:
+                <span class="hljs-keyword">return</span> solve(mid + <span class="hljs-number">1</span>, upper_limit)
+            <span class="hljs-keyword">return</span> solve(lower_limit, mid - <span class="hljs-number">1</span>)
+
+        <span class="hljs-keyword">return</span> solve(<span class="hljs-number">0</span>, x)</code></pre></div></details></div></details><h3 id="509-fibonacci-number">509. Fibonacci Number</h3><p><a href="https://leetcode.com/problems/fibonacci-number/">LeetCode 509 — Easy</a></p>
 <p>Return the nth Fibonacci number, with F(0)=0 and F(1)=1.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>The recurrence in section <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> already describes the answer. The direct recursive function repeats subproblems, so keep a memo array containing one entry for each argument from zero to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>. The missing marker -1 cannot be a Fibonacci result.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -398,22 +454,34 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 15
 16
 17
-18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+18
+19
+20
+21
+22
+23
+24</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Memoise Fibonacci values to avoid repeated recursive work.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n,std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; memo)</span></span>{
-        <span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n;
-        <span class="hljs-keyword">if</span>(memo[n]!=<span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> memo[n];
-        <span class="hljs-type">int</span> left=<span class="hljs-built_in">solve</span>(n<span class="hljs-number">-1</span>,memo);
-        <span class="hljs-type">int</span> right=<span class="hljs-built_in">solve</span>(n<span class="hljs-number">-2</span>,memo);
-        <span class="hljs-keyword">return</span> memo[n]=left+right;
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; memo)</span> </span>{
+        <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) {
+            <span class="hljs-keyword">return</span> n;
+        }
+        <span class="hljs-keyword">if</span> (memo[n] != <span class="hljs-number">-1</span>) {
+            <span class="hljs-keyword">return</span> memo[n];
+        }
+        <span class="hljs-type">int</span> left = <span class="hljs-built_in">solve</span>(n - <span class="hljs-number">1</span>, memo);
+        <span class="hljs-type">int</span> right = <span class="hljs-built_in">solve</span>(n - <span class="hljs-number">2</span>, memo);
+        memo[n] = left + right;
+        <span class="hljs-keyword">return</span> memo[n];
     }
+
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">fib</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
-        <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">memo</span><span class="hljs-params">(n<span class="hljs-number">+1</span>,<span class="hljs-number">-1</span>)</span></span>;
-        <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(n,memo);
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">fib</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>{
+        <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">memo</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>)</span></span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve</span>(n, memo);
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -426,16 +494,20 @@ RETURN solve(x,0,x)</code></pre></div></details><p>The interval contains the bou
 8
 9
 10
-11</pre><pre><code><span class="hljs-comment"># Memoise Fibonacci values to avoid repeated recursive work.</span>
+11
+12
+13</pre><pre><code><span class="hljs-comment"># Memoise Fibonacci values to avoid repeated recursive work.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">self,n</span>):
-        memo=[-<span class="hljs-number">1</span>]*(n+<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">self, n</span>):
+        memo = [-<span class="hljs-number">1</span>] * (n + <span class="hljs-number">1</span>)
+
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>(<span class="hljs-params">k</span>):
-            <span class="hljs-keyword">if</span> k&lt;=<span class="hljs-number">1</span>:
+            <span class="hljs-keyword">if</span> k &lt;= <span class="hljs-number">1</span>:
                 <span class="hljs-keyword">return</span> k
-            <span class="hljs-keyword">if</span> memo[k]==-<span class="hljs-number">1</span>:
-                memo[k]=solve(k-<span class="hljs-number">1</span>)+solve(k-<span class="hljs-number">2</span>)
+            <span class="hljs-keyword">if</span> memo[k] == -<span class="hljs-number">1</span>:
+                memo[k] = solve(k - <span class="hljs-number">1</span>) + solve(k - <span class="hljs-number">2</span>)
             <span class="hljs-keyword">return</span> memo[k]
+
         <span class="hljs-keyword">return</span> solve(n)</code></pre></div></details></div></details><p>The <a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures chapter</a> now extends our arrays and references to linked nodes. Later, the <a href="/DSA-Guide/Trees/Traversal/">Tree traversal lesson</a> applies recursive calls to entire branches and shows how to replace them with an explicit stack.</p>
 <p><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a> develops repeated subproblems, state design and bottom-up tabulation in more detail.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/Call-Stack/">« The call stack</a></span><span><a rel="next" href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Recursion/Recursive-Algorithms.md">View Markdown source</a></footer></article></main></div></body></html>

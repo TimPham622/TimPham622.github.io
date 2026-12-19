@@ -238,7 +238,10 @@ PROCEDURE PUT(key, value)
 79
 80
 81
-82</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+82
+83
+84
+85</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Combine key lookup with a list ordered by recency.</span>
@@ -289,7 +292,9 @@ PROCEDURE PUT(key, value)
 
     <span class="hljs-comment">// Move a hit to the most recent position.</span>
     <span class="hljs-function">std::optional&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
-        <span class="hljs-keyword">if</span> (nodes.<span class="hljs-built_in">count</span>(key) == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+        <span class="hljs-keyword">if</span> (nodes.<span class="hljs-built_in">count</span>(key) == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+        }
         Node* x = nodes[key];
         <span class="hljs-built_in">unlink</span>(x);
         <span class="hljs-built_in">append</span>(x);
@@ -298,7 +303,9 @@ PROCEDURE PUT(key, value)
 
     <span class="hljs-comment">// Update recency and evict the least recent entry.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
-        <span class="hljs-keyword">if</span> (capacity == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+        <span class="hljs-keyword">if</span> (capacity == <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">return</span>;
+        }
         <span class="hljs-keyword">if</span> (nodes.<span class="hljs-built_in">count</span>(key) != <span class="hljs-number">0</span>) {
             Node* x = nodes[key];
             x-&gt;value = value;
@@ -318,8 +325,7 @@ PROCEDURE PUT(key, value)
             <span class="hljs-keyword">delete</span> oldest;
         }
     }
-};
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4

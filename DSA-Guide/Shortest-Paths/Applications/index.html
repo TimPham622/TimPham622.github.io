@@ -44,25 +44,36 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
 28
 29
 30
-31</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+31
+32
+33
+34
+35
+36
+37</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Relax shorter paths in increasing distance order.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">networkDelayTime</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; times,<span class="hljs-type">int</span> n,<span class="hljs-type">int</span> k)</span></span>{
-        vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt;<span class="hljs-built_in">g</span>(n<span class="hljs-number">+1</span>);
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">networkDelayTime</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; times, <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> k)</span> </span>{
+        vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&gt; <span class="hljs-built_in">g</span>(n + <span class="hljs-number">1</span>);
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; edge : times) {
             g[edge[<span class="hljs-number">0</span>]].<span class="hljs-built_in">push_back</span>({edge[<span class="hljs-number">1</span>], edge[<span class="hljs-number">2</span>]});
         }
-        <span class="hljs-type">const</span> <span class="hljs-type">int</span> INF=<span class="hljs-number">1000000000</span>;vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(n<span class="hljs-number">+1</span>,INF);d[k]=<span class="hljs-number">0</span>;
-        priority_queue&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;,vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;,greater&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt;q;q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>,k});
-        <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
+        <span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1000000000</span>;
+        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, INF)</span></span>;
+        d[k] = <span class="hljs-number">0</span>;
+        priority_queue&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;, vector&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;, greater&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&gt; q;
+        q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>, k});
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
             pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; entry = q.<span class="hljs-built_in">top</span>();
             q.<span class="hljs-built_in">pop</span>();
             <span class="hljs-type">int</span> distance = entry.first;
             <span class="hljs-type">int</span> u = entry.second;
-            <span class="hljs-keyword">if</span> (distance != d[u]) <span class="hljs-keyword">continue</span>;
+            <span class="hljs-keyword">if</span> (distance != d[u]) {
+                <span class="hljs-keyword">continue</span>;
+            }
             <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; edge : g[u]) {
                 <span class="hljs-type">int</span> v = edge.first;
                 <span class="hljs-type">int</span> weight = edge.second;
@@ -72,7 +83,8 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
                 }
             }
         }
-        <span class="hljs-type">int</span> ans=*<span class="hljs-built_in">max_element</span>(d.<span class="hljs-built_in">begin</span>()<span class="hljs-number">+1</span>,d.<span class="hljs-built_in">end</span>());<span class="hljs-keyword">return</span> ans==INF?<span class="hljs-number">-1</span>:ans;
+        <span class="hljs-type">int</span> answer = *<span class="hljs-built_in">max_element</span>(d.<span class="hljs-built_in">begin</span>() + <span class="hljs-number">1</span>, d.<span class="hljs-built_in">end</span>());
+        <span class="hljs-keyword">return</span> answer == INF ? <span class="hljs-number">-1</span> : answer;
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -97,10 +109,15 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
 20
 21
 22
-23</pre><pre><code><span class="hljs-keyword">import</span> heapq
+23
+24
+25
+26</pre><pre><code><span class="hljs-keyword">import</span> heapq
+
+
 <span class="hljs-comment"># Relax shorter paths in increasing distance order.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">networkDelayTime</span>(<span class="hljs-params">self,times,n,k</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">networkDelayTime</span>(<span class="hljs-params">self, times, n, k</span>):
         g = []
         <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>):
             g.append([])
@@ -110,16 +127,17 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
         d[k] = <span class="hljs-number">0</span>
         q = [(<span class="hljs-number">0</span>, k)]
         <span class="hljs-keyword">while</span> q:
-            du,u=heapq.heappop(q)
-            <span class="hljs-keyword">if</span> du!=d[u]:<span class="hljs-keyword">continue</span>
-            <span class="hljs-keyword">for</span> v,w <span class="hljs-keyword">in</span> g[u]:
+            du, u = heapq.heappop(q)
+            <span class="hljs-keyword">if</span> du != d[u]:
+                <span class="hljs-keyword">continue</span>
+            <span class="hljs-keyword">for</span> v, w <span class="hljs-keyword">in</span> g[u]:
                 <span class="hljs-keyword">if</span> du + w &lt; d[v]:
                     d[v] = du + w
                     heapq.heappush(q, (d[v], v))
-        ans=<span class="hljs-built_in">max</span>(d[<span class="hljs-number">1</span>:])
-        <span class="hljs-keyword">if</span> ans == <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>):
+        answer = <span class="hljs-built_in">max</span>(d[<span class="hljs-number">1</span>:])
+        <span class="hljs-keyword">if</span> answer == <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>):
             <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
-        <span class="hljs-keyword">return</span> ans</code></pre></div></details></div></details><h2 id="b-787-cheapest-flights-within-k-stops" class="section-heading"><span class="letter">B</span><span>787. Cheapest Flights Within K Stops</span></h2><p><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">LeetCode 787 — Medium</a></p>
+        <span class="hljs-keyword">return</span> answer</code></pre></div></details></div></details><h2 id="b-787-cheapest-flights-within-k-stops" class="section-heading"><span class="letter">B</span><span>787. Cheapest Flights Within K Stops</span></h2><p><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">LeetCode 787 — Medium</a></p>
 <p>Find the minimum cost from a source to a destination with at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> intermediate stops.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>At most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> stops means at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> flights. Adapt Bellman–Ford: each pass must read only distances from the preceding pass. If we update in place, a single pass could use several flights and break the limit. For flights <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\to B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> cost 1, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">B\to C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> cost 1 and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>→</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A\to C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> cost 5, zero stops allows only the direct cost 5. One stop allows the cost 2 route.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -158,15 +176,19 @@ RETURN d[target] or -1</code></pre></div></details><p><span class="katex"><span 
 20
 21
 22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+23
+24
+25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Use separate distance layers to enforce the flight limit.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findCheapestPrice</span><span class="hljs-params">(<span class="hljs-type">int</span> n,vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; f,<span class="hljs-type">int</span> s,<span class="hljs-type">int</span> t,<span class="hljs-type">int</span> k)</span></span>{
-        <span class="hljs-type">const</span> <span class="hljs-type">int</span> INF=<span class="hljs-number">1000000000</span>;vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(n,INF);d[s]=<span class="hljs-number">0</span>;
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;=k;++i){
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findCheapestPrice</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; f, <span class="hljs-type">int</span> s, <span class="hljs-type">int</span> t, <span class="hljs-type">int</span> k)</span> </span>{
+        <span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1000000000</span>;
+        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(n, INF)</span></span>;
+        d[s] = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= k; ++i) {
             vector&lt;<span class="hljs-type">int</span>&gt; next = d;
             <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; flight : f) {
                 <span class="hljs-type">int</span> u = flight[<span class="hljs-number">0</span>];
@@ -178,7 +200,7 @@ RETURN d[target] or -1</code></pre></div></details><p><span class="katex"><span 
             }
             d.<span class="hljs-built_in">swap</span>(next);
         }
-        <span class="hljs-keyword">return</span> d[t]==INF?<span class="hljs-number">-1</span>:d[t];
+        <span class="hljs-keyword">return</span> d[t] == INF ? <span class="hljs-number">-1</span> : d[t];
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -192,15 +214,17 @@ RETURN d[target] or -1</code></pre></div></details><p><span class="katex"><span 
 9
 10
 11
-12</pre><pre><code><span class="hljs-comment"># Use separate distance layers to enforce the flight limit.</span>
+12
+13</pre><pre><code><span class="hljs-comment"># Use separate distance layers to enforce the flight limit.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findCheapestPrice</span>(<span class="hljs-params">self,n,f,s,t,k</span>):
-        d=[<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)]*n;d[s]=<span class="hljs-number">0</span>
-        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k+<span class="hljs-number">1</span>):
-            next_d=d.copy()
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findCheapestPrice</span>(<span class="hljs-params">self, n, f, s, t, k</span>):
+        d = [<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)] * n
+        d[s] = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k + <span class="hljs-number">1</span>):
+            next_d = d.copy()
             <span class="hljs-keyword">for</span> u, v, price <span class="hljs-keyword">in</span> f:
                 next_d[v] = <span class="hljs-built_in">min</span>(next_d[v], d[u] + price)
-            d=next_d
+            d = next_d
         <span class="hljs-keyword">if</span> d[t] == <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>):
             <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
         <span class="hljs-keyword">return</span> d[t]</code></pre></div></details></div></details><h2 id="c-1631-path-with-minimum-effort" class="section-heading"><span class="letter">C</span><span>1631. Path With Minimum Effort</span></h2><p><a href="https://leetcode.com/problems/path-with-minimum-effort/">LeetCode 1631 — Medium</a></p>
@@ -248,23 +272,61 @@ WHILE pq not empty
 18
 19
 20
-21</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Minimise the largest edge effort along the path.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minimumEffortPath</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; h)</span></span>{
-        <span class="hljs-type">int</span> R=h.<span class="hljs-built_in">size</span>(),C=h[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>();
-        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;<span class="hljs-built_in">d</span>(R,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(C,<span class="hljs-number">1000000000</span>));d[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
-        <span class="hljs-keyword">using</span> T=tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;;priority_queue&lt;T,vector&lt;T&gt;,greater&lt;T&gt;&gt;q;q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>});
-        <span class="hljs-type">int</span> dr[]={<span class="hljs-number">1</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},dc[]={<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">-1</span>};
-        <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
-            <span class="hljs-keyword">auto</span> [cost,r,c]=q.<span class="hljs-built_in">top</span>();q.<span class="hljs-built_in">pop</span>();<span class="hljs-keyword">if</span>(cost!=d[r][c])<span class="hljs-keyword">continue</span>;
-            <span class="hljs-keyword">if</span>(r==R<span class="hljs-number">-1</span>&amp;&amp;c==C<span class="hljs-number">-1</span>)<span class="hljs-keyword">return</span> cost;
-            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">4</span>;++i){<span class="hljs-type">int</span> x=r+dr[i],y=c+dc[i];<span class="hljs-keyword">if</span>(x&lt;<span class="hljs-number">0</span>||x&gt;=R||y&lt;<span class="hljs-number">0</span>||y&gt;=C)<span class="hljs-keyword">continue</span>;
-                <span class="hljs-type">int</span> nd=<span class="hljs-built_in">max</span>(cost,<span class="hljs-built_in">abs</span>(h[x][y]-h[r][c]));
-                <span class="hljs-keyword">if</span>(nd&lt;d[x][y]){d[x][y]=nd;q.<span class="hljs-built_in">push</span>({nd,x,y});}}
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minimumEffortPath</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; h)</span> </span>{
+        <span class="hljs-type">int</span> R = h.<span class="hljs-built_in">size</span>();
+        <span class="hljs-type">int</span> C = h[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>();
+        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">d</span>(R, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(C, <span class="hljs-number">1000000000</span>));
+        d[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">using</span> T = tuple&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
+        priority_queue&lt;T, vector&lt;T&gt;, greater&lt;T&gt;&gt; q;
+        q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>});
+        <span class="hljs-type">int</span> dr[] = {<span class="hljs-number">1</span>, <span class="hljs-number">-1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>}, dc[] = {<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>};
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-keyword">auto</span> [cost, r, c] = q.<span class="hljs-built_in">top</span>();
+            q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-keyword">if</span> (cost != d[r][c]) {
+                <span class="hljs-keyword">continue</span>;
+            }
+            <span class="hljs-keyword">if</span> (r == R - <span class="hljs-number">1</span> &amp;&amp; c == C - <span class="hljs-number">1</span>) {
+                <span class="hljs-keyword">return</span> cost;
+            }
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; ++i) {
+                <span class="hljs-type">int</span> x = r + dr[i];
+                <span class="hljs-type">int</span> y = c + dc[i];
+                <span class="hljs-keyword">if</span> (x &lt; <span class="hljs-number">0</span> || x &gt;= R || y &lt; <span class="hljs-number">0</span> || y &gt;= C) {
+                    <span class="hljs-keyword">continue</span>;
+                }
+                <span class="hljs-type">int</span> nd = <span class="hljs-built_in">max</span>(cost, <span class="hljs-built_in">abs</span>(h[x][y] - h[r][c]));
+                <span class="hljs-keyword">if</span> (nd &lt; d[x][y]) {
+                    d[x][y] = nd;
+                    q.<span class="hljs-built_in">push</span>({nd, x, y});
+                }
+            }
         }
         <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
     }
@@ -288,23 +350,31 @@ WHILE pq not empty
 17
 18
 19
-20</pre><pre><code><span class="hljs-keyword">import</span> heapq
+20
+21
+22
+23
+24</pre><pre><code><span class="hljs-keyword">import</span> heapq
+
+
 <span class="hljs-comment"># Minimise the largest edge effort along the path.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">minimumEffortPath</span>(<span class="hljs-params">self,h</span>):
-        R,C=<span class="hljs-built_in">len</span>(h),<span class="hljs-built_in">len</span>(h[<span class="hljs-number">0</span>])
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">minimumEffortPath</span>(<span class="hljs-params">self, h</span>):
+        R, C = <span class="hljs-built_in">len</span>(h), <span class="hljs-built_in">len</span>(h[<span class="hljs-number">0</span>])
         d = []
         <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(R):
             d.append([<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)] * C)
         d[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>
         q = [(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)]
         <span class="hljs-keyword">while</span> q:
-            cost,r,c=heapq.heappop(q)
-            <span class="hljs-keyword">if</span> cost!=d[r][c]:<span class="hljs-keyword">continue</span>
-            <span class="hljs-keyword">if</span> (r,c)==(R-<span class="hljs-number">1</span>,C-<span class="hljs-number">1</span>):<span class="hljs-keyword">return</span> cost
-            <span class="hljs-keyword">for</span> x,y <span class="hljs-keyword">in</span> [(r+<span class="hljs-number">1</span>,c),(r-<span class="hljs-number">1</span>,c),(r,c+<span class="hljs-number">1</span>),(r,c-<span class="hljs-number">1</span>)]:
-                <span class="hljs-keyword">if</span> <span class="hljs-number">0</span>&lt;=x&lt;R <span class="hljs-keyword">and</span> <span class="hljs-number">0</span>&lt;=y&lt;C:
-                    nd=<span class="hljs-built_in">max</span>(cost,<span class="hljs-built_in">abs</span>(h[x][y]-h[r][c]))
+            cost, r, c = heapq.heappop(q)
+            <span class="hljs-keyword">if</span> cost != d[r][c]:
+                <span class="hljs-keyword">continue</span>
+            <span class="hljs-keyword">if</span> (r, c) == (R - <span class="hljs-number">1</span>, C - <span class="hljs-number">1</span>):
+                <span class="hljs-keyword">return</span> cost
+            <span class="hljs-keyword">for</span> x, y <span class="hljs-keyword">in</span> [(r + <span class="hljs-number">1</span>, c), (r - <span class="hljs-number">1</span>, c), (r, c + <span class="hljs-number">1</span>), (r, c - <span class="hljs-number">1</span>)]:
+                <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= x &lt; R <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= y &lt; C:
+                    nd = <span class="hljs-built_in">max</span>(cost, <span class="hljs-built_in">abs</span>(h[x][y] - h[r][c]))
                     <span class="hljs-keyword">if</span> nd &lt; d[x][y]:
                         d[x][y] = nd
                         heapq.heappush(q, (nd, x, y))</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/">« Shortest paths</a></span><span><a rel="next" href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Shortest-Paths/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

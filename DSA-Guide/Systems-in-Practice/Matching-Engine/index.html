@@ -242,7 +242,21 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 64
 65
 66
-67</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Match by best price, then by arrival order.</span>
@@ -268,12 +282,15 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 <span class="hljs-keyword">public</span>:
     <span class="hljs-comment">// Match crossing orders before resting any remaining quantity.</span>
     <span class="hljs-function">std::vector&lt;Trade&gt; <span class="hljs-title">submit</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">char</span> side, <span class="hljs-type">int</span> price, <span class="hljs-type">int</span> quantity)</span> </span>{
-        <span class="hljs-keyword">if</span> (side != <span class="hljs-string">&#x27;B&#x27;</span> &amp;&amp; side != <span class="hljs-string">&#x27;S&#x27;</span>)
+        <span class="hljs-keyword">if</span> (side != <span class="hljs-string">&#x27;B&#x27;</span> &amp;&amp; side != <span class="hljs-string">&#x27;S&#x27;</span>) {
             <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;side must be B or S&quot;</span>);
-        <span class="hljs-keyword">if</span> (price &lt;= <span class="hljs-number">0</span> || quantity &lt;= <span class="hljs-number">0</span>)
+        }
+        <span class="hljs-keyword">if</span> (price &lt;= <span class="hljs-number">0</span> || quantity &lt;= <span class="hljs-number">0</span>) {
             <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;price and quantity must be positive&quot;</span>);
-        <span class="hljs-keyword">if</span> (!used_ids.<span class="hljs-built_in">insert</span>(id).second)
+        }
+        <span class="hljs-keyword">if</span> (!used_ids.<span class="hljs-built_in">insert</span>(id).second) {
             <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;duplicate order ID&quot;</span>);
+        }
 
         <span class="hljs-type">int</span> remaining = quantity;
         std::vector&lt;Trade&gt; trades;
@@ -287,10 +304,16 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
                 trades.<span class="hljs-built_in">push_back</span>({id, resting.id, level-&gt;first, filled});
                 remaining -= filled;
                 resting.remaining -= filled;
-                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) level-&gt;second.<span class="hljs-built_in">pop_front</span>();
-                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) asks.<span class="hljs-built_in">erase</span>(level);
+                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) {
+                    level-&gt;second.<span class="hljs-built_in">pop_front</span>();
+                }
+                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) {
+                    asks.<span class="hljs-built_in">erase</span>(level);
+                }
             }
-            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) bids[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) {
+                bids[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+            }
         } <span class="hljs-keyword">else</span> {
             <span class="hljs-comment">// Take the oldest order at the highest eligible bid.</span>
             <span class="hljs-keyword">while</span> (remaining &gt; <span class="hljs-number">0</span> &amp;&amp; !bids.<span class="hljs-built_in">empty</span>() &amp;&amp; bids.<span class="hljs-built_in">begin</span>()-&gt;first &gt;= price) {
@@ -300,15 +323,20 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
                 trades.<span class="hljs-built_in">push_back</span>({id, resting.id, level-&gt;first, filled});
                 remaining -= filled;
                 resting.remaining -= filled;
-                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) level-&gt;second.<span class="hljs-built_in">pop_front</span>();
-                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) bids.<span class="hljs-built_in">erase</span>(level);
+                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) {
+                    level-&gt;second.<span class="hljs-built_in">pop_front</span>();
+                }
+                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) {
+                    bids.<span class="hljs-built_in">erase</span>(level);
+                }
             }
-            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) asks[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) {
+                asks[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+            }
         }
         <span class="hljs-keyword">return</span> trades;
     }
-};
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -398,9 +426,9 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MatchingEngine</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-variable language_">self</span>.bids = {}       <span class="hljs-comment"># price -&gt; FIFO deque of orders</span>
+        <span class="hljs-variable language_">self</span>.bids = {}  <span class="hljs-comment"># price -&gt; FIFO deque of orders</span>
         <span class="hljs-variable language_">self</span>.asks = {}
-        <span class="hljs-variable language_">self</span>.bid_prices = [] <span class="hljs-comment"># sorted from lowest to highest</span>
+        <span class="hljs-variable language_">self</span>.bid_prices = []  <span class="hljs-comment"># sorted from lowest to highest</span>
         <span class="hljs-variable language_">self</span>.ask_prices = []
         <span class="hljs-variable language_">self</span>.used_ids = <span class="hljs-built_in">set</span>()
 

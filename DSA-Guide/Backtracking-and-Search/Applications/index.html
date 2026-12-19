@@ -44,14 +44,12 @@
 22
 23
 24
-25
-26</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Explore both choices for each element.</span>
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> index, vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen,
-               vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> index, vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
         <span class="hljs-keyword">if</span> (index == a.<span class="hljs-built_in">size</span>()) {
             result.<span class="hljs-built_in">push_back</span>(chosen);
             <span class="hljs-keyword">return</span>;
@@ -152,20 +150,24 @@
 28
 29
 30
-31</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+31
+32
+33</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Choose unused elements and undo each choice.</span>
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; used,
-               vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; used, vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen,
+               vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
         <span class="hljs-keyword">if</span> (chosen.<span class="hljs-built_in">size</span>() == a.<span class="hljs-built_in">size</span>()) {
             result.<span class="hljs-built_in">push_back</span>(chosen);
             <span class="hljs-keyword">return</span>;
         }
 
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; a.<span class="hljs-built_in">size</span>(); i++) {
-            <span class="hljs-keyword">if</span> (used[i]) <span class="hljs-keyword">continue</span>;
+            <span class="hljs-keyword">if</span> (used[i]) {
+                <span class="hljs-keyword">continue</span>;
+            }
             used[i] = <span class="hljs-literal">true</span>;
             chosen.<span class="hljs-built_in">push_back</span>(a[i]);
             <span class="hljs-built_in">visit</span>(a, used, chosen, result);
@@ -268,28 +270,64 @@
 20
 21
 22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Try valid digits, undoing choices that fail.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Reject conflicts in the row, column or box.</span>
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">allowed</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> c,<span class="hljs-type">char</span> x)</span></span>{
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">9</span>;++i)<span class="hljs-keyword">if</span>(b[r][i]==x||b[i][c]==x||b[r/<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i/<span class="hljs-number">3</span>][c/<span class="hljs-number">3</span>*<span class="hljs-number">3</span>+i%<span class="hljs-number">3</span>]==x)<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
-    }
-    <span class="hljs-comment">// Fill an empty cell before exploring the next.</span>
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">solve</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b)</span></span>{
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> r=<span class="hljs-number">0</span>;r&lt;<span class="hljs-number">9</span>;++r)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;<span class="hljs-number">9</span>;++c)<span class="hljs-keyword">if</span>(b[r][c]==<span class="hljs-string">&#x27;.&#x27;</span>){
-            <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> x=<span class="hljs-string">&#x27;1&#x27;</span>;x&lt;=<span class="hljs-string">&#x27;9&#x27;</span>;++x)<span class="hljs-keyword">if</span>(<span class="hljs-built_in">allowed</span>(b,r,c,x)){
-                b[r][c]=x;<span class="hljs-keyword">if</span>(<span class="hljs-built_in">solve</span>(b))<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;b[r][c]=<span class="hljs-string">&#x27;.&#x27;</span>;
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">allowed</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> c, <span class="hljs-type">char</span> x)</span> </span>{
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">9</span>; ++i) {
+            <span class="hljs-keyword">if</span> (b[r][i] == x || b[i][c] == x || b[r / <span class="hljs-number">3</span> * <span class="hljs-number">3</span> + i / <span class="hljs-number">3</span>][c / <span class="hljs-number">3</span> * <span class="hljs-number">3</span> + i % <span class="hljs-number">3</span>] == x) {
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
             }
-            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
         }
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
+
+    <span class="hljs-comment">// Fill an empty cell before exploring the next.</span>
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">solve</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b)</span> </span>{
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> r = <span class="hljs-number">0</span>; r &lt; <span class="hljs-number">9</span>; ++r) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> c = <span class="hljs-number">0</span>; c &lt; <span class="hljs-number">9</span>; ++c) {
+                <span class="hljs-keyword">if</span> (b[r][c] == <span class="hljs-string">&#x27;.&#x27;</span>) {
+                    <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> x = <span class="hljs-string">&#x27;1&#x27;</span>; x &lt;= <span class="hljs-string">&#x27;9&#x27;</span>; ++x) {
+                        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">allowed</span>(b, r, c, x)) {
+                            b[r][c] = x;
+                            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">solve</span>(b)) {
+                                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+                            }
+                            b[r][c] = <span class="hljs-string">&#x27;.&#x27;</span>;
+                        }
+                    }
+                    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+                }
+            }
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solveSudoku</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b)</span></span>{<span class="hljs-built_in">solve</span>(b);}
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solveSudoku</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b)</span> </span>{
+        <span class="hljs-built_in">solve</span>(b);
+    }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -318,11 +356,14 @@
 25
 26
 27
-28</pre><pre><code><span class="hljs-comment"># Try valid digits, undoing choices that fail.</span>
+28
+29
+30
+31</pre><pre><code><span class="hljs-comment"># Try valid digits, undoing choices that fail.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">solveSudoku</span>(<span class="hljs-params">self,b</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">solveSudoku</span>(<span class="hljs-params">self, b</span>):
         <span class="hljs-comment"># Reject conflicts in the row, column or box.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">allowed</span>(<span class="hljs-params">r,c,x</span>):
+        <span class="hljs-keyword">def</span> <span class="hljs-title function_">allowed</span>(<span class="hljs-params">r, c, x</span>):
             <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>):
                 <span class="hljs-keyword">if</span> b[r][i] == x <span class="hljs-keyword">or</span> b[i][c] == x:
                     <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
@@ -333,16 +374,19 @@
                     <span class="hljs-keyword">if</span> b[row][col] == x:
                         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
             <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
         <span class="hljs-comment"># Fill an empty cell before exploring the next.</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve</span>():
             <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>):
                 <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">9</span>):
-                    <span class="hljs-keyword">if</span> b[r][c]==<span class="hljs-string">&quot;.&quot;</span>:
+                    <span class="hljs-keyword">if</span> b[r][c] == <span class="hljs-string">&quot;.&quot;</span>:
                         <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;123456789&quot;</span>:
-                            <span class="hljs-keyword">if</span> allowed(r,c,x):
-                                b[r][c]=x
-                                <span class="hljs-keyword">if</span> solve():<span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
-                                b[r][c]=<span class="hljs-string">&quot;.&quot;</span>
+                            <span class="hljs-keyword">if</span> allowed(r, c, x):
+                                b[r][c] = x
+                                <span class="hljs-keyword">if</span> solve():
+                                    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+                                b[r][c] = <span class="hljs-string">&quot;.&quot;</span>
                         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
             <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
         solve()</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Backtracking-and-Search/">« Backtracking and heuristic search</a></span><span><a rel="next" href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Backtracking-and-Search/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

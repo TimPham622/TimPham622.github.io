@@ -80,21 +80,27 @@
 12
 13
 14
-15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+15
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Add the last entry to the smaller prefix sum.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">sum_first</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> n)</span></span>{
-    <span class="hljs-keyword">if</span>(n==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-    <span class="hljs-keyword">return</span> a[n<span class="hljs-number">-1</span>]+<span class="hljs-built_in">sum_first</span>(a,n<span class="hljs-number">-1</span>);
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">sum_first</span><span class="hljs-params">(<span class="hljs-type">const</span> std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+    <span class="hljs-keyword">return</span> a[n - <span class="hljs-number">1</span>] + <span class="hljs-built_in">sum_first</span>(a, n - <span class="hljs-number">1</span>);
 }
 
 <span class="hljs-comment">// Multiply the current number by the smaller factorial.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">factorial</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
-    <span class="hljs-keyword">if</span>(n==<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
-    <span class="hljs-keyword">return</span> n*<span class="hljs-built_in">factorial</span>(n<span class="hljs-number">-1</span>);
-}
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">factorial</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>{
+    <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    }
+    <span class="hljs-keyword">return</span> n * <span class="hljs-built_in">factorial</span>(n - <span class="hljs-number">1</span>);
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -104,15 +110,17 @@
 8
 9
 10
-11</pre><pre><code><span class="hljs-comment"># Add the last entry to the smaller prefix sum.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">sum_first</span>(<span class="hljs-params">a,n</span>):
+11
+12</pre><pre><code><span class="hljs-comment"># Add the last entry to the smaller prefix sum.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sum_first</span>(<span class="hljs-params">a, n</span>):
     <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-    <span class="hljs-keyword">return</span> a[n-<span class="hljs-number">1</span>] + sum_first(a,n-<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> a[n - <span class="hljs-number">1</span>] + sum_first(a, n - <span class="hljs-number">1</span>)
+
 
 <span class="hljs-comment"># Multiply the current number by the smaller factorial.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">factorial</span>(<span class="hljs-params">n</span>):
     <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>
-    <span class="hljs-keyword">return</span> n * factorial(n-<span class="hljs-number">1</span>)</code></pre></div></details><p>The next lesson examines where the unfinished work is kept while the smaller function runs.</p>
+    <span class="hljs-keyword">return</span> n * factorial(n - <span class="hljs-number">1</span>)</code></pre></div></details><p>The next lesson examines where the unfinished work is kept while the smaller function runs.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/">« Recursion</a></span><span><a rel="next" href="/DSA-Guide/Recursion/Call-Stack/">The call stack »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Recursion/Understanding-Recursion.md">View Markdown source</a></footer></article></main></div></body></html>

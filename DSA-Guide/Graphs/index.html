@@ -228,95 +228,231 @@
 87
 88
 89
-90</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
+<span class="hljs-keyword">using</span> Graph = vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;;
+
 <span class="hljs-comment">// Record distance and predecessor on first discovery.</span>
-pair&lt;vector&lt;<span class="hljs-type">int</span>&gt;,vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">bfs</span>(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s){
-    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>),<span class="hljs-built_in">p</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>);queue&lt;<span class="hljs-type">int</span>&gt;q;
-    d[s]=<span class="hljs-number">0</span>;q.<span class="hljs-built_in">push</span>(s);
-    <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
-        <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(d[v]&lt;<span class="hljs-number">0</span>){d[v]=d[u]<span class="hljs-number">+1</span>;p[v]=u;q.<span class="hljs-built_in">push</span>(v);}
-    }
-    <span class="hljs-keyword">return</span> {d,p};
-}
-<span class="hljs-comment">// Finish each reachable branch before returning.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> u,vector&lt;<span class="hljs-type">bool</span>&gt;&amp; seen,vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span></span>{
-    seen[u]=<span class="hljs-literal">true</span>;out.<span class="hljs-built_in">push_back</span>(u);
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(!seen[v])<span class="hljs-built_in">dfs</span>(g,v,seen,out);
-}
-<span class="hljs-comment">// Use a stack to replace recursive calls.</span>
-<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s)</span></span>{
-    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size())</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;stack&lt;<span class="hljs-type">int</span>&gt; st;st.<span class="hljs-built_in">push</span>(s);
-    <span class="hljs-keyword">while</span>(!st.<span class="hljs-built_in">empty</span>()){
-        <span class="hljs-type">int</span> u=st.<span class="hljs-built_in">top</span>();st.<span class="hljs-built_in">pop</span>();<span class="hljs-keyword">if</span>(seen[u])<span class="hljs-keyword">continue</span>;
-        seen[u]=<span class="hljs-literal">true</span>;out.<span class="hljs-built_in">push_back</span>(u);
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-built_in">int</span>(g[u].<span class="hljs-built_in">size</span>()) - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) {
-            <span class="hljs-type">int</span> v = g[u][i];
-            <span class="hljs-keyword">if</span> (!seen[v]) st.<span class="hljs-built_in">push</span>(v);
+pair&lt;vector&lt;<span class="hljs-type">int</span>&gt;, vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">bfs</span>(<span class="hljs-type">const</span> Graph&amp; graph, <span class="hljs-type">int</span> start) {
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">distance</span><span class="hljs-params">(graph.size(), <span class="hljs-number">-1</span>)</span></span>;
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">predecessor</span><span class="hljs-params">(graph.size(), <span class="hljs-number">-1</span>)</span></span>;
+    queue&lt;<span class="hljs-type">int</span>&gt; pending_nodes;
+    distance[start] = <span class="hljs-number">0</span>;
+    pending_nodes.<span class="hljs-built_in">push</span>(start);
+    <span class="hljs-keyword">while</span> (!pending_nodes.<span class="hljs-built_in">empty</span>()) {
+        <span class="hljs-type">int</span> u = pending_nodes.<span class="hljs-built_in">front</span>();
+        pending_nodes.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : graph[u]) {
+            <span class="hljs-keyword">if</span> (distance[v] &lt; <span class="hljs-number">0</span>) {
+                distance[v] = distance[u] + <span class="hljs-number">1</span>;
+                predecessor[v] = u;
+                pending_nodes.<span class="hljs-built_in">push</span>(v);
+            }
         }
     }
-    <span class="hljs-keyword">return</span> out;
+    <span class="hljs-keyword">return</span> {distance, predecessor};
 }
+
+<span class="hljs-comment">// Finish each reachable branch before returning.</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph, <span class="hljs-type">int</span> u, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; seen, vector&lt;<span class="hljs-type">int</span>&gt;&amp; order)</span> </span>{
+    seen[u] = <span class="hljs-literal">true</span>;
+    order.<span class="hljs-built_in">push_back</span>(u);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : graph[u]) {
+        <span class="hljs-keyword">if</span> (!seen[v]) {
+            <span class="hljs-built_in">dfs</span>(graph, v, seen, order);
+        }
+    }
+}
+
+<span class="hljs-comment">// Use a stack to replace recursive calls.</span>
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph, <span class="hljs-type">int</span> start)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(graph.size())</span></span>;
+    vector&lt;<span class="hljs-type">int</span>&gt; order;
+    stack&lt;<span class="hljs-type">int</span>&gt; pending_stack;
+    pending_stack.<span class="hljs-built_in">push</span>(start);
+    <span class="hljs-keyword">while</span> (!pending_stack.<span class="hljs-built_in">empty</span>()) {
+        <span class="hljs-type">int</span> u = pending_stack.<span class="hljs-built_in">top</span>();
+        pending_stack.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">if</span> (seen[u]) {
+            <span class="hljs-keyword">continue</span>;
+        }
+        seen[u] = <span class="hljs-literal">true</span>;
+        order.<span class="hljs-built_in">push_back</span>(u);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-built_in">int</span>(graph[u].<span class="hljs-built_in">size</span>()) - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) {
+            <span class="hljs-type">int</span> v = graph[u][i];
+            <span class="hljs-keyword">if</span> (!seen[v]) {
+                pending_stack.<span class="hljs-built_in">push</span>(v);
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> order;
+}
+
 <span class="hljs-comment">// Start a traversal from each unvisited component.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">components</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span></span>{
-    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size())</span></span>;vector&lt;<span class="hljs-type">int</span>&gt; out;<span class="hljs-type">int</span> count=<span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!seen[u]){++count;<span class="hljs-built_in">dfs</span>(g,u,seen,out);}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">components</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(graph.size())</span></span>;
+    vector&lt;<span class="hljs-type">int</span>&gt; order;
+    <span class="hljs-type">int</span> count = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; <span class="hljs-built_in">int</span>(graph.<span class="hljs-built_in">size</span>()); ++u) {
+        <span class="hljs-keyword">if</span> (!seen[u]) {
+            ++count;
+            <span class="hljs-built_in">dfs</span>(graph, u, seen, order);
+        }
+    }
     <span class="hljs-keyword">return</span> count;
 }
+
 <span class="hljs-comment">// Ignore the edge back to the parent.</span>
-<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">undirected_visit</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g, <span class="hljs-type">int</span> u, <span class="hljs-type">int</span> parent, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; seen)</span> </span>{
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">undirected_visit</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph, <span class="hljs-type">int</span> u, <span class="hljs-type">int</span> parent, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; seen)</span> </span>{
     seen[u] = <span class="hljs-literal">true</span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : g[u]) {
-        <span class="hljs-keyword">if</span> (v == parent) <span class="hljs-keyword">continue</span>;
-        <span class="hljs-keyword">if</span> (seen[v]) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
-        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">undirected_visit</span>(g, v, u, seen)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : graph[u]) {
+        <span class="hljs-keyword">if</span> (v == parent) {
+            <span class="hljs-keyword">continue</span>;
+        }
+        <span class="hljs-keyword">if</span> (seen[v]) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">undirected_visit</span>(graph, v, u, seen)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">undirected_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span> </span>{
-    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(g.size(), <span class="hljs-literal">false</span>)</span></span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; g.<span class="hljs-built_in">size</span>(); u++) {
-        <span class="hljs-keyword">if</span> (!seen[u] &amp;&amp; <span class="hljs-built_in">undirected_visit</span>(g, u, <span class="hljs-number">-1</span>, seen)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">undirected_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(graph.size(), <span class="hljs-literal">false</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; graph.<span class="hljs-built_in">size</span>(); u++) {
+        <span class="hljs-keyword">if</span> (!seen[u] &amp;&amp; <span class="hljs-built_in">undirected_visit</span>(graph, u, <span class="hljs-number">-1</span>, seen)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
+
 <span class="hljs-comment">// Detect edges into the active recursion path.</span>
-<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">directed_visit</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g, <span class="hljs-type">int</span> u, vector&lt;<span class="hljs-type">int</span>&gt;&amp; state)</span> </span>{
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">directed_visit</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph, <span class="hljs-type">int</span> u, vector&lt;<span class="hljs-type">int</span>&gt;&amp; state)</span> </span>{
     state[u] = <span class="hljs-number">1</span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : g[u]) {
-        <span class="hljs-keyword">if</span> (state[v] == <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
-        <span class="hljs-keyword">if</span> (state[v] == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">directed_visit</span>(g, v, state)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : graph[u]) {
+        <span class="hljs-keyword">if</span> (state[v] == <span class="hljs-number">1</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
+        <span class="hljs-keyword">if</span> (state[v] == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">directed_visit</span>(graph, v, state)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     state[u] = <span class="hljs-number">2</span>;
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">directed_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g)</span> </span>{
-    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">state</span><span class="hljs-params">(g.size(), <span class="hljs-number">0</span>)</span></span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; g.<span class="hljs-built_in">size</span>(); u++) {
-        <span class="hljs-keyword">if</span> (state[u] == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">directed_visit</span>(g, u, state)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">directed_cycle</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; graph)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">state</span><span class="hljs-params">(graph.size(), <span class="hljs-number">0</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; graph.<span class="hljs-built_in">size</span>(); u++) {
+        <span class="hljs-keyword">if</span> (state[u] == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">directed_visit</span>(graph, u, state)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
+
 <span class="hljs-comment">// Process vertices with no remaining incoming edges.</span>
-optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">topo</span>(<span class="hljs-type">const</span> Graph&amp; g){
-    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(g.size())</span>,out</span>;queue&lt;<span class="hljs-type">int</span>&gt; q;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; row : g) {
+optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">topo</span>(<span class="hljs-type">const</span> Graph&amp; graph) {
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">indegree</span><span class="hljs-params">(graph.size())</span></span>;
+    vector&lt;<span class="hljs-type">int</span>&gt; order;
+    queue&lt;<span class="hljs-type">int</span>&gt; pending_nodes;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; row : graph) {
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : row) {
-            d[v]++;
+            indegree[v]++;
         }
     }
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;u&lt;<span class="hljs-built_in">int</span>(g.<span class="hljs-built_in">size</span>());++u)<span class="hljs-keyword">if</span>(!d[u])q.<span class="hljs-built_in">push</span>(u);
-    <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
-        <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();out.<span class="hljs-built_in">push_back</span>(u);
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(--d[v]==<span class="hljs-number">0</span>)q.<span class="hljs-built_in">push</span>(v);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; <span class="hljs-built_in">int</span>(graph.<span class="hljs-built_in">size</span>()); ++u) {
+        <span class="hljs-keyword">if</span> (!indegree[u]) {
+            pending_nodes.<span class="hljs-built_in">push</span>(u);
+        }
     }
-    <span class="hljs-keyword">if</span>(out.<span class="hljs-built_in">size</span>()!=g.<span class="hljs-built_in">size</span>())<span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
-    <span class="hljs-keyword">return</span> out;
+    <span class="hljs-keyword">while</span> (!pending_nodes.<span class="hljs-built_in">empty</span>()) {
+        <span class="hljs-type">int</span> u = pending_nodes.<span class="hljs-built_in">front</span>();
+        pending_nodes.<span class="hljs-built_in">pop</span>();
+        order.<span class="hljs-built_in">push_back</span>(u);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : graph[u]) {
+            indegree[v]--;
+            <span class="hljs-keyword">if</span> (indegree[v] == <span class="hljs-number">0</span>) {
+                pending_nodes.<span class="hljs-built_in">push</span>(v);
+            }
+        }
+    }
+    <span class="hljs-keyword">if</span> (order.<span class="hljs-built_in">size</span>() != graph.<span class="hljs-built_in">size</span>()) {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
+    }
+    <span class="hljs-keyword">return</span> order;
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -416,103 +552,133 @@ optional&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hl
 97
 98
 99
-100</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
 
 <span class="hljs-comment"># Record distance and predecessor on first discovery.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">g,s</span>):
-    d,p=[-<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(g),[-<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(g)
-    q=deque([s]);d[s]=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">while</span> q:
-        u=q.popleft()
-        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
-            <span class="hljs-keyword">if</span> d[v]&lt;<span class="hljs-number">0</span>:
-                d[v],p[v]=d[u]+<span class="hljs-number">1</span>,u
-                q.append(v)
-    <span class="hljs-keyword">return</span> d,p
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">graph, start</span>):
+    distance = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(graph)
+    predecessor = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(graph)
+    pending_nodes = deque([start])
+    distance[start] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> pending_nodes:
+        u = pending_nodes.popleft()
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> graph[u]:
+            <span class="hljs-keyword">if</span> distance[v] &lt; <span class="hljs-number">0</span>:
+                distance[v] = distance[u] + <span class="hljs-number">1</span>
+                predecessor[v] = u
+                pending_nodes.append(v)
+    <span class="hljs-keyword">return</span> distance, predecessor
+
 
 <span class="hljs-comment"># Finish each reachable branch before returning.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">g,u,seen,out</span>):
-    seen[u]=<span class="hljs-literal">True</span>
-    out.append(u)
-    <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">graph, u, seen, order</span>):
+    seen[u] = <span class="hljs-literal">True</span>
+    order.append(u)
+    <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> graph[u]:
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]:
-            dfs(g,v,seen,out)
+            dfs(graph, v, seen, order)
+
 
 <span class="hljs-comment"># Use a stack to replace recursive calls.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">g,s</span>):
-    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
-    out,st=[],[s]
-    <span class="hljs-keyword">while</span> st:
-        u=st.pop()
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">graph, start</span>):
+    seen = [<span class="hljs-literal">False</span>] * <span class="hljs-built_in">len</span>(graph)
+    order = []
+    pending_stack = [start]
+    <span class="hljs-keyword">while</span> pending_stack:
+        u = pending_stack.pop()
         <span class="hljs-keyword">if</span> seen[u]:
             <span class="hljs-keyword">continue</span>
-        seen[u]=<span class="hljs-literal">True</span>
-        out.append(u)
-        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g[u]) - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
-            v = g[u][i]
+        seen[u] = <span class="hljs-literal">True</span>
+        order.append(u)
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(graph[u]) - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            v = graph[u][i]
             <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[v]:
-                st.append(v)
-    <span class="hljs-keyword">return</span> out
+                pending_stack.append(v)
+    <span class="hljs-keyword">return</span> order
+
 
 <span class="hljs-comment"># Start a traversal from each unvisited component.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">components</span>(<span class="hljs-params">g</span>):
-    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
-    count=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">components</span>(<span class="hljs-params">graph</span>):
+    seen = [<span class="hljs-literal">False</span>] * <span class="hljs-built_in">len</span>(graph)
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(graph)):
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[u]:
-            count+=<span class="hljs-number">1</span>
-            dfs(g,u,seen,[])
+            count += <span class="hljs-number">1</span>
+            dfs(graph, u, seen, [])
     <span class="hljs-keyword">return</span> count
 
+
 <span class="hljs-comment"># Ignore the edge back to the parent.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">undirected_cycle</span>(<span class="hljs-params">g</span>):
-    seen=[<span class="hljs-literal">False</span>]*<span class="hljs-built_in">len</span>(g)
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">u,parent</span>):
-        seen[u]=<span class="hljs-literal">True</span>
-        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
-            <span class="hljs-keyword">if</span> v==parent:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">undirected_cycle</span>(<span class="hljs-params">graph</span>):
+    seen = [<span class="hljs-literal">False</span>] * <span class="hljs-built_in">len</span>(graph)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">u, parent</span>):
+        seen[u] = <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> graph[u]:
+            <span class="hljs-keyword">if</span> v == parent:
                 <span class="hljs-keyword">continue</span>
-            <span class="hljs-keyword">if</span> seen[v] <span class="hljs-keyword">or</span> walk(v,u):
+            <span class="hljs-keyword">if</span> seen[v] <span class="hljs-keyword">or</span> walk(v, u):
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
-    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(graph)):
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[u] <span class="hljs-keyword">and</span> walk(u, -<span class="hljs-number">1</span>):
             <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
 
+
 <span class="hljs-comment"># Detect edges into the active recursion path.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">directed_cycle</span>(<span class="hljs-params">g</span>):
-    state=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(g)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">directed_cycle</span>(<span class="hljs-params">graph</span>):
+    state = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(graph)
+
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">u</span>):
-        state[u]=<span class="hljs-number">1</span>
-        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
-            <span class="hljs-keyword">if</span> state[v]==<span class="hljs-number">1</span> <span class="hljs-keyword">or</span> (state[v]==<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> walk(v)):
+        state[u] = <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> graph[u]:
+            <span class="hljs-keyword">if</span> state[v] == <span class="hljs-number">1</span> <span class="hljs-keyword">or</span> (state[v] == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> walk(v)):
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
-        state[u]=<span class="hljs-number">2</span>
+        state[u] = <span class="hljs-number">2</span>
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
-    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(graph)):
         <span class="hljs-keyword">if</span> state[u] == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> walk(u):
             <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
 
+
 <span class="hljs-comment"># Process vertices with no remaining incoming edges.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">topo</span>(<span class="hljs-params">g</span>):
-    d=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(g)
-    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> g:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">topo</span>(<span class="hljs-params">graph</span>):
+    indegree = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(graph)
+    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> graph:
         <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> row:
-            d[v]+=<span class="hljs-number">1</span>
-    q = deque()
-    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
-        <span class="hljs-keyword">if</span> d[u] == <span class="hljs-number">0</span>:
-            q.append(u)
-    out=[]
-    <span class="hljs-keyword">while</span> q:
-        u=q.popleft()
-        out.append(u)
-        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
-            d[v]-=<span class="hljs-number">1</span>
-            <span class="hljs-keyword">if</span> d[v]==<span class="hljs-number">0</span>:
-                q.append(v)
-    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(out) != <span class="hljs-built_in">len</span>(g):
+            indegree[v] += <span class="hljs-number">1</span>
+    pending_nodes = deque()
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(graph)):
+        <span class="hljs-keyword">if</span> indegree[u] == <span class="hljs-number">0</span>:
+            pending_nodes.append(u)
+    order = []
+    <span class="hljs-keyword">while</span> pending_nodes:
+        u = pending_nodes.popleft()
+        order.append(u)
+        <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> graph[u]:
+            indegree[v] -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> indegree[v] == <span class="hljs-number">0</span>:
+                pending_nodes.append(v)
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) != <span class="hljs-built_in">len</span>(graph):
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
-    <span class="hljs-keyword">return</span> out</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/index.md">View Markdown source</a></footer></article></main></div></body></html>
+    <span class="hljs-keyword">return</span> order</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Representing-Connections/">« Representing connections</a></span><span><a rel="next" href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/index.md">View Markdown source</a></footer></article></main></div></body></html>

@@ -75,9 +75,9 @@ RETURN b</code></pre></div></details><p><span class="katex"><span class="katex-m
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Keep only the two preceding staircase counts.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">climbStairs</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">climbStairs</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>{
         <span class="hljs-type">int</span> older = <span class="hljs-number">1</span>;
         <span class="hljs-type">int</span> previous = <span class="hljs-number">1</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) {
@@ -99,7 +99,7 @@ RETURN b</code></pre></div></details><p><span class="katex"><span class="katex-m
 9
 10</pre><pre><code><span class="hljs-comment"># Keep only the two preceding staircase counts.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">climbStairs</span>(<span class="hljs-params">self,n</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">climbStairs</span>(<span class="hljs-params">self, n</span>):
         older = <span class="hljs-number">1</span>
         previous = <span class="hljs-number">1</span>
         <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>):
@@ -183,12 +183,12 @@ RETURN previous</code></pre></div></details><p><span class="katex"><span class="
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Choose between skipping and taking the current house.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rob</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rob</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values)</span> </span>{
         <span class="hljs-type">int</span> older = <span class="hljs-number">0</span>;
         <span class="hljs-type">int</span> previous = <span class="hljs-number">0</span>;
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : a) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : values) {
             <span class="hljs-type">int</span> skip = previous;
             <span class="hljs-type">int</span> take = older + value;
             <span class="hljs-type">int</span> current = <span class="hljs-built_in">max</span>(skip, take);
@@ -211,10 +211,10 @@ RETURN previous</code></pre></div></details><p><span class="katex"><span class="
 11
 12</pre><pre><code><span class="hljs-comment"># Choose between skipping and taking the current house.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">rob</span>(<span class="hljs-params">self,a</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">rob</span>(<span class="hljs-params">self, values</span>):
         older = <span class="hljs-number">0</span>
         previous = <span class="hljs-number">0</span>
-        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
+        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> values:
             skip = previous
             take = older + value
             current = <span class="hljs-built_in">max</span>(skip, take)
@@ -295,25 +295,29 @@ RETURN possible[W]</code></pre></div></details><p><span class="katex"><span clas
 22
 23
 24
-25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+25
+26
+27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Scan capacities backwards so each number is used once.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">canPartition</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">canPartition</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values)</span> </span>{
         <span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : a) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : values) {
             sum += value;
         }
-        <span class="hljs-keyword">if</span> (sum % <span class="hljs-number">2</span> != <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">if</span> (sum % <span class="hljs-number">2</span> != <span class="hljs-number">0</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        }
         <span class="hljs-type">int</span> target = sum / <span class="hljs-number">2</span>;
         <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">reachable</span><span class="hljs-params">(target + <span class="hljs-number">1</span>, <span class="hljs-literal">false</span>)</span></span>;
         reachable[<span class="hljs-number">0</span>] = <span class="hljs-literal">true</span>;
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : a) {
-            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> c = target; c &gt;= value; c--) {
-                <span class="hljs-keyword">if</span> (reachable[c - value]) {
-                    reachable[c] = <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : values) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> capacity = target; capacity &gt;= value; capacity--) {
+                <span class="hljs-keyword">if</span> (reachable[capacity - value]) {
+                    reachable[capacity] = <span class="hljs-literal">true</span>;
                 }
             }
         }
@@ -337,17 +341,17 @@ RETURN possible[W]</code></pre></div></details><p><span class="katex"><span clas
 15
 16</pre><pre><code><span class="hljs-comment"># Scan capacities backwards so each number is used once.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">canPartition</span>(<span class="hljs-params">self,a</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">canPartition</span>(<span class="hljs-params">self, values</span>):
         total = <span class="hljs-number">0</span>
-        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
+        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> values:
             total += value
         <span class="hljs-keyword">if</span> total % <span class="hljs-number">2</span> != <span class="hljs-number">0</span>:
             <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
         target = total // <span class="hljs-number">2</span>
         reachable = [<span class="hljs-literal">False</span>] * (target + <span class="hljs-number">1</span>)
         reachable[<span class="hljs-number">0</span>] = <span class="hljs-literal">True</span>
-        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
-            <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(target, value - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
-                <span class="hljs-keyword">if</span> reachable[c - value]:
-                    reachable[c] = <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> values:
+            <span class="hljs-keyword">for</span> capacity <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(target, value - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+                <span class="hljs-keyword">if</span> reachable[capacity - value]:
+                    reachable[capacity] = <span class="hljs-literal">True</span>
         <span class="hljs-keyword">return</span> reachable[target]</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Dynamic-Programming/">« Dynamic programming</a></span><span><a rel="next" href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Dynamic-Programming/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

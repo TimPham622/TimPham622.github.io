@@ -37,14 +37,18 @@ WHILE j ≥ 0
 17
 18
 19
-20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+20
+21
+22</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Merge backwards to avoid overwriting unread values.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> m,vector&lt;<span class="hljs-type">int</span>&gt;&amp; b,<span class="hljs-type">int</span> n)</span></span>{
-        <span class="hljs-type">int</span> i=m<span class="hljs-number">-1</span>,j=n<span class="hljs-number">-1</span>,k=m+n<span class="hljs-number">-1</span>;
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> m, vector&lt;<span class="hljs-type">int</span>&gt;&amp; b, <span class="hljs-type">int</span> n)</span> </span>{
+        <span class="hljs-type">int</span> i = m - <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> j = n - <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> k = m + n - <span class="hljs-number">1</span>;
         <span class="hljs-keyword">while</span> (j &gt;= <span class="hljs-number">0</span>) {
             <span class="hljs-keyword">if</span> (i &gt;= <span class="hljs-number">0</span> &amp;&amp; a[i] &gt; b[j]) {
                 a[k] = a[i];
@@ -66,16 +70,20 @@ WHILE j ≥ 0
 7
 8
 9
-10</pre><pre><code><span class="hljs-comment"># Merge backwards to avoid overwriting unread values.</span>
+10
+11
+12</pre><pre><code><span class="hljs-comment"># Merge backwards to avoid overwriting unread values.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">self,a,m,b,n</span>):
-        i,j,k=m-<span class="hljs-number">1</span>,n-<span class="hljs-number">1</span>,m+n-<span class="hljs-number">1</span>
-        <span class="hljs-keyword">while</span> j&gt;=<span class="hljs-number">0</span>:
-            <span class="hljs-keyword">if</span> i&gt;=<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> a[i]&gt;b[j]:
-                a[k]=a[i];i-=<span class="hljs-number">1</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">self, a, m, b, n</span>):
+        i, j, k = m - <span class="hljs-number">1</span>, n - <span class="hljs-number">1</span>, m + n - <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> j &gt;= <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">if</span> i &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> a[i] &gt; b[j]:
+                a[k] = a[i]
+                i -= <span class="hljs-number">1</span>
             <span class="hljs-keyword">else</span>:
-                a[k]=b[j];j-=<span class="hljs-number">1</span>
-            k-=<span class="hljs-number">1</span></code></pre></div></details></div></details><h2 id="b-215-kth-largest-element-in-an-array" class="section-heading"><span class="letter">B</span><span>215. Kth Largest Element in an Array</span></h2><p><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/">LeetCode 215 — Medium</a></p>
+                a[k] = b[j]
+                j -= <span class="hljs-number">1</span>
+            k -= <span class="hljs-number">1</span></code></pre></div></details></div></details><h2 id="b-215-kth-largest-element-in-an-array" class="section-heading"><span class="letter">B</span><span>215. Kth Largest Element in an Array</span></h2><p><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/">LeetCode 215 — Medium</a></p>
 <p>Find the kth largest value, counting equal occurrences separately.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>The kth largest is the element at zero-based position <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">n-k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> in ascending order. Partition around a pivot and discard the region that cannot contain that position. For <code>[4,1,4,7,2]</code> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See <a href="/DSA-Guide/Efficient-Sorting/#c-quickselect">Quickselect</a>.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -124,18 +132,36 @@ WHILE true
 24
 25
 26
-27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Partition around a pivot and keep the target region.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findKthLargest</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> k)</span></span>{
-        <span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;<span class="hljs-type">int</span> lo=<span class="hljs-number">0</span>,hi=a.<span class="hljs-built_in">size</span>(),t=hi-k;
-        <span class="hljs-keyword">while</span>(<span class="hljs-literal">true</span>){
-            <span class="hljs-type">int</span> p=a[<span class="hljs-built_in">uniform_int_distribution</span>&lt;<span class="hljs-type">int</span>&gt;(lo,hi<span class="hljs-number">-1</span>)(rng)];
-            <span class="hljs-type">int</span> l=lo,i=lo,r=hi;
-            <span class="hljs-keyword">while</span>(i&lt;r){
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findKthLargest</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> k)</span> </span>{
+        <span class="hljs-function">mt19937 <span class="hljs-title">random_generator</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
+        <span class="hljs-type">int</span> lower_limit = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> upper_limit = a.<span class="hljs-built_in">size</span>();
+        <span class="hljs-type">int</span> t = upper_limit - k;
+        <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+            <span class="hljs-type">int</span> p =
+                a[<span class="hljs-built_in">uniform_int_distribution</span>&lt;<span class="hljs-type">int</span>&gt;(lower_limit, upper_limit - <span class="hljs-number">1</span>)(random_generator)];
+            <span class="hljs-type">int</span> l = lower_limit;
+            <span class="hljs-type">int</span> i = lower_limit;
+            <span class="hljs-type">int</span> r = upper_limit;
+            <span class="hljs-keyword">while</span> (i &lt; r) {
                 <span class="hljs-keyword">if</span> (a[i] &lt; p) {
                     <span class="hljs-built_in">swap</span>(a[l], a[i]);
                     l++;
@@ -147,7 +173,13 @@ WHILE true
                     i++;
                 }
             }
-            <span class="hljs-keyword">if</span>(t&lt;l)hi=l;<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(t&gt;=r)lo=r;<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> a[t];
+            <span class="hljs-keyword">if</span> (t &lt; l) {
+                upper_limit = l;
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (t &gt;= r) {
+                lower_limit = r;
+            } <span class="hljs-keyword">else</span> {
+                <span class="hljs-keyword">return</span> a[t];
+            }
         }
     }
 };</code></pre></div></details><p>Python</p>
@@ -169,25 +201,43 @@ WHILE true
 16
 17
 18
-19</pre><pre><code><span class="hljs-keyword">import</span> random
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28</pre><pre><code><span class="hljs-keyword">import</span> random
+
+
 <span class="hljs-comment"># Partition around a pivot and keep the target region.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findKthLargest</span>(<span class="hljs-params">self,a,k</span>):
-        lo,hi,t=<span class="hljs-number">0</span>,<span class="hljs-built_in">len</span>(a),<span class="hljs-built_in">len</span>(a)-k
-        rng=random.Random(<span class="hljs-number">23</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">findKthLargest</span>(<span class="hljs-params">self, a, k</span>):
+        lower_limit, upper_limit, t = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a), <span class="hljs-built_in">len</span>(a) - k
+        random_generator = random.Random(<span class="hljs-number">23</span>)
         <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
-            p=a[rng.randrange(lo,hi)]
-            l=i=lo;r=hi
-            <span class="hljs-keyword">while</span> i&lt;r:
-                <span class="hljs-keyword">if</span> a[i]&lt;p:
-                    a[l],a[i]=a[i],a[l];l+=<span class="hljs-number">1</span>;i+=<span class="hljs-number">1</span>
-                <span class="hljs-keyword">elif</span> a[i]&gt;p:
-                    r-=<span class="hljs-number">1</span>;a[i],a[r]=a[r],a[i]
+            p = a[random_generator.randrange(lower_limit, upper_limit)]
+            l = i = lower_limit
+            r = upper_limit
+            <span class="hljs-keyword">while</span> i &lt; r:
+                <span class="hljs-keyword">if</span> a[i] &lt; p:
+                    a[l], a[i] = a[i], a[l]
+                    l += <span class="hljs-number">1</span>
+                    i += <span class="hljs-number">1</span>
+                <span class="hljs-keyword">elif</span> a[i] &gt; p:
+                    r -= <span class="hljs-number">1</span>
+                    a[i], a[r] = a[r], a[i]
                 <span class="hljs-keyword">else</span>:
-                    i+=<span class="hljs-number">1</span>
-            <span class="hljs-keyword">if</span> t&lt;l:hi=l
-            <span class="hljs-keyword">elif</span> t&gt;=r:lo=r
-            <span class="hljs-keyword">else</span>:<span class="hljs-keyword">return</span> a[t]</code></pre></div></details></div></details><h2 id="c-75-sort-colors" class="section-heading"><span class="letter">C</span><span>75. Sort Colors</span></h2><p><a href="https://leetcode.com/problems/sort-colors/">LeetCode 75 — Medium</a></p>
+                    i += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> t &lt; l:
+                upper_limit = l
+            <span class="hljs-keyword">elif</span> t &gt;= r:
+                lower_limit = r
+            <span class="hljs-keyword">else</span>:
+                <span class="hljs-keyword">return</span> a[t]</code></pre></div></details></div></details><h2 id="c-75-sort-colors" class="section-heading"><span class="letter">C</span><span>75. Sort Colors</span></h2><p><a href="https://leetcode.com/problems/sort-colors/">LeetCode 75 — Medium</a></p>
 <p>Rearrange an array containing only 0, 1 and 2 in ascending order, in place.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>This is three-way partitioning with pivot 1. Keep all zeros to the left, twos to the right and ones in the middle. In <code>[2,0,1,2,0]</code>, swapping the first 2 to the right brings an unchecked 0 into the current position. Recheck it rather than advancing the scan. See <a href="/DSA-Guide/Efficient-Sorting/#a-partitioning">Partitioning</a>.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -233,9 +283,9 @@ WHILE i &lt; hi
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Maintain regions for zeros, ones and twos.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sortColors</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sortColors</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span> </span>{
         <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;
         <span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
         <span class="hljs-type">int</span> right = a.<span class="hljs-built_in">size</span>();
@@ -270,7 +320,7 @@ WHILE i &lt; hi
 15
 16</pre><pre><code><span class="hljs-comment"># Maintain regions for zeros, ones and twos.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">sortColors</span>(<span class="hljs-params">self,a</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">sortColors</span>(<span class="hljs-params">self, a</span>):
         left = <span class="hljs-number">0</span>
         i = <span class="hljs-number">0</span>
         right = <span class="hljs-built_in">len</span>(a)

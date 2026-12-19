@@ -315,21 +315,39 @@ FUNCTION rectangle(r1,c1,r2,c2)
 93
 94
 95
-96</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-keyword">using</span> ll = <span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+
 <span class="hljs-comment">// Keep one copy of each consecutive value.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">unique_prefix</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">unique_prefix</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values)</span> </span>{
     <span class="hljs-type">int</span> write = <span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : a) {
-        <span class="hljs-keyword">if</span> (write == <span class="hljs-number">0</span> || value != a[write - <span class="hljs-number">1</span>]) {
-            a[write] = value;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value : values) {
+        <span class="hljs-keyword">if</span> (write == <span class="hljs-number">0</span> || value != values[write - <span class="hljs-number">1</span>]) {
+            values[write] = value;
             write++;
         }
     }
     <span class="hljs-keyword">return</span> write;
 }
+
 <span class="hljs-comment">// Shrink the window until all characters are unique.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longest_unique</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span> </span>{
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">count</span><span class="hljs-params">(<span class="hljs-number">26</span>, <span class="hljs-number">0</span>)</span></span>;
@@ -348,29 +366,33 @@ FUNCTION rectangle(r1,c1,r2,c2)
     }
     <span class="hljs-keyword">return</span> best;
 }
+
 <span class="hljs-comment">// Shrink each qualifying window to minimise its length.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">min_window</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,ll target)</span></span>{
-    <span class="hljs-type">int</span> n = a.<span class="hljs-built_in">size</span>();
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">min_window</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, ll target)</span> </span>{
+    <span class="hljs-type">int</span> n = values.<span class="hljs-built_in">size</span>();
     <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>;
     <span class="hljs-type">int</span> best = n + <span class="hljs-number">1</span>;
     ll sum = <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">0</span>; right &lt; n; right++) {
-        sum += a[right];
+        sum += values[right];
         <span class="hljs-keyword">while</span> (sum &gt;= target) {
             best = <span class="hljs-built_in">min</span>(best, right - left + <span class="hljs-number">1</span>);
-            sum -= a[left];
+            sum -= values[left];
             left++;
         }
     }
-    <span class="hljs-keyword">if</span> (best == n + <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (best == n + <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
     <span class="hljs-keyword">return</span> best;
 }
+
 <span class="hljs-comment">// Compare prefix sums for every pair of endpoints.</span>
-<span class="hljs-function">ll <span class="hljs-title">count_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, ll k)</span> </span>{
-    <span class="hljs-type">int</span> n = a.<span class="hljs-built_in">size</span>();
+<span class="hljs-function">ll <span class="hljs-title">count_sum</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, ll k)</span> </span>{
+    <span class="hljs-type">int</span> n = values.<span class="hljs-built_in">size</span>();
     <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">prefix</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>)</span></span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
-        prefix[i + <span class="hljs-number">1</span>] = prefix[i] + a[i];
+        prefix[i + <span class="hljs-number">1</span>] = prefix[i] + values[i];
     }
     ll answer = <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">1</span>; right &lt;= n; right++) {
@@ -382,6 +404,7 @@ FUNCTION rectangle(r1,c1,r2,c2)
     }
     <span class="hljs-keyword">return</span> answer;
 }
+
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">RangeUpdate</span> {
     <span class="hljs-type">int</span> left;
     <span class="hljs-type">int</span> right;
@@ -389,27 +412,36 @@ FUNCTION rectangle(r1,c1,r2,c2)
 };
 
 <span class="hljs-comment">// Mark range boundaries, then accumulate their effects.</span>
-<span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">updates</span><span class="hljs-params">(vector&lt;ll&gt; a, <span class="hljs-type">const</span> vector&lt;RangeUpdate&gt;&amp; changes)</span> </span>{
-    <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">d</span><span class="hljs-params">(a.size() + <span class="hljs-number">1</span>)</span></span>;
+<span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">updates</span><span class="hljs-params">(vector&lt;ll&gt; values, <span class="hljs-type">const</span> vector&lt;RangeUpdate&gt;&amp; changes)</span> </span>{
+    <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">d</span><span class="hljs-params">(values.size() + <span class="hljs-number">1</span>)</span></span>;
     ll run = <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> RangeUpdate&amp; change : changes) {
         d[change.left] += change.value;
         d[change.right] -= change.value;
     }
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">size_t</span> i=<span class="hljs-number">0</span>;i&lt;a.<span class="hljs-built_in">size</span>();++i){run+=d[i];a[i]+=run;}
-    <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i &lt; values.<span class="hljs-built_in">size</span>(); ++i) {
+        run += d[i];
+        values[i] += run;
+    }
+    <span class="hljs-keyword">return</span> values;
 }
+
 <span class="hljs-comment">// Build cumulative sums using inclusion-exclusion.</span>
-vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; a){
-    <span class="hljs-type">int</span> R=a.<span class="hljs-built_in">size</span>(),C=R?a[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>():<span class="hljs-number">0</span>;
-    vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">p</span>(R<span class="hljs-number">+1</span>,<span class="hljs-built_in">vector</span>&lt;ll&gt;(C<span class="hljs-number">+1</span>));
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> r=<span class="hljs-number">0</span>;r&lt;R;++r)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;C;++c)
-        p[r<span class="hljs-number">+1</span>][c<span class="hljs-number">+1</span>]=a[r][c]+p[r][c<span class="hljs-number">+1</span>]+p[r<span class="hljs-number">+1</span>][c]-p[r][c];
+vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; values) {
+    <span class="hljs-type">int</span> R = values.<span class="hljs-built_in">size</span>();
+    <span class="hljs-type">int</span> C = R ? values[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>() : <span class="hljs-number">0</span>;
+    vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">p</span>(R + <span class="hljs-number">1</span>, <span class="hljs-built_in">vector</span>&lt;ll&gt;(C + <span class="hljs-number">1</span>));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> r = <span class="hljs-number">0</span>; r &lt; R; ++r) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> c = <span class="hljs-number">0</span>; c &lt; C; ++c) {
+            p[r + <span class="hljs-number">1</span>][c + <span class="hljs-number">1</span>] = values[r][c] + p[r][c + <span class="hljs-number">1</span>] + p[r + <span class="hljs-number">1</span>][c] - p[r][c];
+        }
+    }
     <span class="hljs-keyword">return</span> p;
 }
+
 <span class="hljs-comment">// Subtract overlapping prefix regions to isolate the rectangle.</span>
-<span class="hljs-function">ll <span class="hljs-title">rectangle</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;ll&gt;&gt;&amp; p,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> c,<span class="hljs-type">int</span> R,<span class="hljs-type">int</span> C)</span></span>{
-    <span class="hljs-keyword">return</span> p[R][C]-p[r][C]-p[R][c]+p[r][c];
+<span class="hljs-function">ll <span class="hljs-title">rectangle</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;ll&gt;&gt;&amp; p, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> c, <span class="hljs-type">int</span> R, <span class="hljs-type">int</span> C)</span> </span>{
+    <span class="hljs-keyword">return</span> p[R][C] - p[r][C] - p[R][c] + p[r][c];
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -490,14 +522,21 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
 78
 79
 80
-81</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">unique_prefix</span>(<span class="hljs-params">a</span>):
-    w=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-        <span class="hljs-keyword">if</span> w==<span class="hljs-number">0</span> <span class="hljs-keyword">or</span> x!=a[w-<span class="hljs-number">1</span>]:
-            a[w]=x
-            w+=<span class="hljs-number">1</span>
+81
+82
+83
+84
+85
+86
+87</pre><pre><code><span class="hljs-comment"># Keep one copy of each consecutive value.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">unique_prefix</span>(<span class="hljs-params">values</span>):
+    w = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> values:
+        <span class="hljs-keyword">if</span> w == <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> x != values[w - <span class="hljs-number">1</span>]:
+            values[w] = x
+            w += <span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> w
+
 
 <span class="hljs-comment"># Shrink the window until all characters are unique.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_unique</span>(<span class="hljs-params">s</span>):
@@ -505,34 +544,36 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
     left = <span class="hljs-number">0</span>
     best = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(s)):
-        letter = <span class="hljs-built_in">ord</span>(s[right]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&#x27;a&#x27;</span>)
+        letter = <span class="hljs-built_in">ord</span>(s[right]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;a&quot;</span>)
         count[letter] += <span class="hljs-number">1</span>
         <span class="hljs-keyword">while</span> count[letter] &gt; <span class="hljs-number">1</span>:
-            removed = <span class="hljs-built_in">ord</span>(s[left]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&#x27;a&#x27;</span>)
+            removed = <span class="hljs-built_in">ord</span>(s[left]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;a&quot;</span>)
             count[removed] -= <span class="hljs-number">1</span>
             left += <span class="hljs-number">1</span>
         best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
     <span class="hljs-keyword">return</span> best
 
+
 <span class="hljs-comment"># Shrink each qualifying window to minimise its length.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">min_window</span>(<span class="hljs-params">a,target</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">min_window</span>(<span class="hljs-params">values, target</span>):
     left = <span class="hljs-number">0</span>
     total = <span class="hljs-number">0</span>
-    best = <span class="hljs-built_in">len</span>(a) + <span class="hljs-number">1</span>
-    <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(a)):
-        total += a[right]
+    best = <span class="hljs-built_in">len</span>(values) + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(values)):
+        total += values[right]
         <span class="hljs-keyword">while</span> total &gt;= target:
             best = <span class="hljs-built_in">min</span>(best, right - left + <span class="hljs-number">1</span>)
-            total -= a[left]
+            total -= values[left]
             left += <span class="hljs-number">1</span>
-    <span class="hljs-keyword">if</span> best &gt; <span class="hljs-built_in">len</span>(a):
+    <span class="hljs-keyword">if</span> best &gt; <span class="hljs-built_in">len</span>(values):
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
     <span class="hljs-keyword">return</span> best
 
+
 <span class="hljs-comment"># Compare prefix sums for every pair of endpoints.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum</span>(<span class="hljs-params">a, k</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum</span>(<span class="hljs-params">values, k</span>):
     prefix = [<span class="hljs-number">0</span>]
-    <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> a:
+    <span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> values:
         prefix.append(prefix[-<span class="hljs-number">1</span>] + value)
     answer = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(prefix)):
@@ -541,33 +582,36 @@ vector&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">prefix2</span>(<span 
                 answer += <span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> answer
 
+
 <span class="hljs-comment"># Mark range boundaries, then accumulate their effects.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">updates</span>(<span class="hljs-params">a,changes</span>):
-    d=[<span class="hljs-number">0</span>]*(<span class="hljs-built_in">len</span>(a)+<span class="hljs-number">1</span>)
-    <span class="hljs-keyword">for</span> l,r,v <span class="hljs-keyword">in</span> changes:
-        d[l]+=v
-        d[r]-=v
-    run=<span class="hljs-number">0</span>
-    out=[]
-    <span class="hljs-keyword">for</span> i,x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
-        run+=d[i]
-        out.append(x+run)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">updates</span>(<span class="hljs-params">values, changes</span>):
+    d = [<span class="hljs-number">0</span>] * (<span class="hljs-built_in">len</span>(values) + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> l, r, v <span class="hljs-keyword">in</span> changes:
+        d[l] += v
+        d[r] -= v
+    run = <span class="hljs-number">0</span>
+    out = []
+    <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(values):
+        run += d[i]
+        out.append(x + run)
     <span class="hljs-keyword">return</span> out
 
+
 <span class="hljs-comment"># Build cumulative sums using inclusion-exclusion.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">prefix2</span>(<span class="hljs-params">a</span>):
-    R = <span class="hljs-built_in">len</span>(a)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">prefix2</span>(<span class="hljs-params">values</span>):
+    R = <span class="hljs-built_in">len</span>(values)
     C = <span class="hljs-number">0</span>
     <span class="hljs-keyword">if</span> R &gt; <span class="hljs-number">0</span>:
-        C = <span class="hljs-built_in">len</span>(a[<span class="hljs-number">0</span>])
+        C = <span class="hljs-built_in">len</span>(values[<span class="hljs-number">0</span>])
     p = []
     <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(R + <span class="hljs-number">1</span>):
         p.append([<span class="hljs-number">0</span>] * (C + <span class="hljs-number">1</span>))
     <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(R):
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(C):
-            p[r+<span class="hljs-number">1</span>][c+<span class="hljs-number">1</span>]=a[r][c]+p[r][c+<span class="hljs-number">1</span>]+p[r+<span class="hljs-number">1</span>][c]-p[r][c]
+            p[r + <span class="hljs-number">1</span>][c + <span class="hljs-number">1</span>] = values[r][c] + p[r][c + <span class="hljs-number">1</span>] + p[r + <span class="hljs-number">1</span>][c] - p[r][c]
     <span class="hljs-keyword">return</span> p
 
+
 <span class="hljs-comment"># Subtract overlapping prefix regions to isolate the rectangle.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">rectangle</span>(<span class="hljs-params">p,r,c,R,C</span>):
-    <span class="hljs-keyword">return</span> p[R][C]-p[r][C]-p[R][c]+p[r][c]</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Two-Dimensional/">« Two-dimensional arrays</a></span><span><a rel="next" href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Advanced-Patterns.md">View Markdown source</a></footer></article></main></div></body></html>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rectangle</span>(<span class="hljs-params">p, r, c, R, C</span>):
+    <span class="hljs-keyword">return</span> p[R][C] - p[r][C] - p[R][c] + p[r][c]</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Arrays/Two-Dimensional/">« Two-dimensional arrays</a></span><span><a rel="next" href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Arrays/Advanced-Patterns.md">View Markdown source</a></footer></article></main></div></body></html>

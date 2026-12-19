@@ -177,48 +177,76 @@ RETURN d</code></pre></div></details><p>A negative cycle is a directed cycle who
 56
 57
 58
-59</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-keyword">using</span> ll=<span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-keyword">using</span> ll = <span class="hljs-type">long</span> <span class="hljs-type">long</span>;
 <span class="hljs-comment">// Maintain the best known distance to each vertex.</span>
-<span class="hljs-type">const</span> ll INF=<span class="hljs-number">1LL</span>&lt;&lt;<span class="hljs-number">60</span>;
+<span class="hljs-type">const</span> ll INF = <span class="hljs-number">1LL</span> &lt;&lt; <span class="hljs-number">60</span>;
+
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span> {
     <span class="hljs-type">int</span> from;
     <span class="hljs-type">int</span> to;
     ll weight;
 };
-<span class="hljs-keyword">using</span> Graph=vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,ll&gt;&gt;&gt;;
+
+<span class="hljs-keyword">using</span> Graph = vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>, ll&gt;&gt;&gt;;
+
 <span class="hljs-comment">// Expand the closest unsettled vertex first.</span>
-<span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g,<span class="hljs-type">int</span> s,vector&lt;<span class="hljs-type">int</span>&gt;* parent=<span class="hljs-literal">nullptr</span>)</span></span>{
-    vector&lt;ll&gt;<span class="hljs-built_in">d</span>(g.<span class="hljs-built_in">size</span>(),INF);
-    <span class="hljs-keyword">if</span>(parent)parent-&gt;<span class="hljs-built_in">assign</span>(g.<span class="hljs-built_in">size</span>(),<span class="hljs-number">-1</span>);
-    priority_queue&lt;pair&lt;ll,<span class="hljs-type">int</span>&gt;,vector&lt;pair&lt;ll,<span class="hljs-type">int</span>&gt;&gt;,greater&lt;pair&lt;ll,<span class="hljs-type">int</span>&gt;&gt;&gt;q;
-    d[s]=<span class="hljs-number">0</span>;q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>,s});
-    <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
+<span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">const</span> Graph&amp; g, <span class="hljs-type">int</span> s, vector&lt;<span class="hljs-type">int</span>&gt;* parent = <span class="hljs-literal">nullptr</span>)</span> </span>{
+    <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">d</span><span class="hljs-params">(g.size(), INF)</span></span>;
+    <span class="hljs-keyword">if</span> (parent) {
+        parent-&gt;<span class="hljs-built_in">assign</span>(g.<span class="hljs-built_in">size</span>(), <span class="hljs-number">-1</span>);
+    }
+    priority_queue&lt;pair&lt;ll, <span class="hljs-type">int</span>&gt;, vector&lt;pair&lt;ll, <span class="hljs-type">int</span>&gt;&gt;, greater&lt;pair&lt;ll, <span class="hljs-type">int</span>&gt;&gt;&gt; q;
+    d[s] = <span class="hljs-number">0</span>;
+    q.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>, s});
+    <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
         pair&lt;ll, <span class="hljs-type">int</span>&gt; entry = q.<span class="hljs-built_in">top</span>();
         q.<span class="hljs-built_in">pop</span>();
         ll distance = entry.first;
         <span class="hljs-type">int</span> u = entry.second;
-        <span class="hljs-keyword">if</span> (distance != d[u]) <span class="hljs-keyword">continue</span>;
+        <span class="hljs-keyword">if</span> (distance != d[u]) {
+            <span class="hljs-keyword">continue</span>;
+        }
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> pair&lt;<span class="hljs-type">int</span>, ll&gt;&amp; edge : g[u]) {
             <span class="hljs-type">int</span> v = edge.first;
             ll weight = edge.second;
             ll candidate = distance + weight;
             <span class="hljs-keyword">if</span> (candidate &lt; d[v]) {
                 d[v] = candidate;
-                <span class="hljs-keyword">if</span> (parent) (*parent)[v] = u;
+                <span class="hljs-keyword">if</span> (parent) {
+                    (*parent)[v] = u;
+                }
                 q.<span class="hljs-built_in">push</span>({d[v], v});
             }
         }
     }
     <span class="hljs-keyword">return</span> d;
 }
+
 <span class="hljs-comment">// Relax every edge repeatedly and check for negative cycles.</span>
-optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; edges,<span class="hljs-type">int</span> s){
-    vector&lt;ll&gt;<span class="hljs-built_in">d</span>(n,INF);d[s]=<span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;k&lt;n;++k){
-        <span class="hljs-type">bool</span> changed=<span class="hljs-literal">false</span>;
+optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<span class="hljs-type">int</span> n, <span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; edges, <span class="hljs-type">int</span> s) {
+    <span class="hljs-function">vector&lt;ll&gt; <span class="hljs-title">d</span><span class="hljs-params">(n, INF)</span></span>;
+    d[s] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt; n; ++k) {
+        <span class="hljs-type">bool</span> changed = <span class="hljs-literal">false</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> Edge&amp; edge : edges) {
             <span class="hljs-type">int</span> u = edge.from;
             <span class="hljs-type">int</span> v = edge.to;
@@ -227,12 +255,16 @@ optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<spa
                 changed = <span class="hljs-literal">true</span>;
             }
         }
-        <span class="hljs-keyword">if</span>(!changed)<span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">if</span> (!changed) {
+            <span class="hljs-keyword">break</span>;
+        }
     }
     <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> Edge&amp; edge : edges) {
         <span class="hljs-type">int</span> u = edge.from;
         <span class="hljs-type">int</span> v = edge.to;
-        <span class="hljs-keyword">if</span> (d[u] != INF &amp;&amp; d[u] + edge.weight &lt; d[v]) <span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
+        <span class="hljs-keyword">if</span> (d[u] != INF &amp;&amp; d[u] + edge.weight &lt; d[v]) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">nullopt</span>;
+        }
     }
     <span class="hljs-keyword">return</span> d;
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -279,45 +311,59 @@ optional&lt;vector&lt;ll&gt;&gt; <span class="hljs-built_in">bellman</span>(<spa
 42
 43
 44
-45</pre><pre><code><span class="hljs-keyword">import</span> heapq
+45
+46
+47
+48
+49
+50
+51
+52</pre><pre><code><span class="hljs-keyword">import</span> heapq
+
 <span class="hljs-comment"># Maintain the best known distance to each vertex.</span>
-INF=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+INF = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+
+
 <span class="hljs-comment"># Expand the closest unsettled vertex first.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">dijkstra</span>(<span class="hljs-params">g,s,parent=<span class="hljs-literal">None</span></span>):
-    d=[INF]*<span class="hljs-built_in">len</span>(g);d[s]=<span class="hljs-number">0</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dijkstra</span>(<span class="hljs-params">g, s, parent=<span class="hljs-literal">None</span></span>):
+    d = [INF] * <span class="hljs-built_in">len</span>(g)
+    d[s] = <span class="hljs-number">0</span>
     <span class="hljs-keyword">if</span> parent <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-        parent[:]=[-<span class="hljs-number">1</span>]*<span class="hljs-built_in">len</span>(g)
-    q=[(<span class="hljs-number">0</span>,s)]
+        parent[:] = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(g)
+    q = [(<span class="hljs-number">0</span>, s)]
     <span class="hljs-keyword">while</span> q:
-        du,u=heapq.heappop(q)
-        <span class="hljs-keyword">if</span> du!=d[u]:
+        du, u = heapq.heappop(q)
+        <span class="hljs-keyword">if</span> du != d[u]:
             <span class="hljs-keyword">continue</span>
-        <span class="hljs-keyword">for</span> v,w <span class="hljs-keyword">in</span> g[u]:
-            <span class="hljs-keyword">if</span> du+w&lt;d[v]:
-                d[v]=du+w
+        <span class="hljs-keyword">for</span> v, w <span class="hljs-keyword">in</span> g[u]:
+            <span class="hljs-keyword">if</span> du + w &lt; d[v]:
+                d[v] = du + w
                 <span class="hljs-keyword">if</span> parent <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                    parent[v]=u
-                heapq.heappush(q,(d[v],v))
+                    parent[v] = u
+                heapq.heappush(q, (d[v], v))
     <span class="hljs-keyword">return</span> d
 
+
 <span class="hljs-comment"># Follow predecessors backwards to reconstruct the path.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">route</span>(<span class="hljs-params">parent,d,s,t</span>):
-    <span class="hljs-keyword">if</span> d[t]==INF:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">route</span>(<span class="hljs-params">parent, d, s, t</span>):
+    <span class="hljs-keyword">if</span> d[t] == INF:
         <span class="hljs-keyword">return</span> []
-    path=[t]
-    <span class="hljs-keyword">while</span> path[-<span class="hljs-number">1</span>]!=s:
+    path = [t]
+    <span class="hljs-keyword">while</span> path[-<span class="hljs-number">1</span>] != s:
         path.append(parent[path[-<span class="hljs-number">1</span>]])
     <span class="hljs-keyword">return</span> path[::-<span class="hljs-number">1</span>]
 
+
 <span class="hljs-comment"># Relax every edge repeatedly and check for negative cycles.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">bellman</span>(<span class="hljs-params">n,edges,s</span>):
-    d=[INF]*n;d[s]=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n-<span class="hljs-number">1</span>):
-        changed=<span class="hljs-literal">False</span>
-        <span class="hljs-keyword">for</span> u,v,w <span class="hljs-keyword">in</span> edges:
-            <span class="hljs-keyword">if</span> d[u]!=INF <span class="hljs-keyword">and</span> d[u]+w&lt;d[v]:
-                d[v]=d[u]+w
-                changed=<span class="hljs-literal">True</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bellman</span>(<span class="hljs-params">n, edges, s</span>):
+    d = [INF] * n
+    d[s] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>):
+        changed = <span class="hljs-literal">False</span>
+        <span class="hljs-keyword">for</span> u, v, w <span class="hljs-keyword">in</span> edges:
+            <span class="hljs-keyword">if</span> d[u] != INF <span class="hljs-keyword">and</span> d[u] + w &lt; d[v]:
+                d[v] = d[u] + w
+                changed = <span class="hljs-literal">True</span>
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> changed:
             <span class="hljs-keyword">break</span>
     <span class="hljs-keyword">for</span> u, v, w <span class="hljs-keyword">in</span> edges:

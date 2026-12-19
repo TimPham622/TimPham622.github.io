@@ -177,54 +177,72 @@ FOR EACH (u, v) IN edges
 45
 46
 47
-48</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-keyword">using</span> Edge = tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;;
+<span class="hljs-keyword">using</span> Edge = tuple&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
 <span class="hljs-keyword">using</span> Matrix = vector&lt;vector&lt;optional&lt;<span class="hljs-type">int</span>&gt;&gt;&gt;;
-<span class="hljs-keyword">using</span> Adj = vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt;;
+<span class="hljs-keyword">using</span> Adj = vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&gt;;
 
 <span class="hljs-comment">// Mark each edge at its endpoint indices.</span>
 <span class="hljs-function">Matrix <span class="hljs-title">to_matrix</span><span class="hljs-params">(<span class="hljs-type">int</span> n, <span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; edges, <span class="hljs-type">bool</span> directed)</span> </span>{
     <span class="hljs-function">Matrix <span class="hljs-title">m</span><span class="hljs-params">(n, vector&lt;optional&lt;<span class="hljs-type">int</span>&gt;&gt;(n))</span></span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [u,v,w] : edges) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [u, v, w] : edges) {
         m[u][v] = w;
-        <span class="hljs-keyword">if</span> (!directed) m[v][u] = w;
+        <span class="hljs-keyword">if</span> (!directed) {
+            m[v][u] = w;
+        }
     }
     <span class="hljs-keyword">return</span> m;
 }
 
 <span class="hljs-comment">// Store neighbours together for each vertex.</span>
 <span class="hljs-function">Adj <span class="hljs-title">to_adj</span><span class="hljs-params">(<span class="hljs-type">int</span> n, <span class="hljs-type">const</span> vector&lt;Edge&gt;&amp; edges, <span class="hljs-type">bool</span> directed)</span> </span>{
-    <span class="hljs-function">Adj <span class="hljs-title">adj</span><span class="hljs-params">(n)</span></span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [u,v,w] : edges) {
-        adj[u].<span class="hljs-built_in">push_back</span>({v,w});
-        <span class="hljs-keyword">if</span> (!directed) adj[v].<span class="hljs-built_in">push_back</span>({u,w});
+    <span class="hljs-function">Adj <span class="hljs-title">adjacency_list</span><span class="hljs-params">(n)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [u, v, w] : edges) {
+        adjacency_list[u].<span class="hljs-built_in">push_back</span>({v, w});
+        <span class="hljs-keyword">if</span> (!directed) {
+            adjacency_list[v].<span class="hljs-built_in">push_back</span>({u, w});
+        }
     }
-    <span class="hljs-keyword">return</span> adj;
+    <span class="hljs-keyword">return</span> adjacency_list;
 }
 
 <span class="hljs-comment">// Read each represented edge once.</span>
 <span class="hljs-function">vector&lt;Edge&gt; <span class="hljs-title">from_matrix</span><span class="hljs-params">(<span class="hljs-type">const</span> Matrix&amp; m, <span class="hljs-type">bool</span> directed)</span> </span>{
     vector&lt;Edge&gt; edges;
     <span class="hljs-type">int</span> n = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(m.<span class="hljs-built_in">size</span>());
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>; u&lt;n; ++u)
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v=<span class="hljs-number">0</span>; v&lt;n; ++v)
-            <span class="hljs-keyword">if</span> ((directed || u&lt;v) &amp;&amp; m[u][v].<span class="hljs-built_in">has_value</span>())
-                edges.<span class="hljs-built_in">emplace_back</span>(u,v,*m[u][v]);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; n; ++u) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = <span class="hljs-number">0</span>; v &lt; n; ++v) {
+            <span class="hljs-keyword">if</span> ((directed || u &lt; v) &amp;&amp; m[u][v].<span class="hljs-built_in">has_value</span>()) {
+                edges.<span class="hljs-built_in">emplace_back</span>(u, v, *m[u][v]);
+            }
+        }
+    }
     <span class="hljs-keyword">return</span> edges;
 }
 
 <span class="hljs-comment">// Avoid emitting both directions of an undirected edge.</span>
-<span class="hljs-function">vector&lt;Edge&gt; <span class="hljs-title">from_adj</span><span class="hljs-params">(<span class="hljs-type">const</span> Adj&amp; adj, <span class="hljs-type">bool</span> directed)</span> </span>{
+<span class="hljs-function">vector&lt;Edge&gt; <span class="hljs-title">from_adj</span><span class="hljs-params">(<span class="hljs-type">const</span> Adj&amp; adjacency_list, <span class="hljs-type">bool</span> directed)</span> </span>{
     vector&lt;Edge&gt; edges;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>; u&lt;<span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(adj.<span class="hljs-built_in">size</span>()); ++u)
-        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [v,w] : adj[u])
-            <span class="hljs-keyword">if</span> (directed || u&lt;v)
-                edges.<span class="hljs-built_in">emplace_back</span>(u,v,w);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt; <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(adjacency_list.<span class="hljs-built_in">size</span>()); ++u) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> [v, w] : adjacency_list[u]) {
+            <span class="hljs-keyword">if</span> (directed || u &lt; v) {
+                edges.<span class="hljs-built_in">emplace_back</span>(u, v, w);
+            }
+        }
+    }
     <span class="hljs-keyword">return</span> edges;
-}
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -263,7 +281,10 @@ FOR EACH (u, v) IN edges
 37
 38
 39
-40</pre><pre><code><span class="hljs-comment"># Mark each edge at its endpoint indices.</span>
+40
+41
+42
+43</pre><pre><code><span class="hljs-comment"># Mark each edge at its endpoint indices.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_matrix</span>(<span class="hljs-params">n, edges, directed=<span class="hljs-literal">False</span></span>):
     m = []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
@@ -274,16 +295,18 @@ FOR EACH (u, v) IN edges
             m[v][u] = w
     <span class="hljs-keyword">return</span> m
 
+
 <span class="hljs-comment"># Store neighbours together for each vertex.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">to_adj</span>(<span class="hljs-params">n, edges, directed=<span class="hljs-literal">False</span></span>):
-    adj = []
+    adjacency_list = []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
-        adj.append([])
+        adjacency_list.append([])
     <span class="hljs-keyword">for</span> u, v, w <span class="hljs-keyword">in</span> edges:
-        adj[u].append((v, w))
+        adjacency_list[u].append((v, w))
         <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> directed:
-            adj[v].append((u, w))
-    <span class="hljs-keyword">return</span> adj
+            adjacency_list[v].append((u, w))
+    <span class="hljs-keyword">return</span> adjacency_list
+
 
 <span class="hljs-comment"># Read each represented edge once.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">from_matrix</span>(<span class="hljs-params">m, directed=<span class="hljs-literal">False</span></span>):
@@ -295,11 +318,12 @@ FOR EACH (u, v) IN edges
                 edges.append((u, v, weight))
     <span class="hljs-keyword">return</span> edges
 
+
 <span class="hljs-comment"># Avoid emitting both directions of an undirected edge.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">from_adj</span>(<span class="hljs-params">adj, directed=<span class="hljs-literal">False</span></span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">from_adj</span>(<span class="hljs-params">adjacency_list, directed=<span class="hljs-literal">False</span></span>):
     edges = []
-    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(adj)):
-        <span class="hljs-keyword">for</span> v, weight <span class="hljs-keyword">in</span> adj[u]:
+    <span class="hljs-keyword">for</span> u <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(adjacency_list)):
+        <span class="hljs-keyword">for</span> v, weight <span class="hljs-keyword">in</span> adjacency_list[u]:
             <span class="hljs-keyword">if</span> directed <span class="hljs-keyword">or</span> u &lt; v:
                 edges.append((u, v, weight))
     <span class="hljs-keyword">return</span> edges</code></pre></div></details><p>The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. Continue to <a href="/DSA-Guide/Graphs/">Graphs</a>, where we develop those algorithms.</p>

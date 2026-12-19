@@ -211,7 +211,12 @@
 67
 68
 69
-70</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+70
+71
+72
+73
+74
+75</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Schedule ready tasks by priority, respecting dependencies.</span>
@@ -222,16 +227,16 @@
 
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">LowerPriority</span> {
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">operator</span><span class="hljs-params">()</span><span class="hljs-params">(<span class="hljs-type">const</span> Ready&amp; a, <span class="hljs-type">const</span> Ready&amp; b)</span> <span class="hljs-type">const</span> </span>{
-        <span class="hljs-keyword">if</span> (a.priority != b.priority) <span class="hljs-keyword">return</span> a.priority &lt; b.priority;
-        <span class="hljs-keyword">return</span> a.id &gt; b.id;  <span class="hljs-comment">// Smaller ID wins an equal-priority tie.</span>
+        <span class="hljs-keyword">if</span> (a.priority != b.priority) {
+            <span class="hljs-keyword">return</span> a.priority &lt; b.priority;
+        }
+        <span class="hljs-keyword">return</span> a.id &gt; b.id; <span class="hljs-comment">// Smaller ID wins an equal-priority tie.</span>
     }
 };
 
 <span class="hljs-comment">// Track each task&#x27;s remaining prerequisite count.</span>
-std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">schedule</span>(
-    <span class="hljs-type">const</span> std::vector&lt;std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&amp; tasks,
-    <span class="hljs-type">const</span> std::vector&lt;std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&amp; dependencies
-) {
+std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">schedule</span>(<span class="hljs-type">const</span> std::vector&lt;std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&amp; tasks,
+                                         <span class="hljs-type">const</span> std::vector&lt;std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt;&amp; dependencies) {
     std::unordered_map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; priority;
     std::unordered_map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; remaining;
     std::unordered_map&lt;<span class="hljs-type">int</span>, std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; next;
@@ -239,8 +244,9 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
     <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; task : tasks) {
         <span class="hljs-type">int</span> id = task.first;
         <span class="hljs-type">int</span> urgency = task.second;
-        <span class="hljs-keyword">if</span> (priority.<span class="hljs-built_in">count</span>(id) != <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">if</span> (priority.<span class="hljs-built_in">count</span>(id) != <span class="hljs-number">0</span>) {
             <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;duplicate task ID&quot;</span>);
+        }
         priority[id] = urgency;
         remaining[id] = <span class="hljs-number">0</span>;
     }
@@ -248,8 +254,9 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
     <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; dependency : dependencies) {
         <span class="hljs-type">int</span> before = dependency.first;
         <span class="hljs-type">int</span> after = dependency.second;
-        <span class="hljs-keyword">if</span> (!priority.<span class="hljs-built_in">count</span>(before) || !priority.<span class="hljs-built_in">count</span>(after))
+        <span class="hljs-keyword">if</span> (!priority.<span class="hljs-built_in">count</span>(before) || !priority.<span class="hljs-built_in">count</span>(after)) {
             <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;unknown dependency endpoint&quot;</span>);
+        }
         next[before].<span class="hljs-built_in">push_back</span>(after);
         ++remaining[after];
     }
@@ -258,7 +265,9 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
     <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> std::pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&amp; task : tasks) {
         <span class="hljs-type">int</span> id = task.first;
         <span class="hljs-type">int</span> urgency = task.second;
-        <span class="hljs-keyword">if</span> (remaining[id] == <span class="hljs-number">0</span>) ready.<span class="hljs-built_in">push</span>({urgency, id});
+        <span class="hljs-keyword">if</span> (remaining[id] == <span class="hljs-number">0</span>) {
+            ready.<span class="hljs-built_in">push</span>({urgency, id});
+        }
     }
 
     std::vector&lt;<span class="hljs-type">int</span>&gt; order;
@@ -277,10 +286,11 @@ std::optional&lt;std::vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span
         }
     }
 
-    <span class="hljs-keyword">if</span> (order.<span class="hljs-built_in">size</span>() != tasks.<span class="hljs-built_in">size</span>()) <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+    <span class="hljs-keyword">if</span> (order.<span class="hljs-built_in">size</span>() != tasks.<span class="hljs-built_in">size</span>()) {
+        <span class="hljs-keyword">return</span> std::<span class="hljs-literal">nullopt</span>;
+    }
     <span class="hljs-keyword">return</span> order;
-}
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4

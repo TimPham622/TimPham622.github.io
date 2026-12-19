@@ -138,7 +138,35 @@
 53
 54
 55
-56</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Search partial assignments and prune unsatisfied clauses.</span>
@@ -149,20 +177,32 @@
         <span class="hljs-type">bool</span> unknown = <span class="hljs-literal">false</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> literal : clause) {
             <span class="hljs-type">int</span> value = assignment[<span class="hljs-built_in">abs</span>(literal)];
-            <span class="hljs-keyword">if</span> (value == <span class="hljs-number">-1</span>) unknown = <span class="hljs-literal">true</span>;
-            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ((literal &gt; <span class="hljs-number">0</span> &amp;&amp; value == <span class="hljs-number">1</span>) ||
-                     (literal &lt; <span class="hljs-number">0</span> &amp;&amp; value == <span class="hljs-number">0</span>)) satisfied = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">if</span> (value == <span class="hljs-number">-1</span>) {
+                unknown = <span class="hljs-literal">true</span>;
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ((literal &gt; <span class="hljs-number">0</span> &amp;&amp; value == <span class="hljs-number">1</span>) || (literal &lt; <span class="hljs-number">0</span> &amp;&amp; value == <span class="hljs-number">0</span>)) {
+                satisfied = <span class="hljs-literal">true</span>;
+            }
         }
-        <span class="hljs-keyword">if</span> (!satisfied &amp;&amp; !unknown) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
-        <span class="hljs-keyword">if</span> (!satisfied) allSatisfied = <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">if</span> (!satisfied &amp;&amp; !unknown) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        }
+        <span class="hljs-keyword">if</span> (!satisfied) {
+            allSatisfied = <span class="hljs-literal">false</span>;
+        }
     }
-    <span class="hljs-keyword">if</span> (allSatisfied) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">if</span> (allSatisfied) {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
 
     <span class="hljs-type">int</span> variable = <span class="hljs-number">1</span>;
-    <span class="hljs-keyword">while</span> (assignment[variable] != <span class="hljs-number">-1</span>) variable++;
+    <span class="hljs-keyword">while</span> (assignment[variable] != <span class="hljs-number">-1</span>) {
+        variable++;
+    }
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> value = <span class="hljs-number">0</span>; value &lt;= <span class="hljs-number">1</span>; value++) {
         assignment[variable] = value;
-        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">solve_sat</span>(clauses, assignment)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">solve_sat</span>(clauses, assignment)) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     assignment[variable] = <span class="hljs-number">-1</span>;
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
@@ -172,26 +212,42 @@
     <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">assignment</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>)</span></span>;
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">solve_sat</span>(clauses, assignment);
 }
+
 <span class="hljs-comment">// Fix the start city and enumerate remaining orders.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">tsp</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; w)</span></span>{
-    <span class="hljs-type">int</span> n=w.<span class="hljs-built_in">size</span>();<span class="hljs-keyword">if</span>(n&lt;=<span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">tsp</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; w)</span> </span>{
+    <span class="hljs-type">int</span> n = w.<span class="hljs-built_in">size</span>();
+    <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
     vector&lt;<span class="hljs-type">int</span>&gt; p;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> city = <span class="hljs-number">1</span>; city &lt; n; city++) {
         p.<span class="hljs-built_in">push_back</span>(city);
     }
-    <span class="hljs-type">long</span> <span class="hljs-type">long</span> best=numeric_limits&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;::<span class="hljs-built_in">max</span>();
-    <span class="hljs-keyword">do</span>{
-        <span class="hljs-type">long</span> <span class="hljs-type">long</span> cost=<span class="hljs-number">0</span>;<span class="hljs-type">int</span> u=<span class="hljs-number">0</span>;
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:p){cost+=w[u][v];u=v;}
-        cost+=w[u][<span class="hljs-number">0</span>];best=<span class="hljs-built_in">min</span>(best,cost);
-    }<span class="hljs-keyword">while</span>(<span class="hljs-built_in">next_permutation</span>(p.<span class="hljs-built_in">begin</span>(),p.<span class="hljs-built_in">end</span>()));
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> best = numeric_limits&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;::<span class="hljs-built_in">max</span>();
+    <span class="hljs-keyword">do</span> {
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> cost = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> u = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : p) {
+            cost += w[u][v];
+            u = v;
+        }
+        cost += w[u][<span class="hljs-number">0</span>];
+        best = <span class="hljs-built_in">min</span>(best, cost);
+    } <span class="hljs-keyword">while</span> (<span class="hljs-built_in">next_permutation</span>(p.<span class="hljs-built_in">begin</span>(), p.<span class="hljs-built_in">end</span>()));
     <span class="hljs-keyword">return</span> best;
 }
+
 <span class="hljs-comment">// Encode graph edges as low-cost tour steps.</span>
-vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">reduction</span>(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; adj){
-    <span class="hljs-type">int</span> n=adj.<span class="hljs-built_in">size</span>();vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">w</span>(n,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(n));
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;++j)
-        <span class="hljs-keyword">if</span>(i!=j)w[i][j]=adj[i][j]?<span class="hljs-number">1</span>:<span class="hljs-number">2</span>;
+vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">reduction</span>(<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; adjacency_list) {
+    <span class="hljs-type">int</span> n = adjacency_list.<span class="hljs-built_in">size</span>();
+    vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">w</span>(n, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(n));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; ++i) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; ++j) {
+            <span class="hljs-keyword">if</span> (i != j) {
+                w[i][j] = adjacency_list[i][j] ? <span class="hljs-number">1</span> : <span class="hljs-number">2</span>;
+            }
+        }
+    }
     <span class="hljs-keyword">return</span> w;
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -257,12 +313,18 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
 62
 63
 64
-65</pre><pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
+65
+66
+67
+68
+69</pre><pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> permutations
+
 
 <span class="hljs-comment"># Search partial assignments and prune unsatisfied clauses.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">sat</span>(<span class="hljs-params">n,clauses</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sat</span>(<span class="hljs-params">n, clauses</span>):
     assignment = [<span class="hljs-literal">None</span>] * (n + <span class="hljs-number">1</span>)
     <span class="hljs-keyword">return</span> solve_sat(clauses, assignment)
+
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">solve_sat</span>(<span class="hljs-params">clauses, assignment</span>):
     all_satisfied = <span class="hljs-literal">True</span>
@@ -292,31 +354,33 @@ vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs
     assignment[variable] = <span class="hljs-literal">None</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
 
+
 <span class="hljs-comment"># Fix the start city and enumerate remaining orders.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">tsp</span>(<span class="hljs-params">w</span>):
-    n=<span class="hljs-built_in">len</span>(w)
-    <span class="hljs-keyword">if</span> n&lt;=<span class="hljs-number">1</span>:
+    n = <span class="hljs-built_in">len</span>(w)
+    <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-    best=<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
-    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> permutations(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,n)):
-        cost=<span class="hljs-number">0</span>
-        u=<span class="hljs-number">0</span>
+    best = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> permutations(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n)):
+        cost = <span class="hljs-number">0</span>
+        u = <span class="hljs-number">0</span>
         <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> p:
-            cost+=w[u][v]
-            u=v
-        best=<span class="hljs-built_in">min</span>(best,cost+w[u][<span class="hljs-number">0</span>])
+            cost += w[u][v]
+            u = v
+        best = <span class="hljs-built_in">min</span>(best, cost + w[u][<span class="hljs-number">0</span>])
     <span class="hljs-keyword">return</span> best
 
+
 <span class="hljs-comment"># Encode graph edges as low-cost tour steps.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">reduction</span>(<span class="hljs-params">adj</span>):
-    n=<span class="hljs-built_in">len</span>(adj)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reduction</span>(<span class="hljs-params">adjacency_list</span>):
+    n = <span class="hljs-built_in">len</span>(adjacency_list)
     weights = []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
         row = []
         <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
             <span class="hljs-keyword">if</span> i == j:
                 row.append(<span class="hljs-number">0</span>)
-            <span class="hljs-keyword">elif</span> adj[i][j]:
+            <span class="hljs-keyword">elif</span> adjacency_list[i][j]:
                 row.append(<span class="hljs-number">1</span>)
             <span class="hljs-keyword">else</span>:
                 row.append(<span class="hljs-number">2</span>)

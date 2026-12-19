@@ -47,24 +47,48 @@ RETURN false</code></pre></div></details><p><span class="katex"><span class="kat
 19
 20
 21
-22</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Explore reachable vertices without visiting any twice.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">validPath</span><span class="hljs-params">(<span class="hljs-type">int</span> n,vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; edges,<span class="hljs-type">int</span> s,<span class="hljs-type">int</span> t)</span></span>{
-        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;<span class="hljs-built_in">g</span>(n);
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">validPath</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; edges, <span class="hljs-type">int</span> s, <span class="hljs-type">int</span> t)</span> </span>{
+        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">g</span>(n);
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; edge : edges) {
             <span class="hljs-type">int</span> u = edge[<span class="hljs-number">0</span>];
             <span class="hljs-type">int</span> v = edge[<span class="hljs-number">1</span>];
             g[u].<span class="hljs-built_in">push_back</span>(v);
             g[v].<span class="hljs-built_in">push_back</span>(u);
         }
-        vector&lt;<span class="hljs-type">bool</span>&gt;<span class="hljs-built_in">seen</span>(n);queue&lt;<span class="hljs-type">int</span>&gt;q;q.<span class="hljs-built_in">push</span>(s);seen[s]=<span class="hljs-literal">true</span>;
-        <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){
-            <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();<span class="hljs-keyword">if</span>(u==t)<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
-            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(!seen[v]){seen[v]=<span class="hljs-literal">true</span>;q.<span class="hljs-built_in">push</span>(v);}
+        <span class="hljs-function">vector&lt;<span class="hljs-type">bool</span>&gt; <span class="hljs-title">seen</span><span class="hljs-params">(n)</span></span>;
+        queue&lt;<span class="hljs-type">int</span>&gt; q;
+        q.<span class="hljs-built_in">push</span>(s);
+        seen[s] = <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-type">int</span> u = q.<span class="hljs-built_in">front</span>();
+            q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-keyword">if</span> (u == t) {
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+            }
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : g[u]) {
+                <span class="hljs-keyword">if</span> (!seen[v]) {
+                    seen[v] = <span class="hljs-literal">true</span>;
+                    q.<span class="hljs-built_in">push</span>(v);
+                }
+            }
         }
         <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
@@ -83,20 +107,32 @@ RETURN false</code></pre></div></details><p><span class="katex"><span class="kat
 12
 13
 14
-15</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+
 <span class="hljs-comment"># Explore reachable vertices without visiting any twice.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validPath</span>(<span class="hljs-params">self,n,edges,s,t</span>):
-        g=[[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
-        <span class="hljs-keyword">for</span> u,v <span class="hljs-keyword">in</span> edges:
-            g[u].append(v);g[v].append(u)
-        seen={s};q=deque([s])
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">validPath</span>(<span class="hljs-params">self, n, edges, s, t</span>):
+        g = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+        <span class="hljs-keyword">for</span> u, v <span class="hljs-keyword">in</span> edges:
+            g[u].append(v)
+            g[v].append(u)
+        seen = {s}
+        q = deque([s])
         <span class="hljs-keyword">while</span> q:
-            u=q.popleft()
-            <span class="hljs-keyword">if</span> u==t:<span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+            u = q.popleft()
+            <span class="hljs-keyword">if</span> u == t:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
             <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
                 <span class="hljs-keyword">if</span> v <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> seen:
-                    seen.add(v);q.append(v)
+                    seen.add(v)
+                    q.append(v)
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre></div></details></div></details><h2 id="b-200-number-of-islands" class="section-heading"><span class="letter">B</span><span>200. Number of Islands</span></h2><p><a href="https://leetcode.com/problems/number-of-islands/">LeetCode 200 — Medium</a></p>
 <p>Count connected groups of land cells, using horizontal and vertical connections only.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>The grid is an implicit graph: each land cell is a vertex and neighbours are adjacent land cells. Scan the grid. Each unvisited land cell starts a new component. Explore it using a stack, marking a cell when pushed. A visited cell cannot start another island. Diagonal contact does not connect islands.</p>
@@ -144,27 +180,59 @@ RETURN count</code></pre></div></details><p><span class="katex"><span class="kat
 20
 21
 22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Erase each visited land cell to avoid recounting islands.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">numIslands</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; g)</span></span>{
-        <span class="hljs-keyword">if</span>(g.<span class="hljs-built_in">empty</span>()||g[<span class="hljs-number">0</span>].<span class="hljs-built_in">empty</span>())<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-        <span class="hljs-type">int</span> R=g.<span class="hljs-built_in">size</span>(),C=g[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>(),ans=<span class="hljs-number">0</span>;
-        <span class="hljs-type">int</span> dr[]={<span class="hljs-number">1</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},dc[]={<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">-1</span>};
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> r=<span class="hljs-number">0</span>;r&lt;R;++r)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;C;++c)<span class="hljs-keyword">if</span>(g[r][c]==<span class="hljs-string">&#x27;1&#x27;</span>){
-            ++ans;stack&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;s;s.<span class="hljs-built_in">push</span>({r,c});g[r][c]=<span class="hljs-string">&#x27;0&#x27;</span>;
-            <span class="hljs-keyword">while</span>(!s.<span class="hljs-built_in">empty</span>()){
-                <span class="hljs-keyword">auto</span> [x,y]=s.<span class="hljs-built_in">top</span>();s.<span class="hljs-built_in">pop</span>();
-                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">0</span>;k&lt;<span class="hljs-number">4</span>;++k){
-                    <span class="hljs-type">int</span> i=x+dr[k],j=y+dc[k];
-                    <span class="hljs-keyword">if</span>(i&gt;=<span class="hljs-number">0</span>&amp;&amp;i&lt;R&amp;&amp;j&gt;=<span class="hljs-number">0</span>&amp;&amp;j&lt;C&amp;&amp;g[i][j]==<span class="hljs-string">&#x27;1&#x27;</span>){g[i][j]=<span class="hljs-string">&#x27;0&#x27;</span>;s.<span class="hljs-built_in">push</span>({i,j});}
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">numIslands</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; g)</span> </span>{
+        <span class="hljs-keyword">if</span> (g.<span class="hljs-built_in">empty</span>() || g[<span class="hljs-number">0</span>].<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-type">int</span> R = g.<span class="hljs-built_in">size</span>();
+        <span class="hljs-type">int</span> C = g[<span class="hljs-number">0</span>].<span class="hljs-built_in">size</span>();
+        <span class="hljs-type">int</span> answer = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> dr[] = {<span class="hljs-number">1</span>, <span class="hljs-number">-1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>}, dc[] = {<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>};
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> r = <span class="hljs-number">0</span>; r &lt; R; ++r) {
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> c = <span class="hljs-number">0</span>; c &lt; C; ++c) {
+                <span class="hljs-keyword">if</span> (g[r][c] == <span class="hljs-string">&#x27;1&#x27;</span>) {
+                    ++answer;
+                    stack&lt;pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;&gt; s;
+                    s.<span class="hljs-built_in">push</span>({r, c});
+                    g[r][c] = <span class="hljs-string">&#x27;0&#x27;</span>;
+                    <span class="hljs-keyword">while</span> (!s.<span class="hljs-built_in">empty</span>()) {
+                        <span class="hljs-keyword">auto</span> [x, y] = s.<span class="hljs-built_in">top</span>();
+                        s.<span class="hljs-built_in">pop</span>();
+                        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; <span class="hljs-number">4</span>; ++k) {
+                            <span class="hljs-type">int</span> i = x + dr[k];
+                            <span class="hljs-type">int</span> j = y + dc[k];
+                            <span class="hljs-keyword">if</span> (i &gt;= <span class="hljs-number">0</span> &amp;&amp; i &lt; R &amp;&amp; j &gt;= <span class="hljs-number">0</span> &amp;&amp; j &lt; C &amp;&amp; g[i][j] == <span class="hljs-string">&#x27;1&#x27;</span>) {
+                                g[i][j] = <span class="hljs-string">&#x27;0&#x27;</span>;
+                                s.<span class="hljs-built_in">push</span>({i, j});
+                            }
+                        }
+                    }
                 }
             }
         }
-        <span class="hljs-keyword">return</span> ans;
+        <span class="hljs-keyword">return</span> answer;
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -181,21 +249,33 @@ RETURN count</code></pre></div></details><p><span class="katex"><span class="kat
 12
 13
 14
-15</pre><pre><code><span class="hljs-comment"># Erase each visited land cell to avoid recounting islands.</span>
+15
+16
+17
+18
+19
+20
+21</pre><pre><code><span class="hljs-comment"># Erase each visited land cell to avoid recounting islands.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">numIslands</span>(<span class="hljs-params">self,g</span>):
-        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> g <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> g[<span class="hljs-number">0</span>]:<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-        R,C=<span class="hljs-built_in">len</span>(g),<span class="hljs-built_in">len</span>(g[<span class="hljs-number">0</span>]);ans=<span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">numIslands</span>(<span class="hljs-params">self, g</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> g <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> g[<span class="hljs-number">0</span>]:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        R, C = <span class="hljs-built_in">len</span>(g), <span class="hljs-built_in">len</span>(g[<span class="hljs-number">0</span>])
+        answer = <span class="hljs-number">0</span>
         <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(R):
             <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(C):
-                <span class="hljs-keyword">if</span> g[r][c]!=<span class="hljs-string">&quot;1&quot;</span>:<span class="hljs-keyword">continue</span>
-                ans+=<span class="hljs-number">1</span>;g[r][c]=<span class="hljs-string">&quot;0&quot;</span>;s=[(r,c)]
+                <span class="hljs-keyword">if</span> g[r][c] != <span class="hljs-string">&quot;1&quot;</span>:
+                    <span class="hljs-keyword">continue</span>
+                answer += <span class="hljs-number">1</span>
+                g[r][c] = <span class="hljs-string">&quot;0&quot;</span>
+                s = [(r, c)]
                 <span class="hljs-keyword">while</span> s:
-                    x,y=s.pop()
-                    <span class="hljs-keyword">for</span> i,j <span class="hljs-keyword">in</span> [(x+<span class="hljs-number">1</span>,y),(x-<span class="hljs-number">1</span>,y),(x,y+<span class="hljs-number">1</span>),(x,y-<span class="hljs-number">1</span>)]:
-                        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span>&lt;=i&lt;R <span class="hljs-keyword">and</span> <span class="hljs-number">0</span>&lt;=j&lt;C <span class="hljs-keyword">and</span> g[i][j]==<span class="hljs-string">&quot;1&quot;</span>:
-                            g[i][j]=<span class="hljs-string">&quot;0&quot;</span>;s.append((i,j))
-        <span class="hljs-keyword">return</span> ans</code></pre></div></details></div></details><h2 id="c-207-course-schedule" class="section-heading"><span class="letter">C</span><span>207. Course Schedule</span></h2><p><a href="https://leetcode.com/problems/course-schedule/">LeetCode 207 — Medium</a></p>
+                    x, y = s.pop()
+                    <span class="hljs-keyword">for</span> i, j <span class="hljs-keyword">in</span> [(x + <span class="hljs-number">1</span>, y), (x - <span class="hljs-number">1</span>, y), (x, y + <span class="hljs-number">1</span>), (x, y - <span class="hljs-number">1</span>)]:
+                        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= i &lt; R <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= j &lt; C <span class="hljs-keyword">and</span> g[i][j] == <span class="hljs-string">&quot;1&quot;</span>:
+                            g[i][j] = <span class="hljs-string">&quot;0&quot;</span>
+                            s.append((i, j))
+        <span class="hljs-keyword">return</span> answer</code></pre></div></details></div></details><h2 id="c-207-course-schedule" class="section-heading"><span class="letter">C</span><span>207. Course Schedule</span></h2><p><a href="https://leetcode.com/problems/course-schedule/">LeetCode 207 — Medium</a></p>
 <p>Decide whether all courses can be completed given their prerequisite pairs.</p>
 <details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>A pair [course, prerequisite] creates an edge from the prerequisite to the course. Count incoming edges and repeatedly take courses with no remaining prerequisites. If there is a cycle, none of the courses on that cycle can become the first completed course. A complete topological order exists exactly when all courses can be removed.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -239,24 +319,54 @@ RETURN finished = V</code></pre></div></details><p><span class="katex"><span cla
 17
 18
 19
-20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Process courses whose remaining prerequisite count is zero.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>{
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">canFinish</span><span class="hljs-params">(<span class="hljs-type">int</span> n,vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; p)</span></span>{
-        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;<span class="hljs-built_in">g</span>(n);vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(n);queue&lt;<span class="hljs-type">int</span>&gt;q;
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">canFinish</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; p)</span> </span>{
+        vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">g</span>(n);
+        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(n)</span></span>;
+        queue&lt;<span class="hljs-type">int</span>&gt; q;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; edge : p) {
             <span class="hljs-type">int</span> course = edge[<span class="hljs-number">0</span>];
             <span class="hljs-type">int</span> prerequisite = edge[<span class="hljs-number">1</span>];
             g[prerequisite].<span class="hljs-built_in">push_back</span>(course);
             d[course]++;
         }
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i)<span class="hljs-keyword">if</span>(!d[i])q.<span class="hljs-built_in">push</span>(i);
-        <span class="hljs-type">int</span> count=<span class="hljs-number">0</span>;
-        <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){<span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();++count;<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u])<span class="hljs-keyword">if</span>(--d[v]==<span class="hljs-number">0</span>)q.<span class="hljs-built_in">push</span>(v);}
-        <span class="hljs-keyword">return</span> count==n;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; ++i) {
+            <span class="hljs-keyword">if</span> (!d[i]) {
+                q.<span class="hljs-built_in">push</span>(i);
+            }
+        }
+        <span class="hljs-type">int</span> count = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-type">int</span> u = q.<span class="hljs-built_in">front</span>();
+            q.<span class="hljs-built_in">pop</span>();
+            ++count;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v : g[u]) {
+                <span class="hljs-keyword">if</span> (--d[v] == <span class="hljs-number">0</span>) {
+                    q.<span class="hljs-built_in">push</span>(v);
+                }
+            }
+        }
+        <span class="hljs-keyword">return</span> count == n;
     }
 };</code></pre></div></details><p>Python</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -275,20 +385,34 @@ RETURN finished = V</code></pre></div></details><p><span class="katex"><span cla
 14
 15
 16
-17</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+17
+18
+19
+20
+21
+22
+23
+24</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+
 <span class="hljs-comment"># Process courses whose remaining prerequisite count is zero.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">canFinish</span>(<span class="hljs-params">self,n,p</span>):
-        g=[[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)];d=[<span class="hljs-number">0</span>]*n
-        <span class="hljs-keyword">for</span> v,u <span class="hljs-keyword">in</span> p:g[u].append(v);d[v]+=<span class="hljs-number">1</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">canFinish</span>(<span class="hljs-params">self, n, p</span>):
+        g = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+        d = [<span class="hljs-number">0</span>] * n
+        <span class="hljs-keyword">for</span> v, u <span class="hljs-keyword">in</span> p:
+            g[u].append(v)
+            d[v] += <span class="hljs-number">1</span>
         q = deque()
         <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
             <span class="hljs-keyword">if</span> d[i] == <span class="hljs-number">0</span>:
                 q.append(i)
         count = <span class="hljs-number">0</span>
         <span class="hljs-keyword">while</span> q:
-            u=q.popleft();count+=<span class="hljs-number">1</span>
+            u = q.popleft()
+            count += <span class="hljs-number">1</span>
             <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> g[u]:
-                d[v]-=<span class="hljs-number">1</span>
-                <span class="hljs-keyword">if</span> d[v]==<span class="hljs-number">0</span>:q.append(v)
-        <span class="hljs-keyword">return</span> count==n</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Graphs/">« Graphs and graph searching</a></span><span><a rel="next" href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/Applications.md">View Markdown source</a></footer></article></main></div></body></html>
+                d[v] -= <span class="hljs-number">1</span>
+                <span class="hljs-keyword">if</span> d[v] == <span class="hljs-number">0</span>:
+                    q.append(v)
+        <span class="hljs-keyword">return</span> count == n</code></pre></div></details></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Graphs/">« Graphs and graph searching</a></span><span><a rel="next" href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Graphs/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

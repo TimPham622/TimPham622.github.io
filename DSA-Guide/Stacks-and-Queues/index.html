@@ -371,9 +371,7 @@ FUNCTION next_job()
 19
 20
 21
-22
-23
-24</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+22</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Compare stack, queue and deque ordering.</span>
@@ -383,13 +381,11 @@ FUNCTION next_job()
     s.<span class="hljs-built_in">push</span>(<span class="hljs-number">7</span>);
     <span class="hljs-type">int</span> last = s.<span class="hljs-built_in">top</span>();
     s.<span class="hljs-built_in">pop</span>();
-
     std::queue&lt;<span class="hljs-type">int</span>&gt; q;
     q.<span class="hljs-built_in">push</span>(<span class="hljs-number">4</span>);
     q.<span class="hljs-built_in">push</span>(<span class="hljs-number">7</span>);
     <span class="hljs-type">int</span> first = q.<span class="hljs-built_in">front</span>();
     q.<span class="hljs-built_in">pop</span>();
-
     std::deque&lt;<span class="hljs-type">int</span>&gt; d;
     d.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">7</span>);
     d.<span class="hljs-built_in">push_front</span>(<span class="hljs-number">4</span>);
@@ -412,21 +408,17 @@ FUNCTION next_job()
 14
 15
 16
-17
-18
-19</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+17</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
 
 <span class="hljs-comment"># Compare stack, queue and deque ordering.</span>
 s = []
 s.append(<span class="hljs-number">4</span>)
 s.append(<span class="hljs-number">7</span>)
 last = s.pop()
-
 q = deque()
 q.append(<span class="hljs-number">4</span>)
 q.append(<span class="hljs-number">7</span>)
 first = q.popleft()
-
 d = deque()
 d.append(<span class="hljs-number">7</span>)
 d.appendleft(<span class="hljs-number">4</span>)
@@ -518,7 +510,12 @@ d.pop()</code></pre></div></details><p>Further reference: <a href="https://docs.
 17
 18
 19
-20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+20
+21
+22
+23
+24
+25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Match each closing bracket with the latest unmatched opening.</span>
@@ -527,11 +524,16 @@ d.pop()</code></pre></div></details><p>Further reference: <a href="https://docs.
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">isValid</span><span class="hljs-params">(std::string s)</span> </span>{
         std::stack&lt;<span class="hljs-type">char</span>&gt; st;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : s) {
-            <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;(&#x27;</span>) st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;)&#x27;</span>);
-            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;[&#x27;</span>) st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;]&#x27;</span>);
-            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;{&#x27;</span>) st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;}&#x27;</span>);
-            <span class="hljs-keyword">else</span> {
-                <span class="hljs-keyword">if</span> (st.<span class="hljs-built_in">empty</span>() || st.<span class="hljs-built_in">top</span>() != c) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+            <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;(&#x27;</span>) {
+                st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;)&#x27;</span>);
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;[&#x27;</span>) {
+                st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;]&#x27;</span>);
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;{&#x27;</span>) {
+                st.<span class="hljs-built_in">push</span>(<span class="hljs-string">&#x27;}&#x27;</span>);
+            } <span class="hljs-keyword">else</span> {
+                <span class="hljs-keyword">if</span> (st.<span class="hljs-built_in">empty</span>() || st.<span class="hljs-built_in">top</span>() != c) {
+                    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+                }
                 st.<span class="hljs-built_in">pop</span>();
             }
         }
@@ -556,12 +558,12 @@ d.pop()</code></pre></div></details><p>Further reference: <a href="https://docs.
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">isValid</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
         st = []
         <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
-            <span class="hljs-keyword">if</span> c == <span class="hljs-string">&#x27;(&#x27;</span>:
-                st.append(<span class="hljs-string">&#x27;)&#x27;</span>)
-            <span class="hljs-keyword">elif</span> c == <span class="hljs-string">&#x27;[&#x27;</span>:
-                st.append(<span class="hljs-string">&#x27;]&#x27;</span>)
-            <span class="hljs-keyword">elif</span> c == <span class="hljs-string">&#x27;{&#x27;</span>:
-                st.append(<span class="hljs-string">&#x27;}&#x27;</span>)
+            <span class="hljs-keyword">if</span> c == <span class="hljs-string">&quot;(&quot;</span>:
+                st.append(<span class="hljs-string">&quot;)&quot;</span>)
+            <span class="hljs-keyword">elif</span> c == <span class="hljs-string">&quot;[&quot;</span>:
+                st.append(<span class="hljs-string">&quot;]&quot;</span>)
+            <span class="hljs-keyword">elif</span> c == <span class="hljs-string">&quot;{&quot;</span>:
+                st.append(<span class="hljs-string">&quot;}&quot;</span>)
             <span class="hljs-keyword">elif</span> <span class="hljs-keyword">not</span> st <span class="hljs-keyword">or</span> st.pop() != c:
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
         <span class="hljs-keyword">return</span> <span class="hljs-keyword">not</span> st</code></pre></div></details></div></details><h3 id="682-baseball-game">682. Baseball Game</h3><p><a href="https://leetcode.com/problems/baseball-game/">LeetCode 682 — Easy</a></p>
@@ -644,7 +646,11 @@ d.pop()</code></pre></div></details><p>Further reference: <a href="https://docs.
 20
 21
 22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+23
+24
+25
+26
+27</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Keep previous scores to evaluate or undo operations.</span>
@@ -653,12 +659,16 @@ d.pop()</code></pre></div></details><p>Further reference: <a href="https://docs.
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">calPoints</span><span class="hljs-params">(std::vector&lt;std::string&gt;&amp; operations)</span> </span>{
         std::vector&lt;<span class="hljs-type">int</span>&gt; scores;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; op : operations) {
-            <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;C&quot;</span>) scores.<span class="hljs-built_in">pop_back</span>();
-            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;D&quot;</span>) scores.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">2</span> * scores.<span class="hljs-built_in">back</span>());
-            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;+&quot;</span>) {
+            <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;C&quot;</span>) {
+                scores.<span class="hljs-built_in">pop_back</span>();
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;D&quot;</span>) {
+                scores.<span class="hljs-built_in">push_back</span>(<span class="hljs-number">2</span> * scores.<span class="hljs-built_in">back</span>());
+            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op == <span class="hljs-string">&quot;+&quot;</span>) {
                 <span class="hljs-keyword">auto</span> n = scores.<span class="hljs-built_in">size</span>();
-                scores.<span class="hljs-built_in">push_back</span>(scores[n<span class="hljs-number">-1</span>] + scores[n<span class="hljs-number">-2</span>]);
-            } <span class="hljs-keyword">else</span> scores.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">stoi</span>(op));
+                scores.<span class="hljs-built_in">push_back</span>(scores[n - <span class="hljs-number">1</span>] + scores[n - <span class="hljs-number">2</span>]);
+            } <span class="hljs-keyword">else</span> {
+                scores.<span class="hljs-built_in">push_back</span>(std::<span class="hljs-built_in">stoi</span>(op));
+            }
         }
         <span class="hljs-type">long</span> <span class="hljs-type">long</span> total = <span class="hljs-number">0</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> score : scores) {
@@ -765,18 +775,24 @@ FUNCTION ping(t)
 12
 13
 14
-15</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+15
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Discard requests outside the inclusive time window.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">RecentCounter</span> {
     std::queue&lt;<span class="hljs-type">int</span>&gt; q;
+
 <span class="hljs-keyword">public</span>:
     <span class="hljs-built_in">RecentCounter</span>() = <span class="hljs-keyword">default</span>;
+
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ping</span><span class="hljs-params">(<span class="hljs-type">int</span> t)</span> </span>{
         q.<span class="hljs-built_in">push</span>(t);
-        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>() &amp;&amp; q.<span class="hljs-built_in">front</span>() &lt; t - <span class="hljs-number">3000</span>)
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>() &amp;&amp; q.<span class="hljs-built_in">front</span>() &lt; t - <span class="hljs-number">3000</span>) {
             q.<span class="hljs-built_in">pop</span>();
+        }
         <span class="hljs-keyword">return</span> <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(q.<span class="hljs-built_in">size</span>());
     }
 };</code></pre></div></details><p>Python</p>
@@ -791,7 +807,9 @@ FUNCTION ping(t)
 9
 10
 11
-12</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+12
+13</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
 
 <span class="hljs-comment"># Discard requests outside the inclusive time window.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">RecentCounter</span>:

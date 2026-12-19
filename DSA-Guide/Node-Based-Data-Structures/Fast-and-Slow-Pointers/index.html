@@ -121,39 +121,83 @@
 32
 33
 34
-35</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Use different pointer speeds to detect repeated positions.</span>
-<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{<span class="hljs-type">int</span> value;Node* next=<span class="hljs-literal">nullptr</span>;};
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
+    <span class="hljs-type">int</span> value;
+    Node* next = <span class="hljs-literal">nullptr</span>;
+};
+
 <span class="hljs-comment">// Move the fast pointer two steps per slow step.</span>
-<span class="hljs-function">Node* <span class="hljs-title">middle</span><span class="hljs-params">(Node* head)</span></span>{
-    Node *slow=head,*fast=head;
-    <span class="hljs-keyword">while</span>(fast &amp;&amp; fast-&gt;next){slow=slow-&gt;next;fast=fast-&gt;next-&gt;next;}
+<span class="hljs-function">Node* <span class="hljs-title">middle</span><span class="hljs-params">(Node* head)</span> </span>{
+    Node *slow = head, *fast = head;
+    <span class="hljs-keyword">while</span> (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
     <span class="hljs-keyword">return</span> slow;
 }
+
 <span class="hljs-comment">// A meeting inside the cycle confirms a loop.</span>
-<span class="hljs-function">Node* <span class="hljs-title">meeting</span><span class="hljs-params">(Node* head)</span></span>{
-    Node *slow=head,*fast=head;
-    <span class="hljs-keyword">while</span>(fast &amp;&amp; fast-&gt;next){
-        slow=slow-&gt;next;fast=fast-&gt;next-&gt;next;
-        <span class="hljs-keyword">if</span>(slow==fast)<span class="hljs-keyword">return</span> slow;
+<span class="hljs-function">Node* <span class="hljs-title">meeting</span><span class="hljs-params">(Node* head)</span> </span>{
+    Node *slow = head, *fast = head;
+    <span class="hljs-keyword">while</span> (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        <span class="hljs-keyword">if</span> (slow == fast) {
+            <span class="hljs-keyword">return</span> slow;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
 }
+
 <span class="hljs-comment">// Advance equally from the head and meeting point.</span>
-<span class="hljs-function">Node* <span class="hljs-title">cycle_entry</span><span class="hljs-params">(Node* head)</span></span>{
-    Node* p=<span class="hljs-built_in">meeting</span>(head);
-    <span class="hljs-keyword">if</span>(!p)<span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
-    <span class="hljs-keyword">while</span>(p!=head){p=p-&gt;next;head=head-&gt;next;}
+<span class="hljs-function">Node* <span class="hljs-title">cycle_entry</span><span class="hljs-params">(Node* head)</span> </span>{
+    Node* p = <span class="hljs-built_in">meeting</span>(head);
+    <span class="hljs-keyword">if</span> (!p) {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
+    }
+    <span class="hljs-keyword">while</span> (p != head) {
+        p = p-&gt;next;
+        head = head-&gt;next;
+    }
     <span class="hljs-keyword">return</span> head;
 }
+
 <span class="hljs-comment">// Count steps around the loop back to the meeting point.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">cycle_length</span><span class="hljs-params">(Node* head)</span></span>{
-    Node* p=<span class="hljs-built_in">meeting</span>(head);
-    <span class="hljs-keyword">if</span>(!p)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-    <span class="hljs-type">int</span> n=<span class="hljs-number">1</span>;
-    <span class="hljs-keyword">for</span>(Node* q=p-&gt;next;q!=p;q=q-&gt;next)++n;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">cycle_length</span><span class="hljs-params">(Node* head)</span> </span>{
+    Node* p = <span class="hljs-built_in">meeting</span>(head);
+    <span class="hljs-keyword">if</span> (!p) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    }
+    <span class="hljs-type">int</span> n = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (Node* q = p-&gt;next; q != p; q = q-&gt;next) {
+        ++n;
+    }
     <span class="hljs-keyword">return</span> n;
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -198,47 +242,55 @@
 41
 42
 43
-44</pre><pre><code><span class="hljs-comment"># Use different pointer speeds to detect repeated positions.</span>
+44
+45
+46
+47
+48</pre><pre><code><span class="hljs-comment"># Use different pointer speeds to detect repeated positions.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,value</span>):
-        <span class="hljs-variable language_">self</span>.value=value
-        <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value</span>):
+        <span class="hljs-variable language_">self</span>.value = value
+        <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">next</span> = <span class="hljs-literal">None</span>
+
 
 <span class="hljs-comment"># Move the fast pointer two steps per slow step.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">middle</span>(<span class="hljs-params">head</span>):
-    slow=fast=head
+    slow = fast = head
     <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> fast.<span class="hljs-built_in">next</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-        slow=slow.<span class="hljs-built_in">next</span>
-        fast=fast.<span class="hljs-built_in">next</span>.<span class="hljs-built_in">next</span>
+        slow = slow.<span class="hljs-built_in">next</span>
+        fast = fast.<span class="hljs-built_in">next</span>.<span class="hljs-built_in">next</span>
     <span class="hljs-keyword">return</span> slow
+
 
 <span class="hljs-comment"># A meeting inside the cycle confirms a loop.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">meeting</span>(<span class="hljs-params">head</span>):
-    slow=fast=head
+    slow = fast = head
     <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> fast.<span class="hljs-built_in">next</span> <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-        slow=slow.<span class="hljs-built_in">next</span>
-        fast=fast.<span class="hljs-built_in">next</span>.<span class="hljs-built_in">next</span>
+        slow = slow.<span class="hljs-built_in">next</span>
+        fast = fast.<span class="hljs-built_in">next</span>.<span class="hljs-built_in">next</span>
         <span class="hljs-keyword">if</span> slow <span class="hljs-keyword">is</span> fast:
             <span class="hljs-keyword">return</span> slow
     <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
 
+
 <span class="hljs-comment"># Advance equally from the head and meeting point.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">cycle_entry</span>(<span class="hljs-params">head</span>):
-    p=meeting(head)
+    p = meeting(head)
     <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
     <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> head:
-        p=p.<span class="hljs-built_in">next</span>
-        head=head.<span class="hljs-built_in">next</span>
+        p = p.<span class="hljs-built_in">next</span>
+        head = head.<span class="hljs-built_in">next</span>
     <span class="hljs-keyword">return</span> head
+
 
 <span class="hljs-comment"># Count steps around the loop back to the meeting point.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">cycle_length</span>(<span class="hljs-params">head</span>):
-    p=meeting(head)
+    p = meeting(head)
     <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-    n,q=<span class="hljs-number">1</span>,p.<span class="hljs-built_in">next</span>
+    n, q = <span class="hljs-number">1</span>, p.<span class="hljs-built_in">next</span>
     <span class="hljs-keyword">while</span> q <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> p:
-        n+=<span class="hljs-number">1</span>
-        q=q.<span class="hljs-built_in">next</span>
+        n += <span class="hljs-number">1</span>
+        q = q.<span class="hljs-built_in">next</span>
     <span class="hljs-keyword">return</span> n</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">« Doubly linked lists</a></span><span><a rel="next" href="/DSA-Guide/Hash-Tables/">Hash tables »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/Fast-and-Slow-Pointers.md">View Markdown source</a></footer></article></main></div></body></html>

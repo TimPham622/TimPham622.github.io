@@ -287,7 +287,12 @@ FUNCTION POP()
 48
 49
 50
-51</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+51
+52
+53
+54
+55
+56</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Store the maximum at the root of the heap.</span>
@@ -300,7 +305,9 @@ FUNCTION POP()
     }
 
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">top</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
-        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">empty</span>()) <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">out_of_range</span>(<span class="hljs-string">&quot;empty queue&quot;</span>);
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">out_of_range</span>(<span class="hljs-string">&quot;empty queue&quot;</span>);
+        }
         <span class="hljs-keyword">return</span> a[<span class="hljs-number">0</span>];
     }
 
@@ -311,7 +318,9 @@ FUNCTION POP()
 
         <span class="hljs-keyword">while</span> (i &gt; <span class="hljs-number">0</span>) {
             std::<span class="hljs-type">size_t</span> p = (i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>;
-            <span class="hljs-keyword">if</span> (a[p] &gt;= a[i]) <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">if</span> (a[p] &gt;= a[i]) {
+                <span class="hljs-keyword">break</span>;
+            }
             std::<span class="hljs-built_in">swap</span>(a[p], a[i]);
             i = p;
         }
@@ -330,14 +339,15 @@ FUNCTION POP()
             <span class="hljs-keyword">if</span> (right &lt; a.<span class="hljs-built_in">size</span>() &amp;&amp; a[right] &gt; a[child]) {
                 child = right;
             }
-            <span class="hljs-keyword">if</span> (a[i] &gt;= a[child]) <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">if</span> (a[i] &gt;= a[child]) {
+                <span class="hljs-keyword">break</span>;
+            }
             std::<span class="hljs-built_in">swap</span>(a[i], a[child]);
             i = child;
         }
         <span class="hljs-keyword">return</span> result;
     }
-};
-</code></pre></div></details><p>Standard library. The default <code>priority_queue</code> selects the largest value. To select the smallest, specify greater as the comparison function.</p>
+};</code></pre></div></details><p>Standard library. The default <code>priority_queue</code> selects the largest value. To select the smallest, specify greater as the comparison function.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -351,18 +361,26 @@ FUNCTION POP()
 11
 12
 13
-14</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+14
+15
+16
+17
+18</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Compare the default max-heap with a min-heap.</span>
 <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
     std::priority_queue&lt;<span class="hljs-type">int</span>&gt; max_q;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) max_q.<span class="hljs-built_in">push</span>(p);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) {
+        max_q.<span class="hljs-built_in">push</span>(p);
+    }
     <span class="hljs-type">int</span> largest = max_q.<span class="hljs-built_in">top</span>();
     max_q.<span class="hljs-built_in">pop</span>();
 
     std::priority_queue&lt;<span class="hljs-type">int</span>, std::vector&lt;<span class="hljs-type">int</span>&gt;, std::greater&lt;<span class="hljs-type">int</span>&gt;&gt; min_q;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) min_q.<span class="hljs-built_in">push</span>(p);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : {<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>}) {
+        min_q.<span class="hljs-built_in">push</span>(p);
+    }
     <span class="hljs-type">int</span> smallest = min_q.<span class="hljs-built_in">top</span>();
 }</code></pre></div></details><p>Named jobs. Store (priority, -arrival, name). Because the queue chooses the largest tuple, a larger priority wins. If the priorities tie, the negative of the smaller arrival number is larger, so the earlier job wins.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -498,14 +516,12 @@ FUNCTION POP()
 9
 10
 11
-12
-13</pre><pre><code><span class="hljs-keyword">import</span> heapq
+12</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
 <span class="hljs-comment"># Heapify priorities before removing the smallest.</span>
 min_q = [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]
 heapq.heapify(min_q)
 smallest = heapq.heappop(min_q)
-
 <span class="hljs-comment"># Negate integer priorities to simulate a max-heap.</span>
 max_q = []
 <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> [<span class="hljs-number">2</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>]:
@@ -526,21 +542,27 @@ largest = -heapq.heappop(max_q)</code></pre></div></details><p>Named jobs. Store
 12
 13
 14
-15</pre><pre><code><span class="hljs-keyword">import</span> heapq
+15
+16
+17
+18</pre><pre><code><span class="hljs-keyword">import</span> heapq
 
 <span class="hljs-comment"># Break priority ties by earlier arrival.</span>
 jobs = []
-<span class="hljs-keyword">for</span> arrival, (priority, name) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([
-    (<span class="hljs-number">2</span>, <span class="hljs-string">&quot;Backup&quot;</span>), (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Download&quot;</span>),
-    (<span class="hljs-number">9</span>, <span class="hljs-string">&quot;User request&quot;</span>), (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Print report&quot;</span>),
-]):
+<span class="hljs-keyword">for</span> arrival, (priority, name) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(
+    [
+        (<span class="hljs-number">2</span>, <span class="hljs-string">&quot;Backup&quot;</span>),
+        (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Download&quot;</span>),
+        (<span class="hljs-number">9</span>, <span class="hljs-string">&quot;User request&quot;</span>),
+        (<span class="hljs-number">5</span>, <span class="hljs-string">&quot;Print report&quot;</span>),
+    ]
+):
     heapq.heappush(jobs, (-priority, arrival, name))
 
 order = []
 <span class="hljs-keyword">while</span> jobs:
     _, _, name = heapq.heappop(jobs)
-    order.append(name)
-</code></pre></div></details><p>The arrival number is unique in both implementations, so the job name is never needed to break a tie. These examples choose the next waiting job; deciding whether to interrupt a job that is already running is a separate scheduling decision.</p>
+    order.append(name)</code></pre></div></details><p>The arrival number is unique in both implementations, so the job name is never needed to break a tie. These examples choose the next waiting job; deciding whether to interrupt a job that is already running is a separate scheduling decision.</p>
 <h2 id="i-three-introductory-leetcode-problems" class="section-heading"><span class="letter">I</span><span>Three introductory LeetCode problems</span></h2><p>These are three Easy problems in which a heap is a natural fit. Try each problem before opening its worked solution. The examples below are original, small inputs; follow the links for the official statements and constraints.</p>
 <h3 id="1046-last-stone-weight">1046. Last Stone Weight</h3><p><a href="https://leetcode.com/problems/last-stone-weight/">Open problem on LeetCode</a></p>
 <p>Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.</p>
@@ -605,7 +627,11 @@ order = []
 13
 14
 15
-16</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+16
+17
+18
+19
+20</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Remove the two heaviest stones; reinsert their difference.</span>
@@ -614,9 +640,13 @@ order = []
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lastStoneWeight</span><span class="hljs-params">(std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; stones)</span> </span>{
         <span class="hljs-function">std::priority_queue&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">q</span><span class="hljs-params">(stones.begin(), stones.end())</span></span>;
         <span class="hljs-keyword">while</span> (q.<span class="hljs-built_in">size</span>() &gt; <span class="hljs-number">1</span>) {
-            <span class="hljs-type">int</span> a = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
-            <span class="hljs-type">int</span> b = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
-            <span class="hljs-keyword">if</span> (a != b) q.<span class="hljs-built_in">push</span>(a - b);
+            <span class="hljs-type">int</span> a = q.<span class="hljs-built_in">top</span>();
+            q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-type">int</span> b = q.<span class="hljs-built_in">top</span>();
+            q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-keyword">if</span> (a != b) {
+                q.<span class="hljs-built_in">push</span>(a - b);
+            }
         }
         <span class="hljs-keyword">return</span> q.<span class="hljs-built_in">empty</span>() ? <span class="hljs-number">0</span> : q.<span class="hljs-built_in">top</span>();
     }
@@ -637,8 +667,10 @@ order = []
 15
 16
 17
-18</pre><pre><code><span class="hljs-keyword">import</span> heapq
+18
+19</pre><pre><code><span class="hljs-keyword">import</span> heapq
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
 
 <span class="hljs-comment"># Remove the two heaviest stones; reinsert their difference.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
@@ -729,7 +761,11 @@ order = []
 22
 23
 24
-25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+25
+26
+27
+28
+29</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Replace the largest pile and adjust the running total.</span>
@@ -746,8 +782,12 @@ order = []
             q.<span class="hljs-built_in">pop</span>();
             <span class="hljs-type">int</span> y = <span class="hljs-keyword">static_cast</span>&lt;<span class="hljs-type">int</span>&gt;(std::<span class="hljs-built_in">sqrt</span>(x));
             <span class="hljs-comment">// Correct any floating-point rounding at the boundary.</span>
-            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * (y + <span class="hljs-number">1</span>) * (y + <span class="hljs-number">1</span>) &lt;= x) ++y;
-            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * y * y &gt; x) --y;
+            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * (y + <span class="hljs-number">1</span>) * (y + <span class="hljs-number">1</span>) &lt;= x) {
+                ++y;
+            }
+            <span class="hljs-keyword">while</span> (<span class="hljs-number">1LL</span> * y * y &gt; x) {
+                --y;
+            }
             total += y - x;
             q.<span class="hljs-built_in">push</span>(y);
         }
@@ -771,9 +811,11 @@ order = []
 16
 17
 18
-19</pre><pre><code><span class="hljs-keyword">import</span> heapq
+19
+20</pre><pre><code><span class="hljs-keyword">import</span> heapq
 <span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> isqrt
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
 
 <span class="hljs-comment"># Replace the largest pile and adjust the running total.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
@@ -860,7 +902,11 @@ FUNCTION ADD(value)
 21
 22
 23
-24</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+24
+25
+26
+27
+28</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Keep only the k largest values in a min-heap.</span>
@@ -871,12 +917,16 @@ FUNCTION ADD(value)
     <span class="hljs-comment">// Discard the smallest value when the heap exceeds k.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> val)</span> </span>{
         q.<span class="hljs-built_in">push</span>(val);
-        <span class="hljs-keyword">if</span> (q.<span class="hljs-built_in">size</span>() &gt; <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(k)) q.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">if</span> (q.<span class="hljs-built_in">size</span>() &gt; <span class="hljs-keyword">static_cast</span>&lt;std::<span class="hljs-type">size_t</span>&gt;(k)) {
+            q.<span class="hljs-built_in">pop</span>();
+        }
     }
 
 <span class="hljs-keyword">public</span>:
     <span class="hljs-built_in">KthLargest</span>(<span class="hljs-type">int</span> k, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; nums) : <span class="hljs-built_in">k</span>(k) {
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : nums) <span class="hljs-built_in">insert</span>(x);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : nums) {
+            <span class="hljs-built_in">insert</span>(x);
+        }
     }
 
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> val)</span> </span>{
@@ -902,8 +952,10 @@ FUNCTION ADD(value)
 17
 18
 19
-20</pre><pre><code><span class="hljs-keyword">import</span> heapq
+20
+21</pre><pre><code><span class="hljs-keyword">import</span> heapq
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
+
 
 <span class="hljs-comment"># Keep only the k largest values in a min-heap.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">KthLargest</span>:

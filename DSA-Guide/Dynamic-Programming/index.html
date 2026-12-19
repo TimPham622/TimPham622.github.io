@@ -207,12 +207,39 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
 47
 48
 49
-50</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Memoise each staircase count after computing it.</span>
 <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">ways</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; memo)</span> </span>{
-    <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    }
     <span class="hljs-keyword">if</span> (memo[n] == <span class="hljs-number">-1</span>) {
         memo[n] = <span class="hljs-built_in">ways</span>(n - <span class="hljs-number">1</span>, memo) + <span class="hljs-built_in">ways</span>(n - <span class="hljs-number">2</span>, memo);
     }
@@ -223,8 +250,9 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
     <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">memo</span><span class="hljs-params">(n + <span class="hljs-number">1</span>, <span class="hljs-number">-1</span>)</span></span>;
     <span class="hljs-keyword">return</span> <span class="hljs-built_in">ways</span>(n, memo);
 }
+
 <span class="hljs-comment">// Keep only the two preceding staircase counts.</span>
-<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">bottom_up</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span></span>{
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">bottom_up</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>{
     <span class="hljs-type">long</span> <span class="hljs-type">long</span> previous = <span class="hljs-number">1</span>;
     <span class="hljs-type">long</span> <span class="hljs-type">long</span> current = <span class="hljs-number">1</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) {
@@ -234,28 +262,50 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
     }
     <span class="hljs-keyword">return</span> current;
 }
+
 <span class="hljs-comment">// Extend smaller attainable amounts with one more coin.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">coins</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> amount)</span></span>{
-    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(amount<span class="hljs-number">+1</span>,amount<span class="hljs-number">+1</span>);d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x=<span class="hljs-number">1</span>;x&lt;=amount;++x)
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c:a)<span class="hljs-keyword">if</span>(c&lt;=x)d[x]=<span class="hljs-built_in">min</span>(d[x],d[x-c]<span class="hljs-number">+1</span>);
-    <span class="hljs-keyword">return</span> d[amount]&gt;amount?<span class="hljs-number">-1</span>:d[amount];
-}
-<span class="hljs-comment">// Compare taking the item with leaving it behind.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack_table</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; w,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; v,<span class="hljs-type">int</span> W)</span></span>{
-    <span class="hljs-type">int</span> n=w.<span class="hljs-built_in">size</span>();vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">d</span>(n<span class="hljs-number">+1</span>,<span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(W<span class="hljs-number">+1</span>));
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;++i)<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=<span class="hljs-number">0</span>;c&lt;=W;++c){
-        d[i][c]=d[i<span class="hljs-number">-1</span>][c];
-        <span class="hljs-keyword">if</span>(w[i<span class="hljs-number">-1</span>]&lt;=c)d[i][c]=<span class="hljs-built_in">max</span>(d[i][c],v[i<span class="hljs-number">-1</span>]+d[i<span class="hljs-number">-1</span>][c-w[i<span class="hljs-number">-1</span>]]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">coins</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; denominations, <span class="hljs-type">int</span> amount)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">min_coins</span><span class="hljs-params">(amount + <span class="hljs-number">1</span>, amount + <span class="hljs-number">1</span>)</span></span>;
+    min_coins[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> subtotal = <span class="hljs-number">1</span>; subtotal &lt;= amount; ++subtotal) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> coin : denominations) {
+            <span class="hljs-keyword">if</span> (coin &lt;= subtotal) {
+                min_coins[subtotal] = <span class="hljs-built_in">min</span>(min_coins[subtotal], min_coins[subtotal - coin] + <span class="hljs-number">1</span>);
+            }
+        }
     }
-    <span class="hljs-keyword">return</span> d[n][W];
+    <span class="hljs-keyword">if</span> (min_coins[amount] &gt; amount) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    }
+    <span class="hljs-keyword">return</span> min_coins[amount];
 }
+
+<span class="hljs-comment">// Compare taking the item with leaving it behind.</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack_table</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; weights, <span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> capacity)</span> </span>{
+    <span class="hljs-type">int</span> n = weights.<span class="hljs-built_in">size</span>();
+    vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; <span class="hljs-built_in">best_value</span>(n + <span class="hljs-number">1</span>, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(capacity + <span class="hljs-number">1</span>));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> capacity_limit = <span class="hljs-number">0</span>; capacity_limit &lt;= capacity; ++capacity_limit) {
+            best_value[i][capacity_limit] = best_value[i - <span class="hljs-number">1</span>][capacity_limit];
+            <span class="hljs-keyword">if</span> (weights[i - <span class="hljs-number">1</span>] &lt;= capacity_limit) {
+                <span class="hljs-type">int</span> take_item = values[i - <span class="hljs-number">1</span>] + best_value[i - <span class="hljs-number">1</span>][capacity_limit - weights[i - <span class="hljs-number">1</span>]];
+                best_value[i][capacity_limit] = <span class="hljs-built_in">max</span>(best_value[i][capacity_limit], take_item);
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> best_value[n][capacity];
+}
+
 <span class="hljs-comment">// Scan capacities backwards to avoid reusing an item.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; w,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; v,<span class="hljs-type">int</span> W)</span></span>{
-    vector&lt;<span class="hljs-type">int</span>&gt;<span class="hljs-built_in">d</span>(W<span class="hljs-number">+1</span>);
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-built_in">int</span>(w.<span class="hljs-built_in">size</span>());++i)
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> c=W;c&gt;=w[i];--c)d[c]=<span class="hljs-built_in">max</span>(d[c],v[i]+d[c-w[i]]);
-    <span class="hljs-keyword">return</span> d[W];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">knapsack</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; weights, <span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> capacity)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">best_value</span><span class="hljs-params">(capacity + <span class="hljs-number">1</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-built_in">int</span>(weights.<span class="hljs-built_in">size</span>()); ++i) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> capacity_limit = capacity; capacity_limit &gt;= weights[i]; --capacity_limit) {
+            <span class="hljs-type">int</span> take_item = values[i] + best_value[capacity_limit - weights[i]];
+            best_value[capacity_limit] = <span class="hljs-built_in">max</span>(best_value[capacity_limit], take_item);
+        }
+    }
+    <span class="hljs-keyword">return</span> best_value[capacity];
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -312,10 +362,18 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
 54
 55
 56
-57</pre><pre><code><span class="hljs-comment"># Memoise each staircase count after computing it.</span>
+57
+58
+59
+60
+61
+62
+63
+64</pre><pre><code><span class="hljs-comment"># Memoise each staircase count after computing it.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">top_down</span>(<span class="hljs-params">n</span>):
     memo = [<span class="hljs-literal">None</span>] * (n + <span class="hljs-number">1</span>)
     <span class="hljs-keyword">return</span> ways(n, memo)
+
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">ways</span>(<span class="hljs-params">n, memo</span>):
     <span class="hljs-keyword">if</span> n &lt;= <span class="hljs-number">1</span>:
@@ -323,6 +381,7 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
     <span class="hljs-keyword">if</span> memo[n] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         memo[n] = ways(n - <span class="hljs-number">1</span>, memo) + ways(n - <span class="hljs-number">2</span>, memo)
     <span class="hljs-keyword">return</span> memo[n]
+
 
 <span class="hljs-comment"># Keep only the two preceding staircase counts.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bottom_up</span>(<span class="hljs-params">n</span>):
@@ -334,38 +393,43 @@ RETURN dp[n][W]</code></pre></div></details><p>For items (weight,value) = (2,3),
         current = next_count
     <span class="hljs-keyword">return</span> current
 
+
 <span class="hljs-comment"># Extend smaller attainable amounts with one more coin.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">coins</span>(<span class="hljs-params">a,amount</span>):
-    d=[amount+<span class="hljs-number">1</span>]*(amount+<span class="hljs-number">1</span>)
-    d[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,amount+<span class="hljs-number">1</span>):
-        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> a:
-            <span class="hljs-keyword">if</span> c&lt;=x:
-                d[x]=<span class="hljs-built_in">min</span>(d[x],d[x-c]+<span class="hljs-number">1</span>)
-    <span class="hljs-keyword">if</span> d[amount] &gt; amount:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">coins</span>(<span class="hljs-params">denominations, amount</span>):
+    min_coins = [amount + <span class="hljs-number">1</span>] * (amount + <span class="hljs-number">1</span>)
+    min_coins[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> subtotal <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, amount + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> coin <span class="hljs-keyword">in</span> denominations:
+            <span class="hljs-keyword">if</span> coin &lt;= subtotal:
+                min_coins[subtotal] = <span class="hljs-built_in">min</span>(min_coins[subtotal], min_coins[subtotal - coin] + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">if</span> min_coins[amount] &gt; amount:
         <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
-    <span class="hljs-keyword">return</span> d[amount]
+    <span class="hljs-keyword">return</span> min_coins[amount]
+
 
 <span class="hljs-comment"># Compare taking the item with leaving it behind.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_table</span>(<span class="hljs-params">w,v,W</span>):
-    d = []
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(w) + <span class="hljs-number">1</span>):
-        d.append([<span class="hljs-number">0</span>] * (W + <span class="hljs-number">1</span>))
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(w) + <span class="hljs-number">1</span>):
-        wi = w[i - <span class="hljs-number">1</span>]
-        vi = v[i - <span class="hljs-number">1</span>]
-        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W+<span class="hljs-number">1</span>):
-            d[i][c]=d[i-<span class="hljs-number">1</span>][c]
-            <span class="hljs-keyword">if</span> wi&lt;=c:
-                d[i][c]=<span class="hljs-built_in">max</span>(d[i][c],vi+d[i-<span class="hljs-number">1</span>][c-wi])
-    <span class="hljs-keyword">return</span> d[-<span class="hljs-number">1</span>][W]
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_table</span>(<span class="hljs-params">weights, values, capacity</span>):
+    best_value = []
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(weights) + <span class="hljs-number">1</span>):
+        best_value.append([<span class="hljs-number">0</span>] * (capacity + <span class="hljs-number">1</span>))
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(weights) + <span class="hljs-number">1</span>):
+        weight = weights[i - <span class="hljs-number">1</span>]
+        value = values[i - <span class="hljs-number">1</span>]
+        <span class="hljs-keyword">for</span> capacity_limit <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(capacity + <span class="hljs-number">1</span>):
+            best_value[i][capacity_limit] = best_value[i - <span class="hljs-number">1</span>][capacity_limit]
+            <span class="hljs-keyword">if</span> weight &lt;= capacity_limit:
+                take_item = value + best_value[i - <span class="hljs-number">1</span>][capacity_limit - weight]
+                best_value[i][capacity_limit] = <span class="hljs-built_in">max</span>(best_value[i][capacity_limit], take_item)
+    <span class="hljs-keyword">return</span> best_value[-<span class="hljs-number">1</span>][capacity]
+
 
 <span class="hljs-comment"># Scan capacities backwards to avoid reusing an item.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack</span>(<span class="hljs-params">w,v,W</span>):
-    d=[<span class="hljs-number">0</span>]*(W+<span class="hljs-number">1</span>)
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(w)):
-        wi = w[i]
-        vi = v[i]
-        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(W,wi-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>):
-            d[c]=<span class="hljs-built_in">max</span>(d[c],vi+d[c-wi])
-    <span class="hljs-keyword">return</span> d[W]</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">« Connectivity and spanning-tree worked problems</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Dynamic-Programming/index.md">View Markdown source</a></footer></article></main></div></body></html>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack</span>(<span class="hljs-params">weights, values, capacity</span>):
+    best_value = [<span class="hljs-number">0</span>] * (capacity + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(weights)):
+        weight = weights[i]
+        value = values[i]
+        <span class="hljs-keyword">for</span> capacity_limit <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(capacity, weight - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            take_item = value + best_value[capacity_limit - weight]
+            best_value[capacity_limit] = <span class="hljs-built_in">max</span>(best_value[capacity_limit], take_item)
+    <span class="hljs-keyword">return</span> best_value[capacity]</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">« Connectivity and spanning-tree worked problems</a></span><span><a rel="next" href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Dynamic-Programming/index.md">View Markdown source</a></footer></article></main></div></body></html>

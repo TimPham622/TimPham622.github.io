@@ -217,66 +217,114 @@
 57
 58
 59
-60</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Choose the visit order to suit the traversal.</span>
-<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> value; Node* left=<span class="hljs-literal">nullptr</span>; Node* right=<span class="hljs-literal">nullptr</span>; };
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
+    <span class="hljs-type">int</span> value;
+    Node* left = <span class="hljs-literal">nullptr</span>;
+    Node* right = <span class="hljs-literal">nullptr</span>;
+};
+
 <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Order</span> { PRE, IN, POST };
 
 <span class="hljs-comment">// Place the node visit before, between or after child visits.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(Node* p, Order order, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; out)</span> </span>{
-    <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">return</span>;
-    <span class="hljs-keyword">if</span> (order==PRE) out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
-    <span class="hljs-built_in">dfs</span>(p-&gt;left,order,out);
-    <span class="hljs-keyword">if</span> (order==IN) out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
-    <span class="hljs-built_in">dfs</span>(p-&gt;right,order,out);
-    <span class="hljs-keyword">if</span> (order==POST) out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(Node* node, Order order, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
+    <span class="hljs-keyword">if</span> (!node) {
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">if</span> (order == PRE) {
+        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+    }
+    <span class="hljs-built_in">dfs</span>(node-&gt;left, order, result);
+    <span class="hljs-keyword">if</span> (order == IN) {
+        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+    }
+    <span class="hljs-built_in">dfs</span>(node-&gt;right, order, result);
+    <span class="hljs-keyword">if</span> (order == POST) {
+        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+    }
 }
 
 <span class="hljs-comment">// Use an explicit stack to track pending traversal work.</span>
 <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(Node* root, Order order)</span> </span>{
-    std::vector&lt;<span class="hljs-type">int</span>&gt; out;
-    std::stack&lt;std::pair&lt;Node*,<span class="hljs-type">bool</span>&gt;&gt; s;
-    s.<span class="hljs-built_in">push</span>({root,<span class="hljs-literal">false</span>});
-    <span class="hljs-keyword">while</span> (!s.<span class="hljs-built_in">empty</span>()) {
-        std::pair&lt;Node*, <span class="hljs-type">bool</span>&gt; task = s.<span class="hljs-built_in">top</span>();
-        s.<span class="hljs-built_in">pop</span>();
-        Node* p = task.first;
-        <span class="hljs-type">bool</span> emit = task.second;
-        <span class="hljs-keyword">if</span> (!p) <span class="hljs-keyword">continue</span>;
-        <span class="hljs-keyword">if</span> (emit) { out.<span class="hljs-built_in">push_back</span>(p-&gt;value); <span class="hljs-keyword">continue</span>; }
-        <span class="hljs-keyword">if</span> (order==PRE) {
-            s.<span class="hljs-built_in">push</span>({p-&gt;right,<span class="hljs-literal">false</span>});
-            s.<span class="hljs-built_in">push</span>({p-&gt;left,<span class="hljs-literal">false</span>});
-            s.<span class="hljs-built_in">push</span>({p,<span class="hljs-literal">true</span>});
-        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (order==IN) {
-            s.<span class="hljs-built_in">push</span>({p-&gt;right,<span class="hljs-literal">false</span>});
-            s.<span class="hljs-built_in">push</span>({p,<span class="hljs-literal">true</span>});
-            s.<span class="hljs-built_in">push</span>({p-&gt;left,<span class="hljs-literal">false</span>});
+    std::vector&lt;<span class="hljs-type">int</span>&gt; result;
+    std::stack&lt;std::pair&lt;Node*, <span class="hljs-type">bool</span>&gt;&gt; pending_tasks;
+    pending_tasks.<span class="hljs-built_in">push</span>({root, <span class="hljs-literal">false</span>});
+    <span class="hljs-keyword">while</span> (!pending_tasks.<span class="hljs-built_in">empty</span>()) {
+        std::pair&lt;Node*, <span class="hljs-type">bool</span>&gt; task = pending_tasks.<span class="hljs-built_in">top</span>();
+        pending_tasks.<span class="hljs-built_in">pop</span>();
+        Node* node = task.first;
+        <span class="hljs-type">bool</span> visit_now = task.second;
+        <span class="hljs-keyword">if</span> (!node) {
+            <span class="hljs-keyword">continue</span>;
+        }
+        <span class="hljs-keyword">if</span> (visit_now) {
+            result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+            <span class="hljs-keyword">continue</span>;
+        }
+        <span class="hljs-keyword">if</span> (order == PRE) {
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (order == IN) {
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
         } <span class="hljs-keyword">else</span> {
-            s.<span class="hljs-built_in">push</span>({p,<span class="hljs-literal">true</span>});
-            s.<span class="hljs-built_in">push</span>({p-&gt;right,<span class="hljs-literal">false</span>});
-            s.<span class="hljs-built_in">push</span>({p-&gt;left,<span class="hljs-literal">false</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
+            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
         }
     }
-    <span class="hljs-keyword">return</span> out;
+    <span class="hljs-keyword">return</span> result;
 }
 
 <span class="hljs-comment">// Use a queue to visit one level at a time.</span>
 <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">bfs</span><span class="hljs-params">(Node* root)</span> </span>{
-    std::vector&lt;<span class="hljs-type">int</span>&gt; out;
-    std::queue&lt;Node*&gt; q;
-    <span class="hljs-keyword">if</span> (root) q.<span class="hljs-built_in">push</span>(root);
-    <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
-        Node* p=q.<span class="hljs-built_in">front</span>(); q.<span class="hljs-built_in">pop</span>();
-        out.<span class="hljs-built_in">push_back</span>(p-&gt;value);
-        <span class="hljs-keyword">if</span> (p-&gt;left) q.<span class="hljs-built_in">push</span>(p-&gt;left);
-        <span class="hljs-keyword">if</span> (p-&gt;right) q.<span class="hljs-built_in">push</span>(p-&gt;right);
+    std::vector&lt;<span class="hljs-type">int</span>&gt; result;
+    std::queue&lt;Node*&gt; pending_nodes;
+    <span class="hljs-keyword">if</span> (root) {
+        pending_nodes.<span class="hljs-built_in">push</span>(root);
     }
-    <span class="hljs-keyword">return</span> out;
-}
-</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+    <span class="hljs-keyword">while</span> (!pending_nodes.<span class="hljs-built_in">empty</span>()) {
+        Node* node = pending_nodes.<span class="hljs-built_in">front</span>();
+        pending_nodes.<span class="hljs-built_in">pop</span>();
+        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+        <span class="hljs-keyword">if</span> (node-&gt;left) {
+            pending_nodes.<span class="hljs-built_in">push</span>(node-&gt;left);
+        }
+        <span class="hljs-keyword">if</span> (node-&gt;right) {
+            pending_nodes.<span class="hljs-built_in">push</span>(node-&gt;right);
+        }
+    }
+    <span class="hljs-keyword">return</span> result;
+}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -328,59 +376,95 @@
 50
 51
 52
-53</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+
 <span class="hljs-comment"># Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, left=<span class="hljs-literal">None</span>, right=<span class="hljs-literal">None</span></span>):
-        <span class="hljs-variable language_">self</span>.value, <span class="hljs-variable language_">self</span>.left, <span class="hljs-variable language_">self</span>.right = value, left, right
+        <span class="hljs-variable language_">self</span>.value = value
+        <span class="hljs-variable language_">self</span>.left = left
+        <span class="hljs-variable language_">self</span>.right = right
+
 
 <span class="hljs-comment"># Place the node visit before, between or after child visits.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">root, order</span>):
-    out = []
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">p</span>):
-        <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+    result = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">node</span>):
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
             <span class="hljs-keyword">return</span>
         <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;pre&quot;</span>:
-            out.append(p.value)
-        walk(p.left)
+            result.append(node.value)
+        walk(node.left)
         <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;in&quot;</span>:
-            out.append(p.value)
-        walk(p.right)
+            result.append(node.value)
+        walk(node.right)
         <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;post&quot;</span>:
-            out.append(p.value)
+            result.append(node.value)
+
     walk(root)
-    <span class="hljs-keyword">return</span> out
+    <span class="hljs-keyword">return</span> result
+
 
 <span class="hljs-comment"># Use an explicit stack to track pending traversal work.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">root, order</span>):
-    out, s = [], [(root, <span class="hljs-literal">False</span>)]
-    <span class="hljs-keyword">while</span> s:
-        p, emit = s.pop()
-        <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+    result = []
+    pending_tasks = [(root, <span class="hljs-literal">False</span>)]
+    <span class="hljs-keyword">while</span> pending_tasks:
+        node, visit_now = pending_tasks.pop()
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
             <span class="hljs-keyword">continue</span>
-        <span class="hljs-keyword">if</span> emit:
-            out.append(p.value)
+        <span class="hljs-keyword">if</span> visit_now:
+            result.append(node.value)
         <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;pre&quot;</span>:
-            s.extend([(p.right,<span class="hljs-literal">False</span>),(p.left,<span class="hljs-literal">False</span>),(p,<span class="hljs-literal">True</span>)])
+            <span class="hljs-comment"># Push in reverse order because the stack is LIFO.</span>
+            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
+            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
+            pending_tasks.append((node, <span class="hljs-literal">True</span>))
         <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;in&quot;</span>:
-            s.extend([(p.right,<span class="hljs-literal">False</span>),(p,<span class="hljs-literal">True</span>),(p.left,<span class="hljs-literal">False</span>)])
+            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
+            pending_tasks.append((node, <span class="hljs-literal">True</span>))
+            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
         <span class="hljs-keyword">else</span>:
-            s.extend([(p,<span class="hljs-literal">True</span>),(p.right,<span class="hljs-literal">False</span>),(p.left,<span class="hljs-literal">False</span>)])
-    <span class="hljs-keyword">return</span> out
+            pending_tasks.append((node, <span class="hljs-literal">True</span>))
+            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
+            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
+    <span class="hljs-keyword">return</span> result
+
 
 <span class="hljs-comment"># Use a queue to visit one level at a time.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">root</span>):
-    out, q = [], deque()
+    result = []
+    pending_nodes = deque()
     <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-        q.append(root)
-    <span class="hljs-keyword">while</span> q:
-        p = q.popleft()
-        out.append(p.value)
-        <span class="hljs-keyword">if</span> p.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-            q.append(p.left)
-        <span class="hljs-keyword">if</span> p.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-            q.append(p.right)
-    <span class="hljs-keyword">return</span> out</code></pre></div></details><p>Very deep trees can exceed the language&#39;s recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.</p>
+        pending_nodes.append(root)
+    <span class="hljs-keyword">while</span> pending_nodes:
+        node = pending_nodes.popleft()
+        result.append(node.value)
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            pending_nodes.append(node.left)
+        <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            pending_nodes.append(node.right)
+    <span class="hljs-keyword">return</span> result</code></pre></div></details><p>Very deep trees can exceed the language&#39;s recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.</p>
 <p>Try the inorder operation in <a href="https://visualgo.net/en/bst">VisuAlgo</a> to see the visits on a different tree.</p>
 <p><a href="/DSA-Guide/Graphs/">Graphs</a> revisits both DFS and BFS for networks with cycles and multiple routes. The extra visited state prevents returning to an already discovered node.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Structure/">« Tree structure</a></span><span><a rel="next" href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Traversal.md">View Markdown source</a></footer></article></main></div></body></html>

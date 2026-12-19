@@ -141,43 +141,87 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
 37
 38
 39
-40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 <span class="hljs-comment">// Use cumulative counts to place equal keys stably.</span>
-<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">counting</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,<span class="hljs-type">int</span> k)</span></span>{
-    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">c</span><span class="hljs-params">(k)</span>,<span class="hljs-title">out</span><span class="hljs-params">(a.size())</span></span>;
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:a)++c[x];
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;k;++i)c[i]+=c[i<span class="hljs-number">-1</span>];
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>())<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;--i)out[--c[a[i]]]=a[i];
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">counting</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> k)</span> </span>{
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">c</span><span class="hljs-params">(k)</span>, <span class="hljs-title">out</span><span class="hljs-params">(values.size())</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : values) {
+        ++c[x];
+    }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; k; ++i) {
+        c[i] += c[i - <span class="hljs-number">1</span>];
+    }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-built_in">int</span>(values.<span class="hljs-built_in">size</span>()) - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; --i) {
+        out[--c[values[i]]] = values[i];
+    }
     <span class="hljs-keyword">return</span> out;
 }
+
 <span class="hljs-comment">// Sort stably by successive digits, least significant first.</span>
-<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">radix</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt; a)</span></span>{
-    <span class="hljs-keyword">if</span>(a.<span class="hljs-built_in">empty</span>())<span class="hljs-keyword">return</span> a;
-    <span class="hljs-type">int</span> mx=*<span class="hljs-built_in">max_element</span>(a.<span class="hljs-built_in">begin</span>(),a.<span class="hljs-built_in">end</span>());
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">long</span> <span class="hljs-type">long</span> p=<span class="hljs-number">1</span>;p&lt;=mx;p*=<span class="hljs-number">10</span>){
-        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">c</span><span class="hljs-params">(<span class="hljs-number">10</span>)</span>,<span class="hljs-title">out</span><span class="hljs-params">(a.size())</span></span>;
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x:a)++c[(x/p)%<span class="hljs-number">10</span>];
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;<span class="hljs-number">10</span>;++i)c[i]+=c[i<span class="hljs-number">-1</span>];
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-built_in">int</span>(a.<span class="hljs-built_in">size</span>())<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;--i)out[--c[(a[i]/p)%<span class="hljs-number">10</span>]]=a[i];
-        a.<span class="hljs-built_in">swap</span>(out);
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">radix</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt; values)</span> </span>{
+    <span class="hljs-keyword">if</span> (values.<span class="hljs-built_in">empty</span>()) {
+        <span class="hljs-keyword">return</span> values;
     }
-    <span class="hljs-keyword">return</span> a;
-}
-<span class="hljs-comment">// Distribute values into buckets, then sort each bucket.</span>
-<span class="hljs-function">vector&lt;<span class="hljs-type">double</span>&gt; <span class="hljs-title">bucket</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">double</span>&gt;&amp; a)</span></span>{
-    <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>();
-    vector&lt;vector&lt;<span class="hljs-type">double</span>&gt;&gt; <span class="hljs-built_in">b</span>(n);
-    <span class="hljs-keyword">for</span>(<span class="hljs-type">double</span> x:a)b[<span class="hljs-built_in">min</span>(n<span class="hljs-number">-1</span>,<span class="hljs-built_in">int</span>(n*x))].<span class="hljs-built_in">push_back</span>(x);
-    vector&lt;<span class="hljs-type">double</span>&gt; out;
-    <span class="hljs-keyword">for</span> (vector&lt;<span class="hljs-type">double</span>&gt;&amp; row : b){
-        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;<span class="hljs-built_in">int</span>(row.<span class="hljs-built_in">size</span>());++i){
-            <span class="hljs-type">double</span> x=row[i];<span class="hljs-type">int</span> j=i;
-            <span class="hljs-keyword">while</span>(j&gt;<span class="hljs-number">0</span> &amp;&amp; row[j<span class="hljs-number">-1</span>]&gt;x){row[j]=row[j<span class="hljs-number">-1</span>];--j;}
-            row[j]=x;
+    <span class="hljs-type">int</span> mx = *<span class="hljs-built_in">max_element</span>(values.<span class="hljs-built_in">begin</span>(), values.<span class="hljs-built_in">end</span>());
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">long</span> <span class="hljs-type">long</span> p = <span class="hljs-number">1</span>; p &lt;= mx; p *= <span class="hljs-number">10</span>) {
+        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">c</span><span class="hljs-params">(<span class="hljs-number">10</span>)</span>, <span class="hljs-title">out</span><span class="hljs-params">(values.size())</span></span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : values) {
+            ++c[(x / p) % <span class="hljs-number">10</span>];
         }
-        out.<span class="hljs-built_in">insert</span>(out.<span class="hljs-built_in">end</span>(),row.<span class="hljs-built_in">begin</span>(),row.<span class="hljs-built_in">end</span>());
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; <span class="hljs-number">10</span>; ++i) {
+            c[i] += c[i - <span class="hljs-number">1</span>];
+        }
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-built_in">int</span>(values.<span class="hljs-built_in">size</span>()) - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; --i) {
+            out[--c[(values[i] / p) % <span class="hljs-number">10</span>]] = values[i];
+        }
+        values.<span class="hljs-built_in">swap</span>(out);
+    }
+    <span class="hljs-keyword">return</span> values;
+}
+
+<span class="hljs-comment">// Distribute values into buckets, then sort each bucket.</span>
+<span class="hljs-function">vector&lt;<span class="hljs-type">double</span>&gt; <span class="hljs-title">bucket</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">double</span>&gt;&amp; values)</span> </span>{
+    <span class="hljs-type">int</span> n = values.<span class="hljs-built_in">size</span>();
+    vector&lt;vector&lt;<span class="hljs-type">double</span>&gt;&gt; <span class="hljs-built_in">b</span>(n);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">double</span> x : values) {
+        b[<span class="hljs-built_in">min</span>(n - <span class="hljs-number">1</span>, <span class="hljs-built_in">int</span>(n * x))].<span class="hljs-built_in">push_back</span>(x);
+    }
+    vector&lt;<span class="hljs-type">double</span>&gt; out;
+    <span class="hljs-keyword">for</span> (vector&lt;<span class="hljs-type">double</span>&gt;&amp; row : b) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; <span class="hljs-built_in">int</span>(row.<span class="hljs-built_in">size</span>()); ++i) {
+            <span class="hljs-type">double</span> x = row[i];
+            <span class="hljs-type">int</span> j = i;
+            <span class="hljs-keyword">while</span> (j &gt; <span class="hljs-number">0</span> &amp;&amp; row[j - <span class="hljs-number">1</span>] &gt; x) {
+                row[j] = row[j - <span class="hljs-number">1</span>];
+                --j;
+            }
+            row[j] = x;
+        }
+        out.<span class="hljs-built_in">insert</span>(out.<span class="hljs-built_in">end</span>(), row.<span class="hljs-built_in">begin</span>(), row.<span class="hljs-built_in">end</span>());
     }
     <span class="hljs-keyword">return</span> out;
 }</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
@@ -230,54 +274,58 @@ RETURN out</code></pre></div></details><p>If values are independently spread uni
 48
 49
 50
-51</pre><pre><code><span class="hljs-comment"># Use cumulative counts to place equal keys stably.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">counting</span>(<span class="hljs-params">a,k</span>):
-    c=[<span class="hljs-number">0</span>]*k
-    out=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(a)
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-        c[x]+=<span class="hljs-number">1</span>
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,k):
-        c[i]+=c[i-<span class="hljs-number">1</span>]
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(a):
-        c[x]-=<span class="hljs-number">1</span>
-        out[c[x]]=x
+51
+52
+53</pre><pre><code><span class="hljs-comment"># Use cumulative counts to place equal keys stably.</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">counting</span>(<span class="hljs-params">values, k</span>):
+    c = [<span class="hljs-number">0</span>] * k
+    out = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(values)
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> values:
+        c[x] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, k):
+        c[i] += c[i - <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(values):
+        c[x] -= <span class="hljs-number">1</span>
+        out[c[x]] = x
     <span class="hljs-keyword">return</span> out
 
+
 <span class="hljs-comment"># Sort stably by successive digits, least significant first.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">radix</span>(<span class="hljs-params">a</span>):
-    a=a.copy()
-    p=<span class="hljs-number">1</span>
-    maximum=<span class="hljs-built_in">max</span>(a,default=<span class="hljs-number">0</span>)
-    <span class="hljs-keyword">while</span> p&lt;=maximum:
-        c=[<span class="hljs-number">0</span>]*<span class="hljs-number">10</span>
-        out=[<span class="hljs-number">0</span>]*<span class="hljs-built_in">len</span>(a)
-        <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-            c[x//p%<span class="hljs-number">10</span>]+=<span class="hljs-number">1</span>
-        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,<span class="hljs-number">10</span>):
-            c[i]+=c[i-<span class="hljs-number">1</span>]
-        <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(a):
-            digit=x//p%<span class="hljs-number">10</span>
-            c[digit]-=<span class="hljs-number">1</span>
-            out[c[digit]]=x
-        a=out
-        p*=<span class="hljs-number">10</span>
-    <span class="hljs-keyword">return</span> a
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">radix</span>(<span class="hljs-params">values</span>):
+    values = values.copy()
+    p = <span class="hljs-number">1</span>
+    maximum = <span class="hljs-built_in">max</span>(values, default=<span class="hljs-number">0</span>)
+    <span class="hljs-keyword">while</span> p &lt;= maximum:
+        c = [<span class="hljs-number">0</span>] * <span class="hljs-number">10</span>
+        out = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(values)
+        <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> values:
+            c[x // p % <span class="hljs-number">10</span>] += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>):
+            c[i] += c[i - <span class="hljs-number">1</span>]
+        <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">reversed</span>(values):
+            digit = x // p % <span class="hljs-number">10</span>
+            c[digit] -= <span class="hljs-number">1</span>
+            out[c[digit]] = x
+        values = out
+        p *= <span class="hljs-number">10</span>
+    <span class="hljs-keyword">return</span> values
+
 
 <span class="hljs-comment"># Distribute values into buckets, then sort each bucket.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">bucket</span>(<span class="hljs-params">a</span>):
-    n=<span class="hljs-built_in">len</span>(a)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bucket</span>(<span class="hljs-params">values</span>):
+    n = <span class="hljs-built_in">len</span>(values)
     b = []
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
         b.append([])
-    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-        b[<span class="hljs-built_in">min</span>(n-<span class="hljs-number">1</span>,<span class="hljs-built_in">int</span>(n*x))].append(x)
-    out=[]
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> values:
+        b[<span class="hljs-built_in">min</span>(n - <span class="hljs-number">1</span>, <span class="hljs-built_in">int</span>(n * x))].append(x)
+    out = []
     <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> b:
-        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>,<span class="hljs-built_in">len</span>(row)):
-            x,j=row[i],i
-            <span class="hljs-keyword">while</span> j&gt;<span class="hljs-number">0</span> <span class="hljs-keyword">and</span> row[j-<span class="hljs-number">1</span>]&gt;x:
-                row[j]=row[j-<span class="hljs-number">1</span>]
-                j-=<span class="hljs-number">1</span>
-            row[j]=x
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(row)):
+            x, j = row[i], i
+            <span class="hljs-keyword">while</span> j &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> row[j - <span class="hljs-number">1</span>] &gt; x:
+                row[j] = row[j - <span class="hljs-number">1</span>]
+                j -= <span class="hljs-number">1</span>
+            row[j] = x
         out.extend(row)
     <span class="hljs-keyword">return</span> out</code></pre></div></details><section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Efficient-Sorting/">« Efficient sorting and selection</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Non-Comparison-Sorting/index.md">View Markdown source</a></footer></article></main></div></body></html>
