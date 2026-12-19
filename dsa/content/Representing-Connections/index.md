@@ -269,70 +269,80 @@ The following functions convert a weighted edge list to a matrix or adjacency li
 #include <bits/stdc++.h>
 using namespace std;
 
-using Edge = tuple<int,int,int>;
+using Edge = tuple<int, int, int>;
 using Matrix = vector<vector<optional<int>>>;
-using Adj = vector<vector<pair<int,int>>>;
+using Adj = vector<vector<pair<int, int>>>;
 
 // Mark each edge at its endpoint indices.
 Matrix to_matrix(int n, const vector<Edge>& edges, bool directed) {
     Matrix m(n, vector<optional<int>>(n));
-    for (auto [u,v,w] : edges) {
+    for (auto [u, v, w] : edges) {
         m[u][v] = w;
-        if (!directed) m[v][u] = w;
+        if (!directed) {
+            m[v][u] = w;
+        }
     }
     return m;
 }
 
 // Store neighbours together for each vertex.
 Adj to_adj(int n, const vector<Edge>& edges, bool directed) {
-    Adj adj(n);
-    for (auto [u,v,w] : edges) {
-        adj[u].push_back({v,w});
-        if (!directed) adj[v].push_back({u,w});
+    Adj adjacency_list(n);
+    for (auto [u, v, w] : edges) {
+        adjacency_list[u].push_back({v, w});
+        if (!directed) {
+            adjacency_list[v].push_back({u, w});
+        }
     }
-    return adj;
+    return adjacency_list;
 }
 
 // Read each represented edge once.
 vector<Edge> from_matrix(const Matrix& m, bool directed) {
     vector<Edge> edges;
     int n = static_cast<int>(m.size());
-    for (int u=0; u<n; ++u)
-        for (int v=0; v<n; ++v)
-            if ((directed || u<v) && m[u][v].has_value())
-                edges.emplace_back(u,v,*m[u][v]);
+    for (int u = 0; u < n; ++u) {
+        for (int v = 0; v < n; ++v) {
+            if ((directed || u < v) && m[u][v].has_value()) {
+                edges.emplace_back(u, v, *m[u][v]);
+            }
+        }
+    }
     return edges;
 }
 
 // Avoid emitting both directions of an undirected edge.
-vector<Edge> from_adj(const Adj& adj, bool directed) {
+vector<Edge> from_adj(const Adj& adjacency_list, bool directed) {
     vector<Edge> edges;
-    for (int u=0; u<static_cast<int>(adj.size()); ++u)
-        for (auto [v,w] : adj[u])
-            if (directed || u<v)
-                edges.emplace_back(u,v,w);
+    for (int u = 0; u < static_cast<int>(adjacency_list.size()); ++u) {
+        for (auto [v, w] : adjacency_list[u]) {
+            if (directed || u < v) {
+                edges.emplace_back(u, v, w);
+            }
+        }
+    }
     return edges;
 }
-
 ~~~
 
 ~~~cpp-test
 int main() {
-    vector<Edge> edges{{0,1,5},{0,2,1},{1,2,0},{1,3,-2}};
+    vector<Edge> edges{{0, 1, 5}, {0, 2, 1}, {1, 2, 0}, {1, 3, -2}};
     Matrix m = to_matrix(5, edges, false);
-    Adj adj = to_adj(5, edges, false);
-    assert(m[1][2]==0 && m[2][1]==0 && !m[0][4]);
-    assert(adj[4].empty() && adj[1].size()==3);
+    Adj adjacency_list = to_adj(5, edges, false);
+    assert(m[1][2] == 0 && m[2][1] == 0 && !m[0][4]);
+    assert(adjacency_list[4].empty() && adjacency_list[1].size() == 3);
     vector<Edge> a = from_matrix(m, false);
-    vector<Edge> b = from_adj(adj, false);
-    sort(a.begin(),a.end()); sort(b.begin(),b.end());
-    assert(a==edges && b==edges);
+    vector<Edge> b = from_adj(adjacency_list, false);
+    sort(a.begin(), a.end());
+    sort(b.begin(), b.end());
+    assert(a == edges && b == edges);
     Matrix dm = to_matrix(5, edges, true);
-    assert(!dm[1][0] && dm[0][1]==5);
-    assert(from_matrix(dm,true)==edges);
-    assert(from_adj(to_adj(5,edges,true),true)==edges);
-    assert(to_adj(3,{},false).size()==3);
-    assert(to_matrix(0,{},true).empty());
+    assert(!dm[1][0] && dm[0][1] == 5);
+    assert(from_matrix(dm, true) == edges);
+    assert(from_adj(to_adj(5, edges, true), true) == edges);
+    assert(to_adj(3, {}, false).size() == 3);
+    assert(to_matrix(0, {}, true).empty());
 }
 ~~~
 
@@ -350,16 +360,18 @@ def to_matrix(n, edges, directed=False):
             m[v][u] = w
     return m
 
+
 # Store neighbours together for each vertex.
 def to_adj(n, edges, directed=False):
-    adj = []
+    adjacency_list = []
     for i in range(n):
-        adj.append([])
+        adjacency_list.append([])
     for u, v, w in edges:
-        adj[u].append((v, w))
+        adjacency_list[u].append((v, w))
         if not directed:
-            adj[v].append((u, w))
-    return adj
+            adjacency_list[v].append((u, w))
+    return adjacency_list
+
 
 # Read each represented edge once.
 def from_matrix(m, directed=False):
@@ -371,24 +383,24 @@ def from_matrix(m, directed=False):
                 edges.append((u, v, weight))
     return edges
 
+
 # Avoid emitting both directions of an undirected edge.
-def from_adj(adj, directed=False):
+def from_adj(adjacency_list, directed=False):
     edges = []
-    for u in range(len(adj)):
-        for v, weight in adj[u]:
+    for u in range(len(adjacency_list)):
+        for v, weight in adjacency_list[u]:
             if directed or u < v:
                 edges.append((u, v, weight))
     return edges
 ~~~
 
 ~~~python-test
-
-edges = [(0,1,5), (0,2,1), (1,2,0), (1,3,-2)]
+edges = [(0, 1, 5), (0, 2, 1), (1, 2, 0), (1, 3, -2)]
 m = to_matrix(5, edges)
-adj = to_adj(5, edges)
+adjacency_list = to_adj(5, edges)
 assert m[1][2] == m[2][1] == 0 and m[0][4] is None
-assert adj[4] == [] and len(adj[1]) == 3
-assert sorted(from_matrix(m)) == sorted(from_adj(adj)) == edges
+assert adjacency_list[4] == [] and len(adjacency_list[1]) == 3
+assert sorted(from_matrix(m)) == sorted(from_adj(adjacency_list)) == edges
 
 dm = to_matrix(5, edges, True)
 assert dm[1][0] is None and dm[0][1] == 5

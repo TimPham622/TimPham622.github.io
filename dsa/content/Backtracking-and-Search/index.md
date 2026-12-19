@@ -191,53 +191,84 @@ The Sudoku solver assumes valid initial clues and uses zero for empty. The searc
 #include <bits/stdc++.h>
 using namespace std;
 
-using Board=vector<vector<int>>;
+using Board = vector<vector<int>>;
+
 // Reject conflicts in the row, column or box.
-bool allowed(const Board& b,int r,int c,int x){
+bool allowed(const Board& b, int r, int c, int x) {
     for (int i = 0; i < 9; i++) {
-        if (b[r][i] == x || b[i][c] == x) return false;
+        if (b[r][i] == x || b[i][c] == x) {
+            return false;
+        }
     }
     int boxRow = (r / 3) * 3;
     int boxCol = (c / 3) * 3;
     for (int row = boxRow; row < boxRow + 3; row++) {
         for (int col = boxCol; col < boxCol + 3; col++) {
-            if (b[row][col] == x) return false;
+            if (b[row][col] == x) {
+                return false;
+            }
         }
     }
     return true;
 }
+
 // Try each valid digit; undo failed choices.
-bool sudoku(Board& b){
-    for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(!b[r][c]){
-        for(int x=1;x<=9;++x)if(allowed(b,r,c,x)){
-            b[r][c]=x;
-            if(sudoku(b))return true;
-            b[r][c]=0;
+bool sudoku(Board& b) {
+    for (int r = 0; r < 9; ++r) {
+        for (int c = 0; c < 9; ++c) {
+            if (!b[r][c]) {
+                for (int x = 1; x <= 9; ++x) {
+                    if (allowed(b, r, c, x)) {
+                        b[r][c] = x;
+                        if (sudoku(b)) {
+                            return true;
+                        }
+                        b[r][c] = 0;
+                    }
+                }
+                return false;
+            }
         }
-        return false;
     }
     return true;
 }
+
 // Explore inclusion and exclusion at each position.
-void subsets(const vector<int>& a,int i,vector<int>& chosen,vector<vector<int>>& out){
-    if(i==int(a.size())){out.push_back(chosen);return;}
-    subsets(a,i+1,chosen,out);
-    chosen.push_back(a[i]);subsets(a,i+1,chosen,out);chosen.pop_back();
+void subsets(const vector<int>& a, int i, vector<int>& chosen, vector<vector<int>>& out) {
+    if (i == int(a.size())) {
+        out.push_back(chosen);
+        return;
+    }
+    subsets(a, i + 1, chosen, out);
+    chosen.push_back(a[i]);
+    subsets(a, i + 1, chosen, out);
+    chosen.pop_back();
 }
-using Graph=vector<vector<pair<int,int>>>;
+
+using Graph = vector<vector<pair<int, int>>>;
+
 // Prioritise the frontier using the chosen heuristic.
-long long search(const Graph& g,int s,int goal,const vector<int>& h,bool greedy){
-    const long long INF=1LL<<60;
-    vector<long long>d(g.size(),INF);
-    using Entry=tuple<long long,long long,int>;
-    priority_queue<Entry,vector<Entry>,greater<Entry>> q;
-    d[s]=0;q.push({h[s],0,s});
-    while(!q.empty()){
-        auto [f,cost,u]=q.top();q.pop();
-        if(cost!=d[u])continue;
-        if(u==goal)return cost;
-        for(auto [v,w]:g[u])if(cost+w<d[v]){
-            d[v]=cost+w;q.push({(greedy?0:d[v])+h[v],d[v],v});
+long long search(const Graph& g, int s, int goal, const vector<int>& h, bool greedy) {
+    const long long INF = 1LL << 60;
+    vector<long long> d(g.size(), INF);
+    using Entry = tuple<long long, long long, int>;
+    priority_queue<Entry, vector<Entry>, greater<Entry>> q;
+    d[s] = 0;
+    q.push({h[s], 0, s});
+    while (!q.empty()) {
+        auto [f, cost, u] = q.top();
+        q.pop();
+        if (cost != d[u]) {
+            continue;
+        }
+        if (u == goal) {
+            return cost;
+        }
+        for (auto [v, w] : g[u]) {
+            if (cost + w < d[v]) {
+                d[v] = cost + w;
+                q.push({(greedy ? 0 : d[v]) + h[v], d[v], v});
+            }
         }
     }
     return -1;
@@ -245,17 +276,19 @@ long long search(const Graph& g,int s,int goal,const vector<int>& h,bool greedy)
 ~~~
 
 ~~~cpp-test
-int main(){
-    vector<int> chosen;vector<vector<int>> out;
-    subsets({1,2,3},0,chosen,out);assert(out.size()==8 && chosen.empty());
-    Board b{{5,3,0,0,7,0,0,0,0},{6,0,0,1,9,5,0,0,0},{0,9,8,0,0,0,0,6,0},
-      {8,0,0,0,6,0,0,0,3},{4,0,0,8,0,3,0,0,1},{7,0,0,0,2,0,0,0,6},
-      {0,6,0,0,0,0,2,8,0},{0,0,0,4,1,9,0,0,5},{0,0,0,0,8,0,0,7,9}};
-    assert(sudoku(b) && b[0][2]==4 && b[8][0]==3);
-    Graph g{{{1,10},{2,1}},{{3,1}},{{3,3}},{}};
-    vector<int> h{0,1,3,0};
-    assert(search(g,0,3,h,false)==4 && search(g,0,3,h,true)==11);
-    assert(search(g,3,0,h,false)==-1);
+int main() {
+    vector<int> chosen;
+    vector<vector<int>> out;
+    subsets({1, 2, 3}, 0, chosen, out);
+    assert(out.size() == 8 && chosen.empty());
+    Board b{{5, 3, 0, 0, 7, 0, 0, 0, 0}, {6, 0, 0, 1, 9, 5, 0, 0, 0}, {0, 9, 8, 0, 0, 0, 0, 6, 0},
+            {8, 0, 0, 0, 6, 0, 0, 0, 3}, {4, 0, 0, 8, 0, 3, 0, 0, 1}, {7, 0, 0, 0, 2, 0, 0, 0, 6},
+            {0, 6, 0, 0, 0, 0, 2, 8, 0}, {0, 0, 0, 4, 1, 9, 0, 0, 5}, {0, 0, 0, 0, 8, 0, 0, 7, 9}};
+    assert(sudoku(b) && b[0][2] == 4 && b[8][0] == 3);
+    Graph g{{{1, 10}, {2, 1}}, {{3, 1}}, {{3, 3}}, {}};
+    vector<int> h{0, 1, 3, 0};
+    assert(search(g, 0, 3, h, false) == 4 && search(g, 0, 3, h, true) == 11);
+    assert(search(g, 3, 0, h, false) == -1);
 }
 ~~~
 
@@ -263,8 +296,9 @@ int main(){
 ~~~python
 import heapq
 
+
 # Reject conflicts in the row, column or box.
-def allowed(b,r,c,x):
+def allowed(b, r, c, x):
     for i in range(9):
         if b[r][i] == x or b[i][c] == x:
             return False
@@ -276,48 +310,53 @@ def allowed(b,r,c,x):
                 return False
     return True
 
+
 # Try each valid digit; undo failed choices.
 def sudoku(b):
     for r in range(9):
         for c in range(9):
-            if b[r][c]==0:
-                for x in range(1,10):
-                    if allowed(b,r,c,x):
-                        b[r][c]=x
+            if b[r][c] == 0:
+                for x in range(1, 10):
+                    if allowed(b, r, c, x):
+                        b[r][c] = x
                         if sudoku(b):
                             return True
-                        b[r][c]=0
+                        b[r][c] = 0
                 return False
     return True
 
+
 # Explore inclusion and exclusion at each position.
 def subsets(a):
-    chosen,out=[],[]
+    chosen, out = [], []
+
     def walk(i):
-        if i==len(a):
+        if i == len(a):
             out.append(chosen.copy())
             return
-        walk(i+1)
+        walk(i + 1)
         chosen.append(a[i])
-        walk(i+1)
+        walk(i + 1)
         chosen.pop()
+
     walk(0)
     return out
 
+
 # Prioritise the frontier using the chosen heuristic.
-def search(g,s,goal,h,greedy=False):
-    d=[float("inf")]*len(g)
-    d[s]=0
-    q=[(h[s],0,s)]
+def search(g, s, goal, h, greedy=False):
+    d = [float("inf")] * len(g)
+    d[s] = 0
+    q = [(h[s], 0, s)]
     while q:
-        _,cost,u=heapq.heappop(q)
-        if cost!=d[u]:
+        _, cost, u = heapq.heappop(q)
+        if cost != d[u]:
             continue
-        if u==goal:
+        if u == goal:
             return cost
-        for v,w in g[u]:
-            if cost+w<d[v]:
-                d[v]=cost+w
+        for v, w in g[u]:
+            if cost + w < d[v]:
+                d[v] = cost + w
                 priority = h[v]
                 if not greedy:
                     priority += d[v]
@@ -326,16 +365,23 @@ def search(g,s,goal,h,greedy=False):
 ~~~
 
 ~~~python-test
-
-assert len(subsets([1,2,3]))==8 and subsets([])==[[]]
-b=[[5,3,0,0,7,0,0,0,0],[6,0,0,1,9,5,0,0,0],[0,9,8,0,0,0,0,6,0],
-   [8,0,0,0,6,0,0,0,3],[4,0,0,8,0,3,0,0,1],[7,0,0,0,2,0,0,0,6],
-   [0,6,0,0,0,0,2,8,0],[0,0,0,4,1,9,0,0,5],[0,0,0,0,8,0,0,7,9]]
-assert sudoku(b) and b[0][2]==4 and b[8][0]==3
-g=[[(1,10),(2,1)],[(3,1)],[(3,3)],[]]
-h=[0,1,3,0]
-assert search(g,0,3,h)==4 and search(g,0,3,h,True)==11
-assert search(g,3,0,h)==-1
+assert len(subsets([1, 2, 3])) == 8 and subsets([]) == [[]]
+b = [
+    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+    [0, 0, 0, 0, 8, 0, 0, 7, 9],
+]
+assert sudoku(b) and b[0][2] == 4 and b[8][0] == 3
+g = [[(1, 10), (2, 1)], [(3, 1)], [(3, 3)], []]
+h = [0, 1, 3, 0]
+assert search(g, 0, 3, h) == 4 and search(g, 0, 3, h, True) == 11
+assert search(g, 3, 0, h) == -1
 ~~~
 
 

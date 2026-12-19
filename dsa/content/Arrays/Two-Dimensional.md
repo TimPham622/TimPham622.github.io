@@ -124,18 +124,17 @@ long long grid_sum(const vector<vector<int>>& a) {
     }
     return total;
 }
-
 ~~~
 
 ~~~cpp-test
 int main() {
-    vector<vector<int>> a{{2,4,1},{3,0,5}};
-    assert(a[1][2]==5);
-    assert(grid_sum(a)==15);
-    assert(grid_sum({})==0);
-    vector<vector<int>> grid(2,vector<int>(3,0));
-    grid[0][1]=7;
-    assert(grid[1][1]==0);
+    vector<vector<int>> a{{2, 4, 1}, {3, 0, 5}};
+    assert(a[1][2] == 5);
+    assert(grid_sum(a) == 15);
+    assert(grid_sum({}) == 0);
+    vector<vector<int>> grid(2, vector<int>(3, 0));
+    grid[0][1] = 7;
+    assert(grid[1][1] == 0);
 }
 ~~~
 
@@ -152,16 +151,15 @@ def grid_sum(a):
 ~~~
 
 ~~~python-test
-
-a = [[2,4,1],[3,0,5]]
-assert a[1][2]==5
-assert grid_sum(a)==15
-assert grid_sum([])==0
+a = [[2, 4, 1], [3, 0, 5]]
+assert a[1][2] == 5
+assert grid_sum(a) == 15
+assert grid_sum([]) == 0
 grid = []
 for row in range(2):
     grid.append([0, 0, 0])
-grid[0][1]=7
-assert grid[1][1]==0
+grid[0][1] = 7
+assert grid[1][1] == 0
 ~~~
 
 Arrays give us fast access when we know the position. Next, [Advanced array patterns](/DSA-Guide/Arrays/Advanced-Patterns/) develops two-dimensional prefix sums and more array techniques. After that, [Stacks, queues and abstract data types](/DSA-Guide/Stacks-and-Queues/) shows how choosing a restricted set of operations helps us organise work. Later, Hash Tables explains fast access by key.

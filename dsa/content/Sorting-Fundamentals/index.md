@@ -177,53 +177,78 @@ Each function changes its input list. Compare all three against a library sort, 
 using namespace std;
 
 // Choose the smallest remaining value for the next position.
-void selection(vector<int>& a){
-    int n=a.size();
-    for(int i=0;i+1<n;++i){
-        int best=i;
-        for(int j=i+1;j<n;++j) if(a[j]<a[best]) best=j;
-        swap(a[i],a[best]);
-    }
-}
-// Move larger adjacent values towards the end.
-void bubble(vector<int>& a){
-    for(int end=int(a.size())-1;end>0;--end){
-        bool changed=false;
-        for(int j=0;j<end;++j) if(a[j]>a[j+1]){
-            swap(a[j],a[j+1]);changed=true;
+void selection(vector<int>& values) {
+    int n = values.size();
+    for (int i = 0; i + 1 < n; ++i) {
+        int best = i;
+        for (int j = i + 1; j < n; ++j) {
+            if (values[j] < values[best]) {
+                best = j;
+            }
         }
-        if(!changed)break;
+        swap(values[i], values[best]);
     }
 }
+
+// Move larger adjacent values towards the end.
+void bubble(vector<int>& values) {
+    for (int end = int(values.size()) - 1; end > 0; --end) {
+        bool changed = false;
+        for (int j = 0; j < end; ++j) {
+            if (values[j] > values[j + 1]) {
+                swap(values[j], values[j + 1]);
+                changed = true;
+            }
+        }
+        if (!changed) {
+            break;
+        }
+    }
+}
+
 // Shift larger entries to insert into the sorted prefix.
-void insertion(vector<int>& a){
-    for(int i=1;i<int(a.size());++i){
-        int x=a[i],j=i;
-        while(j>0 && a[j-1]>x){a[j]=a[j-1];--j;}
-        a[j]=x;
+void insertion(vector<int>& values) {
+    for (int i = 1; i < int(values.size()); ++i) {
+        int x = values[i];
+        int j = i;
+        while (j > 0 && values[j - 1] > x) {
+            values[j] = values[j - 1];
+            --j;
+        }
+        values[j] = x;
     }
 }
+
 // Find the first position whose value is not smaller.
-int lower(const vector<int>& a,int x){
-    int lo=0,hi=a.size();
-    while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}
-    return lo;
+int lower(const vector<int>& values, int x) {
+    int lower_limit = 0;
+    int upper_limit = values.size();
+    while (lower_limit < upper_limit) {
+        int mid = lower_limit + (upper_limit - lower_limit) / 2;
+        if (values[mid] < x) {
+            lower_limit = mid + 1;
+        } else {
+            upper_limit = mid;
+        }
+    }
+    return lower_limit;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert(lower({2,4,4,7},4)==1 && lower({2,4,4,7},8)==4 && lower({},2)==0);
-    for(vector<int> a:vector<vector<int>>{{},{5},{5,2,4,1},{3,-1,3,0},{1,2,3}}){
-        vector<int> expected = a;
+int main() {
+    assert(lower({2, 4, 4, 7}, 4) == 1 && lower({2, 4, 4, 7}, 8) == 4 && lower({}, 2) == 0);
+    for (vector<int> values :
+         vector<vector<int>>{{}, {5}, {5, 2, 4, 1}, {3, -1, 3, 0}, {1, 2, 3}}) {
+        vector<int> expected = values;
         sort(expected.begin(), expected.end());
-        vector<int> b = a;
+        vector<int> b = values;
         selection(b);
         assert(b == expected);
-        b = a;
+        b = values;
         bubble(b);
         assert(b == expected);
-        b = a;
+        b = values;
         insertion(b);
         assert(b == expected);
     }
@@ -233,52 +258,56 @@ int main(){
 ### Python
 ~~~python
 # Choose the smallest remaining value for the next position.
-def selection(a):
-    for i in range(len(a)-1):
-        best=i
-        for j in range(i+1,len(a)):
-            if a[j]<a[best]:
-                best=j
-        a[i],a[best]=a[best],a[i]
+def selection(values):
+    for i in range(len(values) - 1):
+        best = i
+        for j in range(i + 1, len(values)):
+            if values[j] < values[best]:
+                best = j
+        values[i], values[best] = values[best], values[i]
+
 
 # Move larger adjacent values towards the end.
-def bubble(a):
-    for end in range(len(a)-1,0,-1):
-        changed=False
+def bubble(values):
+    for end in range(len(values) - 1, 0, -1):
+        changed = False
         for j in range(end):
-            if a[j]>a[j+1]:
-                a[j],a[j+1]=a[j+1],a[j]
-                changed=True
+            if values[j] > values[j + 1]:
+                values[j], values[j + 1] = values[j + 1], values[j]
+                changed = True
         if not changed:
             break
 
+
 # Shift larger entries to insert into the sorted prefix.
-def insertion(a):
-    for i in range(1,len(a)):
-        x,j=a[i],i
-        while j>0 and a[j-1]>x:
-            a[j]=a[j-1]
-            j-=1
-        a[j]=x
+def insertion(values):
+    for i in range(1, len(values)):
+        x, j = values[i], i
+        while j > 0 and values[j - 1] > x:
+            values[j] = values[j - 1]
+            j -= 1
+        values[j] = x
+
 
 # Find the first position whose value is not smaller.
-def lower(a,x):
-    lo,hi=0,len(a)
-    while lo<hi:
-        mid=lo+(hi-lo)//2
-        if a[mid]<x:lo=mid+1
-        else:hi=mid
-    return lo
+def lower(values, x):
+    lower_limit, upper_limit = 0, len(values)
+    while lower_limit < upper_limit:
+        mid = lower_limit + (upper_limit - lower_limit) // 2
+        if values[mid] < x:
+            lower_limit = mid + 1
+        else:
+            upper_limit = mid
+    return lower_limit
 ~~~
 
 ~~~python-test
-
-assert lower([2,4,4,7],4)==1 and lower([2,4,4,7],8)==4 and lower([],2)==0
-for a in [[],[5],[5,2,4,1],[3,-1,3,0],[1,2,3]]:
-    for f in [selection,bubble,insertion]:
-        b=a.copy()
+assert lower([2, 4, 4, 7], 4) == 1 and lower([2, 4, 4, 7], 8) == 4 and lower([], 2) == 0
+for values in [[], [5], [5, 2, 4, 1], [3, -1, 3, 0], [1, 2, 3]]:
+    for f in [selection, bubble, insertion]:
+        b = values.copy()
         f(b)
-        assert b==sorted(a)
+        assert b == sorted(values)
 ~~~
 
 Continue to [Efficient sorting](/DSA-Guide/Efficient-Sorting/).

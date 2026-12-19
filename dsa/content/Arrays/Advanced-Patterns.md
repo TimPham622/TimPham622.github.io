@@ -245,18 +245,20 @@ The examples use valid ranges, positive target and positive values for the minim
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll=long long;
+using ll = long long;
+
 // Keep one copy of each consecutive value.
-int unique_prefix(vector<int>& a){
+int unique_prefix(vector<int>& values) {
     int write = 0;
-    for (int value : a) {
-        if (write == 0 || value != a[write - 1]) {
-            a[write] = value;
+    for (int value : values) {
+        if (write == 0 || value != values[write - 1]) {
+            values[write] = value;
             write++;
         }
     }
     return write;
 }
+
 // Shrink the window until all characters are unique.
 int longest_unique(const string& s) {
     vector<int> count(26, 0);
@@ -275,29 +277,33 @@ int longest_unique(const string& s) {
     }
     return best;
 }
+
 // Shrink each qualifying window to minimise its length.
-int min_window(const vector<int>& a,ll target){
-    int n = a.size();
+int min_window(const vector<int>& values, ll target) {
+    int n = values.size();
     int left = 0;
     int best = n + 1;
     ll sum = 0;
     for (int right = 0; right < n; right++) {
-        sum += a[right];
+        sum += values[right];
         while (sum >= target) {
             best = min(best, right - left + 1);
-            sum -= a[left];
+            sum -= values[left];
             left++;
         }
     }
-    if (best == n + 1) return 0;
+    if (best == n + 1) {
+        return 0;
+    }
     return best;
 }
+
 // Compare prefix sums for every pair of endpoints.
-ll count_sum(const vector<int>& a, ll k) {
-    int n = a.size();
+ll count_sum(const vector<int>& values, ll k) {
+    int n = values.size();
     vector<ll> prefix(n + 1, 0);
     for (int i = 0; i < n; i++) {
-        prefix[i + 1] = prefix[i] + a[i];
+        prefix[i + 1] = prefix[i] + values[i];
     }
     ll answer = 0;
     for (int right = 1; right <= n; right++) {
@@ -309,6 +315,7 @@ ll count_sum(const vector<int>& a, ll k) {
     }
     return answer;
 }
+
 struct RangeUpdate {
     int left;
     int right;
@@ -316,52 +323,64 @@ struct RangeUpdate {
 };
 
 // Mark range boundaries, then accumulate their effects.
-vector<ll> updates(vector<ll> a, const vector<RangeUpdate>& changes) {
-    vector<ll> d(a.size() + 1);
+vector<ll> updates(vector<ll> values, const vector<RangeUpdate>& changes) {
+    vector<ll> d(values.size() + 1);
     ll run = 0;
     for (const RangeUpdate& change : changes) {
         d[change.left] += change.value;
         d[change.right] -= change.value;
     }
-    for(size_t i=0;i<a.size();++i){run+=d[i];a[i]+=run;}
-    return a;
+    for (size_t i = 0; i < values.size(); ++i) {
+        run += d[i];
+        values[i] += run;
+    }
+    return values;
 }
+
 // Build cumulative sums using inclusion-exclusion.
-vector<vector<ll>> prefix2(const vector<vector<int>>& a){
-    int R=a.size(),C=R?a[0].size():0;
-    vector<vector<ll>> p(R+1,vector<ll>(C+1));
-    for(int r=0;r<R;++r)for(int c=0;c<C;++c)
-        p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c];
+vector<vector<ll>> prefix2(const vector<vector<int>>& values) {
+    int R = values.size();
+    int C = R ? values[0].size() : 0;
+    vector<vector<ll>> p(R + 1, vector<ll>(C + 1));
+    for (int r = 0; r < R; ++r) {
+        for (int c = 0; c < C; ++c) {
+            p[r + 1][c + 1] = values[r][c] + p[r][c + 1] + p[r + 1][c] - p[r][c];
+        }
+    }
     return p;
 }
+
 // Subtract overlapping prefix regions to isolate the rectangle.
-ll rectangle(const vector<vector<ll>>& p,int r,int c,int R,int C){
-    return p[R][C]-p[r][C]-p[R][c]+p[r][c];
+ll rectangle(const vector<vector<ll>>& p, int r, int c, int R, int C) {
+    return p[R][C] - p[r][C] - p[R][c] + p[r][c];
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    vector<int>a{1,1,2,2,4};int n=unique_prefix(a);assert(n==3 && a[2]==4);
-    assert(longest_unique("abca")==3 && longest_unique("")==0);
-    assert(min_window({2,3,1,2,4,3},7)==2 && min_window({1},2)==0);
-    assert(count_sum({1,-1,1},1)==3 && count_sum({0,0},0)==3);
-    assert((updates({0,0,0,0,0},{{1,4,3}})==vector<ll>{0,3,3,3,0}));
-    vector<vector<ll>> p = prefix2({{1,2,3},{4,5,6}});
-    assert(rectangle(p,0,1,2,3)==16 && rectangle(p,1,1,1,3)==0);
+int main() {
+    vector<int> values{1, 1, 2, 2, 4};
+    int n = unique_prefix(values);
+    assert(n == 3 && values[2] == 4);
+    assert(longest_unique("abca") == 3 && longest_unique("") == 0);
+    assert(min_window({2, 3, 1, 2, 4, 3}, 7) == 2 && min_window({1}, 2) == 0);
+    assert(count_sum({1, -1, 1}, 1) == 3 && count_sum({0, 0}, 0) == 3);
+    assert((updates({0, 0, 0, 0, 0}, {{1, 4, 3}}) == vector<ll>{0, 3, 3, 3, 0}));
+    vector<vector<ll>> p = prefix2({{1, 2, 3}, {4, 5, 6}});
+    assert(rectangle(p, 0, 1, 2, 3) == 16 && rectangle(p, 1, 1, 1, 3) == 0);
 }
 ~~~
 
 ### Python
 ~~~python
 # Keep one copy of each consecutive value.
-def unique_prefix(a):
-    w=0
-    for x in a:
-        if w==0 or x!=a[w-1]:
-            a[w]=x
-            w+=1
+def unique_prefix(values):
+    w = 0
+    for x in values:
+        if w == 0 or x != values[w - 1]:
+            values[w] = x
+            w += 1
     return w
+
 
 # Shrink the window until all characters are unique.
 def longest_unique(s):
@@ -369,34 +388,36 @@ def longest_unique(s):
     left = 0
     best = 0
     for right in range(len(s)):
-        letter = ord(s[right]) - ord('a')
+        letter = ord(s[right]) - ord("a")
         count[letter] += 1
         while count[letter] > 1:
-            removed = ord(s[left]) - ord('a')
+            removed = ord(s[left]) - ord("a")
             count[removed] -= 1
             left += 1
         best = max(best, right - left + 1)
     return best
 
+
 # Shrink each qualifying window to minimise its length.
-def min_window(a,target):
+def min_window(values, target):
     left = 0
     total = 0
-    best = len(a) + 1
-    for right in range(len(a)):
-        total += a[right]
+    best = len(values) + 1
+    for right in range(len(values)):
+        total += values[right]
         while total >= target:
             best = min(best, right - left + 1)
-            total -= a[left]
+            total -= values[left]
             left += 1
-    if best > len(a):
+    if best > len(values):
         return 0
     return best
 
+
 # Compare prefix sums for every pair of endpoints.
-def count_sum(a, k):
+def count_sum(values, k):
     prefix = [0]
-    for value in a:
+    for value in values:
         prefix.append(prefix[-1] + value)
     answer = 0
     for right in range(1, len(prefix)):
@@ -405,48 +426,50 @@ def count_sum(a, k):
                 answer += 1
     return answer
 
+
 # Mark range boundaries, then accumulate their effects.
-def updates(a,changes):
-    d=[0]*(len(a)+1)
-    for l,r,v in changes:
-        d[l]+=v
-        d[r]-=v
-    run=0
-    out=[]
-    for i,x in enumerate(a):
-        run+=d[i]
-        out.append(x+run)
+def updates(values, changes):
+    d = [0] * (len(values) + 1)
+    for l, r, v in changes:
+        d[l] += v
+        d[r] -= v
+    run = 0
+    out = []
+    for i, x in enumerate(values):
+        run += d[i]
+        out.append(x + run)
     return out
 
+
 # Build cumulative sums using inclusion-exclusion.
-def prefix2(a):
-    R = len(a)
+def prefix2(values):
+    R = len(values)
     C = 0
     if R > 0:
-        C = len(a[0])
+        C = len(values[0])
     p = []
     for row in range(R + 1):
         p.append([0] * (C + 1))
     for r in range(R):
         for c in range(C):
-            p[r+1][c+1]=a[r][c]+p[r][c+1]+p[r+1][c]-p[r][c]
+            p[r + 1][c + 1] = values[r][c] + p[r][c + 1] + p[r + 1][c] - p[r][c]
     return p
 
+
 # Subtract overlapping prefix regions to isolate the rectangle.
-def rectangle(p,r,c,R,C):
-    return p[R][C]-p[r][C]-p[R][c]+p[r][c]
+def rectangle(p, r, c, R, C):
+    return p[R][C] - p[r][C] - p[R][c] + p[r][c]
 ~~~
 
 ~~~python-test
-
-a=[1,1,2,2,4]
-assert unique_prefix(a)==3 and a[:3]==[1,2,4]
-assert longest_unique("abca")==3 and longest_unique("")==0
-assert min_window([2,3,1,2,4,3],7)==2 and min_window([1],2)==0
-assert count_sum([1,-1,1],1)==3 and count_sum([0,0],0)==3
-assert updates([0]*5,[(1,4,3)])==[0,3,3,3,0]
-p=prefix2([[1,2,3],[4,5,6]])
-assert rectangle(p,0,1,2,3)==16 and rectangle(p,1,1,1,3)==0
+values = [1, 1, 2, 2, 4]
+assert unique_prefix(values) == 3 and values[:3] == [1, 2, 4]
+assert longest_unique("abca") == 3 and longest_unique("") == 0
+assert min_window([2, 3, 1, 2, 4, 3], 7) == 2 and min_window([1], 2) == 0
+assert count_sum([1, -1, 1], 1) == 3 and count_sum([0, 0], 0) == 3
+assert updates([0] * 5, [(1, 4, 3)]) == [0, 3, 3, 3, 0]
+p = prefix2([[1, 2, 3], [4, 5, 6]])
+assert rectangle(p, 0, 1, 2, 3) == 16 and rectangle(p, 1, 1, 1, 3) == 0
 ~~~
 
 

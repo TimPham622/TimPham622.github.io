@@ -33,21 +33,26 @@ C++17
 using namespace std;
 
 // Relax shorter paths in increasing distance order.
-class Solution{
+class Solution {
 public:
-    int networkDelayTime(vector<vector<int>>& times,int n,int k){
-        vector<vector<pair<int,int>>>g(n+1);
+    int networkDelayTime(vector<vector<int>>& times, int n, int k) {
+        vector<vector<pair<int, int>>> g(n + 1);
         for (const vector<int>& edge : times) {
             g[edge[0]].push_back({edge[1], edge[2]});
         }
-        const int INF=1000000000;vector<int>d(n+1,INF);d[k]=0;
-        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>q;q.push({0,k});
-        while(!q.empty()){
+        const int INF = 1000000000;
+        vector<int> d(n + 1, INF);
+        d[k] = 0;
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> q;
+        q.push({0, k});
+        while (!q.empty()) {
             pair<int, int> entry = q.top();
             q.pop();
             int distance = entry.first;
             int u = entry.second;
-            if (distance != d[u]) continue;
+            if (distance != d[u]) {
+                continue;
+            }
             for (const pair<int, int>& edge : g[u]) {
                 int v = edge.first;
                 int weight = edge.second;
@@ -57,7 +62,8 @@ public:
                 }
             }
         }
-        int ans=*max_element(d.begin()+1,d.end());return ans==INF?-1:ans;
+        int answer = *max_element(d.begin() + 1, d.end());
+        return answer == INF ? -1 : answer;
     }
 };
 ~~~
@@ -66,9 +72,11 @@ Python
 
 ~~~python
 import heapq
+
+
 # Relax shorter paths in increasing distance order.
 class Solution:
-    def networkDelayTime(self,times,n,k):
+    def networkDelayTime(self, times, n, k):
         g = []
         for i in range(n + 1):
             g.append([])
@@ -78,16 +86,17 @@ class Solution:
         d[k] = 0
         q = [(0, k)]
         while q:
-            du,u=heapq.heappop(q)
-            if du!=d[u]:continue
-            for v,w in g[u]:
+            du, u = heapq.heappop(q)
+            if du != d[u]:
+                continue
+            for v, w in g[u]:
                 if du + w < d[v]:
                     d[v] = du + w
                     heapq.heappush(q, (d[v], v))
-        ans=max(d[1:])
-        if ans == float("inf"):
+        answer = max(d[1:])
+        if answer == float("inf"):
             return -1
-        return ans
+        return answer
 ~~~
 :::
 
@@ -119,11 +128,13 @@ C++17
 using namespace std;
 
 // Use separate distance layers to enforce the flight limit.
-class Solution{
+class Solution {
 public:
-    int findCheapestPrice(int n,vector<vector<int>>& f,int s,int t,int k){
-        const int INF=1000000000;vector<int>d(n,INF);d[s]=0;
-        for(int i=0;i<=k;++i){
+    int findCheapestPrice(int n, vector<vector<int>>& f, int s, int t, int k) {
+        const int INF = 1000000000;
+        vector<int> d(n, INF);
+        d[s] = 0;
+        for (int i = 0; i <= k; ++i) {
             vector<int> next = d;
             for (const vector<int>& flight : f) {
                 int u = flight[0];
@@ -135,7 +146,7 @@ public:
             }
             d.swap(next);
         }
-        return d[t]==INF?-1:d[t];
+        return d[t] == INF ? -1 : d[t];
     }
 };
 ~~~
@@ -145,13 +156,14 @@ Python
 ~~~python
 # Use separate distance layers to enforce the flight limit.
 class Solution:
-    def findCheapestPrice(self,n,f,s,t,k):
-        d=[float("inf")]*n;d[s]=0
-        for _ in range(k+1):
-            next_d=d.copy()
+    def findCheapestPrice(self, n, f, s, t, k):
+        d = [float("inf")] * n
+        d[s] = 0
+        for _ in range(k + 1):
+            next_d = d.copy()
             for u, v, price in f:
                 next_d[v] = min(next_d[v], d[u] + price)
-            d=next_d
+            d = next_d
         if d[t] == float("inf"):
             return -1
         return d[t]
@@ -190,19 +202,38 @@ C++17
 using namespace std;
 
 // Minimise the largest edge effort along the path.
-class Solution{
+class Solution {
 public:
-    int minimumEffortPath(vector<vector<int>>& h){
-        int R=h.size(),C=h[0].size();
-        vector<vector<int>>d(R,vector<int>(C,1000000000));d[0][0]=0;
-        using T=tuple<int,int,int>;priority_queue<T,vector<T>,greater<T>>q;q.push({0,0,0});
-        int dr[]={1,-1,0,0},dc[]={0,0,1,-1};
-        while(!q.empty()){
-            auto [cost,r,c]=q.top();q.pop();if(cost!=d[r][c])continue;
-            if(r==R-1&&c==C-1)return cost;
-            for(int i=0;i<4;++i){int x=r+dr[i],y=c+dc[i];if(x<0||x>=R||y<0||y>=C)continue;
-                int nd=max(cost,abs(h[x][y]-h[r][c]));
-                if(nd<d[x][y]){d[x][y]=nd;q.push({nd,x,y});}}
+    int minimumEffortPath(vector<vector<int>>& h) {
+        int R = h.size();
+        int C = h[0].size();
+        vector<vector<int>> d(R, vector<int>(C, 1000000000));
+        d[0][0] = 0;
+        using T = tuple<int, int, int>;
+        priority_queue<T, vector<T>, greater<T>> q;
+        q.push({0, 0, 0});
+        int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
+        while (!q.empty()) {
+            auto [cost, r, c] = q.top();
+            q.pop();
+            if (cost != d[r][c]) {
+                continue;
+            }
+            if (r == R - 1 && c == C - 1) {
+                return cost;
+            }
+            for (int i = 0; i < 4; ++i) {
+                int x = r + dr[i];
+                int y = c + dc[i];
+                if (x < 0 || x >= R || y < 0 || y >= C) {
+                    continue;
+                }
+                int nd = max(cost, abs(h[x][y] - h[r][c]));
+                if (nd < d[x][y]) {
+                    d[x][y] = nd;
+                    q.push({nd, x, y});
+                }
+            }
         }
         return -1;
     }
@@ -213,22 +244,26 @@ Python
 
 ~~~python
 import heapq
+
+
 # Minimise the largest edge effort along the path.
 class Solution:
-    def minimumEffortPath(self,h):
-        R,C=len(h),len(h[0])
+    def minimumEffortPath(self, h):
+        R, C = len(h), len(h[0])
         d = []
         for row in range(R):
             d.append([float("inf")] * C)
         d[0][0] = 0
         q = [(0, 0, 0)]
         while q:
-            cost,r,c=heapq.heappop(q)
-            if cost!=d[r][c]:continue
-            if (r,c)==(R-1,C-1):return cost
-            for x,y in [(r+1,c),(r-1,c),(r,c+1),(r,c-1)]:
-                if 0<=x<R and 0<=y<C:
-                    nd=max(cost,abs(h[x][y]-h[r][c]))
+            cost, r, c = heapq.heappop(q)
+            if cost != d[r][c]:
+                continue
+            if (r, c) == (R - 1, C - 1):
+                return cost
+            for x, y in [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]:
+                if 0 <= x < R and 0 <= y < C:
+                    nd = max(cost, abs(h[x][y] - h[r][c]))
                     if nd < d[x][y]:
                         d[x][y] = nd
                         heapq.heappush(q, (nd, x, y))

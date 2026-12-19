@@ -147,75 +147,100 @@ These programs implement the three DFS orders recursively and iteratively and im
 using namespace std;
 
 // Choose the visit order to suit the traversal.
-struct Node { int value; Node* left=nullptr; Node* right=nullptr; };
+struct Node {
+    int value;
+    Node* left = nullptr;
+    Node* right = nullptr;
+};
+
 enum Order { PRE, IN, POST };
 
 // Place the node visit before, between or after child visits.
-void dfs(Node* p, Order order, std::vector<int>& out) {
-    if (!p) return;
-    if (order==PRE) out.push_back(p->value);
-    dfs(p->left,order,out);
-    if (order==IN) out.push_back(p->value);
-    dfs(p->right,order,out);
-    if (order==POST) out.push_back(p->value);
+void dfs(Node* node, Order order, std::vector<int>& result) {
+    if (!node) {
+        return;
+    }
+    if (order == PRE) {
+        result.push_back(node->value);
+    }
+    dfs(node->left, order, result);
+    if (order == IN) {
+        result.push_back(node->value);
+    }
+    dfs(node->right, order, result);
+    if (order == POST) {
+        result.push_back(node->value);
+    }
 }
 
 // Use an explicit stack to track pending traversal work.
 std::vector<int> iterative(Node* root, Order order) {
-    std::vector<int> out;
-    std::stack<std::pair<Node*,bool>> s;
-    s.push({root,false});
-    while (!s.empty()) {
-        std::pair<Node*, bool> task = s.top();
-        s.pop();
-        Node* p = task.first;
-        bool emit = task.second;
-        if (!p) continue;
-        if (emit) { out.push_back(p->value); continue; }
-        if (order==PRE) {
-            s.push({p->right,false});
-            s.push({p->left,false});
-            s.push({p,true});
-        } else if (order==IN) {
-            s.push({p->right,false});
-            s.push({p,true});
-            s.push({p->left,false});
+    std::vector<int> result;
+    std::stack<std::pair<Node*, bool>> pending_tasks;
+    pending_tasks.push({root, false});
+    while (!pending_tasks.empty()) {
+        std::pair<Node*, bool> task = pending_tasks.top();
+        pending_tasks.pop();
+        Node* node = task.first;
+        bool visit_now = task.second;
+        if (!node) {
+            continue;
+        }
+        if (visit_now) {
+            result.push_back(node->value);
+            continue;
+        }
+        if (order == PRE) {
+            pending_tasks.push({node->right, false});
+            pending_tasks.push({node->left, false});
+            pending_tasks.push({node, true});
+        } else if (order == IN) {
+            pending_tasks.push({node->right, false});
+            pending_tasks.push({node, true});
+            pending_tasks.push({node->left, false});
         } else {
-            s.push({p,true});
-            s.push({p->right,false});
-            s.push({p->left,false});
+            pending_tasks.push({node, true});
+            pending_tasks.push({node->right, false});
+            pending_tasks.push({node->left, false});
         }
     }
-    return out;
+    return result;
 }
 
 // Use a queue to visit one level at a time.
 std::vector<int> bfs(Node* root) {
-    std::vector<int> out;
-    std::queue<Node*> q;
-    if (root) q.push(root);
-    while (!q.empty()) {
-        Node* p=q.front(); q.pop();
-        out.push_back(p->value);
-        if (p->left) q.push(p->left);
-        if (p->right) q.push(p->right);
+    std::vector<int> result;
+    std::queue<Node*> pending_nodes;
+    if (root) {
+        pending_nodes.push(root);
     }
-    return out;
+    while (!pending_nodes.empty()) {
+        Node* node = pending_nodes.front();
+        pending_nodes.pop();
+        result.push_back(node->value);
+        if (node->left) {
+            pending_nodes.push(node->left);
+        }
+        if (node->right) {
+            pending_nodes.push(node->right);
+        }
+    }
+    return result;
 }
-
 ~~~
 
 ~~~cpp-test
-int main(){
-    Node a{2}, b{6}, c{14}, d{4,&a,&b}, e{12,nullptr,&c}, root{8,&d,&e};
-    std::vector<int> expected[]={{8,4,2,6,12,14},{2,4,6,8,12,14},{2,6,4,14,12,8}};
-    for (Order order : {PRE,IN,POST}) {
-        std::vector<int> out;
-        dfs(&root,order,out);
-        assert(out==expected[order] && iterative(&root,order)==out);
+int main() {
+    Node a{2}, b{6}, c{14}, d{4, &a, &b}, e{12, nullptr, &c}, root{8, &d, &e};
+    std::vector<int> expected[] = {
+        {8, 4, 2, 6, 12, 14}, {2, 4, 6, 8, 12, 14}, {2, 6, 4, 14, 12, 8}};
+    for (Order order : {PRE, IN, POST}) {
+        std::vector<int> result;
+        dfs(&root, order, result);
+        assert(result == expected[order] && iterative(&root, order) == result);
     }
-    assert((bfs(&root)==std::vector<int>{8,4,12,2,6,14}));
-    assert(bfs(nullptr).empty() && iterative(nullptr,IN).empty());
+    assert((bfs(&root) == std::vector<int>{8, 4, 12, 2, 6, 14}));
+    assert(bfs(nullptr).empty() && iterative(nullptr, IN).empty());
 }
 ~~~
 
@@ -223,70 +248,88 @@ int main(){
 
 ~~~python
 from collections import deque
+
+
 # Choose the visit order to suit the traversal.
 class Node:
     def __init__(self, value, left=None, right=None):
-        self.value, self.left, self.right = value, left, right
+        self.value = value
+        self.left = left
+        self.right = right
+
 
 # Place the node visit before, between or after child visits.
 def dfs(root, order):
-    out = []
-    def walk(p):
-        if p is None:
+    result = []
+
+    def walk(node):
+        if node is None:
             return
         if order == "pre":
-            out.append(p.value)
-        walk(p.left)
+            result.append(node.value)
+        walk(node.left)
         if order == "in":
-            out.append(p.value)
-        walk(p.right)
+            result.append(node.value)
+        walk(node.right)
         if order == "post":
-            out.append(p.value)
+            result.append(node.value)
+
     walk(root)
-    return out
+    return result
+
 
 # Use an explicit stack to track pending traversal work.
 def iterative(root, order):
-    out, s = [], [(root, False)]
-    while s:
-        p, emit = s.pop()
-        if p is None:
+    result = []
+    pending_tasks = [(root, False)]
+    while pending_tasks:
+        node, visit_now = pending_tasks.pop()
+        if node is None:
             continue
-        if emit:
-            out.append(p.value)
+        if visit_now:
+            result.append(node.value)
         elif order == "pre":
-            s.extend([(p.right,False),(p.left,False),(p,True)])
+            # Push in reverse order because the stack is LIFO.
+            pending_tasks.append((node.right, False))
+            pending_tasks.append((node.left, False))
+            pending_tasks.append((node, True))
         elif order == "in":
-            s.extend([(p.right,False),(p,True),(p.left,False)])
+            pending_tasks.append((node.right, False))
+            pending_tasks.append((node, True))
+            pending_tasks.append((node.left, False))
         else:
-            s.extend([(p,True),(p.right,False),(p.left,False)])
-    return out
+            pending_tasks.append((node, True))
+            pending_tasks.append((node.right, False))
+            pending_tasks.append((node.left, False))
+    return result
+
 
 # Use a queue to visit one level at a time.
 def bfs(root):
-    out, q = [], deque()
+    result = []
+    pending_nodes = deque()
     if root is not None:
-        q.append(root)
-    while q:
-        p = q.popleft()
-        out.append(p.value)
-        if p.left is not None:
-            q.append(p.left)
-        if p.right is not None:
-            q.append(p.right)
-    return out
+        pending_nodes.append(root)
+    while pending_nodes:
+        node = pending_nodes.popleft()
+        result.append(node.value)
+        if node.left is not None:
+            pending_nodes.append(node.left)
+        if node.right is not None:
+            pending_nodes.append(node.right)
+    return result
 ~~~
 
 ~~~python-test
-
-root = Node(8,Node(4,Node(2),Node(6)),Node(12,None,Node(14)))
+root = Node(8, Node(4, Node(2), Node(6)), Node(12, None, Node(14)))
 for order, expected in [
-    ("pre",[8,4,2,6,12,14]), ("in",[2,4,6,8,12,14]),
-    ("post",[2,6,4,14,12,8])
+    ("pre", [8, 4, 2, 6, 12, 14]),
+    ("in", [2, 4, 6, 8, 12, 14]),
+    ("post", [2, 6, 4, 14, 12, 8]),
 ]:
-    assert dfs(root,order) == iterative(root,order) == expected
-assert bfs(root) == [8,4,12,2,6,14]
-assert bfs(None) == iterative(None,"in") == []
+    assert dfs(root, order) == iterative(root, order) == expected
+assert bfs(root) == [8, 4, 12, 2, 6, 14]
+assert bfs(None) == iterative(None, "in") == []
 ~~~
 
 Very deep trees can exceed the language's recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.

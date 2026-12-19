@@ -229,41 +229,68 @@ All examples assume valid input and use integer bounds. The capacity function ex
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll=long long;
+using ll = long long;
+
 // Return the first matching position.
-int linear(const vector<int>& a,int x){
-    for(int i=0;i<int(a.size());++i)if(a[i]==x)return i;
-    return -1;
-}
-// Maintain the boundary between false and true predicates.
-int boundary(const vector<int>& a,int x,bool upper=false){
-    int l=0,r=a.size();
-    while(l<r){
-        int m=l+(r-l)/2;
-        if(a[m]<x || (upper && a[m]==x))l=m+1;else r=m;
-    }
-    return l;
-}
-// Check whether the lower-bound position matches.
-int exact(const vector<int>& a,int x){
-    int i=boundary(a,x);
-    if (i < a.size() && a[i] == x) return i;
-    return -1;
-}
-// Identify the sorted half before discarding a region.
-int rotated(const vector<int>& a,int x){
-    int l=0,r=int(a.size())-1;
-    while(l<=r){
-        int m=l+(r-l)/2;
-        if(a[m]==x)return m;
-        if(a[l]<=a[m]){
-            if(a[l]<=x && x<a[m])r=m-1;else l=m+1;
-        }else{
-            if(a[m]<x && x<=a[r])l=m+1;else r=m-1;
+int linear(const vector<int>& values, int target) {
+    for (int i = 0; i < int(values.size()); ++i) {
+        if (values[i] == target) {
+            return i;
         }
     }
     return -1;
 }
+
+// Maintain the boundary between false and true predicates.
+int boundary(const vector<int>& values, int target, bool upper = false) {
+    int left_index = 0;
+    int right_index = values.size();
+    while (left_index < right_index) {
+        int middle_index = left_index + (right_index - left_index) / 2;
+        if (values[middle_index] < target || (upper && values[middle_index] == target)) {
+            left_index = middle_index + 1;
+        } else {
+            right_index = middle_index;
+        }
+    }
+    return left_index;
+}
+
+// Check whether the lower-bound position matches.
+int exact(const vector<int>& values, int target) {
+    int i = boundary(values, target);
+    if (i < values.size() && values[i] == target) {
+        return i;
+    }
+    return -1;
+}
+
+// Identify the sorted half before discarding a region.
+int rotated(const vector<int>& values, int target) {
+    int left_index = 0;
+    int right_index = int(values.size()) - 1;
+    while (left_index <= right_index) {
+        int middle_index = left_index + (right_index - left_index) / 2;
+        if (values[middle_index] == target) {
+            return middle_index;
+        }
+        if (values[left_index] <= values[middle_index]) {
+            if (values[left_index] <= target && target < values[middle_index]) {
+                right_index = middle_index - 1;
+            } else {
+                left_index = middle_index + 1;
+            }
+        } else {
+            if (values[middle_index] < target && target <= values[right_index]) {
+                left_index = middle_index + 1;
+            } else {
+                right_index = middle_index - 1;
+            }
+        }
+    }
+    return -1;
+}
+
 // Find the smallest capacity that meets the deadline.
 bool can_ship(const vector<int>& weights, int days, ll capacity) {
     ll load = 0;
@@ -278,16 +305,18 @@ bool can_ship(const vector<int>& weights, int days, ll capacity) {
     return trips <= days;
 }
 
-ll capacity(const vector<int>& a, int days) {
+ll capacity(const vector<int>& values, int days) {
     ll left = 0;
     ll right = 0;
-    for (int weight : a) {
-        if (weight > left) left = weight;
+    for (int weight : values) {
+        if (weight > left) {
+            left = weight;
+        }
         right += weight;
     }
     while (left < right) {
         ll mid = left + (right - left) / 2;
-        if (can_ship(a, days, mid)) {
+        if (can_ship(values, days, mid)) {
             right = mid;
         } else {
             left = mid + 1;
@@ -295,6 +324,7 @@ ll capacity(const vector<int>& a, int days) {
     }
     return left;
 }
+
 // Find the greatest feasible spacing.
 bool can_place(const vector<int>& positions, int balls, ll distance) {
     int count = 1;
@@ -308,13 +338,13 @@ bool can_place(const vector<int>& positions, int balls, ll distance) {
     return count >= balls;
 }
 
-ll max_distance(vector<int> a, int balls) {
-    sort(a.begin(), a.end());
+ll max_distance(vector<int> values, int balls) {
+    sort(values.begin(), values.end());
     ll left = 0;
-    ll right = ll(a.back()) - a.front();
+    ll right = ll(values.back()) - values.front();
     while (left < right) {
         ll mid = left + (right - left + 1) / 2;
-        if (can_place(a, balls, mid)) {
+        if (can_place(values, balls, mid)) {
             left = mid;
         } else {
             right = mid - 1;
@@ -325,57 +355,66 @@ ll max_distance(vector<int> a, int balls) {
 ~~~
 
 ~~~cpp-test
-int main(){
-    vector<int>a{1,4,4,4,7};
-    assert(linear(a,4)==1 && exact(a,4)==1 && exact(a,8)==-1);
-    assert(boundary(a,4)==1 && boundary(a,4,true)==4);
-    assert(boundary({},3)==0 && exact({},3)==-1);
-    assert(rotated({6,8,9,1,2,4},2)==4 && rotated({},2)==-1);
-    assert(capacity({3,2,2,4},2)==6 && capacity({5},1)==5);
-    assert(max_distance({1,2,4,8,9},3)==3);
+int main() {
+    vector<int> values{1, 4, 4, 4, 7};
+    assert(linear(values, 4) == 1 && exact(values, 4) == 1 && exact(values, 8) == -1);
+    assert(boundary(values, 4) == 1 && boundary(values, 4, true) == 4);
+    assert(boundary({}, 3) == 0 && exact({}, 3) == -1);
+    assert(rotated({6, 8, 9, 1, 2, 4}, 2) == 4 && rotated({}, 2) == -1);
+    assert(capacity({3, 2, 2, 4}, 2) == 6 && capacity({5}, 1) == 5);
+    assert(max_distance({1, 2, 4, 8, 9}, 3) == 3);
 }
 ~~~
 
 ### Python
 ~~~python
 # Return the first matching position.
-def linear(a,x):
-    for i in range(len(a)):
-        if a[i] == x:
+def linear(values, target):
+    for i in range(len(values)):
+        if values[i] == target:
             return i
     return -1
 
+
 # Maintain the boundary between false and true predicates.
-def boundary(a,x,upper=False):
-    l,r=0,len(a)
-    while l<r:
-        m=l+(r-l)//2
-        if a[m]<x or (upper and a[m]==x):
-            l=m+1
+def boundary(values, target, upper=False):
+    left_index, right_index = 0, len(values)
+    while left_index < right_index:
+        middle_index = left_index + (right_index - left_index) // 2
+        if values[middle_index] < target or (upper and values[middle_index] == target):
+            left_index = middle_index + 1
         else:
-            r=m
-    return l
+            right_index = middle_index
+    return left_index
+
 
 # Check whether the lower-bound position matches.
-def exact(a,x):
-    i=boundary(a,x)
-    if i < len(a) and a[i] == x:
+def exact(values, target):
+    i = boundary(values, target)
+    if i < len(values) and values[i] == target:
         return i
     return -1
 
+
 # Identify the sorted half before discarding a region.
-def rotated(a,x):
-    l,r=0,len(a)-1
-    while l<=r:
-        m=l+(r-l)//2
-        if a[m]==x:return m
-        if a[l]<=a[m]:
-            if a[l]<=x<a[m]:r=m-1
-            else:l=m+1
+def rotated(values, target):
+    left_index, right_index = 0, len(values) - 1
+    while left_index <= right_index:
+        middle_index = left_index + (right_index - left_index) // 2
+        if values[middle_index] == target:
+            return middle_index
+        if values[left_index] <= values[middle_index]:
+            if values[left_index] <= target < values[middle_index]:
+                right_index = middle_index - 1
+            else:
+                left_index = middle_index + 1
         else:
-            if a[m]<x<=a[r]:l=m+1
-            else:r=m-1
+            if values[middle_index] < target <= values[right_index]:
+                left_index = middle_index + 1
+            else:
+                right_index = middle_index - 1
     return -1
+
 
 # Find the smallest capacity that meets the deadline.
 def can_ship(weights, days, capacity):
@@ -388,16 +427,18 @@ def can_ship(weights, days, capacity):
         load += weight
     return trips <= days
 
-def capacity(a, days):
-    left = max(a)
-    right = sum(a)
+
+def capacity(values, days):
+    left = max(values)
+    right = sum(values)
     while left < right:
         mid = left + (right - left) // 2
-        if can_ship(a, days, mid):
+        if can_ship(values, days, mid):
             right = mid
         else:
             left = mid + 1
     return left
+
 
 # Find the greatest feasible spacing.
 def can_place(positions, balls, distance):
@@ -409,13 +450,14 @@ def can_place(positions, balls, distance):
             count += 1
     return count >= balls
 
-def max_distance(a, balls):
-    a = sorted(a)
+
+def max_distance(values, balls):
+    values = sorted(values)
     left = 0
-    right = a[-1] - a[0]
+    right = values[-1] - values[0]
     while left < right:
         mid = left + (right - left + 1) // 2
-        if can_place(a, balls, mid):
+        if can_place(values, balls, mid):
             left = mid
         else:
             right = mid - 1
@@ -423,14 +465,13 @@ def max_distance(a, balls):
 ~~~
 
 ~~~python-test
-
-a=[1,4,4,4,7]
-assert linear(a,4)==exact(a,4)==1 and exact(a,8)==-1
-assert boundary(a,4)==1 and boundary(a,4,True)==4
-assert boundary([],3)==0 and exact([],3)==-1
-assert rotated([6,8,9,1,2,4],2)==4 and rotated([],2)==-1
-assert capacity([3,2,2,4],2)==6 and capacity([5],1)==5
-assert max_distance([1,2,4,8,9],3)==3
+values = [1, 4, 4, 4, 7]
+assert linear(values, 4) == exact(values, 4) == 1 and exact(values, 8) == -1
+assert boundary(values, 4) == 1 and boundary(values, 4, True) == 4
+assert boundary([], 3) == 0 and exact([], 3) == -1
+assert rotated([6, 8, 9, 1, 2, 4], 2) == 4 and rotated([], 2) == -1
+assert capacity([3, 2, 2, 4], 2) == 6 and capacity([5], 1) == 5
+assert max_distance([1, 2, 4, 8, 9], 3) == 3
 ~~~
 
 Continue to [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).

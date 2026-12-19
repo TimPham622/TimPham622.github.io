@@ -39,20 +39,32 @@ C++17
 using namespace std;
 
 // Explore reachable vertices without visiting any twice.
-class Solution{
+class Solution {
 public:
-    bool validPath(int n,vector<vector<int>>& edges,int s,int t){
-        vector<vector<int>>g(n);
+    bool validPath(int n, vector<vector<int>>& edges, int s, int t) {
+        vector<vector<int>> g(n);
         for (const vector<int>& edge : edges) {
             int u = edge[0];
             int v = edge[1];
             g[u].push_back(v);
             g[v].push_back(u);
         }
-        vector<bool>seen(n);queue<int>q;q.push(s);seen[s]=true;
-        while(!q.empty()){
-            int u=q.front();q.pop();if(u==t)return true;
-            for(int v:g[u])if(!seen[v]){seen[v]=true;q.push(v);}
+        vector<bool> seen(n);
+        queue<int> q;
+        q.push(s);
+        seen[s] = true;
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            if (u == t) {
+                return true;
+            }
+            for (int v : g[u]) {
+                if (!seen[v]) {
+                    seen[v] = true;
+                    q.push(v);
+                }
+            }
         }
         return false;
     }
@@ -63,19 +75,25 @@ Python
 
 ~~~python
 from collections import deque
+
+
 # Explore reachable vertices without visiting any twice.
 class Solution:
-    def validPath(self,n,edges,s,t):
-        g=[[] for _ in range(n)]
-        for u,v in edges:
-            g[u].append(v);g[v].append(u)
-        seen={s};q=deque([s])
+    def validPath(self, n, edges, s, t):
+        g = [[] for _ in range(n)]
+        for u, v in edges:
+            g[u].append(v)
+            g[v].append(u)
+        seen = {s}
+        q = deque([s])
         while q:
-            u=q.popleft()
-            if u==t:return True
+            u = q.popleft()
+            if u == t:
+                return True
             for v in g[u]:
                 if v not in seen:
-                    seen.add(v);q.append(v)
+                    seen.add(v)
+                    q.append(v)
         return False
 ~~~
 :::
@@ -112,23 +130,39 @@ C++17
 using namespace std;
 
 // Erase each visited land cell to avoid recounting islands.
-class Solution{
+class Solution {
 public:
-    int numIslands(vector<vector<char>>& g){
-        if(g.empty()||g[0].empty())return 0;
-        int R=g.size(),C=g[0].size(),ans=0;
-        int dr[]={1,-1,0,0},dc[]={0,0,1,-1};
-        for(int r=0;r<R;++r)for(int c=0;c<C;++c)if(g[r][c]=='1'){
-            ++ans;stack<pair<int,int>>s;s.push({r,c});g[r][c]='0';
-            while(!s.empty()){
-                auto [x,y]=s.top();s.pop();
-                for(int k=0;k<4;++k){
-                    int i=x+dr[k],j=y+dc[k];
-                    if(i>=0&&i<R&&j>=0&&j<C&&g[i][j]=='1'){g[i][j]='0';s.push({i,j});}
+    int numIslands(vector<vector<char>>& g) {
+        if (g.empty() || g[0].empty()) {
+            return 0;
+        }
+        int R = g.size();
+        int C = g[0].size();
+        int answer = 0;
+        int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};
+        for (int r = 0; r < R; ++r) {
+            for (int c = 0; c < C; ++c) {
+                if (g[r][c] == '1') {
+                    ++answer;
+                    stack<pair<int, int>> s;
+                    s.push({r, c});
+                    g[r][c] = '0';
+                    while (!s.empty()) {
+                        auto [x, y] = s.top();
+                        s.pop();
+                        for (int k = 0; k < 4; ++k) {
+                            int i = x + dr[k];
+                            int j = y + dc[k];
+                            if (i >= 0 && i < R && j >= 0 && j < C && g[i][j] == '1') {
+                                g[i][j] = '0';
+                                s.push({i, j});
+                            }
+                        }
+                    }
                 }
             }
         }
-        return ans;
+        return answer;
     }
 };
 ~~~
@@ -138,19 +172,25 @@ Python
 ~~~python
 # Erase each visited land cell to avoid recounting islands.
 class Solution:
-    def numIslands(self,g):
-        if not g or not g[0]:return 0
-        R,C=len(g),len(g[0]);ans=0
+    def numIslands(self, g):
+        if not g or not g[0]:
+            return 0
+        R, C = len(g), len(g[0])
+        answer = 0
         for r in range(R):
             for c in range(C):
-                if g[r][c]!="1":continue
-                ans+=1;g[r][c]="0";s=[(r,c)]
+                if g[r][c] != "1":
+                    continue
+                answer += 1
+                g[r][c] = "0"
+                s = [(r, c)]
                 while s:
-                    x,y=s.pop()
-                    for i,j in [(x+1,y),(x-1,y),(x,y+1),(x,y-1)]:
-                        if 0<=i<R and 0<=j<C and g[i][j]=="1":
-                            g[i][j]="0";s.append((i,j))
-        return ans
+                    x, y = s.pop()
+                    for i, j in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]:
+                        if 0 <= i < R and 0 <= j < C and g[i][j] == "1":
+                            g[i][j] = "0"
+                            s.append((i, j))
+        return answer
 ~~~
 :::
 
@@ -186,20 +226,35 @@ C++17
 using namespace std;
 
 // Process courses whose remaining prerequisite count is zero.
-class Solution{
+class Solution {
 public:
-    bool canFinish(int n,vector<vector<int>>& p){
-        vector<vector<int>>g(n);vector<int>d(n);queue<int>q;
+    bool canFinish(int n, vector<vector<int>>& p) {
+        vector<vector<int>> g(n);
+        vector<int> d(n);
+        queue<int> q;
         for (const vector<int>& edge : p) {
             int course = edge[0];
             int prerequisite = edge[1];
             g[prerequisite].push_back(course);
             d[course]++;
         }
-        for(int i=0;i<n;++i)if(!d[i])q.push(i);
-        int count=0;
-        while(!q.empty()){int u=q.front();q.pop();++count;for(int v:g[u])if(--d[v]==0)q.push(v);}
-        return count==n;
+        for (int i = 0; i < n; ++i) {
+            if (!d[i]) {
+                q.push(i);
+            }
+        }
+        int count = 0;
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            ++count;
+            for (int v : g[u]) {
+                if (--d[v] == 0) {
+                    q.push(v);
+                }
+            }
+        }
+        return count == n;
     }
 };
 ~~~
@@ -208,21 +263,28 @@ Python
 
 ~~~python
 from collections import deque
+
+
 # Process courses whose remaining prerequisite count is zero.
 class Solution:
-    def canFinish(self,n,p):
-        g=[[] for _ in range(n)];d=[0]*n
-        for v,u in p:g[u].append(v);d[v]+=1
+    def canFinish(self, n, p):
+        g = [[] for _ in range(n)]
+        d = [0] * n
+        for v, u in p:
+            g[u].append(v)
+            d[v] += 1
         q = deque()
         for i in range(n):
             if d[i] == 0:
                 q.append(i)
         count = 0
         while q:
-            u=q.popleft();count+=1
+            u = q.popleft()
+            count += 1
             for v in g[u]:
-                d[v]-=1
-                if d[v]==0:q.append(v)
-        return count==n
+                d[v] -= 1
+                if d[v] == 0:
+                    q.append(v)
+        return count == n
 ~~~
 :::

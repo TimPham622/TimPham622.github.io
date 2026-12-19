@@ -190,7 +190,9 @@ public:
 
     // Move a hit to the most recent position.
     std::optional<int> get(int key) {
-        if (nodes.count(key) == 0) return std::nullopt;
+        if (nodes.count(key) == 0) {
+            return std::nullopt;
+        }
         Node* x = nodes[key];
         unlink(x);
         append(x);
@@ -199,7 +201,9 @@ public:
 
     // Update recency and evict the least recent entry.
     void put(int key, int value) {
-        if (capacity == 0) return;
+        if (capacity == 0) {
+            return;
+        }
         if (nodes.count(key) != 0) {
             Node* x = nodes[key];
             x->value = value;
@@ -220,7 +224,6 @@ public:
         }
     }
 };
-
 ~~~
 
 ~~~cpp-test
@@ -328,8 +331,6 @@ class LRUCache:
 ~~~
 
 ~~~python-test
-
-
 cache = LRUCache(2)
 cache.put(1, 10)
 cache.put(2, 20)

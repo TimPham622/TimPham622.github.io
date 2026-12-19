@@ -282,7 +282,9 @@ public:
     }
 
     int top() const {
-        if (empty()) throw std::out_of_range("empty queue");
+        if (empty()) {
+            throw std::out_of_range("empty queue");
+        }
         return a[0];
     }
 
@@ -293,7 +295,9 @@ public:
 
         while (i > 0) {
             std::size_t p = (i - 1) / 2;
-            if (a[p] >= a[i]) break;
+            if (a[p] >= a[i]) {
+                break;
+            }
             std::swap(a[p], a[i]);
             i = p;
         }
@@ -312,20 +316,23 @@ public:
             if (right < a.size() && a[right] > a[child]) {
                 child = right;
             }
-            if (a[i] >= a[child]) break;
+            if (a[i] >= a[child]) {
+                break;
+            }
             std::swap(a[i], a[child]);
             i = child;
         }
         return result;
     }
 };
-
 ~~~
 
 ~~~cpp-test
 int main() {
     MaxPriorityQueue q;
-    for (int x : {4, 10, 3, 5, 1, 8, 2, 12}) q.push(x);
+    for (int x : {4, 10, 3, 5, 1, 8, 2, 12}) {
+        q.push(x);
+    }
     assert(q.top() == 12);
     for (int x : {12, 10, 8, 5, 4, 3, 2, 1}) {
         assert(q.pop() == x);
@@ -343,7 +350,9 @@ using namespace std;
 // Compare the default max-heap with a min-heap.
 int main() {
     std::priority_queue<int> max_q;
-    for (int p : {2, 5, 9}) max_q.push(p);
+    for (int p : {2, 5, 9}) {
+        max_q.push(p);
+    }
     int largest = max_q.top();
 ~~~
 
@@ -355,7 +364,9 @@ int main() {
     max_q.pop();
 
     std::priority_queue<int, std::vector<int>, std::greater<int>> min_q;
-    for (int p : {2, 5, 9}) min_q.push(p);
+    for (int p : {2, 5, 9}) {
+        min_q.push(p);
+    }
     int smallest = min_q.top();
 ~~~
 
@@ -392,7 +403,8 @@ int main() {
 ~~~
 
 ~~~cpp-test
-    assert((order == std::vector<std::string>{"User request", "Download", "Print report", "Backup"}));
+    assert(
+        (order == std::vector<std::string>{"User request", "Download", "Print report", "Backup"}));
 ~~~
 
 ~~~cpp-continue
@@ -449,8 +461,6 @@ class MaxPriorityQueue:
 ~~~
 
 ~~~python-test
-
-
 q = MaxPriorityQueue()
 for x in [4, 10, 3, 5, 1, 8, 2, 12]:
     q.push(x)
@@ -479,7 +489,6 @@ assert smallest == 2
 ~~~
 
 ~~~python-continue
-
 # Negate integer priorities to simulate a max-heap.
 max_q = []
 for p in [2, 5, 9]:
@@ -499,17 +508,20 @@ import heapq
 
 # Break priority ties by earlier arrival.
 jobs = []
-for arrival, (priority, name) in enumerate([
-    (2, "Backup"), (5, "Download"),
-    (9, "User request"), (5, "Print report"),
-]):
+for arrival, (priority, name) in enumerate(
+    [
+        (2, "Backup"),
+        (5, "Download"),
+        (9, "User request"),
+        (5, "Print report"),
+    ]
+):
     heapq.heappush(jobs, (-priority, arrival, name))
 
 order = []
 while jobs:
     _, _, name = heapq.heappop(jobs)
     order.append(name)
-
 ~~~
 
 ~~~python-test
@@ -570,9 +582,13 @@ public:
     int lastStoneWeight(std::vector<int>& stones) {
         std::priority_queue<int> q(stones.begin(), stones.end());
         while (q.size() > 1) {
-            int a = q.top(); q.pop();
-            int b = q.top(); q.pop();
-            if (a != b) q.push(a - b);
+            int a = q.top();
+            q.pop();
+            int b = q.top();
+            q.pop();
+            if (a != b) {
+                q.push(a - b);
+            }
         }
         return q.empty() ? 0 : q.top();
     }
@@ -582,6 +598,7 @@ public:
 ~~~python
 import heapq
 from typing import List
+
 
 # Remove the two heaviest stones; reinsert their difference.
 class Solution:
@@ -658,8 +675,12 @@ public:
             q.pop();
             int y = static_cast<int>(std::sqrt(x));
             // Correct any floating-point rounding at the boundary.
-            while (1LL * (y + 1) * (y + 1) <= x) ++y;
-            while (1LL * y * y > x) --y;
+            while (1LL * (y + 1) * (y + 1) <= x) {
+                ++y;
+            }
+            while (1LL * y * y > x) {
+                --y;
+            }
             total += y - x;
             q.push(y);
         }
@@ -672,6 +693,7 @@ public:
 import heapq
 from math import isqrt
 from typing import List
+
 
 # Replace the largest pile and adjust the running total.
 class Solution:
@@ -751,12 +773,16 @@ class KthLargest {
     // Discard the smallest value when the heap exceeds k.
     void insert(int val) {
         q.push(val);
-        if (q.size() > static_cast<std::size_t>(k)) q.pop();
+        if (q.size() > static_cast<std::size_t>(k)) {
+            q.pop();
+        }
     }
 
 public:
     KthLargest(int k, std::vector<int>& nums) : k(k) {
-        for (int x : nums) insert(x);
+        for (int x : nums) {
+            insert(x);
+        }
     }
 
     int add(int val) {
@@ -769,6 +795,7 @@ public:
 ~~~python
 import heapq
 from typing import List
+
 
 # Keep only the k largest values in a min-heap.
 class KthLargest:

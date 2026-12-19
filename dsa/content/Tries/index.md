@@ -100,79 +100,120 @@ We store integer indices into a growable array of nodes in C++ (so there are no 
 using namespace std;
 
 // Share prefix paths while marking complete words separately.
-class Trie{
-    struct Node{map<char,int> child;bool terminal=false;};
+class Trie {
+    struct Node {
+        map<char, int> child;
+        bool terminal = false;
+    };
+
     vector<Node> nodes{Node{}};
+
     // Follow characters without creating missing nodes.
-    int follow(const string& s)const{
-        int p=0;
-        for(char c:s){
-            auto it=nodes[p].child.find(c);
-            if(it==nodes[p].child.end())return -1;
-            p=it->second;
+    int follow(const string& s) const {
+        int p = 0;
+        for (char c : s) {
+            auto it = nodes[p].child.find(c);
+            if (it == nodes[p].child.end()) {
+                return -1;
+            }
+            p = it->second;
         }
         return p;
     }
+
     // Enumerate words below the current prefix.
-    void collect(int p,string& s,vector<string>& out)const{
-        if(nodes[p].terminal)out.push_back(s);
+    void collect(int p, string& s, vector<string>& out) const {
+        if (nodes[p].terminal) {
+            out.push_back(s);
+        }
         for (const pair<const char, int>& child : nodes[p].child) {
             s.push_back(child.first);
             collect(child.second, s, out);
             s.pop_back();
         }
     }
+
 public:
     // Create missing nodes and mark the final character.
-    void insert(const string& s){
-        int p=0;
-        for(char c:s){
-            auto it=nodes[p].child.find(c);
-            if(it==nodes[p].child.end()){
-                int q=nodes.size();nodes[p].child[c]=q;nodes.push_back(Node{});p=q;
-            }else p=it->second;
+    void insert(const string& s) {
+        int p = 0;
+        for (char c : s) {
+            auto it = nodes[p].child.find(c);
+            if (it == nodes[p].child.end()) {
+                int q = nodes.size();
+                nodes[p].child[c] = q;
+                nodes.push_back(Node{});
+                p = q;
+            } else {
+                p = it->second;
+            }
         }
-        nodes[p].terminal=true;
+        nodes[p].terminal = true;
     }
+
     // Require a terminal marker, not just an existing path.
-    bool contains(const string& s)const{int p=follow(s);return p>=0 && nodes[p].terminal;}
+    bool contains(const string& s) const {
+        int p = follow(s);
+        return p >= 0 && nodes[p].terminal;
+    }
+
     // Check whether the prefix path exists.
-    bool starts_with(const string& s)const{return follow(s)>=0;}
+    bool starts_with(const string& s) const {
+        return follow(s) >= 0;
+    }
+
     // Clear the terminal marker and remove unused branches.
-    bool erase(const string& s){
-        int p=0;vector<int> path{0};
-        for(char c:s){
-            auto it=nodes[p].child.find(c);
-            if(it==nodes[p].child.end())return false;
-            p=it->second;path.push_back(p);
+    bool erase(const string& s) {
+        int p = 0;
+        vector<int> path{0};
+        for (char c : s) {
+            auto it = nodes[p].child.find(c);
+            if (it == nodes[p].child.end()) {
+                return false;
+            }
+            p = it->second;
+            path.push_back(p);
         }
-        if(!nodes[p].terminal)return false;
-        nodes[p].terminal=false;
+        if (!nodes[p].terminal) {
+            return false;
+        }
+        nodes[p].terminal = false;
         // Remove unused connections. The node array retains unused slots.
-        for(int i=int(s.size())-1;i>=0;--i){
-            if(nodes[p].terminal || !nodes[p].child.empty())break;
-            int parent=path[i];
-            nodes[parent].child.erase(s[i]);p=parent;
+        for (int i = int(s.size()) - 1; i >= 0; --i) {
+            if (nodes[p].terminal || !nodes[p].child.empty()) {
+                break;
+            }
+            int parent = path[i];
+            nodes[parent].child.erase(s[i]);
+            p = parent;
         }
         return true;
     }
+
     // Collect complete words below the requested prefix.
-    vector<string> suggest(string s)const{
-        vector<string> out;int p=follow(s);if(p>=0)collect(p,s,out);return out;
+    vector<string> suggest(string s) const {
+        vector<string> out;
+        int p = follow(s);
+        if (p >= 0) {
+            collect(p, s, out);
+        }
+        return out;
     }
 };
 ~~~
 
 ~~~cpp-test
-int main(){
+int main() {
     Trie t;
     for (string word : {"cat", "car", "care", "dog"}) {
         t.insert(word);
     }
     assert(t.starts_with("ca") && !t.contains("ca"));
-    assert((t.suggest("ca")==vector<string>{"car","care","cat"}));
+    assert((t.suggest("ca") == vector<string>{"car", "care", "cat"}));
     assert(t.erase("car") && !t.contains("car") && t.contains("care"));
-    assert(!t.erase("car"));t.insert("");assert(t.contains(""));
+    assert(!t.erase("car"));
+    t.insert("");
+    assert(t.contains(""));
 }
 ~~~
 
@@ -181,81 +222,83 @@ int main(){
 # Share prefix paths while marking complete words separately.
 class Node:
     def __init__(self):
-        self.child={}
-        self.terminal=False
+        self.child = {}
+        self.terminal = False
+
 
 class Trie:
     def __init__(self):
-        self.root=Node()
+        self.root = Node()
 
     # Create missing nodes and mark the final character.
-    def insert(self,s):
-        p=self.root
+    def insert(self, s):
+        p = self.root
         for c in s:
             if c not in p.child:
-                p.child[c]=Node()
-            p=p.child[c]
-        p.terminal=True
+                p.child[c] = Node()
+            p = p.child[c]
+        p.terminal = True
 
     # Follow characters without creating missing nodes.
-    def follow(self,s):
-        p=self.root
+    def follow(self, s):
+        p = self.root
         for c in s:
             if c not in p.child:
                 return None
-            p=p.child[c]
+            p = p.child[c]
         return p
 
     # Require a terminal marker, not just an existing path.
-    def contains(self,s):
-        p=self.follow(s)
+    def contains(self, s):
+        p = self.follow(s)
         return p is not None and p.terminal
 
     # Check whether the prefix path exists.
-    def starts_with(self,s):
+    def starts_with(self, s):
         return self.follow(s) is not None
 
     # Clear the terminal marker and remove unused branches.
-    def erase(self,s):
-        p=self.root
-        path=[]
+    def erase(self, s):
+        p = self.root
+        path = []
         for c in s:
             if c not in p.child:
                 return False
-            path.append((p,c))
-            p=p.child[c]
+            path.append((p, c))
+            p = p.child[c]
         if not p.terminal:
             return False
-        p.terminal=False
-        for parent,c in reversed(path):
+        p.terminal = False
+        for parent, c in reversed(path):
             if p.terminal or p.child:
                 break
             del parent.child[c]
-            p=parent
+            p = parent
         return True
 
     # Collect complete words below the requested prefix.
-    def suggest(self,s):
-        p=self.follow(s)
-        out=[]
+    def suggest(self, s):
+        p = self.follow(s)
+        out = []
+
         # Enumerate words below the current prefix.
-        def walk(p,prefix):
+        def walk(p, prefix):
             if p.terminal:
                 out.append(prefix)
             for c in sorted(p.child):
-                walk(p.child[c],prefix+c)
+                walk(p.child[c], prefix + c)
+
         if p is not None:
-            walk(p,s)
+            walk(p, s)
         return out
 ~~~
 
 ~~~python-test
-
-t=Trie()
-for s in ["cat","car","care","dog"]:
+t = Trie()
+for s in ["cat", "car", "care", "dog"]:
     t.insert(s)
 assert t.starts_with("ca") and not t.contains("ca")
-assert t.suggest("ca")==["car","care","cat"]
+assert t.suggest("ca") == ["car", "care", "cat"]
 assert t.erase("car") and not t.contains("car") and t.contains("care")
 assert not t.erase("car")
 t.insert("")

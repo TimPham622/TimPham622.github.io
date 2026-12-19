@@ -187,12 +187,15 @@ class MatchingEngine {
 public:
     // Match crossing orders before resting any remaining quantity.
     std::vector<Trade> submit(int id, char side, int price, int quantity) {
-        if (side != 'B' && side != 'S')
+        if (side != 'B' && side != 'S') {
             throw std::invalid_argument("side must be B or S");
-        if (price <= 0 || quantity <= 0)
+        }
+        if (price <= 0 || quantity <= 0) {
             throw std::invalid_argument("price and quantity must be positive");
-        if (!used_ids.insert(id).second)
+        }
+        if (!used_ids.insert(id).second) {
             throw std::invalid_argument("duplicate order ID");
+        }
 
         int remaining = quantity;
         std::vector<Trade> trades;
@@ -206,10 +209,16 @@ public:
                 trades.push_back({id, resting.id, level->first, filled});
                 remaining -= filled;
                 resting.remaining -= filled;
-                if (resting.remaining == 0) level->second.pop_front();
-                if (level->second.empty()) asks.erase(level);
+                if (resting.remaining == 0) {
+                    level->second.pop_front();
+                }
+                if (level->second.empty()) {
+                    asks.erase(level);
+                }
             }
-            if (remaining > 0) bids[price].push_back({id, remaining});
+            if (remaining > 0) {
+                bids[price].push_back({id, remaining});
+            }
         } else {
             // Take the oldest order at the highest eligible bid.
             while (remaining > 0 && !bids.empty() && bids.begin()->first >= price) {
@@ -219,15 +228,20 @@ public:
                 trades.push_back({id, resting.id, level->first, filled});
                 remaining -= filled;
                 resting.remaining -= filled;
-                if (resting.remaining == 0) level->second.pop_front();
-                if (level->second.empty()) bids.erase(level);
+                if (resting.remaining == 0) {
+                    level->second.pop_front();
+                }
+                if (level->second.empty()) {
+                    bids.erase(level);
+                }
             }
-            if (remaining > 0) asks[price].push_back({id, remaining});
+            if (remaining > 0) {
+                asks[price].push_back({id, remaining});
+            }
         }
         return trades;
     }
 };
-
 ~~~
 
 ~~~cpp-test
@@ -303,9 +317,9 @@ class Order:
 
 class MatchingEngine:
     def __init__(self):
-        self.bids = {}       # price -> FIFO deque of orders
+        self.bids = {}  # price -> FIFO deque of orders
         self.asks = {}
-        self.bid_prices = [] # sorted from lowest to highest
+        self.bid_prices = []  # sorted from lowest to highest
         self.ask_prices = []
         self.used_ids = set()
 
@@ -371,8 +385,6 @@ class MatchingEngine:
 ~~~
 
 ~~~python-test
-
-
 engine = MatchingEngine()
 assert engine.submit(1, "S", 101, 5) == []
 assert engine.submit(2, "S", 101, 4) == []

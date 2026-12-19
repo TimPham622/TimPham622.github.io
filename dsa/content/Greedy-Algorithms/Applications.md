@@ -34,11 +34,17 @@ C++17
 using namespace std;
 
 // Give the smallest sufficient cookie to the least demanding child.
-class Solution{
+class Solution {
 public:
-    int findContentChildren(vector<int>& g,vector<int>& s){
-        sort(g.begin(),g.end());sort(s.begin(),s.end());size_t i=0;
-        for(int x:s)if(i<g.size() && x>=g[i])++i;
+    int findContentChildren(vector<int>& g, vector<int>& s) {
+        sort(g.begin(), g.end());
+        sort(s.begin(), s.end());
+        size_t i = 0;
+        for (int x : s) {
+            if (i < g.size() && x >= g[i]) {
+                ++i;
+            }
+        }
         return i;
     }
 };
@@ -49,10 +55,12 @@ Python
 ~~~python
 # Give the smallest sufficient cookie to the least demanding child.
 class Solution:
-    def findContentChildren(self,g,s):
-        g=sorted(g);i=0
+    def findContentChildren(self, g, s):
+        g = sorted(g)
+        i = 0
         for x in sorted(s):
-            if i<len(g) and x>=g[i]:i+=1
+            if i < len(g) and x >= g[i]:
+                i += 1
         return i
 ~~~
 :::
@@ -88,17 +96,18 @@ class Solution {
     static bool earlierFinish(const vector<int>& a, const vector<int>& b) {
         return a[1] < b[1];
     }
+
 public:
-    int eraseOverlapIntervals(vector<vector<int>>& a){
+    int eraseOverlapIntervals(vector<vector<int>>& a) {
         sort(a.begin(), a.end(), earlierFinish);
-        int end=numeric_limits<int>::min(),keep=0;
+        int end = numeric_limits<int>::min(), keep = 0;
         for (const vector<int>& interval : a) {
             if (interval[0] >= end) {
                 keep++;
                 end = interval[1];
             }
         }
-        return int(a.size())-keep;
+        return int(a.size()) - keep;
     }
 };
 ~~~
@@ -108,16 +117,18 @@ Python
 ~~~python
 # Keep the compatible interval that finishes earliest.
 class Solution:
-    def eraseOverlapIntervals(self,a):
+    def eraseOverlapIntervals(self, a):
         end = float("-inf")
         keep = 0
+
         def finish(interval):
             return interval[1]
+
         for start, finish_time in sorted(a, key=finish):
             if start >= end:
                 keep += 1
                 end = finish_time
-        return len(a)-keep
+        return len(a) - keep
 ~~~
 :::
 
@@ -147,11 +158,16 @@ C++17
 using namespace std;
 
 // Track the farthest position reachable so far.
-class Solution{
+class Solution {
 public:
-    bool canJump(vector<int>& a){
-        int far=0;
-        for(int i=0;i<int(a.size());++i){if(i>far)return false;far=max(far,i+a[i]);}
+    bool canJump(vector<int>& a) {
+        int far = 0;
+        for (int i = 0; i < int(a.size()); ++i) {
+            if (i > far) {
+                return false;
+            }
+            far = max(far, i + a[i]);
+        }
         return true;
     }
 };
@@ -162,8 +178,8 @@ Python
 ~~~python
 # Track the farthest position reachable so far.
 class Solution:
-    def canJump(self,a):
-        far=0
+    def canJump(self, a):
+        far = 0
         for i in range(len(a)):
             if i > far:
                 return False

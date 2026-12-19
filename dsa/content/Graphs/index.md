@@ -184,105 +184,181 @@ The following programs use integer vertices from zero through $V-1$. Topological
 #include <bits/stdc++.h>
 using namespace std;
 
-using Graph=vector<vector<int>>;
+using Graph = vector<vector<int>>;
+
 // Record distance and predecessor on first discovery.
-pair<vector<int>,vector<int>> bfs(const Graph& g,int s){
-    vector<int>d(g.size(),-1),p(g.size(),-1);queue<int>q;
-    d[s]=0;q.push(s);
-    while(!q.empty()){
-        int u=q.front();q.pop();
-        for(int v:g[u])if(d[v]<0){d[v]=d[u]+1;p[v]=u;q.push(v);}
-    }
-    return {d,p};
-}
-// Finish each reachable branch before returning.
-void dfs(const Graph& g,int u,vector<bool>& seen,vector<int>& out){
-    seen[u]=true;out.push_back(u);
-    for(int v:g[u])if(!seen[v])dfs(g,v,seen,out);
-}
-// Use a stack to replace recursive calls.
-vector<int> iterative(const Graph& g,int s){
-    vector<bool> seen(g.size());vector<int> out;stack<int> st;st.push(s);
-    while(!st.empty()){
-        int u=st.top();st.pop();if(seen[u])continue;
-        seen[u]=true;out.push_back(u);
-        for (int i = int(g[u].size()) - 1; i >= 0; i--) {
-            int v = g[u][i];
-            if (!seen[v]) st.push(v);
+pair<vector<int>, vector<int>> bfs(const Graph& graph, int start) {
+    vector<int> distance(graph.size(), -1);
+    vector<int> predecessor(graph.size(), -1);
+    queue<int> pending_nodes;
+    distance[start] = 0;
+    pending_nodes.push(start);
+    while (!pending_nodes.empty()) {
+        int u = pending_nodes.front();
+        pending_nodes.pop();
+        for (int v : graph[u]) {
+            if (distance[v] < 0) {
+                distance[v] = distance[u] + 1;
+                predecessor[v] = u;
+                pending_nodes.push(v);
+            }
         }
     }
-    return out;
+    return {distance, predecessor};
 }
+
+// Finish each reachable branch before returning.
+void dfs(const Graph& graph, int u, vector<bool>& seen, vector<int>& order) {
+    seen[u] = true;
+    order.push_back(u);
+    for (int v : graph[u]) {
+        if (!seen[v]) {
+            dfs(graph, v, seen, order);
+        }
+    }
+}
+
+// Use a stack to replace recursive calls.
+vector<int> iterative(const Graph& graph, int start) {
+    vector<bool> seen(graph.size());
+    vector<int> order;
+    stack<int> pending_stack;
+    pending_stack.push(start);
+    while (!pending_stack.empty()) {
+        int u = pending_stack.top();
+        pending_stack.pop();
+        if (seen[u]) {
+            continue;
+        }
+        seen[u] = true;
+        order.push_back(u);
+        for (int i = int(graph[u].size()) - 1; i >= 0; i--) {
+            int v = graph[u][i];
+            if (!seen[v]) {
+                pending_stack.push(v);
+            }
+        }
+    }
+    return order;
+}
+
 // Start a traversal from each unvisited component.
-int components(const Graph& g){
-    vector<bool> seen(g.size());vector<int> out;int count=0;
-    for(int u=0;u<int(g.size());++u)if(!seen[u]){++count;dfs(g,u,seen,out);}
+int components(const Graph& graph) {
+    vector<bool> seen(graph.size());
+    vector<int> order;
+    int count = 0;
+    for (int u = 0; u < int(graph.size()); ++u) {
+        if (!seen[u]) {
+            ++count;
+            dfs(graph, u, seen, order);
+        }
+    }
     return count;
 }
+
 // Ignore the edge back to the parent.
-bool undirected_visit(const Graph& g, int u, int parent, vector<bool>& seen) {
+bool undirected_visit(const Graph& graph, int u, int parent, vector<bool>& seen) {
     seen[u] = true;
-    for (int v : g[u]) {
-        if (v == parent) continue;
-        if (seen[v]) return true;
-        if (undirected_visit(g, v, u, seen)) return true;
+    for (int v : graph[u]) {
+        if (v == parent) {
+            continue;
+        }
+        if (seen[v]) {
+            return true;
+        }
+        if (undirected_visit(graph, v, u, seen)) {
+            return true;
+        }
     }
     return false;
 }
 
-bool undirected_cycle(const Graph& g) {
-    vector<bool> seen(g.size(), false);
-    for (int u = 0; u < g.size(); u++) {
-        if (!seen[u] && undirected_visit(g, u, -1, seen)) return true;
+bool undirected_cycle(const Graph& graph) {
+    vector<bool> seen(graph.size(), false);
+    for (int u = 0; u < graph.size(); u++) {
+        if (!seen[u] && undirected_visit(graph, u, -1, seen)) {
+            return true;
+        }
     }
     return false;
 }
+
 // Detect edges into the active recursion path.
-bool directed_visit(const Graph& g, int u, vector<int>& state) {
+bool directed_visit(const Graph& graph, int u, vector<int>& state) {
     state[u] = 1;
-    for (int v : g[u]) {
-        if (state[v] == 1) return true;
-        if (state[v] == 0 && directed_visit(g, v, state)) return true;
+    for (int v : graph[u]) {
+        if (state[v] == 1) {
+            return true;
+        }
+        if (state[v] == 0 && directed_visit(graph, v, state)) {
+            return true;
+        }
     }
     state[u] = 2;
     return false;
 }
 
-bool directed_cycle(const Graph& g) {
-    vector<int> state(g.size(), 0);
-    for (int u = 0; u < g.size(); u++) {
-        if (state[u] == 0 && directed_visit(g, u, state)) return true;
+bool directed_cycle(const Graph& graph) {
+    vector<int> state(graph.size(), 0);
+    for (int u = 0; u < graph.size(); u++) {
+        if (state[u] == 0 && directed_visit(graph, u, state)) {
+            return true;
+        }
     }
     return false;
 }
+
 // Process vertices with no remaining incoming edges.
-optional<vector<int>> topo(const Graph& g){
-    vector<int> d(g.size()),out;queue<int> q;
-    for (const vector<int>& row : g) {
+optional<vector<int>> topo(const Graph& graph) {
+    vector<int> indegree(graph.size());
+    vector<int> order;
+    queue<int> pending_nodes;
+    for (const vector<int>& row : graph) {
         for (int v : row) {
-            d[v]++;
+            indegree[v]++;
         }
     }
-    for(int u=0;u<int(g.size());++u)if(!d[u])q.push(u);
-    while(!q.empty()){
-        int u=q.front();q.pop();out.push_back(u);
-        for(int v:g[u])if(--d[v]==0)q.push(v);
+    for (int u = 0; u < int(graph.size()); ++u) {
+        if (!indegree[u]) {
+            pending_nodes.push(u);
+        }
     }
-    if(out.size()!=g.size())return nullopt;
-    return out;
+    while (!pending_nodes.empty()) {
+        int u = pending_nodes.front();
+        pending_nodes.pop();
+        order.push_back(u);
+        for (int v : graph[u]) {
+            indegree[v]--;
+            if (indegree[v] == 0) {
+                pending_nodes.push(v);
+            }
+        }
+    }
+    if (order.size() != graph.size()) {
+        return nullopt;
+    }
+    return order;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    Graph g{{1,2},{0,2,3},{0,1},{1},{}};
-    auto [d,p]=bfs(g,0);assert((d==vector<int>{0,1,1,2,-1}));assert(p[3]==1);
-    vector<bool> seen(5);vector<int> out;dfs(g,0,seen,out);
-    assert(out==iterative(g,0));assert(components(g)==2);assert(undirected_cycle(g));
-    assert(!undirected_cycle(Graph{{1},{0,2},{1}}));
-    assert((topo(Graph{{2},{2},{3},{}}).value()==vector<int>{0,1,2,3}));
-    assert(!topo(Graph{{1},{0}}));assert(topo(Graph{})->empty());
-    assert(directed_cycle(Graph{{1},{0}}));assert(!directed_cycle(Graph{{2},{2},{3},{}}));
+int main() {
+    Graph graph{{1, 2}, {0, 2, 3}, {0, 1}, {1}, {}};
+    auto [d, predecessor] = bfs(graph, 0);
+    assert((d == vector<int>{0, 1, 1, 2, -1}));
+    assert(predecessor[3] == 1);
+    vector<bool> seen(5);
+    vector<int> order;
+    dfs(graph, 0, seen, order);
+    assert(order == iterative(graph, 0));
+    assert(components(graph) == 2);
+    assert(undirected_cycle(graph));
+    assert(!undirected_cycle(Graph{{1}, {0, 2}, {1}}));
+    assert((topo(Graph{{2}, {2}, {3}, {}}).value() == vector<int>{0, 1, 2, 3}));
+    assert(!topo(Graph{{1}, {0}}));
+    assert(topo(Graph{})->empty());
+    assert(directed_cycle(Graph{{1}, {0}}));
+    assert(!directed_cycle(Graph{{2}, {2}, {3}, {}}));
 }
 ~~~
 
@@ -290,119 +366,133 @@ int main(){
 ~~~python
 from collections import deque
 
+
 # Record distance and predecessor on first discovery.
-def bfs(g,s):
-    d,p=[-1]*len(g),[-1]*len(g)
-    q=deque([s]);d[s]=0
-    while q:
-        u=q.popleft()
-        for v in g[u]:
-            if d[v]<0:
-                d[v],p[v]=d[u]+1,u
-                q.append(v)
-    return d,p
+def bfs(graph, start):
+    distance = [-1] * len(graph)
+    predecessor = [-1] * len(graph)
+    pending_nodes = deque([start])
+    distance[start] = 0
+    while pending_nodes:
+        u = pending_nodes.popleft()
+        for v in graph[u]:
+            if distance[v] < 0:
+                distance[v] = distance[u] + 1
+                predecessor[v] = u
+                pending_nodes.append(v)
+    return distance, predecessor
+
 
 # Finish each reachable branch before returning.
-def dfs(g,u,seen,out):
-    seen[u]=True
-    out.append(u)
-    for v in g[u]:
+def dfs(graph, u, seen, order):
+    seen[u] = True
+    order.append(u)
+    for v in graph[u]:
         if not seen[v]:
-            dfs(g,v,seen,out)
+            dfs(graph, v, seen, order)
+
 
 # Use a stack to replace recursive calls.
-def iterative(g,s):
-    seen=[False]*len(g)
-    out,st=[],[s]
-    while st:
-        u=st.pop()
+def iterative(graph, start):
+    seen = [False] * len(graph)
+    order = []
+    pending_stack = [start]
+    while pending_stack:
+        u = pending_stack.pop()
         if seen[u]:
             continue
-        seen[u]=True
-        out.append(u)
-        for i in range(len(g[u]) - 1, -1, -1):
-            v = g[u][i]
+        seen[u] = True
+        order.append(u)
+        for i in range(len(graph[u]) - 1, -1, -1):
+            v = graph[u][i]
             if not seen[v]:
-                st.append(v)
-    return out
+                pending_stack.append(v)
+    return order
+
 
 # Start a traversal from each unvisited component.
-def components(g):
-    seen=[False]*len(g)
-    count=0
-    for u in range(len(g)):
+def components(graph):
+    seen = [False] * len(graph)
+    count = 0
+    for u in range(len(graph)):
         if not seen[u]:
-            count+=1
-            dfs(g,u,seen,[])
+            count += 1
+            dfs(graph, u, seen, [])
     return count
 
+
 # Ignore the edge back to the parent.
-def undirected_cycle(g):
-    seen=[False]*len(g)
-    def walk(u,parent):
-        seen[u]=True
-        for v in g[u]:
-            if v==parent:
+def undirected_cycle(graph):
+    seen = [False] * len(graph)
+
+    def walk(u, parent):
+        seen[u] = True
+        for v in graph[u]:
+            if v == parent:
                 continue
-            if seen[v] or walk(v,u):
+            if seen[v] or walk(v, u):
                 return True
         return False
-    for u in range(len(g)):
+
+    for u in range(len(graph)):
         if not seen[u] and walk(u, -1):
             return True
     return False
 
+
 # Detect edges into the active recursion path.
-def directed_cycle(g):
-    state=[0]*len(g)
+def directed_cycle(graph):
+    state = [0] * len(graph)
+
     def walk(u):
-        state[u]=1
-        for v in g[u]:
-            if state[v]==1 or (state[v]==0 and walk(v)):
+        state[u] = 1
+        for v in graph[u]:
+            if state[v] == 1 or (state[v] == 0 and walk(v)):
                 return True
-        state[u]=2
+        state[u] = 2
         return False
-    for u in range(len(g)):
+
+    for u in range(len(graph)):
         if state[u] == 0 and walk(u):
             return True
     return False
 
+
 # Process vertices with no remaining incoming edges.
-def topo(g):
-    d=[0]*len(g)
-    for row in g:
+def topo(graph):
+    indegree = [0] * len(graph)
+    for row in graph:
         for v in row:
-            d[v]+=1
-    q = deque()
-    for u in range(len(g)):
-        if d[u] == 0:
-            q.append(u)
-    out=[]
-    while q:
-        u=q.popleft()
-        out.append(u)
-        for v in g[u]:
-            d[v]-=1
-            if d[v]==0:
-                q.append(v)
-    if len(out) != len(g):
+            indegree[v] += 1
+    pending_nodes = deque()
+    for u in range(len(graph)):
+        if indegree[u] == 0:
+            pending_nodes.append(u)
+    order = []
+    while pending_nodes:
+        u = pending_nodes.popleft()
+        order.append(u)
+        for v in graph[u]:
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                pending_nodes.append(v)
+    if len(order) != len(graph):
         return None
-    return out
+    return order
 ~~~
 
 ~~~python-test
-
-g=[[1,2],[0,2,3],[0,1],[1],[]]
-d,p=bfs(g,0)
-assert d==[0,1,1,2,-1] and p[3]==1
-out=[]
-dfs(g,0,[False]*5,out)
-assert out==iterative(g,0)
-assert components(g)==2 and undirected_cycle(g)
-assert not undirected_cycle([[1],[0,2],[1]])
-assert topo([[2],[2],[3],[]])==[0,1,2,3]
-assert topo([[1],[0]]) is None and topo([])==[]
-assert directed_cycle([[1],[0]]) and not directed_cycle([[2],[2],[3],[]])
+graph = [[1, 2], [0, 2, 3], [0, 1], [1], []]
+d, predecessor = bfs(graph, 0)
+assert d == [0, 1, 1, 2, -1] and predecessor[3] == 1
+order = []
+dfs(graph, 0, [False] * 5, order)
+assert order == iterative(graph, 0)
+assert components(graph) == 2 and undirected_cycle(graph)
+assert not undirected_cycle([[1], [0, 2], [1]])
+assert topo([[2], [2], [3], []]) == [0, 1, 2, 3]
+assert topo([[1], [0]]) is None and topo([]) == []
+assert directed_cycle([[1], [0]]) and not directed_cycle([[2], [2], [3], []])
 ~~~
 
 

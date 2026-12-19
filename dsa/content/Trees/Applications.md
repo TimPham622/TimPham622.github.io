@@ -114,15 +114,19 @@ using namespace std;
 // Visit the left subtree, node and right subtree.
 class Solution {
 public:
-    std::vector<int> inorderTraversal(TreeNode* root){
+    std::vector<int> inorderTraversal(TreeNode* root) {
         std::vector<int> out;
         std::stack<TreeNode*> s;
-        TreeNode* p=root;
-        while(p || !s.empty()){
-            while(p){s.push(p);p=p->left;}
-            p=s.top();s.pop();
+        TreeNode* p = root;
+        while (p || !s.empty()) {
+            while (p) {
+                s.push(p);
+                p = p->left;
+            }
+            p = s.top();
+            s.pop();
             out.push_back(p->val);
-            p=p->right;
+            p = p->right;
         }
         return out;
     }
@@ -189,18 +193,24 @@ using namespace std;
 // Count the longest root-to-leaf path in nodes.
 class Solution {
 public:
-    int maxDepth(TreeNode* root){
-        if(!root) return 0;
+    int maxDepth(TreeNode* root) {
+        if (!root) {
+            return 0;
+        }
         std::queue<TreeNode*> q;
         q.push(root);
-        int depth=0;
-        while(!q.empty()){
+        int depth = 0;
+        while (!q.empty()) {
             int count = q.size();
             for (int i = 0; i < count; i++) {
                 TreeNode* p = q.front();
                 q.pop();
-                if(p->left)q.push(p->left);
-                if(p->right)q.push(p->right);
+                if (p->left) {
+                    q.push(p->left);
+                }
+                if (p->right) {
+                    q.push(p->right);
+                }
             }
             ++depth;
         }
@@ -213,6 +223,8 @@ Python
 
 ~~~python
 from collections import deque
+
+
 # Count the longest root-to-leaf path in nodes.
 class Solution:
     def maxDepth(self, root):
@@ -264,9 +276,10 @@ using namespace std;
 // Follow only the branch that can contain the key.
 class Solution {
 public:
-    TreeNode* searchBST(TreeNode* root,int val){
-        while(root && root->val!=val)
-            root=val<root->val ? root->left : root->right;
+    TreeNode* searchBST(TreeNode* root, int val) {
+        while (root && root->val != val) {
+            root = val < root->val ? root->left : root->right;
+        }
         return root;
     }
 };
@@ -328,22 +341,28 @@ using namespace std;
 // Compute subtree heights while propagating imbalance.
 class Solution {
 public:
-    bool isBalanced(TreeNode* root){
-        std::stack<std::pair<TreeNode*,bool>> tasks;
+    bool isBalanced(TreeNode* root) {
+        std::stack<std::pair<TreeNode*, bool>> tasks;
         std::stack<int> heights;
-        tasks.push({root,false});
-        while(!tasks.empty()){
-            auto [p,finish]=tasks.top();tasks.pop();
-            if(!p) heights.push(0);
-            else if(!finish){
-                tasks.push({p,true});
-                tasks.push({p->right,false});
-                tasks.push({p->left,false});
-            }else{
-                int r=heights.top();heights.pop();
-                int l=heights.top();heights.pop();
-                if(std::abs(l-r)>1)return false;
-                heights.push(1+std::max(l,r));
+        tasks.push({root, false});
+        while (!tasks.empty()) {
+            auto [p, finish] = tasks.top();
+            tasks.pop();
+            if (!p) {
+                heights.push(0);
+            } else if (!finish) {
+                tasks.push({p, true});
+                tasks.push({p->right, false});
+                tasks.push({p->left, false});
+            } else {
+                int r = heights.top();
+                heights.pop();
+                int l = heights.top();
+                heights.pop();
+                if (std::abs(l - r) > 1) {
+                    return false;
+                }
+                heights.push(1 + std::max(l, r));
             }
         }
         return true;
@@ -363,12 +382,12 @@ class Solution:
             if p is None:
                 heights.append(0)
             elif not finish:
-                tasks.extend([(p,True),(p.right,False),(p.left,False)])
+                tasks.extend([(p, True), (p.right, False), (p.left, False)])
             else:
                 r, l = heights.pop(), heights.pop()
-                if abs(l-r)>1:
+                if abs(l - r) > 1:
                     return False
-                heights.append(1+max(l,r))
+                heights.append(1 + max(l, r))
         return True
 ~~~
 :::
@@ -425,17 +444,25 @@ using namespace std;
 // Skip subtrees whose keys cannot lie in the range.
 class Solution {
 public:
-    int rangeSumBST(TreeNode* root,int low,int high){
+    int rangeSumBST(TreeNode* root, int low, int high) {
         std::stack<TreeNode*> s;
         s.push(root);
-        int total=0;
-        while(!s.empty()){
+        int total = 0;
+        while (!s.empty()) {
             TreeNode* p = s.top();
             s.pop();
-            if(!p)continue;
-            if(low<=p->val && p->val<=high)total+=p->val;
-            if(p->val>low)s.push(p->left);
-            if(p->val<high)s.push(p->right);
+            if (!p) {
+                continue;
+            }
+            if (low <= p->val && p->val <= high) {
+                total += p->val;
+            }
+            if (p->val > low) {
+                s.push(p->left);
+            }
+            if (p->val < high) {
+                s.push(p->right);
+            }
         }
         return total;
     }

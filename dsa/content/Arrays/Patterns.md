@@ -282,13 +282,15 @@ The examples assume array lengths fit ordinary signed indices and sums fit the n
 using namespace std;
 
 // Move the pointer that can bring the sum closer.
-optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
+optional<pair<int, int>> pair_sum(const vector<int>& values, long long target) {
     int left = 0;
-    int right = int(a.size()) - 1;
+    int right = int(values.size()) - 1;
     while (left < right) {
-        long long sum = a[left];
-        sum += a[right];
-        if (sum == target) return pair<int, int>{left, right};
+        long long sum = values[left];
+        sum += values[right];
+        if (sum == target) {
+            return pair<int, int>{left, right};
+        }
         if (sum < target) {
             left++;
         } else {
@@ -299,45 +301,50 @@ optional<pair<int,int>> pair_sum(const vector<int>& a, long long target) {
 }
 
 // Replace the outgoing entry with the incoming entry.
-optional<long long> max_window_sum(const vector<int>& a, int k) {
-    int n = static_cast<int>(a.size());
-    if (k < 1 || k > n) return nullopt;
+optional<long long> max_window_sum(const vector<int>& values, int k) {
+    int n = static_cast<int>(values.size());
+    if (k < 1 || k > n) {
+        return nullopt;
+    }
     long long current = 0;
-    for (int i=0; i<k; ++i) current += a[i];
+    for (int i = 0; i < k; ++i) {
+        current += values[i];
+    }
     long long best = current;
-    for (int i=k; i<n; ++i) {
-        current -= a[i-k];
-        current += a[i];
-        best = max(best,current);
+    for (int i = k; i < n; ++i) {
+        current -= values[i - k];
+        current += values[i];
+        best = max(best, current);
     }
     return best;
 }
 
 // Store sums of all prefixes, including the empty prefix.
-vector<long long> build_prefix(const vector<int>& a) {
+vector<long long> build_prefix(const vector<int>& values) {
     vector<long long> p{0};
-    for (int x : a) p.push_back(p.back()+x);
+    for (int x : values) {
+        p.push_back(p.back() + x);
+    }
     return p;
 }
 
 // Subtract the earlier prefix to isolate the range.
 long long range_sum(const vector<long long>& p, int l, int r) {
-    return p[r]-p[l];
+    return p[r] - p[l];
 }
-
 ~~~
 
 ~~~cpp-test
 int main() {
-    auto result = pair_sum({1,3,4,7,9},11);
-    assert(result && result->first==2 && result->second==3);
-    assert(!pair_sum({},11));
-    assert(max_window_sum({2,1,5,3,4},3)==12);
-    assert(max_window_sum({-5,-2,-7},2)==-7);
-    assert(!max_window_sum({1},2));
-    auto p = build_prefix({2,1,5,3,4});
-    assert(range_sum(p,1,4)==9);
-    assert(range_sum(p,2,2)==0);
+    auto result = pair_sum({1, 3, 4, 7, 9}, 11);
+    assert(result && result->first == 2 && result->second == 3);
+    assert(!pair_sum({}, 11));
+    assert(max_window_sum({2, 1, 5, 3, 4}, 3) == 12);
+    assert(max_window_sum({-5, -2, -7}, 2) == -7);
+    assert(!max_window_sum({1}, 2));
+    auto p = build_prefix({2, 1, 5, 3, 4});
+    assert(range_sum(p, 1, 4) == 9);
+    assert(range_sum(p, 2, 2) == 0);
 }
 ~~~
 
@@ -345,10 +352,10 @@ int main() {
 
 ~~~python
 # Move the pointer that can bring the sum closer.
-def pair_sum(a, target):
-    left, right = 0, len(a)-1
+def pair_sum(values, target):
+    left, right = 0, len(values) - 1
     while left < right:
-        s = a[left]+a[right]
+        s = values[left] + values[right]
         if s == target:
             return left, right
         if s < target:
@@ -357,41 +364,43 @@ def pair_sum(a, target):
             right -= 1
     return None
 
+
 # Replace the outgoing entry with the incoming entry.
-def max_window_sum(a, k):
-    if not 1 <= k <= len(a):
+def max_window_sum(values, k):
+    if not 1 <= k <= len(values):
         return None
     current = 0
     for i in range(k):
-        current += a[i]
+        current += values[i]
     best = current
-    for i in range(k, len(a)):
-        current = current-a[i-k]+a[i]
-        best = max(best,current)
+    for i in range(k, len(values)):
+        current = current - values[i - k] + values[i]
+        best = max(best, current)
     return best
 
+
 # Store sums of all prefixes, including the empty prefix.
-def build_prefix(a):
+def build_prefix(values):
     p = [0]
-    for x in a:
-        p.append(p[-1]+x)
+    for x in values:
+        p.append(p[-1] + x)
     return p
 
+
 # Subtract the earlier prefix to isolate the range.
-def range_sum(p,l,r):
-    return p[r]-p[l]
+def range_sum(p, l, r):
+    return p[r] - p[l]
 ~~~
 
 ~~~python-test
-
-assert pair_sum([1,3,4,7,9],11)==(2,3)
-assert pair_sum([],11) is None
-assert max_window_sum([2,1,5,3,4],3)==12
-assert max_window_sum([-5,-2,-7],2)==-7
-assert max_window_sum([1],2) is None
-p = build_prefix([2,1,5,3,4])
-assert range_sum(p,1,4)==9
-assert range_sum(p,2,2)==0
+assert pair_sum([1, 3, 4, 7, 9], 11) == (2, 3)
+assert pair_sum([], 11) is None
+assert max_window_sum([2, 1, 5, 3, 4], 3) == 12
+assert max_window_sum([-5, -2, -7], 2) == -7
+assert max_window_sum([1], 2) is None
+p = build_prefix([2, 1, 5, 3, 4])
+assert range_sum(p, 1, 4) == 9
+assert range_sum(p, 2, 2) == 0
 ~~~
 
 The [next lesson](/DSA-Guide/Arrays/Two-Dimensional/) extends indexed access to rows and columns.

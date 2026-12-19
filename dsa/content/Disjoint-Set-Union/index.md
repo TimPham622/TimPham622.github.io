@@ -103,33 +103,49 @@ We return true only when union changes the group partition. This makes it easy t
 using namespace std;
 
 // Track component representatives and sizes.
-struct DSU{
-    vector<int> parent,size;
+struct DSU {
+    vector<int> parent, size;
     int groups;
+
     DSU(int n) : parent(n), size(n, 1), groups(n) {
         for (int i = 0; i < n; i++) {
             parent[i] = i;
         }
     }
+
     // Compress the path to the representative.
-    int find(int x){return parent[x]==x?x:parent[x]=find(parent[x]);}
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
+        }
+        return parent[x];
+    }
+
     // Attach the smaller component to the larger one.
-    bool unite(int a,int b){
-        a=find(a);b=find(b);
-        if(a==b)return false;
-        if(size[a]<size[b])swap(a,b);
-        parent[b]=a;size[a]+=size[b];--groups;
+    bool unite(int a, int b) {
+        a = find(a);
+        b = find(b);
+        if (a == b) {
+            return false;
+        }
+        if (size[a] < size[b]) {
+            swap(a, b);
+        }
+        parent[b] = a;
+        size[a] += size[b];
+        --groups;
         return true;
     }
 };
 ~~~
 
 ~~~cpp-test
-int main(){
-    DSU d(5);assert(d.groups==5);
-    assert(d.unite(0,1) && d.unite(1,2) && d.unite(3,4));
-    assert(d.find(0)==d.find(2) && d.find(0)!=d.find(4));
-    assert(d.unite(2,4) && !d.unite(0,3) && d.groups==1);
+int main() {
+    DSU d(5);
+    assert(d.groups == 5);
+    assert(d.unite(0, 1) && d.unite(1, 2) && d.unite(3, 4));
+    assert(d.find(0) == d.find(2) && d.find(0) != d.find(4));
+    assert(d.unite(2, 4) && !d.unite(0, 3) && d.groups == 1);
 }
 ~~~
 
@@ -137,37 +153,37 @@ int main(){
 ~~~python
 # Track component representatives and sizes.
 class DSU:
-    def __init__(self,n):
-        self.parent=list(range(n))
-        self.size=[1]*n
-        self.groups=n
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.groups = n
 
     # Compress the path to the representative.
-    def find(self,x):
-        if self.parent[x]!=x:
-            self.parent[x]=self.find(self.parent[x])
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
         return self.parent[x]
 
     # Attach the smaller component to the larger one.
-    def unite(self,a,b):
-        a,b=self.find(a),self.find(b)
-        if a==b:
+    def unite(self, a, b):
+        a = self.find(a)
+        b = self.find(b)
+        if a == b:
             return False
-        if self.size[a]<self.size[b]:
-            a,b=b,a
-        self.parent[b]=a
-        self.size[a]+=self.size[b]
-        self.groups-=1
+        if self.size[a] < self.size[b]:
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.groups -= 1
         return True
 ~~~
 
 ~~~python-test
-
-d=DSU(5)
-assert d.groups==5
-assert d.unite(0,1) and d.unite(1,2) and d.unite(3,4)
-assert d.find(0)==d.find(2) and d.find(0)!=d.find(4)
-assert d.unite(2,4) and not d.unite(0,3) and d.groups==1
+d = DSU(5)
+assert d.groups == 5
+assert d.unite(0, 1) and d.unite(1, 2) and d.unite(3, 4)
+assert d.find(0) == d.find(2) and d.find(0) != d.find(4)
+assert d.unite(2, 4) and not d.unite(0, 3) and d.groups == 1
 ~~~
 
 

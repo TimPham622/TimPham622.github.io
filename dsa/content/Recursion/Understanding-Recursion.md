@@ -123,26 +123,29 @@ These examples accept valid inputs. The C++ factorial uses a fixed-size signed i
 using namespace std;
 
 // Add the last entry to the smaller prefix sum.
-long long sum_first(const std::vector<int>& a,int n){
-    if(n==0) return 0;
-    return a[n-1]+sum_first(a,n-1);
+long long sum_first(const std::vector<int>& a, int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return a[n - 1] + sum_first(a, n - 1);
 }
 
 // Multiply the current number by the smaller factorial.
-long long factorial(int n){
-    if(n==0) return 1;
-    return n*factorial(n-1);
+long long factorial(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    return n * factorial(n - 1);
 }
-
 ~~~
 
 ~~~cpp-test
-int main(){
-    std::vector<int> a{4,7,2};
-    assert(sum_first(a,3)==13);
-    assert(sum_first(a,0)==0);
-    assert(factorial(0)==1 && factorial(3)==6);
-    assert(factorial(5)==120);
+int main() {
+    std::vector<int> a{4, 7, 2};
+    assert(sum_first(a, 3) == 13);
+    assert(sum_first(a, 0) == 0);
+    assert(factorial(0) == 1 && factorial(3) == 6);
+    assert(factorial(5) == 120);
 }
 ~~~
 
@@ -150,23 +153,23 @@ int main(){
 
 ~~~python
 # Add the last entry to the smaller prefix sum.
-def sum_first(a,n):
+def sum_first(a, n):
     if n == 0:
         return 0
-    return a[n-1] + sum_first(a,n-1)
+    return a[n - 1] + sum_first(a, n - 1)
+
 
 # Multiply the current number by the smaller factorial.
 def factorial(n):
     if n == 0:
         return 1
-    return n * factorial(n-1)
+    return n * factorial(n - 1)
 ~~~
 
 ~~~python-test
-
-a = [4,7,2]
-assert sum_first(a,3) == 13
-assert sum_first(a,0) == 0
+a = [4, 7, 2]
+assert sum_first(a, 3) == 13
+assert sum_first(a, 0) == 0
 assert factorial(0) == 1 and factorial(3) == 6
 assert factorial(5) == 120
 ~~~

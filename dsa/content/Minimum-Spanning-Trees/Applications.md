@@ -34,7 +34,7 @@ C++17
 using namespace std;
 
 // Join connected cities and count remaining components.
-class Solution{
+class Solution {
     // Compress the path to the component representative.
     int find(vector<int>& p, int x) {
         if (p[x] != x) {
@@ -42,15 +42,31 @@ class Solution{
         }
         return p[x];
     }
+
 public:
-    int findCircleNum(vector<vector<int>>& a){
+    int findCircleNum(vector<vector<int>>& a) {
         int n = a.size();
         int count = n;
         vector<int> p(n), s(n, 1);
-        for (int i = 0; i < n; i++) p[i] = i;
-        for(int i=0;i<n;++i)for(int j=i+1;j<n;++j)if(a[i][j]){
-            int x=find(p,i),y=find(p,j);if(x==y)continue;
-            if(s[x]<s[y])swap(x,y);p[y]=x;s[x]+=s[y];--count;
+        for (int i = 0; i < n; i++) {
+            p[i] = i;
+        }
+        for (int i = 0; i < n; ++i) {
+            for (int j = i + 1; j < n; ++j) {
+                if (a[i][j]) {
+                    int x = find(p, i);
+                    int y = find(p, j);
+                    if (x == y) {
+                        continue;
+                    }
+                    if (s[x] < s[y]) {
+                        swap(x, y);
+                    }
+                    p[y] = x;
+                    s[x] += s[y];
+                    --count;
+                }
+            }
         }
         return count;
     }
@@ -62,19 +78,30 @@ Python
 ~~~python
 # Join connected cities and count remaining components.
 class Solution:
-    def findCircleNum(self,a):
-        n=len(a);p=list(range(n));s=[1]*n;count=n
+    def findCircleNum(self, a):
+        n = len(a)
+        p = list(range(n))
+        s = [1] * n
+        count = n
+
         # Compress the path to the component representative.
         def find(x):
-            if p[x]!=x:p[x]=find(p[x])
+            if p[x] != x:
+                p[x] = find(p[x])
             return p[x]
+
         for i in range(n):
-            for j in range(i+1,n):
-                if not a[i][j]:continue
-                x,y=find(i),find(j)
-                if x==y:continue
-                if s[x]<s[y]:x,y=y,x
-                p[y]=x;s[x]+=s[y];count-=1
+            for j in range(i + 1, n):
+                if not a[i][j]:
+                    continue
+                x, y = find(i), find(j)
+                if x == y:
+                    continue
+                if s[x] < s[y]:
+                    x, y = y, x
+                p[y] = x
+                s[x] += s[y]
+                count -= 1
         return count
 ~~~
 :::
@@ -104,7 +131,7 @@ C++17
 using namespace std;
 
 // The first edge within one component closes a cycle.
-class Solution{
+class Solution {
     // Compress the path to the component representative.
     int find(vector<int>& p, int x) {
         if (p[x] != x) {
@@ -112,15 +139,22 @@ class Solution{
         }
         return p[x];
     }
+
 public:
-    vector<int> findRedundantConnection(vector<vector<int>>& e){
+    vector<int> findRedundantConnection(vector<vector<int>>& e) {
         vector<int> p(e.size() + 1), s(p.size(), 1);
-        for (int i = 0; i < p.size(); i++) p[i] = i;
+        for (int i = 0; i < p.size(); i++) {
+            p[i] = i;
+        }
         for (const vector<int>& edge : e) {
             int u = find(p, edge[0]);
             int v = find(p, edge[1]);
-            if (u == v) return edge;
-            if (s[u] < s[v]) swap(u, v);
+            if (u == v) {
+                return edge;
+            }
+            if (s[u] < s[v]) {
+                swap(u, v);
+            }
             p[v] = u;
             s[u] += s[v];
         }
@@ -134,17 +168,24 @@ Python
 ~~~python
 # The first edge within one component closes a cycle.
 class Solution:
-    def findRedundantConnection(self,e):
-        p=list(range(len(e)+1));s=[1]*len(p)
+    def findRedundantConnection(self, e):
+        p = list(range(len(e) + 1))
+        s = [1] * len(p)
+
         # Compress the path to the component representative.
         def find(x):
-            if p[x]!=x:p[x]=find(p[x])
+            if p[x] != x:
+                p[x] = find(p[x])
             return p[x]
-        for a,b in e:
-            u,v=find(a),find(b)
-            if u==v:return [a,b]
-            if s[u]<s[v]:u,v=v,u
-            p[v]=u;s[u]+=s[v]
+
+        for a, b in e:
+            u, v = find(a), find(b)
+            if u == v:
+                return [a, b]
+            if s[u] < s[v]:
+                u, v = v, u
+            p[v] = u
+            s[u] += s[v]
 ~~~
 :::
 
@@ -178,16 +219,31 @@ C++17
 using namespace std;
 
 // Repeatedly connect the cheapest remaining point.
-class Solution{
+class Solution {
 public:
-    int minCostConnectPoints(vector<vector<int>>& p){
-        int n=p.size();if(!n)return 0;
-        vector<int>d(n,1000000000);vector<bool>seen(n);d[0]=0;int total=0;
-        for(int k=0;k<n;++k){
-            int u=-1;for(int v=0;v<n;++v)if(!seen[v]&&(u<0||d[v]<d[u]))u=v;
-            seen[u]=true;total+=d[u];
-            for(int v=0;v<n;++v)if(!seen[v])
-                d[v]=min(d[v],abs(p[u][0]-p[v][0])+abs(p[u][1]-p[v][1]));
+    int minCostConnectPoints(vector<vector<int>>& p) {
+        int n = p.size();
+        if (!n) {
+            return 0;
+        }
+        vector<int> d(n, 1000000000);
+        vector<bool> seen(n);
+        d[0] = 0;
+        int total = 0;
+        for (int k = 0; k < n; ++k) {
+            int u = -1;
+            for (int v = 0; v < n; ++v) {
+                if (!seen[v] && (u < 0 || d[v] < d[u])) {
+                    u = v;
+                }
+            }
+            seen[u] = true;
+            total += d[u];
+            for (int v = 0; v < n; ++v) {
+                if (!seen[v]) {
+                    d[v] = min(d[v], abs(p[u][0] - p[v][0]) + abs(p[u][1] - p[v][1]));
+                }
+            }
         }
         return total;
     }
@@ -199,10 +255,14 @@ Python
 ~~~python
 # Repeatedly connect the cheapest remaining point.
 class Solution:
-    def minCostConnectPoints(self,p):
-        n=len(p)
-        if not n:return 0
-        d=[float("inf")]*n;d[0]=0;seen=[False]*n;total=0
+    def minCostConnectPoints(self, p):
+        n = len(p)
+        if not n:
+            return 0
+        d = [float("inf")] * n
+        d[0] = 0
+        seen = [False] * n
+        total = 0
         for _ in range(n):
             u = -1
             for v in range(n):
@@ -211,7 +271,8 @@ class Solution:
             seen[u] = True
             total += d[u]
             for v in range(n):
-                if not seen[v]:d[v]=min(d[v],abs(p[u][0]-p[v][0])+abs(p[u][1]-p[v][1]))
+                if not seen[v]:
+                    d[v] = min(d[v], abs(p[u][0] - p[v][0]) + abs(p[u][1] - p[v][1]))
         return total
 ~~~
 :::

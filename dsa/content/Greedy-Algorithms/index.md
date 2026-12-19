@@ -111,10 +111,11 @@ using namespace std;
 bool earlier_finish(const pair<int, int>& a, const pair<int, int>& b) {
     return a.second < b.second;
 }
+
 // Keep compatible intervals in earliest-finish order.
-int intervals(vector<pair<int,int>> a){
+int intervals(vector<pair<int, int>> a) {
     sort(a.begin(), a.end(), earlier_finish);
-    int end=numeric_limits<int>::min(),count=0;
+    int end = numeric_limits<int>::min(), count = 0;
     for (const pair<int, int>& interval : a) {
         int start = interval.first;
         int finish = interval.second;
@@ -125,30 +126,38 @@ int intervals(vector<pair<int,int>> a){
     }
     return count;
 }
-struct Item { double w, v; };
+
+struct Item {
+    double w;
+    double v;
+};
 
 bool higher_ratio(Item a, Item b) {
     return a.v / a.w > b.v / b.w;
 }
+
 // Take items in descending value per unit weight.
-double fractional(vector<Item> a,double capacity){
+double fractional(vector<Item> a, double capacity) {
     sort(a.begin(), a.end(), higher_ratio);
-    double value=0;
+    double value = 0;
     for (Item x : a) {
-        double take=min(capacity,x.w);
-        value+=take*x.v/x.w;capacity-=take;
-        if(capacity<=0)break;
+        double take = min(capacity, x.w);
+        value += take * x.v / x.w;
+        capacity -= take;
+        if (capacity <= 0) {
+            break;
+        }
     }
     return value;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert(intervals({{0,7},{1,3},{3,5},{5,7}})==3);
-    assert(intervals({})==0);
-    assert(abs(fractional({{10,60},{20,100},{30,120}},50)-240)<1e-9);
-    assert(fractional({},10)==0);
+int main() {
+    assert(intervals({{0, 7}, {1, 3}, {3, 5}, {5, 7}}) == 3);
+    assert(intervals({}) == 0);
+    assert(abs(fractional({{10, 60}, {20, 100}, {30, 120}}, 50) - 240) < 1e-9);
+    assert(fractional({}, 10) == 0);
 }
 ~~~
 
@@ -156,36 +165,40 @@ int main(){
 ~~~python
 # Keep compatible intervals in earliest-finish order.
 def intervals(a):
-    end=float("-inf")
-    count=0
+    end = float("-inf")
+    count = 0
+
     def finish(interval):
         return interval[1]
+
     for s, f in sorted(a, key=finish):
-        if s>=end:
-            count+=1
-            end=f
+        if s >= end:
+            count += 1
+            end = f
     return count
 
+
 # Take items in descending value per unit weight.
-def fractional(a,capacity):
-    value=0.0
+def fractional(a, capacity):
+    value = 0.0
+
     def ratio(item):
         return item[1] / item[0]
+
     for w, v in sorted(a, key=ratio, reverse=True):
-        take=min(capacity,w)
-        value+=take*v/w
-        capacity-=take
-        if capacity<=0:
+        take = min(capacity, w)
+        value += take * v / w
+        capacity -= take
+        if capacity <= 0:
             break
     return value
 ~~~
 
 ~~~python-test
-
-assert intervals([(0,7),(1,3),(3,5),(5,7)])==3
-assert intervals([])==0
-assert abs(fractional([(10,60),(20,100),(30,120)],50)-240)<1e-9
-assert fractional([],10)==0
+assert intervals([(0, 7), (1, 3), (3, 5), (5, 7)]) == 3
+assert intervals([]) == 0
+assert abs(fractional([(10, 60), (20, 100), (30, 120)], 50) - 240) < 1e-9
+assert fractional([], 10) == 0
 ~~~
 
 The next chapters use greedy decisions to select routes and connections. They explain why those choices work rather than assuming that any locally cheapest choice is always correct.

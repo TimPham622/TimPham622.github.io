@@ -74,7 +74,9 @@ public:
     bool containsDuplicate(std::vector<int>& nums) {
         std::unordered_set<int> seen;
         for (int x : nums) {
-            if (seen.count(x)) return true;
+            if (seen.count(x)) {
+                return true;
+            }
             seen.insert(x);
         }
         return false;
@@ -86,6 +88,7 @@ Python
 
 ~~~python
 from typing import List
+
 
 # Remember values already encountered to detect repeats.
 class Solution:
@@ -155,12 +158,18 @@ using namespace std;
 class Solution {
 public:
     bool isAnagram(std::string s, std::string t) {
-        if (s.size() != t.size()) return false;
+        if (s.size() != t.size()) {
+            return false;
+        }
         std::unordered_map<char, int> counts;
-        for (char c : s) ++counts[c];
+        for (char c : s) {
+            ++counts[c];
+        }
         for (char c : t) {
             auto it = counts.find(c);
-            if (it == counts.end() || it->second == 0) return false;
+            if (it == counts.end() || it->second == 0) {
+                return false;
+            }
             --it->second;
         }
         return true;
@@ -260,7 +269,9 @@ public:
         for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
             int need = target - nums[i]; // Fits under problem constraints.
             auto it = seen.find(need);
-            if (it != seen.end()) return {it->second, i};
+            if (it != seen.end()) {
+                return {it->second, i};
+            }
             seen[nums[i]] = i;
         }
         return {};
@@ -272,6 +283,7 @@ Python
 
 ~~~python
 from typing import List
+
 
 # Look up the complement before storing the current index.
 class Solution:

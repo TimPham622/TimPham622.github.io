@@ -220,76 +220,115 @@ using namespace std;
 
 // Maintain a chain of next references and its endpoints.
 class List {
-    struct Node { int value; Node* next = nullptr; };
+    struct Node {
+        int value;
+        Node* next = nullptr;
+    };
+
     Node* head = nullptr;
     Node* tail = nullptr;
     int n = 0;
+
     // Walk forward from the head to the requested position.
     Node* at(int i) const {
-        if (i < 0 || i >= n) return nullptr;
+        if (i < 0 || i >= n) {
+            return nullptr;
+        }
         Node* p = head;
-        while (i--) p = p->next;
+        while (i--) {
+            p = p->next;
+        }
         return p;
     }
+
 public:
     List() = default;
     List(const List&) = delete;
     List& operator=(const List&) = delete;
-    ~List() { while (head) erase(0); }
-    int size() const { return n; }
+
+    ~List() {
+        while (head) {
+            erase(0);
+        }
+    }
+
+    int size() const {
+        return n;
+    }
+
     std::optional<int> get(int i) const {
         Node* p = at(i);
-        if (!p) return std::nullopt;
+        if (!p) {
+            return std::nullopt;
+        }
         return p->value;
     }
+
     // Return the index of the first matching value.
     int find(int x) const {
         int i = 0;
-        for (Node* p=head; p; p=p->next, ++i)
-            if (p->value==x) return i;
+        for (Node* p = head; p; p = p->next, ++i) {
+            if (p->value == x) {
+                return i;
+            }
+        }
         return -1;
     }
+
     // Connect the new node without losing the remaining chain.
     bool insert(int i, int x) {
-        if (i<0 || i>n) return false;
+        if (i < 0 || i > n) {
+            return false;
+        }
         Node* p = new Node{x};
-        if (i==0) {
+        if (i == 0) {
             p->next = head;
             head = p;
         } else {
-            Node* prev = i==n ? tail : at(i-1);
+            Node* prev = i == n ? tail : at(i - 1);
             p->next = prev->next;
             prev->next = p;
         }
-        if (i==n) tail=p;
+        if (i == n) {
+            tail = p;
+        }
         ++n;
         return true;
     }
+
     // Bypass the removed node and update the endpoints.
     std::optional<int> erase(int i) {
-        if (i<0 || i>=n) return std::nullopt;
-        Node* prev = i==0 ? nullptr : at(i-1);
+        if (i < 0 || i >= n) {
+            return std::nullopt;
+        }
+        Node* prev = i == 0 ? nullptr : at(i - 1);
         Node* p = prev ? prev->next : head;
-        if (prev) prev->next=p->next;
-        else head=p->next;
-        if (p==tail) tail=prev;
-        int x=p->value;
+        if (prev) {
+            prev->next = p->next;
+        } else {
+            head = p->next;
+        }
+        if (p == tail) {
+            tail = prev;
+        }
+        int x = p->value;
         delete p;
         --n;
         return x;
     }
+
     // Save the next node before reversing its link.
     void reverse() {
-        Node* prev=nullptr;
-        Node* p=head;
-        tail=head;
+        Node* prev = nullptr;
+        Node* p = head;
+        tail = head;
         while (p) {
-            Node* next=p->next;
-            p->next=prev;
-            prev=p;
-            p=next;
+            Node* next = p->next;
+            p->next = prev;
+            prev = p;
+            p = next;
         }
-        head=prev;
+        head = prev;
     }
 };
 ~~~
@@ -298,15 +337,15 @@ public:
 int main() {
     List a;
     assert(!a.get(0) && !a.erase(0));
-    assert(a.insert(0,4) && a.insert(1,7));
-    assert(a.insert(1,9) && a.get(1)==9);
-    assert(a.find(7)==2 && a.find(8)==-1);
-    assert(a.erase(1)==9);
+    assert(a.insert(0, 4) && a.insert(1, 7));
+    assert(a.insert(1, 9) && a.get(1) == 9);
+    assert(a.find(7) == 2 && a.find(8) == -1);
+    assert(a.erase(1) == 9);
     a.reverse();
-    assert(a.get(0)==7 && a.get(1)==4);
-    assert(a.erase(1)==4 && a.erase(0)==7);
-    assert(a.size()==0 && a.insert(0,2));
-    assert(a.get(0)==2);
+    assert(a.get(0) == 7 && a.get(1) == 4);
+    assert(a.erase(1) == 4 && a.erase(0) == 7);
+    assert(a.size() == 0 && a.insert(0, 2));
+    assert(a.get(0) == 2);
 }
 ~~~
 
@@ -318,6 +357,7 @@ class Node:
     def __init__(self, value):
         self.value = value
         self.next = None
+
 
 class LinkedList:
     def __init__(self):
@@ -400,18 +440,17 @@ class LinkedList:
 ~~~
 
 ~~~python-test
-
 a = LinkedList()
 assert a.get(0) is None and a.erase(0) is None
-assert a.insert(0,4) and a.insert(1,7)
-assert a.insert(1,9) and a.get(1)==9
-assert a.find(7)==2 and a.find(8)==-1
-assert a.erase(1)==9
+assert a.insert(0, 4) and a.insert(1, 7)
+assert a.insert(1, 9) and a.get(1) == 9
+assert a.find(7) == 2 and a.find(8) == -1
+assert a.erase(1) == 9
 a.reverse()
-assert a.get(0)==7 and a.get(1)==4
-assert a.erase(1)==4 and a.erase(0)==7
-assert a.n==0 and a.insert(0,2)
-assert a.get(0)==2
+assert a.get(0) == 7 and a.get(1) == 4
+assert a.erase(1) == 4 and a.erase(0) == 7
+assert a.n == 0 and a.insert(0, 2)
+assert a.get(0) == 2
 ~~~
 
 In the [next lesson](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), we add a previous connection to each node and use linked storage to implement stacks and queues.

@@ -35,10 +35,12 @@ C++17
 using namespace std;
 
 // Merge backwards to avoid overwriting unread values.
-class Solution{
+class Solution {
 public:
-    void merge(vector<int>& a,int m,vector<int>& b,int n){
-        int i=m-1,j=n-1,k=m+n-1;
+    void merge(vector<int>& a, int m, vector<int>& b, int n) {
+        int i = m - 1;
+        int j = n - 1;
+        int k = m + n - 1;
         while (j >= 0) {
             if (i >= 0 && a[i] > b[j]) {
                 a[k] = a[i];
@@ -58,14 +60,16 @@ Python
 ~~~python
 # Merge backwards to avoid overwriting unread values.
 class Solution:
-    def merge(self,a,m,b,n):
-        i,j,k=m-1,n-1,m+n-1
-        while j>=0:
-            if i>=0 and a[i]>b[j]:
-                a[k]=a[i];i-=1
+    def merge(self, a, m, b, n):
+        i, j, k = m - 1, n - 1, m + n - 1
+        while j >= 0:
+            if i >= 0 and a[i] > b[j]:
+                a[k] = a[i]
+                i -= 1
             else:
-                a[k]=b[j];j-=1
-            k-=1
+                a[k] = b[j]
+                j -= 1
+            k -= 1
 ~~~
 :::
 
@@ -100,14 +104,20 @@ C++17
 using namespace std;
 
 // Partition around a pivot and keep the target region.
-class Solution{
+class Solution {
 public:
-    int findKthLargest(vector<int>& a,int k){
-        mt19937 rng(23);int lo=0,hi=a.size(),t=hi-k;
-        while(true){
-            int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
-            int l=lo,i=lo,r=hi;
-            while(i<r){
+    int findKthLargest(vector<int>& a, int k) {
+        mt19937 random_generator(23);
+        int lower_limit = 0;
+        int upper_limit = a.size();
+        int t = upper_limit - k;
+        while (true) {
+            int p =
+                a[uniform_int_distribution<int>(lower_limit, upper_limit - 1)(random_generator)];
+            int l = lower_limit;
+            int i = lower_limit;
+            int r = upper_limit;
+            while (i < r) {
                 if (a[i] < p) {
                     swap(a[l], a[i]);
                     l++;
@@ -119,7 +129,13 @@ public:
                     i++;
                 }
             }
-            if(t<l)hi=l;else if(t>=r)lo=r;else return a[t];
+            if (t < l) {
+                upper_limit = l;
+            } else if (t >= r) {
+                lower_limit = r;
+            } else {
+                return a[t];
+            }
         }
     }
 };
@@ -129,24 +145,33 @@ Python
 
 ~~~python
 import random
+
+
 # Partition around a pivot and keep the target region.
 class Solution:
-    def findKthLargest(self,a,k):
-        lo,hi,t=0,len(a),len(a)-k
-        rng=random.Random(23)
+    def findKthLargest(self, a, k):
+        lower_limit, upper_limit, t = 0, len(a), len(a) - k
+        random_generator = random.Random(23)
         while True:
-            p=a[rng.randrange(lo,hi)]
-            l=i=lo;r=hi
-            while i<r:
-                if a[i]<p:
-                    a[l],a[i]=a[i],a[l];l+=1;i+=1
-                elif a[i]>p:
-                    r-=1;a[i],a[r]=a[r],a[i]
+            p = a[random_generator.randrange(lower_limit, upper_limit)]
+            l = i = lower_limit
+            r = upper_limit
+            while i < r:
+                if a[i] < p:
+                    a[l], a[i] = a[i], a[l]
+                    l += 1
+                    i += 1
+                elif a[i] > p:
+                    r -= 1
+                    a[i], a[r] = a[r], a[i]
                 else:
-                    i+=1
-            if t<l:hi=l
-            elif t>=r:lo=r
-            else:return a[t]
+                    i += 1
+            if t < l:
+                upper_limit = l
+            elif t >= r:
+                lower_limit = r
+            else:
+                return a[t]
 ~~~
 :::
 
@@ -179,9 +204,9 @@ C++17
 using namespace std;
 
 // Maintain regions for zeros, ones and twos.
-class Solution{
+class Solution {
 public:
-    void sortColors(vector<int>& a){
+    void sortColors(vector<int>& a) {
         int left = 0;
         int i = 0;
         int right = a.size();
@@ -206,7 +231,7 @@ Python
 ~~~python
 # Maintain regions for zeros, ones and twos.
 class Solution:
-    def sortColors(self,a):
+    def sortColors(self, a):
         left = 0
         i = 0
         right = len(a)

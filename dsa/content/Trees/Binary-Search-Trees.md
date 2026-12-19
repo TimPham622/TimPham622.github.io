@@ -191,74 +191,130 @@ using namespace std;
 
 // Maintain smaller keys on the left and larger keys on the right.
 class BST {
-    struct Node { int key; Node* left=nullptr; Node* right=nullptr; };
-    Node* root=nullptr;
+    struct Node {
+        int key;
+        Node* left = nullptr;
+        Node* right = nullptr;
+    };
+
+    Node* root = nullptr;
+
     // Follow search order to find the insertion position.
-    static Node* add(Node* p,int x) {
-        if (!p) return new Node{x};
-        if (x<p->key) p->left=add(p->left,x);
-        else if (x>p->key) p->right=add(p->right,x);
-        return p;
+    static Node* add(Node* node, int target_key) {
+        if (!node) {
+            return new Node{target_key};
+        }
+        if (target_key < node->key) {
+            node->left = add(node->left, target_key);
+        } else if (target_key > node->key) {
+            node->right = add(node->right, target_key);
+        }
+        return node;
     }
+
     // Replace a two-child node with its inorder successor.
-    static Node* remove(Node* p,int x) {
-        if (!p) return nullptr;
-        if (x<p->key) p->left=remove(p->left,x);
-        else if (x>p->key) p->right=remove(p->right,x);
-        else {
-            if (!p->left || !p->right) {
-                Node* child=p->left ? p->left : p->right;
-                delete p;
+    static Node* remove(Node* node, int target_key) {
+        if (!node) {
+            return nullptr;
+        }
+        if (target_key < node->key) {
+            node->left = remove(node->left, target_key);
+        } else if (target_key > node->key) {
+            node->right = remove(node->right, target_key);
+        } else {
+            if (!node->left || !node->right) {
+                Node* child = node->left ? node->left : node->right;
+                delete node;
                 return child;
             }
-            Node* s=p->right;
-            while (s->left) s=s->left;
-            p->key=s->key;
-            p->right=remove(p->right,p->key);
+            Node* successor = node->right;
+            while (successor->left) {
+                successor = successor->left;
+            }
+            node->key = successor->key;
+            node->right = remove(node->right, node->key);
         }
-        return p;
+        return node;
     }
+
     // Visit keys in sorted order using inorder traversal.
-    static void collect(Node* p,std::vector<int>& out) {
-        if (!p) return;
-        collect(p->left,out); out.push_back(p->key); collect(p->right,out);
+    static void collect(Node* node, std::vector<int>& keys_in_order) {
+        if (!node) {
+            return;
+        }
+        collect(node->left, keys_in_order);
+        keys_in_order.push_back(node->key);
+        collect(node->right, keys_in_order);
     }
-    static void clear(Node* p) {
-        if (!p) return;
-        clear(p->left); clear(p->right); delete p;
+
+    static void clear(Node* node) {
+        if (!node) {
+            return;
+        }
+        clear(node->left);
+        clear(node->right);
+        delete node;
     }
+
 public:
-    BST()=default;
-    BST(const BST&)=delete;
-    BST& operator=(const BST&)=delete;
-    ~BST(){ clear(root); }
-    void insert(int x){ root=add(root,x); }
-    void erase(int x){ root=remove(root,x); }
+    BST() = default;
+    BST(const BST&) = delete;
+    BST& operator=(const BST&) = delete;
+
+    ~BST() {
+        clear(root);
+    }
+
+    void insert(int target_key) {
+        root = add(root, target_key);
+    }
+
+    void erase(int target_key) {
+        root = remove(root, target_key);
+    }
+
     // Follow only the branch that can contain the key.
-    bool contains(int x) const {
-        Node* p=root;
-        while(p){
-            if(x==p->key) return true;
-            p=x<p->key ? p->left : p->right;
+    bool contains(int target_key) const {
+        Node* node = root;
+        while (node) {
+            if (target_key == node->key) {
+                return true;
+            }
+            if (target_key < node->key) {
+                node = node->left;
+            } else {
+                node = node->right;
+            }
         }
         return false;
     }
+
     std::vector<int> keys() const {
-        std::vector<int> out; collect(root,out); return out;
+        std::vector<int> keys_in_order;
+        collect(root, keys_in_order);
+        return keys_in_order;
     }
 };
 ~~~
 
 ~~~cpp-test
-int main(){
+int main() {
     BST t;
-    for(int x:{8,4,12,2,6,10,14,6}) t.insert(x);
+    for (int target_key : {8, 4, 12, 2, 6, 10, 14, 6}) {
+        t.insert(target_key);
+    }
     assert(t.contains(6) && !t.contains(5));
-    t.erase(2); t.erase(4); t.erase(8); t.erase(99);
-    assert((t.keys()==std::vector<int>{6,10,12,14}));
-    for(int x:{6,10,12,14}) t.erase(x);
+    t.erase(2);
+    t.erase(4);
+    t.erase(8);
+    t.erase(99);
+    assert((t.keys() == std::vector<int>{6, 10, 12, 14}));
+    for (int target_key : {6, 10, 12, 14}) {
+        t.erase(target_key);
+    }
     assert(t.keys().empty());
-    t.insert(3); assert(t.contains(3));
+    t.insert(3);
+    assert(t.contains(3));
 }
 ~~~
 
@@ -271,79 +327,83 @@ class Node:
         self.key = key
         self.left = self.right = None
 
+
 class BST:
     def __init__(self):
         self.root = None
 
-    def insert(self, x):
+    def insert(self, target_key):
         # Follow search order to find the insertion position.
-        def add(p):
-            if p is None:
-                return Node(x)
-            if x < p.key:
-                p.left = add(p.left)
-            elif x > p.key:
-                p.right = add(p.right)
-            return p
+        def add(node):
+            if node is None:
+                return Node(target_key)
+            if target_key < node.key:
+                node.left = add(node.left)
+            elif target_key > node.key:
+                node.right = add(node.right)
+            return node
+
         self.root = add(self.root)
 
-    def erase(self, x):
+    def erase(self, target_key):
         # Replace a two-child node with its inorder successor.
-        def remove(p, key):
-            if p is None:
+        def remove(node, key):
+            if node is None:
                 return None
-            if key < p.key:
-                p.left = remove(p.left, key)
-            elif key > p.key:
-                p.right = remove(p.right, key)
+            if key < node.key:
+                node.left = remove(node.left, key)
+            elif key > node.key:
+                node.right = remove(node.right, key)
             else:
-                if p.left is None:
-                    return p.right
-                if p.right is None:
-                    return p.left
-                s = p.right
-                while s.left is not None:
-                    s = s.left
-                p.key = s.key
-                p.right = remove(p.right, s.key)
-            return p
-        self.root = remove(self.root, x)
+                if node.left is None:
+                    return node.right
+                if node.right is None:
+                    return node.left
+                successor = node.right
+                while successor.left is not None:
+                    successor = successor.left
+                node.key = successor.key
+                node.right = remove(node.right, successor.key)
+            return node
+
+        self.root = remove(self.root, target_key)
 
     # Follow only the branch that can contain the key.
-    def contains(self, x):
-        p = self.root
-        while p is not None:
-            if x == p.key:
+    def contains(self, target_key):
+        node = self.root
+        while node is not None:
+            if target_key == node.key:
                 return True
-            if x < p.key:
-                p = p.left
+            if target_key < node.key:
+                node = node.left
             else:
-                p = p.right
+                node = node.right
         return False
 
     def keys(self):
-        out = []
+        keys_in_order = []
+
         # Visit keys in sorted order using inorder traversal.
-        def walk(p):
-            if p is not None:
-                walk(p.left)
-                out.append(p.key)
-                walk(p.right)
+        def walk(node):
+            if node is not None:
+                walk(node.left)
+                keys_in_order.append(node.key)
+                walk(node.right)
+
         walk(self.root)
-        return out
+        return keys_in_order
 ~~~
 
 ~~~python-test
-
 t = BST()
-for x in [8,4,12,2,6,10,14,6]:
-    t.insert(x)
+for target_key in [8, 4, 12, 2, 6, 10, 14, 6]:
+    t.insert(target_key)
 assert t.contains(6) and not t.contains(5)
-for x in [2,4,8,99]:
-    t.erase(x)
-assert t.keys() == [6,10,12,14]
-for x in [6,10,12,14]:
-    t.erase(x)
+for target_key in [2, 4, 8, 99]:
+    t.erase(target_key)
+assert t.keys() == [6, 10, 12, 14]
+for target_key in [6, 10, 12, 14]:
+    t.erase(target_key)
 assert t.keys() == []
 t.insert(3)
 assert t.contains(3)

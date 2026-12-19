@@ -37,8 +37,7 @@ using namespace std;
 
 class Solution {
     // Explore both choices for each element.
-    void visit(const vector<int>& a, int index, vector<int>& chosen,
-               vector<vector<int>>& result) {
+    void visit(const vector<int>& a, int index, vector<int>& chosen, vector<vector<int>>& result) {
         if (index == a.size()) {
             result.push_back(chosen);
             return;
@@ -113,15 +112,17 @@ using namespace std;
 
 class Solution {
     // Choose unused elements and undo each choice.
-    void visit(const vector<int>& a, vector<bool>& used,
-               vector<int>& chosen, vector<vector<int>>& result) {
+    void visit(const vector<int>& a, vector<bool>& used, vector<int>& chosen,
+               vector<vector<int>>& result) {
         if (chosen.size() == a.size()) {
             result.push_back(chosen);
             return;
         }
 
         for (int i = 0; i < a.size(); i++) {
-            if (used[i]) continue;
+            if (used[i]) {
+                continue;
+            }
             used[i] = true;
             chosen.push_back(a[i]);
             visit(a, used, chosen, result);
@@ -199,24 +200,42 @@ C++17
 using namespace std;
 
 // Try valid digits, undoing choices that fail.
-class Solution{
+class Solution {
     // Reject conflicts in the row, column or box.
-    bool allowed(vector<vector<char>>& b,int r,int c,char x){
-        for(int i=0;i<9;++i)if(b[r][i]==x||b[i][c]==x||b[r/3*3+i/3][c/3*3+i%3]==x)return false;
-        return true;
-    }
-    // Fill an empty cell before exploring the next.
-    bool solve(vector<vector<char>>& b){
-        for(int r=0;r<9;++r)for(int c=0;c<9;++c)if(b[r][c]=='.'){
-            for(char x='1';x<='9';++x)if(allowed(b,r,c,x)){
-                b[r][c]=x;if(solve(b))return true;b[r][c]='.';
+    bool allowed(vector<vector<char>>& b, int r, int c, char x) {
+        for (int i = 0; i < 9; ++i) {
+            if (b[r][i] == x || b[i][c] == x || b[r / 3 * 3 + i / 3][c / 3 * 3 + i % 3] == x) {
+                return false;
             }
-            return false;
         }
         return true;
     }
+
+    // Fill an empty cell before exploring the next.
+    bool solve(vector<vector<char>>& b) {
+        for (int r = 0; r < 9; ++r) {
+            for (int c = 0; c < 9; ++c) {
+                if (b[r][c] == '.') {
+                    for (char x = '1'; x <= '9'; ++x) {
+                        if (allowed(b, r, c, x)) {
+                            b[r][c] = x;
+                            if (solve(b)) {
+                                return true;
+                            }
+                            b[r][c] = '.';
+                        }
+                    }
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
 public:
-    void solveSudoku(vector<vector<char>>& b){solve(b);}
+    void solveSudoku(vector<vector<char>>& b) {
+        solve(b);
+    }
 };
 ~~~
 
@@ -225,9 +244,9 @@ Python
 ~~~python
 # Try valid digits, undoing choices that fail.
 class Solution:
-    def solveSudoku(self,b):
+    def solveSudoku(self, b):
         # Reject conflicts in the row, column or box.
-        def allowed(r,c,x):
+        def allowed(r, c, x):
             for i in range(9):
                 if b[r][i] == x or b[i][c] == x:
                     return False
@@ -238,18 +257,21 @@ class Solution:
                     if b[row][col] == x:
                         return False
             return True
+
         # Fill an empty cell before exploring the next.
         def solve():
             for r in range(9):
                 for c in range(9):
-                    if b[r][c]==".":
+                    if b[r][c] == ".":
                         for x in "123456789":
-                            if allowed(r,c,x):
-                                b[r][c]=x
-                                if solve():return True
-                                b[r][c]="."
+                            if allowed(r, c, x):
+                                b[r][c] = x
+                                if solve():
+                                    return True
+                                b[r][c] = "."
                         return False
             return True
+
         solve()
 ~~~
 :::

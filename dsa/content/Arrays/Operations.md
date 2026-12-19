@@ -196,21 +196,21 @@ using namespace std;
 
 // Compare insertion, removal and independent copying.
 int main() {
-    std::vector<int> a{4,7,2};
-    a.insert(a.begin()+1,9);
+    std::vector<int> a{4, 7, 2};
+    a.insert(a.begin() + 1, 9);
 ~~~
 
 ~~~cpp-test
-    assert((a == std::vector<int>{4,9,7,2}));
+    assert((a == std::vector<int>{4, 9, 7, 2}));
 ~~~
 
 ~~~cpp-continue
-    a.erase(a.begin()+1);
+    a.erase(a.begin() + 1);
     a.push_back(8);
 ~~~
 
 ~~~cpp-test
-    assert(a.size()==4 && a.back()==8);
+    assert(a.size() == 4 && a.back() == 8);
 ~~~
 
 ~~~cpp-continue
@@ -220,7 +220,7 @@ int main() {
 ~~~
 
 ~~~cpp-test
-    assert(a[0]==4);
+    assert(a[0] == 4);
 ~~~
 
 ~~~cpp-continue
@@ -231,12 +231,12 @@ int main() {
 
 ~~~python
 # Compare insertion, removal and independent copying.
-a = [4,7,2]
-a.insert(1,9)
+a = [4, 7, 2]
+a.insert(1, 9)
 ~~~
 
 ~~~python-test
-assert a == [4,9,7,2]
+assert a == [4, 9, 7, 2]
 ~~~
 
 ~~~python-continue

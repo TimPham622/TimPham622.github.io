@@ -200,7 +200,9 @@ using namespace std;
 
 // Memoise each staircase count after computing it.
 long long ways(int n, vector<long long>& memo) {
-    if (n <= 1) return 1;
+    if (n <= 1) {
+        return 1;
+    }
     if (memo[n] == -1) {
         memo[n] = ways(n - 1, memo) + ways(n - 2, memo);
     }
@@ -211,8 +213,9 @@ long long top_down(int n) {
     vector<long long> memo(n + 1, -1);
     return ways(n, memo);
 }
+
 // Keep only the two preceding staircase counts.
-long long bottom_up(int n){
+long long bottom_up(int n) {
     long long previous = 1;
     long long current = 1;
     for (int i = 2; i <= n; i++) {
@@ -222,40 +225,64 @@ long long bottom_up(int n){
     }
     return current;
 }
+
 // Extend smaller attainable amounts with one more coin.
-int coins(const vector<int>& a,int amount){
-    vector<int>d(amount+1,amount+1);d[0]=0;
-    for(int x=1;x<=amount;++x)
-        for(int c:a)if(c<=x)d[x]=min(d[x],d[x-c]+1);
-    return d[amount]>amount?-1:d[amount];
-}
-// Compare taking the item with leaving it behind.
-int knapsack_table(const vector<int>& w,const vector<int>& v,int W){
-    int n=w.size();vector<vector<int>> d(n+1,vector<int>(W+1));
-    for(int i=1;i<=n;++i)for(int c=0;c<=W;++c){
-        d[i][c]=d[i-1][c];
-        if(w[i-1]<=c)d[i][c]=max(d[i][c],v[i-1]+d[i-1][c-w[i-1]]);
+int coins(const vector<int>& denominations, int amount) {
+    vector<int> min_coins(amount + 1, amount + 1);
+    min_coins[0] = 0;
+    for (int subtotal = 1; subtotal <= amount; ++subtotal) {
+        for (int coin : denominations) {
+            if (coin <= subtotal) {
+                min_coins[subtotal] = min(min_coins[subtotal], min_coins[subtotal - coin] + 1);
+            }
+        }
     }
-    return d[n][W];
+    if (min_coins[amount] > amount) {
+        return -1;
+    }
+    return min_coins[amount];
 }
+
+// Compare taking the item with leaving it behind.
+int knapsack_table(const vector<int>& weights, const vector<int>& values, int capacity) {
+    int n = weights.size();
+    vector<vector<int>> best_value(n + 1, vector<int>(capacity + 1));
+    for (int i = 1; i <= n; ++i) {
+        for (int capacity_limit = 0; capacity_limit <= capacity; ++capacity_limit) {
+            best_value[i][capacity_limit] = best_value[i - 1][capacity_limit];
+            if (weights[i - 1] <= capacity_limit) {
+                int take_item = values[i - 1] + best_value[i - 1][capacity_limit - weights[i - 1]];
+                best_value[i][capacity_limit] = max(best_value[i][capacity_limit], take_item);
+            }
+        }
+    }
+    return best_value[n][capacity];
+}
+
 // Scan capacities backwards to avoid reusing an item.
-int knapsack(const vector<int>& w,const vector<int>& v,int W){
-    vector<int>d(W+1);
-    for(int i=0;i<int(w.size());++i)
-        for(int c=W;c>=w[i];--c)d[c]=max(d[c],v[i]+d[c-w[i]]);
-    return d[W];
+int knapsack(const vector<int>& weights, const vector<int>& values, int capacity) {
+    vector<int> best_value(capacity + 1);
+    for (int i = 0; i < int(weights.size()); ++i) {
+        for (int capacity_limit = capacity; capacity_limit >= weights[i]; --capacity_limit) {
+            int take_item = values[i] + best_value[capacity_limit - weights[i]];
+            best_value[capacity_limit] = max(best_value[capacity_limit], take_item);
+        }
+    }
+    return best_value[capacity];
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    for(int n=0;n<=30;++n)assert(top_down(n)==bottom_up(n));
-    assert(bottom_up(5)==8);
-    assert(coins({1,3,4},6)==2 && coins({2},3)==-1 && coins({},0)==0);
-    assert(knapsack({2,3,4},{3,4,5},5)==7);
-    assert(knapsack_table({2,3,4},{3,4,5},5)==7);
-    assert(knapsack({10,20,30},{60,100,120},50)==220);
-    assert(knapsack({2},{3},4)==3);
+int main() {
+    for (int n = 0; n <= 30; ++n) {
+        assert(top_down(n) == bottom_up(n));
+    }
+    assert(bottom_up(5) == 8);
+    assert(coins({1, 3, 4}, 6) == 2 && coins({2}, 3) == -1 && coins({}, 0) == 0);
+    assert(knapsack({2, 3, 4}, {3, 4, 5}, 5) == 7);
+    assert(knapsack_table({2, 3, 4}, {3, 4, 5}, 5) == 7);
+    assert(knapsack({10, 20, 30}, {60, 100, 120}, 50) == 220);
+    assert(knapsack({2}, {3}, 4) == 3);
 }
 ~~~
 
@@ -266,12 +293,14 @@ def top_down(n):
     memo = [None] * (n + 1)
     return ways(n, memo)
 
+
 def ways(n, memo):
     if n <= 1:
         return 1
     if memo[n] is None:
         memo[n] = ways(n - 1, memo) + ways(n - 2, memo)
     return memo[n]
+
 
 # Keep only the two preceding staircase counts.
 def bottom_up(n):
@@ -283,53 +312,57 @@ def bottom_up(n):
         current = next_count
     return current
 
+
 # Extend smaller attainable amounts with one more coin.
-def coins(a,amount):
-    d=[amount+1]*(amount+1)
-    d[0]=0
-    for x in range(1,amount+1):
-        for c in a:
-            if c<=x:
-                d[x]=min(d[x],d[x-c]+1)
-    if d[amount] > amount:
+def coins(denominations, amount):
+    min_coins = [amount + 1] * (amount + 1)
+    min_coins[0] = 0
+    for subtotal in range(1, amount + 1):
+        for coin in denominations:
+            if coin <= subtotal:
+                min_coins[subtotal] = min(min_coins[subtotal], min_coins[subtotal - coin] + 1)
+    if min_coins[amount] > amount:
         return -1
-    return d[amount]
+    return min_coins[amount]
+
 
 # Compare taking the item with leaving it behind.
-def knapsack_table(w,v,W):
-    d = []
-    for i in range(len(w) + 1):
-        d.append([0] * (W + 1))
-    for i in range(1, len(w) + 1):
-        wi = w[i - 1]
-        vi = v[i - 1]
-        for c in range(W+1):
-            d[i][c]=d[i-1][c]
-            if wi<=c:
-                d[i][c]=max(d[i][c],vi+d[i-1][c-wi])
-    return d[-1][W]
+def knapsack_table(weights, values, capacity):
+    best_value = []
+    for i in range(len(weights) + 1):
+        best_value.append([0] * (capacity + 1))
+    for i in range(1, len(weights) + 1):
+        weight = weights[i - 1]
+        value = values[i - 1]
+        for capacity_limit in range(capacity + 1):
+            best_value[i][capacity_limit] = best_value[i - 1][capacity_limit]
+            if weight <= capacity_limit:
+                take_item = value + best_value[i - 1][capacity_limit - weight]
+                best_value[i][capacity_limit] = max(best_value[i][capacity_limit], take_item)
+    return best_value[-1][capacity]
+
 
 # Scan capacities backwards to avoid reusing an item.
-def knapsack(w,v,W):
-    d=[0]*(W+1)
-    for i in range(len(w)):
-        wi = w[i]
-        vi = v[i]
-        for c in range(W,wi-1,-1):
-            d[c]=max(d[c],vi+d[c-wi])
-    return d[W]
+def knapsack(weights, values, capacity):
+    best_value = [0] * (capacity + 1)
+    for i in range(len(weights)):
+        weight = weights[i]
+        value = values[i]
+        for capacity_limit in range(capacity, weight - 1, -1):
+            take_item = value + best_value[capacity_limit - weight]
+            best_value[capacity_limit] = max(best_value[capacity_limit], take_item)
+    return best_value[capacity]
 ~~~
 
 ~~~python-test
-
 for n in range(31):
-    assert top_down(n)==bottom_up(n)
-assert bottom_up(5)==8
-assert coins([1,3,4],6)==2 and coins([2],3)==-1 and coins([],0)==0
-assert knapsack([2,3,4],[3,4,5],5)==7
-assert knapsack_table([2,3,4],[3,4,5],5)==7
-assert knapsack([10,20,30],[60,100,120],50)==220
-assert knapsack([2],[3],4)==3
+    assert top_down(n) == bottom_up(n)
+assert bottom_up(5) == 8
+assert coins([1, 3, 4], 6) == 2 and coins([2], 3) == -1 and coins([], 0) == 0
+assert knapsack([2, 3, 4], [3, 4, 5], 5) == 7
+assert knapsack_table([2, 3, 4], [3, 4, 5], 5) == 7
+assert knapsack([10, 20, 30], [60, 100, 120], 50) == 220
+assert knapsack([2], [3], 4) == 3
 ~~~
 
 

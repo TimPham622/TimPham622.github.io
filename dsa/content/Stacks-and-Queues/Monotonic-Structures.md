@@ -126,102 +126,123 @@ The functions return indices for the next greater element, and values for window
 using namespace std;
 
 // Resolve pending indices when a larger value arrives.
-vector<int> next_greater(const vector<int>& a){
-    vector<int> s,ans(a.size(),-1);
-    for(int i=0;i<int(a.size());++i){
-        while(!s.empty() && a[s.back()]<a[i]){ans[s.back()]=i;s.pop_back();}
+vector<int> next_greater(const vector<int>& a) {
+    vector<int> s, answer(a.size(), -1);
+    for (int i = 0; i < int(a.size()); ++i) {
+        while (!s.empty() && a[s.back()] < a[i]) {
+            answer[s.back()] = i;
+            s.pop_back();
+        }
         s.push_back(i);
     }
-    return ans;
+    return answer;
 }
+
 // Discard entries that cannot be the nearest smaller value.
-vector<int> previous_smaller(const vector<int>& a){
-    vector<int>s,ans(a.size(),-1);
-    for(int i=0;i<int(a.size());++i){
-        while(!s.empty() && a[s.back()]>=a[i])s.pop_back();
-        if(!s.empty())ans[i]=s.back();
+vector<int> previous_smaller(const vector<int>& a) {
+    vector<int> s, answer(a.size(), -1);
+    for (int i = 0; i < int(a.size()); ++i) {
+        while (!s.empty() && a[s.back()] >= a[i]) {
+            s.pop_back();
+        }
+        if (!s.empty()) {
+            answer[i] = s.back();
+        }
         s.push_back(i);
     }
-    return ans;
+    return answer;
 }
+
 // Remove expired indices and dominated values.
-vector<int> window_max(const vector<int>& a,int k){
-    if(k<=0 || k>int(a.size()))return {};
-    deque<int>q;vector<int>out;
-    for(int i=0;i<int(a.size());++i){
-        while(!q.empty() && q.front()<=i-k)q.pop_front();
-        while(!q.empty() && a[q.back()]<=a[i])q.pop_back();
+vector<int> window_max(const vector<int>& a, int k) {
+    if (k <= 0 || k > int(a.size())) {
+        return {};
+    }
+    deque<int> q;
+    vector<int> out;
+    for (int i = 0; i < int(a.size()); ++i) {
+        while (!q.empty() && q.front() <= i - k) {
+            q.pop_front();
+        }
+        while (!q.empty() && a[q.back()] <= a[i]) {
+            q.pop_back();
+        }
         q.push_back(i);
-        if(i>=k-1)out.push_back(a[q.front()]);
+        if (i >= k - 1) {
+            out.push_back(a[q.front()]);
+        }
     }
     return out;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert((next_greater({2,1,4,3})==vector<int>{2,2,-1,-1}));
-    assert((next_greater({2,2,3})==vector<int>{2,2,-1}));
-    assert((previous_smaller({2,2,1,3})==vector<int>{-1,-1,-1,2}));
-    assert((window_max({4,2,5,1,3},3)==vector<int>{5,5,5}));
-    assert((window_max({4,4,1,2},2)==vector<int>{4,4,2}));
-    assert(window_max({},1).empty());
+int main() {
+    assert((next_greater({2, 1, 4, 3}) == vector<int>{2, 2, -1, -1}));
+    assert((next_greater({2, 2, 3}) == vector<int>{2, 2, -1}));
+    assert((previous_smaller({2, 2, 1, 3}) == vector<int>{-1, -1, -1, 2}));
+    assert((window_max({4, 2, 5, 1, 3}, 3) == vector<int>{5, 5, 5}));
+    assert((window_max({4, 4, 1, 2}, 2) == vector<int>{4, 4, 2}));
+    assert(window_max({}, 1).empty());
 }
 ~~~
 
 ### Python
 ~~~python
 from collections import deque
+
+
 # Resolve pending indices when a larger value arrives.
 def next_greater(a):
-    s=[]
-    ans=[-1]*len(a)
+    s = []
+    answer = [-1] * len(a)
     for i in range(len(a)):
         x = a[i]
-        while s and a[s[-1]]<x:
-            ans[s.pop()]=i
+        while s and a[s[-1]] < x:
+            answer[s.pop()] = i
         s.append(i)
-    return ans
+    return answer
+
 
 # Discard entries that cannot be the nearest smaller value.
 def previous_smaller(a):
-    s=[]
-    ans=[-1]*len(a)
+    s = []
+    answer = [-1] * len(a)
     for i in range(len(a)):
         x = a[i]
-        while s and a[s[-1]]>=x:
+        while s and a[s[-1]] >= x:
             s.pop()
         if s:
-            ans[i]=s[-1]
+            answer[i] = s[-1]
         s.append(i)
-    return ans
+    return answer
+
 
 # Remove expired indices and dominated values.
-def window_max(a,k):
-    if not 1<=k<=len(a):
+def window_max(a, k):
+    if not 1 <= k <= len(a):
         return []
-    q=deque()
-    out=[]
+    q = deque()
+    out = []
     for i in range(len(a)):
         x = a[i]
-        while q and q[0]<=i-k:
+        while q and q[0] <= i - k:
             q.popleft()
-        while q and a[q[-1]]<=x:
+        while q and a[q[-1]] <= x:
             q.pop()
         q.append(i)
-        if i>=k-1:
+        if i >= k - 1:
             out.append(a[q[0]])
     return out
 ~~~
 
 ~~~python-test
-
-assert next_greater([2,1,4,3])==[2,2,-1,-1]
-assert next_greater([2,2,3])==[2,2,-1]
-assert previous_smaller([2,2,1,3])==[-1,-1,-1,2]
-assert window_max([4,2,5,1,3],3)==[5,5,5]
-assert window_max([4,4,1,2],2)==[4,4,2]
-assert window_max([],1)==[]
+assert next_greater([2, 1, 4, 3]) == [2, 2, -1, -1]
+assert next_greater([2, 2, 3]) == [2, 2, -1]
+assert previous_smaller([2, 2, 1, 3]) == [-1, -1, -1, 2]
+assert window_max([4, 2, 5, 1, 3], 3) == [5, 5, 5]
+assert window_max([4, 4, 1, 2], 2) == [4, 4, 2]
+assert window_max([], 1) == []
 ~~~
 
 Next, [Recursion](/DSA-Guide/Recursion/) explains another use of stacks.

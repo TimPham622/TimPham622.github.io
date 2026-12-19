@@ -293,7 +293,6 @@ int main() {
 ~~~
 
 ~~~cpp-continue
-
     std::queue<int> q;
     q.push(4);
     q.push(7);
@@ -306,7 +305,6 @@ int main() {
 ~~~
 
 ~~~cpp-continue
-
     std::deque<int> d;
     d.push_back(7);
     d.push_front(4);
@@ -347,7 +345,6 @@ assert last == 7 and s[-1] == 4
 ~~~
 
 ~~~python-continue
-
 q = deque()
 q.append(4)
 q.append(7)
@@ -359,7 +356,6 @@ assert first == 4 and q[0] == 7
 ~~~
 
 ~~~python-continue
-
 d = deque()
 d.append(7)
 d.appendleft(4)
@@ -435,11 +431,16 @@ public:
     bool isValid(std::string s) {
         std::stack<char> st;
         for (char c : s) {
-            if (c == '(') st.push(')');
-            else if (c == '[') st.push(']');
-            else if (c == '{') st.push('}');
-            else {
-                if (st.empty() || st.top() != c) return false;
+            if (c == '(') {
+                st.push(')');
+            } else if (c == '[') {
+                st.push(']');
+            } else if (c == '{') {
+                st.push('}');
+            } else {
+                if (st.empty() || st.top() != c) {
+                    return false;
+                }
                 st.pop();
             }
         }
@@ -456,12 +457,12 @@ class Solution:
     def isValid(self, s: str) -> bool:
         st = []
         for c in s:
-            if c == '(':
-                st.append(')')
-            elif c == '[':
-                st.append(']')
-            elif c == '{':
-                st.append('}')
+            if c == "(":
+                st.append(")")
+            elif c == "[":
+                st.append("]")
+            elif c == "{":
+                st.append("}")
             elif not st or st.pop() != c:
                 return False
         return not st
@@ -517,12 +518,16 @@ public:
     int calPoints(std::vector<std::string>& operations) {
         std::vector<int> scores;
         for (const auto& op : operations) {
-            if (op == "C") scores.pop_back();
-            else if (op == "D") scores.push_back(2 * scores.back());
-            else if (op == "+") {
+            if (op == "C") {
+                scores.pop_back();
+            } else if (op == "D") {
+                scores.push_back(2 * scores.back());
+            } else if (op == "+") {
                 auto n = scores.size();
-                scores.push_back(scores[n-1] + scores[n-2]);
-            } else scores.push_back(std::stoi(op));
+                scores.push_back(scores[n - 1] + scores[n - 2]);
+            } else {
+                scores.push_back(std::stoi(op));
+            }
         }
         long long total = 0;
         for (int score : scores) {
@@ -595,12 +600,15 @@ using namespace std;
 // Discard requests outside the inclusive time window.
 class RecentCounter {
     std::queue<int> q;
+
 public:
     RecentCounter() = default;
+
     int ping(int t) {
         q.push(t);
-        while (!q.empty() && q.front() < t - 3000)
+        while (!q.empty() && q.front() < t - 3000) {
             q.pop();
+        }
         return static_cast<int>(q.size());
     }
 };
@@ -610,6 +618,7 @@ Python
 
 ~~~python
 from collections import deque
+
 
 # Discard requests outside the inclusive time window.
 class RecentCounter:

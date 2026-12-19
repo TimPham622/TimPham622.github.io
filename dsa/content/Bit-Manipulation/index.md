@@ -145,14 +145,27 @@ For the C++ examples use 32-bit unsigned integers and bit indices from 0 through
 #include <bits/stdc++.h>
 using namespace std;
 
-using U=uint32_t;
+using U = uint32_t;
+
 // Use bit masks to manipulate individual positions.
-bool test(U x,int i){return (x&(U(1)<<i))!=0;}
-U set_bit(U x,int i){return x|(U(1)<<i);}
-U clear_bit(U x,int i){return x&~(U(1)<<i);}
-U toggle(U x,int i){return x^(U(1)<<i);}
+bool test(U x, int i) {
+    return (x & (U(1) << i)) != 0;
+}
+
+U set_bit(U x, int i) {
+    return x | (U(1) << i);
+}
+
+U clear_bit(U x, int i) {
+    return x & ~(U(1) << i);
+}
+
+U toggle(U x, int i) {
+    return x ^ (U(1) << i);
+}
+
 // Clear the lowest set bit on each iteration.
-int count_bits(U x){
+int count_bits(U x) {
     int count = 0;
     while (x != 0) {
         x = x & (x - 1);
@@ -160,14 +173,25 @@ int count_bits(U x){
     }
     return count;
 }
+
 // A power of two has exactly one set bit.
-bool power_two(U x){return x!=0 && (x&(x-1))==0;}
+bool power_two(U x) {
+    return x != 0 && (x & (x - 1)) == 0;
+}
+
 // XOR cancels equal pairs.
-U single(const vector<U>& a){U x=0;for(U v:a)x^=v;return x;}
+U single(const vector<U>& a) {
+    U x = 0;
+    for (U v : a) {
+        x ^= v;
+    }
+    return x;
+}
+
 // Use each mask to encode a subset.
-vector<vector<int>> subsets(int n){
-    vector<vector<int>>out;
-    for(U m=0;m<(U(1)<<n);++m){
+vector<vector<int>> subsets(int n) {
+    vector<vector<int>> out;
+    for (U m = 0; m < (U(1) << n); ++m) {
         vector<int> s;
         for (int i = 0; i < n; i++) {
             if (test(m, i)) {
@@ -181,52 +205,63 @@ vector<vector<int>> subsets(int n){
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert(test(11,1) && !test(11,2));
-    assert(set_bit(11,2)==15 && clear_bit(11,1)==9 && toggle(11,2)==15);
-    assert(count_bits(12)==2 && count_bits(0)==0 && count_bits(~U(0))==32);
+int main() {
+    assert(test(11, 1) && !test(11, 2));
+    assert(set_bit(11, 2) == 15 && clear_bit(11, 1) == 9 && toggle(11, 2) == 15);
+    assert(count_bits(12) == 2 && count_bits(0) == 0 && count_bits(~U(0)) == 32);
     assert(power_two(8) && !power_two(0) && !power_two(12));
-    assert(single({6,4,6})==4);
-    assert(subsets(3).size()==8 && subsets(0).size()==1);
+    assert(single({6, 4, 6}) == 4);
+    assert(subsets(3).size() == 8 && subsets(0).size() == 1);
 }
 ~~~
 
 ### Python
 ~~~python
 # Use bit masks to manipulate individual positions.
-MASK=(1<<32)-1
+MASK = (1 << 32) - 1
+
 
 def test(x, i):
     return (x & (1 << i)) != 0
 
+
 def set_bit(x, i):
     return x | (1 << i)
+
 
 def clear_bit(x, i):
     return x & ~(1 << i)
 
+
 def toggle(x, i):
     return x ^ (1 << i)
+
 
 def complement(x):
     return (~x) & MASK
 
+
 # Clear the lowest set bit on each iteration.
 def count_bits(x):
-    n=0
+    n = 0
     while x:
-        x&=x-1
-        n+=1
+        x &= x - 1
+        n += 1
     return n
 
+
 # A power of two has exactly one set bit.
-def power_two(x):return x>0 and (x&(x-1))==0
+def power_two(x):
+    return x > 0 and (x & (x - 1)) == 0
+
 
 # XOR cancels equal pairs.
 def single(a):
-    x=0
-    for v in a:x^=v
+    x = 0
+    for v in a:
+        x ^= v
     return x
+
 
 # Use each mask to encode a subset.
 def subsets(n):
@@ -241,13 +276,12 @@ def subsets(n):
 ~~~
 
 ~~~python-test
-
-assert test(11,1) and not test(11,2)
-assert set_bit(11,2)==15 and clear_bit(11,1)==9 and toggle(11,2)==15
-assert count_bits(12)==2 and count_bits(0)==0 and count_bits(complement(0))==32
+assert test(11, 1) and not test(11, 2)
+assert set_bit(11, 2) == 15 and clear_bit(11, 1) == 9 and toggle(11, 2) == 15
+assert count_bits(12) == 2 and count_bits(0) == 0 and count_bits(complement(0)) == 32
 assert power_two(8) and not power_two(0) and not power_two(12)
-assert single([6,4,6])==4
-assert len(subsets(3))==8 and subsets(0)==[[]]
+assert single([6, 4, 6]) == 4
+assert len(subsets(3)) == 8 and subsets(0) == [[]]
 ~~~
 
 

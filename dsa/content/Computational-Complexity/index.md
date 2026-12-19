@@ -172,20 +172,32 @@ bool solve_sat(const vector<vector<int>>& clauses, vector<int>& assignment) {
         bool unknown = false;
         for (int literal : clause) {
             int value = assignment[abs(literal)];
-            if (value == -1) unknown = true;
-            else if ((literal > 0 && value == 1) ||
-                     (literal < 0 && value == 0)) satisfied = true;
+            if (value == -1) {
+                unknown = true;
+            } else if ((literal > 0 && value == 1) || (literal < 0 && value == 0)) {
+                satisfied = true;
+            }
         }
-        if (!satisfied && !unknown) return false;
-        if (!satisfied) allSatisfied = false;
+        if (!satisfied && !unknown) {
+            return false;
+        }
+        if (!satisfied) {
+            allSatisfied = false;
+        }
     }
-    if (allSatisfied) return true;
+    if (allSatisfied) {
+        return true;
+    }
 
     int variable = 1;
-    while (assignment[variable] != -1) variable++;
+    while (assignment[variable] != -1) {
+        variable++;
+    }
     for (int value = 0; value <= 1; value++) {
         assignment[variable] = value;
-        if (solve_sat(clauses, assignment)) return true;
+        if (solve_sat(clauses, assignment)) {
+            return true;
+        }
     }
     assignment[variable] = -1;
     return false;
@@ -195,38 +207,54 @@ bool sat(int n, const vector<vector<int>>& clauses) {
     vector<int> assignment(n + 1, -1);
     return solve_sat(clauses, assignment);
 }
+
 // Fix the start city and enumerate remaining orders.
-long long tsp(const vector<vector<int>>& w){
-    int n=w.size();if(n<=1)return 0;
+long long tsp(const vector<vector<int>>& w) {
+    int n = w.size();
+    if (n <= 1) {
+        return 0;
+    }
     vector<int> p;
     for (int city = 1; city < n; city++) {
         p.push_back(city);
     }
-    long long best=numeric_limits<long long>::max();
-    do{
-        long long cost=0;int u=0;
-        for(int v:p){cost+=w[u][v];u=v;}
-        cost+=w[u][0];best=min(best,cost);
-    }while(next_permutation(p.begin(),p.end()));
+    long long best = numeric_limits<long long>::max();
+    do {
+        long long cost = 0;
+        int u = 0;
+        for (int v : p) {
+            cost += w[u][v];
+            u = v;
+        }
+        cost += w[u][0];
+        best = min(best, cost);
+    } while (next_permutation(p.begin(), p.end()));
     return best;
 }
+
 // Encode graph edges as low-cost tour steps.
-vector<vector<int>> reduction(const vector<vector<int>>& adj){
-    int n=adj.size();vector<vector<int>> w(n,vector<int>(n));
-    for(int i=0;i<n;++i)for(int j=0;j<n;++j)
-        if(i!=j)w[i][j]=adj[i][j]?1:2;
+vector<vector<int>> reduction(const vector<vector<int>>& adjacency_list) {
+    int n = adjacency_list.size();
+    vector<vector<int>> w(n, vector<int>(n));
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            if (i != j) {
+                w[i][j] = adjacency_list[i][j] ? 1 : 2;
+            }
+        }
+    }
     return w;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert(sat(3,{{1,2},{-1,3}}));
-    assert(!sat(1,{{1},{-1}}) && !sat(0,{{}}) && sat(0,{}));
-    vector<vector<int>> cycle{{0,1,0,1},{1,0,1,0},{0,1,0,1},{1,0,1,0}};
-    vector<vector<int>> path{{0,1,0,0},{1,0,1,0},{0,1,0,1},{0,0,1,0}};
-    assert(tsp(reduction(cycle))==4 && tsp(reduction(path))>4);
-    assert(tsp({})==0);
+int main() {
+    assert(sat(3, {{1, 2}, {-1, 3}}));
+    assert(!sat(1, {{1}, {-1}}) && !sat(0, {{}}) && sat(0, {}));
+    vector<vector<int>> cycle{{0, 1, 0, 1}, {1, 0, 1, 0}, {0, 1, 0, 1}, {1, 0, 1, 0}};
+    vector<vector<int>> path{{0, 1, 0, 0}, {1, 0, 1, 0}, {0, 1, 0, 1}, {0, 0, 1, 0}};
+    assert(tsp(reduction(cycle)) == 4 && tsp(reduction(path)) > 4);
+    assert(tsp({}) == 0);
 }
 ~~~
 
@@ -234,10 +262,12 @@ int main(){
 ~~~python
 from itertools import permutations
 
+
 # Search partial assignments and prune unsatisfied clauses.
-def sat(n,clauses):
+def sat(n, clauses):
     assignment = [None] * (n + 1)
     return solve_sat(clauses, assignment)
+
 
 def solve_sat(clauses, assignment):
     all_satisfied = True
@@ -267,31 +297,33 @@ def solve_sat(clauses, assignment):
     assignment[variable] = None
     return False
 
+
 # Fix the start city and enumerate remaining orders.
 def tsp(w):
-    n=len(w)
-    if n<=1:
+    n = len(w)
+    if n <= 1:
         return 0
-    best=float("inf")
-    for p in permutations(range(1,n)):
-        cost=0
-        u=0
+    best = float("inf")
+    for p in permutations(range(1, n)):
+        cost = 0
+        u = 0
         for v in p:
-            cost+=w[u][v]
-            u=v
-        best=min(best,cost+w[u][0])
+            cost += w[u][v]
+            u = v
+        best = min(best, cost + w[u][0])
     return best
 
+
 # Encode graph edges as low-cost tour steps.
-def reduction(adj):
-    n=len(adj)
+def reduction(adjacency_list):
+    n = len(adjacency_list)
     weights = []
     for i in range(n):
         row = []
         for j in range(n):
             if i == j:
                 row.append(0)
-            elif adj[i][j]:
+            elif adjacency_list[i][j]:
                 row.append(1)
             else:
                 row.append(2)
@@ -300,13 +332,12 @@ def reduction(adj):
 ~~~
 
 ~~~python-test
-
-assert sat(3,[[1,2],[-1,3]])
-assert not sat(1,[[1],[-1]]) and not sat(0,[[]]) and sat(0,[])
-cycle=[[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]]
-path=[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
-assert tsp(reduction(cycle))==4 and tsp(reduction(path))>4
-assert tsp([])==0
+assert sat(3, [[1, 2], [-1, 3]])
+assert not sat(1, [[1], [-1]]) and not sat(0, [[]]) and sat(0, [])
+cycle = [[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
+path = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+assert tsp(reduction(cycle)) == 4 and tsp(reduction(path)) > 4
+assert tsp([]) == 0
 ~~~
 
 

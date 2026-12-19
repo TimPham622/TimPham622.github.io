@@ -139,12 +139,17 @@ struct Edge {
 bool lighter(const Edge& a, const Edge& b) {
     return a.weight < b.weight;
 }
+
 // Build a spanning tree without creating cycles.
-struct DSU{
-    vector<int> p,s;
+struct DSU {
+    vector<int> p, s;
+
     DSU(int n) : p(n), s(n, 1) {
-        for (int i = 0; i < n; i++) p[i] = i;
+        for (int i = 0; i < n; i++) {
+            p[i] = i;
+        }
     }
+
     // Compress the path to the representative.
     int find(int x) {
         if (p[x] != x) {
@@ -152,125 +157,162 @@ struct DSU{
         }
         return p[x];
     }
+
     // Join distinct components only.
-    bool join(int a,int b){
-        a=find(a);b=find(b);if(a==b)return false;
-        if(s[a]<s[b])swap(a,b);p[b]=a;s[a]+=s[b];return true;
+    bool join(int a, int b) {
+        a = find(a);
+        b = find(b);
+        if (a == b) {
+            return false;
+        }
+        if (s[a] < s[b]) {
+            swap(a, b);
+        }
+        p[b] = a;
+        s[a] += s[b];
+        return true;
     }
 };
+
 // Consider edges in increasing weight order.
-optional<long long> kruskal(int n,vector<Edge> e){
+optional<long long> kruskal(int n, vector<Edge> e) {
     sort(e.begin(), e.end(), lighter);
-    DSU d(n);long long total=0;int count=0;
+    DSU d(n);
+    long long total = 0;
+    int count = 0;
     for (const Edge& edge : e) {
         if (d.join(edge.u, edge.v)) {
             total += edge.weight;
             count++;
         }
     }
-    if(n>0 && count!=n-1)return nullopt;
+    if (n > 0 && count != n - 1) {
+        return nullopt;
+    }
     return total;
 }
+
 // Extend the tree using the cheapest crossing edge.
-optional<long long> prim(int n,const vector<Edge>& e){
-    if(!n)return 0;
-    vector<vector<pair<int,int>>> g(n);
+optional<long long> prim(int n, const vector<Edge>& e) {
+    if (!n) {
+        return 0;
+    }
+    vector<vector<pair<int, int>>> g(n);
     for (const Edge& edge : e) {
         g[edge.u].push_back({edge.v, edge.weight});
         g[edge.v].push_back({edge.u, edge.weight});
     }
-    priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>q;
-    vector<bool> seen(n);q.push({0,0});long long total=0;int count=0;
-    while(!q.empty()){
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> q;
+    vector<bool> seen(n);
+    q.push({0, 0});
+    long long total = 0;
+    int count = 0;
+    while (!q.empty()) {
         pair<int, int> entry = q.top();
         q.pop();
         int weight = entry.first;
         int u = entry.second;
-        if (seen[u]) continue;
+        if (seen[u]) {
+            continue;
+        }
         seen[u] = true;
         total += weight;
         count++;
         for (const pair<int, int>& edge : g[u]) {
             int v = edge.first;
             int cost = edge.second;
-            if (!seen[v]) q.push({cost, v});
+            if (!seen[v]) {
+                q.push({cost, v});
+            }
         }
     }
-    if(count!=n)return nullopt;
+    if (count != n) {
+        return nullopt;
+    }
     return total;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    vector<Edge> e{{0,1,1},{0,2,2},{1,3,3},{1,2,4},{2,3,5}};
-    assert(prim(4,e)==6 && kruskal(4,e)==6);
-    assert(!prim(5,e) && !kruskal(5,e));
-    assert(prim(0,{})==0 && kruskal(0,{})==0);
-    assert(prim(2,{{0,1,-3}})==-3 && kruskal(2,{{0,1,-3}})==-3);
+int main() {
+    vector<Edge> e{{0, 1, 1}, {0, 2, 2}, {1, 3, 3}, {1, 2, 4}, {2, 3, 5}};
+    assert(prim(4, e) == 6 && kruskal(4, e) == 6);
+    assert(!prim(5, e) && !kruskal(5, e));
+    assert(prim(0, {}) == 0 && kruskal(0, {}) == 0);
+    assert(prim(2, {{0, 1, -3}}) == -3 && kruskal(2, {{0, 1, -3}}) == -3);
 }
 ~~~
 
 ### Python
 ~~~python
 import heapq
+
+
 # Consider edges in increasing weight order.
-def kruskal(n,edges):
-    p=list(range(n));s=[1]*n
+def kruskal(n, edges):
+    p = list(range(n))
+    s = [1] * n
+
     # Compress the path to the representative.
     def find(x):
-        if p[x]!=x:
-            p[x]=find(p[x])
+        if p[x] != x:
+            p[x] = find(p[x])
         return p[x]
+
     def weight(edge):
         return edge[2]
+
     total = 0
     count = 0
     for u, v, w in sorted(edges, key=weight):
-        a,b=find(u),find(v)
-        if a==b:
+        a, b = find(u), find(v)
+        if a == b:
             continue
-        if s[a]<s[b]:
-            a,b=b,a
-        p[b]=a;s[a]+=s[b]
-        total+=w;count+=1
+        if s[a] < s[b]:
+            a, b = b, a
+        p[b] = a
+        s[a] += s[b]
+        total += w
+        count += 1
     if n > 0 and count != n - 1:
         return None
     return total
 
+
 # Extend the tree using the cheapest crossing edge.
-def prim(n,edges):
-    if n==0:
+def prim(n, edges):
+    if n == 0:
         return 0
     g = []
     for i in range(n):
         g.append([])
-    for u,v,w in edges:
-        g[u].append((v,w));g[v].append((u,w))
-    seen=[False]*n
-    q=[(0,0)]
-    total=count=0
+    for u, v, w in edges:
+        g[u].append((v, w))
+        g[v].append((u, w))
+    seen = [False] * n
+    q = [(0, 0)]
+    total = count = 0
     while q:
-        w,u=heapq.heappop(q)
+        w, u = heapq.heappop(q)
         if seen[u]:
             continue
-        seen[u]=True
-        total+=w;count+=1
-        for v,c in g[u]:
+        seen[u] = True
+        total += w
+        count += 1
+        for v, c in g[u]:
             if not seen[v]:
-                heapq.heappush(q,(c,v))
+                heapq.heappush(q, (c, v))
     if count != n:
         return None
     return total
 ~~~
 
 ~~~python-test
-
-e=[(0,1,1),(0,2,2),(1,3,3),(1,2,4),(2,3,5)]
-assert prim(4,e)==kruskal(4,e)==6
-assert prim(5,e) is None and kruskal(5,e) is None
-assert prim(0,[])==kruskal(0,[])==0
-assert prim(2,[(0,1,-3)])==kruskal(2,[(0,1,-3)])==-3
+e = [(0, 1, 1), (0, 2, 2), (1, 3, 3), (1, 2, 4), (2, 3, 5)]
+assert prim(4, e) == kruskal(4, e) == 6
+assert prim(5, e) is None and kruskal(5, e) is None
+assert prim(0, []) == kruskal(0, []) == 0
+assert prim(2, [(0, 1, -3)]) == kruskal(2, [(0, 1, -3)]) == -3
 ~~~
 
 

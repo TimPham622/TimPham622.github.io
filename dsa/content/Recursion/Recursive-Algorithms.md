@@ -247,44 +247,57 @@ The examples implement recursive binary search, split sum and memoised Fibonacci
 using namespace std;
 
 // Discard the half that cannot contain the target.
-int search(const std::vector<int>& a,int x,int lo,int hi){
-    if(lo==hi) return -1;
-    int mid=lo+(hi-lo)/2;
-    if(a[mid]==x) return mid;
-    if(x<a[mid]) return search(a,x,lo,mid);
-    return search(a,x,mid+1,hi);
+int search(const std::vector<int>& a, int x, int lower_limit, int upper_limit) {
+    if (lower_limit == upper_limit) {
+        return -1;
+    }
+    int mid = lower_limit + (upper_limit - lower_limit) / 2;
+    if (a[mid] == x) {
+        return mid;
+    }
+    if (x < a[mid]) {
+        return search(a, x, lower_limit, mid);
+    }
+    return search(a, x, mid + 1, upper_limit);
 }
 
 // Split the range and combine the two partial sums.
-long long split_sum(const std::vector<int>& a,int lo,int hi){
-    if(lo==hi) return 0;
-    if(hi-lo==1) return a[lo];
-    int mid=lo+(hi-lo)/2;
-    return split_sum(a,lo,mid)+split_sum(a,mid,hi);
+long long split_sum(const std::vector<int>& a, int lower_limit, int upper_limit) {
+    if (lower_limit == upper_limit) {
+        return 0;
+    }
+    if (upper_limit - lower_limit == 1) {
+        return a[lower_limit];
+    }
+    int mid = lower_limit + (upper_limit - lower_limit) / 2;
+    return split_sum(a, lower_limit, mid) + split_sum(a, mid, upper_limit);
 }
 
 // Cache results before returning to earlier calls.
-long long fib_memo(int n,std::vector<long long>& memo){
-    if(n<=1) return n;
-    if(memo[n]!=-1) return memo[n];
-    long long left=fib_memo(n-1,memo);
-    long long right=fib_memo(n-2,memo);
-    return memo[n]=left+right;
+long long fib_memo(int n, std::vector<long long>& memo) {
+    if (n <= 1) {
+        return n;
+    }
+    if (memo[n] != -1) {
+        return memo[n];
+    }
+    long long left = fib_memo(n - 1, memo);
+    long long right = fib_memo(n - 2, memo);
+    return memo[n] = left + right;
 }
-
 ~~~
 
 ~~~cpp-test
-int main(){
-    std::vector<int> a{1,3,5,9,12,15,18,22};
-    assert(search(a,9,0,8)==3);
-    assert(search(a,8,0,8)==-1);
-    assert(search(a,1,0,0)==-1);
-    assert(split_sum(a,0,8)==85);
-    assert(split_sum(a,0,0)==0);
-    assert(split_sum(a,0,3)==9);
-    std::vector<long long> memo(11,-1);
-    assert(fib_memo(10,memo)==55 && fib_memo(0,memo)==0);
+int main() {
+    std::vector<int> a{1, 3, 5, 9, 12, 15, 18, 22};
+    assert(search(a, 9, 0, 8) == 3);
+    assert(search(a, 8, 0, 8) == -1);
+    assert(search(a, 1, 0, 0) == -1);
+    assert(split_sum(a, 0, 8) == 85);
+    assert(split_sum(a, 0, 0) == 0);
+    assert(split_sum(a, 0, 3) == 9);
+    std::vector<long long> memo(11, -1);
+    assert(fib_memo(10, memo) == 55 && fib_memo(0, memo) == 0);
 }
 ~~~
 
@@ -292,45 +305,46 @@ int main(){
 
 ~~~python
 # Discard the half that cannot contain the target.
-def search(a,x,lo,hi):
-    if lo == hi:
+def search(a, x, lower_limit, upper_limit):
+    if lower_limit == upper_limit:
         return -1
-    mid = lo + (hi-lo)//2
+    mid = lower_limit + (upper_limit - lower_limit) // 2
     if a[mid] == x:
         return mid
     if x < a[mid]:
-        return search(a,x,lo,mid)
-    return search(a,x,mid+1,hi)
+        return search(a, x, lower_limit, mid)
+    return search(a, x, mid + 1, upper_limit)
+
 
 # Split the range and combine the two partial sums.
-def split_sum(a,lo,hi):
-    if lo == hi:
+def split_sum(a, lower_limit, upper_limit):
+    if lower_limit == upper_limit:
         return 0
-    if hi-lo == 1:
-        return a[lo]
-    mid = lo + (hi-lo)//2
-    return split_sum(a,lo,mid)+split_sum(a,mid,hi)
+    if upper_limit - lower_limit == 1:
+        return a[lower_limit]
+    mid = lower_limit + (upper_limit - lower_limit) // 2
+    return split_sum(a, lower_limit, mid) + split_sum(a, mid, upper_limit)
+
 
 # Cache results before returning to earlier calls.
-def fib_memo(n,memo):
+def fib_memo(n, memo):
     if n <= 1:
         return n
     if memo[n] is None:
-        memo[n] = fib_memo(n-1,memo)+fib_memo(n-2,memo)
+        memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
     return memo[n]
 ~~~
 
 ~~~python-test
-
-a = [1,3,5,9,12,15,18,22]
-assert search(a,9,0,8) == 3
-assert search(a,8,0,8) == -1
-assert search(a,1,0,0) == -1
-assert split_sum(a,0,8) == 85
-assert split_sum(a,0,0) == 0
-assert split_sum(a,0,3) == 9
-memo = [None]*11
-assert fib_memo(10,memo) == 55 and fib_memo(0,memo) == 0
+a = [1, 3, 5, 9, 12, 15, 18, 22]
+assert search(a, 9, 0, 8) == 3
+assert search(a, 8, 0, 8) == -1
+assert search(a, 1, 0, 0) == -1
+assert split_sum(a, 0, 8) == 85
+assert split_sum(a, 0, 0) == 0
+assert split_sum(a, 0, 3) == 9
+memo = [None] * 11
+assert fib_memo(10, memo) == 55 and fib_memo(0, memo) == 0
 ~~~
 
 ## G. Worked problems
@@ -366,9 +380,14 @@ using namespace std;
 // Reduce even numbers by half and odd numbers by one.
 class Solution {
 public:
-    int numberOfSteps(int num){
-        if(num==0) return 0;
-        return 1+numberOfSteps(num%2==0 ? num/2 : num-1);
+    int numberOfSteps(int num) {
+        if (num == 0) {
+            return 0;
+        }
+        if (num % 2 == 0) {
+            return 1 + numberOfSteps(num / 2);
+        }
+        return 1 + numberOfSteps(num - 1);
     }
 };
 ~~~
@@ -378,7 +397,7 @@ Python
 ~~~python
 # Reduce even numbers by half and odd numbers by one.
 class Solution:
-    def numberOfSteps(self,num):
+    def numberOfSteps(self, num):
         if num == 0:
             return 0
         if num % 2 == 0:
@@ -420,14 +439,21 @@ using namespace std;
 
 // Narrow the range to the greatest feasible integer root.
 class Solution {
-    int solve(int x,long long lo,long long hi){
-        if(lo>hi) return static_cast<int>(hi);
-        long long mid=lo+(hi-lo)/2;
-        if(mid*mid<=x) return solve(x,mid+1,hi);
-        return solve(x,lo,mid-1);
+    int solve(int x, long long lower_limit, long long upper_limit) {
+        if (lower_limit > upper_limit) {
+            return static_cast<int>(upper_limit);
+        }
+        long long mid = lower_limit + (upper_limit - lower_limit) / 2;
+        if (mid * mid <= x) {
+            return solve(x, mid + 1, upper_limit);
+        }
+        return solve(x, lower_limit, mid - 1);
     }
+
 public:
-    int mySqrt(int x){ return solve(x,0,x); }
+    int mySqrt(int x) {
+        return solve(x, 0, x);
+    }
 };
 ~~~
 
@@ -436,15 +462,16 @@ Python
 ~~~python
 # Narrow the range to the greatest feasible integer root.
 class Solution:
-    def mySqrt(self,x):
-        def solve(lo,hi):
-            if lo>hi:
-                return hi
-            mid=lo+(hi-lo)//2
-            if mid*mid<=x:
-                return solve(mid+1,hi)
-            return solve(lo,mid-1)
-        return solve(0,x)
+    def mySqrt(self, x):
+        def solve(lower_limit, upper_limit):
+            if lower_limit > upper_limit:
+                return upper_limit
+            mid = lower_limit + (upper_limit - lower_limit) // 2
+            if mid * mid <= x:
+                return solve(mid + 1, upper_limit)
+            return solve(lower_limit, mid - 1)
+
+        return solve(0, x)
 ~~~
 :::
 
@@ -477,17 +504,23 @@ using namespace std;
 
 // Memoise Fibonacci values to avoid repeated recursive work.
 class Solution {
-    int solve(int n,std::vector<int>& memo){
-        if(n<=1) return n;
-        if(memo[n]!=-1) return memo[n];
-        int left=solve(n-1,memo);
-        int right=solve(n-2,memo);
-        return memo[n]=left+right;
+    int solve(int n, std::vector<int>& memo) {
+        if (n <= 1) {
+            return n;
+        }
+        if (memo[n] != -1) {
+            return memo[n];
+        }
+        int left = solve(n - 1, memo);
+        int right = solve(n - 2, memo);
+        memo[n] = left + right;
+        return memo[n];
     }
+
 public:
-    int fib(int n){
-        std::vector<int> memo(n+1,-1);
-        return solve(n,memo);
+    int fib(int n) {
+        std::vector<int> memo(n + 1, -1);
+        return solve(n, memo);
     }
 };
 ~~~
@@ -497,14 +530,16 @@ Python
 ~~~python
 # Memoise Fibonacci values to avoid repeated recursive work.
 class Solution:
-    def fib(self,n):
-        memo=[-1]*(n+1)
+    def fib(self, n):
+        memo = [-1] * (n + 1)
+
         def solve(k):
-            if k<=1:
+            if k <= 1:
                 return k
-            if memo[k]==-1:
-                memo[k]=solve(k-1)+solve(k-2)
+            if memo[k] == -1:
+                memo[k] = solve(k - 1) + solve(k - 2)
             return memo[k]
+
         return solve(n)
 ~~~
 :::

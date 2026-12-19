@@ -126,118 +126,141 @@ Counting sort returns integer values (the stable placement rule is used); radix 
 using namespace std;
 
 // Use cumulative counts to place equal keys stably.
-vector<int> counting(const vector<int>& a,int k){
-    vector<int> c(k),out(a.size());
-    for(int x:a)++c[x];
-    for(int i=1;i<k;++i)c[i]+=c[i-1];
-    for(int i=int(a.size())-1;i>=0;--i)out[--c[a[i]]]=a[i];
+vector<int> counting(const vector<int>& values, int k) {
+    vector<int> c(k), out(values.size());
+    for (int x : values) {
+        ++c[x];
+    }
+    for (int i = 1; i < k; ++i) {
+        c[i] += c[i - 1];
+    }
+    for (int i = int(values.size()) - 1; i >= 0; --i) {
+        out[--c[values[i]]] = values[i];
+    }
     return out;
 }
+
 // Sort stably by successive digits, least significant first.
-vector<int> radix(vector<int> a){
-    if(a.empty())return a;
-    int mx=*max_element(a.begin(),a.end());
-    for(long long p=1;p<=mx;p*=10){
-        vector<int> c(10),out(a.size());
-        for(int x:a)++c[(x/p)%10];
-        for(int i=1;i<10;++i)c[i]+=c[i-1];
-        for(int i=int(a.size())-1;i>=0;--i)out[--c[(a[i]/p)%10]]=a[i];
-        a.swap(out);
+vector<int> radix(vector<int> values) {
+    if (values.empty()) {
+        return values;
     }
-    return a;
-}
-// Distribute values into buckets, then sort each bucket.
-vector<double> bucket(const vector<double>& a){
-    int n=a.size();
-    vector<vector<double>> b(n);
-    for(double x:a)b[min(n-1,int(n*x))].push_back(x);
-    vector<double> out;
-    for (vector<double>& row : b){
-        for(int i=1;i<int(row.size());++i){
-            double x=row[i];int j=i;
-            while(j>0 && row[j-1]>x){row[j]=row[j-1];--j;}
-            row[j]=x;
+    int mx = *max_element(values.begin(), values.end());
+    for (long long p = 1; p <= mx; p *= 10) {
+        vector<int> c(10), out(values.size());
+        for (int x : values) {
+            ++c[(x / p) % 10];
         }
-        out.insert(out.end(),row.begin(),row.end());
+        for (int i = 1; i < 10; ++i) {
+            c[i] += c[i - 1];
+        }
+        for (int i = int(values.size()) - 1; i >= 0; --i) {
+            out[--c[(values[i] / p) % 10]] = values[i];
+        }
+        values.swap(out);
+    }
+    return values;
+}
+
+// Distribute values into buckets, then sort each bucket.
+vector<double> bucket(const vector<double>& values) {
+    int n = values.size();
+    vector<vector<double>> b(n);
+    for (double x : values) {
+        b[min(n - 1, int(n * x))].push_back(x);
+    }
+    vector<double> out;
+    for (vector<double>& row : b) {
+        for (int i = 1; i < int(row.size()); ++i) {
+            double x = row[i];
+            int j = i;
+            while (j > 0 && row[j - 1] > x) {
+                row[j] = row[j - 1];
+                --j;
+            }
+            row[j] = x;
+        }
+        out.insert(out.end(), row.begin(), row.end());
     }
     return out;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    assert((counting({3,1,2,1,0},4)==vector<int>{0,1,1,2,3}));
-    assert(counting({},0).empty());
-    assert((radix({170,45,75,90,2,802})==vector<int>{2,45,75,90,170,802}));
-    assert((radix({0,2147483647,0})==vector<int>{0,0,2147483647}));
+int main() {
+    assert((counting({3, 1, 2, 1, 0}, 4) == vector<int>{0, 1, 1, 2, 3}));
+    assert(counting({}, 0).empty());
+    assert((radix({170, 45, 75, 90, 2, 802}) == vector<int>{2, 45, 75, 90, 170, 802}));
+    assert((radix({0, 2147483647, 0}) == vector<int>{0, 0, 2147483647}));
     assert(bucket({}).empty());
-    assert((bucket({.7,.1,.3,.1})==vector<double>{.1,.1,.3,.7}));
+    assert((bucket({.7, .1, .3, .1}) == vector<double>{.1, .1, .3, .7}));
 }
 ~~~
 
 ### Python
 ~~~python
 # Use cumulative counts to place equal keys stably.
-def counting(a,k):
-    c=[0]*k
-    out=[0]*len(a)
-    for x in a:
-        c[x]+=1
-    for i in range(1,k):
-        c[i]+=c[i-1]
-    for x in reversed(a):
-        c[x]-=1
-        out[c[x]]=x
+def counting(values, k):
+    c = [0] * k
+    out = [0] * len(values)
+    for x in values:
+        c[x] += 1
+    for i in range(1, k):
+        c[i] += c[i - 1]
+    for x in reversed(values):
+        c[x] -= 1
+        out[c[x]] = x
     return out
 
+
 # Sort stably by successive digits, least significant first.
-def radix(a):
-    a=a.copy()
-    p=1
-    maximum=max(a,default=0)
-    while p<=maximum:
-        c=[0]*10
-        out=[0]*len(a)
-        for x in a:
-            c[x//p%10]+=1
-        for i in range(1,10):
-            c[i]+=c[i-1]
-        for x in reversed(a):
-            digit=x//p%10
-            c[digit]-=1
-            out[c[digit]]=x
-        a=out
-        p*=10
-    return a
+def radix(values):
+    values = values.copy()
+    p = 1
+    maximum = max(values, default=0)
+    while p <= maximum:
+        c = [0] * 10
+        out = [0] * len(values)
+        for x in values:
+            c[x // p % 10] += 1
+        for i in range(1, 10):
+            c[i] += c[i - 1]
+        for x in reversed(values):
+            digit = x // p % 10
+            c[digit] -= 1
+            out[c[digit]] = x
+        values = out
+        p *= 10
+    return values
+
 
 # Distribute values into buckets, then sort each bucket.
-def bucket(a):
-    n=len(a)
+def bucket(values):
+    n = len(values)
     b = []
     for i in range(n):
         b.append([])
-    for x in a:
-        b[min(n-1,int(n*x))].append(x)
-    out=[]
+    for x in values:
+        b[min(n - 1, int(n * x))].append(x)
+    out = []
     for row in b:
-        for i in range(1,len(row)):
-            x,j=row[i],i
-            while j>0 and row[j-1]>x:
-                row[j]=row[j-1]
-                j-=1
-            row[j]=x
+        for i in range(1, len(row)):
+            x, j = row[i], i
+            while j > 0 and row[j - 1] > x:
+                row[j] = row[j - 1]
+                j -= 1
+            row[j] = x
         out.extend(row)
     return out
 ~~~
 
 ~~~python-test
-
-assert counting([3,1,2,1,0],4)==[0,1,1,2,3]
-assert counting([],0)==[]
-assert radix([170,45,75,90,2,802])==[2,45,75,90,170,802]
-assert radix([0,2147483647,0])==[0,0,2147483647]
-assert bucket([])==[]
-assert bucket([.7,.1,.3,.1])==[.1,.1,.3,.7]
+assert counting([3, 1, 2, 1, 0], 4) == [0, 1, 1, 2, 3]
+assert counting([], 0) == []
+assert radix([170, 45, 75, 90, 2, 802]) == [2, 45, 75, 90, 170, 802]
+assert radix([0, 2147483647, 0]) == [0, 0, 2147483647]
+assert bucket([]) == []
+assert bucket([0.7, 0.1, 0.3, 0.1]) == [0.1, 0.1, 0.3, 0.7]
 ~~~
 
 

@@ -264,112 +264,205 @@ Bloom and HyperLogLog accept nonnegative integer keys fitting in 64 bits; skip l
 #include <bits/stdc++.h>
 using namespace std;
 
-using U=uint64_t;
+using U = uint64_t;
+
 // Use hashing or random levels to reduce storage or work.
-U mix(U x){
-    x+=0x9e3779b97f4a7c15ULL;
-    x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
-    x=(x^(x>>27))*0x94d049bb133111ebULL;
-    return x^(x>>31);
+U mix(U x) {
+    x += 0x9e3779b97f4a7c15ULL;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
 }
-struct UniversalHash{
-    static constexpr U prime=2147483647;
-    U a,b,m;
-    UniversalHash(U m,mt19937_64& rng):m(m){
-        a=uniform_int_distribution<U>(1,prime-1)(rng);
-        b=uniform_int_distribution<U>(0,prime-1)(rng);
+
+struct UniversalHash {
+    static constexpr U prime = 2147483647;
+    U a;
+    U b;
+    U m;
+
+    UniversalHash(U m, mt19937_64& random_generator) : m(m) {
+        a = uniform_int_distribution<U>(1, prime - 1)(random_generator);
+        b = uniform_int_distribution<U>(0, prime - 1)(random_generator);
     }
-    U operator()(U x)const{return ((a*x+b)%prime)%m;}
+
+    U operator()(U x) const {
+        return ((a * x + b) % prime) % m;
+    }
 };
-struct Bloom{
+
+struct Bloom {
     vector<bool> bits;
     int k;
-    Bloom(int m,int k):bits(m),k(k){}
+
+    Bloom(int m, int k) : bits(m), k(k) {
+    }
+
     // Derive multiple bit positions from the key.
-    size_t pos(U x,int j)const{return mix(x^mix(U(j)))%bits.size();}
-    void add(U x){for(int j=0;j<k;++j)bits[pos(x,j)]=true;}
-    bool contains(U x)const{
-        for(int j=0;j<k;++j)if(!bits[pos(x,j)])return false;
+    size_t pos(U x, int j) const {
+        return mix(x ^ mix(U(j))) % bits.size();
+    }
+
+    void add(U x) {
+        for (int j = 0; j < k; ++j) {
+            bits[pos(x, j)] = true;
+        }
+    }
+
+    bool contains(U x) const {
+        for (int j = 0; j < k; ++j) {
+            if (!bits[pos(x, j)]) {
+                return false;
+            }
+        }
         return true;
     }
 };
-struct HLL{
-    static constexpr int p=10,m=1<<p;
-    array<int,m> r{};
-    void add(U x){
-        U h=mix(x),rest=h>>p;
-        int j=h&(m-1),rank=1;
-        for(int bit=63-p;bit>=0 && !(rest&(U(1)<<bit));--bit)++rank;
-        r[j]=max(r[j],rank);
+
+struct HLL {
+    static constexpr int p = 10, m = 1 << p;
+    array<int, m> r{};
+
+    void add(U x) {
+        U h = mix(x), rest = h >> p;
+        int j = h & (m - 1);
+        int rank = 1;
+        for (int bit = 63 - p; bit >= 0 && !(rest & (U(1) << bit)); --bit) {
+            ++rank;
+        }
+        r[j] = max(r[j], rank);
     }
+
     // Estimate cardinality from the register values.
-    double estimate()const{
-        double sum=0;int z=0;
-        for(int v:r){sum+=ldexp(1.0,-v);if(v==0)++z;}
-        double raw=(0.7213/(1+1.079/m))*m*m/sum;
-        if(raw<=2.5*m && z>0)return m*log(double(m)/z);
+    double estimate() const {
+        double sum = 0;
+        int z = 0;
+        for (int v : r) {
+            sum += ldexp(1.0, -v);
+            if (v == 0) {
+                ++z;
+            }
+        }
+        double raw = (0.7213 / (1 + 1.079 / m)) * m * m / sum;
+        if (raw <= 2.5 * m && z > 0) {
+            return m * log(double(m) / z);
+        }
         return raw;
     }
+
     // Take the maximum register from either sketch.
-    void merge(const HLL& other){for(int j=0;j<m;++j)r[j]=max(r[j],other.r[j]);}
+    void merge(const HLL& other) {
+        for (int j = 0; j < m; ++j) {
+            r[j] = max(r[j], other.r[j]);
+        }
+    }
 };
-class SkipList{
-    static constexpr int L=32;
-    struct Node{
+
+class SkipList {
+    static constexpr int L = 32;
+
+    struct Node {
         int key;
         vector<Node*> next;
-        Node(int x,int level):key(x),next(level,nullptr){}
+
+        Node(int x, int level) : key(x), next(level, nullptr) {
+        }
     };
-    Node head{0,L};
-    mt19937 rng{23};
+
+    Node head{0, L};
+    mt19937 random_generator{23};
+
     // Find the nearest predecessor at each level.
-    array<Node*,L> predecessors(int x){
-        array<Node*,L> u{};Node* p=&head;
-        for(int i=L-1;i>=0;--i){
-            while(p->next[i] && p->next[i]->key<x)p=p->next[i];
-            u[i]=p;
+    array<Node*, L> predecessors(int x) {
+        array<Node*, L> u{};
+        Node* p = &head;
+        for (int i = L - 1; i >= 0; --i) {
+            while (p->next[i] && p->next[i]->key < x) {
+                p = p->next[i];
+            }
+            u[i] = p;
         }
         return u;
     }
+
 public:
-    SkipList()=default;
-    SkipList(const SkipList&)=delete;
-    SkipList& operator=(const SkipList&)=delete;
-    ~SkipList(){Node* p=head.next[0];while(p){Node* q=p->next[0];delete p;p=q;}}
-    bool contains(int x){
-        auto u=predecessors(x);auto q=u[0]->next[0];
-        return q && q->key==x;
+    SkipList() = default;
+    SkipList(const SkipList&) = delete;
+    SkipList& operator=(const SkipList&) = delete;
+
+    ~SkipList() {
+        Node* p = head.next[0];
+        while (p) {
+            Node* q = p->next[0];
+            delete p;
+            p = q;
+        }
     }
-    bool insert(int x){
-        auto u=predecessors(x);auto q=u[0]->next[0];
-        if(q && q->key==x)return false;
-        int l=1;while(l<L && rng()%2==0)++l;
-        Node* n=new Node(x,l);
-        for(int i=0;i<l;++i){n->next[i]=u[i]->next[i];u[i]->next[i]=n;}
+
+    bool contains(int x) {
+        auto u = predecessors(x);
+        auto q = u[0]->next[0];
+        return q && q->key == x;
+    }
+
+    bool insert(int x) {
+        auto u = predecessors(x);
+        auto q = u[0]->next[0];
+        if (q && q->key == x) {
+            return false;
+        }
+        int l = 1;
+        while (l < L && random_generator() % 2 == 0) {
+            ++l;
+        }
+        Node* n = new Node(x, l);
+        for (int i = 0; i < l; ++i) {
+            n->next[i] = u[i]->next[i];
+            u[i]->next[i] = n;
+        }
         return true;
     }
+
     // Remove references to the deleted node at every level.
-    bool erase(int x){
-        auto u=predecessors(x);auto q=u[0]->next[0];
-        if(!q || q->key!=x)return false;
-        for(int i=0;i<int(q->next.size());++i)u[i]->next[i]=q->next[i];
-        delete q;return true;
+    bool erase(int x) {
+        auto u = predecessors(x);
+        auto q = u[0]->next[0];
+        if (!q || q->key != x) {
+            return false;
+        }
+        for (int i = 0; i < int(q->next.size()); ++i) {
+            u[i]->next[i] = q->next[i];
+        }
+        delete q;
+        return true;
     }
 };
 ~~~
 
 ~~~cpp-test
-int main(){
-    mt19937_64 rng(42);UniversalHash h(97,rng);assert(h(10)<97 && h(10)==h(10));
-    Bloom b(10000,7);
+int main() {
+    mt19937_64 random_generator(42);
+    UniversalHash h(97, random_generator);
+    assert(h(10) < 97 && h(10) == h(10));
+    Bloom b(10000, 7);
     assert(!b.contains(5));
-    for(U i=0;i<1000;++i)b.add(i);
-    for(U i=0;i<1000;++i)assert(b.contains(i));
-    HLL a,c,all;assert(a.estimate()==0);
-    for(U i=0;i<10000;++i){all.add(i);(i<5000?a:c).add(i);}
-    a.merge(c);assert(a.r==all.r);
-    auto old=a.r;a.add(123);assert(old==a.r);
-    assert(abs(a.estimate()-10000)<1500);
+    for (U i = 0; i < 1000; ++i) {
+        b.add(i);
+    }
+    for (U i = 0; i < 1000; ++i) {
+        assert(b.contains(i));
+    }
+    HLL a, c, all;
+    assert(a.estimate() == 0);
+    for (U i = 0; i < 10000; ++i) {
+        all.add(i);
+        (i < 5000 ? a : c).add(i);
+    }
+    a.merge(c);
+    assert(a.r == all.r);
+    auto old = a.r;
+    a.add(123);
+    assert(old == a.r);
+    assert(abs(a.estimate() - 10000) < 1500);
     SkipList s;
     assert(s.insert(-2) && s.insert(5) && s.insert(0));
     assert(!s.insert(5) && s.contains(-2) && !s.contains(7));
@@ -381,28 +474,35 @@ int main(){
 ~~~python
 import math
 import random
+
 # Use hashing or random levels to reduce storage or work.
-MASK=(1<<64)-1
+MASK = (1 << 64) - 1
+
 
 def mix(x):
-    x=(x+0x9e3779b97f4a7c15)&MASK
-    x=((x^(x>>30))*0xbf58476d1ce4e5b9)&MASK
-    x=((x^(x>>27))*0x94d049bb133111eb)&MASK
-    return x^(x>>31)
+    x = (x + 0x9E3779B97F4A7C15) & MASK
+    x = ((x ^ (x >> 30)) * 0xBF58476D1CE4E5B9) & MASK
+    x = ((x ^ (x >> 27)) * 0x94D049BB133111EB) & MASK
+    return x ^ (x >> 31)
+
 
 class UniversalHash:
-    prime=2147483647
-    def __init__(self,m,rng):
-        self.m=m
-        self.a=rng.randrange(1,self.prime)
-        self.b=rng.randrange(self.prime)
-    def __call__(self,x):
-        return ((self.a*x+self.b)%self.prime)%self.m
+    prime = 2147483647
+
+    def __init__(self, m, random_generator):
+        self.m = m
+        self.a = random_generator.randrange(1, self.prime)
+        self.b = random_generator.randrange(self.prime)
+
+    def __call__(self, x):
+        return ((self.a * x + self.b) % self.prime) % self.m
+
 
 class Bloom:
-    def __init__(self,m,k):
-        self.bits=bytearray(m)
-        self.k=k
+    def __init__(self, m, k):
+        self.bits = bytearray(m)
+        self.k = k
+
     # Derive each bit position from the key.
     def position(self, x, j):
         return mix(x ^ mix(j)) % len(self.bits)
@@ -419,16 +519,20 @@ class Bloom:
                 return False
         return True
 
+
 class HLL:
-    p=10
-    m=1<<p
+    p = 10
+    m = 1 << p
+
     def __init__(self):
-        self.r=[0]*self.m
-    def add(self,x):
-        h=mix(x)
-        j=h&(self.m-1)
-        rank=1+64-self.p-(h>>self.p).bit_length()
-        self.r[j]=max(self.r[j],rank)
+        self.r = [0] * self.m
+
+    def add(self, x):
+        h = mix(x)
+        j = h & (self.m - 1)
+        rank = 1 + 64 - self.p - (h >> self.p).bit_length()
+        self.r[j] = max(self.r[j], rank)
+
     # Estimate cardinality from the register values.
     def estimate(self):
         total = 0.0
@@ -437,72 +541,79 @@ class HLL:
             total += 2.0 ** (-rank)
             if rank == 0:
                 zeros += 1
-        raw = (0.7213 / (1 + 1.079 / self.m)) * self.m ** 2 / total
+        raw = (0.7213 / (1 + 1.079 / self.m)) * self.m**2 / total
         if raw <= 2.5 * self.m and zeros > 0:
             return self.m * math.log(self.m / zeros)
         return raw
+
     # Take the maximum register from either sketch.
-    def merge(self,other):
+    def merge(self, other):
         for i in range(self.m):
             self.r[i] = max(self.r[i], other.r[i])
 
+
 class Node:
-    def __init__(self,key,level):
-        self.key=key
-        self.next=[None]*level
+    def __init__(self, key, level):
+        self.key = key
+        self.next = [None] * level
+
 
 class SkipList:
-    L=32
+    L = 32
+
     def __init__(self):
-        self.head=Node(None,self.L)
-        self.rng=random.Random(23)
+        self.head = Node(None, self.L)
+        self.random_generator = random.Random(23)
+
     # Find the nearest predecessor at each level.
-    def predecessors(self,x):
-        p=self.head
-        u=[None]*self.L
-        for i in range(self.L-1,-1,-1):
-            while p.next[i] is not None and p.next[i].key<x:
-                p=p.next[i]
-            u[i]=p
+    def predecessors(self, x):
+        p = self.head
+        u = [None] * self.L
+        for i in range(self.L - 1, -1, -1):
+            while p.next[i] is not None and p.next[i].key < x:
+                p = p.next[i]
+            u[i] = p
         return u
-    def contains(self,x):
-        q=self.predecessors(x)[0].next[0]
-        return q is not None and q.key==x
-    def insert(self,x):
-        u=self.predecessors(x)
-        q=u[0].next[0]
-        if q is not None and q.key==x:
+
+    def contains(self, x):
+        q = self.predecessors(x)[0].next[0]
+        return q is not None and q.key == x
+
+    def insert(self, x):
+        u = self.predecessors(x)
+        q = u[0].next[0]
+        if q is not None and q.key == x:
             return False
-        level=1
-        while level<self.L and self.rng.randrange(2)==0:
-            level+=1
-        n=Node(x,level)
+        level = 1
+        while level < self.L and self.random_generator.randrange(2) == 0:
+            level += 1
+        n = Node(x, level)
         for i in range(level):
-            n.next[i]=u[i].next[i]
-            u[i].next[i]=n
+            n.next[i] = u[i].next[i]
+            u[i].next[i] = n
         return True
+
     # Remove references to the deleted node at every level.
-    def erase(self,x):
-        u=self.predecessors(x)
-        q=u[0].next[0]
-        if q is None or q.key!=x:
+    def erase(self, x):
+        u = self.predecessors(x)
+        q = u[0].next[0]
+        if q is None or q.key != x:
             return False
         for i in range(len(q.next)):
-            u[i].next[i]=q.next[i]
+            u[i].next[i] = q.next[i]
         return True
 ~~~
 
 ~~~python-test
-
-h=UniversalHash(97,random.Random(42))
-assert 0<=h(10)<97 and h(10)==h(10)
-b=Bloom(10000,7)
+h = UniversalHash(97, random.Random(42))
+assert 0 <= h(10) < 97 and h(10) == h(10)
+b = Bloom(10000, 7)
 assert not b.contains(5)
 for i in range(1000):
     b.add(i)
 assert all(b.contains(i) for i in range(1000))
-a,c,whole=HLL(),HLL(),HLL()
-assert a.estimate()==0
+a, c, whole = HLL(), HLL(), HLL()
+assert a.estimate() == 0
 for i in range(10000):
     whole.add(i)
     if i < 5000:
@@ -510,11 +621,11 @@ for i in range(10000):
     else:
         c.add(i)
 a.merge(c)
-assert a.r==whole.r
-old=a.r.copy()
+assert a.r == whole.r
+old = a.r.copy()
 a.add(123)
-assert a.r==old and abs(a.estimate()-10000)<1500
-s=SkipList()
+assert a.r == old and abs(a.estimate() - 10000) < 1500
+s = SkipList()
 assert s.insert(-2) and s.insert(5) and s.insert(0)
 assert not s.insert(5) and s.contains(-2) and not s.contains(7)
 assert s.erase(0) and not s.erase(0) and not s.contains(0)

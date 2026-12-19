@@ -102,14 +102,12 @@ using namespace std;
 // Store colliding keys together in buckets.
 class ChainedMap {
     using Entry = std::pair<int, int>;
-    std::vector<std::vector<Entry>> buckets =
-        std::vector<std::vector<Entry>>(4);
+    std::vector<std::vector<Entry>> buckets = std::vector<std::vector<Entry>>(4);
     std::size_t n = 0;
 
     static std::size_t home(int key, std::size_t m) {
         // Avoid overflow even for INT_MIN.
-        long long r = static_cast<long long>(key)
-                    % static_cast<long long>(m);
+        long long r = static_cast<long long>(key) % static_cast<long long>(m);
         return static_cast<std::size_t>(r < 0 ? r + static_cast<long long>(m) : r);
     }
 
@@ -117,23 +115,31 @@ class ChainedMap {
     void grow() {
         std::vector<std::vector<Entry>> fresh(buckets.size() * 2);
         for (const std::vector<Entry>& bucket : buckets) {
-            for (const Entry& e : bucket)
+            for (const Entry& e : bucket) {
                 fresh[home(e.first, fresh.size())].push_back(e);
+            }
         }
         buckets.swap(fresh);
     }
 
 public:
-    std::size_t size() const { return n; }
+    std::size_t size() const {
+        return n;
+    }
 
     // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
-        for (const Entry& e : buckets[home(key, buckets.size())])
-            if (e.first == key) return e.second;
+        for (const Entry& e : buckets[home(key, buckets.size())]) {
+            if (e.first == key) {
+                return e.second;
+            }
+        }
         return std::nullopt;
     }
 
-    bool contains(int key) const { return get(key).has_value(); }
+    bool contains(int key) const {
+        return get(key).has_value();
+    }
 
     // Replace an existing value without increasing size.
     void put(int key, int value) {
@@ -143,7 +149,9 @@ public:
                 return;
             }
         }
-        if (n == buckets.size()) grow();
+        if (n == buckets.size()) {
+            grow();
+        }
         buckets[home(key, buckets.size())].emplace_back(key, value);
         ++n;
     }
@@ -178,6 +186,7 @@ using namespace std;
 // Probe consecutive slots until finding a key or empty slot.
 class ProbingMap {
     enum State { EMPTY, LIVE, DELETED };
+
     struct Slot {
         State state = EMPTY;
         int key = 0;
@@ -185,12 +194,11 @@ class ProbingMap {
     };
 
     std::vector<Slot> slots = std::vector<Slot>(8);
-    std::size_t n = 0;     // Live entries
-    std::size_t used = 0;  // Live entries plus tombstones
+    std::size_t n = 0;    // Live entries
+    std::size_t used = 0; // Live entries plus tombstones
 
     static std::size_t home(int key, std::size_t m) {
-        long long r = static_cast<long long>(key)
-                    % static_cast<long long>(m);
+        long long r = static_cast<long long>(key) % static_cast<long long>(m);
         return static_cast<std::size_t>(r < 0 ? r + static_cast<long long>(m) : r);
     }
 
@@ -203,19 +211,24 @@ class ProbingMap {
         for (std::size_t t = 0; t < m; ++t) {
             std::size_t i = (start + t) % m;
             const Slot& s = slots[i];
-            if (s.state == LIVE && s.key == key)
+            if (s.state == LIVE && s.key == key) {
                 return {true, i};
-            if (s.state == DELETED && first_deleted == m)
+            }
+            if (s.state == DELETED && first_deleted == m) {
                 first_deleted = i;
-            if (s.state == EMPTY)
+            }
+            if (s.state == EMPTY) {
                 return {false, first_deleted == m ? i : first_deleted};
+            }
         }
         return {false, first_deleted};
     }
 
     // Distinguish live entries from previously used slots.
     void insert_at(std::size_t i, int key, int value) {
-        if (slots[i].state == EMPTY) ++used;
+        if (slots[i].state == EMPTY) {
+            ++used;
+        }
         slots[i] = {LIVE, key, value};
         ++n;
     }
@@ -227,24 +240,31 @@ class ProbingMap {
         slots = std::vector<Slot>(capacity);
         n = used = 0;
         for (const Slot& s : old) {
-            if (s.state == LIVE)
+            if (s.state == LIVE) {
                 insert_at(locate(s.key).second, s.key, s.value);
+            }
         }
     }
 
 public:
-    std::size_t size() const { return n; }
+    std::size_t size() const {
+        return n;
+    }
 
     // Search only the bucket or probe sequence for this key.
     std::optional<int> get(int key) const {
         std::pair<bool, std::size_t> result = locate(key);
         bool found = result.first;
         std::size_t i = result.second;
-        if (found) return slots[i].value;
+        if (found) {
+            return slots[i].value;
+        }
         return std::nullopt;
     }
 
-    bool contains(int key) const { return get(key).has_value(); }
+    bool contains(int key) const {
+        return get(key).has_value();
+    }
 
     // Replace an existing value without increasing size.
     void put(int key, int value) {
@@ -269,7 +289,9 @@ public:
         std::pair<bool, std::size_t> result = locate(key);
         bool found = result.first;
         std::size_t i = result.second;
-        if (!found) return false;
+        if (!found) {
+            return false;
+        }
         slots[i].state = DELETED;
         --n;
         return true;
@@ -332,7 +354,6 @@ int main() {
 ~~~
 
 ~~~cpp-continue
-
     std::unordered_map<int, std::string> lockers;
     lockers[12] = "A31";
     lockers.insert_or_assign(12, "A50");
@@ -558,6 +579,7 @@ def longest_unique(s):
         best = max(best, right - left + 1)
     return best
 
+
 # Look up earlier prefixes with the required sum.
 def count_sum(a, target):
     frequency = {0: 1}
@@ -570,7 +592,6 @@ def count_sum(a, target):
             frequency[prefix] = 0
         frequency[prefix] += 1
     return answer
-
 ~~~
 
 ~~~python-test
@@ -581,7 +602,6 @@ assert count_sum([0, 0], 0) == 3
 ~~~
 
 ~~~python-continue
-
 # Compare dictionary and set operations.
 lockers = {}
 lockers[12] = "A31"

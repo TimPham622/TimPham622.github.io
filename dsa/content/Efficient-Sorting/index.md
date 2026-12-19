@@ -204,49 +204,67 @@ The random generator is seeded here so test runs are reproducible. All ranges ar
 using namespace std;
 
 // Partition or merge smaller regions to reduce comparisons.
-mt19937 rng(23);
+mt19937 random_generator(23);
+
 // Separate values below, equal to and above the pivot.
-pair<int,int> partition3(vector<int>& a,int lo,int hi){
-    int p=a[uniform_int_distribution<int>(lo,hi-1)(rng)];
-    int lt=lo,i=lo,gt=hi;
-    while(i<gt){
-        if (a[i] < p) {
-            swap(a[lt], a[i]);
+pair<int, int> partition3(vector<int>& values, int lower_limit, int upper_limit) {
+    int p = values[uniform_int_distribution<int>(lower_limit, upper_limit - 1)(random_generator)];
+    int lt = lower_limit;
+    int i = lower_limit;
+    int gt = upper_limit;
+    while (i < gt) {
+        if (values[i] < p) {
+            swap(values[lt], values[i]);
             lt++;
             i++;
-        } else if (a[i] > p) {
+        } else if (values[i] > p) {
             gt--;
-            swap(a[i], a[gt]);
+            swap(values[i], values[gt]);
         } else {
             i++;
         }
     }
-    return {lt,gt};
+    return {lt, gt};
 }
+
 // Recurse only on regions outside the equal partition.
-void quick(vector<int>& a,int lo,int hi){
-    if(hi-lo<=1)return;
-    pair<int, int> bounds = partition3(a, lo, hi);
+void quick(vector<int>& values, int lower_limit, int upper_limit) {
+    if (upper_limit - lower_limit <= 1) {
+        return;
+    }
+    pair<int, int> bounds = partition3(values, lower_limit, upper_limit);
     int lt = bounds.first;
     int gt = bounds.second;
-    quick(a,lo,lt);quick(a,gt,hi);
+    quick(values, lower_limit, lt);
+    quick(values, gt, upper_limit);
 }
+
 // Continue only in the partition containing the target rank.
-int select_k(vector<int>& a,int k){
-    int lo=0,hi=a.size();
-    while(true){
-        pair<int, int> bounds = partition3(a, lo, hi);
+int select_k(vector<int>& values, int k) {
+    int lower_limit = 0;
+    int upper_limit = values.size();
+    while (true) {
+        pair<int, int> bounds = partition3(values, lower_limit, upper_limit);
         int lt = bounds.first;
         int gt = bounds.second;
-        if(k<lt)hi=lt;else if(k>=gt)lo=gt;else return a[k];
+        if (k < lt) {
+            upper_limit = lt;
+        } else if (k >= gt) {
+            lower_limit = gt;
+        } else {
+            return values[k];
+        }
     }
 }
+
 // Merge two sorted halves in ascending order.
-vector<int> merge_sort(const vector<int>& a){
-    if(a.size()<=1)return a;
-    int mid = a.size() / 2;
-    vector<int> left(a.begin(), a.begin() + mid);
-    vector<int> right(a.begin() + mid, a.end());
+vector<int> merge_sort(const vector<int>& values) {
+    if (values.size() <= 1) {
+        return values;
+    }
+    int mid = values.size() / 2;
+    vector<int> left(values.begin(), values.begin() + mid);
+    vector<int> right(values.begin() + mid, values.end());
     left = merge_sort(left);
     right = merge_sort(right);
     vector<int> out;
@@ -271,36 +289,55 @@ vector<int> merge_sort(const vector<int>& a){
     }
     return out;
 }
+
 // Move the parent down through its larger child.
-void sift(vector<int>& a,int i,int n){
-    while(2*i+1<n){
-        int j=2*i+1;
-        if(j+1<n && a[j+1]>a[j])++j;
-        if(a[i]>=a[j])break;
-        swap(a[i],a[j]);i=j;
+void sift(vector<int>& values, int i, int n) {
+    while (2 * i + 1 < n) {
+        int j = 2 * i + 1;
+        if (j + 1 < n && values[j + 1] > values[j]) {
+            ++j;
+        }
+        if (values[i] >= values[j]) {
+            break;
+        }
+        swap(values[i], values[j]);
+        i = j;
     }
 }
+
 // Build a max-heap, then move maxima into place.
-void heap_sort(vector<int>& a){
-    int n=a.size();
-    for(int i=n/2-1;i>=0;--i)sift(a,i,n);
-    for(int end=n-1;end>0;--end){swap(a[0],a[end]);sift(a,0,end);}
+void heap_sort(vector<int>& values) {
+    int n = values.size();
+    for (int i = n / 2 - 1; i >= 0; --i) {
+        sift(values, i, n);
+    }
+    for (int end = n - 1; end > 0; --end) {
+        swap(values[0], values[end]);
+        sift(values, 0, end);
+    }
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    for(int n=0;n<80;++n){
-        vector<int> a(n);
-        for(int& x:a)x=int(rng()%21)-10;
-        vector<int> expected = a;
+int main() {
+    for (int n = 0; n < 80; ++n) {
+        vector<int> values(n);
+        for (int& x : values) {
+            x = int(random_generator() % 21) - 10;
+        }
+        vector<int> expected = values;
         sort(expected.begin(), expected.end());
-        vector<int> b = a;
+        vector<int> b = values;
         quick(b, 0, n);
         assert(b == expected);
-        b=a;heap_sort(b);assert(b==expected);
-        assert(merge_sort(a)==expected);
-        for(int k=0;k<n;++k){b=a;assert(select_k(b,k)==expected[k]);}
+        b = values;
+        heap_sort(b);
+        assert(b == expected);
+        assert(merge_sort(values) == expected);
+        for (int k = 0; k < n; ++k) {
+            b = values;
+            assert(select_k(b, k) == expected[k]);
+        }
     }
 }
 ~~~
@@ -308,55 +345,61 @@ int main(){
 ### Python
 ~~~python
 import random
+
 # Partition or merge smaller regions to reduce comparisons.
-rng=random.Random(23)
+random_generator = random.Random(23)
+
+
 # Separate values below, equal to and above the pivot.
-def partition3(a,lo,hi):
-    p=a[rng.randrange(lo,hi)]
-    lt=i=lo
-    gt=hi
-    while i<gt:
-        if a[i]<p:
-            a[lt],a[i]=a[i],a[lt]
-            lt+=1
-            i+=1
-        elif a[i]>p:
-            gt-=1
-            a[i],a[gt]=a[gt],a[i]
+def partition3(values, lower_limit, upper_limit):
+    p = values[random_generator.randrange(lower_limit, upper_limit)]
+    lt = i = lower_limit
+    gt = upper_limit
+    while i < gt:
+        if values[i] < p:
+            values[lt], values[i] = values[i], values[lt]
+            lt += 1
+            i += 1
+        elif values[i] > p:
+            gt -= 1
+            values[i], values[gt] = values[gt], values[i]
         else:
-            i+=1
-    return lt,gt
+            i += 1
+    return lt, gt
+
 
 # Recurse only on regions outside the equal partition.
-def quick(a,lo,hi):
-    if hi-lo<=1:
+def quick(values, lower_limit, upper_limit):
+    if upper_limit - lower_limit <= 1:
         return
-    lt,gt=partition3(a,lo,hi)
-    quick(a,lo,lt)
-    quick(a,gt,hi)
+    lt, gt = partition3(values, lower_limit, upper_limit)
+    quick(values, lower_limit, lt)
+    quick(values, gt, upper_limit)
+
 
 # Continue only in the partition containing the target rank.
-def select_k(a,k):
-    lo,hi=0,len(a)
+def select_k(values, k):
+    lower_limit, upper_limit = 0, len(values)
     while True:
-        lt,gt=partition3(a,lo,hi)
-        if k<lt:
-            hi=lt
-        elif k>=gt:
-            lo=gt
+        lt, gt = partition3(values, lower_limit, upper_limit)
+        if k < lt:
+            upper_limit = lt
+        elif k >= gt:
+            lower_limit = gt
         else:
-            return a[k]
+            return values[k]
+
 
 # Merge two sorted halves in ascending order.
-def merge_sort(a):
-    if len(a)<=1:
-        return a.copy()
-    mid=len(a)//2
-    left = merge_sort(a[:mid])
-    right = merge_sort(a[mid:])
+def merge_sort(values):
+    if len(values) <= 1:
+        return values.copy()
+    mid = len(values) // 2
+    left = merge_sort(values[:mid])
+    right = merge_sort(values[mid:])
     i = 0
     j = 0
-    out=[]
+    out = []
     while i < len(left) and j < len(right):
         if left[i] <= right[j]:
             out.append(left[i])
@@ -372,36 +415,41 @@ def merge_sort(a):
         j += 1
     return out
 
+
 # Move the parent down through its larger child.
-def sift(a,i,n):
-    while 2*i+1<n:
-        j=2*i+1
-        if j+1<n and a[j+1]>a[j]:
-            j+=1
-        if a[i]>=a[j]:
+def sift(values, i, n):
+    while 2 * i + 1 < n:
+        j = 2 * i + 1
+        if j + 1 < n and values[j + 1] > values[j]:
+            j += 1
+        if values[i] >= values[j]:
             break
-        a[i],a[j]=a[j],a[i]
-        i=j
+        values[i], values[j] = values[j], values[i]
+        i = j
+
 
 # Build a max-heap, then move maxima into place.
-def heap_sort(a):
-    for i in range(len(a)//2-1,-1,-1):
-        sift(a,i,len(a))
-    for end in range(len(a)-1,0,-1):
-        a[0],a[end]=a[end],a[0]
-        sift(a,0,end)
+def heap_sort(values):
+    for i in range(len(values) // 2 - 1, -1, -1):
+        sift(values, i, len(values))
+    for end in range(len(values) - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        sift(values, 0, end)
 ~~~
 
 ~~~python-test
-
 for n in range(80):
-    a=[rng.randrange(-10,11) for _ in range(n)]
-    expected=sorted(a)
-    b=a.copy();quick(b,0,n);assert b==expected
-    b=a.copy();heap_sort(b);assert b==expected
-    assert merge_sort(a)==expected
+    values = [random_generator.randrange(-10, 11) for _ in range(n)]
+    expected = sorted(values)
+    b = values.copy()
+    quick(b, 0, n)
+    assert b == expected
+    b = values.copy()
+    heap_sort(b)
+    assert b == expected
+    assert merge_sort(values) == expected
     for k in range(n):
-        assert select_k(a.copy(),k)==expected[k]
+        assert select_k(values.copy(), k) == expected[k]
 ~~~
 
 Continue to [Non-comparison sorting](/DSA-Guide/Non-Comparison-Sorting/).

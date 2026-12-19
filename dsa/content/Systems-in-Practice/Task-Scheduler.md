@@ -138,16 +138,16 @@ struct Ready {
 
 struct LowerPriority {
     bool operator()(const Ready& a, const Ready& b) const {
-        if (a.priority != b.priority) return a.priority < b.priority;
-        return a.id > b.id;  // Smaller ID wins an equal-priority tie.
+        if (a.priority != b.priority) {
+            return a.priority < b.priority;
+        }
+        return a.id > b.id; // Smaller ID wins an equal-priority tie.
     }
 };
 
 // Track each task's remaining prerequisite count.
-std::optional<std::vector<int>> schedule(
-    const std::vector<std::pair<int, int>>& tasks,
-    const std::vector<std::pair<int, int>>& dependencies
-) {
+std::optional<std::vector<int>> schedule(const std::vector<std::pair<int, int>>& tasks,
+                                         const std::vector<std::pair<int, int>>& dependencies) {
     std::unordered_map<int, int> priority;
     std::unordered_map<int, int> remaining;
     std::unordered_map<int, std::vector<int>> next;
@@ -155,8 +155,9 @@ std::optional<std::vector<int>> schedule(
     for (const std::pair<int, int>& task : tasks) {
         int id = task.first;
         int urgency = task.second;
-        if (priority.count(id) != 0)
+        if (priority.count(id) != 0) {
             throw std::invalid_argument("duplicate task ID");
+        }
         priority[id] = urgency;
         remaining[id] = 0;
     }
@@ -164,8 +165,9 @@ std::optional<std::vector<int>> schedule(
     for (const std::pair<int, int>& dependency : dependencies) {
         int before = dependency.first;
         int after = dependency.second;
-        if (!priority.count(before) || !priority.count(after))
+        if (!priority.count(before) || !priority.count(after)) {
             throw std::invalid_argument("unknown dependency endpoint");
+        }
         next[before].push_back(after);
         ++remaining[after];
     }
@@ -174,7 +176,9 @@ std::optional<std::vector<int>> schedule(
     for (const std::pair<int, int>& task : tasks) {
         int id = task.first;
         int urgency = task.second;
-        if (remaining[id] == 0) ready.push({urgency, id});
+        if (remaining[id] == 0) {
+            ready.push({urgency, id});
+        }
     }
 
     std::vector<int> order;
@@ -193,10 +197,11 @@ std::optional<std::vector<int>> schedule(
         }
     }
 
-    if (order.size() != tasks.size()) return std::nullopt;
+    if (order.size() != tasks.size()) {
+        return std::nullopt;
+    }
     return order;
 }
-
 ~~~
 
 ~~~cpp-test
@@ -283,8 +288,6 @@ def schedule(tasks, dependencies):
 ~~~
 
 ~~~python-test
-
-
 assert schedule([(1, 1), (2, 9), (3, 5)], [(1, 2)]) == [3, 1, 2]
 assert schedule([(7, 5), (4, 5)], []) == [4, 7]
 assert schedule([], []) == []

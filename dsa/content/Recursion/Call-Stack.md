@@ -159,44 +159,48 @@ The trace functions collect the displayed values so that we can compare their ou
 using namespace std;
 
 // Accumulate the product without recursive calls.
-long long factorial_iterative(int n){
-    long long result=1;
-    for(int i=1;i<=n;++i) result*=i;
+long long factorial_iterative(int n) {
+    long long result = 1;
+    for (int i = 1; i <= n; ++i) {
+        result *= i;
+    }
     return result;
 }
 
 // Record values before and after the recursive call.
-void trace(int n,std::vector<int>& out){
-    if(n==0) return;
+void trace(int n, std::vector<int>& out) {
+    if (n == 0) {
+        return;
+    }
     out.push_back(n);
-    trace(n-1,out);
+    trace(n - 1, out);
     out.push_back(n);
 }
 
 // Store pending work explicitly to reproduce unwinding.
-std::vector<int> trace_iterative(int n){
+std::vector<int> trace_iterative(int n) {
     std::vector<int> out;
     std::stack<int> s;
-    for(int i=n;i>=1;--i){
+    for (int i = n; i >= 1; --i) {
         out.push_back(i);
         s.push(i);
     }
-    while(!s.empty()){
-        out.push_back(s.top()); s.pop();
+    while (!s.empty()) {
+        out.push_back(s.top());
+        s.pop();
     }
     return out;
 }
-
 ~~~
 
 ~~~cpp-test
-int main(){
+int main() {
     std::vector<int> out;
-    trace(3,out);
-    assert((out==std::vector<int>{3,2,1,1,2,3}));
-    assert(trace_iterative(3)==out);
+    trace(3, out);
+    assert((out == std::vector<int>{3, 2, 1, 1, 2, 3}));
+    assert(trace_iterative(3) == out);
     assert(trace_iterative(0).empty());
-    assert(factorial_iterative(0)==1 && factorial_iterative(5)==120);
+    assert(factorial_iterative(0) == 1 && factorial_iterative(5) == 120);
 }
 ~~~
 
@@ -206,22 +210,24 @@ int main(){
 # Accumulate the product without recursive calls.
 def factorial_iterative(n):
     result = 1
-    for i in range(1,n+1):
+    for i in range(1, n + 1):
         result *= i
     return result
 
+
 # Record values before and after the recursive call.
-def trace(n,out):
+def trace(n, out):
     if n == 0:
         return
     out.append(n)
-    trace(n-1,out)
+    trace(n - 1, out)
     out.append(n)
+
 
 # Store pending work explicitly to reproduce unwinding.
 def trace_iterative(n):
     out, s = [], []
-    for i in range(n,0,-1):
+    for i in range(n, 0, -1):
         out.append(i)
         s.append(i)
     while s:
@@ -230,10 +236,9 @@ def trace_iterative(n):
 ~~~
 
 ~~~python-test
-
 out = []
-trace(3,out)
-assert out == trace_iterative(3) == [3,2,1,1,2,3]
+trace(3, out)
+assert out == trace_iterative(3) == [3, 2, 1, 1, 2, 3]
 assert trace_iterative(0) == []
 assert factorial_iterative(0) == 1 and factorial_iterative(5) == 120
 ~~~

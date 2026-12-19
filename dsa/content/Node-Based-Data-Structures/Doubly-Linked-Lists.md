@@ -184,88 +184,163 @@ using namespace std;
 
 // Maintain references in both directions between adjacent nodes.
 class List {
-    struct Node { int value; Node* prev; Node* next; };
-    Node* head=nullptr;
-    Node* tail=nullptr;
-    int n=0;
+    struct Node {
+        int value;
+        Node* prev;
+        Node* next;
+    };
+
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    int n = 0;
+
     // Traverse from the closer end of the list.
     Node* at(int i) const {
-        if (i<0 || i>=n) return nullptr;
-        if (i<=n-1-i) {
-            Node* p=head;
-            while (i--) p=p->next;
+        if (i < 0 || i >= n) {
+            return nullptr;
+        }
+        if (i <= n - 1 - i) {
+            Node* p = head;
+            while (i--) {
+                p = p->next;
+            }
             return p;
         }
-        Node* p=tail;
-        for (int j=n-1; j>i; --j) p=p->prev;
+        Node* p = tail;
+        for (int j = n - 1; j > i; --j) {
+            p = p->prev;
+        }
         return p;
     }
+
 public:
-    List()=default;
-    List(const List&)=delete;
-    List& operator=(const List&)=delete;
-    ~List(){ while(head) erase(0); }
-    int size() const { return n; }
+    List() = default;
+    List(const List&) = delete;
+    List& operator=(const List&) = delete;
+
+    ~List() {
+        while (head) {
+            erase(0);
+        }
+    }
+
+    int size() const {
+        return n;
+    }
+
     std::optional<int> get(int i) const {
-        Node* p=at(i);
-        if (!p) return std::nullopt;
+        Node* p = at(i);
+        if (!p) {
+            return std::nullopt;
+        }
         return p->value;
     }
+
     // Return the index of the first matching value.
     int find(int x) const {
-        int i=0;
-        for(Node* p=head;p;p=p->next,++i)
-            if(p->value==x) return i;
+        int i = 0;
+        for (Node* p = head; p; p = p->next, ++i) {
+            if (p->value == x) {
+                return i;
+            }
+        }
         return -1;
     }
+
     // Connect the new node to both neighbours.
-    bool insert(int i,int x) {
-        if(i<0 || i>n) return false;
-        Node* q=i==n ? nullptr : at(i);
-        Node* p=q ? q->prev : tail;
-        Node* fresh=new Node{x,p,q};
-        if(p) p->next=fresh; else head=fresh;
-        if(q) q->prev=fresh; else tail=fresh;
+    bool insert(int i, int x) {
+        if (i < 0 || i > n) {
+            return false;
+        }
+        Node* q = i == n ? nullptr : at(i);
+        Node* p = q ? q->prev : tail;
+        Node* fresh = new Node{x, p, q};
+        if (p) {
+            p->next = fresh;
+        } else {
+            head = fresh;
+        }
+        if (q) {
+            q->prev = fresh;
+        } else {
+            tail = fresh;
+        }
         ++n;
         return true;
     }
+
     // Reconnect neighbours before removing the node.
     std::optional<int> erase(int i) {
-        Node* q=at(i);
-        if(!q) return std::nullopt;
-        if(q->prev) q->prev->next=q->next; else head=q->next;
-        if(q->next) q->next->prev=q->prev; else tail=q->prev;
-        int x=q->value;
+        Node* q = at(i);
+        if (!q) {
+            return std::nullopt;
+        }
+        if (q->prev) {
+            q->prev->next = q->next;
+        } else {
+            head = q->next;
+        }
+        if (q->next) {
+            q->next->prev = q->prev;
+        } else {
+            tail = q->prev;
+        }
+        int x = q->value;
         delete q;
         --n;
         return x;
     }
+
     // Use the head as the stack's top.
-    void push(int x){ insert(0,x); }
-    std::optional<int> pop(){ return erase(0); }
-    std::optional<int> top() const { return get(0); }
+    void push(int x) {
+        insert(0, x);
+    }
+
+    std::optional<int> pop() {
+        return erase(0);
+    }
+
+    std::optional<int> top() const {
+        return get(0);
+    }
+
     // Append at the tail and remove from the head.
-    void enqueue(int x){ insert(n,x); }
-    std::optional<int> dequeue(){ return erase(0); }
-    std::optional<int> front() const { return get(0); }
-    std::optional<int> pop_back(){ return erase(n-1); }
+    void enqueue(int x) {
+        insert(n, x);
+    }
+
+    std::optional<int> dequeue() {
+        return erase(0);
+    }
+
+    std::optional<int> front() const {
+        return get(0);
+    }
+
+    std::optional<int> pop_back() {
+        return erase(n - 1);
+    }
 };
 ~~~
 
 ~~~cpp-test
-int main(){
+int main() {
     List s;
-    s.push(4); s.push(7);
-    assert(s.top()==7 && s.pop()==7 && s.pop()==4);
+    s.push(4);
+    s.push(7);
+    assert(s.top() == 7 && s.pop() == 7 && s.pop() == 4);
     assert(!s.pop());
-    s.enqueue(4); s.enqueue(7); s.enqueue(2);
-    assert(s.front()==4 && s.dequeue()==4);
-    assert(s.pop_back()==2 && s.front()==7);
-    assert(s.insert(1,9) && s.find(9)==1);
-    assert(s.insert(1,8) && s.erase(1)==8);
-    assert(s.get(1)==9 && s.erase(1)==9);
-    assert(s.dequeue()==7 && s.size()==0);
-    s.enqueue(6); assert(s.pop_back()==6);
+    s.enqueue(4);
+    s.enqueue(7);
+    s.enqueue(2);
+    assert(s.front() == 4 && s.dequeue() == 4);
+    assert(s.pop_back() == 2 && s.front() == 7);
+    assert(s.insert(1, 9) && s.find(9) == 1);
+    assert(s.insert(1, 8) && s.erase(1) == 8);
+    assert(s.get(1) == 9 && s.erase(1) == 9);
+    assert(s.dequeue() == 7 && s.size() == 0);
+    s.enqueue(6);
+    assert(s.pop_back() == 6);
 }
 ~~~
 
@@ -279,6 +354,7 @@ class Node:
         self.prev = prev
         self.next = next
 
+
 class LinkedList:
     def __init__(self):
         self.head = self.tail = None
@@ -288,13 +364,13 @@ class LinkedList:
     def at(self, i):
         if not 0 <= i < self.n:
             return None
-        if i <= self.n-1-i:
+        if i <= self.n - 1 - i:
             p = self.head
             for _ in range(i):
                 p = p.next
         else:
             p = self.tail
-            for _ in range(self.n-1-i):
+            for _ in range(self.n - 1 - i):
                 p = p.prev
         return p
 
@@ -310,7 +386,7 @@ class LinkedList:
         while p is not None:
             if p.value == x:
                 return i
-            p, i = p.next, i+1
+            p, i = p.next, i + 1
         return -1
 
     # Connect the new node to both neighbours.
@@ -353,7 +429,7 @@ class LinkedList:
 
     # Use the head as the stack's top.
     def push(self, x):
-        self.insert(0,x)
+        self.insert(0, x)
 
     def pop(self):
         return self.erase(0)
@@ -363,7 +439,7 @@ class LinkedList:
 
     # Append at the tail and remove from the head.
     def enqueue(self, x):
-        self.insert(self.n,x)
+        self.insert(self.n, x)
 
     def dequeue(self):
         return self.erase(0)
@@ -372,27 +448,26 @@ class LinkedList:
         return self.get(0)
 
     def pop_back(self):
-        return self.erase(self.n-1)
+        return self.erase(self.n - 1)
 ~~~
 
 ~~~python-test
-
 s = LinkedList()
 s.push(4)
 s.push(7)
-assert s.top()==7 and s.pop()==7 and s.pop()==4
+assert s.top() == 7 and s.pop() == 7 and s.pop() == 4
 assert s.pop() is None
 s.enqueue(4)
 s.enqueue(7)
 s.enqueue(2)
-assert s.front()==4 and s.dequeue()==4
-assert s.pop_back()==2 and s.front()==7
-assert s.insert(1,9) and s.find(9)==1
-assert s.insert(1,8) and s.erase(1)==8
-assert s.get(1)==9 and s.erase(1)==9
-assert s.dequeue()==7 and s.n==0
+assert s.front() == 4 and s.dequeue() == 4
+assert s.pop_back() == 2 and s.front() == 7
+assert s.insert(1, 9) and s.find(9) == 1
+assert s.insert(1, 8) and s.erase(1) == 8
+assert s.get(1) == 9 and s.erase(1) == 9
+assert s.dequeue() == 7 and s.n == 0
 s.enqueue(6)
-assert s.pop_back()==6
+assert s.pop_back() == 6
 ~~~
 
 The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.
@@ -440,12 +515,12 @@ using namespace std;
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode* prev=nullptr;
-        while(head){
-            ListNode* next=head->next;
-            head->next=prev;
-            prev=head;
-            head=next;
+        ListNode* prev = nullptr;
+        while (head) {
+            ListNode* next = head->next;
+            head->next = prev;
+            prev = head;
+            head = next;
         }
         return prev;
     }
@@ -506,20 +581,20 @@ using namespace std;
 // Merge sorted chains by repeatedly taking the smaller head.
 class Solution {
 public:
-    ListNode* mergeTwoLists(ListNode* a,ListNode* b){
+    ListNode* mergeTwoLists(ListNode* a, ListNode* b) {
         ListNode dummy(0);
-        ListNode* tail=&dummy;
-        while(a && b){
-            if(a->val<=b->val){
-                tail->next=a;
-                a=a->next;
-            }else{
-                tail->next=b;
-                b=b->next;
+        ListNode* tail = &dummy;
+        while (a && b) {
+            if (a->val <= b->val) {
+                tail->next = a;
+                a = a->next;
+            } else {
+                tail->next = b;
+                b = b->next;
             }
-            tail=tail->next;
+            tail = tail->next;
         }
-        tail->next=a ? a : b;
+        tail->next = a ? a : b;
         return dummy.next;
     }
 };
@@ -584,12 +659,12 @@ using namespace std;
 // Advance one pointer twice as fast to locate the middle.
 class Solution {
 public:
-    ListNode* middleNode(ListNode* head){
-        ListNode* slow=head;
-        ListNode* fast=head;
-        while(fast && fast->next){
-            slow=slow->next;
-            fast=fast->next->next;
+    ListNode* middleNode(ListNode* head) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while (fast && fast->next) {
+            slow = slow->next;
+            fast = fast->next->next;
         }
         return slow;
     }

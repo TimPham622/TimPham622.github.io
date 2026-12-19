@@ -129,47 +129,74 @@ The examples use non-owning connections between separately stored nodes. This av
 using namespace std;
 
 // Use different pointer speeds to detect repeated positions.
-struct Node{int value;Node* next=nullptr;};
+struct Node {
+    int value;
+    Node* next = nullptr;
+};
+
 // Move the fast pointer two steps per slow step.
-Node* middle(Node* head){
-    Node *slow=head,*fast=head;
-    while(fast && fast->next){slow=slow->next;fast=fast->next->next;}
+Node* middle(Node* head) {
+    Node *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
     return slow;
 }
+
 // A meeting inside the cycle confirms a loop.
-Node* meeting(Node* head){
-    Node *slow=head,*fast=head;
-    while(fast && fast->next){
-        slow=slow->next;fast=fast->next->next;
-        if(slow==fast)return slow;
+Node* meeting(Node* head) {
+    Node *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {
+            return slow;
+        }
     }
     return nullptr;
 }
+
 // Advance equally from the head and meeting point.
-Node* cycle_entry(Node* head){
-    Node* p=meeting(head);
-    if(!p)return nullptr;
-    while(p!=head){p=p->next;head=head->next;}
+Node* cycle_entry(Node* head) {
+    Node* p = meeting(head);
+    if (!p) {
+        return nullptr;
+    }
+    while (p != head) {
+        p = p->next;
+        head = head->next;
+    }
     return head;
 }
+
 // Count steps around the loop back to the meeting point.
-int cycle_length(Node* head){
-    Node* p=meeting(head);
-    if(!p)return 0;
-    int n=1;
-    for(Node* q=p->next;q!=p;q=q->next)++n;
+int cycle_length(Node* head) {
+    Node* p = meeting(head);
+    if (!p) {
+        return 0;
+    }
+    int n = 1;
+    for (Node* q = p->next; q != p; q = q->next) {
+        ++n;
+    }
     return n;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    Node a{1},b{1},c{2},d{3},e{4};
-    a.next=&b;b.next=&c;c.next=&d;d.next=&e;
-    assert(middle(&a)==&c && !meeting(&a) && !cycle_entry(&a));
+int main() {
+    Node a{1}, b{1}, c{2}, d{3}, e{4};
+    a.next = &b;
+    b.next = &c;
+    c.next = &d;
+    d.next = &e;
+    assert(middle(&a) == &c && !meeting(&a) && !cycle_entry(&a));
     assert(!middle(nullptr));
-    e.next=&c;assert(cycle_entry(&a)==&c && cycle_length(&a)==3);
-    a.next=&a;assert(cycle_entry(&a)==&a && cycle_length(&a)==1);
+    e.next = &c;
+    assert(cycle_entry(&a) == &c && cycle_length(&a) == 3);
+    a.next = &a;
+    assert(cycle_entry(&a) == &a && cycle_length(&a) == 1);
 }
 ~~~
 
@@ -177,60 +204,66 @@ int main(){
 ~~~python
 # Use different pointer speeds to detect repeated positions.
 class Node:
-    def __init__(self,value):
-        self.value=value
-        self.next=None
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
 
 # Move the fast pointer two steps per slow step.
 def middle(head):
-    slow=fast=head
+    slow = fast = head
     while fast is not None and fast.next is not None:
-        slow=slow.next
-        fast=fast.next.next
+        slow = slow.next
+        fast = fast.next.next
     return slow
+
 
 # A meeting inside the cycle confirms a loop.
 def meeting(head):
-    slow=fast=head
+    slow = fast = head
     while fast is not None and fast.next is not None:
-        slow=slow.next
-        fast=fast.next.next
+        slow = slow.next
+        fast = fast.next.next
         if slow is fast:
             return slow
     return None
 
+
 # Advance equally from the head and meeting point.
 def cycle_entry(head):
-    p=meeting(head)
+    p = meeting(head)
     if p is None:
         return None
     while p is not head:
-        p=p.next
-        head=head.next
+        p = p.next
+        head = head.next
     return head
+
 
 # Count steps around the loop back to the meeting point.
 def cycle_length(head):
-    p=meeting(head)
+    p = meeting(head)
     if p is None:
         return 0
-    n,q=1,p.next
+    n, q = 1, p.next
     while q is not p:
-        n+=1
-        q=q.next
+        n += 1
+        q = q.next
     return n
 ~~~
 
 ~~~python-test
-
-a,b,c,d,e=[Node(x) for x in [1,1,2,3,4]]
-a.next=b;b.next=c;c.next=d;d.next=e
+a, b, c, d, e = [Node(x) for x in [1, 1, 2, 3, 4]]
+a.next = b
+b.next = c
+c.next = d
+d.next = e
 assert middle(a) is c and meeting(a) is None and cycle_entry(a) is None
 assert middle(None) is None
-e.next=c
-assert cycle_entry(a) is c and cycle_length(a)==3
-a.next=a
-assert cycle_entry(a) is a and cycle_length(a)==1
+e.next = c
+assert cycle_entry(a) is c and cycle_length(a) == 3
+a.next = a
+assert cycle_entry(a) is a and cycle_length(a) == 1
 ~~~
 
 

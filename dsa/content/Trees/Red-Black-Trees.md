@@ -258,7 +258,7 @@ Consider black root 8, black left leaf 4, and black right child 12 with red left
 
 The middle states temporarily violate the red-link rules. That is why the helper performs all four changes before the recursive call. The corresponding rightward helper borrows from a red left grandchild. In both directions, the aim is to reach a removable red leaf without changing just one path's black count.
 
-When following the implementation below, locate `move_left` and `move_right`, then `remove_min`, `remove` and `balance`. These implement the same operations as the pseudocode. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) uses conventional red-black balancing, so use the traces above to study the exact left-leaning algorithm.
+When following the implementation below, locate `move_red_left` and `move_red_right`, then `delete_min`, `delete_node` and `fix_after_delete`. These implement the same operations as the pseudocode. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) uses conventional red-black balancing, so use the traces above to study the exact left-leaning algorithm.
 
 ## F. AVL versus red-black trees
 
@@ -284,6 +284,8 @@ The following set implementations use left-leaning red-black trees with distinct
 
 ### C++17
 
+The tree owns its nodes. Insertion allocates a node, deletion releases it, and the destructor releases any remaining nodes. Rotations only reconnect existing nodes.
+
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -291,146 +293,257 @@ using namespace std;
 // Maintain left-leaning red links and equal black heights.
 class RB {
     struct Node {
-        int key; bool red=true;
-        unique_ptr<Node> l,r;
-        explicit Node(int x):key(x){}
+        int key;
+        bool red = true;
+        Node* left = nullptr;
+        Node* right = nullptr;
+
+        explicit Node(int target_key) : key(target_key) {
+        }
     };
-    using P=unique_ptr<Node>;
-    P root;
+
+    Node* root = nullptr;
+
     // Treat missing nodes as black.
-    static bool red(const P& p){return p && p->red;}
+    static bool is_red(const Node* current) {
+        return current && current->red;
+    }
+
     // Rotate left while transferring the original parent colour.
-    static P left(P h){
-        P x=move(h->r);
-        h->r=move(x->l);
-        x->red=h->red;h->red=true;
-        x->l=move(h);
-        return x;
+    static Node* rotate_left(Node* node) {
+        Node* promoted = node->right;
+        node->right = promoted->left;
+        promoted->red = node->red;
+        node->red = true;
+        promoted->left = node;
+        return promoted;
     }
+
     // Rotate right while transferring the original parent colour.
-    static P right(P h){
-        P x=move(h->l);
-        h->l=move(x->r);
-        x->red=h->red;h->red=true;
-        x->r=move(h);
-        return x;
+    static Node* rotate_right(Node* node) {
+        Node* promoted = node->left;
+        node->left = promoted->right;
+        promoted->red = node->red;
+        node->red = true;
+        promoted->right = node;
+        return promoted;
     }
+
     // Exchange parent and child colours without changing black counts.
-    static void flip(P& h){
+    static void flip_colours(Node* node) {
 ~~~
 
 ~~~cpp-test
-        assert(h && h->l && h->r);
+        assert(node && node->left && node->right);
 ~~~
 
 ~~~cpp-continue
-        h->red=!h->red;h->l->red=!h->l->red;h->r->red=!h->r->red;
+        node->red = !node->red;
+        node->left->red = !node->left->red;
+        node->right->red = !node->right->red;
     }
+
     // Repair right-leaning links and consecutive red links after insertion.
-    static P fix(P h){
-        if(red(h->r) && !red(h->l))h=left(move(h));
-        if(red(h->l) && red(h->l->l))h=right(move(h));
-        if(red(h->l) && red(h->r))flip(h);
-        return h;
+    static Node* fix_after_insert(Node* node) {
+        if (is_red(node->right) && !is_red(node->left)) {
+            node = rotate_left(node);
+        }
+        if (is_red(node->left) && is_red(node->left->left)) {
+            node = rotate_right(node);
+        }
+        if (is_red(node->left) && is_red(node->right)) {
+            flip_colours(node);
+        }
+        return node;
     }
+
     // Restore the left-leaning invariants after deletion.
-    static P balance(P h){
-        if(red(h->r))h=left(move(h));
-        if(red(h->l) && red(h->l->l))h=right(move(h));
-        if(red(h->l) && red(h->r))flip(h);
-        return h;
+    static Node* fix_after_delete(Node* node) {
+        if (is_red(node->right)) {
+            node = rotate_left(node);
+        }
+        if (is_red(node->left) && is_red(node->left->left)) {
+            node = rotate_right(node);
+        }
+        if (is_red(node->left) && is_red(node->right)) {
+            flip_colours(node);
+        }
+        return node;
     }
+
     // Insert a red node, then repair on the return path.
-    static P add(P h,int x){
-        if(!h)return make_unique<Node>(x);
-        if(x<h->key)h->l=add(move(h->l),x);
-        else if(x>h->key)h->r=add(move(h->r),x);
-        return fix(move(h));
+    static Node* insert_node(Node* node, int target_key) {
+        if (!node) {
+            return new Node(target_key);
+        }
+        if (target_key < node->key) {
+            node->left = insert_node(node->left, target_key);
+        } else if (target_key > node->key) {
+            node->right = insert_node(node->right, target_key);
+        }
+        return fix_after_insert(node);
     }
+
     // Move a red link left before descending for deletion.
-    static P move_left(P h){
-        flip(h);
-        if(red(h->r->l)){
-            h->r=right(move(h->r));
-            h=left(move(h));flip(h);
+    static Node* move_red_left(Node* node) {
+        flip_colours(node);
+        if (is_red(node->right->left)) {
+            node->right = rotate_right(node->right);
+            node = rotate_left(node);
+            flip_colours(node);
         }
-        return h;
+        return node;
     }
+
     // Move a red link right before descending for deletion.
-    static P move_right(P h){
-        flip(h);
-        if(red(h->l->l)){h=right(move(h));flip(h);}
-        return h;
-    }
-    static int minimum(const P& h){
-        const Node* p=h.get();
-        while(p->l)p=p->l.get();
-        return p->key;
-    }
-    // Ensure the left child can lose a key safely.
-    static P remove_min(P h){
-        if(!h->l)return nullptr;
-        if(!red(h->l) && !red(h->l->l))h=move_left(move(h));
-        h->l=remove_min(move(h->l));
-        return balance(move(h));
-    }
-    // Prepare the descent, delete the key and rebalance.
-    static P remove(P h,int x){
-        if(x<h->key){
-            if(!red(h->l) && !red(h->l->l))h=move_left(move(h));
-            h->l=remove(move(h->l),x);
-        }else{
-            if(red(h->l))h=right(move(h));
-            if(x==h->key && !h->r)return nullptr;
-            if(!red(h->r) && !red(h->r->l))h=move_right(move(h));
-            if(x==h->key){
-                h->key=minimum(h->r);
-                h->r=remove_min(move(h->r));
-            }else h->r=remove(move(h->r),x);
+    static Node* move_red_right(Node* node) {
+        flip_colours(node);
+        if (is_red(node->left->left)) {
+            node = rotate_right(node);
+            flip_colours(node);
         }
-        return balance(move(h));
+        return node;
     }
-    static void walk(const P& h,vector<int>& out){
-        if(!h)return;
-        walk(h->l,out);out.push_back(h->key);walk(h->r,out);
+
+    static int minimum(const Node* node) {
+        const Node* current = node;
+        while (current->left) {
+            current = current->left;
+        }
+        return current->key;
+    }
+
+    // Ensure the left child can lose a key safely.
+    static Node* delete_min(Node* node) {
+        if (!node->left) {
+            delete node;
+            return nullptr;
+        }
+        if (!is_red(node->left) && !is_red(node->left->left)) {
+            node = move_red_left(node);
+        }
+        node->left = delete_min(node->left);
+        return fix_after_delete(node);
+    }
+
+    // Prepare the descent, delete the key and rebalance.
+    static Node* delete_node(Node* node, int target_key) {
+        if (target_key < node->key) {
+            if (!is_red(node->left) && !is_red(node->left->left)) {
+                node = move_red_left(node);
+            }
+            node->left = delete_node(node->left, target_key);
+        } else {
+            if (is_red(node->left)) {
+                node = rotate_right(node);
+            }
+            if (target_key == node->key && !node->right) {
+                delete node;
+                return nullptr;
+            }
+            if (!is_red(node->right) && !is_red(node->right->left)) {
+                node = move_red_right(node);
+            }
+            if (target_key == node->key) {
+                node->key = minimum(node->right);
+                node->right = delete_min(node->right);
+            } else {
+                node->right = delete_node(node->right, target_key);
+            }
+        }
+        return fix_after_delete(node);
+    }
+
+    static void clear(Node* node) {
+        if (!node) {
+            return;
+        }
+        clear(node->left);
+        clear(node->right);
+        delete node;
+    }
+
+    static void collect_keys(const Node* node, vector<int>& result) {
+        if (!node) {
+            return;
+        }
+        collect_keys(node->left, result);
+        result.push_back(node->key);
+        collect_keys(node->right, result);
     }
 ~~~
 
 ~~~cpp-test
     // Check ordering, red links and equal black heights.
-    static int check(const P& h,long long lo,long long hi){
-        if(!h)return 1;
-        assert(lo<h->key && h->key<hi);
-        assert(!red(h->r));
-        assert(!h->red || (!red(h->l) && !red(h->r)));
-        int a=check(h->l,lo,h->key),b=check(h->r,h->key,hi);
-        assert(a==b);return a+!h->red;
+    static int check(const Node* node, long long lower_key, long long upper_key) {
+        if (!node) {
+            return 1;
+        }
+        assert(lower_key < node->key && node->key < upper_key);
+        assert(!is_red(node->right));
+        assert(!node->red || (!is_red(node->left) && !is_red(node->right)));
+        int a = check(node->left, lower_key, node->key),
+            b = check(node->right, node->key, upper_key);
+        assert(a == b);
+        return a + !node->red;
     }
 ~~~
 
 ~~~cpp-continue
 public:
-    bool contains(int x)const{
-        const Node* p=root.get();
-        while(p){
-            if(x==p->key)return true;
-            p=x<p->key?p->l.get():p->r.get();
+    RB() = default;
+    // Prevent two trees from owning the same nodes.
+    RB(const RB&) = delete;
+    RB& operator=(const RB&) = delete;
+
+    ~RB() {
+        clear(root);
+    }
+
+    bool contains(int target_key) const {
+        const Node* current = root;
+        while (current) {
+            if (target_key == current->key) {
+                return true;
+            }
+            if (target_key < current->key) {
+                current = current->left;
+            } else {
+                current = current->right;
+            }
         }
         return false;
     }
-    void insert(int x){root=add(move(root),x);root->red=false;}
-    void erase(int x){
-        if(!contains(x))return;
-        if(!red(root->l) && !red(root->r))root->red=true;
-        root=remove(move(root),x);
-        if(root)root->red=false;
+
+    void insert(int target_key) {
+        root = insert_node(root, target_key);
+        root->red = false;
     }
-    vector<int> keys()const{vector<int> out;walk(root,out);return out;}
+
+    void erase(int target_key) {
+        if (!contains(target_key)) {
+            return;
+        }
+        if (!is_red(root->left) && !is_red(root->right)) {
+            root->red = true;
+        }
+        root = delete_node(root, target_key);
+        if (root) {
+            root->red = false;
+        }
+    }
+
+    vector<int> keys() const {
+        vector<int> result;
+        collect_keys(root, result);
+        return result;
+    }
 ~~~
 
 ~~~cpp-test
-    void validate()const{
-        assert(!red(root));check(root,-(1LL<<60),1LL<<60);
+    void validate() const {
+        assert(!is_red(root));
+        check(root, -(1LL << 60), 1LL << 60);
     }
 ~~~
 
@@ -439,20 +552,36 @@ public:
 ~~~
 
 ~~~cpp-test
-int main(){
-    RB t;set<int> expected;mt19937 rng(23);
-    for(int i=0;i<4000;++i){
-        int x=int(rng()%201)-100;
-        if(rng()%2){t.insert(x);expected.insert(x);}
-        else{t.erase(x);expected.erase(x);}
+int main() {
+    RB t;
+    set<int> expected;
+    mt19937 random_generator(23);
+    for (int i = 0; i < 4000; ++i) {
+        int target_key = int(random_generator() % 201) - 100;
+        if (random_generator() % 2) {
+            t.insert(target_key);
+            expected.insert(target_key);
+        } else {
+            t.erase(target_key);
+            expected.erase(target_key);
+        }
         t.validate();
-        assert(t.keys()==vector<int>(expected.begin(),expected.end()));
-        assert(t.contains(x)==(expected.count(x)!=0));
+        assert(t.keys() == vector<int>(expected.begin(), expected.end()));
+        assert(t.contains(target_key) == (expected.count(target_key) != 0));
     }
-    for(int x:expected){t.erase(x);t.validate();}
+    for (int target_key : expected) {
+        t.erase(target_key);
+        t.validate();
+    }
     assert(t.keys().empty());
-    for(int i=0;i<200;++i){t.insert(i);t.validate();}
-    for(int i=199;i>=0;--i){t.erase(i);t.validate();}
+    for (int i = 0; i < 200; ++i) {
+        t.insert(i);
+        t.validate();
+    }
+    for (int i = 199; i >= 0; --i) {
+        t.erase(i);
+        t.validate();
+    }
     assert(t.keys().empty());
 }
 ~~~
@@ -462,200 +591,220 @@ int main(){
 ~~~python
 # Maintain left-leaning red links and equal black heights.
 class Node:
-    def __init__(self,x):
-        self.key=x
-        self.red=True
-        self.l=self.r=None
+    def __init__(self, target_key):
+        self.key = target_key
+        self.red = True
+        self.left = self.right = None
+
 
 # Treat missing nodes as black.
-def red(p):
-    return p is not None and p.red
+def is_red(current):
+    return current is not None and current.red
+
 
 # Rotate left while transferring the original parent colour.
-def left(h):
-    x=h.r
-    h.r=x.l
-    x.red,h.red=h.red,True
-    x.l=h
-    return x
+def rotate_left(node):
+    promoted = node.right
+    node.right = promoted.left
+    promoted.red = node.red
+    node.red = True
+    promoted.left = node
+    return promoted
+
 
 # Rotate right while transferring the original parent colour.
-def right(h):
-    x=h.l
-    h.l=x.r
-    x.red,h.red=h.red,True
-    x.r=h
-    return x
+def rotate_right(node):
+    promoted = node.left
+    node.left = promoted.right
+    promoted.red = node.red
+    node.red = True
+    promoted.right = node
+    return promoted
+
 
 # Exchange parent and child colours without changing black counts.
-def flip(h):
-    h.red=not h.red
-    h.l.red=not h.l.red
-    h.r.red=not h.r.red
+def flip_colours(node):
+    node.red = not node.red
+    node.left.red = not node.left.red
+    node.right.red = not node.right.red
+
 
 # Repair right-leaning links and consecutive red links after insertion.
-def fix(h):
-    if red(h.r) and not red(h.l):
-        h=left(h)
-    if red(h.l) and red(h.l.l):
-        h=right(h)
-    if red(h.l) and red(h.r):
-        flip(h)
-    return h
+def fix_after_insert(node):
+    if is_red(node.right) and not is_red(node.left):
+        node = rotate_left(node)
+    if is_red(node.left) and is_red(node.left.left):
+        node = rotate_right(node)
+    if is_red(node.left) and is_red(node.right):
+        flip_colours(node)
+    return node
+
 
 # Restore the left-leaning invariants after deletion.
-def balance(h):
-    if red(h.r):
-        h=left(h)
-    if red(h.l) and red(h.l.l):
-        h=right(h)
-    if red(h.l) and red(h.r):
-        flip(h)
-    return h
+def fix_after_delete(node):
+    if is_red(node.right):
+        node = rotate_left(node)
+    if is_red(node.left) and is_red(node.left.left):
+        node = rotate_right(node)
+    if is_red(node.left) and is_red(node.right):
+        flip_colours(node)
+    return node
+
 
 # Insert a red node, then repair on the return path.
-def add(h,x):
-    if h is None:
-        return Node(x)
-    if x<h.key:
-        h.l=add(h.l,x)
-    elif x>h.key:
-        h.r=add(h.r,x)
-    return fix(h)
+def insert_node(node, target_key):
+    if node is None:
+        return Node(target_key)
+    if target_key < node.key:
+        node.left = insert_node(node.left, target_key)
+    elif target_key > node.key:
+        node.right = insert_node(node.right, target_key)
+    return fix_after_insert(node)
+
 
 # Move a red link left before descending for deletion.
-def move_left(h):
-    flip(h)
-    if red(h.r.l):
-        h.r=right(h.r)
-        h=left(h)
-        flip(h)
-    return h
+def move_red_left(node):
+    flip_colours(node)
+    if is_red(node.right.left):
+        node.right = rotate_right(node.right)
+        node = rotate_left(node)
+        flip_colours(node)
+    return node
+
 
 # Move a red link right before descending for deletion.
-def move_right(h):
-    flip(h)
-    if red(h.l.l):
-        h=right(h)
-        flip(h)
-    return h
+def move_red_right(node):
+    flip_colours(node)
+    if is_red(node.left.left):
+        node = rotate_right(node)
+        flip_colours(node)
+    return node
 
-def minimum(h):
-    while h.l is not None:
-        h=h.l
-    return h.key
+
+def minimum(node):
+    while node.left is not None:
+        node = node.left
+    return node.key
+
 
 # Ensure the left child can lose a key safely.
-def remove_min(h):
-    if h.l is None:
+def delete_min(node):
+    if node.left is None:
         return None
-    if not red(h.l) and not red(h.l.l):
-        h=move_left(h)
-    h.l=remove_min(h.l)
-    return balance(h)
+    if not is_red(node.left) and not is_red(node.left.left):
+        node = move_red_left(node)
+    node.left = delete_min(node.left)
+    return fix_after_delete(node)
+
 
 # Prepare the descent, delete the key and rebalance.
-def remove(h,x):
-    if x<h.key:
-        if not red(h.l) and not red(h.l.l):
-            h=move_left(h)
-        h.l=remove(h.l,x)
+def delete_node(node, target_key):
+    if target_key < node.key:
+        if not is_red(node.left) and not is_red(node.left.left):
+            node = move_red_left(node)
+        node.left = delete_node(node.left, target_key)
     else:
-        if red(h.l):
-            h=right(h)
-        if x==h.key and h.r is None:
+        if is_red(node.left):
+            node = rotate_right(node)
+        if target_key == node.key and node.right is None:
             return None
-        if not red(h.r) and not red(h.r.l):
-            h=move_right(h)
-        if x==h.key:
-            h.key=minimum(h.r)
-            h.r=remove_min(h.r)
+        if not is_red(node.right) and not is_red(node.right.left):
+            node = move_red_right(node)
+        if target_key == node.key:
+            node.key = minimum(node.right)
+            node.right = delete_min(node.right)
         else:
-            h.r=remove(h.r,x)
-    return balance(h)
+            node.right = delete_node(node.right, target_key)
+    return fix_after_delete(node)
+
 
 class RB:
     def __init__(self):
-        self.root=None
+        self.root = None
 
-    def contains(self,x):
-        p=self.root
-        while p is not None:
-            if x==p.key:
+    def contains(self, target_key):
+        current = self.root
+        while current is not None:
+            if target_key == current.key:
                 return True
-            if x < p.key:
-                p = p.l
+            if target_key < current.key:
+                current = current.left
             else:
-                p = p.r
+                current = current.right
         return False
 
-    def insert(self,x):
-        self.root=add(self.root,x)
-        self.root.red=False
+    def insert(self, target_key):
+        self.root = insert_node(self.root, target_key)
+        self.root.red = False
 
-    def erase(self,x):
-        if not self.contains(x):
+    def erase(self, target_key):
+        if not self.contains(target_key):
             return
-        if not red(self.root.l) and not red(self.root.r):
-            self.root.red=True
-        self.root=remove(self.root,x)
+        if not is_red(self.root.left) and not is_red(self.root.right):
+            self.root.red = True
+        self.root = delete_node(self.root, target_key)
         if self.root is not None:
-            self.root.red=False
+            self.root.red = False
 
     def keys(self):
-        out=[]
-        def walk(p):
-            if p is not None:
-                walk(p.l)
-                out.append(p.key)
-                walk(p.r)
-        walk(self.root)
-        return out
+        result = []
 
+        def collect_keys(current):
+            if current is not None:
+                collect_keys(current.left)
+                result.append(current.key)
+                collect_keys(current.right)
+
+        collect_keys(self.root)
+        return result
 ~~~
 
 ~~~python-test
     def validate(self):
-        assert not red(self.root)
+        assert not is_red(self.root)
+
         # Check ordering, red links and equal black heights.
-        def check(p,lo,hi):
-            if p is None:
+        def check(current, lower_key, upper_key):
+            if current is None:
                 return 1
-            assert lo<p.key<hi
-            assert not red(p.r)
-            assert not p.red or (not red(p.l) and not red(p.r))
-            a=check(p.l,lo,p.key)
-            b=check(p.r,p.key,hi)
-            assert a==b
-            return a+(not p.red)
-        check(self.root,float("-inf"),float("inf"))
+            assert lower_key < current.key < upper_key
+            assert not is_red(current.right)
+            assert not current.red or (not is_red(current.left) and not is_red(current.right))
+            a = check(current.left, lower_key, current.key)
+            b = check(current.right, current.key, upper_key)
+            assert a == b
+            return a + (not current.red)
+
+        check(self.root, float("-inf"), float("inf"))
+
 
 import random
-rng=random.Random(23)
-t=RB()
-expected=set()
+
+random_generator = random.Random(23)
+t = RB()
+expected = set()
 for _ in range(4000):
-    x=rng.randrange(-100,101)
-    if rng.randrange(2):
-        t.insert(x)
-        expected.add(x)
+    target_key = random_generator.randrange(-100, 101)
+    if random_generator.randrange(2):
+        t.insert(target_key)
+        expected.add(target_key)
     else:
-        t.erase(x)
-        expected.discard(x)
+        t.erase(target_key)
+        expected.discard(target_key)
     t.validate()
-    assert t.keys()==sorted(expected)
-    assert t.contains(x)==(x in expected)
-for x in expected:
-    t.erase(x)
+    assert t.keys() == sorted(expected)
+    assert t.contains(target_key) == (target_key in expected)
+for target_key in expected:
+    t.erase(target_key)
     t.validate()
-assert t.keys()==[]
+assert t.keys() == []
 for i in range(200):
     t.insert(i)
     t.validate()
-for i in range(199,-1,-1):
+for i in range(199, -1, -1):
     t.erase(i)
     t.validate()
-assert t.keys()==[]
+assert t.keys() == []
 ~~~
 
 Continue to [Tree applications](/DSA-Guide/Trees/Applications/) for ordered collections and range queries.

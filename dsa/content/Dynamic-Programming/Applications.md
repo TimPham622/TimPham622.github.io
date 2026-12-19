@@ -58,9 +58,9 @@ C++17
 using namespace std;
 
 // Keep only the two preceding staircase counts.
-class Solution{
+class Solution {
 public:
-    int climbStairs(int n){
+    int climbStairs(int n) {
         int older = 1;
         int previous = 1;
         for (int i = 2; i <= n; i++) {
@@ -78,7 +78,7 @@ Python
 ~~~python
 # Keep only the two preceding staircase counts.
 class Solution:
-    def climbStairs(self,n):
+    def climbStairs(self, n):
         older = 1
         previous = 1
         for i in range(2, n + 1):
@@ -127,12 +127,12 @@ C++17
 using namespace std;
 
 // Choose between skipping and taking the current house.
-class Solution{
+class Solution {
 public:
-    int rob(vector<int>& a){
+    int rob(vector<int>& values) {
         int older = 0;
         int previous = 0;
-        for (int value : a) {
+        for (int value : values) {
             int skip = previous;
             int take = older + value;
             int current = max(skip, take);
@@ -149,10 +149,10 @@ Python
 ~~~python
 # Choose between skipping and taking the current house.
 class Solution:
-    def rob(self,a):
+    def rob(self, values):
         older = 0
         previous = 0
-        for value in a:
+        for value in values:
             skip = previous
             take = older + value
             current = max(skip, take)
@@ -207,21 +207,23 @@ C++17
 using namespace std;
 
 // Scan capacities backwards so each number is used once.
-class Solution{
+class Solution {
 public:
-    bool canPartition(vector<int>& a){
+    bool canPartition(vector<int>& values) {
         int sum = 0;
-        for (int value : a) {
+        for (int value : values) {
             sum += value;
         }
-        if (sum % 2 != 0) return false;
+        if (sum % 2 != 0) {
+            return false;
+        }
         int target = sum / 2;
         vector<bool> reachable(target + 1, false);
         reachable[0] = true;
-        for (int value : a) {
-            for (int c = target; c >= value; c--) {
-                if (reachable[c - value]) {
-                    reachable[c] = true;
+        for (int value : values) {
+            for (int capacity = target; capacity >= value; capacity--) {
+                if (reachable[capacity - value]) {
+                    reachable[capacity] = true;
                 }
             }
         }
@@ -235,19 +237,19 @@ Python
 ~~~python
 # Scan capacities backwards so each number is used once.
 class Solution:
-    def canPartition(self,a):
+    def canPartition(self, values):
         total = 0
-        for value in a:
+        for value in values:
             total += value
         if total % 2 != 0:
             return False
         target = total // 2
         reachable = [False] * (target + 1)
         reachable[0] = True
-        for value in a:
-            for c in range(target, value - 1, -1):
-                if reachable[c - value]:
-                    reachable[c] = True
+        for value in values:
+            for capacity in range(target, value - 1, -1):
+                if reachable[capacity - value]:
+                    reachable[capacity] = True
         return reachable[target]
 ~~~
 :::

@@ -140,45 +140,57 @@ The functions return distance arrays. Dijkstra also accepts an optional parent o
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll=long long;
+using ll = long long;
 // Maintain the best known distance to each vertex.
-const ll INF=1LL<<60;
+const ll INF = 1LL << 60;
+
 struct Edge {
     int from;
     int to;
     ll weight;
 };
-using Graph=vector<vector<pair<int,ll>>>;
+
+using Graph = vector<vector<pair<int, ll>>>;
+
 // Expand the closest unsettled vertex first.
-vector<ll> dijkstra(const Graph& g,int s,vector<int>* parent=nullptr){
-    vector<ll>d(g.size(),INF);
-    if(parent)parent->assign(g.size(),-1);
-    priority_queue<pair<ll,int>,vector<pair<ll,int>>,greater<pair<ll,int>>>q;
-    d[s]=0;q.push({0,s});
-    while(!q.empty()){
+vector<ll> dijkstra(const Graph& g, int s, vector<int>* parent = nullptr) {
+    vector<ll> d(g.size(), INF);
+    if (parent) {
+        parent->assign(g.size(), -1);
+    }
+    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<pair<ll, int>>> q;
+    d[s] = 0;
+    q.push({0, s});
+    while (!q.empty()) {
         pair<ll, int> entry = q.top();
         q.pop();
         ll distance = entry.first;
         int u = entry.second;
-        if (distance != d[u]) continue;
+        if (distance != d[u]) {
+            continue;
+        }
         for (const pair<int, ll>& edge : g[u]) {
             int v = edge.first;
             ll weight = edge.second;
             ll candidate = distance + weight;
             if (candidate < d[v]) {
                 d[v] = candidate;
-                if (parent) (*parent)[v] = u;
+                if (parent) {
+                    (*parent)[v] = u;
+                }
                 q.push({d[v], v});
             }
         }
     }
     return d;
 }
+
 // Relax every edge repeatedly and check for negative cycles.
-optional<vector<ll>> bellman(int n,const vector<Edge>& edges,int s){
-    vector<ll>d(n,INF);d[s]=0;
-    for(int k=1;k<n;++k){
-        bool changed=false;
+optional<vector<ll>> bellman(int n, const vector<Edge>& edges, int s) {
+    vector<ll> d(n, INF);
+    d[s] = 0;
+    for (int k = 1; k < n; ++k) {
+        bool changed = false;
         for (const Edge& edge : edges) {
             int u = edge.from;
             int v = edge.to;
@@ -187,20 +199,24 @@ optional<vector<ll>> bellman(int n,const vector<Edge>& edges,int s){
                 changed = true;
             }
         }
-        if(!changed)break;
+        if (!changed) {
+            break;
+        }
     }
     for (const Edge& edge : edges) {
         int u = edge.from;
         int v = edge.to;
-        if (d[u] != INF && d[u] + edge.weight < d[v]) return nullopt;
+        if (d[u] != INF && d[u] + edge.weight < d[v]) {
+            return nullopt;
+        }
     }
     return d;
 }
 ~~~
 
 ~~~cpp-test
-int main(){
-    vector<Edge> e{{0,1,5},{0,2,2},{2,1,1},{1,3,3},{2,3,8}};
+int main() {
+    vector<Edge> e{{0, 1, 5}, {0, 2, 2}, {2, 1, 1}, {1, 3, 3}, {2, 3, 8}};
     Graph g(5);
     for (const Edge& edge : e) {
         g[edge.from].push_back({edge.to, edge.weight});
@@ -208,55 +224,62 @@ int main(){
     vector<int> parent;
     vector<ll> d = dijkstra(g, 0, &parent);
     assert((d == vector<ll>{0, 3, 2, 6, INF}));
-    assert(parent[3]==1 && parent[1]==2 && parent[2]==0 && parent[4]==-1);
-    assert(bellman(5,e,0).value()==d);
-    assert(bellman(3,{{0,1,2},{0,2,5},{2,1,-10}},0).value()[1]==-5);
-    assert(!bellman(3,{{0,1,1},{1,2,-2},{2,1,0}},0));
-    assert(bellman(3,{{1,2,-2},{2,1,0}},0).has_value());
+    assert(parent[3] == 1 && parent[1] == 2 && parent[2] == 0 && parent[4] == -1);
+    assert(bellman(5, e, 0).value() == d);
+    assert(bellman(3, {{0, 1, 2}, {0, 2, 5}, {2, 1, -10}}, 0).value()[1] == -5);
+    assert(!bellman(3, {{0, 1, 1}, {1, 2, -2}, {2, 1, 0}}, 0));
+    assert(bellman(3, {{1, 2, -2}, {2, 1, 0}}, 0).has_value());
 }
 ~~~
 
 ### Python
 ~~~python
 import heapq
+
 # Maintain the best known distance to each vertex.
-INF=float("inf")
+INF = float("inf")
+
+
 # Expand the closest unsettled vertex first.
-def dijkstra(g,s,parent=None):
-    d=[INF]*len(g);d[s]=0
+def dijkstra(g, s, parent=None):
+    d = [INF] * len(g)
+    d[s] = 0
     if parent is not None:
-        parent[:]=[-1]*len(g)
-    q=[(0,s)]
+        parent[:] = [-1] * len(g)
+    q = [(0, s)]
     while q:
-        du,u=heapq.heappop(q)
-        if du!=d[u]:
+        du, u = heapq.heappop(q)
+        if du != d[u]:
             continue
-        for v,w in g[u]:
-            if du+w<d[v]:
-                d[v]=du+w
+        for v, w in g[u]:
+            if du + w < d[v]:
+                d[v] = du + w
                 if parent is not None:
-                    parent[v]=u
-                heapq.heappush(q,(d[v],v))
+                    parent[v] = u
+                heapq.heappush(q, (d[v], v))
     return d
 
+
 # Follow predecessors backwards to reconstruct the path.
-def route(parent,d,s,t):
-    if d[t]==INF:
+def route(parent, d, s, t):
+    if d[t] == INF:
         return []
-    path=[t]
-    while path[-1]!=s:
+    path = [t]
+    while path[-1] != s:
         path.append(parent[path[-1]])
     return path[::-1]
 
+
 # Relax every edge repeatedly and check for negative cycles.
-def bellman(n,edges,s):
-    d=[INF]*n;d[s]=0
-    for _ in range(n-1):
-        changed=False
-        for u,v,w in edges:
-            if d[u]!=INF and d[u]+w<d[v]:
-                d[v]=d[u]+w
-                changed=True
+def bellman(n, edges, s):
+    d = [INF] * n
+    d[s] = 0
+    for _ in range(n - 1):
+        changed = False
+        for u, v, w in edges:
+            if d[u] != INF and d[u] + w < d[v]:
+                d[v] = d[u] + w
+                changed = True
         if not changed:
             break
     for u, v, w in edges:
@@ -266,20 +289,19 @@ def bellman(n,edges,s):
 ~~~
 
 ~~~python-test
-
-e=[(0,1,5),(0,2,2),(2,1,1),(1,3,3),(2,3,8)]
+e = [(0, 1, 5), (0, 2, 2), (2, 1, 1), (1, 3, 3), (2, 3, 8)]
 g = []
 for i in range(5):
     g.append([])
-for u,v,w in e:
-    g[u].append((v,w))
-parent=[]
-d=dijkstra(g,0,parent)
-assert d==bellman(5,e,0)==[0,3,2,6,INF]
-assert route(parent,d,0,3)==[0,2,1,3] and route(parent,d,0,4)==[]
-assert bellman(3,[(0,1,2),(0,2,5),(2,1,-10)],0)[1]==-5
-assert bellman(3,[(0,1,1),(1,2,-2),(2,1,0)],0) is None
-assert bellman(3,[(1,2,-2),(2,1,0)],0) is not None
+for u, v, w in e:
+    g[u].append((v, w))
+parent = []
+d = dijkstra(g, 0, parent)
+assert d == bellman(5, e, 0) == [0, 3, 2, 6, INF]
+assert route(parent, d, 0, 3) == [0, 2, 1, 3] and route(parent, d, 0, 4) == []
+assert bellman(3, [(0, 1, 2), (0, 2, 5), (2, 1, -10)], 0)[1] == -5
+assert bellman(3, [(0, 1, 1), (1, 2, -2), (2, 1, 0)], 0) is None
+assert bellman(3, [(1, 2, -2), (2, 1, 0)], 0) is not None
 ~~~
 
 
