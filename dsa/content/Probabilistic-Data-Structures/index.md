@@ -356,6 +356,9 @@ public:
         delete q;return true;
     }
 };
+~~~
+
+~~~cpp-test
 int main(){
     mt19937_64 rng(42);UniversalHash h(97,rng);assert(h(10)<97 && h(10)==h(10));
     Bloom b(10000,7);
@@ -487,6 +490,9 @@ class SkipList:
         for i in range(len(q.next)):
             u[i].next[i]=q.next[i]
         return True
+~~~
+
+~~~python-test
 
 h=UniversalHash(97,random.Random(42))
 assert 0<=h(10)<97 and h(10)==h(10)

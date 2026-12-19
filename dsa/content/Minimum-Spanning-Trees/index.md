@@ -199,6 +199,9 @@ optional<long long> prim(int n,const vector<Edge>& e){
     if(count!=n)return nullopt;
     return total;
 }
+~~~
+
+~~~cpp-test
 int main(){
     vector<Edge> e{{0,1,1},{0,2,2},{1,3,3},{1,2,4},{2,3,5}};
     assert(prim(4,e)==6 && kruskal(4,e)==6);
@@ -259,6 +262,9 @@ def prim(n,edges):
     if count != n:
         return None
     return total
+~~~
+
+~~~python-test
 
 e=[(0,1,1),(0,2,2),(1,3,3),(1,2,4),(2,3,5)]
 assert prim(4,e)==kruskal(4,e)==6

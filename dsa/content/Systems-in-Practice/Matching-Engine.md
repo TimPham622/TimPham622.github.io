@@ -228,6 +228,9 @@ public:
     }
 };
 
+~~~
+
+~~~cpp-test
 int main() {
     MatchingEngine engine;
     assert(engine.submit(1, 'S', 101, 5).empty());
@@ -365,6 +368,9 @@ class MatchingEngine:
                 insort(own_prices, price)
             own[price].append(Order(order_id, remaining))
         return trades
+~~~
+
+~~~python-test
 
 
 engine = MatchingEngine()

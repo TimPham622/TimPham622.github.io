@@ -141,6 +141,9 @@ double fractional(vector<Item> a,double capacity){
     }
     return value;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert(intervals({{0,7},{1,3},{3,5},{5,7}})==3);
     assert(intervals({})==0);
@@ -175,6 +178,9 @@ def fractional(a,capacity):
         if capacity<=0:
             break
     return value
+~~~
+
+~~~python-test
 
 assert intervals([(0,7),(1,3),(3,5),(5,7)])==3
 assert intervals([])==0

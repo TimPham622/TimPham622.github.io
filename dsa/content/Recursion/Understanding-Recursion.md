@@ -134,6 +134,9 @@ long long factorial(int n){
     return n*factorial(n-1);
 }
 
+~~~
+
+~~~cpp-test
 int main(){
     std::vector<int> a{4,7,2};
     assert(sum_first(a,3)==13);
@@ -157,6 +160,9 @@ def factorial(n):
     if n == 0:
         return 1
     return n * factorial(n-1)
+~~~
+
+~~~python-test
 
 a = [4,7,2]
 assert sum_first(a,3) == 13

@@ -25,6 +25,7 @@ run(
   [
     'builds the actual guide including foundational analysis and all lesson diagrams',
     'guide prose uses math and code delimiters for common notation',
+    'guide implementations display no assertions while hidden tests are retained',
     ...plan.groups,
   ],
   { DSA_CHANGED_ROUTES: JSON.stringify(plan.routes) },

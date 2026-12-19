@@ -250,6 +250,9 @@ public:
     std::optional<int> front() const { return get(0); }
     std::optional<int> pop_back(){ return erase(n-1); }
 };
+~~~
+
+~~~cpp-test
 int main(){
     List s;
     s.push(4); s.push(7);
@@ -370,6 +373,9 @@ class LinkedList:
 
     def pop_back(self):
         return self.erase(self.n-1)
+~~~
+
+~~~python-test
 
 s = LinkedList()
 s.push(4)

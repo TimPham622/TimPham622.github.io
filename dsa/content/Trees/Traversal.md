@@ -203,6 +203,9 @@ std::vector<int> bfs(Node* root) {
     return out;
 }
 
+~~~
+
+~~~cpp-test
 int main(){
     Node a{2}, b{6}, c{14}, d{4,&a,&b}, e{12,nullptr,&c}, root{8,&d,&e};
     std::vector<int> expected[]={{8,4,2,6,12,14},{2,4,6,8,12,14},{2,6,4,14,12,8}};
@@ -272,6 +275,9 @@ def bfs(root):
         if p.right is not None:
             q.append(p.right)
     return out
+~~~
+
+~~~python-test
 
 root = Node(8,Node(4,Node(2),Node(6)),Node(12,None,Node(14)))
 for order, expected in [

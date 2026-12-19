@@ -272,6 +272,9 @@ long long fib_memo(int n,std::vector<long long>& memo){
     return memo[n]=left+right;
 }
 
+~~~
+
+~~~cpp-test
 int main(){
     std::vector<int> a{1,3,5,9,12,15,18,22};
     assert(search(a,9,0,8)==3);
@@ -315,6 +318,9 @@ def fib_memo(n,memo):
     if memo[n] is None:
         memo[n] = fib_memo(n-1,memo)+fib_memo(n-2,memo)
     return memo[n]
+~~~
+
+~~~python-test
 
 a = [1,3,5,9,12,15,18,22]
 assert search(a,9,0,8) == 3

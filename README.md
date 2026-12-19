@@ -47,7 +47,7 @@ Use Node.js 22 (see `.nvmrc` and `package.json` engines). Run `npm ci` and `npm 
 | `npm run format:staged` | Format and re-stage only staged supported source files |
 | `npm run verify` | Run formatting, lint, types, tests, fixture build and browser tests |
 
-The bulk curriculum and integrated chapter example tests compile and execute up to two independent examples concurrently, with separate temporary directories and individual failure labels. All examples remain mandatory.
+The bulk curriculum and integrated chapter example tests compile and execute up to two independent examples concurrently, with separate temporary directories and individual failure labels. All examples remain mandatory. DSA implementation assertions and test-only drivers live in hidden Markdown test fences; the build renders only the visible code, and verification runs the reconstructed programs. See [hidden implementation tests](dsa/README.md#hidden-implementation-tests).
 
 Full-guide tests and CLI builds share verified TikZ outputs in the ignored `.cache/dsa-diagrams/` directory by default. Set `DSA_DIAGRAM_CACHE=off` for an uncached build or override the directory with `DSA_DIAGRAM_CACHE`. See [diagram caching](dsa/README.md#fast-publishing) for toolchain invalidation and CI behaviour.
 

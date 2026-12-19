@@ -197,6 +197,9 @@ std::optional<std::vector<int>> schedule(
     return order;
 }
 
+~~~
+
+~~~cpp-test
 int main() {
     auto result = schedule({{1, 1}, {2, 9}, {3, 5}}, {{1, 2}});
     assert(result && *result == (std::vector<int>{3, 1, 2}));
@@ -277,6 +280,9 @@ def schedule(tasks, dependencies):
     if len(order) != len(tasks):
         return None
     return order
+~~~
+
+~~~python-test
 
 
 assert schedule([(1, 1), (2, 9), (3, 5)], [(1, 2)]) == [3, 1, 2]

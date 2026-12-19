@@ -125,6 +125,9 @@ long long grid_sum(const vector<vector<int>>& a) {
     return total;
 }
 
+~~~
+
+~~~cpp-test
 int main() {
     vector<vector<int>> a{{2,4,1},{3,0,5}};
     assert(a[1][2]==5);
@@ -146,6 +149,9 @@ def grid_sum(a):
         for x in row:
             total += x
     return total
+~~~
+
+~~~python-test
 
 a = [[2,4,1],[3,0,5]]
 assert a[1][2]==5

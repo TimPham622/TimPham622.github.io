@@ -317,7 +317,13 @@ class RB {
     }
     // Exchange parent and child colours without changing black counts.
     static void flip(P& h){
+~~~
+
+~~~cpp-test
         assert(h && h->l && h->r);
+~~~
+
+~~~cpp-continue
         h->red=!h->red;h->l->red=!h->l->red;h->r->red=!h->r->red;
     }
     // Repair right-leaning links and consecutive red links after insertion.
@@ -388,6 +394,9 @@ class RB {
         if(!h)return;
         walk(h->l,out);out.push_back(h->key);walk(h->r,out);
     }
+~~~
+
+~~~cpp-test
     // Check ordering, red links and equal black heights.
     static int check(const P& h,long long lo,long long hi){
         if(!h)return 1;
@@ -397,6 +406,9 @@ class RB {
         int a=check(h->l,lo,h->key),b=check(h->r,h->key,hi);
         assert(a==b);return a+!h->red;
     }
+~~~
+
+~~~cpp-continue
 public:
     bool contains(int x)const{
         const Node* p=root.get();
@@ -414,10 +426,19 @@ public:
         if(root)root->red=false;
     }
     vector<int> keys()const{vector<int> out;walk(root,out);return out;}
+~~~
+
+~~~cpp-test
     void validate()const{
         assert(!red(root));check(root,-(1LL<<60),1LL<<60);
     }
+~~~
+
+~~~cpp-continue
 };
+~~~
+
+~~~cpp-test
 int main(){
     RB t;set<int> expected;mt19937 rng(23);
     for(int i=0;i<4000;++i){
@@ -591,6 +612,9 @@ class RB:
         walk(self.root)
         return out
 
+~~~
+
+~~~python-test
     def validate(self):
         assert not red(self.root)
         # Check ordering, red links and equal black heights.

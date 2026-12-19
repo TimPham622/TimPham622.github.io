@@ -325,6 +325,9 @@ long long range_sum(const vector<long long>& p, int l, int r) {
     return p[r]-p[l];
 }
 
+~~~
+
+~~~cpp-test
 int main() {
     auto result = pair_sum({1,3,4,7,9},11);
     assert(result && result->first==2 && result->second==3);
@@ -377,6 +380,9 @@ def build_prefix(a):
 # Subtract the earlier prefix to isolate the range.
 def range_sum(p,l,r):
     return p[r]-p[l]
+~~~
+
+~~~python-test
 
 assert pair_sum([1,3,4,7,9],11)==(2,3)
 assert pair_sum([],11) is None

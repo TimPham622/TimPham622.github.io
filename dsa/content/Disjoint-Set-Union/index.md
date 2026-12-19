@@ -122,6 +122,9 @@ struct DSU{
         return true;
     }
 };
+~~~
+
+~~~cpp-test
 int main(){
     DSU d(5);assert(d.groups==5);
     assert(d.unite(0,1) && d.unite(1,2) && d.unite(3,4));
@@ -156,6 +159,9 @@ class DSU:
         self.size[a]+=self.size[b]
         self.groups-=1
         return True
+~~~
+
+~~~python-test
 
 d=DSU(5)
 assert d.groups==5

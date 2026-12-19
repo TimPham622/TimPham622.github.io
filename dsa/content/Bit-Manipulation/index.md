@@ -178,6 +178,9 @@ vector<vector<int>> subsets(int n){
     }
     return out;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert(test(11,1) && !test(11,2));
     assert(set_bit(11,2)==15 && clear_bit(11,1)==9 && toggle(11,2)==15);
@@ -235,6 +238,9 @@ def subsets(n):
                 chosen.append(i)
         result.append(chosen)
     return result
+~~~
+
+~~~python-test
 
 assert test(11,1) and not test(11,2)
 assert set_bit(11,2)==15 and clear_bit(11,1)==9 and toggle(11,2)==15

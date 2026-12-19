@@ -196,6 +196,9 @@ optional<vector<ll>> bellman(int n,const vector<Edge>& edges,int s){
     }
     return d;
 }
+~~~
+
+~~~cpp-test
 int main(){
     vector<Edge> e{{0,1,5},{0,2,2},{2,1,1},{1,3,3},{2,3,8}};
     Graph g(5);
@@ -260,6 +263,9 @@ def bellman(n,edges,s):
         if d[u] != INF and d[u] + w < d[v]:
             return None
     return d
+~~~
+
+~~~python-test
 
 e=[(0,1,5),(0,2,2),(2,1,1),(1,3,3),(2,3,8)]
 g = []

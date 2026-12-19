@@ -247,6 +247,9 @@ public:
         std::vector<int> out; collect(root,out); return out;
     }
 };
+~~~
+
+~~~cpp-test
 int main(){
     BST t;
     for(int x:{8,4,12,2,6,10,14,6}) t.insert(x);
@@ -328,6 +331,9 @@ class BST:
                 walk(p.right)
         walk(self.root)
         return out
+~~~
+
+~~~python-test
 
 t = BST()
 for x in [8,4,12,2,6,10,14,6]:

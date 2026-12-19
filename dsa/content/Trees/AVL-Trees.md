@@ -279,6 +279,9 @@ class AVL {
         if(!p) return;
         clear(p->left); clear(p->right); delete p;
     }
+~~~
+
+~~~cpp-test
     // Verify ordering, stored heights and balance at each node.
     static int check(Node* p,long long low,long long high){
         if(!p) return -1;
@@ -287,6 +290,9 @@ class AVL {
         assert(l-r>=-1 && l-r<=1 && p->height==1+std::max(l,r));
         return p->height;
     }
+~~~
+
+~~~cpp-continue
 public:
     AVL()=default;
     AVL(const AVL&)=delete;
@@ -305,8 +311,17 @@ public:
     std::vector<int> keys() const{
         std::vector<int> out; collect(root,out); return out;
     }
+~~~
+
+~~~cpp-test
     void validate() const { check(root,LLONG_MIN,LLONG_MAX); }
+~~~
+
+~~~cpp-continue
 };
+~~~
+
+~~~cpp-test
 int main(){
     AVL t; std::set<int> expected; std::mt19937 rng(23);
     for(int i=0;i<1000;++i){
@@ -432,6 +447,9 @@ class AVL:
         walk(self.root)
         return out
 
+~~~
+
+~~~python-test
     def validate(self):
         # Verify ordering, stored heights and balance at each node.
         def check(p,low,high):

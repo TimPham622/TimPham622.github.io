@@ -292,6 +292,9 @@ public:
         head=prev;
     }
 };
+~~~
+
+~~~cpp-test
 int main() {
     List a;
     assert(!a.get(0) && !a.erase(0));
@@ -394,6 +397,9 @@ class LinkedList:
             prev = p
             p = following
         self.head = prev
+~~~
+
+~~~python-test
 
 a = LinkedList()
 assert a.get(0) is None and a.erase(0) is None

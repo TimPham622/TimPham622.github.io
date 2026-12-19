@@ -47,7 +47,7 @@ GitHub Actions validates the entire repository on source changes, manual or sche
 
 ## Building small systems
 
-The [Building small systems](/DSA-Guide/Systems-in-Practice/) Applications chapter adds three integrated lessons after Advanced topics: LRU cache, matching engine (limit-order book) and task scheduler. Each is a standalone Markdown article with lettered teaching sections, a single pseudocode derivation and complete C++17/Python programs. The source examples are checked by `scripts/system-implementations.test.mjs`, which compiles and runs the C++17 programs and runs their Python counterparts. Keep the examples aligned with their declared API and complexity assumptions when editing them. No additional JavaScript visualiser is required.
+The [Building small systems](/DSA-Guide/Systems-in-Practice/) Applications chapter adds three integrated lessons after Advanced topics: LRU cache, matching engine (limit-order book) and task scheduler. Each is a standalone Markdown article with lettered teaching sections, a single pseudocode derivation and C++17/Python implementations with hidden runnable test blocks. The source examples are checked by `scripts/system-implementations.test.mjs`, which compiles and runs the C++17 programs and runs their Python counterparts. Keep the examples aligned with their declared API and complexity assumptions when editing them. No additional JavaScript visualiser is required.
 
 ## Navigation
 
@@ -74,6 +74,23 @@ Contextual images retain their individual licences (not the repository's code li
 ## Shared header (all pages)
 
 The single header template is `dsa/templates/header.html`. The generator inserts it automatically into every route derived from `dsa/content/`, including the guide homepage, chapter indexes and all future lessons. Do not add header markup or separate HTML files to an article. Edit the template once to change every page. Each build validates that every generated page has exactly one identical header before the sidebar/article layout; tests also check newly discovered lessons. Existing design, links and navigation behaviour are unchanged.
+
+## Hidden implementation tests
+
+Keep implementation listings free of assertions and test-only drivers. The original source and automated checks retain the tests in adjacent Markdown fences:
+
+~~~~markdown
+~~~python
+def square(x):
+    return x * x
+~~~
+
+~~~python-test
+assert square(3) == 9
+~~~
+~~~~
+
+Use `cpp-test` for C++ (including its test-only main function). To preserve a check within a demonstration or class, place the test in a matching hidden fence and resume the visible listing with `cpp-continue` or `python-continue`. Each test/continuation fence must immediately follow the previous segment of the same language, with only blank lines between them. All fences use exactly three unindented tildes. The renderer joins visible segments, omits the test code completely from HTML and numbers only visible lines. Tests assemble the full program in source order and run via the existing executable checks. A hidden-test edit counts as an executable edit in the focused quality gate. The LeetCode slug-keyed harnesses remain separate.
 
 ## Collapsible worked solutions
 

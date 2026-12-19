@@ -3,6 +3,7 @@ import { readFile, writeFile, readdir, mkdir, rm, cp, copyFile } from 'node:fs/p
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
+import { prepareExampleMarkdown } from './dsa/example-tests.mjs';
 import katex from 'katex';
 import { contextMarkup, publishPhotos } from './dsa/context.mjs';
 import { heapTikz, rawTikz, diagramId } from './dsa/tikz.mjs';
@@ -247,6 +248,8 @@ export function renderMarkdown(source) {
       },
       code({ text, lang }) {
         const language = (lang || 'text').trim().split(/\s+/)[0];
+        if (/^(cpp|python)-(test|continue)$/.test(language))
+          throw new Error('Unprocessed example fence: ' + language);
         if (language === 'heap' || language === 'array') {
           const spec = JSON.parse(text);
           return diagramMarkup(
@@ -368,7 +371,7 @@ export function renderMarkdown(source) {
   });
   // Split only at a top-level heading token, never inside a code fence or callout.
   // Rendering the two parts in order preserves heading IDs and example numbering.
-  const tokens = md.lexer(source);
+  const tokens = md.lexer(prepareExampleMarkdown(source));
   const firstSection = tokens.findIndex(
     (token) => token.type === 'heading' && (token.depth === 2 || token.depth === 3),
   );

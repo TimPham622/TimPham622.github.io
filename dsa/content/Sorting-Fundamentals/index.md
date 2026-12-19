@@ -209,6 +209,9 @@ int lower(const vector<int>& a,int x){
     while(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]<x)lo=mid+1;else hi=mid;}
     return lo;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert(lower({2,4,4,7},4)==1 && lower({2,4,4,7},8)==4 && lower({},2)==0);
     for(vector<int> a:vector<vector<int>>{{},{5},{5,2,4,1},{3,-1,3,0},{1,2,3}}){
@@ -266,6 +269,9 @@ def lower(a,x):
         if a[mid]<x:lo=mid+1
         else:hi=mid
     return lo
+~~~
+
+~~~python-test
 
 assert lower([2,4,4,7],4)==1 and lower([2,4,4,7],8)==4 and lower([],2)==0
 for a in [[],[5],[5,2,4,1],[3,-1,3,0],[1,2,3]]:

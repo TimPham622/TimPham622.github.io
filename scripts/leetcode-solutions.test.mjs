@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifyProgram } from './dsa/executable-cache.mjs';
+import { prepareExampleMarkdown } from './dsa/example-tests.mjs';
 
 const content = fileURLToPath(new URL('../dsa/content/', import.meta.url));
 const harnesses = JSON.parse(
@@ -21,7 +22,9 @@ async function discoverSolutions() {
       if (entry.isDirectory()) {
         await visit(location);
       } else if (entry.isFile() && entry.name.endsWith('.md')) {
-        const source = await readFile(location, 'utf8');
+        const source = prepareExampleMarkdown(await readFile(location, 'utf8'), {
+          includeTests: true,
+        });
         const tokens = source.matchAll(
           /https:\/\/leetcode\.com\/problems\/([^/)\s]+)\/|^::: solution[^\n]*\n([\s\S]*?)^:::[ \t]*$/gm,
         );

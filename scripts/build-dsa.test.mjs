@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { buildGuide, renderMarkdown, guideHeader, assertSharedHeader } from './build-dsa.mjs';
 import { contextMarkup, verifyPhoto } from './dsa/context.mjs';
 import { verifyProgram } from './dsa/executable-cache.mjs';
+import { prepareExampleMarkdown } from './dsa/example-tests.mjs';
 import { configuredDiagramCache } from './dsa/diagram-cache.mjs';
 import { heapTikz, rawTikz, diagramId, compileDiagram } from './dsa/tikz.mjs';
 import { diagramDisplayWidth } from './dsa/diagram-sizing.mjs';
@@ -749,8 +750,16 @@ test('hash table implementation snippets handle collisions, updates, deletion, n
       new URL('../dsa/content/Hash-Tables/Implementation.md', import.meta.url),
       'utf8',
     );
-    const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~/gm)].map((m) => m[1]);
-    const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~/gm)].map((m) => m[1]);
+    const cpp = [
+      ...prepareExampleMarkdown(source, { includeTests: true }).matchAll(
+        /^~~~cpp\n([\s\S]*?)^~~~/gm,
+      ),
+    ].map((m) => m[1]);
+    const py = [
+      ...prepareExampleMarkdown(source, { includeTests: true }).matchAll(
+        /^~~~python\n([\s\S]*?)^~~~/gm,
+      ),
+    ].map((m) => m[1]);
     assert.equal(cpp.length, 3);
     assert.equal(py.length, 3);
     for (const [i, name] of ['ChainedMap', 'ProbingMap'].entries()) {
@@ -930,8 +939,16 @@ test('array examples compile and run in C++17 and Python', async () => {
         new URL('../dsa/content/Arrays/' + name + '.md', import.meta.url),
         'utf8',
       );
-      const cpp = [...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)];
-      const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)];
+      const cpp = [
+        ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(
+          /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+        ),
+      ];
+      const py = [
+        ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(
+          /^~~~python\n([\s\S]*?)^~~~$/gm,
+        ),
+      ];
       assert.equal(cpp.length, 1);
       assert.equal(py.length, 1);
       const cppFile = path.join(temp, name + '.cpp');
@@ -958,10 +975,16 @@ test('stack and queue library examples execute in both languages', async () => {
       new URL('../dsa/content/Stacks-and-Queues/index.md', import.meta.url),
       'utf8',
     );
-    const cpp = [...standaloneSource(src).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    const py = [...standaloneSource(src).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map(
-      (m) => m[1],
-    );
+    const cpp = [
+      ...prepareExampleMarkdown(standaloneSource(src), { includeTests: true }).matchAll(
+        /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+      ),
+    ].map((m) => m[1]);
+    const py = [
+      ...prepareExampleMarkdown(standaloneSource(src), { includeTests: true }).matchAll(
+        /^~~~python\n([\s\S]*?)^~~~$/gm,
+      ),
+    ].map((m) => m[1]);
     assert.equal(cpp.length, 1);
     assert.equal(py.length, 1);
     for (let i = 0; i < cpp.length; i++) {
@@ -1181,10 +1204,18 @@ test('linked list implementations execute in C++17 and Python', async () => {
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~python\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     assert.equal(cpp.length, 2);
     assert.equal(py.length, 2);
@@ -1329,10 +1360,18 @@ test('tree traversal, BST and AVL implementations execute in C++17 and Python', 
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~python\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     assert.equal(cpp.length, 3);
     assert.equal(py.length, 3);
@@ -1390,8 +1429,14 @@ test('connection representations preserve edges, direction, isolated nodes and z
       new URL('../dsa/content/Representing-Connections/index.md', import.meta.url),
       'utf8',
     );
-    const cpp = [...src.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    const py = [...src.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    const cpp = [
+      ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm),
+    ].map((m) => m[1]);
+    const py = [
+      ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(
+        /^~~~python\n([\s\S]*?)^~~~$/gm,
+      ),
+    ].map((m) => m[1]);
     assert.equal(cpp.length, 1);
     assert.equal(py.length, 1);
     const cf = path.join(temp, 'connections.cpp');
@@ -1414,10 +1459,18 @@ test('recursion examples execute in C++17 and Python', async () => {
       ),
     );
     const cpp = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     const py = pages.flatMap((s) =>
-      [...standaloneSource(s).matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]),
+      [
+        ...prepareExampleMarkdown(standaloneSource(s), { includeTests: true }).matchAll(
+          /^~~~python\n([\s\S]*?)^~~~$/gm,
+        ),
+      ].map((m) => m[1]),
     );
     assert.equal(cpp.length, 3);
     assert.equal(py.length, 3);
@@ -1446,8 +1499,16 @@ async function collectExamples(routes, expectedCount) {
   for (const route of routes) {
     if (selected && !selected.includes(route)) continue;
     const source = await readFile(new URL('../dsa/content/' + route, import.meta.url), 'utf8');
-    const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
-    const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+    const cpp = [
+      ...prepareExampleMarkdown(source, { includeTests: true }).matchAll(
+        /^~~~cpp\n([\s\S]*?)^~~~$/gm,
+      ),
+    ].map((m) => m[1]);
+    const py = [
+      ...prepareExampleMarkdown(source, { includeTests: true }).matchAll(
+        /^~~~python\n([\s\S]*?)^~~~$/gm,
+      ),
+    ].map((m) => m[1]);
     assert.ok(cpp.length >= expectedCount(route), route + ': missing existing examples');
     assert.equal(py.length, cpp.length, route);
     for (let i = 0; i < cpp.length; i++) {
@@ -1568,4 +1629,85 @@ test('guide prose uses math and code delimiters for common notation', async () =
   assert.match(rendered, /class="katex"/);
   assert.match(rendered, /<code>uint32_t<\/code>/);
   assert.doesNotMatch(rendered, /<p>[^<]*Time is O\(VE\+V\)/);
+});
+
+test('priority queue examples execute in C++17 and Python', async () => {
+  const source = prepareExampleMarkdown(
+    standaloneSource(
+      await readFile(new URL('../dsa/content/Heaps/Priority-Queues.md', import.meta.url), 'utf8'),
+    ),
+    { includeTests: true },
+  );
+  const cpp = [...source.matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+  const py = [...source.matchAll(/^~~~python\n([\s\S]*?)^~~~$/gm)].map((m) => m[1]);
+  assert.equal(cpp.length, 3);
+  assert.equal(py.length, 3);
+  for (let i = 0; i < cpp.length; i++) {
+    await executeExample({ cpp: cpp[i], py: py[i] });
+  }
+});
+
+test('hidden Markdown tests and continuation fences produce one clean code listing', () => {
+  const source = [
+    '~~~python',
+    'def f():',
+    '    return 1',
+    '~~~',
+    '',
+    '~~~python-test',
+    'assert f() == 1',
+    '~~~',
+    '',
+    '~~~python-continue',
+    'value = f()',
+    '~~~',
+    '',
+    '~~~python-test',
+    'assert value == 1',
+    '~~~',
+  ].join('\n');
+  const { html } = renderMarkdown(source);
+  assert.equal((html.match(/class="code-block"/g) || []).length, 1);
+  assert.doesNotMatch(html, /assert|python-test|python-continue/);
+  assert.match(html, /value/);
+  const executable = prepareExampleMarkdown(source, { includeTests: true });
+  assert.equal(
+    executable,
+    '~~~python\ndef f():\n    return 1\nassert f() == 1\nvalue = f()\nassert value == 1\n~~~',
+  );
+  assert.throws(() => renderMarkdown('~~~python-test\nassert False\n~~~'), /Orphan/);
+  assert.throws(() => renderMarkdown(source.replace('python-test', 'cpp-test')), /Invalid/);
+  assert.throws(() => renderMarkdown(source.replace('python-test', 'python-continue')), /Invalid/);
+  assert.throws(() => renderMarkdown(source.slice(0, -3)), /Unclosed/);
+});
+
+test('guide implementations display no assertions while hidden tests are retained', async () => {
+  const root = new URL('../dsa/content/', import.meta.url);
+  let hidden = 0;
+  async function audit(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const url = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+      if (entry.isDirectory()) {
+        await audit(url);
+        continue;
+      }
+      if (!entry.name.endsWith('.md')) continue;
+      const source = await readFile(url, 'utf8');
+      const visible = prepareExampleMarkdown(source);
+      const full = prepareExampleMarkdown(source, { includeTests: true });
+      for (const [, code] of visible.matchAll(/^~~~(?:cpp|python)\n([\s\S]*?)^~~~$/gm)) {
+        assert.doesNotMatch(code, /\bassert\b/, url.pathname);
+      }
+      if (/^~~~(?:cpp|python)-test$/m.test(source)) {
+        assert.match(full, /\bassert\b/, url.pathname);
+        const { html } = renderMarkdown(source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, ''));
+        for (const [, code] of html.matchAll(/<pre><code>([\s\S]*?)<\/code><\/pre>/g)) {
+          assert.doesNotMatch(code, /\bassert\b/, url.pathname);
+        }
+        hidden++;
+      }
+    }
+  }
+  await audit(root);
+  assert.ok(hidden > 0);
 });

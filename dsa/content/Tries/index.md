@@ -161,6 +161,9 @@ public:
         vector<string> out;int p=follow(s);if(p>=0)collect(p,s,out);return out;
     }
 };
+~~~
+
+~~~cpp-test
 int main(){
     Trie t;
     for (string word : {"cat", "car", "care", "dog"}) {
@@ -244,6 +247,9 @@ class Trie:
         if p is not None:
             walk(p,s)
         return out
+~~~
+
+~~~python-test
 
 t=Trie()
 for s in ["cat","car","care","dog"]:

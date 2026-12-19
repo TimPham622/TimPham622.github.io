@@ -286,23 +286,47 @@ int main() {
     s.push(7);
     int last = s.top();
     s.pop();
+~~~
+
+~~~cpp-test
     assert(last == 7 && s.top() == 4);
+~~~
+
+~~~cpp-continue
 
     std::queue<int> q;
     q.push(4);
     q.push(7);
     int first = q.front();
     q.pop();
+~~~
+
+~~~cpp-test
     assert(first == 4 && q.front() == 7);
+~~~
+
+~~~cpp-continue
 
     std::deque<int> d;
     d.push_back(7);
     d.push_front(4);
     d.push_back(2);
+~~~
+
+~~~cpp-test
     assert(d.front() == 4 && d.back() == 2);
+~~~
+
+~~~cpp-continue
     d.pop_front();
     d.pop_back();
+~~~
+
+~~~cpp-test
     assert(d.size() == 1 && d.front() == 7);
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -316,21 +340,42 @@ s = []
 s.append(4)
 s.append(7)
 last = s.pop()
+~~~
+
+~~~python-test
 assert last == 7 and s[-1] == 4
+~~~
+
+~~~python-continue
 
 q = deque()
 q.append(4)
 q.append(7)
 first = q.popleft()
+~~~
+
+~~~python-test
 assert first == 4 and q[0] == 7
+~~~
+
+~~~python-continue
 
 d = deque()
 d.append(7)
 d.appendleft(4)
 d.append(2)
+~~~
+
+~~~python-test
 assert d[0] == 4 and d[-1] == 2
+~~~
+
+~~~python-continue
 d.popleft()
 d.pop()
+~~~
+
+~~~python-test
 assert len(d) == 1 and d[0] == 7
 ~~~
 

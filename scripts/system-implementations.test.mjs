@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 import { verifyProgram } from './dsa/executable-cache.mjs';
+import { prepareExampleMarkdown } from './dsa/example-tests.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const chapter = path.join(root, 'dsa/content/Systems-in-Practice');
 
@@ -15,7 +16,9 @@ for (const [filename, label] of [
   ['Task-Scheduler.md', 'task scheduler'],
 ]) {
   test(label + ' examples run in C++17 and Python', { timeout: 45_000 }, async () => {
-    const source = await readFile(path.join(chapter, filename), 'utf8');
+    const source = prepareExampleMarkdown(await readFile(path.join(chapter, filename), 'utf8'), {
+      includeTests: true,
+    });
     const cpp = /~~~cpp\n([\s\S]*?)\n~~~/g;
     const python = /~~~python\n([\s\S]*?)\n~~~/g;
     const cppBlocks = [...source.matchAll(cpp)].map((match) => match[1]);

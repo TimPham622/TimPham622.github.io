@@ -320,6 +320,9 @@ public:
     }
 };
 
+~~~
+
+~~~cpp-test
 int main() {
     MaxPriorityQueue q;
     for (int x : {4, 10, 3, 5, 1, 8, 2, 12}) q.push(x);
@@ -341,12 +344,26 @@ using namespace std;
 int main() {
     std::priority_queue<int> max_q;
     for (int p : {2, 5, 9}) max_q.push(p);
-    assert(max_q.top() == 9);
+    int largest = max_q.top();
+~~~
+
+~~~cpp-test
+    assert(largest == 9);
+~~~
+
+~~~cpp-continue
     max_q.pop();
 
     std::priority_queue<int, std::vector<int>, std::greater<int>> min_q;
     for (int p : {2, 5, 9}) min_q.push(p);
-    assert(min_q.top() == 2);
+    int smallest = min_q.top();
+~~~
+
+~~~cpp-test
+    assert(smallest == 2);
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -367,11 +384,18 @@ int main() {
     jobs.emplace(9, -arrival++, "User request");
     jobs.emplace(5, -arrival++, "Print report");
 
-    for (const std::string name :
-         {"User request", "Download", "Print report", "Backup"}) {
-        assert(std::get<2>(jobs.top()) == name);
+    std::vector<std::string> order;
+    while (!jobs.empty()) {
+        order.push_back(std::get<2>(jobs.top()));
         jobs.pop();
     }
+~~~
+
+~~~cpp-test
+    assert((order == std::vector<std::string>{"User request", "Download", "Print report", "Backup"}));
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -422,6 +446,9 @@ class MaxPriorityQueue:
             self.a[i], self.a[child] = self.a[child], self.a[i]
             i = child
         return result
+~~~
+
+~~~python-test
 
 
 q = MaxPriorityQueue()
@@ -444,14 +471,25 @@ import heapq
 # Heapify priorities before removing the smallest.
 min_q = [2, 5, 9]
 heapq.heapify(min_q)
-assert heapq.heappop(min_q) == 2
+smallest = heapq.heappop(min_q)
+~~~
+
+~~~python-test
+assert smallest == 2
+~~~
+
+~~~python-continue
 
 # Negate integer priorities to simulate a max-heap.
 max_q = []
 for p in [2, 5, 9]:
     heapq.heappush(max_q, -p)
 
-assert -heapq.heappop(max_q) == 9
+largest = -heapq.heappop(max_q)
+~~~
+
+~~~python-test
+assert largest == 9
 ~~~
 
 Named jobs. Store (-priority, arrival, name). The smallest tuple now represents the most urgent priority and, for tied priorities, the earliest arrival number.
@@ -472,6 +510,9 @@ while jobs:
     _, _, name = heapq.heappop(jobs)
     order.append(name)
 
+~~~
+
+~~~python-test
 assert order == ["User request", "Download", "Print report", "Backup"]
 ~~~
 

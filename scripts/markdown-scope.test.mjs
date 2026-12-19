@@ -61,12 +61,25 @@ test('selects known executable groups and only changed problem slugs', () => {
   assert.deepEqual(plan.routes, ['Arrays/Advanced-Patterns.md']);
   assert.deepEqual(plan.groups, ['six integrated chapter extensions execute in C++17 and Python']);
   assert.deepEqual(plan.systems, ['LRU cache examples run in C++17 and Python']);
-  assert.equal(classifyChanges([page('Heaps/Priority-Queues.md', pair, edited)]).mode, 'full');
+  assert.equal(classifyChanges([page('Heaps/Construction.md', pair, edited)]).mode, 'full');
   assert.equal(classifyChanges([page('Arrays/Operations.md', pair, '')]).mode, 'full');
   assert.equal(
     classifyChanges([
       page('Tries/Applications.md', old, next.replace('problems/second/', 'problems/third/')),
     ]).mode,
+    'full',
+  );
+});
+
+test('hidden assertion changes select the executable gate', () => {
+  const before = '~~~python\ndef f(): return 1\n~~~\n\n~~~python-test\nassert f() == 1\n~~~\n';
+  const after = before.replace('== 1', '== 2');
+  const plan = classifyChanges([page('Arrays/Patterns.md', before, after)]);
+  assert.equal(plan.mode, 'examples');
+  assert.deepEqual(plan.groups, ['array examples compile and run in C++17 and Python']);
+  assert.equal(
+    classifyChanges([page('Arrays/Patterns.md', before, after.replace('python-test', 'cpp-test'))])
+      .mode,
     'full',
   );
 });

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepareExampleMarkdown } from './example-tests.mjs';
 
 const lesson = /^dsa\/content\/(?:[^/]+\/)*[^/]+\.md$/;
 const documentation = new Set([
@@ -77,6 +78,7 @@ register('six integrated chapter extensions execute in C++17 and Python', [
   'Bit-Manipulation/index.md',
   'Searching/index.md',
 ]);
+register('priority queue examples execute in C++17 and Python', ['Heaps/Priority-Queues.md']);
 const systemSuites = new Map([
   ['Systems-in-Practice/LRU-Cache.md', 'LRU cache examples run in C++17 and Python'],
   ['Systems-in-Practice/Matching-Engine.md', 'matching engine examples run in C++17 and Python'],
@@ -123,6 +125,7 @@ function executableBlocks(source) {
 }
 
 function inspect(source) {
+  source = prepareExampleMarkdown(source, { includeTests: true });
   const all = fences(source);
   const unsupported = all.filter(
     (block) => !visual.has(block.info.split(/\s+/)[0]) && !/^(cpp|python)$/.test(block.info),

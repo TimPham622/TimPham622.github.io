@@ -187,6 +187,9 @@ std::vector<int> trace_iterative(int n){
     return out;
 }
 
+~~~
+
+~~~cpp-test
 int main(){
     std::vector<int> out;
     trace(3,out);
@@ -224,6 +227,9 @@ def trace_iterative(n):
     while s:
         out.append(s.pop())
     return out
+~~~
+
+~~~python-test
 
 out = []
 trace(3,out)

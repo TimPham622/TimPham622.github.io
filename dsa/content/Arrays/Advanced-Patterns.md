@@ -338,6 +338,9 @@ vector<vector<ll>> prefix2(const vector<vector<int>>& a){
 ll rectangle(const vector<vector<ll>>& p,int r,int c,int R,int C){
     return p[R][C]-p[r][C]-p[R][c]+p[r][c];
 }
+~~~
+
+~~~cpp-test
 int main(){
     vector<int>a{1,1,2,2,4};int n=unique_prefix(a);assert(n==3 && a[2]==4);
     assert(longest_unique("abca")==3 && longest_unique("")==0);
@@ -432,6 +435,9 @@ def prefix2(a):
 # Subtract overlapping prefix regions to isolate the rectangle.
 def rectangle(p,r,c,R,C):
     return p[R][C]-p[r][C]-p[R][c]+p[r][c]
+~~~
+
+~~~python-test
 
 a=[1,1,2,2,4]
 assert unique_prefix(a)==3 and a[:3]==[1,2,4]

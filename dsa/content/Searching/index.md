@@ -322,6 +322,9 @@ ll max_distance(vector<int> a, int balls) {
     }
     return left;
 }
+~~~
+
+~~~cpp-test
 int main(){
     vector<int>a{1,4,4,4,7};
     assert(linear(a,4)==1 && exact(a,4)==1 && exact(a,8)==-1);
@@ -417,6 +420,9 @@ def max_distance(a, balls):
         else:
             right = mid - 1
     return left
+~~~
+
+~~~python-test
 
 a=[1,4,4,4,7]
 assert linear(a,4)==exact(a,4)==1 and exact(a,8)==-1

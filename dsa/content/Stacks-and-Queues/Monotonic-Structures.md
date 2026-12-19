@@ -156,6 +156,9 @@ vector<int> window_max(const vector<int>& a,int k){
     }
     return out;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert((next_greater({2,1,4,3})==vector<int>{2,2,-1,-1}));
     assert((next_greater({2,2,3})==vector<int>{2,2,-1}));
@@ -209,6 +212,9 @@ def window_max(a,k):
         if i>=k-1:
             out.append(a[q[0]])
     return out
+~~~
+
+~~~python-test
 
 assert next_greater([2,1,4,3])==[2,2,-1,-1]
 assert next_greater([2,2,3])==[2,2,-1]

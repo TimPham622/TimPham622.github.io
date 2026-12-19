@@ -286,6 +286,9 @@ void heap_sort(vector<int>& a){
     for(int i=n/2-1;i>=0;--i)sift(a,i,n);
     for(int end=n-1;end>0;--end){swap(a[0],a[end]);sift(a,0,end);}
 }
+~~~
+
+~~~cpp-test
 int main(){
     for(int n=0;n<80;++n){
         vector<int> a(n);
@@ -387,6 +390,9 @@ def heap_sort(a):
     for end in range(len(a)-1,0,-1):
         a[0],a[end]=a[end],a[0]
         sift(a,0,end)
+~~~
+
+~~~python-test
 
 for n in range(80):
     a=[rng.randrange(-10,11) for _ in range(n)]

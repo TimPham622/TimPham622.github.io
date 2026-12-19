@@ -217,6 +217,9 @@ vector<vector<int>> reduction(const vector<vector<int>>& adj){
         if(i!=j)w[i][j]=adj[i][j]?1:2;
     return w;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert(sat(3,{{1,2},{-1,3}}));
     assert(!sat(1,{{1},{-1}}) && !sat(0,{{}}) && sat(0,{}));
@@ -294,6 +297,9 @@ def reduction(adj):
                 row.append(2)
         weights.append(row)
     return weights
+~~~
+
+~~~python-test
 
 assert sat(3,[[1,2],[-1,3]])
 assert not sat(1,[[1],[-1]]) and not sat(0,[[]]) and sat(0,[])

@@ -245,6 +245,9 @@ int knapsack(const vector<int>& w,const vector<int>& v,int W){
         for(int c=W;c>=w[i];--c)d[c]=max(d[c],v[i]+d[c-w[i]]);
     return d[W];
 }
+~~~
+
+~~~cpp-test
 int main(){
     for(int n=0;n<=30;++n)assert(top_down(n)==bottom_up(n));
     assert(bottom_up(5)==8);
@@ -315,6 +318,9 @@ def knapsack(w,v,W):
         for c in range(W,wi-1,-1):
             d[c]=max(d[c],vi+d[c-wi])
     return d[W]
+~~~
+
+~~~python-test
 
 for n in range(31):
     assert top_down(n)==bottom_up(n)

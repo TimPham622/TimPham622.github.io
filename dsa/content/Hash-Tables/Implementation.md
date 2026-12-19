@@ -322,31 +322,62 @@ long long count_sum(const vector<int>& a, long long target) {
 
 // Compare map and set operations using standard containers.
 int main() {
+~~~
+
+~~~cpp-test
     assert(longest_unique("abca") == 3);
     assert(longest_unique("") == 0);
     assert(count_sum({1, -1, 1}, 1) == 3);
     assert(count_sum({0, 0}, 0) == 3);
+~~~
+
+~~~cpp-continue
 
     std::unordered_map<int, std::string> lockers;
     lockers[12] = "A31";
     lockers.insert_or_assign(12, "A50");
 
     std::unordered_map<int, std::string>::iterator it = lockers.find(12);
+~~~
+
+~~~cpp-test
     assert(it != lockers.end() && it->second == "A50");
     assert(lockers.find(19) == lockers.end());
     assert(lockers.size() == 1);
+~~~
+
+~~~cpp-continue
     for (const std::pair<const int, std::string>& entry : lockers) {
+        std::cout << entry.first << ": " << entry.second << '\n';
+~~~
+
+~~~cpp-test
         assert(entry.first == 12 && entry.second == "A50");
+~~~
+
+~~~cpp-continue
     }
     lockers.erase(12);
 
     std::unordered_set<int> seen;
     seen.insert(12);
     seen.insert(12);
+~~~
+
+~~~cpp-test
     assert(seen.size() == 1);
     assert(seen.count(12) != 0);
+~~~
+
+~~~cpp-continue
     seen.erase(12);
+~~~
+
+~~~cpp-test
     assert(seen.empty());
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -540,29 +571,57 @@ def count_sum(a, target):
         frequency[prefix] += 1
     return answer
 
+~~~
+
+~~~python-test
 assert longest_unique("abca") == 3
 assert longest_unique("") == 0
 assert count_sum([1, -1, 1], 1) == 3
 assert count_sum([0, 0], 0) == 3
+~~~
+
+~~~python-continue
 
 # Compare dictionary and set operations.
 lockers = {}
 lockers[12] = "A31"
 lockers[12] = "A50"
+~~~
+
+~~~python-test
 assert lockers.get(12) == "A50"
 assert 19 not in lockers
 assert lockers.get(19, "missing") == "missing"
 assert len(lockers) == 1
+~~~
+
+~~~python-continue
 for key, value in lockers.items():
+    print(key, value)
+~~~
+
+~~~python-test
     assert (key, value) == (12, "A50")
+~~~
+
+~~~python-continue
 lockers.pop(12, None)
 
 seen = set()
 seen.add(12)
 seen.add(12)
+~~~
+
+~~~python-test
 assert len(seen) == 1
 assert 12 in seen
+~~~
+
+~~~python-continue
 seen.discard(12)
+~~~
+
+~~~python-test
 assert not seen
 ~~~
 

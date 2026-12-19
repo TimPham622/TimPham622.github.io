@@ -271,6 +271,9 @@ optional<vector<int>> topo(const Graph& g){
     if(out.size()!=g.size())return nullopt;
     return out;
 }
+~~~
+
+~~~cpp-test
 int main(){
     Graph g{{1,2},{0,2,3},{0,1},{1},{}};
     auto [d,p]=bfs(g,0);assert((d==vector<int>{0,1,1,2,-1}));assert(p[3]==1);
@@ -385,6 +388,9 @@ def topo(g):
     if len(out) != len(g):
         return None
     return out
+~~~
+
+~~~python-test
 
 g=[[1,2],[0,2,3],[0,1],[1],[]]
 d,p=bfs(g,0)

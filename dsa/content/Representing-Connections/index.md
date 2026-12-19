@@ -314,6 +314,9 @@ vector<Edge> from_adj(const Adj& adj, bool directed) {
     return edges;
 }
 
+~~~
+
+~~~cpp-test
 int main() {
     vector<Edge> edges{{0,1,5},{0,2,1},{1,2,0},{1,3,-2}};
     Matrix m = to_matrix(5, edges, false);
@@ -376,6 +379,9 @@ def from_adj(adj, directed=False):
             if directed or u < v:
                 edges.append((u, v, weight))
     return edges
+~~~
+
+~~~python-test
 
 edges = [(0,1,5), (0,2,1), (1,2,0), (1,3,-2)]
 m = to_matrix(5, edges)

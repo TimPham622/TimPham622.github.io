@@ -221,6 +221,9 @@ public:
     }
 };
 
+~~~
+
+~~~cpp-test
 int main() {
     LRUCache cache(2);
     cache.put(1, 10);
@@ -322,6 +325,9 @@ class LRUCache:
             oldest = self.head.next
             self._unlink(oldest)
             del self.nodes[oldest.key]
+~~~
+
+~~~python-test
 
 
 cache = LRUCache(2)

@@ -160,6 +160,9 @@ int cycle_length(Node* head){
     for(Node* q=p->next;q!=p;q=q->next)++n;
     return n;
 }
+~~~
+
+~~~cpp-test
 int main(){
     Node a{1},b{1},c{2},d{3},e{4};
     a.next=&b;b.next=&c;c.next=&d;d.next=&e;
@@ -216,6 +219,9 @@ def cycle_length(head):
         n+=1
         q=q.next
     return n
+~~~
+
+~~~python-test
 
 a,b,c,d,e=[Node(x) for x in [1,1,2,3,4]]
 a.next=b;b.next=c;c.next=d;d.next=e

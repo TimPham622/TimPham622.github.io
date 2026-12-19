@@ -242,6 +242,9 @@ long long search(const Graph& g,int s,int goal,const vector<int>& h,bool greedy)
     }
     return -1;
 }
+~~~
+
+~~~cpp-test
 int main(){
     vector<int> chosen;vector<vector<int>> out;
     subsets({1,2,3},0,chosen,out);assert(out.size()==8 && chosen.empty());
@@ -320,6 +323,9 @@ def search(g,s,goal,h,greedy=False):
                     priority += d[v]
                 heapq.heappush(q, (priority, d[v], v))
     return -1
+~~~
+
+~~~python-test
 
 assert len(subsets([1,2,3]))==8 and subsets([])==[[]]
 b=[[5,3,0,0,7,0,0,0,0],[6,0,0,1,9,5,0,0,0],[0,9,8,0,0,0,0,6,0],

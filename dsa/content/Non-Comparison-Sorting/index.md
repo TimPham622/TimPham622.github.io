@@ -162,6 +162,9 @@ vector<double> bucket(const vector<double>& a){
     }
     return out;
 }
+~~~
+
+~~~cpp-test
 int main(){
     assert((counting({3,1,2,1,0},4)==vector<int>{0,1,1,2,3}));
     assert(counting({},0).empty());
@@ -225,6 +228,9 @@ def bucket(a):
             row[j]=x
         out.extend(row)
     return out
+~~~
+
+~~~python-test
 
 assert counting([3,1,2,1,0],4)==[0,1,1,2,3]
 assert counting([],0)==[]
