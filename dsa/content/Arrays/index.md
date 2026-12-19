@@ -5,15 +5,9 @@ order: 3
 description: Use indexed sequences, common operations, two pointers, sliding windows, prefix sums and grids.
 ---
 
-An array stores a sequence of values that we access by index.
+An array stores a sequence of values that we access by index. An index essentially is the n'th position in the sequence.
 
-When you enter measurements into a calculator's statistics list, each observation gets a position. You can refer to the third observation without naming every observation separately. An array is the same idea made available to a program.
-
-We can also look at a time-series table this way. Each time has a corresponding measurement. If the measurements are equally spaced in time, we can often store the values in order and use their indices to tell which time they belong to.
-
-Imagine we're recording a temperature every day at a weather station. We might want the reading from a particular day, or we might want to add tomorrow's reading and find the warmest three-day period. If we gave each day its own variable, we'd have to keep changing the program as the number of days grew.
-
-An array stores values in numbered positions. Knowing a position lets us read or change its value directly.
+An array stores values in numbered positions. Knowing a position lets us read or change its value directly. In C++ and Python, we start the index at 0.
 
 ~~~array
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The third reading is at index 2."}

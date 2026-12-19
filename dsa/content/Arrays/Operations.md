@@ -10,15 +10,13 @@ Array operations read, search or change an indexed sequence.
 
 An index identifies a position; the value is what we store there.
 
-A function table has inputs and outputs. An array can be viewed as a function from a finite set of integer indices to stored values. Unlike a formula such as $f(x)=2x+1$, the values need not follow a pattern: the computer remembers each entry separately. Knowing the index is enough to read the corresponding value. Knowing the value is not necessarily enough to recover an index, because several indices may contain equal values.
-
-Store five daily temperatures in an array called A.
+An example to use can be to store five daily temperatures in an array called A. Let's just start with $0$ being 'Monday' and so on.
 
 ~~~array
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The highlighted value is 19 at index 2."}
 ~~~
 
-An index is the number of a position. Both C++ and Python start counting positions at 0. If there are $n$ values, the valid nonnegative indices run from 0 to $n-1$.
+An **index** is the number of a position. Both C++ and Python start counting positions at 0. If there are $n$ values, the valid nonnegative indices run from 0 to $n-1$.
 
 ~~~pseudocode
 A ← [18, 21, 19, 24, 22]
@@ -27,7 +25,9 @@ temperature ← A[2]
 A[2] ← 20
 ~~~
 
-We can read `A[2]` to get 19, then replace that entry with 20 in the last instruction. The length hasn't changed, and we haven't had to visit any of the entries before it.
+This means that `A[2]` would produce 19.
+
+If we replace that entry with 20 in the last instruction, the length would not change, and we haven't had to visit any of the entries before it.
 
 ::: note Valid indices
 An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A)` - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
@@ -35,7 +35,9 @@ An empty array has no valid positions. The last position of a nonempty array is 
 
 ## B. Reading every value
 
-To add all readings, visit every value. This is called traversal.
+To add all readings, visit every value. This is called traversal. 
+
+A traversal would be useful for a function where it will apply an operation to each element in that array.
 
 ~~~pseudocode
 FUNCTION total(A)
@@ -45,7 +47,7 @@ FUNCTION total(A)
     RETURN result
 ~~~
 
-If we need the positions as well as the values, use an index.
+If we need the positions as well as the values, use an index. Use when the position of the element matters, such as updating an element.
 
 ~~~pseudocode
 FOR i FROM 0 TO LENGTH(A) - 1
@@ -82,8 +84,6 @@ Repeated values are allowed. The procedure returns the first match or a separate
 
 Insertion and removal may require shifting other entries.
 
-Picture a ranked results table with no empty rows. When a late result belongs near the top, we have to move all the rows beneath it down to make room. Compare that with changing a name in a row that's already there. Nothing else needs to move. That's the difference between an array update by index, which can take constant time, and a middle insertion, which may take linear time.
-
 Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
 
 ::: example Insertion
@@ -93,7 +93,12 @@ Insert 9 at index 1 in `[4, 7, 2]`.
 {"values":[4,7,2],"highlight":[1,2],"caption":"Move 7 and 2 one place right."}
 ~~~
 
-I'd start at the right-hand end when making room for this new entry. Move 2 to index 3, then 7 to index 2, and finally put 9 at index 1. Working from the right means we don't accidentally overwrite a value before we've moved it.
+I'd start at the right-hand end when making room for this new entry. 
+* Move 2 to index 3 
+* Then 7 to index 2
+* Finally put 9 at index 1. 
+
+Working from the right means we don't accidentally overwrite a value before we've moved it.
 
 ~~~array
 {"values":[4,9,7,2],"highlight":[1],"caption":"After insertion."}
@@ -110,7 +115,11 @@ If order is unimportant, replace a value at a known index with the last value an
 
 Length counts stored entries; capacity counts available slots.
 
-A spreadsheet might have room for more observations than it currently contains. The count of meaningful observations and the amount of reserved room are two different numbers. Growing a dynamic array occasionally is like expanding the sheet in blocks rather than requesting one additional row every time. Doubling capacity gives a geometric sequence of allocations; the earlier small copies do not add up to quadratic work over a long sequence of appends.
+::: definition Dynamic Array
+A dynamic array is an indexed collection that automatically resizes its storage as needed when elements are added or removed.
+:::
+
+Doubling a dynamic array’s capacity when full reduces the frequency of reallocations.
 
 A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ `vector` and Python `list` provide growing-sequence behaviour.
 
@@ -129,9 +138,11 @@ Length counts the stored entries; capacity counts the room currently allocated f
 \end{tikzpicture}
 ~~~
 
-When space runs out, a larger allocation may be needed and existing entries may need moving. One append can cost $\Theta(n)$, but suitable capacity growth spreads that expense across many appends. This gives amortised $O(1)$ append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.
+So what happens when space runs out? 
 
-C++ vectors of ordinary element types store elements next to each other. In CPython, lists store adjacent references to objects; the objects themselves need not be adjacent. Both support fast indexed access. We do not need to calculate memory addresses or implement allocation ourselves.
+Well the answer is that you simply add more space so a larger allocation. Remember that means that we would need to move the existing entries.  Moving the existing entries makes a single append potentially cost $\Theta(n)$, but increasing capacity geometrically (essentially doubling) spreads this cost across many appends.
+
+This introduces the concept of amortisation, which simply means spreading the cost of occasional expensive operations across many cheaper operations. This would mean an amortised $O(1)$ append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.
 
 Try the operations below. Compare a read or update with insertion and deletion, then append until the model needs more capacity.
 
@@ -192,7 +203,7 @@ int main() {
     a.push_back(8);
     assert(a.size()==4 && a.back()==8);
     a.pop_back();
-    std::vector<int> b = a;
+    auto b = a;
     b.at(0) = 10;
     assert(a[0]==4);
 }

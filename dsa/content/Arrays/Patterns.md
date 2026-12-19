@@ -3,14 +3,37 @@ title: Array patterns
 order: 20
 description: Learn two pointers, fixed-size sliding windows and prefix sums.
 ---
-
-Array patterns reuse information to avoid unnecessary work.
+Due to the nature of arrays, there can be patterns and techniques that can be used to avoid unnecessary work and hence will be faster.
 
 ## A. Two pointers
 
 Two pointers track two positions as we scan an array.
 
-In algebra, solving $a+b=T$ means that choosing one value determines what the other value must be. Suppose we have a sorted list of allowed values. Rather than try every ordered pair, compare the smallest and largest remaining values. If their sum is too small, even pairing the smallest with any smaller partner cannot reach the target. We can rule out the smallest value entirely. This is the same sort of inequality reasoning used to eliminate impossible solutions in a mathematics problem.
+Suppose we have a sorted array and a target sum, and we want to find two different positions whose values add to that target. We could examine every pair, but this would take quadratic time in the worst case.
+
+Instead, we start with an index at either end of the array, which we call `left` and `right`. Although these are commonly referred to as pointers, they are simply integer positions in the array, not C++ memory addresses.
+
+In algebra, solving $a+b=T$ means that choosing one value determines what the other must be:
+
+$$
+b=T-a
+$$
+
+Since the array is sorted, we can compare the smallest and largest remaining values to eliminate impossible solutions.
+
+Suppose $T=10$ and our sorted array is:
+
+$$
+[1,3,4,6,8]
+$$
+
+Choose the smallest value, $a=1$. For the equation to hold:
+
+$$
+1+b=10 \implies b=9
+$$
+
+However, the largest available value is 8. Even pairing 1 with the largest value produces a sum below the target. Therefore, we can eliminate 1 entirely and move the left pointer forward.
 
 ~~~tikz Two endpoints in an ordered list; smaller partners cannot rescue the smallest value
 \begin{tikzpicture}
@@ -23,9 +46,28 @@ In algebra, solving $a+b=T$ means that choosing one value determines what the ot
 \end{tikzpicture}
 ~~~
 
-We're starting with a sorted array and a target sum. We want to find two different positions whose values add to that target. We could look at every pair, but that may take quadratic time.
+Next, choose $a=3$:
 
-Instead, I'll start with an index at either end. We call them left and right. You'll often hear these referred to as pointers, but in this example they're just integer positions in the array, not C++ memory addresses.
+$$
+3+b=10 \implies b=7
+$$
+
+The largest remaining value is 8. Since even pairing 8 with the smallest remaining value exceeds the target, we can eliminate 8 entirely and move the right pointer backwards.
+
+We continue narrowing the search until we find:
+
+$$
+4+6=10
+$$
+
+At each step, we compare the sum of the values at the two pointers against the target.
+
+| Condition | Action                           | Reason                    |
+| --------- | -------------------------------- | ------------------------- |
+| $a+bT$    | Move the right pointer backwards | We need a smaller value   |
+| $a+b=T$   | Return both positions            | A solution has been found |
+
+The two-pointer technique uses the ordering of the array and algebraic inequalities to eliminate impossible solutions without examining every pair. This reduces the search from quadratic time, $\Theta(n^2)$, to linear time, $\Theta(n)$, in the worst case.
 
 ::: example Target sum
 Find two values that add to 11 in `[1, 3, 4, 7, 9]`.
@@ -131,7 +173,9 @@ Initialise best with the first actual sum rather than zero, since every window c
 
 ## C. Prefix sums
 
-Prefix sums store running totals for fast range sums.
+A prefix sum array stores the cumulative total of all elements up to each position in an array. 
+
+Instead of adding the elements individually every time we want the sum between two positions, we can subtract two previously calculated totals to obtain the result. This allows us to calculate the sum of any range in constant time once the prefix sums have been computed.
 
 The Fundamental Theorem of Calculus gives a familiar reason for storing running totals. Suppose $v(t)$ is a car's speed and $S(t)$ is accumulated distance. We find the distance over a selected time interval by subtracting the accumulated distance at its beginning from the accumulated distance at its end:
 
@@ -139,7 +183,11 @@ $$
 \int_a^b v(t)\,dt=S(b)-S(a).
 $$
 
-If speed is constant during each one-second interval, the areas are rectangles. Store the accumulated areas at every integer endpoint. Any interval bounded by those endpoints can then be answered using two stored totals, instead of adding its rectangles again. That is precisely a prefix sum array. We are using a discrete accumulation, so no numerical integration is needed for the array itself.
+Suppose we travel at a constant speed during each one-second interval. On a speed–time graph, the distance travelled during each second is represented by the area of a rectangle.
+
+If we keep track of the total distance travelled at the end of every second, we can find the distance travelled between any two recorded times by simply subtracting their totals. There is no need to calculate and add the individual areas again.
+
+This is exactly how a prefix sum array works: we calculate and store running totals once so that we can quickly find the sum between two positions later.
 
 ::: why Accumulated distance
 
@@ -278,13 +326,13 @@ long long range_sum(const vector<long long>& p, int l, int r) {
 }
 
 int main() {
-    optional<pair<int, int>> result = pair_sum({1, 3, 4, 7, 9}, 11);
+    auto result = pair_sum({1,3,4,7,9},11);
     assert(result && result->first==2 && result->second==3);
     assert(!pair_sum({},11));
     assert(max_window_sum({2,1,5,3,4},3)==12);
     assert(max_window_sum({-5,-2,-7},2)==-7);
     assert(!max_window_sum({1},2));
-    vector<long long> p = build_prefix({2, 1, 5, 3, 4});
+    auto p = build_prefix({2,1,5,3,4});
     assert(range_sum(p,1,4)==9);
     assert(range_sum(p,2,2)==0);
 }
