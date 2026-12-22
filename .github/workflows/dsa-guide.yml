@@ -99,7 +99,7 @@ jobs:
         id: diagram-cache
         if: steps.scope.outputs.mode != 'docs'
         # PRs can restore the default branch's cache, but cannot publish it.
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/dsa-diagrams
           key: dsa-tikz-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_TIKZ_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/tikz.mjs', 'scripts/dsa/diagram-cache.mjs') }}-${{ github.sha }}
@@ -150,7 +150,7 @@ jobs:
       # edits must not discard records for unchanged standalone programs.
       - name: Restore successful executable checks
         if: (steps.scope.outputs.mode == 'full' || steps.scope.outputs.mode == 'examples') && env.DSA_EXECUTABLE_FULL != '1'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/dsa-executables
           key: dsa-exec-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_EXECUTABLE_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/executable-cache.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -196,13 +196,13 @@ jobs:
           echo "Uncached diagrams after verification: $missing" >> "$GITHUB_STEP_SUMMARY"
       - name: Save successful executable checks
         if: github.ref == 'refs/heads/main' && (steps.scope.outputs.mode == 'full' || steps.scope.outputs.mode == 'examples')
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/dsa-executables
           key: dsa-exec-v2-${{ runner.os }}-${{ runner.arch }}-${{ env.DSA_EXECUTABLE_TOOLCHAIN }}-${{ hashFiles('scripts/dsa/executable-cache.mjs') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save compiled TikZ cache
         if: github.ref == 'refs/heads/main' && steps.scope.outputs.mode != 'docs' && steps.diagram-cache.outputs.cache-hit != 'true' && steps.diagrams.outputs.missing != '0'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/dsa-diagrams
           key: ${{ steps.diagram-cache.outputs.cache-primary-key }}
