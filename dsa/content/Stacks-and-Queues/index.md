@@ -58,7 +58,7 @@ For a stack implemented using a dynamic array, the operations have the following
 | `EMPTY()` | Check whether the stack is empty | $O(1)$ | Check whether the stored size is zero |
 | `SIZE()` | Count stored items | $O(1)$ | Return the stored size |
 
-The space complexity is O(n), where n is the number of items stored, assuming the array's capacity remains proportional to its size.
+The space complexity is $O(n)$, where $n$ is the number of items stored, assuming the array's capacity remains proportional to its size.
 
 Remember that a dynamic array is only one way to implement a stack. We could also use a linked list (which you'll learn about later!). Both implementations follow the same LIFO rule and support the same stack operations, but they differ in how these operations are carried out. This is why the time and space complexities depend on the underlying implementation rather than the ADT itself.
 
@@ -261,7 +261,7 @@ A deque can act as a stack if we use only its back. It can act as a queue if we 
 deque
 ~~~
 
-## E. Choosing an implementation
+## E. Storage and operation costs
 
 Throughout this chapter, we have seen how stacks, queues and deques restrict the operations we can perform on a collection. However, choosing an ADT does not necessarily determine how efficiently these operations are carried out.
 
