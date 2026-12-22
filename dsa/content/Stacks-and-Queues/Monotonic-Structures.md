@@ -4,20 +4,29 @@ order: 10
 description: Keep only useful candidates for next-greater and sliding-window queries.
 ---
 
-Monotonic stacks and deques maintain an ordered sequence of candidates.
+In the previous section, we explored how stacks and queues restrict the order in which items are added and removed. We can build upon these restrictions by introducing another rule: maintaining the items in increasing or decreasing order.
 
+A sequence is monotonic if its values consistently move in one direction, either increasing or decreasing (with equal values permitted in the non-strict case).
 
-A normal stack remembers values in arrival order. Sometimes we can remove values that will never be useful again, even before a query asks for them. A monotonic stack keeps its entries in increasing or decreasing order. A monotonic queue uses a deque to maintain a similar order while allowing old entries to leave from the front.
+A monotonic stack maintains this ordering by removing items from the top whenever adding a new item would violate the ordering rule. A monotonic queue uses a deque to maintain a similar ordering while also allowing older items to be removed from the front.
+
+These techniques are useful when solving problems where certain items are no longer needed once we encounter a new value. By removing these items, we can avoid repeatedly searching through the same elements.
 
 ## A. Finding the next greater element
 
-The next greater element is the first larger value to the right.
+Suppose we are given an array and want to find the first strictly greater value to the right of each element. We refer to this as the next greater element problem.
 
-Imagine plotting a series of daily maximum temperatures. For each day, ask how long until the first warmer day. A day that has not yet seen a warmer day is an unresolved question. A newly observed high temperature may answer several such questions at once. If a shorter unresolved temperature sits above a taller one, it must be resolved first. That observation suggests keeping unresolved indices in decreasing order rather than searching through every day's future observations separately.
+Consider the array `[2, 1, 4, 3]`. The next greater element of both `2` and `1` is `4`, while `4` and `3` have no greater element to their right.
 
-Take `[2,1,4,3]`. At each position we want the first strictly larger value to its right. If we start a separate scan from every position, a decreasing array makes us inspect nearly all the remaining entries each time.
+One approach is to start at each element and scan towards the right until we find a greater value. However, if the array is in decreasing order, we would need to inspect every remaining element for each position. This gives us a worst-case time complexity of $O(n^2)$.
 
-I'd approach this with one scan from left to right, keeping a stack of indices we haven't found answers for yet. If the new value is greater than the value at the top index, we've just found the first greater value for that index. Take it off the stack and record its answer. Keep doing that until the stack is empty or its top value is at least as large as the new one.
+Instead, consider what happens if we scan the array only once, from left to right. We can use a stack to store the indices of elements whose next greater element has not yet been found.
+
+Whenever we encounter a value greater than the element represented by the top of the stack, we have found its next greater element. We record the answer and remove that index from the stack. We repeat this until the stack is empty or the value represented by its top is greater than or equal to the current value.
+
+We then push the current index onto the stack, as we have not yet found its next greater element.
+
+By following this process, the values represented by the indices in our stack remain in non-increasing order from bottom to top. This is an example of a monotonic stack.
 
 ~~~array
 {"values":[2,1,4,3],"highlight":[2],"caption":"4 is the first greater value for both 1 and 2."}
@@ -45,24 +54,43 @@ FUNCTION next_greater(a)
 ~~~
 
 For our example the result is `[2,2,-1,-1]`, expressed as indices. The first two positions both find index 2. The remaining two have no greater value to their right. If we need the distance instead, record $i-j$ when resolving $j$. This is the Daily Temperatures pattern.
+## B. Analysing the time complexity
 
-## B. Why the nested loop is linear
+Looking at the pseudocode above, you might assume that the nested `WHILE` loop gives us a time complexity of $O(n^2)$. However, we need to consider how many times the inner loop executes across the entire algorithm, rather than looking at the loops individually.
 
-A single new entry can remove many indices. But no index can be removed twice: each is added exactly once. Over the entire scan there are $n$ pushes and at most $n$ pops. Counting them together gives $O(n)$ total work even if one iteration takes $O(n)$ time. This is amortised analysis, not a promise that every individual operation is constant time. The stack may store $n$ indices, so auxiliary space is $O(n)$.
+Every index is pushed onto the stack exactly once. Once an index is removed, it is never added back to the stack. Therefore, across the entire scan, we perform:
 
-To find a previous smaller value, scan in the same direction but discard candidates at least as large as the current value; then the top is the closest earlier smaller entry. Push the current index after reading its answer. Whether equal values remain depends on whether the condition is strict.
+- Exactly $n$ push operations.
+- At most $n$ pop operations.
+
+Although a single iteration may remove several items from the stack, the total number of stack operations is at most $2n$. Assuming amortised constant-time stack operations, this gives us an overall time complexity of $O(n)$.
+
+This is another example of amortised analysis, where we consider the total cost of a sequence of operations rather than the worst-case cost of each operation individually.
+
+In the worst case, such as when the array is in decreasing order, every index remains in the stack until the scan finishes. Therefore, the auxiliary space complexity is $O(n)$.
+
+The same technique can be adapted to find the next smaller, previous greater or previous smaller element. Depending on the problem, we change the direction of traversal, the comparison condition, or when we record the answer.
 
 ## C. Sliding-window maximum
 
-A monotonic deque keeps track of the largest value in a moving window.
+So far, we have used a monotonic stack to remove items that are no longer needed. We can apply a similar technique using a deque, which allows us to remove items from both ends. Recall from the fixed-size window lesson that we can maintain the sum of a window by subtracting the outgoing value and adding the incoming value. However, what happens if we want to maintain the maximum instead of the sum?
 
-A moving maximum is similar to a moving average, but there is no sum to subtract from. Imagine tracking the highest river level over the last week. A newer, higher observation dominates an older, lower one: while the old observation remains in the window, the newer high is present too. Keeping both as maximum candidates is unnecessary. This is the reasoning behind removing entries from the back of the deque, and expiry explains why the front can also be removed.
+Suppose we are given an array and want to find the maximum value in every contiguous window of size $k$. One approach is to scan all $k$ elements whenever the window moves. This requires $O(k)$ time per window, giving us a worst-case time complexity of $O(nk)$.
 
-The [fixed-size window lesson](/DSA-Guide/Arrays/Patterns/#b-sliding-windows) maintained a sum by subtracting the outgoing value. A maximum cannot be updated by subtraction: if the largest value leaves, we need to know the next largest.
+Instead, we can consider which elements are still useful when finding the maximum. Take the array `[4, 2, 5, 1, 3]` with a window of size $3$. When we encounter `5`, neither `4` nor `2` can be the maximum of any subsequent window that contains them. This is because `5` is greater than both values and, having appeared later, will remain in the window for longer.
 
-For a window of length 3, consider `[4,2,5,1,3]`. When 5 enters, both 4 and 2 become unnecessary candidates. As long as either older entry is still in the window, 5 is also there and is greater. When 5 eventually leaves, the older entries must already have left. We can safely forget them.
+We can therefore remove `4` and `2` from our collection of possible maximum values. This is similar to the monotonic stack technique we used earlier. However, there is another condition we need to consider: an element may leave the window even if we have not encountered a greater value.
 
-Keep a deque of candidate indices in decreasing value order from front to back. Before adding an entry, remove expired indices from the front and remove smaller or equal values from the back. The maximum is always the front. Keeping the newer index on ties is safe because it expires later.
+A stack only allows us to remove items from one end. By using a deque, we can handle both conditions:
+
+- Remove indices from the front when they are no longer within the current window.
+- Remove indices from the back when their corresponding values are smaller than or equal to the incoming value.
+
+We then add the current index to the back of the deque.
+
+By following this process, the values represented by the indices in our deque remain in strictly decreasing order from front to back. The front therefore always represents the maximum value of the current window.
+
+When two values are equal, we keep the newer index because it will remain in the window for longer.
 
 ~~~tikz A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front
 \begin{tikzpicture}
@@ -99,6 +127,14 @@ FUNCTION window_max(a,k)
 ~~~
 
 Every index is inserted once and removed at most once, from either end. Time is $O(n)$ and working space is $O(k)$, excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain $O(n)$ entries and take $O(n \log n)$ time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
+
+### Time and space complexity
+
+Just as with the monotonic stack, every index is added to the deque exactly once and removed at most once. Although we can remove items from either end, the total number of deque operations remains proportional to $n$.
+
+Assuming constant or amortised constant-time deque operations, the overall time complexity is $O(n)$.
+
+Since the deque only stores indices belonging to the current window, it contains at most $k$ indices. Therefore, the auxiliary space complexity is $O(k)$, excluding the output array.
 
 ~~~context
 {

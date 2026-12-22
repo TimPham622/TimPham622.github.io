@@ -5,25 +5,19 @@ order: 6
 description: Understand linked storage, references and singly and doubly linked lists.
 ---
 
-Node-based structures connect separately stored records using references.
+Node-based data structures organise their entries through connections between separately stored records. So far, we have mainly worked with arrays, where the position of an entry determines its place in a sequence. However, the order in which we want to organise data does not necessarily have to match the order in which it is stored in memory.
 
-An array gives us numbered positions. Reading a known position is fast, but inserting near the beginning may mean moving many existing entries. Can we keep a sequence without requiring its entries to occupy neighbouring positions?
-
-A node is a record that stores a value and one or more connections to other nodes. A linked list uses these connections to determine the order of its entries.
+Could we instead store entries separately and record how they are connected? A node is a record that stores data and one or more references to other nodes. By choosing how these nodes are connected, we can represent sequences, branching structures and more general relationships. We will begin by examining how nodes are stored, how references establish connections and how those connections allow us to access data.
 
 ## A. Contiguous and linked storage
 
-Contiguous storage places entries together; linked storage connects entries by reference.
-
-Think about a set of numbered equations on separate pages. One solution step might refer to another equation by its label rather than requiring that equation to sit on the next page. We can move the pages without changing the mathematical relationships, as long as the labels still identify the correct equations. A linked structure gives a program that kind of freedom. A node's position in the logical sequence comes from its links, not its physical location in storage.
-
-Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that a C++ `vector` normally stores its elements beside one another in memory. A CPython `list` instead keeps neighbouring references to objects. In either case we can go straight to an index.
+Contiguous storage determines the order of entries through their positions, whereas linked storage establishes their order through references. Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that a C++ `vector` stores its elements in contiguous memory, while a CPython `list` stores a contiguous array of references to objects. Although their underlying representations differ, both allow us to access an entry directly using its index.
 
 ~~~array
 {"values":[12,7,19,4],"highlight":[2],"caption":"An indexed sequence. Index 2 identifies the value 19 directly."}
 ~~~
 
-Now imagine allocating each node separately. Rather than calculating where the next entry sits in memory, we can just follow the connection in the node we're currently visiting.
+In an array, elements or references are stored in a regular pattern in memory, allowing us to calculate their memory locations using their indices. However, the order of elements in a collection does not have to match their physical order in memory. Instead, each element can be stored in a separate node, with nodes located anywhere in memory. The order of the elements is then determined by links between the nodes rather than their physical locations.
 
 ~~~tikz Four linked nodes at separate positions, with arrows showing their logical order
 \begin{tikzpicture}
@@ -31,7 +25,6 @@ Now imagine allocating each node separately. Rather than calculating where the n
 \node[dsa cell,minimum width=1.3cm] (b) at (2,-1.2) {7};
 \node[dsa cell,minimum width=1.3cm] (c) at (4,0) {19};
 \node[dsa cell,minimum width=1.3cm] (d) at (6,-1.2) {4};
-\node[dsa index,above=4mm of a] {head};
 \node[dsa index,right=6mm of d] (end) {NONE};
 \draw[dsa arrow] (a) -- (b);
 \draw[dsa arrow] (b) -- (c);
@@ -40,45 +33,103 @@ Now imagine allocating each node separately. Rather than calculating where the n
 \end{tikzpicture}
 ~~~
 
-We can still read the sequence as 12, 7, 19, 4, wherever those nodes happen to be in memory. The picture is showing their logical order, rather than their actual addresses.
+Both diagrams represent the same sequence: 12, 7, 19, 4. In the first, the order is determined by the positions of the entries. In the second, it is determined by the connections between them. The positions of the nodes in the second diagram do not represent actual memory addresses. They illustrate that the nodes can be stored separately while remaining part of the same logical sequence. This separation between physical storage and logical structure gives us greater flexibility in how we organise data. Changing a connection can change the logical relationship between two nodes without moving either of them in memory.
+
+This distinction affects how we modify a collection. Inserting an entry into an array may require shifting existing entries. With linked storage, we can change the logical order by modifying connections between nodes, provided we already have the necessary references.
+
+So far, we have represented these connections using arrows. But what does a connection actually contain, and how does a program use it to locate another node? To answer this, we need to understand references.
 
 ## B. References
 
-A reference identifies a particular object.
+A reference identifies a particular object. We used arrows to represent connections between separately stored nodes. To establish such a connection, a node needs some way of identifying another node without containing a copy of it. We can do this using a reference.
 
-A school may have two students with exactly the same mark. The mark is a value; the student is the record to which the value belongs. Changing one student's mark must not silently change the other. Similarly, two nodes holding the same value are distinct objects. A reference identifies a particular node, just as a student ID identifies a particular record rather than a particular mark.
+Consider two students who receive exactly the same mark. Although their marks are equal, they are still two different students. A student ID identifies a particular student rather than the mark they received. Similarly, a reference identifies a particular node, regardless of the value stored inside it.
 
-A reference lets a program locate an existing object. In our pseudocode, a variable holding a node refers to that node, rather than containing a separate copy.
+For now, consider a node with two fields:
+
+- `value`, which stores the data belonging to the node;
+- `next`, which stores a reference to another node.
+
+When a node is first created, its `next` field contains `NONE`, meaning that it is not connected to another node.
 
 ~~~pseudocode
 a ← NEW NODE(12)
 b ← NEW NODE(7)
 a.next ← b
-head ← a
 ~~~
 
-The first two instructions create separate nodes. The third connects the first node to the second. The last instruction remembers where the list starts.
+The first two instructions create separate nodes. The variables `a` and `b` refer to these nodes. The third instruction stores a reference to the second node inside the first.
 
-If we later write `a.next.value ← 9`, the value in $b$ changes too, because `a.next` and $b$ refer to the same node.
+~~~tikz Two references identifying the same node
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1.2cm] (av) at (0,0) {12};
+\node[dsa cell,minimum width=1.2cm] (an) at (1.2,0) {next};
+\node[dsa cell,minimum width=1.2cm] (bv) at (3.5,0) {7};
+\node[dsa cell,minimum width=1.2cm] (bn) at (4.7,0) {NONE};
+\node (a) at (0,1.2) {$a$};
+\node (b) at (3.5,1.2) {$b$};
+\draw[dsa arrow] (a)--(av);
+\draw[dsa arrow] (b)--(bv);
+\draw[dsa arrow] (an)--(bv);
+\end{tikzpicture}
+~~~
 
-In C++, a pointer can store the address of a node; `nullptr` means it points to no object. In Python, an ordinary variable or attribute can refer to a node object; `None` means there is no next node. We use `NONE` in shared pseudocode. Neither memory-address arithmetic nor a detailed understanding of allocation is required here.
+Notice that `a.next` and `b` now refer to the same node. Assigning a reference does not create another node or copy its stored value Suppose we subsequently write
 
-::: note Node identity
-Two nodes may contain the same value. They remain separate nodes. Comparing the identity of two nodes is different from comparing their stored values.
-:::
+~~~pseudocode
+a.next.value ← 9
+~~~
+
+The value obtained through `b.value` is now also 9. There is only one node being modified, even though we have two ways of referring to it.
+
+However, changing a reference is different from changing the object it identifies. If we instead write
+
+~~~pseudocode
+a.next ← NONE
+~~~
+
+the connection between the nodes is removed. The variable `b` still refers to the second node, and its stored value is unchanged.
+
+In C++, a pointer can store the address of a node, and `nullptr` represents a null pointer. In Python, an ordinary variable or attribute can refer to a node object, while `None` can represent the absence of a connection. We use `NONE` in our shared pseudocode.
+
+Two nodes may contain equal values while remaining distinct objects. Comparing their stored values tells us whether their data is equal; comparing their identity tells us whether they are the same node.
+
+We now have a way to establish connections between nodes. Given a reference to one node, we can use its `next` field to obtain a reference to another. In the following section, we will see how repeatedly following these connections allows us to visit a collection of nodes.
 
 ## C. Following connections
 
-The head identifies the first node. If we also store a tail, it identifies the last node. A singly linked list has a next connection in each node; a doubly linked list also has a previous connection.
+In an array, knowing an entry's index allows us to access it directly. In a linked structure, we instead begin with a reference to a node and follow its connections.
 
-To read the third node from the head, follow two next connections. We cannot jump to an arbitrary position using an index alone. This is the main trade-off: changing a few connections can be cheap, but finding the right node can be slow.
+For a sequence of linked nodes, the reference to the first node is called the **head**.
+
+~~~tikz Reaching the third node requires following two connections from the head
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1.3cm] (a) at (0,0) {12};
+\node[dsa cell,minimum width=1.3cm] (b) at (2,0) {7};
+\node[dsa cell,dsa highlight,minimum width=1.3cm] (c) at (4,0) {19};
+\node[dsa cell,minimum width=1.3cm] (d) at (6,0) {4};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (end) at (7.5,0) {NONE};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(d);
+\draw[dsa arrow] (d)--(end);
+\end{tikzpicture}
+~~~
+
+To reach the third node, we first follow the connection from the first node to the second, and then from the second to the third. We cannot calculate the location of the third node from its index alone.
+
+The process of systematically visiting the entries of a data structure is called **traversal**.
+
+This gives us an important trade-off. Arrays allow direct access by index, whereas linked structures may require us to follow several connections to locate an entry. Once we have the necessary references, however, we can modify connections without shifting the other entries.
 
 ~~~context
 {
   "title": "Operating system lists",
   "paragraphs": [
-    "The operating system keeps track of many changing collections of records as applications run and hardware is connected or removed. Linked lists allow records to be connected and disconnected without moving all the other records.",
-    "The Linux kernel provides a doubly linked list API, with links embedded in records. The same record can keep several sets of links if it belongs to several different lists."
+    "An operating system maintains many changing collections of records as applications run and hardware is connected or removed. Linked lists allow records to be connected and disconnected without moving all the other records.",
+    "The Linux kernel provides a doubly linked list API, with links embedded in records. A record can contain several sets of links if it belongs to several different lists."
   ],
   "reference": {
     "label": "Linux kernel: linked lists",
@@ -87,16 +138,12 @@ To read the third node from the head, follow two next connections. We cannot jum
 }
 ~~~
 
+Recall from the [Stacks, queues and ADTs chapter](/DSA-Guide/Stacks-and-Queues/) that an abstract data type describes behaviour independently of implementation. Linked storage gives us another way to implement these familiar structures.
+
 | Lesson | Purpose |
-| --- | --- |
-| [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Read, search, insert, remove, reverse and implement a list |
-| [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Connect both directions; build stacks and queues; compare operation costs |
-| [Fast and slow pointers](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) | Find midpoints, detect cycles and locate cycle entries |
+|---|---|
+| [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Organise and modify a sequence using forward connections. |
+| [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Examine how connections in both directions affect operations. |
+| [Fast and slow pointers](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) | Use multiple references to reason about the structure of a list. |
 
-The chapter builds on [Stacks, queues and ADTs](/DSA-Guide/Stacks-and-Queues/). A stack or queue describes the order of operations; a linked list is one way to implement that behaviour. We will use the same interfaces with different storage.
-
-A node can have more than one forward connection. The [Trees chapter](/DSA-Guide/Trees/) extends linked storage to branching structures after Hash Tables.
-
-A node may also have an arbitrary collection of neighbours, as in [Representing connections](/DSA-Guide/Representing-Connections/).
-
-The [Recursion chapter](/DSA-Guide/Recursion/) introduced smaller problems and returning results. A linked list can be processed recursively by treating the nodes after its head as a smaller list. We normally use loops for linear linked-list traversal because they avoid a call frame for each node.
+Nodes do not have to form a linear sequence. By allowing nodes to have several connections, we can also represent trees and graphs. The principles of references and traversal will remain useful when we study these structures.

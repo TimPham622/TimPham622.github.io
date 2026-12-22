@@ -4,33 +4,69 @@ order: 20
 description: Follow call frames, suspended work, returning values and iterative alternatives.
 ---
 
-The call stack keeps track of active function calls.
+In the previous lesson, we learnt how to design recursive functions by expressing a problem in terms of smaller instances of itself. When reasoning about correctness, we assumed that the smaller recursive call would return the correct result and focused on how to use that result.
 
-## A. What a function call remembers
+When the program executes, however, each of these calls has to take place. If a function calls itself before it has finished executing, how does the computer remember what the earlier call was doing? How does it know which values belong to each call and where execution should resume when a call returns?
 
-Each active function call has its own frame.
+Recall the [stack ADT](/DSA-Guide/Stacks-and-Queues/) from the Stacks and Queues chapter. Its last-in, first-out (LIFO) ordering makes it useful for managing unfinished function calls. Understanding how the call stack works will help us understand the memory requirements and practical limitations of recursive algorithms.
 
-On paper, if we're evaluating $f(g(h(2)))$, we'd start with $h(2)$. We still have to apply $g$ and then $f$ once that value comes back. That's the order of work in a nested function call too, although the computer may also have local variables, parameters and a program location to keep track of.
+## A. Function calls and stack frames
 
-~~~tikz An outer calculation waits for two inner calculations
+When a function calls another function, it may still have work to complete after the called function returns.
+
+Consider the following functions:
+
+~~~pseudocode
+FUNCTION f(x)
+    result ← g(x)
+    RETURN result + 1
+
+FUNCTION g(x)
+    result ← h(x)
+    RETURN result × 2
+
+FUNCTION h(x)
+    RETURN x + 3
+~~~
+
+When we call `f(2)`, the function calls `g(2)` before it can complete its calculation. The call to `f` is temporarily suspended while `g` executes. Similarly, when `g(2)` calls `h(2)`, it must wait for the result before continuing.
+
+The program needs to remember the state of each unfinished call. A **stack frame**, also known as a call frame, represents one invocation of a function. It keeps track of information such as the call's parameters, local variables and where execution should resume.
+
+In the usual call stack model, each new function call adds a frame to the top of the stack. When the function returns, its frame is removed and execution resumes in the caller.
+
+~~~tikz Active stack frames while h(2) executes, with the newest call at the top
 \begin{tikzpicture}
-\node[dsa cell,minimum width=3cm] (a) at (0,0) {$f(\phantom{00})$ waits};
-\node[dsa cell,minimum width=3cm] (b) at (0,-1.1) {$g(\phantom{00})$ waits};
-\node[dsa cell,dsa highlight,minimum width=3cm] (c) at (0,-2.2) {$h(2)$ active};
+\node[dsa cell,minimum width=5cm] (a) at (0,0) {$f(2)$: waiting for $g(2)$};
+\node[dsa cell,minimum width=5cm] (b) at (0,1.1) {$g(2)$: waiting for $h(2)$};
+\node[dsa cell,dsa highlight,minimum width=5cm] (c) at (0,2.2) {$h(2)$: executing};
 \draw[dsa arrow] (a.west)--++(-.6,0)|-(b.west);
 \draw[dsa arrow] (b.west)--++(-.6,0)|-(c.west);
 \draw[dsa arrow] (c.east)--++(.7,0)|-(b.east);
 \draw[dsa arrow] (b.east)--++(.7,0)|-(a.east);
-\node[font=\scriptsize] at (-2.6,-1.1){calls};
-\node[font=\scriptsize] at (2.7,-1.1){returns};
+\node[font=\scriptsize] at (-3.9,1.1){calls};
+\node[font=\scriptsize] at (4.0,1.1){returns};
+\node[dsa index,above] at (0,2.7){Top};
+\node[dsa index,below] at (0,-.5){Oldest call};
 \end{tikzpicture}
 ~~~
 
-When a function calls another function, the caller has to remember where to continue and the values it still needs. A call frame represents this information for one invocation of a function. It includes its own local variables, parameters and the information needed to resume the caller.
+Notice how the frames follow the LIFO rule. The most recently called function completes first, and the earlier calls resume in reverse order. Unlike the stacks we maintained in the previous chapter, the call stack is managed automatically by the language implementation.
 
-The [stack ADT](/DSA-Guide/Stacks-and-Queues/) uses last-in, first-out ordering. Function calls follow that ordering: the most recent unfinished call returns first.
+### Stack frames in recursion
 
-Follow `factorial(3)` from the previous lesson. Every call runs the same function, but each has its own parameter. The call with $n=3$ is still there while a separate call with $n=2$ runs.
+The same behaviour occurs when a function calls itself. Recall our recursive implementation of factorial:
+
+~~~pseudocode
+FUNCTION factorial(n)
+    IF n = 0
+        RETURN 1
+    RETURN n × factorial(n - 1)
+~~~
+
+When `factorial(3)` calls `factorial(2)`, the original call has not yet finished. It still needs to multiply the returned value by 3.
+
+Although both calls execute the same function, they have separate stack frames. The parameter $n$ in the original call remains 3, while the newer call has its own value of $n=2$. As further recursive calls are made, more frames are added to the call stack until we reach the base case.
 
 ~~~tikz Four active call frames at the base case of factorial(3), with factorial(0) on top
 \begin{tikzpicture}
@@ -46,21 +82,23 @@ Follow `factorial(3)` from the previous lesson. Every call runs the same functio
 \end{tikzpicture}
 ~~~
 
-At the deepest point we have `factorial(3)`, `factorial(2)`, `factorial(1)` and `factorial(0)` active at once. The last call can return immediately. In this sequential example, only that call is executing; the other three are waiting.
+At this point, all four calls are active, meaning that they have started but have not yet returned. In this sequential example, only the call at the top of the stack is currently executing. The other three are waiting for the results of their recursive calls.
 
 ## B. Unwinding
 
-Unwinding returns control through unfinished calls.
+Once a recursive call returns, its caller can resume execution from where it previously stopped.
 
-When `factorial(0)` returns 1, its frame is no longer needed. `factorial(1)` resumes, computes $1 \cdot  1$ and returns 1. Then `factorial(2)` resumes and returns 2. Finally `factorial(3)` returns 6.
+In our factorial example, `factorial(0)` reaches the base case and returns 1. Its frame is removed from the call stack, leaving `factorial(1)` at the top. This call can now compute $1 \cdot 1$ and return 1. Then `factorial(2)` resumes and returns 2, and finally `factorial(3)` returns 6.
+
+The process of returning through unfinished function calls and removing their frames from the call stack is known as **unwinding**.
 
 ~~~tikz Three successive stack states during unwinding, with the returned values one and two shown between them
 \begin{tikzpicture}
-\foreach \x/\nmax in {0/1,3/0}{
-  \node[dsa cell,minimum width=1.9cm] at (\x,0) {factorial(3)};
-  \node[dsa cell,minimum width=1.9cm] at (\x,.7) {factorial(2)};
-}
+\node[dsa cell,minimum width=1.9cm] at (0,0) {factorial(3)};
+\node[dsa cell,minimum width=1.9cm] at (0,.7) {factorial(2)};
 \node[dsa cell,dsa highlight,minimum width=1.9cm] at (0,1.4) {factorial(1)};
+\node[dsa cell,minimum width=1.9cm] at (3,0) {factorial(3)};
+\node[dsa cell,dsa highlight,minimum width=1.9cm] at (3,.7) {factorial(2)};
 \node[dsa cell,dsa highlight,minimum width=1.9cm] at (6,0) {factorial(3)};
 \draw[dsa arrow] (1.05,.7)--node[above,font=\scriptsize]{1}(1.95,.7);
 \draw[dsa arrow] (4.05,0)--node[above,font=\scriptsize]{2}(4.95,0);
@@ -70,34 +108,93 @@ When `factorial(0)` returns 1, its frame is no longer needed. `factorial(1)` res
 \end{tikzpicture}
 ~~~
 
-This process of finishing calls and returning to their callers is called unwinding. Work can happen before the recursive call, after it returns, or both.
+### Work before and after a recursive call
+
+So far, our factorial function has performed its multiplication after the recursive call returns. However, we can also perform work before making a recursive call.
+
+Consider the following procedure:
 
 ~~~pseudocode
 PROCEDURE trace(n)
     IF n = 0
         RETURN
     PRINT n
-    trace(n-1)
+    trace(n - 1)
     PRINT n
 ~~~
 
-When we run trace(3), we see the first print as each call begins and the second print as that call finishes.
+Both PRINT instructions use the same local value of $n$, but they execute at different stages of the recursion. The first PRINT executes before the next recursive call is made. The second PRINT cannot execute until that recursive call has returned.
+
+When we call `trace(3)`, the output is:
 
 ~~~text
 3 2 1 1 2 3
 ~~~
 
+The first half of the output is produced as new frames are added to the call stack. The second half is produced as the stack unwinds. The value zero is never printed because the base case returns before either PRINT instruction.
+
+Notice that the values appear in reverse order during unwinding. This follows from the LIFO behaviour of the call stack.
+
+The position of an instruction relative to a recursive call determines when that instruction executes. We will make use of this behaviour when exploring tree traversal and backtracking in later chapters.
+
 ## C. Recursion depth and space
 
-Recursion depth measures how many calls are active at once.
+Recursive functions can require additional memory even when we do not explicitly create a data structure ourselves. Every unfinished function call occupies a frame on the call stack.
 
-If the first call starts at $n$ and each call subtracts one until zero, there are $n+1$ calls. They are simultaneously active immediately before the base case returns.
+We refer to the maximum number of simultaneously active calls during an execution as the **maximum recursion depth**. Here, we count the initial call and the base-case call as frames.
 
-With constant-size frames, the peak auxiliary space is therefore $\Theta(n+1)$. Each frame performs a fixed amount of work, so the time is also $\Theta(n+1)$. For growing positive $n$ these are usually written $\Theta(n)$.
+Consider our factorial function. Starting with a nonnegative integer $n$, each recursive call reduces the input by one until it reaches zero. Immediately before the base case returns, the call stack contains the frames for
 
-The number of active calls is not necessarily the total number of calls. A function that recursively processes two smaller problems may complete the first branch before starting the second. The total work can be far larger than the maximum number of active frames. The [next lesson](/DSA-Guide/Recursion/Recursive-Algorithms/) analyses that case.
+$$
+n,\ n-1,\ n-2,\ \ldots,\ 1,\ 0
+$$
 
-Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting stack resources can cause program failure. Avoid deeply recursive linear algorithms when a simple loop can do the same work.
+There are therefore $n+1$ active frames at the deepest point of the recursion. Assuming each frame requires a constant amount of memory, the auxiliary space complexity is $\Theta(n)$.
+
+There are also $n+1$ calls in total. Each performs a constant amount of work outside its recursive call, assuming constant-cost arithmetic. The time complexity is therefore $\Theta(n)$.
+
+### Total calls and maximum recursion depth
+
+In the factorial example, the total number of function calls and the maximum recursion depth are equal. However, when a function makes multiple recursive calls, the first recursive call can finish before the next one begins.
+
+Consider a function that makes two recursive calls, one after the other, at each non-base case. The diagram below represents seven calls made during the entire execution. When the call labelled D is executing, only A, B and D are active.
+
+~~~tikz Seven calls are made in total, but only the three highlighted calls are active when D executes
+\begin{tikzpicture}
+\node[dsa cell,dsa highlight,minimum width=1.2cm] (a) at (0,2.4) {A};
+\node[dsa cell,dsa highlight,minimum width=1.2cm] (b) at (-2,1.2) {B};
+\node[dsa cell,minimum width=1.2cm] (c) at (2,1.2) {C};
+\node[dsa cell,dsa highlight,minimum width=1.2cm] (d) at (-3,0) {D};
+\node[dsa cell,minimum width=1.2cm] (e) at (-1,0) {E};
+\node[dsa cell,minimum width=1.2cm] (f) at (1,0) {F};
+\node[dsa cell,minimum width=1.2cm] (g) at (3,0) {G};
+\draw[dsa arrow] (a.south)--(b.north);
+\draw[dsa arrow] (a.south)--(c.north);
+\draw[dsa arrow] (b.south)--(d.north);
+\draw[dsa arrow] (b.south)--(e.north);
+\draw[dsa arrow] (c.south)--(f.north);
+\draw[dsa arrow] (c.south)--(g.north);
+\end{tikzpicture}
+~~~
+
+The total number of calls can be much larger than the number of calls active at any one time. When analysing recursive algorithms, we need to distinguish the following quantities:
+
+| Quantity | What it helps us determine |
+| --- | --- |
+| Total number of calls | How often the function executes |
+| Work performed per call | The cost of processing each recursive instance |
+| Maximum recursion depth | The maximum number of simultaneously active frames |
+| Memory required per frame | The storage required by each active call |
+
+Time complexity depends on the total work performed across all calls. Call stack space depends on the maximum memory occupied by simultaneously active frames. When the frames are constant in size, the call stack space is proportional to the maximum recursion depth. The [next lesson](/DSA-Guide/Recursion/Recursive-Algorithms/) analyses recursive algorithms that make multiple recursive calls.
+
+### Practical limitations of recursion
+
+In the previous lesson, we established that every chain of recursive calls must eventually reach a stopping condition. However, even a correctly terminating recursive algorithm can require more stack space than the implementation allows.
+
+Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting the available stack space can cause the program to fail.
+
+An algorithm can therefore be mathematically correct but still fail on a sufficiently large input. When choosing between recursion and iteration, we need to consider the resources required by each approach.
 
 ~~~context
 {
@@ -118,11 +215,13 @@ Python enforces a recursion limit and normally raises `RecursionError` when it i
 
 ## D. Replacing recursion with iteration
 
-Iteration can evaluate some recursive computations without retaining call frames.
+Now that we understand why recursive calls require additional memory, we can consider whether we need to store all that information.
 
-When a recurrence calculates a loan balance, a calculator can fill a table forwards instead of requesting month twelve, then month eleven, and so on. Both orders evaluate the same recurrence. The forwards version knows the initial balance and only needs the previous result at each step. A recursive program might have to remember many suspended requests. This is one reason a loop can be simpler for a linear sequence even when recursion is an attractive mathematical description.
+### Maintaining an accumulated result
 
-For factorial, all we need to remember is the product accumulated so far. A loop can multiply by each integer from 1 through $n$ without keeping unfinished calls.
+Consider factorial again. The recursive implementation begins with $n$ and works towards zero before performing its multiplications as the call stack unwinds.
+
+However, we already know the value of $0!$. We can start with this value and progressively calculate the product until we reach $n!$.
 
 ~~~pseudocode
 FUNCTION factorial_iterative(n)
@@ -132,9 +231,26 @@ FUNCTION factorial_iterative(n)
     RETURN result
 ~~~
 
-The loop and recursive factorial perform a linear number of multiplications. The loop has constant auxiliary space under the fixed-size arithmetic model. The recursive version uses linear auxiliary space unless the implementation changes the call structure through optimisation.
+Rather than keeping unfinished multiplications in separate stack frames, the iterative implementation maintains a single variable containing the product calculated so far.
 
-Sometimes the pending work cannot be reduced to a single value so easily. We can then store it explicitly using a stack. To reproduce trace($n$), push the values during the descending phase, then pop them in reverse order.
+Both implementations perform a linear number of multiplications, but their auxiliary space requirements differ.
+
+| Implementation | Time complexity | Auxiliary space |
+| --- | --- | --- |
+| Recursive factorial | $\Theta(n)$ | $\Theta(n)$ |
+| Iterative factorial | $\Theta(n)$ | $\Theta(1)$ |
+
+These complexities assume constant-cost arithmetic, fixed-size stored values and no optimisation that eliminates recursive frames. When working with arbitrarily large integers, the cost of storing and multiplying them also needs to be considered.
+
+In this example, iteration reduces the auxiliary space because we can represent the necessary intermediate information using a constant number of variables.
+
+### Replacing the call stack with an explicit stack
+
+Replacing recursion with iteration does not always eliminate the memory required to store unfinished work.
+
+Recall our `trace` procedure. Each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns.
+
+We can reproduce the same behaviour by explicitly storing those values in a stack.
 
 ~~~pseudocode
 PROCEDURE trace_iterative(n)
@@ -146,17 +262,35 @@ PROCEDURE trace_iterative(n)
         PRINT s.POP()
 ~~~
 
-Both traces take linear time and linear working space. The explicit stack replaces the recursive call stack; it does not eliminate the need to remember unfinished work. This pattern will be useful in tree traversal.
+The first loop reproduces the work performed as recursive calls are made, pushing each value onto the stack for later use. The second loop reproduces the unwinding process by removing those values in reverse order.
+
+Assuming efficient stack operations, the two implementations have the following complexities, excluding any storage used to collect the output:
+
+| Implementation | Time complexity | Auxiliary space |
+| --- | --- | --- |
+| Recursive trace | $\Theta(n)$ | $\Theta(n)$ |
+| Trace using an explicit stack | $\Theta(n)$ | $\Theta(n)$ |
+
+The recursive implementation relies on the language's call stack, while the iterative implementation manages its own stack.
+
+For this particular example, we could also reproduce the output using two ordinary loops with constant auxiliary space. The purpose of the explicit stack here is to demonstrate how we can reproduce recursive execution ourselves.
+
+In more complex algorithms, such as tree traversal, the information required to resume unfinished work may not be so easily reconstructed. We can use an explicit stack to retain that information without relying on recursive calls.
 
 ## E. Implementations
 
-The trace functions collect the displayed values so that we can compare their outputs. The output array is separate from auxiliary space.
+The following implementations demonstrate the two approaches to replacing recursion with iteration: maintaining an accumulated result and storing unfinished work explicitly.
+
+For the trace functions, we collect the values in an output array rather than printing them so that we can compare the results of both implementations. Our auxiliary space comparisons exclude the memory required to store that output.
+
+We assume that all inputs are nonnegative integers. For C++, we also assume that all intermediate arithmetic results fit within the chosen numeric type.
 
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
+#include <cassert>
+#include <stack>
+#include <vector>
 
 // Accumulate the product without recursive calls.
 long long factorial_iterative(int n) {

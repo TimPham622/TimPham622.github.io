@@ -4,110 +4,106 @@ order: 30
 description: Analyse recursive work using recurrences, call trees and a preview of memoisation.
 ---
 
-Recursive algorithms solve smaller problems and combine their results.
+In the previous lessons, we learnt how to design recursive functions, reason about their correctness and understand how their calls are managed on the call stack. We also saw that recursive calls require additional memory while they remain unfinished.
+
+We now want to understand how the time and space requirements of a recursive algorithm change as its input grows. Just as we can express the solution to a problem in terms of smaller instances, we can express the cost of solving that problem in terms of the cost of solving those smaller instances.
 
 ## A. Counting recursive work
 
-We can use a recurrence to work out the cost of a recursive algorithm as well as its result. If we have one smaller task and one extra action, we can write $T(n)=T(n-1)+1$. The work goes up by a fixed amount per step, much like an arithmetic sequence. Two independent recursive calls can instead produce a branching geometric sequence. I find it useful to look at the number of calls at each depth and the amount of work done by each.
+Recall `sum_first(a, n)` from our earlier lesson on recursion. The function calculates the sum of the first $n$ entries of an array by recursively finding the sum of the first $n-1$ entries and adding the final entry.
 
-A recursive function describes how to solve a problem using smaller problems. We can describe its running time in the same way. A recurrence relation expresses a quantity in terms of its values at smaller inputs.
-
-Let $T(n)$ be the number of calls made by `sum_first(a,n)`, including the original call. Each call with positive $n$ makes one smaller call, so
+We previously used the recurrence relation
 
 $$
-T(0)=1,\qquad T(n)=1+T(n-1).
+S_n=S_{n-1}+a_{n-1},\qquad S_0=0.
 $$
 
-Substitute the relation repeatedly:
+to describe the result of the function. We can use a similar recurrence relation to describe the amount of work the function performs.
+
+Let $T(n)$ represent the total number of function calls made by `sum_first(a, n)`, including the original call. When $n=0$, the function returns immediately without making another recursive call, so we count only the current call. For positive values of $n$, we count the current call and all the calls made by `sum_first(a, n-1)`.
+
+We can therefore express the number of calls as
+
+$$
+T(0)=1,\qquad T(n)=1+T(n-1),\quad n>0.
+$$
+
+Notice how the structure of this recurrence follows directly from the structure of our recursive function. The base case accounts for a single function call, while the recursive case accounts for the current call and the calls required to solve the smaller problem.
+
+To determine how the number of calls grows with $n$, we can repeatedly substitute the recurrence until we reach the base case:
 
 $$
 \begin{aligned}
 T(n)&=1+T(n-1)\\
 &=2+T(n-2)\\
 &=3+T(n-3)\\
+&\;\;\vdots\\
 &=n+T(0)\\
 &=n+1.
 \end{aligned}
 $$
 
-Since each call performs constant work, the time is $\Theta(n+1)$ and so is the peak working space. These bounds assume fixed-size values and no copying of the input array.
+Each call performs a constant amount of work outside its recursive call. Since there are $n+1$ calls in total, the time complexity is $\Theta(n)$.
+
+From our discussion of the call stack, we also know that all $n+1$ calls are present on the stack immediately before the base case returns. Assuming each call frame requires constant space and the input array is passed without copying, the auxiliary space complexity is also $\Theta(n)$.
+
+It is important to distinguish between the total number of calls made throughout execution and the maximum number of calls present on the call stack at any one time. The former helps us determine the running time, while the latter helps us determine the space required by the call stack.
 
 ## B. Reducing the problem by half
 
-Binary search halves the search range after each unsuccessful comparison.
+In this example, we compare the target with 12, then 5, and finally 9. Notice that we are encountering the same pattern we studied in the [logarithmic time section](/DSA-Guide/Algorithm-Analysis/Time-Complexity/): the remaining problem size decreases by a constant factor rather than by a constant amount.
 
-Suppose our array is sorted. I'd compare the target with its middle entry first. If the target is smaller, it can only be in the left half; if it's larger, we only need to look in the right half.
+Previously, we modelled this process using a loop that repeatedly divided a number by two. Here, the number represents the size of our remaining search range, and each halving corresponds to a recursive call.
 
-This method is called binary search. Use a half-open interval $[lo, hi)$: lo is included and hi is excluded. When lo equals hi the search range is empty.
+Let $T(n)$ be the maximum number of calls required to search a range of $n$ entries, including the original call. Each unsuccessful comparison leaves at most $\lfloor n/2 \rfloor$ candidates, giving the recurrence
 
-~~~pseudocode
-FUNCTION search(a, x, lo, hi)
-    IF lo = hi
-        RETURN -1
-    mid ← lo + FLOOR((hi-lo)/2)
-    IF a[mid] = x
-        RETURN mid
-    IF x < a[mid]
-        RETURN search(a,x,lo,mid)
-    RETURN search(a,x,mid+1,hi)
-~~~
+$$
+T(0)=1,\qquad T(n)=1+T(\lfloor n/2 \rfloor),\quad n>0.
+$$
 
-~~~tikz Searching for 9 in a sorted array of eight values, discarding one half at each comparison
-\begin{tikzpicture}
-\foreach \r/\start/\stop/\mid in {0/0/7/4,1/0/3/2,2/3/3/3}{
-  \foreach \i/\v in {0/1,1/3,2/5,3/9,4/12,5/15,6/18,7/22}{
-    \ifnum\i<\start
-      \node[dsa cell,fill=black!5,draw=black!20,text=black!40,minimum width=.75cm] at (.75*\i,-.95*\r) {\v};
-    \else
-      \ifnum\i>\stop
-        \node[dsa cell,fill=black!5,draw=black!20,text=black!40,minimum width=.75cm] at (.75*\i,-.95*\r) {\v};
-      \else
-        \ifnum\i=\mid
-          \node[dsa cell,dsa highlight,minimum width=.75cm] at (.75*\i,-.95*\r) {\v};
-        \else
-          \node[dsa cell,minimum width=.75cm] at (.75*\i,-.95*\r) {\v};
-        \fi
-      \fi
-    \fi
-  }
-}
-\end{tikzpicture}
-~~~
-
-In the example we compare 12, then 5, then 9. After each unsuccessful comparison we're left with at most half the entries we had before. Starting with $n$ entries, that means we have at most $n/2^k$ after $k$ such comparisons.
-
-To reach a range containing at most one entry, require
+Compare this with the recurrence for `sum_first` from the previous section:
 
 $$
 \begin{aligned}
-\frac{n}{2^k}&\le 1\\
-n&\le 2^k\\
-\log_2 n&\le k.
+T_{\text{sum}}(n)&=1+T_{\text{sum}}(n-1),\\
+T_{\text{search}}(n)&=1+T_{\text{search}}(\lfloor n/2 \rfloor).
 \end{aligned}
 $$
 
-Thus the worst-case number of comparisons grows logarithmically. The recursive version uses $O(\log(n+1))$ time and working space, with a constant amount of work for the empty case. The iterative version keeps just the bounds and uses constant working space.
+Both functions make at most one recursive call per invocation. However, their problem sizes decrease at different rates.
 
+Recall that after $k$ successive halvings, the remaining size is at most $n/2^k$. As we established when studying logarithmic time, the number of halvings required to reduce the problem to a constant size grows logarithmically with $n$.
+
+Since each call performs constant work outside its recursive call, binary search has a worst-case time complexity of $\Theta(\log n)$. If the target happens to be the first middle entry we examine, the search finishes immediately, giving a best-case time complexity of $\Theta(1)$.
+
+We can also apply what we learned about the call stack. Each recursive call creates a new frame, and the preceding calls remain unfinished until the search returns. Since there are logarithmically many calls in the worst case, the recursive implementation uses $\Theta(\log n)$ auxiliary space, assuming constant-size frames and no copying of the array.
+
+Notice, however, that once we make the recursive call, there is no further calculation for the caller to perform. It simply returns the result of that call. We could therefore replace the recursion with a loop that updates the search boundaries, retaining the same time complexity while reducing auxiliary space to $\Theta(1)$.
+
+So far, we have considered recursive functions that make at most one recursive call per invocation. What happens to the total work when a function makes more than one?
 ## C. Branching recursion and divide and conquer
 
-Divide and conquer splits a problem into smaller independent parts.
+A recursive function may need to solve more than one smaller problem before it can return its answer.
 
-Suppose a long list of measurements is divided between two students. Each calculates the sum of their half and then we add the two answers. Neither student needs to know the individual values in the other's half. We can repeat this division until each person has one measurement. At each depth the halves are disjoint; their lengths add to the original length. This partition into independent tasks is why branching does not automatically imply exponential work.
+In the previous section, binary search divided its search range into two parts but continued searching only one of them. The sorted order allowed us to determine which part could contain the target and discard the other.
 
-~~~tikz A total is assembled from disjoint groups of observations
-\begin{tikzpicture}
-\node[dsa cell] (a) at (0,0) {All observations};
-\node[dsa cell] (b) at (-2,-1.2) {First half};
-\node[dsa cell] (c) at (2,-1.2) {Second half};
-\foreach \x/\v/\p in {-3/1/b,-1/2/b,1/3/c,3/4/c}{
-\node[dsa cell,dsa highlight] (n\v) at (\x,-2.4) {Group \v};
-\draw[dsa edge] (\p)--(n\v);
-}
-\draw[dsa edge] (a)--(b) (a)--(c);
-\end{tikzpicture}
-~~~
+Consider our earlier problem of summing an array. Could we reduce the problem size by half here as well? Unlike binary search, we cannot discard either half, because every entry contributes to the final sum. Instead, we could calculate the sum of each half separately and then add their results.
 
-Some problems require answers from more than one smaller problem. To sum an array, we could split it into two non-overlapping ranges, sum each range and add their results.
+This gives us a different way of expressing the same problem we solved with `sum_first`. Rather than removing one entry at a time, we divide the array into two smaller ranges.
+
+Using the half-open interval $[lo,hi)$ from binary search, we can express the sum as
+
+$$
+S(lo,hi)=S(lo,mid)+S(mid,hi),
+$$
+
+where
+
+$$
+mid=lo+\left\lfloor\frac{hi-lo}{2}\right\rfloor.
+$$
+
+If the range is empty, its sum is zero. If it contains only one entry, we already know its sum. Both are base cases that require no further recursive calls.
 
 ~~~pseudocode
 FUNCTION split_sum(a, lo, hi)
@@ -121,7 +117,17 @@ FUNCTION split_sum(a, lo, hi)
     RETURN left + right
 ~~~
 
-This is an example of divide and conquer: divide the problem into smaller parts, solve each part and combine their results.
+This approach is known as divide and conquer.
+
+::: definition Divide and conquer
+Divide and conquer is an algorithm design technique in which a problem is divided into smaller subproblems, the subproblems are solved, usually recursively, and their results are combined to solve the original problem.
+:::
+
+In `split_sum`, the dividing step determines the middle index, the recursive calls calculate the two smaller sums, and the combining step adds their results.
+
+### Visualising the recursive calls
+
+Until now, our recursive examples have formed a single chain of calls. Each invocation of `split_sum`, however, may produce two further calls. We can represent these relationships using a branching diagram.
 
 ~~~tikz The eight entries are divided into disjoint ranges until every range contains one entry
 \begin{tikzpicture}[level distance=1cm,
@@ -140,43 +146,162 @@ edge from parent/.style={dsa edge}]
 \end{tikzpicture}
 ~~~
 
-The diagram is a recursion tree: a node represents one call and its children represent the calls it makes. For $n=8$, the level counts are 1, 2, 4 and 8. There are 15 calls in total, but only four simultaneously active calls at the deepest point.
+This diagram is called a recursion tree. Each node represents a function call, and its children represent the recursive calls it makes. A node with no children is called a leaf and, in this example, represents a base case.
 
-For $n$ a power of two, let $C(n)$ count calls, including leaves. Then
+Notice that two quantities change as we move down the tree. The number of calls doubles at each level, while the size of each subproblem halves.
 
-$$
-C(1)=1,\qquad C(n)=1+2C(n/2).
-$$
+| Depth | Number of calls | Entries per call | Total entries represented |
+| ---: | ---: | ---: | ---: |
+| 0 | 1 | 8 | 8 |
+| 1 | 2 | 4 | 8 |
+| 2 | 4 | 2 | 8 |
+| 3 | 8 | 1 | 8 |
 
-At level $j$ there are $2^j$ calls. The last level is $h=\log_2 n$. Therefore
+Although the number of calls grows, the ranges at each level do not overlap. Together, they still represent the original eight entries.
+
+### Counting the recursive work
+
+Recall the recurrences we established for `sum_first` and binary search. Let $T(n)$ count the number of calls, including the original call.
+
+For inputs whose sizes are powers of two, we can compare the recursive cases of all three algorithms as follows:
 
 $$
 \begin{aligned}
-C(n)&=1+2+\cdots+2^h\\
+T_{\text{sum}}(n)&=1+T_{\text{sum}}(n-1),\\
+T_{\text{search}}(n)&=1+T_{\text{search}}(n/2),\\
+T_{\text{split}}(n)&=1+2T_{\text{split}}(n/2).
+\end{aligned}
+$$
+
+Here the binary search recurrence represents the worst case. The base cases differ between the algorithms.
+
+The difference between binary search and `split_sum` is the coefficient of two. Both reduce the size of an individual subproblem by half, but `split_sum` must solve both smaller problems.
+
+For `split_sum`, a range containing one entry requires exactly one call. Thus, for positive powers of two,
+
+$$
+T(1)=1,\qquad T(n)=1+2T(n/2),\quad n>1.
+$$
+
+We can solve this recurrence by counting the calls at each level of the recursion tree.
+
+From our earlier study of logarithmic time, we know that repeatedly halving $n$ until it reaches one requires $\log_2 n$ steps. Let
+
+$$
+h=\log_2 n.
+$$
+
+At depth $j$, there are $2^j$ calls. Summing the number of calls across all levels gives
+
+$$
+\begin{aligned}
+T(n)&=1+2+4+\cdots+2^h\\
 &=2^{h+1}-1\\
+&=2\cdot 2^{\log_2 n}-1\\
 &=2n-1.
 \end{aligned}
 $$
 
-The same count holds for any positive $n$ here: there are $n$ single-entry leaves, and every other call has exactly two children. The calls form a full binary tree. If there are $I$ internal calls, the $2I$ child connections also equal the total number of calls minus one, so $2I=I+n-1$, giving $I=n-1$.
+This is a geometric series, much like the one we encountered when studying exponential time. However, there is an important difference: the depth of this tree is logarithmic in $n$, rather than linear in $n$.
 
-Each call does constant work apart from its recursive calls, so the time is $\Theta(n)$ and the maximum stack depth is $O(\log(n+1))$. A loop sums the array in the same time with constant working space, so recursion is not an improvement for this particular problem.
+The number of calls doubles at each level, but there are only logarithmically many levels. The resulting total is therefore linear in the original input size.
 
-In [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort), merge sort will also split its input into halves, but its combining step needs linear work in the size of the current part. At every level the parts together contain $n$ entries. With logarithmically many levels, the work becomes $\Theta(n\log n)$ rather than $\Theta(n)$.
+Since each call performs constant work outside its recursive calls, the total time complexity is $\Theta(n)$.
+
+### Mathematical details (optional)
+
+The same call count holds even when $n$ is not a power of two.
+
+For any positive $n$, the recursion eventually produces $n$ single-entry ranges. Every non-base-case call produces exactly two children, and every base-case call produces none.
+
+Let $I$ be the number of internal calls. Since each internal call produces two children, there are $2I$ connections between calls.
+
+There are $I+n$ calls in total. Every call except the original call has exactly one parent, so there are also $I+n-1$ connections.
+
+Equating these two counts gives
+
+$$
+\begin{aligned}
+2I&=I+n-1\\
+I&=n-1.
+\end{aligned}
+$$
+
+Including the $n$ leaf calls, the total number of calls is
+
+$$
+T(n)=I+n=2n-1.
+$$
+
+Thus the linear time complexity holds for every positive input size, not just powers of two.
+
+### The recursion tree and the call stack
+
+Looking at the recursion tree, we might initially think that all of its calls must be stored in memory. Recall, however, what we learned about the call stack.
+
+In our pseudocode, the call that calculates `left` must finish before the call that calculates `right` begins. Once the left call returns, its frames are no longer needed. The caller only needs to retain its returned value while calculating the right sum.
+
+The recursion tree represents all calls made throughout the execution of the algorithm. The call stack represents only those calls that are currently unfinished.
+
+For our eight-entry example, there are 15 calls in total, but at most four are simultaneously active. These correspond to a single path from the original call to a base case.
+
+Since the problem size halves along each such path, the maximum recursion depth grows logarithmically. Assuming constant-size frames and no copying of the array, the auxiliary space complexity is therefore $\Theta(\log n)$ for growing positive $n$.
+
+We can now compare the different ways of summing the same array.
+
+| Approach | Time complexity | Auxiliary space |
+| --- | --- | --- |
+| Iterative sum | $\Theta(n)$ | $\Theta(1)$ |
+| `sum_first` | $\Theta(n)$ | $\Theta(n)$ |
+| `split_sum` | $\Theta(n)$ | $\Theta(\log n)$ |
+
+All three approaches perform linear work. Dividing the problem into halves reduces the maximum recursion depth compared with `sum_first`, but it does not reduce the asymptotic time complexity.
+
+For array summation, a simple loop remains the more space-efficient approach.
+
+### What happens when combining results requires more work?
+
+In `split_sum`, combining the results of the two recursive calls requires only one addition. This is why each call contributes a constant amount of additional work.
+
+Suppose instead that combining two smaller results requires work proportional to the size of the current subproblem. For inputs whose sizes are powers of two, the running-time recurrence would have the form
+
+$$
+T(n)=2T(n/2)+\Theta(n).
+$$
+
+At depth $j$, there are $2^j$ subproblems, each containing $n/2^j$ entries. The total combining work at a non-leaf level is therefore
+
+$$
+2^j\cdot\Theta\left(\frac{n}{2^j}\right)=\Theta(n).
+$$
+
+We encountered this pattern in the [linearithmic time section](/DSA-Guide/Algorithm-Analysis/Time-Complexity/): linear work performed across logarithmically many levels.
+
+The resulting time complexity is
+
+$$
+\Theta(n\log n).
+$$
+
+This is the pattern we will encounter in [merge sort](/DSA-Guide/Efficient-Sorting/#d-merge-sort). Like `split_sum`, merge sort divides an array into smaller ranges. Unlike `split_sum`, combining the smaller results requires processing the entries in those ranges.
+
+When analysing a recursive algorithm, we therefore need to consider both the recursive calls it makes and the work it performs outside those calls.
 
 ## D. Repeated subproblems
 
-Memoisation stores answers to repeated subproblems.
+Recursive calls may solve distinct problems or repeat problems that have already been solved.
 
-Contrast that division with a recurrence where the next term uses the previous two terms. Writing the entire expression out repeatedly can ask for the same earlier term many times. A calculator's sequence table avoids that by keeping the terms it has already calculated. The computer can also keep a table of previously returned results. The distinction is not recursion versus loops; it is independent work versus repeatedly evaluating the same state.
+In the previous section, `split_sum` divided an array into two non-overlapping ranges. Although each recursive call produced two smaller calls, neither branch repeated the work performed by the other. Every range in the recursion tree represented a different subproblem.
 
-The Fibonacci sequence begins with F(0)=0 and F(1)=1. Each later term is the sum of the previous two:
+But what happens when two branches need the answer to the same smaller problem?
+
+Consider the Fibonacci sequence, which begins with $F(0)=0$ and $F(1)=1$. Each subsequent term is the sum of the previous two:
 
 $$
-F(n)=F(n-1)+F(n-2).
+F(n)=F(n-1)+F(n-2),\qquad n\geq 2.
 $$
 
-A direct translation calls the same function twice.
+We already know how to translate a recurrence into a recursive function. The first two terms give us our base cases, and the recurrence tells us how to obtain the answer from smaller problems.
 
 ~~~pseudocode
 FUNCTION fib(n)
@@ -184,6 +309,8 @@ FUNCTION fib(n)
         RETURN n
     RETURN fib(n-1) + fib(n-2)
 ~~~
+
+As with `split_sum`, each non-base-case call makes two recursive calls. However, the structure of the resulting recursion tree is quite different.
 
 ~~~tikz The call tree for fib(4) repeats fib(2) in two different branches
 \begin{tikzpicture}
@@ -200,11 +327,57 @@ FUNCTION fib(n)
 \end{tikzpicture}
 ~~~
 
-The call `fib(2)` appears twice. Its answer is identical both times, but the direct function calculates it again.
+Notice that calculating `fib(3)` requires the result of `fib(2)`. Once `fib(3)` returns, the original call to `fib(4)` requests `fib(2)` again.
 
-The number of calls satisfies $C(0)=C(1)=1$ and $C(n)=1+C(n-1)+C(n-2)$. Each non-base call creates two children; since a path has at most $n+1$ calls, the total work has the upper bound $O(2^n)$. This is an upper bound, not a tight growth rate. The longest chain is linear in $n$, so peak working space is $\Theta(n)$ for growing $n$.
+Both calls have the same argument and must return the same result. However, the second call repeats the calculation because the function has no record of the answer obtained by the first.
 
-Unlike `split_sum`, these smaller problems overlap. We can save each answer the first time we calculate it and reuse that answer on later calls. This technique is called memoisation.
+This repetition becomes more pronounced as $n$ increases. Entire branches of the recursion tree may represent calculations that have already been performed elsewhere.
+
+::: definition Overlapping subproblems
+A problem has overlapping subproblems when the same smaller problem occurs more than once during its recursive decomposition.
+:::
+
+### Counting the repeated work
+
+Let $C(n)$ denote the total number of calls made by `fib(n)`, including the original call. Following the same method we used for `sum_first` and `split_sum`, we obtain
+
+$$
+C(0)=C(1)=1,
+$$
+
+and
+
+$$
+C(n)=1+C(n-1)+C(n-2),\qquad n\geq 2.
+$$
+
+Recall that `split_sum` also makes two recursive calls, but halves the problem size at each step. Its recursion tree therefore has logarithmic depth.
+
+Here, the arguments decrease by one or two rather than by a constant factor. The longest path follows calls whose arguments decrease by one, so the maximum recursion depth is linear in $n$.
+
+Since each call produces at most two children and the depth is $O(n)$, we obtain an upper bound of $O(2^n)$ calls. The growth is exponential, although $O(2^n)$ is not a tight description of its growth rate.
+
+Assuming constant work outside the recursive calls, the running time is also $O(2^n)$. As we established in the call stack lesson, only the calls along the current execution path need to remain active. The auxiliary space is therefore $\Theta(n)$ under the fixed-size arithmetic model.
+
+### Remembering previous results
+
+Although the recursion tree grows exponentially, consider the different arguments that can occur when calculating `fib(n)`:
+
+$$
+0,1,2,\ldots,n.
+$$
+
+There are only $n+1$ distinct subproblems. The large recursion tree arises because the same subproblems are evaluated repeatedly.
+
+Could we avoid this repeated work by remembering the answer to each subproblem?
+
+When a call finishes, we can store its result in an array indexed by its argument. If another call later requests the same result, we can retrieve the saved answer instead of performing the recursive calculation again.
+
+This technique is called memoisation.
+
+::: definition Memoisation
+Memoisation stores the result of a computation so that subsequent requests for the same subproblem can reuse the stored result.
+:::
 
 ~~~pseudocode
 FUNCTION fib_memo(n, memo)
@@ -216,11 +389,54 @@ FUNCTION fib_memo(n, memo)
     RETURN memo[n]
 ~~~
 
-Start with $n+1$ unknown entries. Each non-base argument is calculated only once; later calls return its saved answer. Each calculation requests two smaller results, so the total number of calls and the work are linear in $n$. The memo array needs $O(n)$ storage, and the stack still needs $O(n)$ space. Under fixed-size arithmetic the time is $O(n)$.
+Before the initial call, we create a memo array containing $n+1$ unknown entries. Every recursive call receives the same array, so results calculated in one branch remain available to other branches.
+
+Consider what happens when we calculate `fib_memo(4,memo)`. The call that calculates $F(3)$ also calculates and stores $F(2)$. When the original call later requests $F(2)$, its answer is already available in the memo array. No further recursive calls are needed for that subproblem.
+
+The recurrence defining the Fibonacci sequence has not changed. We have changed how its results are calculated and retained.
+
+### Analysing the memoised version
+
+Previously, we counted every node in the recursion tree because each call could generate further calls.
+
+With memoisation, each distinct non-base-case subproblem is fully evaluated only once. Subsequent requests for that subproblem return immediately from the memo array.
+
+There are $O(n)$ distinct subproblems. Each newly evaluated subproblem performs constant work outside its recursive calls and requests at most two smaller results. The total number of calls, including those that retrieve stored answers, is therefore $O(n)$.
+
+Under the fixed-size arithmetic model, the running time becomes $\Theta(n)$.
+
+The memo array requires $\Theta(n)$ space, and the maximum recursion depth remains linear in $n$. The total auxiliary space is therefore $\Theta(n)$.
+
+| Approach | Time complexity | Auxiliary space |
+| --- | --- | --- |
+| Direct recursion | Exponential, $O(2^n)$ | $\Theta(n)$ |
+| Recursion with memoisation | $\Theta(n)$ | $\Theta(n)$ |
+
+Memoisation introduces additional storage for previously calculated results, but avoids the repeated work responsible for the exponential running time.
 
 ~~~context
-{"title":"Caching function results","paragraphs":["Python provides functools.lru_cache, which can remember the result of a function for a given set of arguments. When the same arguments are used again, the saved result can be returned without repeating the calculation.","This is useful for functions whose results depend only on their arguments. It is the same idea as saving Fibonacci values, but the library manages the cache. The Dynamic Programming chapter will develop memoisation and bottom-up computation more fully."],"reference":{"label":"Python documentation: functools","url":"https://docs.python.org/3/library/functools.html#functools.lru_cache"}}
+{
+  "title": "Caching function results",
+  "paragraphs": [
+    "Python provides functools.lru_cache, which can remember the result of a function for a given set of arguments. When the same arguments are used again and the result is still cached, it can be returned without repeating the calculation.",
+    "This is particularly useful when a function's result depends only on its arguments. The library manages the cache, but the underlying idea is the same as storing the Fibonacci values in our memo array."
+  ],
+  "reference": {
+    "label": "Python documentation: functools",
+    "url": "https://docs.python.org/3/library/functools.html#functools.lru_cache"
+  }
+}
 ~~~
+
+### From recursion to dynamic programming
+
+The distinction between `split_sum` and `fib` is important. Both express their answers in terms of smaller problems, but only the Fibonacci example repeatedly encounters the same subproblems.
+
+For `split_sum`, each smaller problem is solved once naturally. For `fib`, we need to retain previously calculated answers to avoid solving the same problems again.
+
+Memoisation is one way of doing this. Another possibility is to calculate the smaller results first, in an order that ensures each required result is already available.
+
+These two approaches form the basis of the methods we will study in the Dynamic Programming chapter. There, we will investigate how to identify overlapping subproblems, represent them and determine an appropriate order in which to solve them.
 
 ## E. Comparing recursive patterns
 

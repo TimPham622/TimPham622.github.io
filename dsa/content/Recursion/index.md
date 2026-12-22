@@ -5,15 +5,19 @@ order: 5
 description: Solve smaller versions of a problem, understand call frames and analyse recursive algorithms.
 ---
 
-Recursion solves a problem by calling the same function on smaller inputs.
+In the previous chapter, we explored how stacks are used to manage function calls. We will now look at what happens when a function calls itself, and how we can use this behaviour to solve problems. Consider a savings account with an initial balance $B_0$. Each month, the account earns interest at rate $r$ and receives a deposit $d$. We can express the balance of the following month as
 
-Consider a savings account with an initial balance $B_0$. Each month earns interest at rate $r$ and receives a deposit $d$. The next balance is $B_{n+1}=(1+r)B_n+d$. To find month three, we need month two; to find month two, we need month one. Eventually we reach the initial balance, which is already known.
+$$
+B_{n+1}=(1+r)B_n+d
+$$
 
-This is a recurrence relation. We use much the same idea in a recursive program, except that the computer also has to remember what we were doing before asking for the smaller result. We'll look at the mathematical idea first and then follow what happens to those unfinished calls.
+To calculate the balance after three months, we first need the balance after two months. To calculate that, we need the balance after one month. Eventually, we reach the initial balance $B_0$, which is already known.
 
-Imagine we're looking for a file in a folder. We can check the files in the folder itself, but for each folder inside it we need to carry out the very same search. We're already describing the problem in terms of smaller versions of itself.
+This is an example of a recurrence relation, where we define a value in terms of earlier values. Notice that at each step, we are solving a smaller instance of the same problem until we reach one whose answer we already know. We can apply this same idea to programming through a technique called **recursion**.
 
-Recursion is a technique in which a function calls itself to solve smaller instances of the same problem. We need a stopping condition, and every chain of calls must eventually reach it.
+Recursion is a technique in which a function calls itself to solve smaller instances of the same problem. Instead of solving the entire problem directly, we express its solution in terms of smaller problems. However, just as our savings account example eventually reaches the known initial balance, a recursive function needs a condition under which it stops calling itself. We refer to this as the **base case**.
+
+Every chain of recursive calls must eventually reach a stopping condition for the algorithm to terminate. As we work through this chapter, we will explore how to express problems recursively and how the call stack keeps track of unfinished function calls.
 
 ~~~tikz Searching a folder leads to smaller folder searches
 \begin{tikzpicture}

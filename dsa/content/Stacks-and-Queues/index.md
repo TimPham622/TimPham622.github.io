@@ -5,35 +5,33 @@ order: 4
 description: Introduce abstract data types, stacks, queues and deques through practical examples and standard library operations.
 ---
 
-Stacks and queues restrict the order in which we remove items.
+Stacks and queues restrict the order in which we remove items. They are usually introduced early in DSA guides because, like arrays, they provide a linear structure.
 
-Imagine a text editor that must undo its most recent change, and a printer that must process the oldest waiting document first. Both programs store a collection of items, but they need different rules for deciding which item to remove. An array can store either collection. The difference is in the operations we allow.
+Before we go into the first 'new' data structure you will learn, we will first understand why we are introducing ADTs, as this is important for understanding the limitations of underlying data structures and containers.
+
+Back in the [Arrays chapter](/DSA-Guide/Arrays/), we could read or replace an entry wherever we liked, as well as insert or remove entries. However, for many of the problems we're about to look at, we won't need all these operations. Instead, we want to restrict the operations available to enforce a particular behaviour.
+
 
 ## A. Abstract data types
 
-An abstract data type describes behaviour independently of storage.
+An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean, independently of how the data is stored.
 
-A mathematics function is described by what it accepts and what it returns. We can evaluate it using a formula, a table or a different equivalent method. A data type's public operations play a similar role: they describe the permitted behaviour. A stack can be implemented with an array or linked nodes; whichever representation we choose, removing an entry must return the most recently added one.
-
-Back in the [Arrays chapter](/DSA-Guide/Arrays/), we could read or replace an entry wherever we liked, and insert or remove entries. For many of the problems we're about to look at, we won't need all those operations.
+Think of a mathematical function. It is described by what it accepts and what it returns. We can evaluate it using a formula, a table or another equivalent method. An ADT works similarly: it describes the behaviour of its operations without specifying how they are carried out.
 
 ::: definition Abstract data type
 An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean. It does not specify how the collection must be stored in memory.
 :::
 
-Suppose I want a collection that always gives me back the last item I added when I remove something. I could keep an array and take its last entry, or use a completely different way of storing the items. As long as the behaviour is the same, both implementations represent the same ADT.
+Suppose we want a collection that always gives us back the last item we added when we remove something. We could use an array and remove its last entry, or use linked nodes. As long as the behaviour remains the same, both implementations represent the same ADT.
 
-The interface, or API, tells us how to use the collection. The implementation tells us how the operations are carried out. A complexity guarantee requires knowing the implementation; an ADT's ordering rule alone does not guarantee fast operations.
+The interface, or API, tells us how to interact with the collection, while the implementation determines how those operations are carried out. The ordering rule of an ADT alone does not guarantee the time complexity of its operations.
 
-There's a reason to restrict the operations we allow. Imagine an undo function that could remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. With a clear rule about the order of removal, the rest of the program can rely on that behaviour.
+So why would we want to restrict the operations available to us? Consider an undo function that allows us to remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. Instead, we want to undo the most recent edit first. By restricting the order of removal, we establish a consistent behaviour that the rest of the program can rely on.
 
+This is the behaviour that a stack provides.
 ## B. Stacks
 
-A stack removes the most recently added item first.
-
-When working backwards through a chain of algebraic substitutions, we undo the last substitution first. The intermediate statements are nested: we cannot return to the earlier problem until the current one is resolved. A stack records that order. Imagine writing each unfinished substitution on a separate slip, placing it on top of the previous slip and removing the top one when the answer is ready. This idea will explain the call stack in Recursion.
-
-Imagine placing books in a pile. The newest book sits at the top and can be removed first. A stack follows this rule: last in, first out (LIFO).
+A stack removes the most recently added item first, where it follows this rule: last in, first out (LIFO). Unlike an array, where we can access an entry at any index, a stack only allows us to directly access the most recently added item. We refer to this position as the top of the stack.
 
 ~~~tikz A stack with the most recently added item at the top
 \begin{tikzpicture}
@@ -46,17 +44,29 @@ Imagine placing books in a pile. The newest book sits at the top and can be remo
 \draw[dsa arrow] (1.6,2.0) -- (1.6,2.8) node[midway,right] {Pop};
 \end{tikzpicture}
 ~~~
+Since a stack only allows us to add and remove items from the top, we can implement one using an array by treating its last entry as the top. This means we do not need to shift other entries when adding or removing an item. Although the underlying array allows us to access an item at any index, the stack ADT restricts which operations we can perform through its interface. This would be the best example of its distinction between a data structure, which determines how the items are organised, and an ADT, which defines how we are allowed to interact with them.
 
-| Operation | Meaning |
-| --- | --- |
-| `CREATE_STACK()` | Make an empty stack |
-| `PUSH(x)` | Add $x$ to the top |
-| POP() | Remove and return the top item |
-| TOP() | Read the top without removing it |
-| EMPTY() | Check whether the stack is empty |
-| SIZE() | Count stored items |
+### Time and space complexity
+For a stack implemented using a dynamic array, the operations have the following time complexities:
 
-In pseudocode we use POP to return the removed item. Some libraries separate reading from removal. TOP and POP require a nonempty stack; check EMPTY first when the stack might be empty.
+| Operation | Meaning | Time complexity | Reason |
+| --- | --- | --- | --- |
+| `CREATE_STACK()` | Make an empty stack | $O(1)$ | Initialise an empty collection |
+| `PUSH(x)` | Add $x$ to the top | Amortised $O(1)$ | Append an item, occasionally resizing the array |
+| `POP()` | Remove and return the top item | $O(1)$ | Remove the last entry without shifting other items, assuming no resizing |
+| `TOP()` | Read the top without removing it | $O(1)$ | Access the last entry directly |
+| `EMPTY()` | Check whether the stack is empty | $O(1)$ | Check whether the stored size is zero |
+| `SIZE()` | Count stored items | $O(1)$ | Return the stored size |
+
+The space complexity is O(n), where n is the number of items stored, assuming the array's capacity remains proportional to its size.
+
+Remember that a dynamic array is only one way to implement a stack. We could also use a linked list (which you'll learn about later!). Both implementations follow the same LIFO rule and support the same stack operations, but they differ in how these operations are carried out. This is why the time and space complexities depend on the underlying implementation rather than the ADT itself.
+
+Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice.
+
+In our pseudocode, POP() removes and returns the top item, although some libraries separate reading from removal. Both TOP() and POP() require a nonempty stack, so we should check EMPTY() first whenever the stack might be empty.
+
+Use the visualiser below to experiment with these operations and observe how they affect the stack.
 
 ~~~visualiser
 stack
@@ -128,18 +138,18 @@ Consider the expression ([$x$]). The closing square bracket must match the most 
 At each closing bracket, compare it with the stack's top and remove the matching opening bracket. If the top has the wrong kind, the expression is invalid. A closing bracket when the stack is empty is also invalid. At the end, any opening brackets still present have not been matched. We implement the bracket-only version of this algorithm in the first worked problem.
 
 ~~~context
-{"title":"Function calls","paragraphs":["When one function calls another, the newer call finishes before execution resumes in the waiting caller. The language implementation keeps track of unfinished calls in last-in, first-out order.","The next chapter, Recursion, shows how function calls keep separate local variables and return values to their callers. The call stack is managed by the language rather than a container we maintain ourselves."],"reference":{"label":"Python Tutor: visualise function calls","url":"https://pythontutor.com/visualize.html"}}
+{"title":"Function calls","paragraphs":["Stacks are also used to manage function calls during program execution. When a function is called, a new entry is added to the call stack to keep track of information about that call, such as its local variables and where execution should resume. When the function returns, its entry is removed from the stack. This follows the same LIFO rule we have been discussing: the most recently called function must return before execution can resume in its caller.","This behaviour becomes particularly important when a function calls itself, a technique known as recursion. Each recursive call has its own entry on the call stack, allowing multiple calls to the same function to maintain their own local variables independently. In the next chapter, Recursion, we will explore how these entries accumulate on the call stack and how they are removed as recursive calls return. Unlike the stacks we have worked with in this chapter, the call stack is managed automatically by the language implementation."],"reference":{"label":"Python Tutor: visualise function calls","url":"https://pythontutor.com/visualize.html"}}
 ~~~
 
 ## C. Queues
 
-A queue removes the earliest added item first.
+A queue removes the earliest added item first, following a rule known as first in, first out (FIFO). Unlike a stack, where items are added and removed from the same end, a queue adds items at one end and removes them from the other. We refer to these positions as the rear (or back) and the front of the queue, respectively.
 
-At a school canteen with one service counter, people normally join the back of the line and are served from the front. The rule is about arrival order rather than the identity of the person. If arrivals outpace service for a while, the queue grows; if service outpaces arrivals, it shrinks. Time-series data can record that waiting count, but the queue itself must also remember which person is next.
+Consider a school canteen with one service counter. People join the back of the queue and are served from the front. The person who has been waiting the longest is served first, regardless of who joins the queue afterwards.
 
-A printer receives document A, then $B$, then $C$. If every document has equal importance, it should print A first. This is the opposite removal order to a stack.
+The same behaviour applies to a printer that receives documents A, B and C in that order. Assuming all documents have equal priority, the printer should process A first, followed by B and then C. This is the opposite removal order to a stack.
 
-A queue follows first in, first out (FIFO). Add new items at the back, and remove the oldest waiting item from the front.
+The queue ADT restricts the operations we can perform to maintain this ordering, regardless of which underlying data structure we use to implement it.
 
 ~~~tikz A queue with A at the front and C at the back
 \begin{tikzpicture}
@@ -153,16 +163,25 @@ A queue follows first in, first out (FIFO). Add new items at the back, and remov
 \end{tikzpicture}
 ~~~
 
-| Operation | Meaning |
-| --- | --- |
-| `CREATE_QUEUE()` | Make an empty queue |
-| `ENQUEUE(x)` | Add $x$ at the back |
-| DEQUEUE() | Remove and return the front item |
-| FRONT() | Read the front without removing it |
-| EMPTY() | Check whether the queue is empty |
-| SIZE() | Count waiting items |
+### Time and space complexity
+For a queue implemented using a dynamic array, where items are added at the end and removed from the beginning, the operations have the following time complexities:
 
-The queue is empty when there are no waiting items. FRONT and DEQUEUE require a nonempty queue.
+| Operation | Meaning | Time complexity | Reason |
+| --- | --- | --- | --- |
+| `CREATE_QUEUE()` | Make an empty queue | $O(1)$ | Initialise an empty collection |
+| `ENQUEUE(x)` | Add $x$ to the rear | Amortised $O(1)$ | Append an item, occasionally resizing the array |
+| `DEQUEUE()` | Remove and return the front item | $O(n)$ | Remove the first entry and shift the remaining items |
+| `FRONT()` | Read the front item without removing it | $O(1)$ | Access the first entry directly |
+| `EMPTY()` | Check whether the queue is empty | $O(1)$ | Check whether the stored size is zero |
+| `SIZE()` | Count stored items | $O(1)$ | Return the stored size |
+
+The space complexity is $O(n)$, where $n$ is the number of items stored, assuming the array's capacity remains proportional to its size.
+
+Unlike our array-based stack implementation, removing an item from the front of a queue requires shifting the remaining items. This makes `DEQUEUE()` less efficient as the queue grows.
+
+However, this is a limitation of our implementation rather than the queue ADT itself. We can avoid shifting items by using a circular array or a linked list, allowing both insertion and removal to take amortised $O(1)$ time or better.
+
+In our pseudocode, `DEQUEUE()` removes and returns the front item, although some libraries separate reading from removal. Both `FRONT()` and `DEQUEUE()` require a nonempty queue, so we should check `EMPTY()` first whenever the queue might be empty.
 
 ~~~visualiser
 queue
@@ -211,7 +230,26 @@ FUNCTION next_job()
 
 ## D. Double-ended queues
 
-Sometimes we want to add or remove an item at either end. A deque, pronounced deck, is a double-ended queue. Its operations include `PUSH_FRONT`, `PUSH_BACK`, `POP_FRONT`, `POP_BACK`, `FRONT`, `BACK`, `SIZE` and `EMPTY`.
+Sometimes we want to add or remove an item at either end. A double-ended queue, or deque (pronounced "deck"), allows us to add and remove items at either end. Unlike a stack or a queue, a deque does not enforce a single order of removal. Its operations include `PUSH_FRONT`, `PUSH_BACK`, `POP_FRONT`, `POP_BACK`, `FRONT`, `BACK`, `SIZE` and `EMPTY`.
+
+Unlike a stack or a queue, a deque does not enforce a single order of removal.
+
+A deque can behave like a stack if we add and remove items from the same end, or like a queue if we add items at one end and remove them from the other.
+| Operation | Meaning | Time complexity |
+| --- | --- | --- |
+| `CREATE_DEQUE()` | Make an empty deque | $O(1)$ |
+| `PUSH_FRONT(x)` | Add $x$ to the front | Amortised $O(1)$ |
+| `PUSH_BACK(x)` | Add $x$ to the back | Amortised $O(1)$ |
+| `POP_FRONT()` | Remove and return the front item | Amortised $O(1)$ |
+| `POP_BACK()` | Remove and return the back item | Amortised $O(1)$ |
+| `FRONT()` | Read the front item without removing it | $O(1)$ |
+| `BACK()` | Read the back item without removing it | $O(1)$ |
+| `EMPTY()` | Check whether the deque is empty | $O(1)$ |
+| `SIZE()` | Count stored items | $O(1)$ |
+
+These time complexities assume an efficient implementation using a resizable circular array. The space complexity is $O(n)$, assuming the allocated capacity remains proportional to the number of items stored.
+
+Although a deque supports both stack and queue behaviour, we should generally choose the ADT that best represents the operations our problem requires. If we only need LIFO behaviour, using a stack makes the intended removal order clearer.
 
 ~~~array
 {"values":[4,7,2],"highlight":[0,2],"caption":"A deque allows additions and removals at either end."}
@@ -223,26 +261,37 @@ A deque can act as a stack if we use only its back. It can act as a queue if we 
 deque
 ~~~
 
-## E. Storage and operation costs
+## E. Choosing an implementation
 
-We can use a growing array as a stack because appending and removing its last item require no shifting of the other entries. Appending may occasionally require a larger allocation, so the cost is amortised constant time.
+Throughout this chapter, we have seen how stacks, queues and deques restrict the operations we can perform on a collection. However, choosing an ADT does not necessarily determine how efficiently these operations are carried out.
 
-A queue needs a different approach. If we remove index 0 of an ordinary array, every later entry must move one position left. Repeating this for all $n$ entries would perform
+Recall that we can efficiently implement a stack using a dynamic array because adding and removing the last item does not require shifting the remaining entries. The same approach is less efficient for a queue if we remove items from the beginning of the array.
+
+Suppose we have a queue containing $n$ items. Removing the first item requires shifting the remaining $n-1$ items. If we repeat this until the queue is empty, the total number of shifts is
 
 $$
-(n-1)+(n-2)+\cdots+1+0=\frac{n(n-1)}2
+(n-1)+(n-2)+\cdots+1+0=\frac{n(n-1)}{2}
 $$
 
-moves. That is quadratic work just to empty the queue. We instead use a container designed for adding and removing at opposite ends, such as a deque. We will rely on standard libraries here. In the later [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/), we will see how connecting separate nodes allows a queue to add at one end and remove at the other without shifting entries. The ADT operations and FIFO behaviour will remain the same.
+This gives us a time complexity of $O(n^2)$ just to empty the queue, even though we only perform $n$ removal operations.
 
-| Operation | C++ default stack/queue or deque | Python `list` stack or deque |
+By choosing an implementation that supports efficient removal from the front, we can reduce the total time complexity to $O(n)$ without changing the behaviour of the queue ADT.
+
+Fortunately, standard libraries already provide suitable implementations of the ADTs we have discussed.
+
+| ADT | C++ | Python |
 | --- | --- | --- |
-| Add | $O(1)$ | $O(1)$ amortised for list; $O(1)$ for deque |
-| Remove | $O(1)$ | $O(1)$ amortised for list; $O(1)$ for deque |
-| Read permitted end | $O(1)$ | $O(1)$ |
-| Size / empty | $O(1)$ | $O(1)$ |
+| Stack | `std::stack` | `list` |
+| Queue | `std::queue` | `collections.deque` |
+| Deque | `std::deque` | `collections.deque` |
 
-These bounds assume fixed-cost values or references, and the default C++ `stack` and queue backed by `std::deque`. With $n$ stored items, entry storage is proportional to $n$, apart from spare storage and library overhead. A Python `list` may retain some extra capacity. Avoid using Python `list.pop(0)` for an efficient FIFO queue.
+These choices allow us to add and remove items in amortised $O(1)$ time at the ends required by each ADT.
+
+In Python, avoid using `list.pop(0)` to implement an efficient queue, as it requires shifting the remaining items. Instead, `collections.deque` provides efficient operations at both ends.
+
+Later, when we introduce linked lists, we will explore how a different way of organising data allows us to implement these same ADTs without shifting entries.
+
+For now, when solving a problem, consider which behaviour the problem requires before choosing an underlying data structure that supports that behaviour efficiently.
 
 ## F. Standard library APIs
 
