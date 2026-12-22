@@ -241,7 +241,7 @@ jobs:
           ref: gh-pages
           token: ${{ secrets.WEBSITE_PUBLISH_TOKEN || github.token }}
           path: deployed
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dsa-guide-preview
           path: guide
