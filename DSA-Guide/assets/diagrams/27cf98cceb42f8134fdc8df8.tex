@@ -17,14 +17,16 @@
 }
 \begin{document}
 \begin{tikzpicture}
-\node[dsa cell,minimum width=3cm] (a) at (0,0) {$f(\phantom{00})$ waits};
-\node[dsa cell,minimum width=3cm] (b) at (0,-1.1) {$g(\phantom{00})$ waits};
-\node[dsa cell,dsa highlight,minimum width=3cm] (c) at (0,-2.2) {$h(2)$ active};
+\node[dsa cell,minimum width=5cm] (a) at (0,0) {$f(2)$: waiting for $g(2)$};
+\node[dsa cell,minimum width=5cm] (b) at (0,1.1) {$g(2)$: waiting for $h(2)$};
+\node[dsa cell,dsa highlight,minimum width=5cm] (c) at (0,2.2) {$h(2)$: executing};
 \draw[dsa arrow] (a.west)--++(-.6,0)|-(b.west);
 \draw[dsa arrow] (b.west)--++(-.6,0)|-(c.west);
 \draw[dsa arrow] (c.east)--++(.7,0)|-(b.east);
 \draw[dsa arrow] (b.east)--++(.7,0)|-(a.east);
-\node[font=\scriptsize] at (-2.6,-1.1){calls};
-\node[font=\scriptsize] at (2.7,-1.1){returns};
+\node[font=\scriptsize] at (-3.9,1.1){calls};
+\node[font=\scriptsize] at (4.0,1.1){returns};
+\node[dsa index,above] at (0,2.7){Top};
+\node[dsa index,below] at (0,-.5){Oldest call};
 \end{tikzpicture}
 \end{document}

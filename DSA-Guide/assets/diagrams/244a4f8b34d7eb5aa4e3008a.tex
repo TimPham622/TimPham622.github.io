@@ -18,14 +18,15 @@
 \begin{document}
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1.3cm] (a) at (0,0) {12};
-\node[dsa cell,minimum width=1.3cm] (b) at (2,-1.2) {7};
-\node[dsa cell,minimum width=1.3cm] (c) at (4,0) {19};
-\node[dsa cell,minimum width=1.3cm] (d) at (6,-1.2) {4};
-\node[dsa index,above=4mm of a] {head};
-\node[dsa index,right=6mm of d] (end) {NONE};
-\draw[dsa arrow] (a) -- (b);
-\draw[dsa arrow] (b) -- (c);
-\draw[dsa arrow] (c) -- (d);
-\draw[dsa arrow] (d) -- (end);
+\node[dsa cell,minimum width=1.3cm] (b) at (2,0) {7};
+\node[dsa cell,dsa highlight,minimum width=1.3cm] (c) at (4,0) {19};
+\node[dsa cell,minimum width=1.3cm] (d) at (6,0) {4};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (end) at (7.5,0) {NONE};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(d);
+\draw[dsa arrow] (d)--(end);
 \end{tikzpicture}
 \end{document}

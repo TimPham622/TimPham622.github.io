@@ -17,16 +17,14 @@
 }
 \begin{document}
 \begin{tikzpicture}
-\foreach \x/\nmax in {0/1,3/0}{
-  \node[dsa cell,minimum width=1.9cm] at (\x,0) {factorial(3)};
-  \node[dsa cell,minimum width=1.9cm] at (\x,.7) {factorial(2)};
-}
-\node[dsa cell,dsa highlight,minimum width=1.9cm] at (0,1.4) {factorial(1)};
-\node[dsa cell,dsa highlight,minimum width=1.9cm] at (6,0) {factorial(3)};
-\draw[dsa arrow] (1.05,.7)--node[above,font=\scriptsize]{1}(1.95,.7);
-\draw[dsa arrow] (4.05,0)--node[above,font=\scriptsize]{2}(4.95,0);
-\node[dsa index] at (0,-.6) {3 active};
-\node[dsa index] at (3,-.6) {2 active};
-\node[dsa index] at (6,-.6) {1 active};
+\node[dsa cell,minimum width=1.2cm] (av) at (0,0) {12};
+\node[dsa cell,minimum width=1.2cm] (an) at (1.2,0) {next};
+\node[dsa cell,minimum width=1.2cm] (bv) at (3.5,0) {7};
+\node[dsa cell,minimum width=1.2cm] (bn) at (4.7,0) {NONE};
+\node (a) at (0,1.2) {$a$};
+\node (b) at (3.5,1.2) {$b$};
+\draw[dsa arrow] (a)--(av);
+\draw[dsa arrow] (b)--(bv);
+\draw[dsa arrow] (an)--(bv);
 \end{tikzpicture}
 \end{document}
