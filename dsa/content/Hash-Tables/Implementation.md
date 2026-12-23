@@ -4,25 +4,24 @@ order: 30
 description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
 ---
 
-We can implement a hash map using chaining or probing.
-
+In the previous lesson, we developed two ways of resolving collisions: separate chaining and linear probing. We can now turn those algorithms into working hash maps. Both implementations provide the same operations, despite organising their entries differently. We will also look at the standard library maps and sets that we normally use when solving problems.
 ## A. What our map must do
 
-Both map implementations must support lookup, insertion, updates and removal.
+Both implementations store integer keys and integer values and provide the same operations.
 
-Picture two ways of filing the same student register. With chaining, a labelled drawer can hold several folders. With probing, if the drawer is full we follow a rule for checking other drawers. Either way, I'd still check the full student ID before returning a record. The drawer number alone doesn't identify the student.
+| Operation | Behaviour |
+| --- | --- |
+| `put(key, value)` | Insert a new key or update its existing value |
+| `get(key)` | Return the associated value, or indicate that the key is absent |
+| `contains(key)` | Check whether a key exists |
+| `remove(key)` | Remove a key and report whether it existed |
+| `size()` | Return the number of stored keys |
 
-Both of our teaching maps store integer keys and integer values. They support put, get, contains, remove and size. A missing key returns an optional result in C++ and `None` in Python (`None` is not a permitted stored value in the teaching map). Zero and negative values are valid.
-
-An optional result is a result that may contain an integer or may say "no value". This is important because the value 0 could be stored under a key. Returning 0 for a missing key would not let us tell whether the key exists. In these teaching maps, we use a distinct missing result instead.
-
-We've already worked out the operations in pseudocode in the collision lesson. As we turn those into C++ and Python, we still need to look for an existing key before inserting, handle deletion properly and recalculate indices when the capacity changes.
-
-We use the simple modulo hash from the earlier lesson. It is easy to calculate by hand, but certain input patterns can make many keys land in the same bucket. It is a teaching function, not a guarantee of fast lookup for every input. The capacity is positive and assumed to fit within ordinary signed machine limits. These maps do not shrink, preserve insertion order, or implement the full general-purpose map API. Iteration is demonstrated using standard libraries.
+A missing key returns `std::nullopt` in C++ and `None` in Python. We cannot use zero to represent a missing value because zero is itself a valid stored value. We use the modulo hash function. This makes the implementations easier to follow, although certain patterns of keys can produce many collisions.
 
 ### Checking behaviour before writing code
 
-I'd test this by inserting some keys that collide, updating one that's already there, and then removing a key on a probe path. Afterwards, we need to be able to find the other keys.
+Consider how the map should behave when keys collide, an existing value changes, or a key is removed.
 
 ~~~pseudocode
 table ← CREATE()
@@ -38,13 +37,14 @@ ASSERT table.REMOVE(4) = false
 ASSERT table.CONTAINS(4) = false
 ~~~
 
-With the initial capacities used below, these keys collide in both implementations. The test also distinguishes a stored zero from a missing key.
-
-The word ASSERT means "check that this condition is true". If the condition is false, the test should fail. The first three insertions store three different keys. The next insertion changes the value of key 12 to zero without changing the number of keys. Removing key 4 must not prevent us from finding key 20, which is another key with the same starting position. Finally, trying to remove key 4 again should report that it is absent.
+The keys 4, 12 and 20 collide under the initial capacities used by our implementations. Updating key 12 must leave the size unchanged. Removing key 4 must not prevent us from finding key 20. `ASSERT` checks that a condition is true. If the condition is false, the test fails.
 
 ## B. Standard library API at a glance
+Although we will implement our own hash maps to understand how they work, we would normally use the containers provided by the language's standard library.
 
-For interview problems, use the existing library unless asked to build the data structure itself. The following is a quick reference rather than a new derivation. The C++ examples target C++17.
+C++ provides `unordered_map` and `unordered_set`, while Python provides `dict` and `set`. These containers already handle collisions, resizing and the underlying storage for us.
+
+The following tables show how to perform common map and set operations in both languages.
 
 | Map operation | C++ `unordered_map` | Python `dict` |
 | --- | --- | --- |
@@ -66,33 +66,30 @@ For interview problems, use the existing library unless asked to build the data 
 | Size | `s.size()` | `len(s)` |
 | Visit keys | `for (const auto& k : s)` | `for k in s:` |
 
-::: note Missing keys and ordering
-C++ `unordered_map`'s square brackets insert a default-initialised value when the key is absent. Use find or at for a lookup that should not insert. In Python, reading a missing dict key with square brackets raises `KeyError`; get permits a default. A default may also be a stored value, so use membership when that distinction matters.
-
+::: note Ordering
 C++ `unordered_map` and `unordered_set` have no guaranteed sorted or insertion iteration order. Python `dict` preserves insertion order, while set does not promise an iteration order. `None` of these hash containers automatically sorts keys.
 :::
 
-Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys.
-
-C++ `std::map` is a different, ordered associative container. Do not confuse it with `std::unordered_map`. In this chapter we discuss the hash-table-backed types.
+Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys. C++ `std::map` is a different, ordered associative container, and is entirely differnet to `std::unordered_map`. 
 
 For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.
 
 Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
 
-Before reading the code, connect the fields in both classes to the earlier diagrams. The chaining map stores a list of buckets and a count of keys. The probing map stores an array of slots, a count of live entries and a count of used positions. Both calculate the home index from the key and current capacity; both calculate it again after a rebuild. The methods named get and remove use the same search rules as put.
-
-The C++ and Python sections are independent implementations of the same design. You can read just the one that matches your preferred language.
-
 ## C. C++ implementations
-
-The C++ implementations store integer keys and values.
 
 ### Separate chaining
 
-Each bucket is a vector of pairs. We use an optional integer to represent absence. The signed remainder is normalised because C++ remainder can be negative for negative keys.
+Recall that separate chaining stores entries with the same home index in a shared bucket. We can represent each bucket using a `vector` of key-value pairs, and the table itself using a `vector` of these buckets.
+| Field or method | Purpose |
+| --- | --- |
+| `Entry` | Represents a key-value pair |
+| `buckets` | Stores the array of buckets |
+| `n` | Counts the number of stored keys |
+| `home(key, m)` | Calculates the home index for a given capacity |
+| `grow()` | Doubles the number of buckets and redistributes existing entries |
 
-A vector is an array that can grow. Each pair stores the original key and its value. The outer vector contains one inner vector per bucket. The variable $n$ counts entries, not buckets. When grow creates a new outer vector, every entry is assigned to a new bucket using the new number of buckets. There is no need to call put during this rebuild, because the keys are already distinct.
+Since C++ can produce a negative remainder for negative keys, the `home` method adjusts the result to ensure that it is a valid array index. When we increase the capacity, we insert each existing entry directly into its new bucket. We do not need to check for duplicate keys during this process because the existing map already contains distinct keys.
 
 
 ~~~cpp
@@ -174,9 +171,22 @@ public:
 
 ### Linear probing
 
-A slot records whether it is empty, live or deleted. The locate method returns a boolean and an index; used counts both live entries and tombstones. Rebuilds only reinsert live records.
+Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`.
 
-A boolean is a value that is either true or false. The first part of locate's result is true when the key exists. The index then tells us where it is. When false, the index tells us where a new entry can go. The helper `insert_at` updates the two counters: reusing a deleted slot increases $n$ but not used, while filling a never-used slot increases both. A rebuild resets both counters and inserts every still-present entry into the fresh array.
+Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
+
+| Field or method | Purpose |
+| --- | --- |
+| `Slot` | Stores a slot's state, key and value |
+| `slots` | Stores the array of slots |
+| `n` | Counts live entries |
+| `used` | Counts live entries and tombstones |
+| `home(key, m)` | Calculates the home index |
+| `locate(key)` | Finds an existing key or an available insertion position |
+| `insert_at(i, key, value)` | Inserts an entry and updates the counters |
+| `rebuild(capacity)` | Reinserts live entries into a fresh table |
+
+The `locate` method returns a pair containing a boolean and an index. If the boolean is true, the index identifies the existing key. Otherwise, it identifies an available insertion position. Our rebuilding policy ensures that at most half the slots are used, so an empty slot is always available. When inserting into an empty slot, both `n` and `used` increase. When reusing a tombstone, only `n` increases because that position has already been used. Deletion decreases `n` but leaves `used` unchanged.
 
 
 ~~~cpp
@@ -225,12 +235,13 @@ class ProbingMap {
     }
 
     // Distinguish live entries from previously used slots.
-    void insert_at(std::size_t i, int key, int value) {
-        if (slots[i].state == EMPTY) {
-            ++used;
+    if (slots[i].state == EMPTY && used >= m / 2) {
+        if (n + 1 <= m / 4) {
+            rebuild(m);
+        } else {
+            rebuild(m * 2);
         }
-        slots[i] = {LIVE, key, value};
-        ++n;
+        i = locate(key).second;
     }
 
     // Reinsert live entries and discard tombstones.
@@ -299,93 +310,52 @@ public:
 };
 ~~~
 
+
 ### Using the standard library
 
-The following examples implement the [array patterns with maps](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps) using a standard hash map. The C++ string version counts bytes and the Python version counts Unicode code points. Both also demonstrate basic map and set operations.
+Now that we have seen how a hash map can be implemented, we can use the standard library containers without managing buckets, probe sequences or resizing ourselves.
 
-
-Here is a complete program demonstrating the practical API.
-
+The following example demonstrates the common operations available in `unordered_map` and `unordered_set`.
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Keep one count per character in the current window.
-int longest_unique(const string& s) {
-    unordered_map<char, int> counts;
-    int left = 0;
-    int best = 0;
-    for (int right = 0; right < s.size(); right++) {
-        char letter = s[right];
-        counts[letter]++;
-        while (counts[letter] > 1) {
-            counts[s[left]]--;
-            left++;
-        }
-        best = max(best, right - left + 1);
-    }
-    return best;
-}
-
-// Look up earlier prefixes with the required sum.
-long long count_sum(const vector<int>& a, long long target) {
-    unordered_map<long long, long long> frequency;
-    frequency[0] = 1;
-    long long prefix = 0;
-    long long answer = 0;
-    for (int value : a) {
-        prefix += value;
-        answer += frequency[prefix - target];
-        frequency[prefix]++;
-    }
-    return answer;
-}
-
-// Compare map and set operations using standard containers.
 int main() {
-~~~
+    unordered_map<int, string> lockers;
 
-~~~cpp-test
-    assert(longest_unique("abca") == 3);
-    assert(longest_unique("") == 0);
-    assert(count_sum({1, -1, 1}, 1) == 3);
-    assert(count_sum({0, 0}, 0) == 3);
-~~~
-
-~~~cpp-continue
-    std::unordered_map<int, std::string> lockers;
+    // Insert and update a key.
     lockers[12] = "A31";
-    lockers.insert_or_assign(12, "A50");
+    lockers[12] = "A50";
 
-    std::unordered_map<int, std::string>::iterator it = lockers.find(12);
+    // Check whether a key exists.
+    auto it = lockers.find(12);
 ~~~
 
 ~~~cpp-test
-    assert(it != lockers.end() && it->second == "A50");
+    assert(it != lockers.end());
+    assert(it->second == "A50");
     assert(lockers.find(19) == lockers.end());
     assert(lockers.size() == 1);
 ~~~
 
 ~~~cpp-continue
-    for (const std::pair<const int, std::string>& entry : lockers) {
-        std::cout << entry.first << ": " << entry.second << '\n';
-~~~
-
-~~~cpp-test
-        assert(entry.first == 12 && entry.second == "A50");
-~~~
-
-~~~cpp-continue
+    // Visit each key-value pair.
+    for (const auto& [key, value] : lockers) {
+        cout << key << ": " << value << '\n';
     }
+
     lockers.erase(12);
 
-    std::unordered_set<int> seen;
+    unordered_set<int> seen;
+
+    // Adding an existing element does not create a duplicate.
     seen.insert(12);
     seen.insert(12);
 ~~~
 
 ~~~cpp-test
+    assert(lockers.empty());
     assert(seen.size() == 1);
     assert(seen.count(12) != 0);
 ~~~
@@ -402,22 +372,33 @@ int main() {
 }
 ~~~
 
+The standard library containers provide the map and set operations directly. When solving a problem, we can concentrate on what information needs to be stored rather than how the hash table manages that information.
+
 ## D. Python implementations
 
-The Python implementations follow the same collision strategies.
+The Python implementations follow the same designs as the C++ implementations, using lists and tuples to represent the underlying storage.
 
 ### Separate chaining
 
-Each bucket must be a separate list. A list comprehension creates independent buckets. Do not repeat one mutable empty list to make all buckets share it.
+We represent each entry as a tuple containing a key and its associated value. Each bucket is a list of these tuples, and the hash table itself is a list of buckets.
 
+| Field or method | Purpose |
+| --- | --- |
+| `buckets` | Stores the list of buckets |
+| `n` | Counts the number of stored keys |
+| `_home(key)` | Calculates the home index |
+| `_grow()` | Doubles the capacity and redistributes existing entries |
+
+Unlike C++, Python's modulo operation produces a nonnegative remainder when the divisor is positive. We can therefore calculate the home index directly using `%`, even for negative keys.
+
+When creating the table, each bucket must be an independent list. The list comprehension `[[] for _ in range(4)]` creates four separate lists.
+
+Using `[[]] * 4` instead would create four references to the same list. Adding an entry to one bucket would then affect every bucket.
 
 ~~~python
-# Store colliding keys together in buckets.
 class ChainedMap:
     def __init__(self):
-        self.buckets = []
-        for i in range(4):
-            self.buckets.append([])
+        self.buckets = [[] for _ in range(4)]
         self.n = 0
 
     def size(self):
@@ -426,50 +407,142 @@ class ChainedMap:
     def _home(self, key):
         return key % len(self.buckets)
 
-    # Rehash entries when the bucket count increases.
+    # Double the capacity and redistribute existing entries.
     def _grow(self):
         old = self.buckets
-        self.buckets = []
-        for i in range(2 * len(old)):
-            self.buckets.append([])
+        self.buckets = [[] for _ in range(2 * len(old))]
+
         for bucket in old:
             for key, value in bucket:
                 self.buckets[self._home(key)].append((key, value))
 
-    # Search only the bucket or probe sequence for this key.
+    # Search only the bucket associated with the key.
     def get(self, key):
-        for k, value in self.buckets[self._home(key)]:
+        bucket = self.buckets[self._home(key)]
+
+        for k, value in bucket:
             if k == key:
                 return value
+
         return None
 
     def contains(self, key):
         return self.get(key) is not None
 
-    # Replace an existing value without increasing size.
+    # Update an existing entry or insert a new one.
     def put(self, key, value):
-        b = self.buckets[self._home(key)]
-        for j in range(len(b)):
-            if b[j][0] == key:
-                b[j] = (key, value)
+        bucket = self.buckets[self._home(key)]
+
+        for j in range(len(bucket)):
+            if bucket[j][0] == key:
+                bucket[j] = (key, value)
                 return
+
         if self.n == len(self.buckets):
             self._grow()
+
         self.buckets[self._home(key)].append((key, value))
         self.n += 1
 
-    # Remove the matching key without breaking lookup.
+    # Replace the removed entry with the final entry.
     def remove(self, key):
-        b = self.buckets[self._home(key)]
-        for j in range(len(b)):
-            if b[j][0] == key:
-                b[j] = b[-1]
-                b.pop()
+        bucket = self.buckets[self._home(key)]
+
+        for j in range(len(bucket)):
+            if bucket[j][0] == key:
+                bucket[j] = bucket[-1]
+                bucket.pop()
                 self.n -= 1
                 return True
+
         return False
+
+
+# Create an empty map.
+m = ChainedMap()
 ~~~
 
+~~~python-test
+assert m.size() == 0
+assert m.get(4) is None
+assert not m.contains(4)
+~~~
+
+~~~python-continue
+# Insert three keys with the same home index.
+m.put(4, 31)
+m.put(12, 42)
+m.put(20, 17)
+~~~
+
+~~~python-test
+assert m.size() == 3
+assert m.get(4) == 31
+assert m.get(12) == 42
+assert m.get(20) == 17
+~~~
+
+~~~python-continue
+# Update an existing key.
+m.put(12, 0)
+~~~
+
+~~~python-test
+assert m.size() == 3
+assert m.get(12) == 0
+assert m.contains(12)
+~~~
+
+~~~python-continue
+# Remove a key that shares a bucket with other keys.
+removed = m.remove(4)
+~~~
+
+~~~python-test
+assert removed
+assert m.size() == 2
+assert m.get(4) is None
+assert not m.contains(4)
+assert m.get(12) == 0
+assert m.get(20) == 17
+assert not m.remove(4)
+~~~
+
+~~~python-continue
+# Insert a negative key.
+m.put(-1, 50)
+~~~
+
+~~~python-test
+assert m.get(-1) == 50
+assert m.contains(-1)
+~~~
+
+~~~python-continue
+# Insert enough entries to trigger resizing.
+old_capacity = len(m.buckets)
+
+for i in range(100, 200):
+    m.put(i, i)
+~~~
+
+~~~python-test
+assert len(m.buckets) > old_capacity
+
+for i in range(100, 200):
+    assert m.get(i) == i
+
+assert m.get(-1) == 50
+assert m.get(12) == 0
+assert m.get(20) == 17
+assert m.get(4) is None
+~~~
+
+Notice that `put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket.
+
+During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
+
+The tests check that collisions do not prevent us from retrieving individual keys, updating an existing value does not increase the size, and entries remain accessible after deletion and resizing.
 ### Linear probing
 
 Two unique objects distinguish the empty and deleted states from a live tuple. Python's modulo with a positive divisor already returns a nonnegative remainder.
@@ -561,49 +634,14 @@ class ProbingMap:
 
 ### Using the standard library
 
+Python provides dictionaries and sets, so we do not normally need to implement the underlying hash table ourselves.
+
+The following example performs the same operations as our C++ standard library example.
 
 ~~~python
-# Keep one count per character in the current window.
-def longest_unique(s):
-    counts = {}
-    left = 0
-    best = 0
-    for right in range(len(s)):
-        letter = s[right]
-        if letter not in counts:
-            counts[letter] = 0
-        counts[letter] += 1
-        while counts[letter] > 1:
-            counts[s[left]] -= 1
-            left += 1
-        best = max(best, right - left + 1)
-    return best
-
-
-# Look up earlier prefixes with the required sum.
-def count_sum(a, target):
-    frequency = {0: 1}
-    prefix = 0
-    answer = 0
-    for value in a:
-        prefix += value
-        answer += frequency.get(prefix - target, 0)
-        if prefix not in frequency:
-            frequency[prefix] = 0
-        frequency[prefix] += 1
-    return answer
-~~~
-
-~~~python-test
-assert longest_unique("abca") == 3
-assert longest_unique("") == 0
-assert count_sum([1, -1, 1], 1) == 3
-assert count_sum([0, 0], 0) == 3
-~~~
-
-~~~python-continue
-# Compare dictionary and set operations.
 lockers = {}
+
+# Insert and update a key.
 lockers[12] = "A31"
 lockers[12] = "A50"
 ~~~
@@ -616,23 +654,21 @@ assert len(lockers) == 1
 ~~~
 
 ~~~python-continue
+# Visit each key-value pair.
 for key, value in lockers.items():
     print(key, value)
-~~~
 
-~~~python-test
-    assert (key, value) == (12, "A50")
-~~~
-
-~~~python-continue
 lockers.pop(12, None)
 
 seen = set()
+
+# Adding an existing element does not create a duplicate.
 seen.add(12)
 seen.add(12)
 ~~~
 
 ~~~python-test
+assert not lockers
 assert len(seen) == 1
 assert 12 in seen
 ~~~
@@ -646,3 +682,7 @@ assert not seen
 ~~~
 
 You will rarely need to build a hash table yourself in an interview unless implementation is the question. Once the underlying operations are familiar, you can concentrate on choosing the right keys and values. The [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/) develops that skill.
+
+We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
+
+When solving problems, we will normally use the standard library implementations. In the [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/), we will focus on recognising when a map or set is useful and deciding what information to store in it.

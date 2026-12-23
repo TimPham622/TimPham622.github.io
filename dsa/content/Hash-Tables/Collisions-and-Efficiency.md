@@ -4,25 +4,26 @@ order: 20
 description: Understand separate chaining, linear probing, deletion, load factors and the cost of resizing.
 ---
 
-A collision occurs when different keys map to the same table position.
+In the previous lesson, we saw that distinct keys can have the same home index. We will now examine how a hash table handles these collisions and what this means for its efficiency.
 
 ## A. Why collisions matter
 
-Collisions affect how much work a lookup requires.
+Recall the student IDs 12, 19 and 26 from the previous lesson. With a table capacity of 7, all three have home index 5.
 
-Imagine distributing records independently into $m$ equally likely pigeonholes. For a fixed pair of distinct records, the first chooses some hole, and the second matches it with probability $1/m$. With many records, there are many possible pairs, so some collision can be quite likely even before the average hole is full. This is a probability model for a well-distributed hash function, not an assertion that all real keys are independent random outcomes.
+Suppose we have already stored key 12 at that index. If we write key 19 into the same position, we overwrite the existing entry and lose its associated value.
 
-We shouldn't assume collisions are errors that won't happen in practice. We need to design the table to deal with them.
+We need a way to store both entries. There are two approaches we will consider:
 
-Remember the keys 12, 19 and 26 from the previous lesson. With capacity 7, they all led us to index 5. If we simply wrote each new key into that cell, we'd lose the earlier keys and their values.
+- **Separate chaining:** allow each array position to hold a collection of entries.
+- **Open addressing:** find another position in the array for the new entry.
 
-I'd consider two ways to handle this. We could let each position hold several entries, or we could look for another position in the array.
-
-Whichever we choose, a key still needs to have at most one value in the map. When we find the index, we haven't necessarily found the right key yet. We have to compare the original keys to distinguish the entries.
+Both approaches use the home index to determine where to begin looking. We still need to compare the original keys to identify the correct entry, since sharing a home index does not mean that two keys are equal.
 
 ## B. Separate chaining
 
-Each array position is a bucket containing a collection of entries. A bucket can use a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a short resizable array. Both let us store multiple keys at one index. Our teaching implementation uses resizable arrays, so its deletion method below uses replacement by the last entry rather than changing node references. Keys mapping to the same position are stored together.
+In separate chaining, each array position contains a collection of entries called a bucket. Keys that have the same home index are stored in the same bucket.
+
+A bucket can be implemented using a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a resizable array. We will use resizable arrays in our implementation.
 
 ~~~tikz Separate chaining stores keys 12, 19 and 26 in bucket 5 without overwriting any record.
 \begin{tikzpicture}
@@ -40,7 +41,11 @@ Each array position is a bucket containing a collection of entries. A bucket can
 \end{tikzpicture}
 ~~~
 
-A lookup only examines the chosen bucket. It compares actual keys, not just their hash indices.
+### Looking up a key
+
+Suppose we want to find key 19 in the table above. Its home index is 5, so we search only the entries in bucket 5.
+
+We compare 12 with 19, then find a match at the second entry and return the associated value, 42. If we reach the end of the bucket without finding a matching key, the key is absent.
 
 ~~~pseudocode
 FUNCTION GET(key)
@@ -51,9 +56,13 @@ FUNCTION GET(key)
     RETURN NOT_FOUND
 ~~~
 
-To insert an entry, first search its bucket. If we find the same key, replace the old value. Otherwise add a new entry at the end of the bucket.
+The work depends on the length of the selected bucket rather than the size of the entire table.
 
-To delete an entry, find its position inside the bucket. We could shift every later entry left by one, but we do not care about the order of entries in a bucket. Instead, copy the last entry into the position being deleted, and remove the final cell. This avoids moving all the intervening entries. The search still costs time, but removing the found entry takes constant work in this model.
+### Inserting a key
+
+To avoid storing a key twice, search its bucket first. If the key is present, update its value. Otherwise, append a new entry.
+
+If the new entry would exceed the load limit, increase the capacity first (Section F).
 
 ~~~pseudocode
 FUNCTION PUT(key, value)
@@ -67,7 +76,42 @@ FUNCTION PUT(key, value)
         i ← home_index(key, capacity)
     APPEND (key, value) TO buckets[i]
     size ← size + 1
+~~~
 
+After rebuilding, we calculate the home index again because it may have changed with the capacity.
+
+### Deleting a key
+
+After finding the entry in its bucket, we could shift the following entries as in an ordinary array. However, their order does not matter here, so we can replace the unwanted entry with the last entry and remove the last position.
+
+::: example Removing key 12
+
+Consider bucket 5 from our earlier example. We want to remove the entry with key 12.
+
+~~~tikz Deleting an entry from an unordered bucket by replacing it with the final entry
+\begin{tikzpicture}
+  \foreach \i/\v in {0/12:31,1/19:42,2/26:17}{
+    \node[dsa cell,minimum width=1.5cm] (a\i) at (1.7*\i,0) {\v};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.5cm] at (0,0) {12:31};
+  \node[dsa index,left=2mm of a0] {Before};
+  \draw[dsa arrow] (a2.north) to[out=90,in=90,looseness=.65] node[above,font=\small] {Copy last entry} (a0.north);
+  \foreach \i/\v in {0/26:17,1/19:42,2/26:17}{
+    \node[dsa cell,minimum width=1.5cm] (b\i) at (1.7*\i,-1.5) {\v};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.5cm] at (3.4,-1.5) {26:17};
+  \node[dsa index,left=2mm of b0] {Copy};
+  \node[dsa index,right=2mm of b2] {Remove last};
+  \node[dsa cell,minimum width=1.5cm] (c0) at (0,-3) {26:17};
+  \node[dsa cell,minimum width=1.5cm] (c1) at (1.7,-3) {19:42};
+  \node[dsa index,left=2mm of c0] {After};
+\end{tikzpicture}
+~~~
+
+The bucket now contains (26,17) and (19,42). Their order has changed, but both keys are still in the correct bucket.
+:::
+
+~~~pseudocode
 FUNCTION REMOVE(key)
     i ← home_index(key, capacity)
     FOR j FROM 0 TO LENGTH(buckets[i]) - 1
@@ -79,13 +123,7 @@ FUNCTION REMOVE(key)
     RETURN false
 ~~~
 
-::: example Bucket lookup
-In bucket 5, the entries appear in the order (12,31), (19,42), (26,17). Find key 19 and then remove key 12.
-
-Solution
-
-Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, replaces its entry with the final entry (26,17), then deletes the last position. The bucket now contains (26,17) and (19,42). Both remaining keys are still accessible.
-:::
+The search depends on bucket length; removing the found entry takes constant work, assuming the bucket does not resize.
 
 ~~~context
 {
@@ -105,87 +143,150 @@ Lookup compares 12 with 19, then 19 with 19 and returns 42. Removal finds 12, re
 
 ## C. Linear probing
 
-Instead of keeping a collection inside every bucket, we can use one entry per array cell. This family of strategies is called open addressing.
+Separate chaining allows several entries to share a bucket. Another approach is to store at most one entry in each slot of the array.
 
-With linear probing, if the home position is occupied by a different key, we try the next position, wrapping from the last cell back to the first. For probe number $t=0,1,2,\ldots$,
+If a key's home index already contains a different key, we check the next slot. We continue until we find an available position, returning to index 0 if we reach the end of the array.
 
-$$
-i_t=(h(k)+t)\bmod m.
-$$
+This is called linear probing, a form of open addressing. A dash in the following diagrams represents an EMPTY slot.
 
 ::: example Linear probing
-Use capacity 5 and the keys 4, 9 and 14, all with home index 4. Ignore resizing for this illustrative table.
 
-Solution
+Use capacity 5 and the keys 4, 9 and 14, all of which have home index 4. Ignore resizing for this illustrative table.
 
-Key 4 occupies slot 4. Key 9 tries slot 4, then wraps to slot 0. Key 14 tries 4, 0 and finally 1.
+- Key 4 finds slot 4 empty and is stored there.
+- Key 9 finds slot 4 occupied, so it wraps around to slot 0.
+- Key 14 finds both slots 4 and 0 occupied, so it continues to slot 1.
 
-~~~tikz Linear probing wraps from slot 4 to slots 0 and 1.
+~~~tikz The table after inserting 4, then 9, then 14
 \begin{tikzpicture}
-  \foreach \i/\v in {0/9,1/14,2/-,3/-,4/4}{
-    \node[dsa cell,minimum width=1.1cm] (s\i) at (1.1*\i,0) {\v};
-    \node[dsa index] at (1.1*\i,-.65) {\i};
+  \foreach \i/\v in {0/-,1/-,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.1cm] (a\i) at (1.1*\i,0) {\v};
   }
-  \draw[dsa arrow] (s4.north) to[out=90,in=90,looseness=.65] node[above,font=\small] {Wrap around} (s0.north);
-  \draw[dsa arrow] (s0.south east) -- (s1.south west);
+  \node[dsa cell,dsa highlight,minimum width=1.1cm] at (4.4,0) {4};
+  \node[dsa index,left=2mm of a0] {Insert 4};
+  \foreach \i/\v in {0/9,1/-,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.1cm] (b\i) at (1.1*\i,-2.1) {\v};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.1cm] at (0,-2.1) {9};
+  \node[dsa index,left=2mm of b0] {Insert 9};
+  \draw[dsa arrow] (b4.north) to[out=90,in=90,looseness=.65] node[above,font=\small] {Wrap around} (b0.north);
+  \foreach \i/\v in {0/9,1/14,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.1cm] (c\i) at (1.1*\i,-4.2) {\v};
+    \node[dsa index] at (1.1*\i,-4.85) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.1cm] at (1.1,-4.2) {14};
+  \node[dsa index,left=2mm of c0] {Insert 14};
+  \draw[dsa arrow] (c4.north) to[out=90,in=90,looseness=.65] (c0.north);
+  \draw[dsa arrow] (c0.south east)--(c1.south west);
 \end{tikzpicture}
 ~~~
 
-The order is determined by the probe sequence, not the numeric order of the keys.
+Here, positions are determined by the probe sequence, not the numerical order of the keys.
+:::
 
-The word probe means one attempt to check a position. The first probe checks $h(k)$; the second checks $(h(k)+1)\bmod m$; the third checks $(h(k)+2)\bmod m$.
+### The probe sequence
 
-For key 14 and capacity 5, those positions are 4, 0 and 1. They are not positions 14 or 15; modulo keeps the position within the array.
+Each attempt to examine an array slot is called a probe.
+
+Recall the modulo calculation from the previous lesson. We can use it again to advance through the array and wrap around when necessary.
+
+Let $h_m(k)$ be the home index of key $k$. After advancing $t$ slots, the next index to examine is
+
+$$
+i_t=(h_m(k)+t)\bmod m,
+\qquad t=0,1,2,\ldots
+$$
+
+For $t=0$, we examine the home index itself.
+
+For key 14 in our example:
 
 | Probe | Calculation | Position |
 | --- | --- | --- |
 | First | $(4+0)\bmod5$ | 4 |
 | Second | $(4+1)\bmod5$ | 0 |
 | Third | $(4+2)\bmod5$ | 1 |
-:::
 
-To find a key, repeat the same steps that would be used to insert it. If the cell contains the matching key, return its value. If it contains a different key, try the next cell. If it has never held an entry since the last rebuild, stop.
+### Looking up a key
 
-Why can we stop there? When that key was inserted, it would have used the first available position. It could not have passed a position that was empty at the time and remained empty. This reasoning breaks if we erase a previously used position without remembering that it was used.
+To find a key, we follow the same probe sequence we use when inserting it.
+
+- If the current slot contains the requested key, return its associated value.
+- If it contains a different key, continue probing.
+- If it has never contained an entry since the last rebuild, stop: the requested key is absent.
+
+Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only because the two preceding probe positions were occupied. If either had remained empty, key 14 would have been stored earlier.
+
+This stopping rule creates a problem when we remove an entry.
 
 ## D. Deletion and tombstones
 
-A tombstone marks a deleted entry without interrupting a probe sequence.
+### Why ordinary deletion fails
 
-Suppose we delete key 9 from slot 0 in the previous example. If we mark that slot as never occupied, a lookup for key 14 starts at slot 4, sees the empty slot 0 and stops incorrectly.
+Unlike separate chaining, removing an entry in linear probing can interrupt another key's probe sequence.
 
-The solution is to distinguish three states:
+Suppose we remove key 9 from slot 0 and mark that slot EMPTY. A search for key 14 starts at slot 4 and stops at slot 0, even though key 14 is still stored at slot 1.
 
-| State | Meaning for lookup |
-| --- | --- |
-| EMPTY | Never occupied since the last rebuild; stop |
-| LIVE | Compare the key; continue if different |
-| DELETED | Previously occupied; continue probing |
+### Tombstones
 
-The DELETED marker is commonly called a tombstone.
+We need to distinguish a slot that has never held an entry since the last rebuild from one whose entry has been removed.
 
-~~~tikz A tombstone at slot 0 preserves the probe path from slot 4 to key 14 at slot 1.
+A marker that identifies a deleted position is called a tombstone (DEL in the diagram).
+
+| State | Meaning | Lookup action |
+| --- | --- | --- |
+| EMPTY | Never occupied since the last rebuild | Stop |
+| LIVE | Contains an entry | Compare the key; continue if different |
+| DELETED | Previously contained an entry | Continue probing |
+
+~~~tikz Searching for key 14 fails if slot 0 is marked EMPTY but succeeds if it contains a tombstone
 \begin{tikzpicture}
-  \foreach \i/\v in {1/14,2/-,3/-,4/4}{
-    \node[dsa cell,minimum width=1.25cm] (s\i) at (1.25*\i,0) {\v};
-    \node[dsa index] at (1.25*\i,-.65) {\i};
+  \foreach \i/\v in {0/EMPTY,1/14,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.45cm] (a\i) at (1.45*\i,0) {\v};
+    \node[dsa index] at (1.45*\i,-.65) {\i};
   }
-  \node[dsa cell,dsa highlight,minimum width=1.25cm] (s0) at (0,0) {DEL};
-  \node[dsa index] at (0,-.65) {0};
-  \draw[dsa arrow] (s4.north) to[out=90,in=90,looseness=.65] (s0.north);
-  \draw[dsa arrow] (s0.south east)--(s1.south west);
+  \node[dsa cell,dsa highlight,minimum width=1.45cm] at (0,0) {EMPTY};
+  \draw[dsa arrow] (a4.north) to[out=90,in=90,looseness=.65] (a0.north);
+  \node[dsa index] at (0,-1.05) {Stop};
+  \node[dsa index] at (2.9,1.2) {Incorrect: key not found};
+  \foreach \i/\v in {0/DEL,1/14,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.45cm] (b\i) at (1.45*\i,-3) {\v};
+    \node[dsa index] at (1.45*\i,-3.65) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.45cm] at (1.45,-3) {14};
+  \draw[dsa arrow] (b4.north) to[out=90,in=90,looseness=.65] (b0.north);
+  \draw[dsa arrow] (b0.south east)--(b1.south west);
+  \node[dsa index] at (0,-4.05) {Continue};
+  \node[dsa index] at (1.45,-4.05) {Found};
+  \node[dsa index] at (2.9,-1.8) {Correct: FOUND};
 \end{tikzpicture}
 ~~~
 
-A deleted position is available for a future insertion, but we cannot immediately put a key there. Suppose slot 0 is marked DELETED and slot 1 still contains key 14. If we want to change the value of key 14, the search begins at slot 4, then reaches the deleted position at slot 0. If we stop here and insert a new entry, key 14 will appear twice.
+The tombstone preserves the search route to key 14 without retaining key 9.
 
-Instead, remember the first deleted position and continue the search. If we find the key, update its existing entry. If we reach an EMPTY position without finding the key, we know it is absent and can reuse the remembered deleted position.
+### Reusing deleted slots
+
+A DELETED slot is available for a future insertion, but we cannot immediately store a key there.
+
+Suppose we want to update the value of key 14. Our search reaches the tombstone at slot 0 before reaching the existing key at slot 1. Inserting immediately into slot 0 would leave us with two entries for key 14.
+
+Instead, remember the first deleted position we encounter and keep searching.
+
+If we find the key, update the existing entry. If we reach an EMPTY position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
+
+### Combining the search rules
+
+The helper function LOCATE combines these search rules. It returns two pieces of information:
+
+- FOUND or ABSENT, indicating whether the key is already present.
+- The index of the existing entry or an available position for insertion. If there is no available position, this index is NONE.
 
 ~~~pseudocode
 FUNCTION LOCATE(key)
+    home ← home_index(key, capacity)
     first_deleted ← NONE
     FOR t FROM 0 TO capacity - 1
-        i ← (home_index(key, capacity) + t) MOD capacity
+        i ← (home + t) MOD capacity
         IF slots[i] is LIVE AND slots[i].key = key
             RETURN (FOUND, i)
         IF slots[i] is DELETED AND first_deleted = NONE
@@ -197,31 +298,60 @@ FUNCTION LOCATE(key)
     RETURN (ABSENT, first_deleted)
 ~~~
 
-GET uses LOCATE and returns the value only when FOUND. PUT updates a found entry, or inserts into the returned available position after any necessary rebuild. REMOVE marks a found entry DELETED and reduces the live entry count. In our implementation we maintain spare EMPTY positions, so a lookup always has somewhere to stop; the loop bound is a defensive limit.
+Calculate the home index once to avoid repeatedly hashing the key. The loop checks at most capacity slots, so it cannot circle indefinitely. Our implementation normally has spare EMPTY slots.
 
-The result from LOCATE has two parts. The first tells us whether the key was found. The second gives the position of the matching entry, or the position we could use to insert a new entry. GET ignores the position when the key is absent. PUT may use it after checking whether the table needs to grow.
-
-The upper limit of capacity checks ensures that the search cannot go around the array forever. Our implementation keeps unused positions available, so a full circuit is not normally needed.
+GET uses the found index to retrieve a value; PUT updates or inserts; REMOVE marks a found slot DELETED. If PUT rebuilds the table, it must call LOCATE again to find the new position. The implementation lesson develops these operations in full.
 
 ## E. Load factor
 
-The load factor measures the average number of entries per bucket.
+As we insert more entries, we need a way to measure how crowded the table is.
 
-In statistics, the mean of a frequency distribution is a useful summary but does not tell us every observation. The load factor $n/m$ is the mean number of stored records per slot. A mean of one does not guarantee that every slot holds one record. Some may be empty and others crowded. The distribution of collisions, as well as the mean, matters to search time.
-
-Let $n$ be the number of live entries and $m$ the number of buckets or slots. The load factor is
+Let $n$ be the number of live entries and $m$ the number of buckets or slots. The load factor is defined as
 
 $$
 \alpha=\frac{n}{m}.
 $$
 
-In separate chaining, the average number of entries per bucket is exactly $n/m$.
+### Separate chaining
 
-For instance, with 12 entries and 8 buckets, the average is $12/8=1.5$ entries per bucket. This does not mean every bucket has one and a half entries. It means the lengths of all eight buckets add up to 12.
+For separate chaining, the load factor is the average number of entries per bucket.
 
-The distribution matters. One arrangement might have bucket lengths $2,1,2,1,2,1,2,1$. Another might have lengths $12,0,0,0,0,0,0,0$. The average is the same in both arrangements, but looking up a key in the long bucket of the second arrangement takes much more work. This is why we need a separate assumption about how keys spread across buckets. If the keys are spread roughly uniformly, a typical lookup examines a small number of entries. With a suitable random-hashing model the expected work is $O(1+\alpha)$ for fixed-size keys. This is not a guarantee for every particular input.
+Suppose we store 12 entries in 8 buckets, giving an average of $12/8=1.5$. The distribution may look very different in two tables.
 
-Chaining can have $\alpha>1$ because a bucket can store several entries. Linear probing cannot have more live entries than slots, and performance deteriorates as slots fill. It also needs to account for tombstones.
+~~~tikz Two tables with the same load factor but different bucket lengths
+\begin{tikzpicture}
+  \foreach \i/\v in {0/2,1/1,2/2,3/1,4/2,5/1,6/2,7/1}{
+    \node[dsa cell,minimum width=.8cm] (a\i) at (.85*\i,0) {\v};
+    \node[dsa index] at (.85*\i,-.65) {\i};
+  }
+  \node[above,font=\small] at (2.975,.45) {Entries spread across buckets};
+  \foreach \i/\v in {0/12,1/0,2/0,3/0,4/0,5/0,6/0,7/0}{
+    \node[dsa cell,minimum width=.8cm] (b\i) at (.85*\i,-2.1) {\v};
+    \node[dsa index] at (.85*\i,-2.75) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=.8cm] at (0,-2.1) {12};
+  \node[above,font=\small] at (2.975,-1.65) {All entries in one bucket};
+  \node[dsa index] at (2.975,-3.4) {$n=12,\ m=8,\ \alpha=1.5$ in both tables};
+\end{tikzpicture}
+~~~
+
+The cells show bucket lengths. Both tables have the same load factor, but searching the long bucket in the second table can take much more work. The average does not describe how evenly the keys are distributed.
+
+Under a suitable uniform hashing model, the expected number of other keys in the selected bucket is at most $\alpha$. Including the work of computing the index, the expected lookup time for fixed-size keys is
+
+$$
+O(1+\alpha).
+$$
+
+If we keep $\alpha$ bounded by a constant, this gives expected $O(1)$ lookup time. A poorly distributed collection of keys can still produce a bucket of length $n$, so an individual search can take linear time.
+
+### Linear probing
+
+Separate chaining can have $\alpha>1$ because each bucket can hold more than one entry.
+
+Linear probing stores at most one live entry per slot. As slots fill, probe sequences may become longer. Tombstones contribute to this problem because searches cannot stop at them.
+
+We therefore track both the live count and the used count (LIVE or DELETED slots).
 
 ~~~context
 {"title":"Clustering in an array","paragraphs":["Linear probing can form runs of occupied slots. A new key landing anywhere inside such a run must continue to its end, which may make the run longer. This is called primary clustering.","Keeping spare positions and periodically rebuilding the table reduces this effect. The mathematical analysis of how clusters develop belongs to a later hashing topic."]}
@@ -229,16 +359,21 @@ Chaining can have $\alpha>1$ because a bucket can store several entries. Linear 
 
 ## F. Resizing and rehashing
 
-Resizing changes capacity and rehashing redistributes the entries.
+### Rehashing
 
-The cost of repeatedly increasing capacity by a fixed amount can be understood through an arithmetic sum. Increasing by a factor instead produces a geometric sum. Suppose capacities double. Working backwards from the largest completed copy of size $c$, the earlier copy sizes are at most $c/2,c/4,\ldots$. Their total is bounded by a constant multiple of $c$. A large individual resize is still expensive; the bound concerns the total over many insertions.
+To prevent a table from becoming too crowded, we can increase its capacity.
 
-If a table becomes too crowded, allocate a larger array and insert every live entry again using the new capacity.
+Recall the home index calculation from the previous lesson:
+
+$$
+h_m(k)=H(k)\bmod m.
+$$
+
+Changing $m$ may change the home index even when the hash code $H(k)$ stays the same. We must therefore insert the existing entries into a fresh array using its capacity and collision resolution rules. This is called rehashing.
 
 ::: example Rehashing
-A key 12 has index 5 in a table of capacity 7. If the capacity doubles to 14, its new home index is 12.
 
-Solution
+A key 12 has home index 5 in a table of capacity 7. If the capacity doubles to 14, its new home index is 12.
 
 $$
 12\bmod 7=5,\qquad 12\bmod 14=12.
@@ -262,50 +397,100 @@ $$
 \end{tikzpicture}
 ~~~
 
-Reinserting the key into the new table preserves the lookup rule. Copying it into the same old position would not.
+Reinserting the entry at its new position preserves the lookup rule.
 :::
 
-For our chaining implementation, double the capacity when a new entry would take the load factor above 1. For linear probing, keep at most half the slots used (LIVE or DELETED). On reaching that threshold, either double the capacity when live entries are numerous, or rebuild at the same capacity when tombstones account for most of the occupied positions.
+### When to rebuild
 
-A rebuild removes all tombstones. We do not shrink either teaching table after deletion. Consequently, capacity depends on the largest size previously reached, not just the current number of keys.
+For our chaining implementation, we double the capacity when inserting a new key would take the load factor above 1.
 
-There are two counts in linear probing: the number of keys actually present and the number of positions that have been used since the last rebuild. Deleting a key reduces the first count but leaves the second unchanged.
+For linear probing, our teaching implementation keeps at most half the slots used. If a new insertion would exceed that limit, we rebuild the table. We either increase the capacity when many live entries need to be retained or rebuild at the same capacity when enough of the used slots are tombstones.
 
-For example, with capacity 8, two live entries and two deleted positions, the live load is $2/8$, but $4/8$ of the positions are used. A missing-key search may have to pass both deleted positions. Rebuilding moves only the live entries into a fresh array, so the deleted positions disappear.
+### Removing tombstones
+
+Deleting a key decreases the live count but leaves the used count unchanged. Consider a table with capacity 8, two live entries and two deleted slots.
+
+~~~tikz A rebuild at the same capacity retains live keys and removes tombstones
+\begin{tikzpicture}
+  \foreach \i/\v in {0/0,1/DEL,2/DEL,3/3,4/-,5/-,6/-,7/-}{
+    \node[dsa cell,minimum width=.9cm] (a\i) at (.95*\i,0) {\v};
+    \node[dsa index] at (.95*\i,-.65) {\i};
+  }
+  \node[dsa index,above=4mm of a3] {Before: 2 live, 4 used};
+  \foreach \i/\v in {0/0,1/-,2/-,3/3,4/-,5/-,6/-,7/-}{
+    \node[dsa cell,minimum width=.9cm] (b\i) at (.95*\i,-2.1) {\v};
+    \node[dsa index] at (.95*\i,-2.75) {\i};
+  }
+  \node[dsa index,above=4mm of b3] {After: 2 live, 2 used};
+\end{tikzpicture}
+~~~
+
+The live load is $2/8$, but $4/8$ of the slots are used. Rebuilding places only the live keys into a fresh table, removing the tombstones without necessarily changing capacity.
 
 ### Why growing by a factor matters
 
-If we double a table from capacity 4 to 8, 16 and so on, the total number of slots allocated across those growth steps is bounded by a geometric series. In terms of the final capacity $M$,
+Recall amortised analysis from the Arrays chapter. Doubling a dynamic array spreads expensive resizing operations across many appends. We can apply the same reasoning to hash table insertion.
+
+Suppose the capacities double from 4 to 8, 16 and so on. Let $M$ be the final capacity. The total capacity allocated during these growth steps is bounded by the geometric sum
 
 $$
-4+8+\cdots+M < 2M.
+4+8+\cdots+M<2M.
 $$
 
-For example, when the final capacity is 32, the capacities are 4, 8, 16 and 32. Their sum is 60, less than twice 32. The same argument works for larger capacities because each previous capacity is half the next one.
+For example, when the final capacity is 32, the sum of the capacities is
 
-Dividing the whole sum by $M$ gives $1+\frac12+\frac14+\cdots$, which is less than 2. Multiplying by $M$ gives the bound above.
+$$
+4+8+16+32=60<2\times32.
+$$
 
-Under good hashing, reinserting the live entries takes expected linear work in the capacity at each rebuild. Across a growing sequence of insertions the expected total rebuilding work is linear in the final number of entries. The cost spread over the sequence is expected amortised constant time per insertion. This does not mean that an individual insertion that triggers rebuilding takes constant time.
+Dividing the finite sum by $M$ gives $1+\frac12+\frac14+\cdots$, truncated at the first capacity. It is less than 2.
 
-For linear probing with deletions, a same-capacity cleanup is only performed when many positions are tombstones. Those tombstones took many previous operations to accumulate, so the cleanup cost can also be spread across those operations under the stated hashing assumptions. We defer a more formal amortised analysis.
+Under suitable hashing and load assumptions, allocating and reinserting the live entries at each growth step takes expected linear work in that capacity. During a growing sequence of insertions, the expected total rebuilding work is therefore linear in the number of entries inserted.
+
+Spread over the sequence, the expected amortised insertion time is $O(1)$. An individual insertion that triggers rebuilding can still be expensive.
+
+For linear probing, rebuilding at the same capacity also costs work. A suitable policy only performs such a cleanup when sufficiently many tombstones have accumulated since the previous rebuild. Those markers were created by earlier deletions, so the cleanup cost can be spread across those operations as well.
 
 ## G. Time and space complexity
 
-The following bounds assume constant-time hashing and equality for fixed-size keys and an appropriate distribution of hashes. Let $m$ be capacity and $n$ the live entry count.
+The following bounds assume fixed-size keys, constant-cost hashing and equality, a suitable hash distribution for the expected bounds, and the load limits and rebuilding policies described above. Let $m$ be the capacity and $n$ the number of live entries.
 
-| Operation | Expected / amortised under assumptions | Worst case |
+### Ordinary operations
+
+The following table excludes rebuilding of the entire hash table.
+
+| Operation | Expected under assumptions | Worst case: chaining | Worst case: linear probing |
+| --- | --- | --- | --- |
+| Lookup or membership | $O(1)$ | $O(n)$ | $O(m)$ |
+| Update existing key | $O(1)$ | $O(n)$ | $O(m)$ |
+| Insert new key | Expected amortised $O(1)$ | $O(n)$ | $O(m)$ |
+| Remove key | $O(1)$ | $O(n)$ | $O(m)$ |
+| Read size | $O(1)$ | $O(1)$ | $O(1)$ |
+| Iterate all entries | $O(m+n)$ | $O(m+n)$ | $O(m)$ |
+
+The chaining bounds allow amortised constant-time bucket appending and assume removing the last entry does not trigger a costly bucket resize. If a bucket reallocates when growing, that individual append can take linear time in the bucket length.
+
+### Rebuilding
+
+| Strategy | Expected rebuilding time | Worst-case rebuilding time |
 | --- | --- | --- |
-| Lookup or membership | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
-| Update existing key | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
-| Insert new key | Expected amortised $O(1)$ | $O(m+n)$ chaining; $O(m+n^2)$ probing if a rebuild is needed |
-| Remove key | $O(1)$ | $O(n)$ chaining; $O(m)$ probing |
-| Read size | $O(1)$ | $O(1)$ |
-| Iterate all entries | $O(m+n)$ | $O(m+n)$ |
+| Separate chaining | $O(m+n)$ | $O(m+n)$ |
+| Linear probing | $O(m+n)$ | $O(m+n^2)$ |
 
-Chaining needs $\Theta(m+n)$ storage; probing needs $\Theta(m)$ storage. With capacity proportional to the number of entries, both are linear in $n$. Because our examples do not shrink, a formerly large table may retain much more storage than its current entry count.
+Here $m$ represents the capacity scale of the old and new tables, which differ by at most a factor of two under our rebuilding policy.
 
-A chaining rebuild can append existing distinct entries directly to fresh buckets in $O(m+n)$ time. Linear probing must find free slots for every live entry; when many keys map to the same positions, a rebuild may take quadratic work in the number of entries. Expected amortised constant time depends on the hashing model and resize policy, not on the use of the word hash alone.
+A chaining rebuild can append existing distinct entries directly to their new buckets without searching for duplicate keys. Linear probing, however, must find an available slot for every live entry. When many keys lead to the same home index, reinsertion can take quadratic work.
 
-The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements these two strategies and introduces their practical library equivalents.
+Consequently, a new-key insertion including rebuilding has expected amortised $O(1)$ time under our assumptions. Its worst case includes the cost of rebuilding, rather than just the cost of locating its insertion position.
+
+### Storage requirements
+
+Separate chaining requires $\Theta(m+n)$ storage when total allocated bucket storage is proportional to $m+n$. Linear probing requires $\Theta(m)$ storage. When the capacity is proportional to the number of live entries, both representations use linear storage in $n$.
+
+Our teaching tables do not shrink their outer arrays after deletion. A formerly large table may therefore retain much more storage than the current live entry count requires. Resizable buckets that retain unused capacity may also occupy more memory than their current lengths suggest.
+
+Expected constant-time operations depend on the implementation and hashing assumptions, rather than being guaranteed by the map or set ADT.
+
+The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements both of these strategies and introduces their practical library equivalents.
 
 The [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) chapter explains how randomised hash families reduce collision risks and how Bloom filters and HyperLogLog trade exactness for storage.

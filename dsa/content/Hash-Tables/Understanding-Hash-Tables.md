@@ -10,7 +10,7 @@ Hash tables turn keys into positions where we can look for entries.
 
 A lookup retrieves information associated with a key.
 
-A school stores the locker assigned to each student.
+Consider the school register introduced at the beginning of this chapter.
 
 | Student ID | Locker |
 | --- | --- |
@@ -18,13 +18,9 @@ A school stores the locker assigned to each student.
 | 19 | 42 |
 | 26 | 17 |
 
-The student ID is the key and the locker is the value. Keys identify entries; different keys may have the same value.
+The student ID is the key and the locker number is the associated value. Each key identifies an entry, although different keys may have the same value.
 
-A key is the piece of information we already know. A value is the information we want to retrieve. If the input is student ID 19, the answer should be locker 42. If the input is 35, which is not in the list, the program should report that it did not find a record.
-
-The term lookup simply means finding the value for a given key. It does not refer to a particular algorithm.
-
-If we put the records one after another in an array, we can use the following procedure to find the locker.
+If we store these records in an array, knowing the student ID does not tell us its index. We can use the linear search algorithm introduced earlier to find the corresponding record.
 
 ~~~pseudocode
 FUNCTION lookup(records, key)
@@ -34,7 +30,7 @@ FUNCTION lookup(records, key)
     RETURN NOT_FOUND
 ~~~
 
-If the ID isn't there, we'll end up inspecting all $n$ records. The worst-case time is $\Theta(n)$. Rather than scan the entire array, I'd like to use the key to work out where to begin looking.
+The worst-case time is $\Theta(n)$, just as with linear search in an ordinary array.
 
 ~~~context
 {
@@ -56,15 +52,17 @@ If the ID isn't there, we'll end up inspecting all $n$ records. The worst-case t
 
 A map associates keys with values; a set records membership.
 
-We can borrow the idea of membership from mathematical sets. For a set, we only need to know whether an element is present, irrespective of how often it was written down. A map is closer to a function with a finite domain: each stored key has one associated value. Different keys can share a value, but each key identifies its own entry. That's how I'd decide between a set for membership and a map for lookup or frequency counting.
+An abstract data type describes what operations are available, independently of how they are implemented. Maps and sets are also abstract data types. Instead of selecting entries according to their position or arrival order, we identify entries by key.
 
 ::: definition Map
-A map associates each distinct key with one value. Adding an already present key updates its value rather than adding a second entry for that key.
+A map associates each distinct key with one value. It resembles a mathematical function defined over a collection of stored keys.
 :::
 
-A set stores distinct keys without associated values. It answers questions such as whether a student has already submitted a form. Adding the same key twice does not increase the size.
+::: definition Set
+A set stores distinct keys and supports membership testing. As with mathematical sets, adding an element that is already present does not increase its size.
+:::
 
-Recall from [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/) that an abstract data type (ADT) describes the operations and their behaviour, rather than the storage. Maps and sets are ADTs too. Unlike stacks and queues, they select entries by key rather than arrival order. A hash table is one way to implement a map or a set.
+The school register is an example of a map: each student ID has an associated locker number. If we only wanted to record which students had submitted a form, a set of student IDs would be sufficient. A hash table is one possible implementation of either ADT.
 
 ### A simple API
 
@@ -147,36 +145,45 @@ But suppose IDs can be any integer from 0 to 999,999, even if the school has onl
 
 Let $U$ be the number of possible keys and $n$ be the number of keys actually stored. Direct addressing uses $\Theta(U)$ space, not $\Theta(n)$. For the school with a million possible IDs, the same million cells are needed whether 10 students or 1,000 students attend. Most cells would be empty. This is wasteful when $n$ is much smaller than $U$. It also does not directly accommodate arbitrary strings such as student names.
 
+Direct addressing gives us constant-time access, but its storage requirement depends on the number of possible keys rather than the number we actually store.
+
 ## D. Compressing keys into indices
 
-A hash function helps map a key to a position in a finite table.
+Instead of reserving a position for every possible key, we choose an array of capacity $m$ and calculate an index from each key. The calculated index must lie between $0$ and $m-1$. For integer keys, a simple way to obtain such an index is to use the remainder after division by $m$:
 
-A clock illustrates the remainder operation. Adding twelve hours returns to the same numbered position on a twelve-hour clock. The hour number has not uniquely identified the original elapsed time, but it gives us a position in a fixed range. For a table with $m$ slots, taking the remainder after division by $m$ does the same thing. Keys separated by a multiple of $m$ share a slot.
+$$
+h_m(k)=k\bmod m.
+$$
 
-~~~tikz Remainders map a long sequence of keys onto a small range of slots
+This can be thought about with a twelve-hour clock, where adding twelve hours returns us to the same position. Similarly, keys that differ by a multiple of $m$ produce the same remainder when divided by $m$.
+
+~~~tikz Remainders map a large key space onto a small range of indices
 \begin{tikzpicture}
 \foreach \i/\v in {0/2,1/7,2/12}{
-\node[dsa cell,minimum width=.8cm] (k\i) at (1.6*\i,1.4){\v};
-\draw[dsa arrow] (k\i)--(1.6,-.0);
+    \node[dsa cell,minimum width=.8cm] (k\i) at (1.6*\i,1.4){\v};
+    \draw[dsa arrow] (k\i)--(1.6,-.0);
 }
-\foreach \i in {0,...,4}{\node[dsa cell,minimum width=.65cm] at (.8*\i,-.4){\i};}
+\foreach \i in {0,...,4}{
+    \node[dsa cell,minimum width=.65cm] at (.8*\i,-.4){\i};
+}
 \node[font=\small] at (1.6,-1.1) {Remainder modulo 5};
 \end{tikzpicture}
 ~~~
 
-Instead of reserving a slot for every possible key, we choose an array of $m$ positions (the capacity) and calculate a position from each key.
+For example, $10=7(1)+3$, so $10\bmod7=3$. The possible remainders are exactly the valid indices of an array of length 7. We use the nonnegative mathematical remainder, even for negative keys. Since $-1=7(-1)+6$, we have $-1\bmod7=6$. The implementation lesson explains how to obtain this remainder in both languages.
 
-For integer keys, a simple teaching function is
+### Hash codes and home indices
+
+A hash function transforms a key into a numeric hash code. The table then reduces that code to a valid array index. We can express these as two separate calculations:
 
 $$
-h(k)=k\bmod m.
+\begin{aligned}
+H(k)&=\text{hash code of }k,\\
+h_m(k)&=H(k)\bmod m.
+\end{aligned}
 $$
 
-Here the modulo operation returns the nonnegative remainder in the interval from 0 to $m-1$.
-
-The symbol mod means "the remainder after dividing". For example, $10=7(1)+3$, so $10\bmod7=3$. Dividing by 7 can only give remainders 0, 1, 2, 3, 4, 5 or 6. Those are exactly the valid indices for an array of length 7. This is why the modulo operation is useful here.
-
-Even negative keys can be assigned a nonnegative remainder: $-1=7(-1)+6$, so the mathematical remainder is 6. The implementation lesson explains how to handle this consistently in both languages.
+We call $h_m(k)$ the home index: the position where we begin looking for the key. For our simple integer example, we choose $H(k)=k$. This gives the combined calculation $h_m(k)=k\bmod m$. Separating the hash code from the home index is useful when the table changes capacity. The hash code can remain the same while the home index changes.
 
 ::: example Hash indices
 Let $m=7$. Find the home indices for keys 12, 19 and 26.
@@ -191,49 +198,47 @@ $$
 \end{aligned}
 $$
 
-All three have home index 5.
+All three keys have home index 5.
 
-~~~tikz Three distinct keys map to the same home index, 5, in an array of capacity seven.
+~~~tikz Three distinct keys map to the same home index
 \begin{tikzpicture}
-  \foreach \i in {0,...,6}{
-    \node[dsa cell,minimum width=1cm] (b\i) at (\i,0) {};
-    \node[dsa index] at (\i,-.65) {\i};
-  }
-  \node[dsa cell,minimum width=1cm] (a) at (2.5,2) {12};
-  \node[dsa cell,minimum width=1cm] (b) at (4.3,2) {19};
-  \node[dsa cell,minimum width=1cm] (c) at (6.1,2) {26};
-  \draw[dsa arrow] (a)--(b5.north west);
-  \draw[dsa arrow] (b)--(b5.north);
-  \draw[dsa arrow] (c)--(b5.north east);
+    \foreach \i in {0,...,6}{
+        \node[dsa cell,minimum width=1cm] (b\i) at (\i,0) {};
+        \node[dsa index] at (\i,-.65) {\i};
+    }
+    \node[dsa cell,minimum width=1cm] (a) at (2.5,2) {12};
+    \node[dsa cell,minimum width=1cm] (b) at (4.3,2) {19};
+    \node[dsa cell,minimum width=1cm] (c) at (6.1,2) {26};
+    \draw[dsa arrow] (a)--(b5.north west);
+    \draw[dsa arrow] (b)--(b5.north);
+    \draw[dsa arrow] (c)--(b5.north east);
 \end{tikzpicture}
 ~~~
 :::
 
-We have compressed a large key universe into a small array. The price is that different keys can produce the same index. This is a collision.
+When distinct keys produce the same home index, we have a collision.
 
-A collision is not evidence that the hash function is broken. Whenever the number of possible keys exceeds the number of slots, some keys must share an index. A hash table must deal with this correctly.
-
-Imagine eight different keys and only seven positions. Even if the first seven keys all map to different positions, the eighth has to share one. This is the pigeonhole principle. The hash function can reduce how often collisions happen for typical inputs, but it cannot promise a different position for every possible key when there are too few positions.
-
-### What is a hash function?
-
-A hash function transforms a key into a numeric hash code. A table then maps that code to a valid index, often with a remainder operation.
-
-The hash code and the array index are not necessarily the same thing. A real library may compute a large integer from a string, then reduce that integer to an index for the current table size. In this lesson we sometimes call the combined calculation the home index: the first position we would like to use for the key. In the simple integer examples, we combine these steps into $h(k)=k\bmod m$.
-
-For a fixed table configuration, equal keys must produce equal hash codes. Unequal keys may have equal codes. The actual key is retained so we can compare it when checking an entry.
-
-A useful hash function spreads typical keys across the available positions. Modulo alone may distribute some data poorly: a sequence of keys that differ by multiples of $m$ maps to a single position.
+If the number of possible keys exceeds the number of available indices, some keys must share an index. This follows from the pigeonhole principle. A hash function must produce equal hash codes for equal keys under a fixed hashing configuration. Unequal keys may produce equal hash codes or share a home index. A useful hash function distributes keys across the table. Our simple modulo function may distribute some inputs poorly, as the example above demonstrates. A hash table must handle collisions correctly regardless of how well its hash function distributes keys.
 
 ## E. Hashing strings
 
-String hashing combines character codes into a numeric hash.
+Integer keys already have numeric representations. For strings, we need a way to combine character codes into a number.
 
-Treat a string's character codes as coefficients of a polynomial, with powers of a chosen base as place values. Instead of separately constructing every power, evaluate from left to right: multiply the accumulated value by the base, then add the next character code. This is the same place-value reasoning as reading a decimal number. Taking remainders during each step keeps the running value manageable; the hash is a storage aid, not a unique representation of the string.
+Simply adding the character codes ignores their order. For example, CAT and ACT contain the same characters, so their codes have the same sum. We can account for order using place values. For example, decimal number 347 represents
 
-We can turn characters into numbers using their character codes. Simply adding the codes ignores order: CAT and ACT contain the same characters and therefore have the same sum.
+$$
+3\times10^2+4\times10+7.
+$$
 
-A simple order-sensitive alternative repeatedly multiplies the accumulated value by a base before adding the next code.
+We can treat the character codes of a string in a similar way. For a string $s$ of length $L$, let $c_i$ be the code of its character at index $i$. Choose a base $b$ and define
+
+$$
+H(s)=c_0b^{L-1}+c_1b^{L-2}+\cdots+c_{L-1}.
+$$
+
+This is a polynomial hash. Earlier characters have different place values from later characters, so their order affects the calculation. We do not need to calculate each power separately. Just as we can construct a decimal number by multiplying the current number by 10 and adding the next digit, we can construct the hash by multiplying by $b$ and adding the next character code.
+
+To calculate the home index, we can take the remainder at each step rather than construct the entire polynomial. Using base 31 gives:
 
 ~~~pseudocode
 FUNCTION home_index(word, m)
@@ -243,10 +248,11 @@ FUNCTION home_index(word, m)
     RETURN h
 ~~~
 
-For a teaching example, use ASCII character codes $A = 65$, $C = 67$ and $T = 84$ with capacity 11. We reduce modulo 11 at each step to keep the intermediate values small.
-
 ::: example Hashing CAT and ACT
-Using the recurrence above, calculate the indices of CAT and ACT.
+
+Use ASCII character codes $A=65$, $C=67$ and $T=84$, with base 31 and table capacity 11.
+
+Calculate the home indices of CAT and ACT.
 
 Solution
 
@@ -257,24 +263,38 @@ Solution
 | Second | 8 | 3 |
 | Third | 2 | 1 |
 
-The words reach different indices in this example. They are not guaranteed to reach different indices in every table.
+For CAT, the calculation is
 
-For CAT, the first step gives $67\bmod11=1$. The next step gives $(31\times1+65)\bmod11=96\bmod11=8$. The final step gives $(31\times8+84)\bmod11=332\bmod11=2$.
+$$
+\begin{aligned}
+h_1&=67\bmod11=1,\\
+h_2&=(31\times1+65)\bmod11=8,\\
+h_3&=(31\times8+84)\bmod11=2.
+\end{aligned}
+$$
 
-For ACT, the first step gives $65\bmod11=10$, then $(31\times10+67)\bmod11=377\bmod11=3$, and finally $(31\times3+84)\bmod11=177\bmod11=1$.
+For ACT, the calculation is
 
-Multiplication makes the earlier characters affect the later result. The base 31 is simply a choice for this teaching function, not a guarantee of good hashing for all words.
+$$
+\begin{aligned}
+h_1&=65\bmod11=10,\\
+h_2&=(31\times10+67)\bmod11=3,\\
+h_3&=(31\times3+84)\bmod11=1.
+\end{aligned}
+$$
+
+The two strings reach different home indices in this example. Changing the base or table capacity may cause them to collide.
 :::
 
-If a string has length $L$, reading its characters takes $\Theta(L)$ time in this model. Consequently, the usual expected constant-time claim for hash table operations assumes fixed-size keys or separately accounts for hashing and comparing longer keys.
+The base 31 is a choice for this teaching function. It does not guarantee a good distribution for every collection of strings.
 
-~~~context
-{"title":"Finding words without scanning a dictionary","paragraphs":["Imagine a spelling checker with a collection of accepted words. It needs to answer whether a typed word belongs to that collection, rather than list the words in alphabetical order.","A hash set is a natural way to represent that membership question. If the checker also stores a definition or a count beside each word, it can use a map instead. The data structure is chosen to suit the operation the program performs most often."]}
-~~~
+For a string of length $L$, this procedure processes every character once, taking $\Theta(L)$ time and $\Theta(1)$ auxiliary space.
+
+When we describe hash table operations as taking expected constant time, we usually assume fixed-size keys and constant-cost hashing and equality comparisons. For longer strings, these costs must be accounted for separately.
 
 ## F. From a key to a value
 
-The conceptual lookup procedure consists of computing a home index, locating an entry with the same key among the candidates allowed by the collision strategy, and returning its value.
+Unlike direct addressing, a home index does not uniquely identify a key. We therefore store the original key alongside its associated value. When looking up a key, we calculate its home index and then check the keys of the candidate entries.
 
 ~~~pseudocode
 FUNCTION GET(key)
@@ -285,40 +305,4 @@ FUNCTION GET(key)
     RETURN NOT_FOUND
 ~~~
 
-We have not yet defined how `find_matching_entry` works. That is the problem solved by the collision strategies in the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/).
-
-Maps and sets can also store neighbours of named objects. See [Adjacency lists](/DSA-Guide/Representing-Connections/#d-adjacency-lists) for a later application.
-
-## G. Array patterns with maps
-
-A frequency map stores a count for each key that has appeared. In the [array sliding-window example](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows), 26 counters were enough for lowercase letters. If the alphabet is large, use a map instead: the character is the key and its current count is the value. Missing keys have count zero. The window still advances in linear time under the usual expected constant-time hash-table operations, but it can use up to $O(n)$ extra storage.
-
-### Count subarrays with a target sum
-
-The [prefix-pair method](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) examines all earlier endpoints for each new right endpoint. We can replace that inner loop with one frequency lookup.
-
-Let $P[r]$ be the sum of the first $r$ values. A range ending at $r$ has sum $k$ when $P[l]=P[r]-k$, where $l<r$. Store how many times each earlier prefix sum has occurred. Initially the map contains one occurrence of zero, representing the empty prefix.
-
-For [1,-1,1] and target 1:
-
-| Index of value | Current prefix | Frequency map before lookup | Needed prefix | New matches | Running answer |
-| ---: | ---: | --- | ---: | ---: | ---: |
-| 0 | 1 | {0: 1} | 0 | 1 | 1 |
-| 1 | 0 | {0: 1, 1: 1} | -1 | 0 | 1 |
-| 2 | 1 | {0: 2, 1: 1} | 0 | 2 | 3 |
-
-At the final row, the two earlier zero prefixes correspond to left endpoints 0 and 2. They give two different subarrays ending at the last value. Count matches before inserting the current prefix; otherwise a target of zero would also count an empty subarray.
-
-~~~pseudocode
-freq ← map containing (0,1)
-prefix ← 0
-answer ← 0
-FOR EACH x IN a
-    prefix ← prefix+x
-    answer ← answer+freq.get(prefix-k,0)
-    freq[prefix] ← freq.get(prefix,0)+1
-RETURN answer
-~~~
-
-We have replaced a quadratic search with one scan. The expected time is $O(n)$ and the extra space is $O(n)$ because the map may hold a distinct prefix for every position.
-
+Computing the home index tells us where to begin looking, but it does not tell us which entry belongs to the requested key. We still need a way to store and distinguish keys that produce the same index. In the [next lesson](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/), we will examine how collision resolution works and determine when hash table operations take expected constant time.

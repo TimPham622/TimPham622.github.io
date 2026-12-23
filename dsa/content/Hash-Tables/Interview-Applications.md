@@ -1,34 +1,33 @@
 ---
 title: Interview applications
 order: 40
-description: Recognise membership, frequency counting and complement lookup through three Easy LeetCode problems.
+description: Recognise membership, frequency counting and complement lookup, then combine hash tables with sliding windows and prefix sums.
 ---
 
-Hash tables help us check membership, count occurrences and find complements.
+Hash tables allow us to remember information about values we have already encountered without repeatedly searching through them.
 
+The information we choose to store depends on the problem we are trying to solve. Sometimes we only need to know whether a value exists. In other problems, we need to know how often it occurs or where it appeared.
 ## A. Choosing what to remember
 
-Choose what to store according to what each lookup needs to return.
+When processing a sequence, we often need information about the values we have already encountered, as instead of repeatedly searching through those values, we can store the information needed to answer each lookup.
 
-These problems resemble three familiar operations on a data set: checking whether a value has already appeared, building a frequency table, and solving an equation for a missing term. The reason to use hashing is different in each case. We save precisely the information that will answer the next question, instead of repeatedly inspecting the entire earlier data set.
-
-In these interview problems, we'll often want to know whether we've seen something before, how many times we've seen it, or where we saw it. As we read the input, we can keep the relevant information in a hash table.
-
-| Question to ask | Structure | Key | Value |
+| Question | Structure | Key | Value |
 | --- | --- | --- | --- |
-| Have I seen this item? | Set | Item | `None` needed |
-| How often does each item occur? | Map | Item | Count |
-| Where did I see the required item? | Map | Item | Index |
+| Have I seen this item? | Set | Item | — |
+| How often has this item appeared? | Map | Item | Count |
+| Where did this item appear? | Map | Item | Index |
 
-I'd begin by looking at what the current item needs to know about the items we've already read. If we only need to know whether a value exists, a set will do. If we need a count or a position, we'll use a map. There's no benefit in storing information we never read.
+The question determines what we store. If we only need to check membership, a set is sufficient. If we need additional information about each key, we use a map.
 
-I'll work through each solution in pseudocode before the complete C++ and Python implementations. We'll use the same complexity assumptions as in the collision lesson, since many keys mapping to the same positions can still lead to worse performance.
+We will first examine these lookup patterns individually, then combine them with the sliding-window and prefix-sum techniques from the [Arrays chapter](/DSA-Guide/Arrays/).
 
 ## B. Membership: Contains Duplicate
 
 [LeetCode 217 — Contains Duplicate (Easy)](https://leetcode.com/problems/contains-duplicate/)
 
 Determine whether a sequence of integers contains a repeated value.
+
+We only need to know whether a value has appeared before. We do not need its position or the number of times it has appeared, so a set is sufficient.
 
 ::: solution Solution — Contains Duplicate
 A direct method compares pairs of entries. That can require quadratic work. Instead, keep the values we have already inspected in a set.
@@ -109,6 +108,10 @@ class Solution:
 Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order.
 
 In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and $b$.
+
+Unlike Contains Duplicate, knowing whether a character exists is not enough. Two strings may contain the same distinct characters but have different numbers of occurrences.
+
+We therefore associate each character with a count using a map.
 
 ::: solution Solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
@@ -201,6 +204,8 @@ class Solution:
 [LeetCode 1 — Two Sum (Easy)](https://leetcode.com/problems/two-sum/)
 
 Find two different positions whose values sum to a given target. The official problem guarantees one valid answer.
+
+In the previous problem, we associated each character with a count. Here, we need to associate each value with its position because the problem asks us to return indices. The remaining question is which value we should look for.
 
 ::: solution Solution — Two Sum
 Suppose the current value is $x$ and the target is $T$. The other value must be
@@ -302,3 +307,303 @@ class Solution:
 The three examples use the same basic lookup mechanism to answer different questions. Membership needs only keys, frequency counting stores counts, and complement lookup stores an index. Recognising what should be remembered is more useful than memorising the code of a particular problem.
 
 Hash tables help when the question is about particular keys. For operations that depend on their sorted order, such as finding every key in a range, the [Trees chapter](/DSA-Guide/Trees/) introduces another way to implement sets and maps.
+
+## E. Sliding windows with frequency maps
+
+In Valid Anagram, we used a frequency map to count occurrences across an entire string. We can also use a frequency map to count occurrences within a changing portion of a sequence.
+
+Recall the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint.
+
+For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead.
+
+The map records how many times each value occurs inside the current window.
+
+### Longest substring without repeating characters
+
+[LeetCode 3 — Longest Substring Without Repeating Characters (Medium)](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+
+Find the length of the longest contiguous substring containing no repeated characters.
+
+::: solution Solution — Longest Substring Without Repeating Characters
+
+We maintain a window containing no repeated characters.
+
+When a character enters the window, increase its count. If its count becomes greater than one, move the left endpoint forward, decreasing the counts of the characters that leave the window.
+
+Continue shrinking the window until the repeated character occurs only once.
+
+For the string "abca", consider what happens when the final a enters the window.
+
+~~~tikz The final a creates a duplicate, so we remove the first a from the window.
+\begin{tikzpicture}
+  \foreach \i/\v in {0/a,1/b,2/c,3/a}{
+    \node[dsa cell,minimum width=1.2cm] (s\i) at (1.2*\i,0) {\v};
+    \node[dsa index] at (1.2*\i,-.65) {\i};
+  }
+
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (0,0) {a};
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (3.6,0) {a};
+
+  \draw[dsa edge] (s0.north) -- (0,.9) -- (3.6,.9) -- (s3.north);
+  \node[above] at (1.8,.9) {Repeated character};
+
+  \draw[dsa arrow] (0,-1.15) -- (1.2,-1.15);
+  \node[below,font=\small] at (.6,-1.15) {Move left};
+\end{tikzpicture}
+~~~
+
+| Character added | Window after shrinking | Frequency map | Length |
+| --- | --- | --- | --- |
+| a | a | a: 1 | 1 |
+| b | ab | a: 1, b: 1 | 2 |
+| c | abc | a: 1, b: 1, c: 1 | 3 |
+| a | bca | a: 1, b: 1, c: 1 | 3 |
+
+The longest valid window has length 3.
+
+~~~pseudocode
+FUNCTION longest_unique(s)
+    counts ← CREATE_MAP()
+    left ← 0
+    best ← 0
+
+    FOR right FROM 0 TO LENGTH(s) - 1
+        c ← s[right]
+        counts[c] ← counts.GET_OR_DEFAULT(c, 0) + 1
+
+        WHILE counts[c] > 1
+            counts[s[left]] ← counts[s[left]] - 1
+            left ← left + 1
+
+        best ← MAX(best, right - left + 1)
+
+    RETURN best
+~~~
+
+After shrinking, every character in the window occurs at most once. We can therefore use the current window length as a candidate for the longest valid substring.
+
+Although the algorithm contains a nested loop, both endpoints only move forward. Each character enters the window once and leaves it at most once.
+
+Complexity: Expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the input. In the worst case, $u$ can be as large as $n$.
+
+C++
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        unordered_map<char, int> counts;
+        int left = 0;
+        int best = 0;
+
+        for (int right = 0; right < static_cast<int>(s.size()); ++right) {
+            char c = s[right];
+            ++counts[c];
+
+            while (counts[c] > 1) {
+                --counts[s[left]];
+                ++left;
+            }
+
+            best = max(best, right - left + 1);
+        }
+
+        return best;
+    }
+};
+~~~
+
+Python
+
+~~~python
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        counts = {}
+        left = 0
+        best = 0
+
+        for right in range(len(s)):
+            c = s[right]
+            counts[c] = counts.get(c, 0) + 1
+
+            while counts[c] > 1:
+                counts[s[left]] -= 1
+                left += 1
+
+            best = max(best, right - left + 1)
+
+        return best
+~~~
+:::
+
+## F. Prefix sums with frequency maps
+
+In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums.
+
+Recall from [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) that the sum of a subarray can be expressed as the difference between two prefix sums.
+
+Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
+
+### Count subarrays with a target sum
+
+[LeetCode 560 — Subarray Sum Equals K (Medium)](https://leetcode.com/problems/subarray-sum-equals-k/)
+
+Count the number of contiguous subarrays whose elements sum to a given target $k$.
+
+::: solution Solution — Subarray Sum Equals K
+
+Let $P[r]$ be the sum of the first $r$ elements. The sum of the subarray beginning at index $l$ and ending just before index $r$ is
+
+$$
+P[r]-P[l].
+$$
+
+We want this sum to equal $k$:
+
+$$
+P[r]-P[l]=k.
+$$
+
+Rearranging gives
+
+$$
+P[l]=P[r]-k.
+$$
+
+For each current prefix sum, we therefore need to know how many earlier prefix sums equal $P[r]-k$.
+
+This resembles Two Sum. However, instead of storing one index for each value, we store the number of times each prefix sum has appeared.
+
+Consider the array `[1, -1, 1]` with target 1.
+
+~~~tikz The prefix sums contain two earlier occurrences of zero, giving two subarrays ending at the final element.
+\begin{tikzpicture}
+  \foreach \i/\v in {0/1,1/-1,2/1}{
+    \node[dsa cell,minimum width=1.4cm] (a\i) at (1.4*\i+.7,0) {\v};
+    \node[dsa index] at (1.4*\i+.7,-.65) {\i};
+  }
+
+  \foreach \i/\v in {0/0,1/1,2/0,3/1}{
+    \node[dsa cell,minimum width=1.2cm] (p\i) at (1.4*\i,1.5) {\v};
+    \node[dsa index] at (1.4*\i,2.1) {$P[\i]$};
+  }
+
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (0,1.5) {0};
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (2.8,1.5) {0};
+
+  \draw[dsa arrow] (p0.north) to[out=70,in=110] (p3.north);
+  \draw[dsa arrow] (p2.south) to[out=-70,in=-110] (p3.south);
+
+  \node[left,font=\small] at (-.7,1.5) {Prefix};
+  \node[left,font=\small] at (-.7,0) {Array};
+\end{tikzpicture}
+~~~
+
+Initially, the frequency map contains one occurrence of zero. This represents the empty prefix before the first element.
+
+| Value read | Current prefix | Needed prefix | Frequency map before lookup | New matches | Total |
+| ---: | ---: | ---: | --- | ---: | ---: |
+| 1 | 1 | 0 | {0: 1} | 1 | 1 |
+| -1 | 0 | -1 | {0: 1, 1: 1} | 0 | 1 |
+| 1 | 1 | 0 | {0: 2, 1: 1} | 2 | 3 |
+
+At the final step, two earlier prefixes have value zero. Each corresponds to a different left endpoint, so we find two subarrays ending at the final element.
+
+The three matching subarrays are `[1]` at index 0, `[1, -1, 1]`, and `[1]` at index 2.
+
+~~~pseudocode
+FUNCTION count_sum(a, k)
+    freq ← CREATE_MAP()
+    freq[0] ← 1
+    prefix ← 0
+    answer ← 0
+
+    FOR EACH x IN a
+        prefix ← prefix + x
+        need ← prefix - k
+
+        answer ← answer + freq.GET_OR_DEFAULT(need, 0)
+        freq[prefix] ← freq.GET_OR_DEFAULT(prefix, 0) + 1
+
+    RETURN answer
+~~~
+
+Notice that we count matching prefixes before inserting the current prefix into the map.
+
+This is similar to checking the complement before insertion in Two Sum. If we inserted the current prefix first, a target of zero would cause us to count an empty subarray.
+
+Before each iteration, the map records the frequencies of all earlier prefix sums. Looking up the required prefix therefore counts every valid subarray ending at the current position.
+
+Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The map may contain a different prefix sum for every position.
+
+C++
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int subarraySum(vector<int>& nums, int k) {
+        unordered_map<long long, int> freq;
+        freq[0] = 1;
+
+        long long prefix = 0;
+        int answer = 0;
+
+        for (int x : nums) {
+            prefix += x;
+            long long need = prefix - k;
+
+            auto it = freq.find(need);
+
+            if (it != freq.end()) {
+                answer += it->second;
+            }
+
+            ++freq[prefix];
+        }
+
+        return answer;
+    }
+};
+~~~
+
+Python
+
+~~~python
+from typing import List
+
+class Solution:
+    def subarraySum(self, nums: List[int], k: int) -> int:
+        freq = {0: 1}
+        prefix = 0
+        answer = 0
+
+        for x in nums:
+            prefix += x
+            need = prefix - k
+
+            answer += freq.get(need, 0)
+            freq[prefix] = freq.get(prefix, 0) + 1
+
+        return answer
+~~~
+:::
+
+Across these problems, the hash table provides the same basic mechanism: storing information under a key so that we can retrieve it when needed.
+
+| Problem | Key | Stored information |
+| --- | --- | --- |
+| Contains Duplicate | Number | Whether it has appeared |
+| Valid Anagram | Character | Remaining count |
+| Two Sum | Number | Earlier index |
+| Longest Substring Without Repeating Characters | Character | Count inside the current window |
+| Subarray Sum Equals K | Prefix sum | Number of earlier occurrences |
+
+When approaching a new problem, consider what information would allow you to avoid repeatedly searching through the input.
+
+Hash tables are useful when we need to retrieve information associated with particular keys. When operations depend on the sorted order of keys, such as finding all keys within a range, we need a different approach. The [Trees chapter](/DSA-Guide/Trees/) introduces data structures that support these operations.

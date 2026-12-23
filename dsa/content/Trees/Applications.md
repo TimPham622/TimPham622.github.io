@@ -1,247 +1,548 @@
 ---
 title: Tree applications
 order: 50
-description: Choose ordered collections and practise traversal, tree height, search, balancing and range queries.
+description: Use ordered collections, range queries and recursive tree algorithms, and choose between search trees and other data structures.
 ---
 
-Search trees support ordered collections and range queries.
+We have seen how binary search trees maintain order and how balancing guarantees short search paths.
+
+We can now use these properties to solve problems involving sorted keys, neighbouring values and ranges.
 
 ## A. Ordered collections
 
-An ordered collection keeps keys available in sorted order.
+Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored.
 
-Consider a results table where students can arrive with new marks throughout the day. If all we need is a particular student's record, a map keyed by student ID may be sufficient. If we need every mark within a range, the order itself is useful information. On a number line, a range query identifies a connected interval. An ordered tree can skip subtrees lying outside that interval and report the keys inside it. That is the reason to pay for maintaining an ordered structure.
+In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables.
 
-We've already used sets and maps in the [Hash Tables chapter](/DSA-Guide/Hash-Tables/). We can implement the same ADTs with a balanced search tree and keep the keys sorted at the same time. That becomes useful when we're interested in more than one particular key.
+A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
 
-Imagine looking up books in a library by their catalogue numbers. We might want the first number at least 50, or all the numbers from 50 to 80. With a hash table we can't immediately work out which key follows another. In a BST we can use the order to narrow down the search.
+### When order matters
 
-~~~context
-{
-  "title": "Database range queries",
-  "paragraphs": [
-    "An online shop may need to find all orders placed during a selected week, or all products within a price range. A database index can organise the corresponding keys so that the database can locate the start of a range and read matching entries in order.",
-    "PostgreSQL offers B-tree indexes, which use branching search trees designed to store many keys per node. These indexes support both exact matches and range comparisons. Keeping keys ordered makes a range query possible without scanning every unrelated record."
-  ],
-  "image": "servers",
-  "caption": "Computer servers housed in equipment racks, CSIRO ScienceImage, 2012.",
-  "reference": {
-    "label": "PostgreSQL: index types",
-    "url": "https://www.postgresql.org/docs/18/indexes-types.html"
+Suppose we maintain a collection of examination marks.
+
+~~~array
+{"values":[32,45,51,58,64,72,85,93]}
+~~~
+
+We might ask several different questions about these marks.
+
+| Question | Operation | Answer |
+| --- | --- | --- |
+| Does 58 exist? | Membership | Yes |
+| What is the smallest mark? | Minimum | 32 |
+| What is the largest mark? | Maximum | 93 |
+| What is the first mark at least 60? | Lower bound | 64 |
+| What is the first mark greater than 64? | Upper bound | 72 |
+| What is the largest mark below 60? | Predecessor | 58 |
+| Which marks lie between 50 and 75? | Range query | 51, 58, 64, 72 |
+
+A hash table is particularly useful for answering the membership question.
+
+The remaining questions depend on the relative ordering of keys.
+
+Without an additional ordered structure, a hash table may need to examine every key to answer them.
+
+A binary search tree can instead use its ordering rule to eliminate subtrees that cannot contain the answer.
+
+### Finding a lower bound
+
+::: definition Lower bound
+The lower bound of a key $x$ is the smallest stored key greater than or equal to $x$, if such a key exists.
+:::
+
+Consider finding the lower bound of 60 in the following binary search tree.
+
+~~~tikz Finding the smallest key greater than or equal to 60
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,0) {64};
+  \node[dsa node,dsa highlight] (b) at (-2,-1.2) {45};
+  \node[dsa node] (c) at (2,-1.2) {85};
+  \node[dsa node] (d) at (-3,-2.4) {32};
+  \node[dsa node,dsa highlight] (e) at (-1,-2.4) {51};
+  \node[dsa node] (f) at (1,-2.4) {72};
+  \node[dsa node] (g) at (3,-2.4) {93};
+  \node[dsa node,dsa highlight] (h) at (-.3,-3.6) {58};
+
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g,e/h}{
+    \draw[dsa edge] (\x)--(\y);
   }
+\end{tikzpicture}
+~~~
+
+At node 64, we have found a qualifying key.
+
+However, there may be a smaller qualifying key in its left subtree.
+
+We remember 64 as our current candidate and continue searching left.
+
+| Current key | Candidate | Next direction |
+| ---: | ---: | --- |
+| 64 | 64 | Left |
+| 45 | 64 | Right |
+| 51 | 64 | Right |
+| 58 | 64 | Right |
+
+The search ends when we reach a missing child.
+
+Our best candidate is 64.
+
+~~~pseudocode
+FUNCTION lower_bound(root, x)
+    candidate ← NONE
+    node ← root
+
+    WHILE node ≠ NONE
+        IF node.key ≥ x
+            candidate ← node
+            node ← node.left
+        ELSE
+            node ← node.right
+
+    RETURN candidate
+~~~
+
+Unlike ordinary search, finding a qualifying key does not necessarily end the search.
+
+We remember that key and continue looking for a better candidate.
+
+The algorithm follows a single path, taking $O(h+1)$ time and $O(1)$ auxiliary space.
+
+In a balanced search tree, the time is $O(\log(n+1))$.
+
+An upper-bound search works similarly, but requires the candidate key to be strictly greater than $x$.
+
+## B. Range queries
+
+A lower-bound search finds one key satisfying a condition.
+
+A range query finds every key between two boundaries.
+
+::: definition Range query
+Given two boundaries $low$ and $high$, an inclusive range query reports every stored key $x$ satisfying
+
+$$
+low\le x\le high.
+$$
+:::
+
+### Starting with inorder traversal
+
+Recall that inorder traversal visits the keys of a binary search tree in sorted order.
+
+One way to answer a range query is to perform an inorder traversal and report only the keys within the range.
+
+However, this still examines every node.
+
+The BST ordering rule allows us to avoid some of that work.
+
+### Eliminating subtrees
+
+Consider reporting all keys between 4 and 10.
+
+~~~tikz Reporting the keys in the inclusive range from 4 to 10
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,0) {8};
+  \node[dsa node,dsa highlight] (b) at (-2,-1.2) {4};
+  \node[dsa node] (c) at (2,-1.2) {12};
+  \node[dsa node,opacity=.35] (d) at (-3,-2.4) {2};
+  \node[dsa node,dsa highlight] (e) at (-1,-2.4) {6};
+  \node[dsa node,dsa highlight] (f) at (1,-2.4) {10};
+  \node[dsa node,opacity=.35] (g) at (3,-2.4) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \draw[dsa edge,dashed,opacity=.35] (b)--(d);
+  \draw[dsa edge,dashed,opacity=.35] (c)--(g);
+
+  \node[dsa index] at (-3,-3.2) {Skipped};
+  \node[dsa index] at (3,-3.2) {Skipped};
+\end{tikzpicture}
+~~~
+
+At node 4, every key in its left subtree is smaller than the lower boundary.
+
+There is no reason to visit that subtree.
+
+At node 12, every key in its right subtree is larger than the upper boundary.
+
+We can skip that subtree as well.
+
+The general rules are:
+
+| Condition | Action |
+| --- | --- |
+| $node.key>low$ | Explore the left subtree |
+| $low\le node.key\le high$ | Report the current key |
+| $node.key<high$ | Explore the right subtree |
+
+These rules assume distinct keys, as in our BST implementations.
+
+### Range-reporting algorithm
+
+We modify inorder traversal so that each recursive call is made only when its subtree might contain a qualifying key.
+
+~~~pseudocode
+PROCEDURE report_range(node, low, high)
+    IF node = NONE
+        RETURN
+
+    IF node.key > low
+        report_range(node.left, low, high)
+
+    IF low ≤ node.key ≤ high
+        VISIT node.key
+
+    IF node.key < high
+        report_range(node.right, low, high)
+~~~
+
+Because we retain the inorder visit order, the reported keys are sorted.
+
+For the previous example, the result is `[4, 6, 8, 10]`.
+
+### Counting the work
+
+Let $k$ be the number of keys within the requested range.
+
+The algorithm must visit all $k$ matching nodes because each one contributes to the result.
+
+It may also visit non-matching nodes while locating the boundaries of the range.
+
+These non-matching nodes lie along the search paths towards the lower and upper boundaries.
+
+Each boundary path has length at most $h+1$.
+
+The total time is therefore
+
+$$
+O(h+1+k).
+$$
+
+For a balanced binary search tree,
+
+$$
+O(\log(n+1)+k).
+$$
+
+This is an example of an output-sensitive time complexity: the running time depends partly on the number of results produced.
+
+| Situation | Cost in a balanced BST |
+| --- | --- |
+| No matching keys | $O(\log(n+1))$ |
+| A small number of matching keys | $O(\log(n+1)+k)$ |
+| Every key matches | $\Theta(n)$ |
+
+Even a perfectly balanced tree cannot report all $n$ keys in logarithmic time.
+
+Producing the output itself requires linear time.
+
+The recursive calls require $O(h+1)$ auxiliary space. If we collect the reported keys in an array, the output requires another $\Theta(k)$ space.
+
+## C. Library choices
+
+We now have several ways to implement a collection of keys.
+
+The appropriate structure depends on which operations we perform most often.
+
+| Operation | Hash table | Balanced BST | Sorted array |
+| --- | --- | --- | --- |
+| Membership | Expected $O(1)$ | $O(\log(n+1))$ | $O(\log(n+1))$ |
+| Insertion | Expected amortised $O(1)$ | $O(\log(n+1))$ | $O(n)$ |
+| Deletion by key | Expected $O(1)$ | $O(\log(n+1))$ | $O(n)$ |
+| Lower bound | $O(n)$ | $O(\log(n+1))$ | $O(\log(n+1))$ |
+| Report a range | $O(n)$ | $O(\log(n+1)+k)$ | $O(\log(n+1)+k)$ |
+| Traverse in sorted order | $O(n\log n)$ | $\Theta(n)$ | $\Theta(n)$ |
+
+The hash table bounds assume suitable hashing and controlled load factors.
+
+The balanced BST and sorted array bounds are worst-case bounds.
+
+For hash tables, reporting a range in sorted order may require additional sorting of the matching keys.
+
+### C++ ordered collections
+
+C++ provides both hash-based and ordered associative containers.
+
+| Collection | Hash-based | Ordered |
+| --- | --- | --- |
+| Set | `std::unordered_set` | `std::set` |
+| Map | `std::unordered_map` | `std::map` |
+
+The ordered containers guarantee logarithmic key search and ordinary single-key updates.
+
+They are commonly implemented using red-black trees, although the C++ standard does not require a particular tree implementation.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    set<int> marks = {32, 45, 51, 58, 64, 72, 85, 93};
+
+    auto it = marks.lower_bound(60);
+
+    if (it != marks.end()) {
+        cout << *it << "\n";
+    }
 }
 ~~~
 
-For an inclusive range [low, high], I'd start with inorder traversal and skip any branches we know can't contain an answer. When the node's key is below low, everything on its left is too small. When it exceeds high, everything on its right is too large.
+The function `lower_bound` returns an iterator referring to the first key greater than or equal to the requested key.
 
-~~~pseudocode
-PROCEDURE report_range(p, low, high)
-    IF p = NONE
-        RETURN
-    IF p.key > low
-        report_range(p.left, low, high)
-    IF low ≤ p.key ≤ high
-        VISIT p.key
-    IF p.key < high
-        report_range(p.right, low, high)
+If no qualifying key exists, it returns `end()`.
+
+We can also use iterators to report an entire range.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    set<int> marks = {32, 45, 51, 58, 64, 72, 85, 93};
+
+    auto first = marks.lower_bound(50);
+    auto last = marks.upper_bound(75);
+
+    for (auto it = first; it != last; ++it) {
+        cout << *it << " ";
+    }
+}
 ~~~
 
-For distinct keys and a valid range, this reports the keys in sorted order. The traversal visits the matching nodes and at most two boundary paths, so its time is $O(h+1+k)$ for $k$ reported keys. For an AVL tree this is $O(\log(n+1)+k)$. The result takes space proportional to $k$ and the recursive calls take $O(h+1)$ working space.
+The lower bound locates the beginning of the range.
 
-## B. Library choices
+The upper bound locates the first key after the range.
 
-Choose a library structure according to the operations you need.
+Iterating between them reports `51 58 64 72`.
 
-| Need | Suitable structure | Typical cost |
-| --- | --- | --- |
-| Membership or key-value lookup without sorted order | Hash table | Expected $O(1)$ lookup under suitable assumptions |
-| Ordered keys, predecessor/successor or range queries | Balanced BST | $O(\log(n+1))$ search and updates |
-| Read smallest or largest repeatedly | Heap (next chapter) | $O(1)$ read, $O(\log(n+1))$ heap updates |
-| Fixed sorted sequence with few updates | Sorted array | $O(\log(n+1))$ binary search, $O(n)$ worst-case insertion |
+The total time is $O(\log(n+1)+k)$ for $k$ reported keys.
 
-C++ provides ordered associative containers `std::set` and `std::map` with logarithmic key search and updates (for ordinary single-key operations). The standard does not require their implementation to be AVL trees. Python's standard set and dict are hash-based. A sorted Python `list` can use bisect for logarithmic search of insertion points, but insertion still requires linear shifting in the worst case. The standard library does not provide a general balanced-tree ordered map or set.
+Use the container's member functions `lower_bound` and `upper_bound` rather than applying the generic binary-search algorithms to its iterators.
 
-| Operation | C++ ordered set | Python `sorted` list (distinct keys) |
-| --- | --- | --- |
-| Create | `std::set<int> s;` | `a = []` |
-| First position at least $x$ | `s.lower_bound(x)` | `bisect_left(a,x)` |
-| Membership | `s.find(x) != s.end()` | `i < len(a) and a[i] == x, after i = bisect_left(a,x)` |
-| Insert | `s.insert(x)` | `a.insert(i,x), only if absent` |
-| Delete | `s.erase(x)` | `a.pop(i), only if present` |
+### Python sorted collections
 
-The C++ `lower_bound` result is an iterator (a way to refer to an element), not an integer index. If it equals end(), no qualifying key exists. The Python index can equal `len(a)`, with the same meaning. Use the set's member `lower_bound` rather than the generic binary-search algorithm on its iterators.
+Python's built-in `set` and `dict` are hash-based.
 
-For further reference, see [C++ set](https://en.cppreference.com/w/cpp/container/set) and [Python bisect](https://docs.python.org/3/library/bisect.html). The [Tries chapter](/DSA-Guide/Tries/) develops prefix trees. B-trees are introduced as an application here but their implementation is deferred.
+The standard library does not provide a general balanced-tree ordered set or map.
 
-## C. Worked problems
+However, we can maintain a sorted list and use the `bisect` module to locate keys and range boundaries.
 
-LeetCode provides a TreeNode type with val, left and right fields. Our solutions borrow those nodes rather than allocate or delete them. Each problem uses the tree structure already supplied by the caller.
+~~~python
+from bisect import bisect_left, bisect_right
 
-### 94. Binary Tree Inorder Traversal
+marks = [32, 45, 51, 58, 64, 72, 85, 93]
+
+i = bisect_left(marks, 60)
+
+if i < len(marks):
+    print(marks[i])
+
+first = bisect_left(marks, 50)
+last = bisect_right(marks, 75)
+
+print(marks[first:last])
+~~~
+
+~~~python-test
+assert i == 4
+assert marks[i] == 64
+assert marks[first:last] == [51, 58, 64, 72]
+~~~
+
+The functions return integer positions rather than iterators.
+
+Both boundary searches take logarithmic time.
+
+However, inserting or removing an element from the middle of a list may require shifting many other elements.
+
+~~~python
+from bisect import bisect_left
+
+marks = [32, 45, 51, 58, 64, 72, 85, 93]
+
+x = 60
+i = bisect_left(marks, x)
+
+if i == len(marks) or marks[i] != x:
+    marks.insert(i, x)
+~~~
+
+~~~python-test
+assert marks == [32, 45, 51, 58, 60, 64, 72, 85, 93]
+~~~
+
+Finding the insertion position takes logarithmic time.
+
+Making room for the new element takes linear time in the worst case.
+
+A sorted list is therefore useful when searches are frequent but updates are relatively uncommon.
+
+### Further reference
+
+- [C++ ordered sets](https://en.cppreference.com/w/cpp/container/set)
+- [C++ ordered maps](https://en.cppreference.com/w/cpp/container/map)
+- [Python bisect](https://docs.python.org/3/library/bisect.html)
+
+## D. Binary Tree Inorder Traversal
 
 [LeetCode 94 — Easy](https://leetcode.com/problems/binary-tree-inorder-traversal/)
 
-Return the node values in left-subtree, node, right-subtree order.
+Return the node values in inorder.
 
 ::: solution Solution
-The tree need not be a BST. For a root 5 with left child 9 and right child 2, the answer is `[9,5,2]`, not a sorted list.
 
-Use a stack to remember nodes whose left subtrees must finish before the nodes themselves are visited. Descend left until `NONE`. Pop the most recent waiting node, visit it and continue with its right subtree.
+Recall the three stages of inorder traversal:
 
-~~~pseudocode
-FUNCTION inorder(root)
-    out ← []
-    s ← CREATE_STACK()
-    p ← root
-    WHILE p ≠ NONE OR NOT s.EMPTY()
-        WHILE p ≠ NONE
-            s.PUSH(p)
-            p ← p.left
-        p ← s.POP()
-        APPEND p.value TO out
-        p ← p.right
-    RETURN out
+1. Traverse the left subtree.
+2. Visit the current node.
+3. Traverse the right subtree.
+
+The tree does not need to be a binary search tree.
+
+~~~tikz Inorder traversal of an unordered binary tree
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {5};
+  \node[dsa node] (b) at (-1.3,-1.2) {9};
+  \node[dsa node] (c) at (1.3,-1.2) {2};
+
+  \draw[dsa edge] (a)--(b) (a)--(c);
+
+  \node[dsa index,above] at (a.north) {2nd};
+  \node[dsa index,below] at (b.south) {1st};
+  \node[dsa index,below] at (c.south) {3rd};
+\end{tikzpicture}
 ~~~
 
-Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h+1)$, excluding the output array.
+The result is `[9, 5, 2]`.
 
-C++17
+Inorder traversal produces sorted keys only when the tree satisfies the BST ordering rule.
 
-~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
+### Replacing recursion with a stack
 
-// Visit the left subtree, node and right subtree.
-class Solution {
-public:
-    std::vector<int> inorderTraversal(TreeNode* root) {
-        std::vector<int> out;
-        std::stack<TreeNode*> s;
-        TreeNode* p = root;
-        while (p || !s.empty()) {
-            while (p) {
-                s.push(p);
-                p = p->left;
-            }
-            p = s.top();
-            s.pop();
-            out.push_back(p->val);
-            p = p->right;
-        }
-        return out;
-    }
-};
-~~~
+In the recursive algorithm, a call waits while its left subtree is being traversed.
 
-Python
+We can represent these waiting nodes using an explicit stack.
 
-~~~python
-# Visit the left subtree, node and right subtree.
-class Solution:
-    def inorderTraversal(self, root):
-        out, s = [], []
-        p = root
-        while p is not None or s:
-            while p is not None:
-                s.append(p)
-                p = p.left
-            p = s.pop()
-            out.append(p.val)
-            p = p.right
-        return out
-~~~
+Starting at the root, repeatedly follow left children and push each encountered node onto the stack.
+
+When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.
 :::
+## E. Maximum Depth of Binary Tree
 
-### 104. Maximum Depth of Binary Tree
-
+### 104. Maximum Depth of Binary Tree 
 [LeetCode 104 — Easy](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
 
-Return the largest number of nodes on a root-to-leaf path. The empty tree has answer zero. Notice that this problem counts nodes, whereas our chapter's height counts edges.
+Return the number of nodes on the longest path from the root to a leaf.
 
 ::: solution Solution
-Use BFS. Each round removes all nodes on the current level and adds their children. The number of rounds equals the number of levels.
 
-For a root 8 with children 4 and 12, where 4 has child 6, the successive levels are `[8]`, `[4,12]`, `[6]`. The result is 3.
+Recall that our Tree structure lesson measured height in edges.
 
-~~~pseudocode
-FUNCTION max_depth(root)
-    IF root = NONE
-        RETURN 0
-    q ← CREATE_QUEUE()
-    q.ENQUEUE(root)
-    depth ← 0
-    WHILE NOT q.EMPTY()
-        count ← q.SIZE()
-        REPEAT count TIMES
-            p ← q.DEQUEUE()
-            IF p.left ≠ NONE
-                q.ENQUEUE(p.left)
-            IF p.right ≠ NONE
-                q.ENQUEUE(p.right)
-        depth ← depth + 1
-    RETURN depth
+This problem instead counts nodes.
+
+| Tree | Edge-based height | Maximum depth in this problem |
+| --- | ---: | ---: |
+| Empty tree | -1 | 0 |
+| Single node | 0 | 1 |
+| Root with a leaf child | 1 | 2 |
+
+### Computing the answer recursively
+
+The longest path from a node must continue through either its left or its right subtree.
+
+We compute the maximum depth of both subtrees, choose the larger result and add one for the current node.
+
+~~~tikz Computing maximum depth from the leaves upwards
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-1.5,-1.3) {4};
+  \node[dsa node] (c) at (1.5,-1.3) {12};
+  \node[dsa node] (d) at (-.7,-2.6) {6};
+
+  \draw[dsa edge] (a)--(b) (a)--(c) (b)--(d);
+
+  \node[dsa index,right] at (.5,0) {3};
+  \node[dsa index,left] at (-2,-1.3) {2};
+  \node[dsa index,right] at (2,-1.3) {1};
+  \node[dsa index,right] at (-.2,-2.6) {1};
+\end{tikzpicture}
 ~~~
 
-Save the queue size before each round; new children belong to the next level. The algorithm visits every node once. Time is $O(n)$ and working space is $O(w)$, where $w$ is the maximum level width. It avoids recursion on long chains.
+Let $D(v)$ denote the maximum depth of the subtree rooted at $v$.
 
-C++17
+For an empty subtree,
+
+$$
+D(\mathrm{NONE})=0.
+$$
+
+Otherwise,
+
+$$
+D(v)=1+\max(D(v.left),D(v.right)).
+$$
+
+This gives a direct recursive algorithm.
+
+~~~pseudocode
+FUNCTION max_depth(node)
+    IF node = NONE
+        RETURN 0
+
+    left_depth ← max_depth(node.left)
+    right_depth ← max_depth(node.right)
+
+    RETURN 1 + MAX(left_depth, right_depth)
+~~~
+
+### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-// Count the longest root-to-leaf path in nodes.
 class Solution {
 public:
     int maxDepth(TreeNode* root) {
-        if (!root) {
+        if (root == nullptr) {
             return 0;
         }
-        std::queue<TreeNode*> q;
-        q.push(root);
-        int depth = 0;
-        while (!q.empty()) {
-            int count = q.size();
-            for (int i = 0; i < count; i++) {
-                TreeNode* p = q.front();
-                q.pop();
-                if (p->left) {
-                    q.push(p->left);
-                }
-                if (p->right) {
-                    q.push(p->right);
-                }
-            }
-            ++depth;
-        }
-        return depth;
+
+        int left_depth = maxDepth(root->left);
+        int right_depth = maxDepth(root->right);
+
+        return 1 + std::max(left_depth, right_depth);
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-from collections import deque
-
-
-# Count the longest root-to-leaf path in nodes.
 class Solution:
     def maxDepth(self, root):
         if root is None:
             return 0
-        q, depth = deque([root]), 0
-        while q:
-            for _ in range(len(q)):
-                p = q.popleft()
-                if p.left is not None:
-                    q.append(p.left)
-                if p.right is not None:
-                    q.append(p.right)
-            depth += 1
-        return depth
+
+        left_depth = self.maxDepth(root.left)
+        right_depth = self.maxDepth(root.right)
+
+        return 1 + max(left_depth, right_depth)
 ~~~
+
+### Complexity
+
+Every node is visited once.
+
+The time is $\Theta(n)$ for a non-empty tree.
+
+The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
+
+::: note
+We could also solve this problem using breadth-first traversal by counting the number of levels.
+
+That approach requires $O(w)$ auxiliary space, where $w$ is the maximum width of the tree, and avoids recursive calls.
 :::
+
 
 ### 700. Search in a Binary Search Tree
 
@@ -300,194 +601,421 @@ class Solution:
 ~~~
 :::
 
-### 110. Balanced Binary Tree
+## F. Balanced Binary Tree
 
 [LeetCode 110 — Easy](https://leetcode.com/problems/balanced-binary-tree/)
 
-Check whether the heights of the two child subtrees differ by at most one at every node. The tree is not necessarily a BST.
+Determine whether the heights of the left and right subtrees differ by at most one at every node.
 
 ::: solution Solution
-Compute subtree heights in postorder, so both child heights are known before checking their parent. To avoid repeating height calculations, use an action stack and a second stack of completed heights. For this calculation, use node-count height: `NONE` has height zero.
 
-~~~pseudocode
-FUNCTION balanced(root)
-    tasks ← [(root, false)]
-    heights ← []
-    WHILE tasks is not empty
-        (p, finish) ← POP(tasks)
-        IF p = NONE
-            PUSH(heights, 0)
-        ELSE IF NOT finish
-            PUSH(tasks, (p, true))
-            PUSH(tasks, (p.right, false))
-            PUSH(tasks, (p.left, false))
-        ELSE
-            r ← POP(heights)
-            l ← POP(heights)
-            IF ABS(l-r) > 1
-                RETURN false
-            PUSH(heights, 1+MAX(l,r))
-    RETURN true
+Recall the balance condition used by AVL trees.
+
+For every node $v$,
+
+$$
+|h(v.left)-h(v.right)|\le 1.
+$$
+
+This problem asks us to check that condition throughout an existing binary tree.
+
+The tree does not need to satisfy the BST ordering rule.
+
+### Checking every node
+
+Checking only the root is insufficient.
+
+~~~tikz A balanced root can contain an unbalanced subtree
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node,dsa highlight] (b) at (-1.8,-1.2) {4};
+  \node[dsa node] (c) at (1.8,-1.2) {12};
+  \node[dsa node] (d) at (-2.6,-2.4) {2};
+  \node[dsa node] (e) at (-3.4,-3.6) {1};
+  \node[dsa node] (f) at (2.6,-2.4) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/d,d/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \node[dsa index,right] at (.5,0) {$b=1$};
+  \node[dsa index,right] at (-1.3,-1.2) {$b=2$};
+\end{tikzpicture}
 ~~~
 
-The finish action is processed only after both children have produced heights. Since the right child's height is pushed last, pop it first. A chain of three nodes fails: at its root the two child heights are 2 and 0. An empty tree is balanced. Every node is expanded and finished at most once, so time is $O(n)$ and working space is $O(h+1)$. An explicit stack also handles deep trees without recursive calls.
+The root satisfies the balance condition.
 
-C++17
+Node 4 does not, so the entire tree is unbalanced.
+
+### Avoiding repeated height calculations
+
+We could compute the heights of both child subtrees at every node and then recursively check those subtrees.
+
+However, this would repeatedly calculate heights that we have already computed.
+
+On a long chain, repeatedly calculating subtree heights can take quadratic time.
+
+Instead, we combine height calculation and balance checking into one recursive traversal.
+
+### Returning height or failure
+
+Our recursive function returns one of two kinds of information:
+
+| Return value | Meaning |
+| --- | --- |
+| A non-negative integer | The subtree is balanced and has this node-count height |
+| -1 | The subtree is unbalanced |
+
+We use node-count height here so that -1 is available to represent failure.
+
+An empty subtree returns 0.
+
+If either child subtree is unbalanced, the current subtree must also be unbalanced.
+
+Otherwise, we compare their heights.
+
+~~~pseudocode
+FUNCTION checked_height(node)
+    IF node = NONE
+        RETURN 0
+
+    left_height ← checked_height(node.left)
+
+    IF left_height = -1
+        RETURN -1
+
+    right_height ← checked_height(node.right)
+
+    IF right_height = -1
+        RETURN -1
+
+    IF ABS(left_height - right_height) > 1
+        RETURN -1
+
+    RETURN 1 + MAX(left_height, right_height)
+~~~
+
+The complete tree is balanced exactly when the function returns a value other than -1.
+
+~~~pseudocode
+FUNCTION is_balanced(root)
+    RETURN checked_height(root) ≠ -1
+~~~
+
+### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-// Compute subtree heights while propagating imbalance.
 class Solution {
+    int checkedHeight(TreeNode* node) {
+        if (node == nullptr) {
+            return 0;
+        }
+
+        int left_height = checkedHeight(node->left);
+
+        if (left_height == -1) {
+            return -1;
+        }
+
+        int right_height = checkedHeight(node->right);
+
+        if (right_height == -1) {
+            return -1;
+        }
+
+        if (std::abs(left_height - right_height) > 1) {
+            return -1;
+        }
+
+        return 1 + std::max(left_height, right_height);
+    }
+
 public:
     bool isBalanced(TreeNode* root) {
-        std::stack<std::pair<TreeNode*, bool>> tasks;
-        std::stack<int> heights;
-        tasks.push({root, false});
-        while (!tasks.empty()) {
-            auto [p, finish] = tasks.top();
-            tasks.pop();
-            if (!p) {
-                heights.push(0);
-            } else if (!finish) {
-                tasks.push({p, true});
-                tasks.push({p->right, false});
-                tasks.push({p->left, false});
-            } else {
-                int r = heights.top();
-                heights.pop();
-                int l = heights.top();
-                heights.pop();
-                if (std::abs(l - r) > 1) {
-                    return false;
-                }
-                heights.push(1 + std::max(l, r));
-            }
-        }
-        return true;
+        return checkedHeight(root) != -1;
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-# Compute subtree heights while propagating imbalance.
 class Solution:
+    def checked_height(self, node):
+        if node is None:
+            return 0
+
+        left_height = self.checked_height(node.left)
+
+        if left_height == -1:
+            return -1
+
+        right_height = self.checked_height(node.right)
+
+        if right_height == -1:
+            return -1
+
+        if abs(left_height - right_height) > 1:
+            return -1
+
+        return 1 + max(left_height, right_height)
+
     def isBalanced(self, root):
-        tasks, heights = [(root, False)], []
-        while tasks:
-            p, finish = tasks.pop()
-            if p is None:
-                heights.append(0)
-            elif not finish:
-                tasks.extend([(p, True), (p.right, False), (p.left, False)])
-            else:
-                r, l = heights.pop(), heights.pop()
-                if abs(l - r) > 1:
-                    return False
-                heights.append(1 + max(l, r))
-        return True
+        return self.checked_height(root) != -1
 ~~~
+
+### Complexity
+
+Each visited node is processed once.
+
+The worst-case time is $O(n)$.
+
+The recursive calls require $O(h+1)$ auxiliary space.
+
+The algorithm may terminate earlier if it discovers an unbalanced subtree.
+
+This is a postorder computation: information from both child subtrees is used to determine the result for their parent.
+
 :::
+## G. Search in a Binary Search Tree
 
-### 938. Range Sum of BST
+[LeetCode 700 — Easy](https://leetcode.com/problems/search-in-a-binary-search-tree/)
 
-[LeetCode 938 — Easy](https://leetcode.com/problems/range-sum-of-bst/)
+Find the node containing a target value and return the subtree rooted at that node.
 
-Add the values of all nodes whose keys lie between low and high, including the endpoints.
+If the value is absent, return `NONE`.
 
 ::: solution Solution
-Use the BST ordering to avoid unnecessary branches. If the current key is 8 and low is 9, no key in its left subtree can qualify. If high is 8, no key in the right subtree can qualify.
 
-~~~tikz Range from 4 to 10 in a binary search tree
+This is the ordinary search operation from the Binary search trees lesson.
+
+~~~tikz Searching for 10 in a binary search tree
 \begin{tikzpicture}
-\node[dsa node,dsa highlight] (a) at (0,0) {8};
-\node[dsa node,dsa highlight] (b) at (-2,-1.2) {4};
-\node[dsa node] (c) at (2,-1.2) {12};
-\node[dsa node] (d) at (-3,-2.4) {2};
-\node[dsa node,dsa highlight] (e) at (-1,-2.4) {6};
-\node[dsa node,dsa highlight] (f) at (1,-2.4) {10};
-\node[dsa node] (g) at (3,-2.4) {14};
-\foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g}{\draw[dsa edge] (\x)--(\y);}
+  \node[dsa node,dsa highlight] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-2,-1.2) {4};
+  \node[dsa node,dsa highlight] (c) at (2,-1.2) {12};
+  \node[dsa node] (d) at (-3,-2.4) {2};
+  \node[dsa node] (e) at (-1,-2.4) {6};
+  \node[dsa node,dsa highlight] (f) at (1,-2.4) {10};
+  \node[dsa node] (g) at (3,-2.4) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g}{
+    \draw[dsa edge] (\x)--(\y);
+  }
 \end{tikzpicture}
 ~~~
 
-For the pictured tree and range `[4,10]`, the sum is $4+6+8+10=28$. The algorithm never needs to examine 2 or 14. An explicit stack lets us visit only the possible branches.
+At each node, the BST ordering rule tells us which subtree may contain the target.
+
+We do not need to visit the other subtree.
 
 ~~~pseudocode
-FUNCTION range_sum(root, low, high)
-    s ← [root]
+FUNCTION search(node, target)
+    WHILE node ≠ NONE
+        IF target = node.value
+            RETURN node
+
+        IF target < node.value
+            node ← node.left
+        ELSE
+            node ← node.right
+
+    RETURN NONE
+~~~
+
+### C++17
+
+~~~cpp
+class Solution {
+public:
+    TreeNode* searchBST(TreeNode* root, int val) {
+        while (root != nullptr) {
+            if (val == root->val) {
+                return root;
+            }
+
+            if (val < root->val) {
+                root = root->left;
+            } else {
+                root = root->right;
+            }
+        }
+
+        return nullptr;
+    }
+};
+~~~
+
+### Python
+
+~~~python
+class Solution:
+    def searchBST(self, root, val):
+        while root is not None:
+            if val == root.val:
+                return root
+
+            if val < root.val:
+                root = root.left
+            else:
+                root = root.right
+
+        return None
+~~~
+
+### Complexity
+
+The search follows a single path.
+
+Time is $O(h+1)$ and auxiliary space is $O(1)$.
+
+A balanced tree guarantees logarithmic search time.
+
+However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is $O(n)$.
+
+:::
+
+## H. Range Sum of BST
+
+[LeetCode 938 — Easy](https://leetcode.com/problems/range-sum-of-bst/)
+
+Return the sum of all node values within an inclusive range.
+
+::: solution Solution
+
+Recall the range-reporting algorithm from Section B.
+
+We can use the same subtree-pruning rules, but calculate a sum instead of collecting the matching keys.
+
+~~~tikz Summing the keys between 4 and 10
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,0) {8};
+  \node[dsa node,dsa highlight] (b) at (-2,-1.2) {4};
+  \node[dsa node] (c) at (2,-1.2) {12};
+  \node[dsa node,opacity=.35] (d) at (-3,-2.4) {2};
+  \node[dsa node,dsa highlight] (e) at (-1,-2.4) {6};
+  \node[dsa node,dsa highlight] (f) at (1,-2.4) {10};
+  \node[dsa node,opacity=.35] (g) at (3,-2.4) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \draw[dsa edge,dashed,opacity=.35] (b)--(d);
+  \draw[dsa edge,dashed,opacity=.35] (c)--(g);
+\end{tikzpicture}
+~~~
+
+For the pictured tree, the answer is
+
+$$
+4+6+8+10=28.
+$$
+
+### Computing a subtree's contribution
+
+There are three possibilities at each node.
+
+| Current value | Contribution |
+| --- | --- |
+| Smaller than $low$ | Search only the right subtree |
+| Larger than $high$ | Search only the left subtree |
+| Within the range | Include the current value and any qualifying descendants |
+
+If the current value equals a boundary, the subtree beyond that boundary can also be skipped because the keys are distinct.
+
+~~~pseudocode
+FUNCTION range_sum(node, low, high)
+    IF node = NONE
+        RETURN 0
+
     total ← 0
-    WHILE s is not empty
-        p ← POP(s)
-        IF p = NONE
-            CONTINUE
-        IF low ≤ p.value ≤ high
-            total ← total + p.value
-        IF p.value > low
-            PUSH(s,p.left)
-        IF p.value < high
-            PUSH(s,p.right)
+
+    IF node.value > low
+        total ← total + range_sum(node.left, low, high)
+
+    IF low ≤ node.value ≤ high
+        total ← total + node.value
+
+    IF node.value < high
+        total ← total + range_sum(node.right, low, high)
+
     RETURN total
 ~~~
 
-Worst-case time is $O(n)$ because every value may belong to the range. More precisely, the work is $O(h+1+k)$ for $k$ qualifying distinct keys. Working storage is $O(h+1)$. The endpoints are inclusive, so add the value even when it equals low or high.
-
-C++17
+### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-// Skip subtrees whose keys cannot lie in the range.
 class Solution {
 public:
     int rangeSumBST(TreeNode* root, int low, int high) {
-        std::stack<TreeNode*> s;
-        s.push(root);
-        int total = 0;
-        while (!s.empty()) {
-            TreeNode* p = s.top();
-            s.pop();
-            if (!p) {
-                continue;
-            }
-            if (low <= p->val && p->val <= high) {
-                total += p->val;
-            }
-            if (p->val > low) {
-                s.push(p->left);
-            }
-            if (p->val < high) {
-                s.push(p->right);
-            }
+        if (root == nullptr) {
+            return 0;
         }
+
+        int total = 0;
+
+        if (root->val > low) {
+            total += rangeSumBST(root->left, low, high);
+        }
+
+        if (low <= root->val && root->val <= high) {
+            total += root->val;
+        }
+
+        if (root->val < high) {
+            total += rangeSumBST(root->right, low, high);
+        }
+
         return total;
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-# Skip subtrees whose keys cannot lie in the range.
 class Solution:
     def rangeSumBST(self, root, low, high):
-        s, total = [root], 0
-        while s:
-            p = s.pop()
-            if p is None:
-                continue
-            if low <= p.val <= high:
-                total += p.val
-            if p.val > low:
-                s.append(p.left)
-            if p.val < high:
-                s.append(p.right)
+        if root is None:
+            return 0
+
+        total = 0
+
+        if root.val > low:
+            total += self.rangeSumBST(root.left, low, high)
+
+        if low <= root.val <= high:
+            total += root.val
+
+        if root.val < high:
+            total += self.rangeSumBST(root.right, low, high)
+
         return total
 ~~~
+
+### Complexity
+
+The algorithm visits the matching nodes and nodes along the boundary search paths.
+
+For $k$ matching keys, time is
+
+$$
+O(h+1+k).
+$$
+
+If the tree is balanced, this becomes
+
+$$
+O(\log(n+1)+k).
+$$
+
+The worst-case time is $O(n)$ because every key may belong to the range.
+
+The recursive calls require $O(h+1)$ auxiliary space.
+
+Unlike range reporting, we do not need to allocate an array containing the matching keys.
+
 :::
 
 A search tree maintains order throughout its branches. A heap uses a weaker parent-child rule instead, which makes it particularly convenient for repeatedly selecting an extreme value. Continue to [Heaps](/DSA-Guide/Heaps/).

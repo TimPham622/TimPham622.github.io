@@ -4,15 +4,20 @@ order: 20
 description: Derive recursive and iterative depth-first traversal and queue-based breadth-first traversal.
 ---
 
-Tree traversal visits nodes in a chosen order.
+A tree describes how nodes are connected, but it does not prescribe the order in which we should process them.
 
-## A. Choosing an order
+## A. Choosing a traversal order
 
-Depth-first traversal follows branches; breadth-first traversal visits levels.
+Traversing a linked list involves following its next references until we reach `NONE`. Since each node has at most one successor, there is a natural order in which to visit the nodes.
 
-When we read a probability tree, we can follow one sequence of outcomes all the way to its end, then return to try another. Alternatively, we could look at all the first-stage possibilities before moving down to the second stage. We call these approaches depth-first and breadth-first respectively. We'll visit the same nodes with either method, but we'll see their information in a different order.
+A tree introduces a choice. When we reach a node with two children, which branch should we explore first? Should we process the current node before or after its descendants?
 
-Reading a linked list has an obvious order: follow next until it is `NONE`. At a tree node we may have two branches. A traversal is a procedure that visits every node in a chosen order.
+A traversal is a procedure that visits every node in a chosen order. By visiting a node, we mean performing some desired action, such as displaying its value or adding it to a result.
+
+There are two broad approaches:
+
+- **Depth-first traversal:** explore a branch before returning to explore other branches.
+- **Breadth-first traversal:** explore all nodes at the current depth before moving to the next depth.
 
 ~~~tikz Example tree used for all traversal orders
 \begin{tikzpicture}
@@ -26,81 +31,245 @@ Reading a linked list has an obvious order: follow next until it is `NONE`. At a
 \end{tikzpicture}
 ~~~
 
-I'll keep using the same tree in these examples. Whenever I say we visit a node, I mean we perform the desired action once, such as adding its value to a result.
+We will use this tree throughout the lesson to compare traversal orders.
 
-## B. Recursive depth-first search
+Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.
 
-Depth-first search (DFS) finishes exploring a branch before moving to the next branch. Apply the [recursive problem-solving method](/DSA-Guide/Recursion/Understanding-Recursion/): a subtree is itself a smaller tree, and a missing node is the base case. The earlier recursion lesson explains how calls return; here we choose when to visit each node.
+## B. Recursive depth-first traversal
+
+A subtree is itself a smaller tree. This makes recursion a natural way to traverse a tree.
+
+At each node, we have three tasks:
+
+- Visit the current node.
+- Traverse its left subtree.
+- Traverse its right subtree.
+
+The order in which we perform these tasks determines the traversal order. A missing node is our base case. There is nothing to visit, so the recursive call returns immediately.
+
+### Preorder traversal
+
+In preorder traversal, we visit the current node before traversing its children.
 
 ~~~pseudocode
-PROCEDURE traverse(p, order)
-    IF p = NONE
+PROCEDURE preorder(node)
+    IF node = NONE
         RETURN
-    IF order = PREORDER
-        VISIT p.value
-    traverse(p.left, order)
-    IF order = INORDER
-        VISIT p.value
-    traverse(p.right, order)
-    IF order = POSTORDER
-        VISIT p.value
+
+    VISIT node.value
+    preorder(node.left)
+    preorder(node.right)
 ~~~
 
-Once we reach a missing connection, the base case stops us. Each call deals with its own node and leaves the two subtrees to smaller calls. All we're changing between these three traversal orders is the point at which we visit the current node.
+Starting at the root, we visit 8, then traverse the subtree rooted at 4, followed by the subtree rooted at 12.
 
-| Order | Visit sequence at each node | Result |
-| --- | --- | --- |
-| Preorder | Node, left, right | 8, 4, 2, 6, 12, 14 |
-| Inorder | Left, node, right | 2, 4, 6, 8, 12, 14 |
-| Postorder | Left, right, node | 2, 6, 4, 14, 12, 8 |
+~~~tikz Preorder traversal visits each node before its descendants
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-1.7,-1.3) {4};
+  \node[dsa node] (c) at (1.7,-1.3) {12};
+  \node[dsa node] (d) at (-2.6,-2.6) {2};
+  \node[dsa node] (e) at (-.8,-2.6) {6};
+  \node[dsa node] (f) at (2.6,-2.6) {14};
 
-::: example Inorder
-At 8, postpone the visit and recurse left to 4. At 4, postpone again and go to 2. The left child of 2 is `NONE`, so visit 2, then return from its empty right child. Resume at 4, visit it and traverse 6. Only after finishing the entire left subtree do we visit 8.
-:::
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
 
-Inorder gives sorted values for a binary search tree, but not for every binary tree. Preorder can describe a tree before its descendants; postorder is useful when a parent needs results from its children first.
+  \foreach \v/\i in {a/1,b/2,d/3,e/4,c/5,f/6}{
+    \node[dsa index,above right] at (\v.north east) {\i};
+  }
+\end{tikzpicture}
+~~~
 
-## C. Iterative depth-first search
+The resulting order is
 
-Iterative depth-first search uses an explicit stack.
+$$
+8,\ 4,\ 2,\ 6,\ 12,\ 14.
+$$
 
-The [call stack](/DSA-Guide/Recursion/Call-Stack/) remembers unfinished recursive calls. We can represent that same work explicitly using a stack.
+Preorder is useful when we need to process a parent before processing its descendants, such as when copying a tree.
 
-A convenient general method stores pairs (node, emit). A false emit flag means expand this node; a true flag means visit its value. Push actions in reverse of the order in which we want them to run, because a stack removes the most recently pushed item first.
+### Inorder traversal
+
+In inorder traversal, we traverse the left subtree before visiting the current node, then traverse the right subtree.
 
 ~~~pseudocode
-PROCEDURE iterative_dfs(root, order)
-    s ← CREATE_STACK()
-    s.PUSH((root, false))
-    WHILE NOT s.EMPTY()
-        (p, emit) ← s.POP()
-        IF p = NONE
-            CONTINUE
-        IF emit
-            VISIT p.value
-        ELSE IF order = PREORDER
-            s.PUSH((p.right, false))
-            s.PUSH((p.left, false))
-            s.PUSH((p, true))
-        ELSE IF order = INORDER
-            s.PUSH((p.right, false))
-            s.PUSH((p, true))
-            s.PUSH((p.left, false))
-        ELSE
-            s.PUSH((p, true))
-            s.PUSH((p.right, false))
-            s.PUSH((p.left, false))
+PROCEDURE inorder(node)
+    IF node = NONE
+        RETURN
+
+    inorder(node.left)
+    VISIT node.value
+    inorder(node.right)
 ~~~
 
-For preorder, the visit action is pushed last and therefore runs first. The left expansion then runs before the right expansion. This is equivalent to the recursive order. The explicit flag lets us express all three orders with one pattern.
+Starting at 8, we postpone visiting the root and recurse into its left subtree. We continue until we reach 2, whose left child is missing.
 
-## D. Breadth-first search
+We visit 2, return to 4, visit 4 and then traverse its right subtree. Only after finishing the entire left subtree do we visit 8.
 
-Breadth-first search visits nodes level by level.
+~~~tikz Inorder traversal visits each node between its left and right subtrees
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-1.7,-1.3) {4};
+  \node[dsa node] (c) at (1.7,-1.3) {12};
+  \node[dsa node] (d) at (-2.6,-2.6) {2};
+  \node[dsa node] (e) at (-.8,-2.6) {6};
+  \node[dsa node] (f) at (2.6,-2.6) {14};
 
-Suppose you want to find the nearest descendant in a family tree with a particular characteristic. The root's children are one edge away, grandchildren two edges away, and so on. Checking a great-grandchild before another child could return a more distant match. By visiting every level before the next, breadth-first search guarantees that the first matching level is the nearest one in edge count. This idea later extends to networks with cycles.
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
 
-Breadth-first search (BFS) visits a tree level by level. Use a queue so the nodes discovered earliest are processed first.
+  \foreach \v/\i in {d/1,b/2,e/3,a/4,c/5,f/6}{
+    \node[dsa index,above right] at (\v.north east) {\i};
+  }
+\end{tikzpicture}
+~~~
+
+The resulting order is
+
+$$
+2,\ 4,\ 6,\ 8,\ 12,\ 14.
+$$
+
+Notice that the values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson.
+
+Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.
+
+### Postorder traversal
+
+In postorder traversal, we visit the current node only after traversing both of its subtrees.
+
+~~~pseudocode
+PROCEDURE postorder(node)
+    IF node = NONE
+        RETURN
+
+    postorder(node.left)
+    postorder(node.right)
+    VISIT node.value
+~~~
+
+Each node must wait until both of its subtrees have been processed.
+
+~~~tikz Postorder traversal visits each node after its descendants
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-1.7,-1.3) {4};
+  \node[dsa node] (c) at (1.7,-1.3) {12};
+  \node[dsa node] (d) at (-2.6,-2.6) {2};
+  \node[dsa node] (e) at (-.8,-2.6) {6};
+  \node[dsa node] (f) at (2.6,-2.6) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \foreach \v/\i in {d/1,e/2,b/3,f/4,c/5,a/6}{
+    \node[dsa index,above right] at (\v.north east) {\i};
+  }
+\end{tikzpicture}
+~~~
+
+The resulting order is
+
+$$
+2,\ 6,\ 4,\ 14,\ 12,\ 8.
+$$
+
+Postorder is useful when processing a node requires information from its children.
+
+Recall the recursive height relationship from the previous lesson:
+
+$$
+h(v)=1+\max(h(v.left),h(v.right)).
+$$
+
+We must determine the heights of both subtrees before calculating the height of the current node. This follows the same children-before-parent pattern as postorder traversal.
+
+### Comparing depth-first orders
+
+All three traversals use the same recursive structure. The only difference is when we visit the current node.
+
+| Order | Sequence | When the current node is visited |
+| --- | --- | --- |
+| Preorder | Node, left, right | Before both subtrees |
+| Inorder | Left, node, right | Between the two subtrees |
+| Postorder | Left, right, node | After both subtrees |
+
+The names pre, in and post describe the position of the current node's visit relative to the traversal of its subtrees.
+
+## C. Iterative depth-first traversal
+
+Recursive traversal relies on the call stack to remember unfinished work. We can also manage that work ourselves using an explicit stack, as introduced in the Stacks and Queues chapter.
+
+### Iterative preorder traversal
+
+Preorder is the simplest depth-first traversal to implement using a stack. We begin by pushing the root onto the stack. At each iteration, we remove a node, visit it and push its children onto the stack.
+
+A stack follows last-in, first-out order. To visit the left child before the right child, we must push the right child first.
+
+~~~pseudocode
+PROCEDURE iterative_preorder(root)
+    IF root = NONE
+        RETURN
+
+    s ← CREATE_STACK()
+    s.PUSH(root)
+
+    WHILE NOT s.EMPTY()
+        node ← s.POP()
+        VISIT node.value
+
+        IF node.right ≠ NONE
+            s.PUSH(node.right)
+
+        IF node.left ≠ NONE
+            s.PUSH(node.left)
+~~~
+
+Using the same example tree:
+
+| Node visited | Stack after visiting (bottom to top) |
+| --- | --- |
+| 8 | 12, 4 |
+| 4 | 12, 6, 2 |
+| 2 | 12, 6 |
+| 6 | 12 |
+| 12 | 14 |
+| 14 | Empty |
+
+The right subtree rooted at 12 remains on the stack while we explore the entire left subtree.
+
+This produces the same order as recursive preorder traversal.
+
+### Representing unfinished work
+
+Preorder is straightforward because we visit each node as soon as we remove it from the stack.
+
+Inorder and postorder require us to postpone the visit until one or both subtrees have been processed.
+
+Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns.
+
+We can reproduce this behaviour by storing tasks on an explicit stack.
+
+Each task contains a node and a boolean indicating what should happen:
+
+| Task | Meaning |
+| --- | --- |
+| `(node, false)` | Expand the node into its traversal tasks |
+| `(node, true)` | Visit the node's value |
+
+For example, inorder traversal must process the left subtree, visit the current node and then process the right subtree.
+
+Since a stack processes its most recently pushed task first, we push these tasks in reverse order.
+
+## D. Breadth-first traversal
+
+Depth-first traversal explores one branch before returning to explore another. Breadth-first traversal takes a different approach: it visits every node at the current depth before moving to the next depth. The depth of a node is its distance from the root, measured in edges.
+
+Breadth-first search therefore visits nodes in increasing order of their distance from the root. Instead of using a stack, we use a queue. A queue processes nodes in the order in which they were added, so nodes discovered earlier are visited first. We begin by adding the root to the queue. Whenever we remove a node, we visit it and add its children to the back of the queue.
 
 ~~~pseudocode
 PROCEDURE bfs(root)
@@ -126,131 +295,305 @@ PROCEDURE bfs(root)
 | 6 | 14 |
 | 14 | empty |
 
+~~~tikz Breadth-first traversal processes nodes one level at a time
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {8};
+  \node[dsa node] (b) at (-1.7,-1.3) {4};
+  \node[dsa node] (c) at (1.7,-1.3) {12};
+  \node[dsa node] (d) at (-2.6,-2.6) {2};
+  \node[dsa node] (e) at (-.8,-2.6) {6};
+  \node[dsa node] (f) at (2.6,-2.6) {14};
+
+  \foreach \x/\y in {a/b,a/c,b/d,b/e,c/f}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \foreach \v/\i in {a/1,b/2,c/3,d/4,e/5,f/6}{
+    \node[dsa index,above right] at (\v.north east) {\i};
+  }
+
+  \node[dsa index,right] at (3.5,0) {Depth 0};
+  \node[dsa index,right] at (3.5,-1.3) {Depth 1};
+  \node[dsa index,right] at (3.5,-2.6) {Depth 2};
+\end{tikzpicture}
+~~~
+
+The resulting traversal order is
+
+$$
+8,\ 4,\ 12,\ 2,\ 6,\ 14.
+$$
+
+The queue contains nodes that have been discovered but have not yet been visited.
+
+Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered.
+
+Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.
+
+### Why visiting levels is useful
+
+Suppose we want to find the nearest descendant of the root that satisfies a particular condition.
+
+A depth-first search might discover a matching node deep within one branch before examining a closer node in another branch.
+
+Breadth-first search examines nodes in increasing depth. If we stop at the first matching node, we are guaranteed to find a match at the smallest possible depth.
+
+This property will become particularly useful when we study shortest paths in graphs.
+
 The queue contains discovered but not yet visited nodes. Since every node in a tree has only one parent, we do not need a separate visited set here. Graph traversal later will need a way to handle repeated connections.
 
-## E. Work and memory
+## E. Comparing traversal costs
 
-Traversal time depends on node count; working space depends on the structure.
+Let $n$ be the number of nodes, $h$ the height of the tree and $w$ the maximum number of nodes at any single depth.
 
-Let $n$ be the number of nodes, $h$ the height, and $w$ the maximum number of nodes on any level. Each traversal visits all $n$ nodes and examines at most two children per node. Its time is $\Theta(n)$ for a nonempty tree.
+### Time complexity
 
-Recursive DFS keeps a chain of at most $h+1$ active node calls, plus a fixed amount for the empty case. Iterative DFS keeps a fixed number of pending actions per level. Both use $O(h+1)$ extra working space. BFS can hold parts of two neighbouring levels, so it needs at most $2w$ waiting nodes and uses $O(w)$ extra space. All may use $O(n)$ in the worst case, depending on the shape. The returned list of $n$ visited values is output space, separate from working memory.
+Every complete traversal visits all $n$ nodes.
+
+At each node, we perform a constant amount of work and examine at most two child references.
+
+The total time complexity of each traversal is therefore
+
+$$
+\Theta(n).
+$$
+
+This remains true regardless of the shape of the tree.
+
+A balanced tree may allow a binary search tree lookup to eliminate entire subtrees, but a complete traversal cannot skip nodes.
+
+### Space complexity
+
+Although the traversals perform the same amount of work, they remember different information while processing the tree.
+
+Recursive DFS remembers unfinished calls along the current path. Iterative DFS remembers pending nodes or traversal tasks using an explicit stack.
+
+Both require working memory proportional to the height of the tree.
+
+BFS remembers discovered nodes using a queue. Since the queue may contain nodes from two neighbouring levels, its size depends on the width of the tree.
+
+~~~tikz Depth-first traversal remembers paths while breadth-first traversal remembers a frontier
+\begin{tikzpicture}
+  % Depth-first traversal
+  \begin{scope}
+    \node[dsa node,dsa highlight] (a1) at (0,0) {};
+    \node[dsa node,dsa highlight] (b1) at (-1.2,-1.2) {};
+    \node[dsa node] (c1) at (1.2,-1.2) {};
+    \node[dsa node,dsa highlight] (d1) at (-1.8,-2.4) {};
+    \node[dsa node] (e1) at (-.6,-2.4) {};
+    \node[dsa node] (f1) at (.6,-2.4) {};
+    \node[dsa node] (g1) at (1.8,-2.4) {};
+
+    \foreach \x/\y in {a1/b1,a1/c1,b1/d1,b1/e1,c1/f1,c1/g1}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {DFS: active recursive path};
+  \end{scope}
+
+  % Breadth-first traversal
+  \begin{scope}[xshift=5.5cm]
+    \node[dsa node] (a2) at (0,0) {};
+    \node[dsa node] (b2) at (-1.2,-1.2) {};
+    \node[dsa node] (c2) at (1.2,-1.2) {};
+    \node[dsa node,dsa highlight] (d2) at (-1.8,-2.4) {};
+    \node[dsa node,dsa highlight] (e2) at (-.6,-2.4) {};
+    \node[dsa node,dsa highlight] (f2) at (.6,-2.4) {};
+    \node[dsa node,dsa highlight] (g2) at (1.8,-2.4) {};
+
+    \foreach \x/\y in {a2/b2,a2/c2,b2/d2,b2/e2,c2/f2,c2/g2}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {BFS: waiting frontier};
+  \end{scope}
+\end{tikzpicture}
+~~~
+
+| Traversal | Working storage | Auxiliary space |
+| --- | --- | --- |
+| Recursive DFS | Call stack | $O(h+1)$ |
+| Iterative DFS | Explicit stack | $O(h+1)$ |
+| BFS | Queue | $O(w)$ |
+
+For a nonempty tree, the recursive call stack contains at most $h+1$ active nonempty node calls, with an additional constant amount of space for the empty base case.
+
+The explicit DFS implementation stores only a constant number of pending tasks per depth.
+
+The BFS queue may contain nodes from two neighbouring levels. Since each level contains at most $w$ nodes, the queue contains at most $2w$ nodes.
+
+### How tree shape affects memory
+
+Recall the comparison between complete binary trees and chains from the previous lesson.
+
+| Tree shape | Height | Maximum width | Recursive DFS space | BFS space |
+| --- | --- | --- | --- | --- |
+| Complete | $\Theta(\log n)$ | $\Theta(n)$ | $\Theta(\log n)$ | $\Theta(n)$ |
+| Chain | $n-1$ | $1$ | $\Theta(n)$ | $\Theta(1)$ |
+
+A complete binary tree has a short height but may have a very wide final level. A chain has a large height but contains only one node at each depth.
+
+DFS and BFS therefore have different memory requirements depending on the shape of the tree.
+
+::: note Working memory and output
+If we store every visited value in a result list, that list requires $\Theta(n)$ space.
+
+The auxiliary space bounds above describe the working memory used to perform the traversal, excluding the returned result.
+:::
 
 ## F. Implementations
 
-These programs implement the three DFS orders recursively and iteratively and implement BFS. The example nodes in C++ live in main, so the traversal functions borrow pointers and never delete nodes. Python uses ordinary references.
+We can now translate the traversal algorithms into C++ and Python.
+
+Each recursive depth-first traversal follows the same structure. The difference is where we add the current node's value to the result.
+
+For iterative traversal, we use a stack for depth-first exploration and a queue for breadth-first exploration.
 
 ### C++17
+
+Each node stores a value and two child pointers. A missing child is represented by `nullptr`.
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Choose the visit order to suit the traversal.
 struct Node {
     int value;
     Node* left = nullptr;
     Node* right = nullptr;
 };
 
-enum Order { PRE, IN, POST };
-
-// Place the node visit before, between or after child visits.
-void dfs(Node* node, Order order, std::vector<int>& result) {
-    if (!node) {
+void preorder(Node* node, vector<int>& result) {
+    if (node == nullptr) {
         return;
     }
-    if (order == PRE) {
-        result.push_back(node->value);
-    }
-    dfs(node->left, order, result);
-    if (order == IN) {
-        result.push_back(node->value);
-    }
-    dfs(node->right, order, result);
-    if (order == POST) {
-        result.push_back(node->value);
-    }
+
+    result.push_back(node->value);
+    preorder(node->left, result);
+    preorder(node->right, result);
 }
 
-// Use an explicit stack to track pending traversal work.
-std::vector<int> iterative(Node* root, Order order) {
-    std::vector<int> result;
-    std::stack<std::pair<Node*, bool>> pending_tasks;
-    pending_tasks.push({root, false});
-    while (!pending_tasks.empty()) {
-        std::pair<Node*, bool> task = pending_tasks.top();
-        pending_tasks.pop();
-        Node* node = task.first;
-        bool visit_now = task.second;
-        if (!node) {
-            continue;
+void inorder(Node* node, vector<int>& result) {
+    if (node == nullptr) {
+        return;
+    }
+
+    inorder(node->left, result);
+    result.push_back(node->value);
+    inorder(node->right, result);
+}
+
+void postorder(Node* node, vector<int>& result) {
+    if (node == nullptr) {
+        return;
+    }
+
+    postorder(node->left, result);
+    postorder(node->right, result);
+    result.push_back(node->value);
+}
+
+vector<int> iterative_preorder(Node* root) {
+    vector<int> result;
+    stack<Node*> pending;
+
+    if (root != nullptr) {
+        pending.push(root);
+    }
+
+    while (!pending.empty()) {
+        Node* node = pending.top();
+        pending.pop();
+
+        result.push_back(node->value);
+
+        // Push right first so that left is processed first.
+        if (node->right != nullptr) {
+            pending.push(node->right);
         }
-        if (visit_now) {
-            result.push_back(node->value);
-            continue;
-        }
-        if (order == PRE) {
-            pending_tasks.push({node->right, false});
-            pending_tasks.push({node->left, false});
-            pending_tasks.push({node, true});
-        } else if (order == IN) {
-            pending_tasks.push({node->right, false});
-            pending_tasks.push({node, true});
-            pending_tasks.push({node->left, false});
-        } else {
-            pending_tasks.push({node, true});
-            pending_tasks.push({node->right, false});
-            pending_tasks.push({node->left, false});
+
+        if (node->left != nullptr) {
+            pending.push(node->left);
         }
     }
+
     return result;
 }
 
-// Use a queue to visit one level at a time.
-std::vector<int> bfs(Node* root) {
-    std::vector<int> result;
-    std::queue<Node*> pending_nodes;
-    if (root) {
-        pending_nodes.push(root);
+vector<int> bfs(Node* root) {
+    vector<int> result;
+    queue<Node*> pending;
+
+    if (root != nullptr) {
+        pending.push(root);
     }
-    while (!pending_nodes.empty()) {
-        Node* node = pending_nodes.front();
-        pending_nodes.pop();
+
+    while (!pending.empty()) {
+        Node* node = pending.front();
+        pending.pop();
+
         result.push_back(node->value);
-        if (node->left) {
-            pending_nodes.push(node->left);
+
+        if (node->left != nullptr) {
+            pending.push(node->left);
         }
-        if (node->right) {
-            pending_nodes.push(node->right);
+
+        if (node->right != nullptr) {
+            pending.push(node->right);
         }
     }
+
     return result;
 }
 ~~~
 
 ~~~cpp-test
 int main() {
-    Node a{2}, b{6}, c{14}, d{4, &a, &b}, e{12, nullptr, &c}, root{8, &d, &e};
-    std::vector<int> expected[] = {
-        {8, 4, 2, 6, 12, 14}, {2, 4, 6, 8, 12, 14}, {2, 6, 4, 14, 12, 8}};
-    for (Order order : {PRE, IN, POST}) {
-        std::vector<int> result;
-        dfs(&root, order, result);
-        assert(result == expected[order] && iterative(&root, order) == result);
-    }
-    assert((bfs(&root) == std::vector<int>{8, 4, 12, 2, 6, 14}));
-    assert(bfs(nullptr).empty() && iterative(nullptr, IN).empty());
+    Node a{2};
+    Node b{6};
+    Node c{14};
+    Node d{4, &a, &b};
+    Node e{12, nullptr, &c};
+    Node root{8, &d, &e};
+
+    vector<int> pre;
+    vector<int> in;
+    vector<int> post;
+
+    preorder(&root, pre);
+    inorder(&root, in);
+    postorder(&root, post);
+
+    assert((pre == vector<int>{8, 4, 2, 6, 12, 14}));
+    assert((in == vector<int>{2, 4, 6, 8, 12, 14}));
+    assert((post == vector<int>{2, 6, 4, 14, 12, 8}));
+
+    assert(iterative_preorder(&root) == pre);
+    assert((bfs(&root) == vector<int>{8, 4, 12, 2, 6, 14}));
+
+    vector<int> empty;
+    preorder(nullptr, empty);
+    inorder(nullptr, empty);
+    postorder(nullptr, empty);
+
+    assert(empty.empty());
+    assert(iterative_preorder(nullptr).empty());
+    assert(bfs(nullptr).empty());
 }
 ~~~
 
+The recursive functions receive `result` by reference. Every recursive call therefore adds values to the same vector rather than creating a separate vector for each subtree.
+
+The nodes in the test are created inside `main`. The traversal functions only read these nodes through pointers; they do not create or delete them.
+
 ### Python
+
+Python represents missing children using `None`. We use a list as a stack and a `deque` as a queue.
 
 ~~~python
 from collections import deque
 
 
-# Choose the visit order to suit the traversal.
 class Node:
     def __init__(self, value, left=None, right=None):
         self.value = value
@@ -258,82 +601,126 @@ class Node:
         self.right = right
 
 
-# Place the node visit before, between or after child visits.
-def dfs(root, order):
+def preorder(node, result):
+    if node is None:
+        return
+
+    result.append(node.value)
+    preorder(node.left, result)
+    preorder(node.right, result)
+
+
+def inorder(node, result):
+    if node is None:
+        return
+
+    inorder(node.left, result)
+    result.append(node.value)
+    inorder(node.right, result)
+
+
+def postorder(node, result):
+    if node is None:
+        return
+
+    postorder(node.left, result)
+    postorder(node.right, result)
+    result.append(node.value)
+
+
+def iterative_preorder(root):
     result = []
+    pending = []
 
-    def walk(node):
-        if node is None:
-            return
-        if order == "pre":
-            result.append(node.value)
-        walk(node.left)
-        if order == "in":
-            result.append(node.value)
-        walk(node.right)
-        if order == "post":
-            result.append(node.value)
+    if root is not None:
+        pending.append(root)
 
-    walk(root)
+    while pending:
+        node = pending.pop()
+        result.append(node.value)
+
+        # Push right first so that left is processed first.
+        if node.right is not None:
+            pending.append(node.right)
+
+        if node.left is not None:
+            pending.append(node.left)
+
     return result
 
 
-# Use an explicit stack to track pending traversal work.
-def iterative(root, order):
-    result = []
-    pending_tasks = [(root, False)]
-    while pending_tasks:
-        node, visit_now = pending_tasks.pop()
-        if node is None:
-            continue
-        if visit_now:
-            result.append(node.value)
-        elif order == "pre":
-            # Push in reverse order because the stack is LIFO.
-            pending_tasks.append((node.right, False))
-            pending_tasks.append((node.left, False))
-            pending_tasks.append((node, True))
-        elif order == "in":
-            pending_tasks.append((node.right, False))
-            pending_tasks.append((node, True))
-            pending_tasks.append((node.left, False))
-        else:
-            pending_tasks.append((node, True))
-            pending_tasks.append((node.right, False))
-            pending_tasks.append((node.left, False))
-    return result
-
-
-# Use a queue to visit one level at a time.
 def bfs(root):
     result = []
-    pending_nodes = deque()
+    pending = deque()
+
     if root is not None:
-        pending_nodes.append(root)
-    while pending_nodes:
-        node = pending_nodes.popleft()
+        pending.append(root)
+
+    while pending:
+        node = pending.popleft()
         result.append(node.value)
+
         if node.left is not None:
-            pending_nodes.append(node.left)
+            pending.append(node.left)
+
         if node.right is not None:
-            pending_nodes.append(node.right)
+            pending.append(node.right)
+
     return result
 ~~~
 
 ~~~python-test
-root = Node(8, Node(4, Node(2), Node(6)), Node(12, None, Node(14)))
-for order, expected in [
-    ("pre", [8, 4, 2, 6, 12, 14]),
-    ("in", [2, 4, 6, 8, 12, 14]),
-    ("post", [2, 6, 4, 14, 12, 8]),
-]:
-    assert dfs(root, order) == iterative(root, order) == expected
+a = Node(2)
+b = Node(6)
+c = Node(14)
+d = Node(4, a, b)
+e = Node(12, None, c)
+root = Node(8, d, e)
+
+pre = []
+in_order = []
+post = []
+
+preorder(root, pre)
+inorder(root, in_order)
+postorder(root, post)
+
+assert pre == [8, 4, 2, 6, 12, 14]
+assert in_order == [2, 4, 6, 8, 12, 14]
+assert post == [2, 6, 4, 14, 12, 8]
+
+assert iterative_preorder(root) == pre
 assert bfs(root) == [8, 4, 12, 2, 6, 14]
-assert bfs(None) == iterative(None, "in") == []
+
+empty = []
+preorder(None, empty)
+inorder(None, empty)
+postorder(None, empty)
+
+assert empty == []
+assert iterative_preorder(None) == []
+assert bfs(None) == []
 ~~~
 
-Very deep trees can exceed the language's recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.
+As in the C++ implementation, the recursive functions share a single result collection. Python lists are mutable, so changes made through `result.append` remain visible to the other recursive calls.
+
+### Comparing the implementations
+
+The three recursive traversals differ only in when they append the current node's value.
+
+The two iterative traversals also share a common pattern: remove a waiting node, visit it and add its children.
+
+| Operation | Iterative DFS | BFS |
+| --- | --- | --- |
+| Working structure | Stack | Queue |
+| Next node | Most recently added | Earliest added |
+| Child insertion order | Right, then left | Left, then right |
+| Exploration | Branch by branch | Level by level |
+
+Very deep trees can exceed the available call stack. An iterative implementation avoids this recursion limit, although it still requires memory for its pending nodes.
 
 Try the inorder operation in [VisuAlgo](https://visualgo.net/en/bst) to see the visits on a different tree.
 
-[Graphs](/DSA-Guide/Graphs/) revisits both DFS and BFS for networks with cycles and multiple routes. The extra visited state prevents returning to an already discovered node.
+In the next lesson, we will introduce an ordering rule that allows us to search for a particular key without visiting every node.
+
+Later, [Graphs and graph searching](/DSA-Guide/Graphs/) will extend DFS and BFS to networks with cycles and multiple paths. We will use the same stack and queue patterns, with additional information to remember which nodes have already been discovered.

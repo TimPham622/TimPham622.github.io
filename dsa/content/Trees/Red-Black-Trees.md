@@ -4,30 +4,17 @@ order: 45
 description: Understand colour rules, left-leaning red-black balancing, insertion, deletion and comparison with AVL trees.
 ---
 
-A red-black tree uses node colours to maintain balance.
+The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how we can maintain a binary search tree's balance by comparing the heights of its subtrees. A red-black tree keeps track of balance differently: instead of storing a height or balance factor, each node has a colour.
 
-The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how a binary search tree can use heights to decide when to rotate. A red-black tree uses a different rule. Each node stores a colour rather than a height. The colours restrict how uneven the paths through the tree can become.
+The colours impose rules on the paths through the tree. These rules allow more variation in shape than an AVL tree, while still keeping its height logarithmic.
 
 ## A. Why colours help
 
-Colour rules prevent any path from becoming excessively long.
+Recall that the cost of searching a binary search tree depends on its height. Even when the keys are in the correct order, an ordinary BST can develop a long chain of nodes.
 
-Imagine a road network with compulsory checkpoints. Every route from a junction to an exit must pass through the same number of checkpoints, but some routes may have an extra ordinary junction between checkpoints. If ordinary junctions cannot occur consecutively, the longest route cannot be arbitrarily longer than a short one. Black nodes are the checkpoints in this mental model; red nodes are the optional intermediate junctions. This explains the purpose of both colour restrictions before we consider the operations that enforce them.
+A red-black tree is a binary search tree in which each node is either red or black. We use the colours to control how many nodes can appear along different paths.
 
-We can satisfy the BST ordering rule and still end up with something that resembles a linked list. Say each key we insert is greater than the previous one. An ordinary BST grows a long right branch, and searching it becomes linear in the number of keys.
-
-I'd like to keep the paths short, but there's no need to make every branch the same length. The red-black tree allows some variation without letting one branch become much longer than another.
-
-Each node is red or black. Missing children (`NONE`) count as black leaves. These missing leaves are conceptual markers; we need not allocate separate objects for them.
-
-::: definition Red-black properties
-- The root is black.
-- Every missing child is black.
-- A red node cannot have a red child.
-- Every path from a node to a missing child contains the same number of black nodes.
-:::
-
-~~~tikz Valid red-black tree: the red nodes have black children and every downward path has the same black-node count
+~~~tikz A red-black tree with two black actual nodes on every path from the root to a missing child
 \begin{tikzpicture}
 \tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
 \node[rbblack] (a) at (0,0) {8};
@@ -40,37 +27,120 @@ Each node is red or black. Missing children (`NONE`) count as black leaves. Thes
 \end{tikzpicture}
 ~~~
 
-Look at the path through 4 and 2. It contains black nodes 8 and 2, then the missing black child. On the path through 12 we encounter 8 and 12, then the missing black child. We've visited an extra actual node on the first path, but the black count hasn't changed.
+Consider the paths from the root to the nodes containing 2 and 12. The first visits 8, 4 and 2, while the second visits only 8 and 12. Both contain two black nodes. The red node allows one path to be longer without changing its black-node count.
+
+Equal black counts alone would not be enough to keep the tree balanced. We could make a long chain of red nodes below a black root and still have one black actual node on each path. To prevent this, red nodes cannot have red children.
+
+::: definition Red-black properties
+- Every node is red or black.
+- The root is black.
+- Every missing child (`NONE`) is treated as black.
+- A red node cannot have a red child.
+- Every path from a given node to a missing child contains the same number of black nodes.
+:::
+
+Missing children are conceptual black leaves. We can represent them with the usual null pointers or references rather than allocating additional nodes.
+
+In the example above, all paths from 8 to a missing child have the same black count. The same must also be true when starting at any other node, such as 4.
 
 ## B. Height and the black-node count
 
-Equal black counts constrain the difference between path lengths.
+We can now use the colour rules to see why the height of a red-black tree is logarithmic.
 
-Imagine the shortest and longest paths from the root to a missing child. Each path contains the same number of black nodes. Since two red nodes cannot follow one another, there can be at most one extra red node between successive black nodes. The longest path can therefore be at most twice as long as the shortest, up to the choice of whether we count the missing leaf.
+Let $b$ be the number of black actual (stored) nodes on a path from the root to a missing child. We include the root and exclude the missing child itself. The red-black properties ensure that this count is the same for every such path.
 
-Let $b$ be the number of black actual nodes on a root-to-missing-child path. A tree with that black count has at least $2^b-1$ actual nodes: each black level needs two descendant branches, and adding red nodes cannot reduce that minimum. Thus, with $n$ actual nodes,
-
-$$
-n\ge 2^b-1
-$$
+Since a red node cannot have a red child, there can be at most one red node after each black node on a path. A nonempty tree with a black root therefore has at most $2b$ actual nodes on any root-to-leaf path. Using our definition of height as the number of edges, we have
 
 $$
-b\le \log_2(n+1).
+h+1\le 2b.
 $$
 
-There are at most $2b$ actual nodes along any path, since the root is black and consecutive red nodes are forbidden. So the height grows no faster than a constant times $\log_2 (n+1)$. This is enough for logarithmic worst-case searching, insertion and deletion. It is not necessary to remember the exact numerical height bound when using a library.
+How large can $b$ be for a tree containing $n$ nodes? Consider the smallest tree that can have a particular black-node count. Each black node needs two branches with one fewer black node remaining. Red nodes add to the number of actual nodes without reducing the required black-node count below them.
+
+~~~tikz The smallest trees with black-node counts of one and two have one and three actual nodes
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbblack] (s1n8) at (4.4,0) {8};
+\node[rbblack] (s1n4) at (3.4,-1.2) {4};
+\node[rbblack] (s1n12) at (5.4,-1.2) {12};
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa edge] (s1n8)--(s1n12);
+\node[dsa index] at (0,-1.85) {b = 1};
+\node[dsa index] at (4.4,-1.85) {b = 2};
+\end{tikzpicture}
+~~~
+
+~~~tikz A black-node count of three requires at least seven actual nodes
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {8};
+\node[rbblack] (b) at (-1.7,-1.2) {4};
+\node[rbblack] (c) at (1.7,-1.2) {12};
+\node[rbblack] (d) at (-2.5,-2.4) {2};
+\node[rbblack] (e) at (-.9,-2.4) {6};
+\node[rbblack] (f) at (.9,-2.4) {10};
+\node[rbblack] (g) at (2.5,-2.4) {14};
+\foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g}{\draw[dsa edge] (\x)--(\y);}
+\end{tikzpicture}
+~~~
+
+The smallest possible tree for each $b$ is a perfect binary tree containing only black nodes. To see why, consider any subtree with black count $b$. If its root is black, both child subtrees need black count $b-1$. If its root is red, both child subtrees still need black count $b$. Such a red root cannot occur in a minimum-size subtree: either child by itself already has the required black count.
+
+Starting with zero required black nodes, the minimum size is therefore
+
+$$
+N(0)=0,\qquad N(b)=1+2N(b-1)\quad (b\ge 1).
+$$
+
+This is the same doubling pattern we saw in the Tree structure lesson. Expanding the recurrence gives
+
+$$
+N(b)=1+2+4+\cdots+2^{b-1}=2^b-1
+$$
+
+for $b\ge 1$. Since a tree with $n$ nodes cannot contain fewer than this minimum,
+
+$$
+\begin{aligned}
+n&\ge 2^b-1\\
+n+1&\ge 2^b\\
+\log_2(n+1)&\ge b.
+\end{aligned}
+$$
+
+Combining this with the path length bound,
+
+$$
+h+1\le 2b\le 2\log_2(n+1).
+$$
+
+The height is therefore $O(\log n)$ for growing $n$. Searching a red-black tree uses the ordinary BST search algorithm; the colour rules are what keep its worst-case running time logarithmic. Insertions and deletions must preserve these rules to retain that guarantee.
 
 ## C. Rotating and recolouring
 
-Rotations and recolouring restore balance while preserving key order.
+As in AVL trees, rotations change the shape of the tree without changing its inorder sequence. Red-black trees also adjust node colours during these rotations.
 
-Think of the ordered keys stored by a black node and its red child as a small sorted group. A rotation changes which member of the group is drawn at the top; a colour flip changes how keys are grouped across levels. Neither operation is permission to change the sorted sequence. By checking both the ordering and the black-node count after a transformation, we can understand why the operation is useful, rather than memorising colours without knowing their purpose.
+There are several ways to implement red-black balancing. Here we use a left-leaning red-black tree (LLRB), which has an additional rule: a red node must be a left child once an operation is complete.
 
-Rotations preserve the ordering of keys, as we saw in AVL trees. They change which node is the parent without changing the order in which an inorder traversal reads the keys.
+We can think of a black node and its red left child as a single group containing two ordered keys. The group still contributes just one black node to any path through it. This interpretation will help us understand both insertion and deletion.
 
-For the implementation we use a left-leaning red-black tree (LLRB). It is a red-black tree with an extra restriction: red connections lean left. We think of a node's colour as the colour of the connection from its parent. A black node and its red left child can be viewed as one larger search node containing two ordered keys. This interpretation helps us understand why splitting and combining these groups preserves the black-node count.
+~~~tikz A black node and its red left child represent a group of two ordered keys
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {8};
+\node[rbred] (b) at (-1,-1.2) {4};
+\draw[dsa edge] (a)--(b);
+\draw[dsa arrow] (1,-.55)--(2.1,-.55);
+\node[dsa cell,minimum width=2cm] at (3.6,-.55) {4, 8};
+\end{tikzpicture}
+~~~
 
-~~~tikz Rotate a red right child left so the smaller key becomes a red left child
+### Left rotation
+
+When a node has a red right child and no red left child, we can rotate left to make the red link lean left.
+
+~~~tikz Rotate left so the red right child becomes the parent and the smaller key becomes its red left child
 \begin{tikzpicture}
 \tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
 \node[rbblack] (a) at (0,0) {4};
@@ -83,108 +153,207 @@ For the implementation we use a left-leaning red-black tree (LLRB). It is a red-
 \end{tikzpicture}
 ~~~
 
-When rotating left, the promoted node takes the old parent's colour, and the old parent becomes red. Rotating right uses the mirror operation. This moves the red connection without adding a black node to a path.
+The promoted node takes the original parent's colour, and the original parent becomes red. This is important: if we changed the links without transferring the colours, we could change the black count of a path through the subtree.
 
-A colour flip toggles the parent and both children's colours. During insertion, a black parent with two red children becomes a red parent with two black children. Each path through these nodes still contains one black actual node. The red connection may now need repair higher up.
+### Right rotation
+
+Two consecutive red links on the left violate the rule against a red node having a red child. A right rotation at the top node changes the two links into red children of the same parent.
+
+~~~tikz Right rotation changes consecutive red left links into two red children
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n12) at (0,0) {12};
+\node[rbred] (s0n8) at (-0.65,-1.1) {8};
+\node[rbred] (s0n4) at (-1.3,-2.2) {4};
+\node[rbblack] (s1n8) at (4.4,0) {8};
+\node[rbred] (s1n4) at (3.4,-1.2) {4};
+\node[rbred] (s1n12) at (5.4,-1.2) {12};
+\draw[dsa edge] (s0n12)--(s0n8);
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa edge] (s1n8)--(s1n12);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-2.85) {Before};
+\node[dsa index] at (4.4,-2.85) {After};
+\end{tikzpicture}
+~~~
+
+The promoted node again inherits the original parent's colour, and the original parent becomes red. We now have a temporary red right link, which the next operation can repair.
+
+### Colour flip
+
+If a black node has two red children, we can change the parent to red and both children to black. This is called a colour flip.
+
+~~~tikz Flipping a black parent and its red children preserves one black node on each path through the group
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbred] (s0n4) at (-1,-1.2) {4};
+\node[rbred] (s0n12) at (1,-1.2) {12};
+\node[rbred] (s1n8) at (4.4,0) {8};
+\node[rbblack] (s1n4) at (3.4,-1.2) {4};
+\node[rbblack] (s1n12) at (5.4,-1.2) {12};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n12);
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa edge] (s1n8)--(s1n12);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-1.85) {Before};
+\node[dsa index] at (4.4,-1.85) {After};
+\end{tikzpicture}
+~~~
+
+Every path through these three nodes still contains one black node, but that black node is now one level lower. The red parent may create another violation higher up the tree, so we continue checking as we return through the recursive calls.
+
+A colour flip also works in reverse: a red parent with two black children becomes a black parent with two red children. This reverse operation will be useful during deletion.
+
+The following helper functions carry out the rotations and colour flips. We use `is_red` rather than directly reading a node's colour because a missing child must be treated as black.
+
+~~~pseudocode
+FUNCTION is_red(node)
+    RETURN node ≠ NONE AND node.red
+
+FUNCTION rotate_left(node)
+    promoted ← node.right
+    node.right ← promoted.left
+    promoted.left ← node
+    promoted.red ← node.red
+    node.red ← TRUE
+    RETURN promoted
+
+FUNCTION rotate_right(node)
+    promoted ← node.left
+    node.left ← promoted.right
+    promoted.right ← node
+    promoted.red ← node.red
+    node.red ← TRUE
+    RETURN promoted
+
+PROCEDURE flip_colours(node)
+    node.red ← NOT node.red
+    node.left.red ← NOT node.left.red
+    node.right.red ← NOT node.right.red
+~~~
+
+The `AND` conditions use short-circuit evaluation, so `is_red(node)` does not read `node.red` when the node is missing. These helpers assume that the required children exist. We only use them in the colour configurations identified by the balancing algorithm. A rotation returns the new root of the subtree, so the caller must update its reference to that subtree.
 
 ## D. Insertion
 
-First insert a new key as a red leaf, using the ordinary search-tree rule. Making it black would add a black node to only one path; making it red keeps the black count unchanged. It may, however, create a red right connection or two consecutive red connections.
+We insert a new key using the ordinary BST insertion algorithm. The difference is that every new node is initially red.
 
-Repair each subtree while returning from recursion:
+Why red? Inserting a black node would increase the black count along just one path. A red leaf keeps the black count unchanged, although it may introduce a red right link or consecutive red links. We can repair these violations with the operations from the previous section.
 
-~~~pseudocode
-FUNCTION fix(h)
-    IF h.right is red AND h.left is not red
-        h ← rotate_left(h)
-    IF h.left is red AND h.left.left is red
-        h ← rotate_right(h)
-    IF h.left is red AND h.right is red
-        flip_colours(h)
-    RETURN h
+### Inserting 4, 8 and 12
 
-FUNCTION insert(h,x)
-    IF h = NONE
-        RETURN new red node with key x
-    IF x < h.key
-        h.left ← insert(h.left,x)
-    ELSE IF x > h.key
-        h.right ← insert(h.right,x)
-    RETURN fix(h)
+Suppose we start with an empty tree and insert the key 4. The new node is initially red, then becomes black because it is the root.
 
-root ← insert(root,x)
-root.colour ← BLACK
+Inserting 8 then creates a red right child. A left rotation gives us a black 8 with a red left child containing 4.
+
+~~~tikz Inserting 8 into the tree containing 4 creates a red right link; rotating left restores the left-leaning rule
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (a) at (0,0) {4};
+\node[rbred] (b) at (1,-1.2) {8};
+\draw[dsa edge] (a)--(b);
+\draw[dsa arrow] (1.7,-.5)--(2.8,-.5);
+\node[rbblack] (c) at (4.1,0) {8};
+\node[rbred] (d) at (3.1,-1.2) {4};
+\draw[dsa edge] (c)--(d);
+\end{tikzpicture}
 ~~~
 
-For keys 4, 8, 12, the second insertion gives a red right connection, so rotate left. The third gives red connections on both sides of the new root; flip the colours. Finally colour the root black. The result is a black 8 with black children 4 and 12.
+Now insert 12. The black root has two red children, so we flip their colours. The root becomes red, and both children become black. At the end of the insertion, we make the root black again.
 
-Duplicates leave the set unchanged. Each repair uses constant work, and there are logarithmically many ancestors.
+~~~tikz Inserting 12 creates two red children; a colour flip moves the red colour to the root
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbred] (s0n4) at (-1,-1.2) {4};
+\node[rbred] (s0n12) at (1,-1.2) {12};
+\node[rbred] (s1n8) at (4.4,0) {8};
+\node[rbblack] (s1n4) at (3.4,-1.2) {4};
+\node[rbblack] (s1n12) at (5.4,-1.2) {12};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n12);
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa edge] (s1n8)--(s1n12);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-1.85) {After inserting 12};
+\node[dsa index] at (4.4,-1.85) {After colour flip};
+\end{tikzpicture}
+~~~
+
+~~~tikz The root is recoloured black at the end of insertion
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbblack] (s0n4) at (-1,-1.2) {4};
+\node[rbblack] (s0n12) at (1,-1.2) {12};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n12);
+\node[dsa index] at (0,-1.85) {Final tree};
+\end{tikzpicture}
+~~~
+
+### Insertion algorithm
+
+We check the following conditions in order while returning from each recursive call.
+
+~~~pseudocode
+FUNCTION fix_after_insert(node)
+    IF is_red(node.right) AND NOT is_red(node.left)
+        node ← rotate_left(node)
+    IF is_red(node.left) AND is_red(node.left.left)
+        node ← rotate_right(node)
+    IF is_red(node.left) AND is_red(node.right)
+        flip_colours(node)
+    RETURN node
+
+FUNCTION insert_node(node, x)
+    IF node = NONE
+        RETURN new red node with key x
+    IF x < node.key
+        node.left ← insert_node(node.left, x)
+    ELSE IF x > node.key
+        node.right ← insert_node(node.right, x)
+    RETURN fix_after_insert(node)
+
+FUNCTION insert(root, x)
+    root ← insert_node(root, x)
+    root.red ← FALSE
+    RETURN root
+~~~
+
+The separate `insert` function ensures that the root is black after all the local repairs. As in our earlier BST implementation, duplicate keys do not create new nodes.
+
+Each call performs a constant amount of work apart from its recursive call. Since the height is logarithmic, insertion has $O(\log n)$ worst-case time and auxiliary space for the recursive call stack (constant for an empty tree).
 
 ## E. Deletion
 
-Deleting a red leaf is straightforward. Deleting a black leaf would remove one black node from a path. We need to avoid arriving at a leaf that cannot be removed without breaking the colour rules.
+Removing a node must also preserve the black-node count. If the node is a red leaf, removing it does not change the black count on any path.
 
-The left-leaning algorithm prepares each branch before descending. Think of a black node with no red children as a group holding just one key. If we descend into such a group, we first try to move a red connection towards it. We can combine a parent with its children by flipping colours, or borrow a red connection from a sibling by rotating. These are temporary changes that are repaired on the way back up.
-
-There are two helper operations. When descending left and both the left child and its left child are black, `move_red_left` makes a red connection available on the left. If the right sibling has a red left connection, rotate that sibling right, rotate the parent left and flip colours again. The symmetric purpose of `move_red_right` is to make the right branch ready.
-
-~~~pseudocode
-FUNCTION move_red_left(h)
-    flip_colours(h)
-    IF h.right.left is red
-        h.right ← rotate_right(h.right)
-        h ← rotate_left(h)
-        flip_colours(h)
-    RETURN h
-
-FUNCTION move_red_right(h)
-    flip_colours(h)
-    IF h.left.left is red
-        h ← rotate_right(h)
-        flip_colours(h)
-    RETURN h
+~~~tikz Removing a red leaf leaves the black-node count unchanged
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbred] (s0n4) at (-1,-1.2) {4};
+\node[rbblack] (s1n8) at (4.4,0) {8};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-1.85) {Before};
+\node[dsa index] at (4.4,-1.85) {After};
+\end{tikzpicture}
 ~~~
 
-These helpers are called only in the appropriate deletion cases, where the children required by the colour flip exist. They are not general operations for arbitrary binary trees.
+Removing a black leaf is different. If we remove it directly, the path through that leaf loses a black node while the other paths keep their original counts. We need to prepare that branch before removing the node.
 
-When the requested key is at an internal node with a right subtree, replace it with its inorder successor (the smallest key in its right subtree), then delete that successor. The key order is preserved because all left keys are smaller and the remaining right keys are larger.
+In a left-leaning red-black tree, think of a black node with no red children as a group containing only one key. Before descending into such a group, the deletion algorithm tries to provide an extra red link. It can do this by combining groups through a colour flip or by borrowing from a neighbouring group through rotations.
 
-~~~pseudocode
-FUNCTION delete_min(h)
-    IF h.left = NONE
-        RETURN NONE
-    IF h.left is black AND h.left.left is black
-        h ← move_red_left(h)
-    h.left ← delete_min(h.left)
-    RETURN balance(h)
+### Combining groups
 
-FUNCTION erase(h,x)
-    IF x < h.key
-        IF h.left is black AND h.left.left is black
-            h ← move_red_left(h)
-        h.left ← erase(h.left,x)
-    ELSE
-        IF h.left is red
-            h ← rotate_right(h)
-        IF x = h.key AND h.right = NONE
-            RETURN NONE
-        IF h.right is black AND h.right.left is black
-            h ← move_red_right(h)
-        IF x = h.key
-            h.key ← minimum(h.right).key
-            h.right ← delete_min(h.right)
-        ELSE
-            h.right ← erase(h.right,x)
-    RETURN balance(h)
-~~~
+Consider the tree from the end of the insertion example: black 8 with black children 4 and 12. We want to delete 4.
 
-The deletion balance operation is almost the same as insertion fix: rotate a red right connection left, rotate consecutive left-red connections right, and flip two red children. Before deleting, check that the key exists. If the root has two black children, temporarily colour it red to let the helpers move red connections down. After the operation, colour the remaining root black.
-
-### Trace: delete a black leaf
-
-Start with black 8 and black children 4 and 12. Count black actual nodes on every path from the root to a missing child; we do not count the missing child itself.
-
-~~~tikz Black root and two black leaves; temporarily making the root red lowers every path count equally.
+~~~tikz Temporarily recolouring the root red lowers the black count on every path equally
 \begin{tikzpicture}
 \tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
 \node[rbblack] (a) at (0,0) {8};
@@ -201,9 +370,11 @@ Start with black 8 and black children 4 and 12. Count black actual nodes on ever
 \end{tikzpicture}
 ~~~
 
-We cannot simply remove black 4: the left path would lose a black node while the right path would not. Since both children are black, the implementation temporarily makes the root red. Flipping all three colours makes 4 red and leaves the same number of black nodes on each path.
+Since both children of the root are black, the algorithm first makes the root red. This reduces the black count of every path by one, so the counts remain equal.
 
-~~~tikz Flip colours, then delete red 4; the right red connection is still waiting to be repaired.
+We can now perform a reverse colour flip. The root becomes black and its children become red. The node containing 4 is now a red leaf that can be removed.
+
+~~~tikz Flip the three colours, then remove the red leaf containing 4
 \begin{tikzpicture}
 \tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
 \node[rbblack] (a) at (0,0) {8};
@@ -219,9 +390,9 @@ We cannot simply remove black 4: the left path would lose a black node while the
 \end{tikzpicture}
 ~~~
 
-Removing a red leaf does not alter the black count. However, the red connection now leans right. On the way back up, the balance helper rotates left.
+Deleting 4 leaves a red right link. We fix it with a left rotation when returning from the recursive call.
 
-~~~tikz Left rotation promotes black 12 and makes 8 its red left child.
+~~~tikz A left rotation restores the left-leaning rule
 \begin{tikzpicture}
 \tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
 \node[rbblack] (a) at (0,0) {8};
@@ -234,35 +405,191 @@ Removing a red leaf does not alter the black count. However, the red connection 
 \end{tikzpicture}
 ~~~
 
-| State | Black actual nodes on each path | Reason |
-| --- | ---: | --- |
-| Original tree | 2 | Root and child are black |
-| Root temporarily red | 1 | Every path loses one black node |
-| After colour flip | 1 | Black root, red children |
-| After deleting 4 | 1 | Only a red node is removed |
-| After rotating left | 1 | Promoted root is black |
+| State | Black actual nodes on each path |
+| --- | ---: |
+| Original tree | 2 |
+| Root temporarily red | 1 |
+| After colour flip | 1 |
+| After deleting 4 | 1 |
+| After rotating left | 1 |
 
-The final tree has a black root, a red left child and equal black counts. Its black height has decreased uniformly.
+The final tree has a black root and a red left child. Its black count has decreased uniformly, rather than changing on just the path of the removed node.
 
-### Trace: borrowing from the right sibling
+### Borrowing from a neighbouring group
 
-Consider black root 8, black left leaf 4, and black right child 12 with red left child 10. We want to delete 4. After the root becomes red, the following operations prepare the left branch.
+A colour flip alone is not always enough. Start with black root 8, black left child 4 and black right child 12. This time, 12 also has a red left child containing 10. We again want to remove 4. Both children of the root are black, so we first make the root red.
 
-| Step | Local subtree after the step | Black actual nodes per path |
-| --- | --- | ---: |
-| Flip colours | Black 8, red 4 and 12, red 10 under 12 | 1 |
-| Rotate right at 12 | Red 10 above red 12, attached to black 8 | 1 |
-| Rotate left at 8 | Black 10 above red 8 and 12; 4 is red under 8 | 1 |
-| Flip colours at 10 | Red 10 above black 8 and 12; 4 remains red | 1 |
-| Delete red 4, then make root black | Black 10 with black children 8 and 12 | 2 |
+~~~tikz Preparing the root and flipping its colours before descending left
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbred] (s0n8) at (0,0) {8};
+\node[rbblack] (s0n4) at (-1,-1.1) {4};
+\node[rbblack] (s0n12) at (1,-1.1) {12};
+\node[rbred] (s0n10) at (0.45,-2.2) {10};
+\node[rbblack] (s1n8) at (4.4,0) {8};
+\node[rbred] (s1n4) at (3.4,-1.1) {4};
+\node[rbred] (s1n12) at (5.4,-1.1) {12};
+\node[rbred] (s1n10) at (4.85,-2.2) {10};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n12);
+\draw[dsa edge] (s0n12)--(s0n10);
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa edge] (s1n8)--(s1n12);
+\draw[dsa edge] (s1n12)--(s1n10);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-2.85) {After making root red};
+\node[dsa index] at (4.4,-2.85) {After colour flip};
+\end{tikzpicture}
+~~~
 
-The middle states temporarily violate the red-link rules. That is why the helper performs all four changes before the recursive call. The corresponding rightward helper borrows from a red left grandchild. In both directions, the aim is to reach a removable red leaf without changing just one path's black count.
+After the root becomes red, we perform the same colour flip as before. But now 12 and 10 are both red, so we cannot simply continue down the left branch without further repair.
 
-When following the implementation below, locate `move_red_left` and `move_red_right`, then `delete_min`, `delete_node` and `fix_after_delete`. These implement the same operations as the pseudocode. The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) uses conventional red-black balancing, so use the traces above to study the exact left-leaning algorithm.
+We rotate right at 12 and then left at 8. These rotations bring 10 to the top of the subtree.
+
+~~~tikz The right rotation at 12 prepares 10 to become the new subtree root; the left rotation at 8 promotes it
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbred] (s0n4) at (-1,-1.1) {4};
+\node[rbred] (s0n10) at (0.65,-1.1) {10};
+\node[rbred] (s0n12) at (1.3,-2.2) {12};
+\node[rbblack] (s1n10) at (4.4,0) {10};
+\node[rbred] (s1n8) at (3.7,-1.1) {8};
+\node[rbred] (s1n12) at (5.4,-1.1) {12};
+\node[rbred] (s1n4) at (3.1,-2.2) {4};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n10);
+\draw[dsa edge] (s0n10)--(s0n12);
+\draw[dsa edge] (s1n10)--(s1n8);
+\draw[dsa edge] (s1n10)--(s1n12);
+\draw[dsa edge] (s1n8)--(s1n4);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-2.85) {Rotate right at 12};
+\node[dsa index] at (4.4,-2.85) {Rotate left at 8};
+\end{tikzpicture}
+~~~
+
+Flipping the colours at 10 gives us black 8 and 12, while 4 remains a red leaf. We can now remove 4, and after the recursive calls finish, make the root black.
+
+~~~tikz After the second colour flip, remove red 4 and restore a black root
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbred] (s0n10) at (0,0) {10};
+\node[rbblack] (s0n8) at (-0.7,-1.1) {8};
+\node[rbblack] (s0n12) at (1,-1.1) {12};
+\node[rbred] (s0n4) at (-1.3,-2.2) {4};
+\node[rbblack] (s1n10) at (4.4,0) {10};
+\node[rbblack] (s1n8) at (3.4,-1.2) {8};
+\node[rbblack] (s1n12) at (5.4,-1.2) {12};
+\draw[dsa edge] (s0n10)--(s0n8);
+\draw[dsa edge] (s0n10)--(s0n12);
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s1n10)--(s1n8);
+\draw[dsa edge] (s1n10)--(s1n12);
+\draw[dsa arrow] (1.65,-.55)--(2.75,-.55);
+\node[dsa index] at (0,-2.85) {After colour flip at 10};
+\node[dsa index] at (4.4,-2.85) {Final tree};
+\end{tikzpicture}
+~~~
+
+The intermediate states temporarily violate the red-link rules. The complete sequence prepares the left branch while keeping the black counts equal.
+
+### Preparing the branch
+
+The previous examples are both cases of `move_red_left`. It performs a colour flip and, if the right sibling has a red left child, borrows a key through the two rotations and another flip.
+
+The `move_red_right` helper has a similar purpose when descending right. Because red links lean left, its sequence of rotations is different.
+
+~~~pseudocode
+FUNCTION move_red_left(node)
+    flip_colours(node)
+    IF is_red(node.right.left)
+        node.right ← rotate_right(node.right)
+        node ← rotate_left(node)
+        flip_colours(node)
+    RETURN node
+
+FUNCTION move_red_right(node)
+    flip_colours(node)
+    IF is_red(node.left.left)
+        node ← rotate_right(node)
+        flip_colours(node)
+    RETURN node
+~~~
+
+These functions are used only when their required children exist. The deletion algorithm prepares a branch when both the child and its left child are black.
+
+### Removing the key
+
+The underlying BST deletion rule has not changed. If the key is at an internal node and there is a right subtree, we replace the key with its inorder successor, then delete that successor from the right subtree. The balancing helpers are needed while descending to the key and while returning from the recursive calls.
+
+The return-path repair is similar to insertion repair. This version of the deletion algorithm rotates a red right child left even if the left child is red.
+
+~~~pseudocode
+FUNCTION fix_after_delete(node)
+    IF is_red(node.right)
+        node ← rotate_left(node)
+    IF is_red(node.left) AND is_red(node.left.left)
+        node ← rotate_right(node)
+    IF is_red(node.left) AND is_red(node.right)
+        flip_colours(node)
+    RETURN node
+~~~
+
+We use the familiar `minimum` function to find the node containing the smallest key in a nonempty subtree. The following function removes that node. Under the colour rules used here, when we reach a node with no left child during this operation, there is no right child to reconnect.
+
+~~~pseudocode
+FUNCTION delete_min(node)
+    IF node.left = NONE
+        RETURN NONE
+    IF NOT is_red(node.left) AND NOT is_red(node.left.left)
+        node ← move_red_left(node)
+    node.left ← delete_min(node.left)
+    RETURN fix_after_delete(node)
+~~~
+
+For a general deletion, the key determines which direction we descend. If we are going right or have reached the key, a red left child is first rotated up when necessary. This allows the algorithm to continue towards a removable node. Rotations may change which key is at the top of the subtree, so we compare with the current key again after preparing the right branch.
+
+~~~pseudocode
+FUNCTION delete_node(node, x)
+    IF x < node.key
+        IF NOT is_red(node.left) AND NOT is_red(node.left.left)
+            node ← move_red_left(node)
+        node.left ← delete_node(node.left, x)
+    ELSE
+        IF is_red(node.left)
+            node ← rotate_right(node)
+        IF x = node.key AND node.right = NONE
+            RETURN NONE
+        IF NOT is_red(node.right) AND NOT is_red(node.right.left)
+            node ← move_red_right(node)
+        IF x = node.key
+            node.key ← minimum(node.right).key
+            node.right ← delete_min(node.right)
+        ELSE
+            node.right ← delete_node(node.right, x)
+    RETURN fix_after_delete(node)
+~~~
+
+We use the ordinary BST `search` function first to confirm that the key exists. This ensures that the recursive deletion only descends along branches that contain the key being removed. As in our examples, we temporarily make a root with two black children red, then restore a black root at the end.
+
+~~~pseudocode
+FUNCTION erase(root, x)
+    IF search(root, x) = NONE
+        RETURN root
+    IF NOT is_red(root.left) AND NOT is_red(root.right)
+        root.red ← TRUE
+    root ← delete_node(root, x)
+    IF root ≠ NONE
+        root.red ← FALSE
+    RETURN root
+~~~
+
+Deletion performs constant work at each level, including the branch preparation and the return-path repairs. Searching for the key and, when necessary, locating and removing its successor also take logarithmic time. Deletion therefore has $O(\log n)$ worst-case time and auxiliary space for the recursive call stack.
+
+The [University of San Francisco red-black tree visualisation](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) uses conventional red-black balancing. Its intermediate states may differ from the left-leaning traces above.
 
 ## F. AVL versus red-black trees
-
-AVL and red-black trees balance using different rules.
 
 | Property | AVL | Red-black |
 | --- | --- | --- |
@@ -272,7 +599,7 @@ AVL and red-black trees balance using different rules.
 | Insert and delete | $O(\log n)$ worst case | $O(\log n)$ worst case |
 | Shape | More strictly height-balanced | Allows more uneven branches |
 
-An AVL tree can offer shorter search paths because it imposes a stricter height condition. Conventional red-black trees can require fewer rotations on some updates. Actual speed depends on the implementation and workload; the left-leaning variant has its own rotation behaviour. Neither structure has a better asymptotic search or update bound than the other.
+An AVL tree imposes a stricter height condition, which can result in shorter search paths. Conventional red-black trees may require fewer rotations on some updates, but the left-leaning variant has its own rotation behaviour. Both provide the same asymptotic search and update bounds; the better choice depends on the implementation and workload.
 
 ~~~context
 {"title":"Ordered maps in Java","paragraphs":["An ordered map keeps keys in order so a program can find the next key, the previous key or a range of matching entries. Java's TreeMap is documented as a red-black tree implementation with logarithmic costs for its principal operations.","C++ std::map and std::set offer similar ordered operations and logarithmic search and update guarantees. The C++ standard does not require a particular balancing algorithm."],"reference":{"label":"Java TreeMap documentation","url":"https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html"}}
@@ -280,356 +607,370 @@ An AVL tree can offer shorter search paths because it imposes a stricter height 
 
 ## G. Implementations
 
-The following set implementations use left-leaning red-black trees with distinct integer keys. They check every property after each update, including the stricter left-leaning rule. A sorted list alone cannot establish that a tree remains balanced.
+The following implementations use distinct integer keys and the same functions as the pseudocode. As with our AVL implementation, insertions and deletions return the new root of the tree because a rotation may change it. Assign that return value back to `root`.
+
+Searching, finding the minimum and performing an inorder traversal use the ordinary BST algorithms. The balancing rules only change how we insert and remove keys.
+
+Each tree stores $O(n)$ nodes. The recursive update algorithms use $O(\log n)$ auxiliary space for their call stacks for a nonempty tree. The tests check both ordering and colour properties after updates, rather than relying on sorted output alone. These checks take linear time and are separate from the normal operations.
 
 ### C++17
 
-The tree owns its nodes. Insertion allocates a node, deletion releases it, and the destructor releases any remaining nodes. Rotations only reconnect existing nodes.
+The tree's nodes are allocated with `new`. Deletion releases the removed node, and `clear` releases the remaining nodes when the tree is no longer needed. As in the earlier BST implementation, rotations only reconnect existing nodes.
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Maintain left-leaning red links and equal black heights.
-class RB {
-    struct Node {
-        int key;
-        bool red = true;
-        Node* left = nullptr;
-        Node* right = nullptr;
+struct Node {
+    int key;
+    bool red = true;
+    Node* left = nullptr;
+    Node* right = nullptr;
+};
 
-        explicit Node(int target_key) : key(target_key) {
+// Missing children are black.
+bool is_red(Node* node) {
+    return node != nullptr && node->red;
+}
+
+Node* rotate_left(Node* node) {
+    Node* promoted = node->right;
+    node->right = promoted->left;
+    promoted->left = node;
+    promoted->red = node->red;
+    node->red = true;
+    return promoted;
+}
+
+Node* rotate_right(Node* node) {
+    Node* promoted = node->left;
+    node->left = promoted->right;
+    promoted->right = node;
+    promoted->red = node->red;
+    node->red = true;
+    return promoted;
+}
+
+void flip_colours(Node* node) {
+    node->red = !node->red;
+    node->left->red = !node->left->red;
+    node->right->red = !node->right->red;
+}
+
+// Ordinary BST operations.
+Node* search(Node* node, int x) {
+    while (node && node->key != x) {
+        if (x < node->key) {
+            node = node->left;
+        } else {
+            node = node->right;
         }
-    };
-
-    Node* root = nullptr;
-
-    // Treat missing nodes as black.
-    static bool is_red(const Node* current) {
-        return current && current->red;
     }
+    return node;
+}
 
-    // Rotate left while transferring the original parent colour.
-    static Node* rotate_left(Node* node) {
-        Node* promoted = node->right;
-        node->right = promoted->left;
-        promoted->red = node->red;
-        node->red = true;
-        promoted->left = node;
-        return promoted;
+Node* minimum(Node* node) {
+    while (node->left) {
+        node = node->left;
     }
+    return node;
+}
 
-    // Rotate right while transferring the original parent colour.
-    static Node* rotate_right(Node* node) {
-        Node* promoted = node->left;
-        node->left = promoted->right;
-        promoted->red = node->red;
-        node->red = true;
-        promoted->right = node;
-        return promoted;
+// Repair while returning from insertion.
+Node* fix_after_insert(Node* node) {
+    if (is_red(node->right) && !is_red(node->left)) {
+        node = rotate_left(node);
     }
-
-    // Exchange parent and child colours without changing black counts.
-    static void flip_colours(Node* node) {
-~~~
-
-~~~cpp-test
-        assert(node && node->left && node->right);
-~~~
-
-~~~cpp-continue
-        node->red = !node->red;
-        node->left->red = !node->left->red;
-        node->right->red = !node->right->red;
+    if (is_red(node->left) && is_red(node->left->left)) {
+        node = rotate_right(node);
     }
-
-    // Repair right-leaning links and consecutive red links after insertion.
-    static Node* fix_after_insert(Node* node) {
-        if (is_red(node->right) && !is_red(node->left)) {
-            node = rotate_left(node);
-        }
-        if (is_red(node->left) && is_red(node->left->left)) {
-            node = rotate_right(node);
-        }
-        if (is_red(node->left) && is_red(node->right)) {
-            flip_colours(node);
-        }
-        return node;
-    }
-
-    // Restore the left-leaning invariants after deletion.
-    static Node* fix_after_delete(Node* node) {
-        if (is_red(node->right)) {
-            node = rotate_left(node);
-        }
-        if (is_red(node->left) && is_red(node->left->left)) {
-            node = rotate_right(node);
-        }
-        if (is_red(node->left) && is_red(node->right)) {
-            flip_colours(node);
-        }
-        return node;
-    }
-
-    // Insert a red node, then repair on the return path.
-    static Node* insert_node(Node* node, int target_key) {
-        if (!node) {
-            return new Node(target_key);
-        }
-        if (target_key < node->key) {
-            node->left = insert_node(node->left, target_key);
-        } else if (target_key > node->key) {
-            node->right = insert_node(node->right, target_key);
-        }
-        return fix_after_insert(node);
-    }
-
-    // Move a red link left before descending for deletion.
-    static Node* move_red_left(Node* node) {
+    if (is_red(node->left) && is_red(node->right)) {
         flip_colours(node);
-        if (is_red(node->right->left)) {
-            node->right = rotate_right(node->right);
-            node = rotate_left(node);
-            flip_colours(node);
-        }
-        return node;
     }
+    return node;
+}
 
-    // Move a red link right before descending for deletion.
-    static Node* move_red_right(Node* node) {
+Node* insert_node(Node* node, int x) {
+    if (!node) {
+        return new Node{x};
+    }
+    if (x < node->key) {
+        node->left = insert_node(node->left, x);
+    } else if (x > node->key) {
+        node->right = insert_node(node->right, x);
+    }
+    return fix_after_insert(node);
+}
+
+Node* insert(Node* root, int x) {
+    root = insert_node(root, x);
+    root->red = false;
+    return root;
+}
+
+// Prepare a branch before descending for deletion.
+Node* move_red_left(Node* node) {
+    flip_colours(node);
+    if (is_red(node->right->left)) {
+        node->right = rotate_right(node->right);
+        node = rotate_left(node);
         flip_colours(node);
-        if (is_red(node->left->left)) {
-            node = rotate_right(node);
-            flip_colours(node);
-        }
-        return node;
     }
+    return node;
+}
 
-    static int minimum(const Node* node) {
-        const Node* current = node;
-        while (current->left) {
-            current = current->left;
-        }
-        return current->key;
+Node* move_red_right(Node* node) {
+    flip_colours(node);
+    if (is_red(node->left->left)) {
+        node = rotate_right(node);
+        flip_colours(node);
     }
+    return node;
+}
 
-    // Ensure the left child can lose a key safely.
-    static Node* delete_min(Node* node) {
-        if (!node->left) {
-            delete node;
-            return nullptr;
-        }
+Node* fix_after_delete(Node* node) {
+    if (is_red(node->right)) {
+        node = rotate_left(node);
+    }
+    if (is_red(node->left) && is_red(node->left->left)) {
+        node = rotate_right(node);
+    }
+    if (is_red(node->left) && is_red(node->right)) {
+        flip_colours(node);
+    }
+    return node;
+}
+
+Node* delete_min(Node* node) {
+    if (!node->left) {
+        delete node;
+        return nullptr;
+    }
+    if (!is_red(node->left) && !is_red(node->left->left)) {
+        node = move_red_left(node);
+    }
+    node->left = delete_min(node->left);
+    return fix_after_delete(node);
+}
+
+Node* delete_node(Node* node, int x) {
+    if (x < node->key) {
         if (!is_red(node->left) && !is_red(node->left->left)) {
             node = move_red_left(node);
         }
-        node->left = delete_min(node->left);
-        return fix_after_delete(node);
-    }
-
-    // Prepare the descent, delete the key and rebalance.
-    static Node* delete_node(Node* node, int target_key) {
-        if (target_key < node->key) {
-            if (!is_red(node->left) && !is_red(node->left->left)) {
-                node = move_red_left(node);
-            }
-            node->left = delete_node(node->left, target_key);
+        node->left = delete_node(node->left, x);
+    } else {
+        if (is_red(node->left)) {
+            node = rotate_right(node);
+        }
+        if (x == node->key && !node->right) {
+            delete node;
+            return nullptr;
+        }
+        if (!is_red(node->right) && !is_red(node->right->left)) {
+            node = move_red_right(node);
+        }
+        if (x == node->key) {
+            node->key = minimum(node->right)->key;
+            node->right = delete_min(node->right);
         } else {
-            if (is_red(node->left)) {
-                node = rotate_right(node);
-            }
-            if (target_key == node->key && !node->right) {
-                delete node;
-                return nullptr;
-            }
-            if (!is_red(node->right) && !is_red(node->right->left)) {
-                node = move_red_right(node);
-            }
-            if (target_key == node->key) {
-                node->key = minimum(node->right);
-                node->right = delete_min(node->right);
-            } else {
-                node->right = delete_node(node->right, target_key);
-            }
+            node->right = delete_node(node->right, x);
         }
-        return fix_after_delete(node);
     }
+    return fix_after_delete(node);
+}
 
-    static void clear(Node* node) {
-        if (!node) {
-            return;
-        }
-        clear(node->left);
-        clear(node->right);
-        delete node;
+Node* erase(Node* root, int x) {
+    if (!search(root, x)) {
+        return root;
     }
-
-    static void collect_keys(const Node* node, vector<int>& result) {
-        if (!node) {
-            return;
-        }
-        collect_keys(node->left, result);
-        result.push_back(node->key);
-        collect_keys(node->right, result);
+    if (!is_red(root->left) && !is_red(root->right)) {
+        root->red = true;
     }
-~~~
-
-~~~cpp-test
-    // Check ordering, red links and equal black heights.
-    static int check(const Node* node, long long lower_key, long long upper_key) {
-        if (!node) {
-            return 1;
-        }
-        assert(lower_key < node->key && node->key < upper_key);
-        assert(!is_red(node->right));
-        assert(!node->red || (!is_red(node->left) && !is_red(node->right)));
-        int a = check(node->left, lower_key, node->key),
-            b = check(node->right, node->key, upper_key);
-        assert(a == b);
-        return a + !node->red;
-    }
-~~~
-
-~~~cpp-continue
-public:
-    RB() = default;
-    // Prevent two trees from owning the same nodes.
-    RB(const RB&) = delete;
-    RB& operator=(const RB&) = delete;
-
-    ~RB() {
-        clear(root);
-    }
-
-    bool contains(int target_key) const {
-        const Node* current = root;
-        while (current) {
-            if (target_key == current->key) {
-                return true;
-            }
-            if (target_key < current->key) {
-                current = current->left;
-            } else {
-                current = current->right;
-            }
-        }
-        return false;
-    }
-
-    void insert(int target_key) {
-        root = insert_node(root, target_key);
+    root = delete_node(root, x);
+    if (root) {
         root->red = false;
     }
+    return root;
+}
 
-    void erase(int target_key) {
-        if (!contains(target_key)) {
-            return;
-        }
-        if (!is_red(root->left) && !is_red(root->right)) {
-            root->red = true;
-        }
-        root = delete_node(root, target_key);
-        if (root) {
-            root->red = false;
-        }
+// Read the keys in sorted order.
+void inorder(Node* node, vector<int>& result) {
+    if (!node) {
+        return;
     }
+    inorder(node->left, result);
+    result.push_back(node->key);
+    inorder(node->right, result);
+}
 
-    vector<int> keys() const {
-        vector<int> result;
-        collect_keys(root, result);
-        return result;
+// Release the remaining nodes.
+void clear(Node* node) {
+    if (!node) {
+        return;
     }
+    clear(node->left);
+    clear(node->right);
+    delete node;
+}
 ~~~
 
 ~~~cpp-test
-    void validate() const {
-        assert(!is_red(root));
-        check(root, -(1LL << 60), 1LL << 60);
+// Check key ordering, left-leaning red links and equal black counts.
+int check(Node* node, long long lower, long long upper) {
+    if (!node) {
+        return 0;
     }
-~~~
+    assert(lower < node->key && node->key < upper);
+    assert(!is_red(node->right));
+    assert(!node->red || !is_red(node->left));
+    int left = check(node->left, lower, node->key);
+    int right = check(node->right, node->key, upper);
+    assert(left == right);
+    return left + !node->red;
+}
 
-~~~cpp-continue
-};
-~~~
+void validate(Node* root, const set<int>& expected) {
+    assert(!is_red(root));
+    check(root, LLONG_MIN, LLONG_MAX);
+    vector<int> result;
+    inorder(root, result);
+    assert(result == vector<int>(expected.begin(), expected.end()));
+}
 
-~~~cpp-test
 int main() {
-    RB t;
+    Node* root = nullptr;
+    root = erase(root, 4);
+    assert(!root);
+
+    // Insertion and the combining-groups trace.
+    root = insert(root, 4);
+    root = insert(root, 8);
+    assert(root->key == 8 && is_red(root->left));
+    root = insert(root, 12);
+    validate(root, {4, 8, 12});
+    assert(root->key == 8 && !is_red(root->left) && !is_red(root->right));
+    root = insert(root, 8);
+    validate(root, {4, 8, 12});
+    root = erase(root, 99);
+    validate(root, {4, 8, 12});
+    root = erase(root, 4);
+    validate(root, {8, 12});
+    assert(root->key == 12 && root->left->key == 8 && is_red(root->left));
+    root = erase(root, 12);
+    validate(root, {8});
+    root = erase(root, 8);
+    validate(root, {});
+
+    // Borrowing from the right sibling.
+    for (int x : {8, 4, 12, 10}) {
+        root = insert(root, x);
+    }
+    validate(root, {4, 8, 10, 12});
+    assert(root->key == 8 && root->right->left->key == 10);
+    root = erase(root, 4);
+    validate(root, {8, 10, 12});
+    assert(root->key == 10 && !is_red(root->left) && !is_red(root->right));
+    clear(root);
+    root = nullptr;
+
+    // Compare arbitrary updates with a standard set.
     set<int> expected;
-    mt19937 random_generator(23);
+    mt19937 rng(23);
     for (int i = 0; i < 4000; ++i) {
-        int target_key = int(random_generator() % 201) - 100;
-        if (random_generator() % 2) {
-            t.insert(target_key);
-            expected.insert(target_key);
+        int x = int(rng() % 201) - 100;
+        if (rng() % 2) {
+            root = insert(root, x);
+            expected.insert(x);
         } else {
-            t.erase(target_key);
-            expected.erase(target_key);
+            root = erase(root, x);
+            expected.erase(x);
         }
-        t.validate();
-        assert(t.keys() == vector<int>(expected.begin(), expected.end()));
-        assert(t.contains(target_key) == (expected.count(target_key) != 0));
+        validate(root, expected);
+        assert((search(root, x) != nullptr) == (expected.count(x) != 0));
     }
-    for (int target_key : expected) {
-        t.erase(target_key);
-        t.validate();
+    while (!expected.empty()) {
+        int x = *expected.begin();
+        root = erase(root, x);
+        expected.erase(x);
+        validate(root, expected);
     }
-    assert(t.keys().empty());
-    for (int i = 0; i < 200; ++i) {
-        t.insert(i);
-        t.validate();
+
+    // Sorted insertion and reverse-order deletion.
+    for (int x = 0; x < 200; ++x) {
+        root = insert(root, x);
+        expected.insert(x);
+        validate(root, expected);
     }
-    for (int i = 199; i >= 0; --i) {
-        t.erase(i);
-        t.validate();
+    for (int x = 199; x >= 0; --x) {
+        root = erase(root, x);
+        expected.erase(x);
+        validate(root, expected);
     }
-    assert(t.keys().empty());
+    assert(!root);
+    clear(root);
 }
 ~~~
 
 ### Python
 
+The Python version follows the same function structure. Removed nodes become eligible for reclamation when no references to them remain.
+
 ~~~python
-# Maintain left-leaning red links and equal black heights.
 class Node:
-    def __init__(self, target_key):
-        self.key = target_key
+    def __init__(self, key):
+        self.key = key
         self.red = True
-        self.left = self.right = None
+        self.left = None
+        self.right = None
 
 
-# Treat missing nodes as black.
-def is_red(current):
-    return current is not None and current.red
+# Missing children are black.
+def is_red(node):
+    return node is not None and node.red
 
 
-# Rotate left while transferring the original parent colour.
 def rotate_left(node):
     promoted = node.right
     node.right = promoted.left
+    promoted.left = node
     promoted.red = node.red
     node.red = True
-    promoted.left = node
     return promoted
 
 
-# Rotate right while transferring the original parent colour.
 def rotate_right(node):
     promoted = node.left
     node.left = promoted.right
+    promoted.right = node
     promoted.red = node.red
     node.red = True
-    promoted.right = node
     return promoted
 
 
-# Exchange parent and child colours without changing black counts.
 def flip_colours(node):
     node.red = not node.red
     node.left.red = not node.left.red
     node.right.red = not node.right.red
 
 
-# Repair right-leaning links and consecutive red links after insertion.
+# Ordinary BST operations.
+def search(node, x):
+    while node is not None and node.key != x:
+        if x < node.key:
+            node = node.left
+        else:
+            node = node.right
+    return node
+
+
+def minimum(node):
+    while node.left is not None:
+        node = node.left
+    return node
+
+
+# Repair while returning from insertion.
 def fix_after_insert(node):
     if is_red(node.right) and not is_red(node.left):
         node = rotate_left(node)
@@ -640,7 +981,40 @@ def fix_after_insert(node):
     return node
 
 
-# Restore the left-leaning invariants after deletion.
+def insert_node(node, x):
+    if node is None:
+        return Node(x)
+    if x < node.key:
+        node.left = insert_node(node.left, x)
+    elif x > node.key:
+        node.right = insert_node(node.right, x)
+    return fix_after_insert(node)
+
+
+def insert(root, x):
+    root = insert_node(root, x)
+    root.red = False
+    return root
+
+
+# Prepare a branch before descending for deletion.
+def move_red_left(node):
+    flip_colours(node)
+    if is_red(node.right.left):
+        node.right = rotate_right(node.right)
+        node = rotate_left(node)
+        flip_colours(node)
+    return node
+
+
+def move_red_right(node):
+    flip_colours(node)
+    if is_red(node.left.left):
+        node = rotate_right(node)
+        flip_colours(node)
+    return node
+
+
 def fix_after_delete(node):
     if is_red(node.right):
         node = rotate_left(node)
@@ -651,43 +1025,6 @@ def fix_after_delete(node):
     return node
 
 
-# Insert a red node, then repair on the return path.
-def insert_node(node, target_key):
-    if node is None:
-        return Node(target_key)
-    if target_key < node.key:
-        node.left = insert_node(node.left, target_key)
-    elif target_key > node.key:
-        node.right = insert_node(node.right, target_key)
-    return fix_after_insert(node)
-
-
-# Move a red link left before descending for deletion.
-def move_red_left(node):
-    flip_colours(node)
-    if is_red(node.right.left):
-        node.right = rotate_right(node.right)
-        node = rotate_left(node)
-        flip_colours(node)
-    return node
-
-
-# Move a red link right before descending for deletion.
-def move_red_right(node):
-    flip_colours(node)
-    if is_red(node.left.left):
-        node = rotate_right(node)
-        flip_colours(node)
-    return node
-
-
-def minimum(node):
-    while node.left is not None:
-        node = node.left
-    return node.key
-
-
-# Ensure the left child can lose a key safely.
 def delete_min(node):
     if node.left is None:
         return None
@@ -697,114 +1034,131 @@ def delete_min(node):
     return fix_after_delete(node)
 
 
-# Prepare the descent, delete the key and rebalance.
-def delete_node(node, target_key):
-    if target_key < node.key:
+def delete_node(node, x):
+    if x < node.key:
         if not is_red(node.left) and not is_red(node.left.left):
             node = move_red_left(node)
-        node.left = delete_node(node.left, target_key)
+        node.left = delete_node(node.left, x)
     else:
         if is_red(node.left):
             node = rotate_right(node)
-        if target_key == node.key and node.right is None:
+        if x == node.key and node.right is None:
             return None
         if not is_red(node.right) and not is_red(node.right.left):
             node = move_red_right(node)
-        if target_key == node.key:
-            node.key = minimum(node.right)
+        if x == node.key:
+            node.key = minimum(node.right).key
             node.right = delete_min(node.right)
         else:
-            node.right = delete_node(node.right, target_key)
+            node.right = delete_node(node.right, x)
     return fix_after_delete(node)
 
 
-class RB:
-    def __init__(self):
-        self.root = None
+def erase(root, x):
+    if search(root, x) is None:
+        return root
+    if not is_red(root.left) and not is_red(root.right):
+        root.red = True
+    root = delete_node(root, x)
+    if root is not None:
+        root.red = False
+    return root
 
-    def contains(self, target_key):
-        current = self.root
-        while current is not None:
-            if target_key == current.key:
-                return True
-            if target_key < current.key:
-                current = current.left
-            else:
-                current = current.right
-        return False
 
-    def insert(self, target_key):
-        self.root = insert_node(self.root, target_key)
-        self.root.red = False
-
-    def erase(self, target_key):
-        if not self.contains(target_key):
-            return
-        if not is_red(self.root.left) and not is_red(self.root.right):
-            self.root.red = True
-        self.root = delete_node(self.root, target_key)
-        if self.root is not None:
-            self.root.red = False
-
-    def keys(self):
-        result = []
-
-        def collect_keys(current):
-            if current is not None:
-                collect_keys(current.left)
-                result.append(current.key)
-                collect_keys(current.right)
-
-        collect_keys(self.root)
-        return result
+# Read the keys in sorted order.
+def inorder(node, result):
+    if node is None:
+        return
+    inorder(node.left, result)
+    result.append(node.key)
+    inorder(node.right, result)
 ~~~
 
 ~~~python-test
-    def validate(self):
-        assert not is_red(self.root)
-
-        # Check ordering, red links and equal black heights.
-        def check(current, lower_key, upper_key):
-            if current is None:
-                return 1
-            assert lower_key < current.key < upper_key
-            assert not is_red(current.right)
-            assert not current.red or (not is_red(current.left) and not is_red(current.right))
-            a = check(current.left, lower_key, current.key)
-            b = check(current.right, current.key, upper_key)
-            assert a == b
-            return a + (not current.red)
-
-        check(self.root, float("-inf"), float("inf"))
+# Check key ordering, left-leaning red links and equal black counts.
+def check(node, lower, upper):
+    if node is None:
+        return 0
+    assert lower < node.key < upper
+    assert not is_red(node.right)
+    assert not node.red or not is_red(node.left)
+    left = check(node.left, lower, node.key)
+    right = check(node.right, node.key, upper)
+    assert left == right
+    return left + (not node.red)
 
 
+def validate(root, expected):
+    assert not is_red(root)
+    check(root, float("-inf"), float("inf"))
+    result = []
+    inorder(root, result)
+    assert result == sorted(expected)
+
+
+root = erase(None, 4)
+assert root is None
+
+# Insertion and the combining-groups trace.
+root = insert(root, 4)
+root = insert(root, 8)
+assert root.key == 8 and is_red(root.left)
+root = insert(root, 12)
+validate(root, {4, 8, 12})
+assert root.key == 8 and not is_red(root.left) and not is_red(root.right)
+root = insert(root, 8)
+validate(root, {4, 8, 12})
+root = erase(root, 99)
+validate(root, {4, 8, 12})
+root = erase(root, 4)
+validate(root, {8, 12})
+assert root.key == 12 and root.left.key == 8 and is_red(root.left)
+root = erase(root, 12)
+validate(root, {8})
+root = erase(root, 8)
+validate(root, set())
+
+# Borrowing from the right sibling.
+for x in [8, 4, 12, 10]:
+    root = insert(root, x)
+validate(root, {4, 8, 10, 12})
+assert root.key == 8 and root.right.left.key == 10
+root = erase(root, 4)
+validate(root, {8, 10, 12})
+assert root.key == 10 and not is_red(root.left) and not is_red(root.right)
+root = None
+
+# Compare arbitrary updates with a standard set.
 import random
 
-random_generator = random.Random(23)
-t = RB()
+rng = random.Random(23)
 expected = set()
 for _ in range(4000):
-    target_key = random_generator.randrange(-100, 101)
-    if random_generator.randrange(2):
-        t.insert(target_key)
-        expected.add(target_key)
+    x = rng.randrange(-100, 101)
+    if rng.randrange(2):
+        root = insert(root, x)
+        expected.add(x)
     else:
-        t.erase(target_key)
-        expected.discard(target_key)
-    t.validate()
-    assert t.keys() == sorted(expected)
-    assert t.contains(target_key) == (target_key in expected)
-for target_key in expected:
-    t.erase(target_key)
-    t.validate()
-assert t.keys() == []
-for i in range(200):
-    t.insert(i)
-    t.validate()
-for i in range(199, -1, -1):
-    t.erase(i)
-    t.validate()
-assert t.keys() == []
+        root = erase(root, x)
+        expected.discard(x)
+    validate(root, expected)
+    assert (search(root, x) is not None) == (x in expected)
+
+for x in sorted(expected):
+    root = erase(root, x)
+    expected.remove(x)
+    validate(root, expected)
+
+# Sorted insertion and reverse-order deletion.
+for x in range(200):
+    root = insert(root, x)
+    expected.add(x)
+    validate(root, expected)
+for x in range(199, -1, -1):
+    root = erase(root, x)
+    expected.remove(x)
+    validate(root, expected)
+assert root is None
 ~~~
 
 Continue to [Tree applications](/DSA-Guide/Trees/Applications/) for ordered collections and range queries.
