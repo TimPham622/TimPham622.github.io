@@ -240,6 +240,22 @@ Producing the output itself requires linear time.
 
 The recursive calls require $O(h+1)$ auxiliary space. If we collect the reported keys in an array, the output requires another $\Theta(k)$ space.
 
+~~~context
+{
+  "title": "Database range queries",
+  "paragraphs": [
+    "An online shop may need to find all orders placed during a selected week, or all products within a price range. A database index can organise the corresponding keys so that the database can locate the start of a range and read matching entries in order.",
+    "PostgreSQL offers B-tree indexes, which use branching search trees designed to store many keys per node. These indexes support both exact matches and range comparisons. Keeping keys ordered makes a range query possible without scanning every unrelated record."
+  ],
+  "image": "servers",
+  "caption": "Computer servers housed in equipment racks, CSIRO ScienceImage, 2012.",
+  "reference": {
+    "label": "PostgreSQL: index types",
+    "url": "https://www.postgresql.org/docs/18/indexes-types.html"
+  }
+}
+~~~
+
 ## C. Library choices
 
 We now have several ways to implement a collection of keys.
@@ -286,6 +302,13 @@ int main() {
     if (it != marks.end()) {
         cout << *it << "\n";
     }
+~~~
+
+~~~cpp-test
+    assert(it != marks.end() && *it == 64);
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -308,6 +331,13 @@ int main() {
     for (auto it = first; it != last; ++it) {
         cout << *it << " ";
     }
+~~~
+
+~~~cpp-test
+    assert((vector<int>(first, last) == vector<int>{51, 58, 64, 72}));
+~~~
+
+~~~cpp-continue
 }
 ~~~
 
@@ -428,6 +458,78 @@ We can represent these waiting nodes using an explicit stack.
 Starting at the root, repeatedly follow left children and push each encountered node onto the stack.
 
 When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.
+
+~~~pseudocode
+FUNCTION inorder(root)
+    result ← []
+    pending ← CREATE_STACK()
+    current ← root
+    WHILE current ≠ NONE OR NOT pending.EMPTY()
+        WHILE current ≠ NONE
+            pending.PUSH(current)
+            current ← current.left
+        current ← pending.POP()
+        APPEND current.value TO result
+        current ← current.right
+    RETURN result
+~~~
+
+### C++17
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Wait to visit each node until its left subtree finishes.
+class Solution {
+public:
+    vector<int> inorderTraversal(TreeNode* root) {
+        vector<int> result;
+        stack<TreeNode*> pending;
+        TreeNode* current = root;
+
+        while (current != nullptr || !pending.empty()) {
+            while (current != nullptr) {
+                pending.push(current);
+                current = current->left;
+            }
+
+            current = pending.top();
+            pending.pop();
+            result.push_back(current->val);
+            current = current->right;
+        }
+        return result;
+    }
+};
+~~~
+
+### Python
+
+~~~python
+# Wait to visit each node until its left subtree finishes.
+class Solution:
+    def inorderTraversal(self, root):
+        result = []
+        pending = []
+        current = root
+
+        while current is not None or pending:
+            while current is not None:
+                pending.append(current)
+                current = current.left
+
+            current = pending.pop()
+            result.append(current.val)
+            current = current.right
+
+        return result
+~~~
+
+### Complexity
+
+Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h+1)$, excluding the output array.
+
 :::
 ## E. Maximum Depth of Binary Tree
 
@@ -500,6 +602,10 @@ FUNCTION max_depth(node)
 ### C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Combine the depths of both subtrees.
 class Solution {
 public:
     int maxDepth(TreeNode* root) {
@@ -518,6 +624,11 @@ public:
 ### Python
 
 ~~~python
+import sys
+
+# Allow deep trees in the bounded problem inputs.
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
+
 class Solution:
     def maxDepth(self, root):
         if root is None:
@@ -537,69 +648,14 @@ The time is $\Theta(n)$ for a non-empty tree.
 
 The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
 
+:::
+
 ::: note
 We could also solve this problem using breadth-first traversal by counting the number of levels.
 
 That approach requires $O(w)$ auxiliary space, where $w$ is the maximum width of the tree, and avoids recursive calls.
 :::
 
-
-### 700. Search in a Binary Search Tree
-
-[LeetCode 700 — Easy](https://leetcode.com/problems/search-in-a-binary-search-tree/)
-
-Find the node containing a target value and return that node (with its subtree), or `NONE` if absent.
-
-::: solution Solution
-Use the BST rule. If the target is smaller than the current value, discard the right subtree; if larger, discard the left. In a tree with root 8 and children 4 and 12, searching for 12 visits 8 then 12. Returning the existing node preserves all its children.
-
-~~~pseudocode
-FUNCTION search(root, target)
-    p ← root
-    WHILE p ≠ NONE
-        IF p.value = target
-            RETURN p
-        IF target < p.value
-            p ← p.left
-        ELSE
-            p ← p.right
-    RETURN NONE
-~~~
-
-Time is $O(h+1)$, with constant auxiliary space. In an unbalanced tree $h$ can be linear in $n$.
-
-C++17
-
-~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-// Follow only the branch that can contain the key.
-class Solution {
-public:
-    TreeNode* searchBST(TreeNode* root, int val) {
-        while (root && root->val != val) {
-            root = val < root->val ? root->left : root->right;
-        }
-        return root;
-    }
-};
-~~~
-
-Python
-
-~~~python
-# Follow only the branch that can contain the key.
-class Solution:
-    def searchBST(self, root, val):
-        while root is not None and root.val != val:
-            if val < root.val:
-                root = root.left
-            else:
-                root = root.right
-        return root
-~~~
-:::
 
 ## F. Balanced Binary Tree
 
@@ -705,6 +761,10 @@ FUNCTION is_balanced(root)
 ### C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Return a failure signal when a subtree is unbalanced.
 class Solution {
     int checkedHeight(TreeNode* node) {
         if (node == nullptr) {
@@ -740,6 +800,11 @@ public:
 ### Python
 
 ~~~python
+import sys
+
+# Allow deep trees in the bounded problem inputs.
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
+
 class Solution:
     def checked_height(self, node):
         if node is None:
@@ -826,6 +891,10 @@ FUNCTION search(node, target)
 ### C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Discard the subtree that cannot contain the target.
 class Solution {
 public:
     TreeNode* searchBST(TreeNode* root, int val) {
@@ -946,6 +1015,10 @@ FUNCTION range_sum(node, low, high)
 ### C++17
 
 ~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+// Skip subtrees outside the requested range.
 class Solution {
 public:
     int rangeSumBST(TreeNode* root, int low, int high) {
@@ -975,6 +1048,11 @@ public:
 ### Python
 
 ~~~python
+import sys
+
+# Allow deep trees in the bounded problem inputs.
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
+
 class Solution:
     def rangeSumBST(self, root, low, high):
         if root is None:

@@ -459,7 +459,15 @@ test('builds the actual guide including foundational analysis and all lesson dia
         /copyright-card-catalogue\.jpg|postal-sorting-tubs\.jpg|kansas-city-control-tower\.jpg/,
       );
     }
-    assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 3);
+    assert.equal((hashPages[4].match(/<details class="worked-solution">/g) || []).length, 5);
+    for (const slug of [
+      'contains-duplicate',
+      'valid-anagram',
+      'two-sum',
+      'longest-substring-without-repeating-characters',
+      'subarray-sum-equals-k',
+    ])
+      assert.ok(hashPages[4].includes('https://leetcode.com/problems/' + slug + '/'));
     for (const article of hashPages) {
       assertSharedHeader(article, '/DSA-Guide/Hash-Tables/');
       for (const [, id] of article.matchAll(
@@ -1373,8 +1381,9 @@ test('tree traversal, BST and AVL implementations execute in C++17 and Python', 
         ),
       ].map((m) => m[1]),
     );
-    assert.equal(cpp.length, 3);
-    assert.equal(py.length, 3);
+    // Three tree implementations and two ordered-collection examples per language.
+    assert.equal(cpp.length, 5);
+    assert.equal(py.length, 5);
     for (let i = 0; i < cpp.length; i++) {
       const cf = path.join(temp, 'example' + i + '.cpp');
       await writeFile(cf, cpp[i]);

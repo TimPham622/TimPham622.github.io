@@ -235,13 +235,12 @@ class ProbingMap {
     }
 
     // Distinguish live entries from previously used slots.
-    if (slots[i].state == EMPTY && used >= m / 2) {
-        if (n + 1 <= m / 4) {
-            rebuild(m);
-        } else {
-            rebuild(m * 2);
+    void insert_at(std::size_t i, int key, int value) {
+        if (slots[i].state == EMPTY) {
+            ++used;
         }
-        i = locate(key).second;
+        slots[i] = {LIVE, key, value};
+        ++n;
     }
 
     // Reinsert live entries and discard tombstones.
@@ -289,7 +288,11 @@ public:
 
         std::size_t m = slots.size();
         if (slots[i].state == EMPTY && used >= m / 2) {
-            rebuild(n + 1 <= m / 4 ? m : m * 2);
+            if (n + 1 <= m / 4) {
+                rebuild(m);
+            } else {
+                rebuild(m * 2);
+            }
             i = locate(key).second;
         }
         insert_at(i, key, value);
