@@ -4,16 +4,19 @@ order: 30
 description: Find the middle, detect cycles and locate their entry without storing visited nodes.
 ---
 
-Fast and slow pointers traverse the same structure at different speeds.
+In the previous lessons, we used references to traverse and modify linked lists. So far, our traversal algorithms have generally maintained a single reference to keep track of the node we are visiting. However, we can also maintain multiple references that move through the same structure independently.
 
-
-If I want to reach the middle of a linked list, I can't just jump to its middle index. I could count the nodes first and then walk halfway along the list. Instead, we can make two references move through the nodes at different speeds.
+By moving these references at different speeds, we can determine relationships between nodes without needing direct access by index or additional collections of nodes. This technique is known as **fast and slow pointers**, and is a variation of the two-pointer technique. We will begin by using it to find the middle of a linked list before applying it to cycle detection.
 
 ## A. The middle node
 
-Moving one pointer twice as fast locates the middle of a list.
+Recall that an array allows us to access its middle entry directly using an index. A linked list does not provide this same form of access.
 
-Start slow and fast at the head. On each step we'll move slow along one connection and fast along two. Once fast has reached the end, slow has gone half as far. We stop when fast is `NONE` or `fast.next` is `NONE`.
+Suppose we are given only a reference to the first node, without knowing how many nodes the list contains. One approach is to traverse the list to determine its length and then perform another traversal to reach the middle.
+
+Can we determine the middle without knowing the length beforehand?
+
+Consider two references, `slow` and `fast`, both initially referring to the first node. During each iteration, `slow` follows one connection while `fast` follows two. Since `fast` moves twice as far as `slow`, when `fast` reaches the end of the sequence, `slow` will be at its middle.
 
 ~~~tikz Slow reaches the middle of five nodes while fast reaches the last
 \begin{tikzpicture}
@@ -25,24 +28,29 @@ Start slow and fast at the head. On each step we'll move slow along one connecti
 \end{tikzpicture}
 ~~~
 
+Before advancing `fast`, we must ensure that both `fast` and `fast.next` are not `NONE`. Otherwise, we would attempt to follow a connection from a node that does not exist.
+
 ~~~pseudocode
 FUNCTION middle(head)
-    slow ← head; fast ← head
+    slow ← head
+    fast ← head
     WHILE fast ≠ NONE AND fast.next ≠ NONE
         slow ← slow.next
         fast ← fast.next.next
     RETURN slow
 ~~~
 
-With five nodes, slow stops at index two. With six nodes, it stops at index three, the second of the two middle nodes. With zero nodes, it returns `NONE`. Time is $O(n)$ and working space $O(1)$. The method assumes the list ends; a cycle would prevent it from reaching that stopping condition.
+For a list containing an odd number of nodes, `slow` stops at the unique middle node. For an even number of nodes, this implementation returns the second of the two middle nodes. If the list is empty, the function returns `NONE`. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. Although this does not improve the asymptotic complexity of counting the nodes first, it allows us to find the middle during a single traversal without knowing the length beforehand. This algorithm relies on the assumption that following `next` references eventually leads to `NONE`. But what happens if a node instead points back to an earlier node?
 
 ## B. Detecting a cycle
 
-Floyd's cycle detection uses two pointers to detect a loop.
+Successive `next` references should eventually lead to `NONE`, but that means a node points back to a node that we have already visited. Following the connections would eventually return us to that node, causing the same sequence of nodes to repeat indefinitely.
 
-Relative motion on a circular track explains why Floyd's algorithm detects a cycle. Imagine two runners on a circular track of circumference $L$, one moving one marker per step and the other two markers. Once both are on the track, the faster runner gains one marker per step. The gap, measured around the circle, eventually becomes zero. No knowledge of the circumference is necessary to detect that they have met.
+We call this a **cycle**.
 
-A list is not physically circular, but a repeated next reference creates exactly this repeated route. The runners correspond to two references, and each marker is a node identity. If there is no cycle, the faster reference eventually runs out of route.
+One approach to detecting a cycle is to maintain a set of previously visited nodes. If we encounter the same node twice, we know that a cycle exists. However, storing these references requires $O(n)$ additional space. Can we detect a cycle without remembering every node we have visited?
+
+The relationship between our fast and slow pointers provides another solution.
 
 ~~~tikz Relative motion on a loop with one pointer gaining one position per step
 \begin{tikzpicture}
@@ -52,7 +60,7 @@ A list is not physically circular, but a repeated next reference creates exactly
 \node[dsa node] at (120:1.4cm) {F};
 \draw[dsa arrow,thick] (10:1.75cm) arc (10:65:1.75cm);
 \draw[dsa arrow,thick] (130:1.75cm) arc (130:245:1.75cm);
-\node[font=\small] at (0,0) {Repeated route};
+\node[font=\footnotesize] at (0,0) {Repeated route};
 \end{tikzpicture}
 ~~~
 
@@ -95,15 +103,60 @@ This is Floyd's cycle detection algorithm, also called the tortoise and hare alg
 
 ## C. Finding the cycle entry
 
-After detecting a cycle, we can locate its entry using equally paced pointers.
+Floyd's algorithm allows us to determine whether a cycle exists. However, the node at which the two pointers meet is not necessarily the first node of the cycle. In our previous example, the pointers meet at $D$, while the cycle begins at $C$. We can use the distances travelled by the two pointers to determine how to reach the entry.
 
-The entry calculation is a distance problem, rather than a guess about where the collision occurred. The faster pointer's extra distance must be a whole number of laps. Consequently the slower pointer's total distance must also be a whole number of laps. Split that distance into the approach to the loop and the travel around the loop. The unused part of a lap explains why restarting one pointer at the head and moving both at equal speed finds the entrance.
+Let
 
-Meeting inside the cycle does not necessarily identify where the cycle begins. In our example the meeting point is $D$, while the entry is $C$.
+- $a$ be the distance from the head to the cycle entry;
+- $b$ be the distance from the cycle entry to the meeting point, measured along the cycle;
+- $L$ be the length of the cycle.
 
-Let $a$ be the number of edges from the head to the entry. Let $b$ be the number of edges around the cycle from the entry to the meeting point, and $L$ the cycle length. Slow has travelled $t$ edges when they meet; fast has travelled $2t$. Their difference is $t$, which must be a multiple of $L$ because they are at the same node. Also $t=a+b$ plus some complete circuits. Therefore $a+b$ is a multiple of $L$.
+All distances are measured by the number of connections followed.
 
-Start one reference at the head and keep the other at the meeting point. Move both one step at a time. After $a$ steps, the first reaches the entry. The second has moved $b+a$ steps around the cycle from the entry, a multiple of $L$, so it is also at the entry. Before then the first pointer was outside the cycle and could not meet the second.
+Suppose `slow` has travelled $t$ connections when the pointers meet. Since `fast` moves twice as far during each iteration, it has travelled $2t$ connections. The difference between their travelled distances is therefore:
+
+$$
+2t-t=t.
+$$
+
+Since the pointers are at the same node within the cycle, this difference must be a whole-number multiple of the cycle length:
+
+$$
+t=kL
+$$
+
+for some integer $k$.
+
+We can also describe the distance travelled by `slow` in terms of the three distances introduced earlier. It travels $a$ connections to enter the cycle, may complete some number of laps, and then travels another $b$ connections to reach the meeting point.
+
+Therefore,
+
+$$
+t=a+b+mL
+$$
+
+for some nonnegative integer $m$. Equating these expressions gives
+
+$$
+\begin{aligned}
+a+b+mL&=kL\\
+a+b&=(k-m)L.
+\end{aligned}
+$$
+
+Consequently, $a+b$ is a multiple of the cycle length.
+
+### Using the relationship
+
+Keep one reference at the meeting point and return the other to the head. This time, move both references one connection per iteration.
+
+After $a$ steps, the reference starting at the head reaches the cycle entry.
+
+The other reference began $b$ connections beyond the entry and has now moved another $a$ connections. Since $a+b$ is a multiple of $L$, it must also be at the cycle entry.
+
+Before this point, the first reference was outside the cycle and could not meet the second.
+
+We can therefore locate the cycle entry by repeating these equally paced movements until the references identify the same node.
 
 ~~~pseudocode
 FUNCTION cycle_entry(head)
@@ -117,7 +170,18 @@ FUNCTION cycle_entry(head)
     RETURN q
 ~~~
 
-For $A\to B\to C\to D\to E\to C$, the two references move $(A,D)\to(B,E)\to(C,C)$. Both find $C$. If the head itself is the entry, the second phase may require no steps. The cycle length can also be found by walking once around the cycle from the meeting point.
+For our example, the references move through the following positions:
+
+| Step | Reference from head | Reference from meeting point |
+| --- | --- | --- |
+| 0 | A | D |
+| 1 | B | E |
+| 2 | C | C |
+
+Both references meet at $C$, the cycle entry.
+
+Since detecting the cycle takes linear time and locating its entry requires at most one additional linear traversal, the overall time complexity remains $O(n)$, where $n$ is the number of distinct reachable nodes. The algorithm maintains only a fixed number of references, so its auxiliary space complexity is $\Theta(1)$.
+
 
 ## D. Implementations
 

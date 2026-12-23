@@ -4,45 +4,83 @@ order: 20
 description: Link nodes in both directions, implement stacks and queues, and practise common linked-list techniques.
 ---
 
-A doubly linked list stores references to both neighbouring nodes.
+A doubly linked list extends the singly linked list by storing a reference to the preceding node as well as the following node.
 
 ## A. Connections in both directions
 
-Each node has a previous and a next reference.
+Singly linked lists allows us to append a node in constant time. However, removing the last node still requires finding its predecessor. Even though we already have a reference to the last node, we may need to traverse the entire list from `head`. This limitation comes from the direction of the connections. Each node tells us where to go next, but contains no information about the node before it.
 
-A railway line whose trains travel in either direction has two useful neighbouring stations for each interior station. A one-way route description can tell us the next station, but it cannot tell us the preceding station without tracing from the beginning. Recording both directions trades extra storage for faster movement backwards. In a doubly linked list each pair of neighbouring nodes must agree about the connection, just as a station listed immediately after another must list it immediately before itself.
+What if we stored that information as part of each node?
 
-Say we're holding a reference to the last node in a singly linked list and want to remove it. There's no next reference we can follow to find its predecessor. We'd have to go back to head and walk through the list.
+A doubly linked list stores a value and two references:
 
-A doubly linked list solves this problem by storing two references per node: next and prev (previous). The first node's prev and the last node's next are `NONE`.
+- `next` refers to the following node.
+- `prev` refers to the preceding node.
 
-~~~tikz Three doubly linked nodes with forward and backward arrows
+As before, the list keeps `head`, `tail` and a count of nodes, $n$. The first node's `prev` and the last node's `next` are `NONE`.
+
+~~~tikz Three doubly linked nodes with forward and backward references
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
 \node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
 \node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
-\node[dsa index,above=5mm of a] {head};
-\node[dsa index,above=5mm of c] {tail};
-\node[dsa index,left=7mm of a] (l) {NONE};
-\node[dsa index,right=7mm of c] (r) {NONE};
-\draw[dsa arrow] (a) to[bend left=22] (b);
-\draw[dsa arrow] (b) to[bend left=22] (a);
-\draw[dsa arrow] (b) to[bend left=22] (c);
-\draw[dsa arrow] (c) to[bend left=22] (b);
-\draw[dsa arrow] (a)--(l);
-\draw[dsa arrow] (c)--(r);
+\node[dsa index] at (0,.9) {head};
+\node[dsa index] at (4,.9) {tail};
+\node[dsa index] (leftend) at (-1.7,0) {NONE};
+\node[dsa index] (rightend) at (5.7,0) {NONE};
+\draw[dsa arrow] (a) to[bend left=20] (b);
+\draw[dsa arrow] (b) to[bend left=20] (a);
+\draw[dsa arrow] (b) to[bend left=20] (c);
+\draw[dsa arrow] (c) to[bend left=20] (b);
+\draw[dsa arrow] (a)--(leftend);
+\draw[dsa arrow] (c)--(rightend);
 \end{tikzpicture}
 ~~~
 
-Keep both references in mind as we work through the operations. If `a.next` refers to $b$, then `b.prev` must refer to a. When they agree, we can travel forwards from head or backwards from tail.
+We can now traverse the same list in either direction. Starting at `head` and following `next` gives $4 \to 7 \to 2$. Starting at `tail` and following `prev` gives $2 \to 7 \to 4$. Returning to our earlier problem, the predecessor of `tail` is now available directly through `tail.prev`. We no longer need to search from the beginning of the list to find it. This is an example of a time-space trade-off. By storing an additional reference in every node, we avoid some of the traversal work that a singly linked list requires.
+
+### Maintaining consistent connections
+
+In a singly linked list, each connection only needs to be maintained in one direction. In a doubly linked list, neighbouring nodes must agree about their relationship.
+
+If `a.next` refers to `b`, then `b.prev` must refer to `a`. Similarly, if `b.prev` refers to `a`, then `a.next` must refer to `b`  For a non-empty list, the boundary conditions are
+
+- `head.prev = NONE`
+- `tail.next = NONE`
+
+For an empty list, both `head` and `tail` are `NONE`, and $n=0$.
+
+These conditions describe the structure of a valid doubly linked list. When we insert or remove a node, we must ensure that they still hold after the operation. The insertion and deletion procedures therefore follow the same principles as before, but we must now maintain connections in both directions.
 
 ## B. Insertion and deletion
 
-Insertion and deletion must repair links in both directions.
+In singly linked lists, we inserted and removed nodes by changing their `next` references. The same principle applies here, but we must also maintain the `prev` references introduced in the previous section. After each operation, neighbouring nodes must still agree about their connections.
 
-Imagine taking a stop out of an ordered itinerary. We'd join the stop before it to the stop after it. Leaving either direction pointing to the removed stop would give us a different itinerary depending on which way we're travelling. This is why we have to repair both neighbouring references when we delete a node.
+### Insertion
 
-To insert a new node before an existing node $q$, let $p$ be the node before $q$. When inserting at the end, $q$ is `NONE` and $p$ is tail.
+Suppose we want to insert a new node between two neighbouring nodes, `p` and `q`. Previously, we only needed to change the forward connections. Now the new node must know both of its neighbours, and each neighbour must refer back to it.
+
+::: example Insert 9
+
+~~~tikz Inserting 9 between two neighbouring nodes
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,0) {9};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {7};
+\draw[dsa arrow] (a) to[bend left=20] (b);
+\draw[dsa arrow] (b) to[bend left=20] (a);
+\draw[dsa arrow] (b) to[bend left=20] (c);
+\draw[dsa arrow] (c) to[bend left=20] (b);
+\node[dsa index] at (0,.9) {$p$};
+\node[dsa index] at (2,.9) {new};
+\node[dsa index] at (4,.9) {$q$};
+\end{tikzpicture}
+~~~
+
+First, set the new node's `prev` and `next` references to `p` and `q`. Then change `p.next` and `q.prev` to refer to the new node. The remaining connections in the list do not change.
+:::
+
+Rather than writing separate procedures for insertion at the front, at the back and in the middle, we can describe all of them using the same operation.
 
 ~~~pseudocode
 PROCEDURE insert_between(p, q, x)
@@ -60,24 +98,39 @@ PROCEDURE insert_between(p, q, x)
     n ← n + 1
 ~~~
 
-The caller supplies two neighbouring nodes, or `NONE` at an end. For an empty list both are `NONE`. The procedure changes head or tail when the new node is at an end. Otherwise it changes the adjacent nodes' connections.
+The arguments `p` and `q` identify the nodes immediately before and after the insertion position. They must be neighbouring nodes in this list, with `NONE` representing a missing neighbour at either end.
+
+| Insertion position | `p` | `q` |
+|---|---|---|
+| Front | `NONE` | `head` |
+| Back | `tail` | `NONE` |
+| Between two nodes | Predecessor | Successor |
+| Empty list | `NONE` | `NONE` |
+
+When there is no preceding node, the new node becomes `head`. When there is no following node, it becomes `tail`. In an empty list, both conditions hold, so the new node becomes both. The same procedure therefore handles every insertion position without requiring separate algorithms.
+
+### Deletion
+
+Removing a node from a singly linked list required a reference to its predecessor. This was why we defined `remove_after(p)` rather than an operation that accepted only the node to be removed. In a doubly linked list, the node itself provides both neighbouring references. Given a node `q`, we can obtain its predecessor through `q.prev` and its successor through `q.next`.
+
+To remove `q`, connect those two neighbours directly.
 
 ::: example Remove 7
 
-~~~tikz Remove 7 and reconnect 4 and 2 in both directions
+~~~tikz Removing 7 and reconnecting its neighbours in both directions
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
-\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,-1) {7};
 \node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,-1.2) {7};
 \draw[dsa edge,dashed] (a)--(b);
 \draw[dsa edge,dashed] (b)--(c);
-\draw[dsa arrow] (a) to[bend left=18] (c);
-\draw[dsa arrow] (c) to[bend left=18] (a);
-\node[dsa index,below=3mm of b] {removed};
+\draw[dsa arrow] (a) to[bend left=20] (c);
+\draw[dsa arrow] (c) to[bend left=20] (a);
+\node[dsa index] at (2,-2) {removed};
 \end{tikzpicture}
 ~~~
 
-Set 4.next to 2 and 2.prev to 4. The remaining nodes can now find each other in either direction. No other nodes need to move.
+Let `p` refer to the node containing 4, `q` to the node containing 7 and `r` to the node containing 2. Set `p.next` to `r` and `r.prev` to `p`. The remaining nodes can now reach each other in either direction. The node containing 7 is no longer part of the list.
 :::
 
 ~~~pseudocode
@@ -96,7 +149,17 @@ FUNCTION remove(q)
     RETURN q.value
 ~~~
 
-This procedure assumes $q$ belongs to the list. When $q$ is the only node, both head and tail become `NONE`. Removing a known node takes constant work because both neighbours are available. Finding that node by value or position may still take linear time.
+This procedure assumes that `q` is an existing node in the list. If `q` has no predecessor, we are removing the first node, so `head` must change. If it has no successor, we are removing the last node, so `tail` must change. When `q` is the only node, both neighbouring references are `NONE`. The procedure sets both `head` and `tail` to `NONE`, and the count becomes zero.
+
+As with singly linked lists, the pseudocode describes the changes to the list's structure. The implementation must also handle the lifetime of the removed node appropriately.
+
+### Cost of changing connections
+
+Both insertion and deletion change only a fixed number of references once the required nodes are known.
+
+Recall the problem that motivated doubly linked lists: removing the last node. Since its predecessor is now available through `tail.prev`, we can remove it directly using `remove(tail)` without traversing the list, provided the list is non-empty.
+
+We will compare the costs of these operations with those of singly linked lists and dynamic arrays in Section E.
 
 ## C. Interactive list
 
@@ -153,10 +216,11 @@ The doubly linked list also supports removing the tail in constant time, so it c
 
 ## E. Comparing costs
 
-Linked-list operation costs depend on whether we already know the node.
+We have now seen how the same sequence can be represented using a dynamic array, a singly linked list or a doubly linked list. Each representation supports similar operations, but the work required to perform them differs. Recall that arrays provide direct access by index, whereas linked lists require us to follow references. Once the required nodes are known, however, a linked list can change its connections without shifting the remaining entries.
 
-Here $n$ is the number of entries. Assume constant-cost values and allocation in the teaching model, and a stored head, tail and size count for linked lists.
+The additional `prev` reference in a doubly linked list also allows us to access a node's predecessor directly.
 
+Let $n$ be the number of entries. Assume constant-cost values and allocation, and that both linked-list implementations store `head`, `tail` and a size count.
 | Operation | Dynamic array | Singly linked | Doubly linked |
 | --- | --- | --- | --- |
 | Read by index | $O(1)$ | $O(n)$ | $O(n)$ |

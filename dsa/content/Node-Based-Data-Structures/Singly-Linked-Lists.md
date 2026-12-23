@@ -4,29 +4,63 @@ order: 10
 description: Derive linked-list traversal, insertion, deletion, reversal and implementations.
 ---
 
-## A. The list
+In the previous lesson, we saw how references allow separately stored nodes to form a logical sequence. We will now use these connections to implement a list and examine how its representation affects the cost of its operations.
 
-A singly linked list stores a value and a next reference in every node. The list keeps head, tail and a count of nodes, $n$. Initially head and tail are `NONE` and $n$ is zero. The last node's next reference is `NONE`.
+A singly linked list connects each node to its successor. Unlike an array, its structure can be modified by changing references between nodes.
 
-~~~tikz Head and tail of a singly linked list
+## A. Representing a singly linked list
+
+Recall that a node can store both a value and a reference to another node. In a singly linked list, each node contains two fields:
+
+- `value`, which stores the data belonging to the node;
+- `next`, which refers to the following node, or contains `NONE` if there is no following node.
+
+Although these connections establish the order of the entries, we still need somewhere to begin. We therefore maintain a reference to the first node, called `head`.
+
+We can also maintain a reference to the last node, called `tail`, and a count of the number of nodes, $n$.
+
+~~~tikz A singly linked list with references to its first and last nodes
 \begin{tikzpicture}
-\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
-\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
-\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
-\node[dsa index,above=4mm of a] {head};
-\node[dsa index,above=4mm of c] {tail};
-\node[dsa index,right=8mm of c] (z) {NONE};
+\node[dsa cell,minimum width=1.3cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1.3cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1.3cm] (c) at (4,0) {2};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (tail) at (4,1) {tail};
+\node[dsa index] (end) at (6,0) {NONE};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (tail)--(c);
 \draw[dsa arrow] (a)--(b);
 \draw[dsa arrow] (b)--(c);
-\draw[dsa arrow] (c)--(z);
+\draw[dsa arrow] (c)--(end);
+\node[dsa index] at (2,-.8) {$n=3$};
 \end{tikzpicture}
 ~~~
 
-Follow the arrows to read the list in order. Each arrow is a next reference; the nodes themselves don't have to sit beside one another in memory.
+Why do we maintain these additional fields? The `head` gives us a starting point from which we can reach every node. The `tail` allows us to locate the last node without traversing the entire list, while $n$ allows us to obtain the length without counting the nodes individually.
 
+Only `head` is necessary for this representation. We maintain `tail` and $n$ to make certain operations more efficient.
+
+### Representation invariants
+
+As we insert and remove nodes, certain properties must remain true:
+
+- If the list is empty, both `head` and `tail` contain `NONE`, and $n=0$.
+- If the list is non-empty, `head` refers to the first node and `tail` refers to the last node.
+- The last node's `next` reference contains `NONE`.
+- Following `next` references from `head` visits exactly $n$ distinct nodes before reaching `NONE`.
+
+These properties are called **representation invariants**. They describe the conditions that must hold for our representation to describe a valid singly linked list. When we implement an operation, we must ensure that these properties still hold after the operation finishes. Before examining how to modify a list, we will first consider how to read its entries using the connections between nodes.
 ## B. Reading and searching
 
-I'd start at head and follow next until I reach the position I'm looking for, or the list ends. We use a separate variable current for the node we're visiting, so advancing current leaves head where it was.
+Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that we can access an array entry directly when we know its index. In a linked list, an index describes a node's position in the sequence, but does not tell us where that node is stored.
+
+Instead, we begin at `head` and follow successive `next` references until we reach the node we need. Visiting nodes by following their connections is called **traversal**.
+
+We use a separate reference, `current`, to keep track of the node we are visiting. Initially, both `current` and `head` refer to the same node. Assigning `current ← current.next` changes which node `current` refers to; it does not modify either node or change `head`.
+
+### Accessing a position
+
+Since indexing begins at zero, reaching index $i$ requires following $i$ connections from `head`. Before doing so, we can use the stored count $n$ to check whether the requested index is valid.
 
 ~~~pseudocode
 FUNCTION node_at(i)
@@ -36,7 +70,36 @@ FUNCTION node_at(i)
     REPEAT i TIMES
         current ← current.next
     RETURN current
+~~~
 
+~~~tikz Accessing index 2 by following successive next references
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1.3cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1.3cm] (b) at (2,0) {7};
+\node[dsa cell,dsa highlight,minimum width=1.3cm] (c) at (4,0) {2};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (current) at (4,1) {current};
+\node[dsa index] (end) at (6,0) {NONE};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (current)--(c);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end);
+\node[dsa index] at (0,-.8) {0};
+\node[dsa index] at (2,-.8) {1};
+\node[dsa index] at (4,-.8) {2};
+\end{tikzpicture}
+~~~
+
+From our representation invariants, we know that following `next` from `head` visits exactly $n$ nodes before reaching `NONE`. Since we have already checked that $0 \le i < n$, the requested node must exist.
+
+The function returns a reference to that node. If we only need its stored value, we can read its `value` field.
+
+### Searching for a value
+
+When searching, we do not know the position of the required value in advance. We therefore examine each node's value and continue until we find a match or reach the end of the list. This is the same idea as linear search in an array. The difference is how we reach the next entry: an array advances an index, whereas a linked list follows a reference.
+
+~~~pseudocode
 FUNCTION find(value)
     current ← head
     index ← 0
@@ -48,15 +111,43 @@ FUNCTION find(value)
     RETURN NOT_FOUND
 ~~~
 
+The variable `index` records the position of the current node. If several nodes contain the requested value, the function returns the position of the first occurrence.
+
 ::: example Finding 2
-In `[4, 7, 2]`, reading index 2 follows $4 \to  7 \to  2$. Searching for 2 checks those same three nodes. Searching for 9 checks all three before reaching `NONE`. Neither operation changes the list.
+Consider the list `[4, 7, 2]`.
+
+Accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2.
+
+Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`.
+
+Neither operation modifies the list.
 :::
 
-Reading index $i$ takes $\Theta(i+1)$ work; the worst case is $\Theta(n)$. Searching also takes $O(n)$ time in the worst case. Both procedures use constant extra working storage.
+### Cost of traversal
+
+Accessing a valid index $i$ requires following $i$ references, together with a constant amount of additional work. The time complexity is therefore $\Theta(i+1)$.
+
+Searching may finish at the first node, but if the value is absent, every node must be examined.
+
+| Operation | Best-case time | Worst-case time |
+|---|---|---|
+| Access by index | $\Theta(1)$ | $\Theta(n)$ |
+| Search by value | $\Theta(1)$ | $\Theta(n)$ |
+
+Both operations use $\Theta(1)$ auxiliary space because they maintain only a fixed number of variables, regardless of the number of nodes visited.
+
+This explains an important difference between arrays and linked lists. Both represent ordered sequences, but the underlying representation determines the cost of reaching an entry.
 
 ### Recursive traversal
 
-A list beginning at $p$ consists of its first node and the remaining list beginning at `p.next`. Using the [base and recursive cases](/DSA-Guide/Recursion/Understanding-Recursion/), we can count the nodes:
+In the Recursion chapter, we expressed the sum of an array in terms of a smaller part of that array. We can describe a linked list in a similar way.
+
+A sequence of nodes beginning at `p` consists of the current node and the remaining sequence beginning at `p.next`. If `p` is `NONE`, the remaining sequence is empty.
+
+Let `count(p)` return the number of nodes reachable from `p` by following `next` references.
+
+- If `p` is `NONE`, there are no remaining nodes.
+- Otherwise, there is one current node, together with however many nodes follow it.
 
 ~~~pseudocode
 FUNCTION count(p)
@@ -65,15 +156,25 @@ FUNCTION count(p)
     RETURN 1 + count(p.next)
 ~~~
 
-Follow $4 \to  7 \to  2$ through the calls. The last one returns zero; as we work back towards the beginning, the earlier calls return 1, 2 and 3. The time is linear in the number of nodes. The call stack uses linear working space, whereas an ordinary loop counts the nodes with constant working space. In our implementation we've kept the count as part of the list, so we can read its size in constant time.
+Each recursive call moves one node closer to the end of the list. Unlike our earlier array examples, we do not need to decrease an integer parameter explicitly. Following `next` reduces the number of remaining nodes.
+
+The representation invariants guarantee that this process eventually reaches `NONE`, which is our base case.
+
+For the list `[4, 7, 2]`, the calls follow the references towards `NONE`. During unwinding, each call adds one to the result returned by the smaller call.
+
+The recursive algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space for its call frames. An iterative traversal can count the same nodes using $\Theta(1)$ auxiliary space. In our list representation, however, we already maintain the count $n$. We can therefore obtain the length directly in $\Theta(1)$ time without performing either traversal. We have only followed existing references. To insert or remove nodes, we will need to change those references while preserving the representation invariants established earlier.
 
 ## C. Insertion
 
-Insertion connects a new node into the existing chain.
+In the previous section, we followed existing references to reach a node without modifying the list. We will now change those references to introduce a new node into the sequence.
 
-Imagine a one-way walking trail whose signposts identify the next stop. To insert a new stop after $B$, remember the stop that $B$ used to point to. The new stop should point there, and $B$ should point to the new stop. You do not need to rewrite the rest of the trail. Losing the old destination before saving it would leave the remainder of the route inaccessible. This is why the order of the two assignment steps matters.
+Inserting an entry near the beginning of an array may require shifting the entries that follow it. A linked list determines its order through references rather than neighbouring memory positions. We can therefore insert a node by changing a small number of references, without moving the existing nodes.
 
-To insert at the front, first make a new node that points to the old head, then change head to refer to the new node.
+However, changing a reference can make part of the list unreachable. Before replacing a connection, we must ensure that we retain access to the nodes that follow it. Throughout these operations, assume that `NEW NODE(x)` creates a node with value `x` and an initial `next` reference of `NONE`.
+
+### Inserting at the front
+
+The `head` reference identifies the first node. To insert a new first node, we connect it to the existing head before changing `head` itself.
 
 ~~~pseudocode
 PROCEDURE push_front(x)
@@ -85,7 +186,30 @@ PROCEDURE push_front(x)
     n ← n + 1
 ~~~
 
-When the list was empty, the new node is both the first and last node. To append, use tail directly instead of searching for the last node.
+~~~tikz The new node points to the old head before becoming the new head
+\begin{tikzpicture}
+\node[dsa cell,dsa highlight,minimum width=1cm] (x) at (0,0) {9};
+\node[dsa cell,minimum width=1cm] (a) at (2,0) {4};
+\node[dsa cell,minimum width=1cm] (b) at (4,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (6,0) {2};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (old) at (2,1) {old head};
+\node[dsa index] (tail) at (6,1) {tail};
+\node[dsa index] (end) at (8,0) {NONE};
+\draw[dsa arrow] (head)--(x);
+\draw[dsa arrow] (tail)--(c);
+\draw[dsa arrow] (x)--(a);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end);
+\end{tikzpicture}
+~~~
+
+The order of the first two reference assignments matters. By setting `new.next ← head` first, we preserve the connection to the existing sequence. We can then safely replace `head` with `new`. If the list was empty, the new node is both the first and last node, so `head` and `tail` must refer to the same node. Otherwise, the last node remains unchanged. Finally, we increase $n$ to preserve the stored count.
+
+### Inserting at the back
+
+To append a node, we need to change the `next` reference of the current last node. Reaching an arbitrary node required traversal from `head`. Without a stored `tail` reference, we would also need to traverse the list to find its last node. Maintaining `tail` allows us to reach that node directly.
 
 ~~~pseudocode
 PROCEDURE push_back(x)
@@ -98,9 +222,37 @@ PROCEDURE push_back(x)
     n ← n + 1
 ~~~
 
-To insert after a known node $p$, keep its old next reference before replacing it.
+~~~tikz The old tail is connected to the new node, which becomes the new tail
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa cell,dsa highlight,minimum width=1cm] (x) at (6,0) {9};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (old) at (4,1) {old tail};
+\node[dsa index] (tail) at (6,1) {tail};
+\node[dsa index] (end) at (8,0) {NONE};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (tail)--(x);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(x);
+\draw[dsa arrow] (x)--(end);
+\end{tikzpicture}
+~~~
+
+If the list is empty, there is no existing last node to modify. We instead set `head` to the new node. In both cases, the new node becomes the last node and its `next` reference remains `NONE`. This is an example of maintaining additional information to reduce the cost of an operation. The `tail` reference requires constant additional storage, but reduces the time needed to append from $\Theta(n)$ to $\Theta(1)$.
+
+### Inserting after a known node
+
+Suppose we already have a reference `p` to a node in the list. We want to insert a new node immediately after it. The nodes that originally followed `p` must now follow the new node instead. We can achieve this with two reference assignments:
+
+1. Set `new.next` to the node currently referenced by `p.next`.
+2. Set `p.next` to the new node.
 
 ::: example Insert 9
+
+Consider inserting 9 after the first node of the list `[4, 7, 2]`.
 
 ~~~tikz Insert a node containing 9 between nodes containing 4 and 7
 \begin{tikzpicture}
@@ -111,10 +263,12 @@ To insert after a known node $p$, keep its old next reference before replacing i
 \draw[dsa arrow] (a)--(x);
 \draw[dsa arrow] (x)--(b);
 \node[dsa index] at (2,.45) {old connection};
+\node[dsa index] at (3.5,-1) {1};
+\node[dsa index] at (.5,-1) {2};
 \end{tikzpicture}
 ~~~
 
-Set the new node's next to 7, then set the next reference of 4 to the new node. If we overwrite 4.next first without saving the old reference, we may lose our way to the rest of the list.
+First, `new.next ← p.next` connects the new node to the node containing 7. Then, `p.next ← new` replaces the original connection from the node containing 4. The resulting sequence is `[4, 9, 7, 2]`. The existing nodes remain in memory and retain their relative order. If we replace `p.next` before preserving its original reference, we may lose access to the remainder of the list.
 :::
 
 ~~~pseudocode
@@ -127,11 +281,42 @@ PROCEDURE insert_after(p, x)
     n ← n + 1
 ~~~
 
-Here $p$ must be a known node in this list. The connection changes take constant work. Inserting at an arbitrary index also requires finding the preceding node, which can take linear time.
+Here, `p` must refer to an existing node in this list. If `p` is the last node, inserting after it is equivalent to appending. We must therefore update `tail` as well. Otherwise, neither `head` nor `tail` needs to change.
+
+### Cost of insertion
+
+Each of these procedures creates one node and performs a fixed number of reference assignments. Assuming constant-time node creation, their running time does not depend on the length of the list. However, inserting at a known position and inserting after a known node are different operations. To insert at index $i$, where $0 < i < n$, we must first locate the preceding node using `node_at(i-1)`. Only then can we call `insert_after`.
+
+The traversal may take linear time, even though changing the connections takes constant time.
+
+| Operation | Time complexity |
+|---|---|
+| Insert at the front | $\Theta(1)$ |
+| Insert at the back with `tail` | $\Theta(1)$ |
+| Insert after a known node | $\Theta(1)$ |
+| Insert at an arbitrary index (worst case) | $\Theta(n)$ |
+
+Each operation requires constant auxiliary space, apart from the storage for the new node itself. Compare these costs with insertion into a dynamic array:
+
+| Operation | Dynamic array | Singly linked list |
+|---|---|---|
+| Insert at the front | $\Theta(n)$ | $\Theta(1)$ |
+| Append | Amortised $\Theta(1)$ | $\Theta(1)$ |
+| Insert at an arbitrary index (worst case) | $\Theta(n)$ | $\Theta(n)$ |
+
+Although both representations have linear worst-case insertion at an arbitrary index, they perform different work. An array may need to shift existing entries, whereas a linked list may need to traverse existing nodes. Once we have located the preceding node, insertion into a linked list requires only a constant amount of work. 
+
+Insertion introduces a node by redirecting existing connections. Deletion uses the same principle in reverse: we redirect a connection so that it bypasses a node we no longer need.
 
 ## D. Deletion
 
-Removing the first node means moving head to the next node. Save the value before removing it. If the list becomes empty, clear tail too.
+In the previous section, we inserted a node by redirecting references so that the existing sequence passed through it. To remove a node, we do the reverse: redirect a reference so that the sequence bypasses it. Recall that deleting an entry from an array may require shifting the entries that follow it. In a linked list, the remaining nodes can stay where they are in memory. We only need to change the connections that determine their order.
+
+As with insertion, the cost of finding the relevant node is separate from the cost of changing its connections.
+
+### Removing the first node
+
+Since `head` identifies the first node, we can remove that node by moving `head` to its successor. We keep a reference to the original head so that we can still access its value after changing the list.
 
 ~~~pseudocode
 FUNCTION pop_front()
@@ -145,9 +330,34 @@ FUNCTION pop_front()
     RETURN old.value
 ~~~
 
-To remove a node from the middle, we need its predecessor: the node immediately before it.
+~~~tikz Moving head to the second node removes the first node from the sequence
+\begin{tikzpicture}
+\node[dsa cell,fill=black!5,draw=black!20,text=black!40,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index] (head) at (2,1) {head};
+\node[dsa index] (tail) at (4,1) {tail};
+\node[dsa index] (end) at (6,0) {NONE};
+\node[dsa index] at (0,-.7) {removed};
+\draw[dsa edge,dashed] (a)--(b);
+\draw[dsa arrow] (head)--(b);
+\draw[dsa arrow] (tail)--(c);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end);
+\end{tikzpicture}
+~~~
 
-~~~tikz Removing node 9 by connecting 4 directly to 7
+If the list originally contained one node, moving `head` to `old.next` makes it `NONE`. We must also clear `tail`, since an empty list has neither a first nor a last node. Finally, we decrease $n$ to preserve the stored count. Since we already have direct access to the first node through `head`, no traversal is necessary.
+
+### Removing after a known node
+
+Suppose we want to remove a node somewhere within the list. Changing the node's own `next` reference is not enough, because the preceding node would still point to it. We need access to its predecessor: the node immediately before it in the sequence. If `p` refers to the predecessor, then `p.next` identifies the node to remove, and `p.next.next` identifies the node that should follow `p` afterwards.
+
+::: example Remove 9
+
+We can restore the original sequence of `[4, 9, 7, 2]` by removing the node containing 9.
+
+~~~tikz Removing the node containing 9 by connecting 4 directly to 7
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
 \node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,0) {9};
@@ -156,8 +366,14 @@ To remove a node from the middle, we need its predecessor: the node immediately 
 \draw[dsa edge,dashed] (b)--(c);
 \draw[dsa arrow] (a) to[bend left=40] (c);
 \node[dsa index,below=3mm of b] {removed};
+\node[dsa index] at (0,-.7) {$p$};
 \end{tikzpicture}
 ~~~
+
+First, `old ← p.next` keeps a reference to the node containing 9. Then, `p.next ← old.next` connects the node containing 4 directly to the node containing 7.
+
+Following the references from `head` now gives `[4, 7, 2]`. The node containing 9 is no longer part of the list, and the remaining nodes retain their original order.
+:::
 
 ~~~pseudocode
 FUNCTION remove_after(p)
@@ -171,9 +387,53 @@ FUNCTION remove_after(p)
     RETURN old.value
 ~~~
 
-In C++, the removed node must be released by its owner; in Python, objects with no remaining references can be reclaimed automatically. Our C++ implementation owns the allocated nodes and deletes them explicitly. A node reference must not be used after the owning list has deleted that node.
+Here, `p` must refer to an existing node in this list. If the removed node was the last node, its predecessor becomes the new tail. Otherwise, neither `head` nor `tail` needs to change.
 
-Removing the tail of a singly linked list is not generally constant time, even when we store tail. We still need to find the node before it.
+### Removing the last node
+
+When we introduced `push_back`, storing `tail` allowed us to append a node without traversing the list. Does storing `tail` also allow us to remove the last node in constant time?
+
+A singly linked list only stores references in the forward direction. Although `tail` identifies the last node, it does not identify its predecessor.
+
+~~~tikz The tail reference identifies the last node but gives no direct access to its predecessor
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index] (head) at (0,1) {head};
+\node[dsa index] (tail) at (4,1) {tail};
+\node[dsa index] (end) at (6,0) {NONE};
+\node[dsa index] at (2,-.7) {predecessor};
+\draw[dsa arrow] (head)--(a);
+\draw[dsa arrow] (tail)--(c);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end);
+\end{tikzpicture}
+~~~
+
+To remove the last node of a list containing at least two nodes, we must first find the node whose `next` reference points to `tail`. We can then use `remove_after` on that node. Finding the predecessor requires traversal from `head`, which takes linear time. This explains why insertion and deletion at the back of a singly linked list have different time complexities, even though both operations modify only a small number of references.
+
+### Cost of deletion
+
+As with insertion, we distinguish between locating the relevant node and modifying the list.
+
+| Operation | Time complexity |
+|---|---|
+| Remove the first node | $\Theta(1)$ |
+| Remove after a known node | $\Theta(1)$ |
+| Remove the last node (worst case) | $\Theta(n)$ |
+| Remove at an arbitrary index (worst case) | $\Theta(n)$ |
+
+Each operation uses constant auxiliary space. Once we have access to the predecessor, removing a node requires only a constant number of reference assignments.
+
+### Releasing removed nodes
+
+Removing a node from the sequence and releasing its memory are separate operations. Redirecting a reference changes which nodes belong to the list, but does not necessarily destroy the removed node.
+
+In C++, our implementation owns its allocated nodes and must release them explicitly. We must save the removed node's value before deleting it, and any remaining references to the deleted node must no longer be used. In Python, an object can be reclaimed automatically once it is no longer reachable. The pseudocode above describes the changes to the list itself. The language-specific implementations handle memory management.
+
+The difficulty of removing the last node comes from the direction of the connections. In [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), we will see how storing an additional reference to the preceding node changes the cost of this operation.
 
 ## E. Interactive list
 
@@ -185,11 +445,47 @@ singly-linked
 
 ## F. Reversing connections
 
-Reversing a singly linked list changes the direction of every next reference.
+Reversing a singly linked list changes the direction of its connections without moving the nodes or changing their stored values.
 
-In a directed network, reversing each arrow reverses the direction of travel. A singly linked list is a particularly simple directed path. We can turn its arrows around one at a time, but after changing an arrow we need some other way to reach the still-unprocessed part. Keep three pieces of information: the already reversed prefix, the current node and the original next node. The last of these preserves our route into the remaining list.
+~~~tikz The same nodes before and after reversing their connections
+\begin{tikzpicture}
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index] at (0,.7) {head};
+\node[dsa index] at (4,.7) {tail};
+\node[dsa index] (end1) at (6,0) {NONE};
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end1);
 
-An array can be reversed by swapping values. In a linked list, we can reverse the next references instead. We must remember where to continue before changing each connection.
+\node[dsa cell,minimum width=1cm] (d) at (0,-2) {4};
+\node[dsa cell,minimum width=1cm] (e) at (2,-2) {7};
+\node[dsa cell,minimum width=1cm] (f) at (4,-2) {2};
+\node[dsa index] at (0,-1.3) {tail};
+\node[dsa index] at (4,-1.3) {head};
+\node[dsa index] (end2) at (-2,-2) {NONE};
+\draw[dsa arrow] (f)--(e);
+\draw[dsa arrow] (e)--(d);
+\draw[dsa arrow] (d)--(end2);
+\end{tikzpicture}
+~~~
+
+The old head becomes the new tail, and the old tail becomes the new head. The number of nodes remains unchanged.
+
+### Preserving the remaining list
+
+During insertion, we saved the original next reference before replacing it. The same principle applies here. Suppose `current` refers to the node containing 7. If we change its next reference to point back to 4, we can no longer reach 2 through that node. We must save the original next reference before reversing the connection.
+
+We use the following variables:
+
+| Variable | Purpose |
+|---|---|
+| `previous` | The first node of the already reversed part |
+| `current` | The next node whose connection needs reversing |
+| `following` | The original successor of the current node |
+
+Initially, `previous` is `NONE` because no nodes have been reversed, and `current` refers to `head`. At each iteration, save the original successor, reverse the current connection and advance to the next node.
 
 ~~~pseudocode
 PROCEDURE reverse()
@@ -204,9 +500,67 @@ PROCEDURE reverse()
     head ← previous
 ~~~
 
-For $4 \to  7 \to  2$, first make 4 point to `NONE`, then make 7 point to 4, then make 2 point to 7. The old head becomes tail. The new head is 2. The saved following reference prevents losing the unprocessed part.
+::: example Reversing a list
 
-Each node is visited once, so time is $\Theta(n)$ and auxiliary space is $\Theta(1)$.
+Consider the list `[4, 7, 2]`.
+
+~~~tikz The reversed part grows by one node at each iteration
+\begin{tikzpicture}
+\foreach \r in {0,1,2,3}{
+  \node[dsa cell,minimum width=1cm] (a\r) at (0,-1.6*\r) {4};
+  \node[dsa cell,minimum width=1cm] (b\r) at (2,-1.6*\r) {7};
+  \node[dsa cell,minimum width=1cm] (c\r) at (4,-1.6*\r) {2};
+}
+\node[dsa index] (end0) at (6,0) {NONE};
+\draw[dsa arrow] (a0)--(b0);
+\draw[dsa arrow] (b0)--(c0);
+\draw[dsa arrow] (c0)--(end0);
+\node[dsa index] at (0,.6) {current};
+
+\node[dsa index] (end1) at (-2,-1.6) {NONE};
+\node[dsa index] (end2) at (6,-1.6) {NONE};
+\draw[dsa arrow] (a1)--(end1);
+\draw[dsa arrow] (b1)--(c1);
+\draw[dsa arrow] (c1)--(end2);
+\node[dsa index] at (0,-1) {previous};
+\node[dsa index] at (2,-1) {current};
+
+\node[dsa index] (end3) at (-2,-3.2) {NONE};
+\node[dsa index] (end4) at (6,-3.2) {NONE};
+\draw[dsa arrow] (b2)--(a2);
+\draw[dsa arrow] (a2)--(end3);
+\draw[dsa arrow] (c2)--(end4);
+\node[dsa index] at (2,-2.6) {previous};
+\node[dsa index] at (4,-2.6) {current};
+
+\node[dsa index] (end5) at (-2,-4.8) {NONE};
+\draw[dsa arrow] (c3)--(b3);
+\draw[dsa arrow] (b3)--(a3);
+\draw[dsa arrow] (a3)--(end5);
+\node[dsa index] at (4,-4.2) {previous};
+\node[dsa index] at (6,-4.8) {current = NONE};
+\end{tikzpicture}
+~~~
+
+After the first iteration, 4 points to `NONE`, and `current` refers to 7.
+
+After the second iteration, 7 points back to 4, and `current` refers to 2.
+
+After the final iteration, 2 points back to 7, and `current` becomes `NONE`.
+
+All connections have now been reversed. Setting `head` to `previous` gives the sequence `[2, 7, 4]`.
+
+:::
+
+### Why the algorithm works
+
+At the beginning of each iteration, the nodes already visited form a reversed list beginning at `previous`. The nodes still to be visited form the remaining original list beginning at `current`. Each iteration moves one node from the remaining part to the front of the reversed part. Saving `following` ensures that the remaining nodes are still accessible after the connection changes. When `current` becomes `NONE`, no unprocessed nodes remain. The entire reversed list begins at `previous`.
+
+The same algorithm also handles empty lists and lists containing a single node without requiring separate cases.
+
+### Time and space complexity
+
+As with reading and searching, we visit each node once. Each iteration performs a constant amount of work, so reversing a list of $n$ nodes takes $\Theta(n)$ time for growing $n$. The algorithm only keeps a fixed number of additional references, regardless of the length of the list. Its auxiliary space is therefore $\Theta(1)$.
 
 ## G. Implementations
 
