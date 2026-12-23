@@ -1,0 +1,54 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\foreach \r in {0,1,2,3}{
+  \node[dsa cell,minimum width=1cm] (a\r) at (0,-1.6*\r) {4};
+  \node[dsa cell,minimum width=1cm] (b\r) at (2,-1.6*\r) {7};
+  \node[dsa cell,minimum width=1cm] (c\r) at (4,-1.6*\r) {2};
+}
+\node[dsa index] (end0) at (6,0) {NONE};
+\draw[dsa arrow] (a0)--(b0);
+\draw[dsa arrow] (b0)--(c0);
+\draw[dsa arrow] (c0)--(end0);
+\node[dsa index] at (0,.6) {current};
+
+\node[dsa index] (end1) at (-2,-1.6) {NONE};
+\node[dsa index] (end2) at (6,-1.6) {NONE};
+\draw[dsa arrow] (a1)--(end1);
+\draw[dsa arrow] (b1)--(c1);
+\draw[dsa arrow] (c1)--(end2);
+\node[dsa index] at (0,-1) {previous};
+\node[dsa index] at (2,-1) {current};
+
+\node[dsa index] (end3) at (-2,-3.2) {NONE};
+\node[dsa index] (end4) at (6,-3.2) {NONE};
+\draw[dsa arrow] (b2)--(a2);
+\draw[dsa arrow] (a2)--(end3);
+\draw[dsa arrow] (c2)--(end4);
+\node[dsa index] at (2,-2.6) {previous};
+\node[dsa index] at (4,-2.6) {current};
+
+\node[dsa index] (end5) at (-2,-4.8) {NONE};
+\draw[dsa arrow] (c3)--(b3);
+\draw[dsa arrow] (b3)--(a3);
+\draw[dsa arrow] (a3)--(end5);
+\node[dsa index] at (4,-4.2) {previous};
+\node[dsa index] at (6,-4.8) {current = NONE};
+\end{tikzpicture}
+\end{document}

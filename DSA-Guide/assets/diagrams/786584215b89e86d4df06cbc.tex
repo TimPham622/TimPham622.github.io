@@ -18,17 +18,13 @@
 \begin{document}
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
-\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
-\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
-\node[dsa index,above=5mm of a] {head};
-\node[dsa index,above=5mm of c] {tail};
-\node[dsa index,left=7mm of a] (l) {NONE};
-\node[dsa index,right=7mm of c] (r) {NONE};
-\draw[dsa arrow] (a) to[bend left=22] (b);
-\draw[dsa arrow] (b) to[bend left=22] (a);
-\draw[dsa arrow] (b) to[bend left=22] (c);
-\draw[dsa arrow] (c) to[bend left=22] (b);
-\draw[dsa arrow] (a)--(l);
-\draw[dsa arrow] (c)--(r);
+\node[dsa cell,minimum width=1cm] (b) at (4,0) {7};
+\node[dsa cell,dsa highlight,minimum width=1cm] (x) at (2,-1.2) {9};
+\draw[dsa edge,dashed] (a)--(b);
+\draw[dsa arrow] (a)--(x);
+\draw[dsa arrow] (x)--(b);
+\node[dsa index] at (2,.45) {old connection};
+\node[dsa index] at (3.5,-1) {1};
+\node[dsa index] at (.5,-1) {2};
 \end{tikzpicture}
 \end{document}

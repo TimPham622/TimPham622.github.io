@@ -18,11 +18,23 @@
 \begin{document}
 \begin{tikzpicture}
 \node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
-\node[dsa cell,minimum width=1cm] (b) at (4,0) {7};
-\node[dsa cell,dsa highlight,minimum width=1cm] (x) at (2,-1.2) {9};
-\draw[dsa edge,dashed] (a)--(b);
-\draw[dsa arrow] (a)--(x);
-\draw[dsa arrow] (x)--(b);
-\node[dsa index] at (2,.45) {old connection};
+\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index] at (0,.7) {head};
+\node[dsa index] at (4,.7) {tail};
+\node[dsa index] (end1) at (6,0) {NONE};
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (c)--(end1);
+
+\node[dsa cell,minimum width=1cm] (d) at (0,-2) {4};
+\node[dsa cell,minimum width=1cm] (e) at (2,-2) {7};
+\node[dsa cell,minimum width=1cm] (f) at (4,-2) {2};
+\node[dsa index] at (0,-1.3) {tail};
+\node[dsa index] at (4,-1.3) {head};
+\node[dsa index] (end2) at (-2,-2) {NONE};
+\draw[dsa arrow] (f)--(e);
+\draw[dsa arrow] (e)--(d);
+\draw[dsa arrow] (d)--(end2);
 \end{tikzpicture}
 \end{document}

@@ -17,12 +17,18 @@
 }
 \begin{document}
 \begin{tikzpicture}
-\draw[dsa edge] (0,0) circle (1.4cm);
-\foreach \i in {0,...,5}{\fill[dsaedge] ({60*\i}:1.4cm) circle (2pt);}
-\node[dsa node,dsa highlight] at (0:1.4cm) {S};
-\node[dsa node] at (120:1.4cm) {F};
-\draw[dsa arrow,thick] (10:1.75cm) arc (10:65:1.75cm);
-\draw[dsa arrow,thick] (130:1.75cm) arc (130:245:1.75cm);
-\node[font=\small] at (0,0) {Repeated route};
+\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
+\node[dsa index] at (0,.9) {head};
+\node[dsa index] at (4,.9) {tail};
+\node[dsa index] (leftend) at (-1.7,0) {NONE};
+\node[dsa index] (rightend) at (5.7,0) {NONE};
+\draw[dsa arrow] (a) to[bend left=20] (b);
+\draw[dsa arrow] (b) to[bend left=20] (a);
+\draw[dsa arrow] (b) to[bend left=20] (c);
+\draw[dsa arrow] (c) to[bend left=20] (b);
+\draw[dsa arrow] (a)--(leftend);
+\draw[dsa arrow] (c)--(rightend);
 \end{tikzpicture}
 \end{document}

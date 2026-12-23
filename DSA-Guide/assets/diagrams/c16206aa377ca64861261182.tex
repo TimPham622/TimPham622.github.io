@@ -17,14 +17,17 @@
 }
 \begin{document}
 \begin{tikzpicture}
-\node[dsa cell,minimum width=1cm] (a) at (0,0) {4};
-\node[dsa cell,minimum width=1cm] (b) at (2,0) {7};
+\node[dsa cell,fill=black!5,draw=black!20,text=black!40,minimum width=1cm] (a) at (0,0) {4};
+\node[dsa cell,dsa highlight,minimum width=1cm] (b) at (2,0) {7};
 \node[dsa cell,minimum width=1cm] (c) at (4,0) {2};
-\node[dsa index,above=4mm of a] {head};
-\node[dsa index,above=4mm of c] {tail};
-\node[dsa index,right=8mm of c] (z) {NONE};
-\draw[dsa arrow] (a)--(b);
+\node[dsa index] (head) at (2,1) {head};
+\node[dsa index] (tail) at (4,1) {tail};
+\node[dsa index] (end) at (6,0) {NONE};
+\node[dsa index] at (0,-.7) {removed};
+\draw[dsa edge,dashed] (a)--(b);
+\draw[dsa arrow] (head)--(b);
+\draw[dsa arrow] (tail)--(c);
 \draw[dsa arrow] (b)--(c);
-\draw[dsa arrow] (c)--(z);
+\draw[dsa arrow] (c)--(end);
 \end{tikzpicture}
 \end{document}
