@@ -78,7 +78,7 @@ FUNCTION longest_unique(s)
     RETURN best
 ~~~
 
-Each character enters the window once and leaves at most once. The total number of additions and removals is therefore at most twice the string length. This gives $O(n)$ time and $O(1)$ extra space for a fixed alphabet. The same idea works for larger alphabets with the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps).
+Each character enters the window once and leaves at most once. The total number of additions and removals is therefore at most twice the string length. This gives $O(n)$ time and $O(1)$ extra space for a fixed alphabet. The same idea works for larger alphabets with the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/Interview-Applications/#e-sliding-windows-with-frequency-maps).
 
 ## C. When shrinking a window works
 
@@ -143,7 +143,7 @@ For [1,-1,1] and $k=1$, the prefix sums are [0,1,0,1].
 
 Each comparison takes constant time, but there are quadratically many pairs. We can rearrange $P[r]-P[l]=k$ into $P[l]=P[r]-k$. Instead of checking every earlier prefix, it would be useful to know how many times the required value has appeared.
 
-The [Hash tables lesson on array patterns](/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/#g-array-patterns-with-maps) derives that faster method after introducing maps. The implementation here uses the quadratic prefix-pair method so it only depends on arrays.
+The [Hash tables lesson on array patterns](/DSA-Guide/Hash-Tables/Interview-Applications/#f-prefix-sums-with-frequency-maps) derives that faster method after introducing maps. The implementation here uses the quadratic prefix-pair method so it only depends on arrays.
 
 ## E. Difference arrays
 
