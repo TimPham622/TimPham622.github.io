@@ -684,7 +684,6 @@ seen.discard(12)
 assert not seen
 ~~~
 
-You will rarely need to build a hash table yourself in an interview unless implementation is the question. Once the underlying operations are familiar, you can concentrate on choosing the right keys and values. The [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/) develops that skill.
 
 We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
 

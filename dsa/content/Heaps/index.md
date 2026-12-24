@@ -3,35 +3,60 @@ title: Heaps
 group: Data structures
 order: 10
 ---
-In simple terms, a heap is designed to keep track of the single highest/lowest item, and you don't care about the rest. Hence, it is faster.
 
-Imagine a competition with many scores arriving at different times. We do not necessarily need a complete leaderboard after each new score; we may only need the current winner. That is a smaller question than sorting all scores. A heap is designed to maintain that answer while allowing new values and removals. The structure keeps just enough ordering to locate the extreme value quickly.
+In the [Trees chapter](/DSA-Guide/Trees/), we used binary search trees to maintain ordered collections of keys.
 
-Imagine that a computer has several jobs waiting to run, and each job has an urgency score. It needs to select the most urgent job, then select the next most urgent job after new jobs arrive. Sorting the entire waiting list after every change would do more work than necessary.
+But what if we only need to retrieve the smallest or largest value repeatedly?
 
-A heap is a way to organise values so that the largest or smallest is always easy to find. Recall the binary tree terminology from [Tree structure](/DSA-Guide/Trees/Structure/). A binary heap uses a complete binary tree with a weaker ordering rule than a BST: it compares parents with children, rather than placing all smaller keys in one subtree and all larger keys in the other.
+Imagine a computer with several tasks waiting to run. Each task has a priority, and new tasks can arrive at any time.
+
+The computer needs to select the task with the highest priority, remove it and then select the next highest-priority task.
+
+Maintaining a completely sorted collection would provide more information than we need.
+
+A heap maintains just enough ordering to make an extreme value immediately accessible.
+
+## Binary heaps
+
+A binary heap combines two properties:
+
+- A complete binary tree shape.
+- An ordering rule between parents and their children.
+
+Recall from [Tree structure](/DSA-Guide/Trees/Structure/) that a complete binary tree fills each level before starting the next, with the final level filled from left to right.
 
 ~~~heap
 {"values":[18,12,7,5,9,2],"highlight":[0],"caption":"A max-heap. The largest value is stored at the root."}
 ~~~
 
-In a max-heap, a parent is at least as large as either of its children. In a min-heap, a parent is at most as large as either child.
+There are two common types of binary heap.
 
-A heap is not necessarily sorted. Its ordering is just strong enough to make one extreme value immediately available.
+| Type | Parent-child rule | Root contains |
+| --- | --- | --- |
+| Max-heap | Parent ≥ child | Largest value |
+| Min-heap | Parent ≤ child | Smallest value |
 
-For example, in the pictured max-heap, 18 is at the top. The 7 on the right is smaller than the 9 elsewhere in the tree. That is allowed: the rule compares a parent with its own children, not every possible pair. We only need the rule to ensure that the top value is the largest.
+Unlike a binary search tree, a heap does not separate smaller and larger keys into different subtrees.
 
-The [Arrays chapter](/DSA-Guide/Arrays/) explains indexed access, appending and removing the last value. The construction lesson shows how to create this arrangement in an array. The priority queue lesson shows how to add and remove items without rebuilding the entire heap.
+The pictured max-heap contains 7 in its right subtree and 9 in its left subtree. This is allowed because the heap property does not require siblings or separate subtrees to be ordered relative to one another.
+
+This weaker ordering is sufficient when we only need to access an extreme value.
+
+## What a heap supports
 
 | Operation | Binary heap time |
 | --- | --- |
-| Inspect the minimum or maximum | $O(1)$ |
-| Insert a value | $O(\log n)$, excluding occasional array resizing |
-| Remove the root | $O(\log n)$ |
-| Build a heap from an array | $O(n)$ |
-| Search for an arbitrary value | $O(n)$ in the worst case |
+| Inspect the root | $\Theta(1)$ |
+| Insert a value | $O(\log(n+1))$ |
+| Remove the root | $O(\log(n+1))$ |
+| Build a heap from an array | $\Theta(n)$ |
+| Search for an arbitrary value | $O(n)$ worst case |
 
-Here $n$ is the number of elements.
+Here $n$ is the number of elements. The insertion bound excludes occasional dynamic-array resizing.
+
+The complete tree shape allows us to store a binary heap directly in an array, without allocating separate nodes or storing child references.
+
+We will first develop this representation and learn how to construct a heap. We will then use heaps to implement priority queues, where elements are removed according to priority rather than arrival order.
 
 ~~~context
 {
@@ -40,7 +65,7 @@ Here $n$ is the number of elements.
   "caption": "Edsger W. Dijkstra, Dutch computer scientist and originator of the shortest-path algorithm that bears his name.",
   "paragraphs": [
     "Imagine a navigation program that is exploring possible routes through a city. It must repeatedly select the unprocessed location with the smallest known distance from its starting point.",
-    "A min-heap can provide this operation efficiently in modern implementations of Dijkstra's algorithm. The heap does not need to sort all locations; it only needs to make the smallest tentative distance accessible. Dijkstra's original algorithm predates the binary heap."
+    "A min-heap can provide this operation efficiently in modern implementations of Dijkstra's algorithm. The heap does not need to maintain every location in sorted order; it needs to make the smallest tentative distance accessible."
   ],
   "reference": {
     "label": "Further reading: Dijkstra’s algorithm",
@@ -48,4 +73,3 @@ Here $n$ is the number of elements.
   }
 }
 ~~~
-

@@ -4,37 +4,80 @@ group: Data structures
 order: 11
 ---
 
-A trie stores keys by sharing their common prefixes.
+A hash table can efficiently determine whether a complete key exists.
 
+However, suppose we type `ca` into a search box and want to find every stored word beginning with those letters.
 
-Think about typing "ca" into a search box. We'd like suggestions starting with those letters without checking the entire dictionary. A hash table can tell us whether a complete word is present, but it doesn't naturally give us all the words with that beginning.
+A hash table does not organise keys according to their common beginnings.
+
+A trie is a tree structure that stores strings by sharing their common prefixes.
 
 ## A. Sharing prefixes
 
-Keys with the same prefix follow the same initial path.
+::: definition Prefix
+A prefix of a string consists of its first zero or more characters.
+:::
 
-A probability tree also shares common beginnings. The outcomes SFS and SFF have the same first two outcomes, so we draw those two edges only once. A trie uses the same principle for characters. Words beginning with the same letters can share the same path, and branch only when their next letters differ. Unlike a probability tree, not every possible sequence needs to exist, and a complete word can end at a node that still has children.
+For example, the prefixes of `cat` are `""`, `c`, `ca` and `cat`.
 
-A prefix is the beginning of a string. The words cat, car and care share the prefix ca. A trie, pronounced like "try", represents each prefix as a path from a root. Store one connection for each next character.
+The words `cat`, `car` and `care` all share the prefix `ca`.
 
-~~~tikz Trie containing cat, car, care and dog; amber nodes mark completed words
+Instead of storing a separate path for each word, we can share the first two character positions and branch only when the next characters differ.
+
+~~~tikz Trie containing cat, car, care and dog; highlighted nodes mark complete words
 \begin{tikzpicture}
-\node[dsa node] (r) at (0,0) {$\epsilon$};
-\node[dsa node] (c) at (-2,-1) {c};
-\node[dsa node] (d) at (2,-1) {d};
-\node[dsa node] (a) at (-2,-2) {a};
-\node[dsa node] (o) at (2,-2) {o};
-\node[dsa node,dsa highlight] (t) at (-3,-3) {t};
-\node[dsa node,dsa highlight] (rr) at (-1,-3) {r};
-\node[dsa node,dsa highlight] (g) at (2,-3) {g};
-\node[dsa node,dsa highlight] (e) at (-1,-4) {e};
-\foreach \x/\y in {r/c,r/d,c/a,d/o,a/t,a/rr,o/g,rr/e}{\draw[dsa edge] (\x)--(\y);}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (c) at (-2,-1) {c};
+  \node[dsa node] (d) at (2,-1) {d};
+  \node[dsa node] (a) at (-2,-2) {a};
+  \node[dsa node] (o) at (2,-2) {o};
+  \node[dsa node,dsa highlight] (t) at (-3,-3) {t};
+  \node[dsa node,dsa highlight] (rr) at (-1,-3) {r};
+  \node[dsa node,dsa highlight] (g) at (2,-3) {g};
+  \node[dsa node,dsa highlight] (e) at (-1,-4) {e};
+
+  \foreach \x/\y in {r/c,r/d,c/a,d/o,a/t,a/rr,o/g,rr/e}{
+    \draw[dsa edge] (\x)--(\y);
+  }
 \end{tikzpicture}
 ~~~
 
-Start at the root, which represents the empty prefix. Follow $c$, then a, then $r$ to reach car. We need to mark car as a completed word even though that node has a child $e$. Otherwise we'd have no way of telling whether car is a stored word or just the beginning of care.
+Each node represents the prefix formed by following the path from the root to that node.
 
-Each node holds a map from characters to child nodes, and a boolean terminal flag. The [Trees](/DSA-Guide/Trees/) and [Hash Tables](/DSA-Guide/Hash-Tables/) chapters supply these ideas.
+The root represents the empty prefix, denoted by $\epsilon$.
+
+### Paths and complete words
+
+The existence of a path does not necessarily mean that its corresponding string is a stored word.
+
+| String | Path exists | Stored word |
+| --- | --- | --- |
+| `ca` | Yes | No |
+| `car` | Yes | Yes |
+| `care` | Yes | Yes |
+| `can` | No | No |
+
+We therefore store a terminal flag at each node.
+
+A terminal node marks the end of a stored word. It does not need to be a leaf.
+
+For example, the node representing `car` is terminal even though it has a child representing `care`.
+
+### Representing a trie node
+
+Unlike a binary tree, a trie node may have many children.
+
+Each child is identified by the next character in the string.
+
+~~~pseudocode
+NODE
+    children ← empty map
+    terminal ← false
+~~~
+
+The [Trees chapter](/DSA-Guide/Trees/) provides the branching structure, while the [Hash Tables chapter](/DSA-Guide/Hash-Tables/) provides a way to associate characters with child nodes.
+
+For a small fixed alphabet, we can also store children in an array indexed by character.
 
 ## B. Inserting and searching
 
@@ -62,15 +105,62 @@ To test exact membership, follow the entire word and check terminal. To test whe
 
 To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.
 
+### Exact membership and prefix membership
+
+Both operations begin by following a character path.
+
+They differ in what they require at the endpoint.
+
+~~~pseudocode
+FUNCTION contains(word)
+    node ← follow(word)
+    RETURN node ≠ NONE AND node.terminal
+
+FUNCTION starts_with(prefix)
+    RETURN follow(prefix) ≠ NONE
+~~~
+
+Exact membership requires the endpoint to be terminal.
+
+Prefix membership requires only that the path exists.
+
 ## C. Autocomplete
 
-Autocomplete finds stored keys extending a given prefix.
+Autocomplete finds stored words extending a given prefix.
 
-Think about narrowing down an address by entering its postcode, then its street name. Each piece of information narrows the candidates. A trie narrows a prefix one character at a time. Once we reach the node representing the typed prefix, no word outside its descendants can start with that prefix. We have turned searching a large collection into searching only the relevant branch.
+First, follow the prefix from the root. If the path does not exist, there are no matching words.
 
-After following a prefix, traverse the remaining subtree. At each terminal node report the characters along the path. For ca, the subtree contains the endpoints for car, care and cat. We can visit children in character order to obtain alphabetical suggestions. A real suggestion service may rank by popularity instead; the trie helps narrow the candidates.
+Otherwise, perform a depth-first traversal of the subtree rooted at the prefix's endpoint.
 
-If a word has $L$ characters, insertion and exact/prefix lookup take expected $O(L)$ time using hash maps with expected constant-time character lookup. A fixed alphabet array can give worst-case $O(L)$ lookup at the cost of extra slots per node. Total nodes are at most one plus the total number of characters inserted. Suggestions also cost time to traverse the matching subtree and construct the returned strings.
+~~~tikz The subtree containing all words beginning with ca
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (c) at (-2,-1) {c};
+  \node[dsa node,opacity=.3] (d) at (2,-1) {d};
+  \node[dsa node,dsa highlight] (a) at (-2,-2) {a};
+  \node[dsa node,opacity=.3] (o) at (2,-2) {o};
+  \node[dsa node,dsa highlight] (t) at (-3,-3) {t};
+  \node[dsa node,dsa highlight] (rr) at (-1,-3) {r};
+  \node[dsa node,opacity=.3] (g) at (2,-3) {g};
+  \node[dsa node,dsa highlight] (e) at (-1,-4) {e};
+
+  \foreach \x/\y in {r/c,c/a,a/t,a/rr,rr/e}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \foreach \x/\y in {r/d,d/o,o/g}{
+    \draw[dsa edge,opacity=.3] (\x)--(\y);
+  }
+\end{tikzpicture}
+~~~
+
+Whenever we encounter a terminal node, report the word represented by its path.
+
+For the prefix `ca`, the matching words are `car`, `care` and `cat`.
+
+Visiting children in character order produces alphabetical results.
+
+A real autocomplete system may rank suggestions by popularity instead. The trie helps identify the matching candidates; ranking is a separate operation.
 
 ~~~context
 {

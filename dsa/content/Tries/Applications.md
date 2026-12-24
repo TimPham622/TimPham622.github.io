@@ -1,11 +1,21 @@
 ---
 title: Prefix search worked problems
 order: 90
+description: Apply tries to exact membership, wildcard matching and shortest-prefix searches.
 ---
 
-Tries support prefix queries, exact membership and wildcard searches.
+We have seen how a trie represents strings as character paths.
 
-These tasks differ in the type of question being asked of a branching collection. Exact membership asks whether a path ends at a marked node. Prefix membership asks only whether the path exists. A wildcard is like an unknown outcome in a probability tree: several next branches may need checking. For shortest-root replacement, we stop at the first marked node because all later matches on that path are longer.
+Different problems require different ways of following these paths.
+
+| Query | Search behaviour |
+| --- | --- |
+| Exact membership | Follow the entire word and check the terminal flag |
+| Prefix membership | Check whether the path exists |
+| Wildcard matching | Explore multiple possible character paths |
+| Shortest matching prefix | Stop at the first terminal node |
+
+The following problems develop these techniques using the same underlying trie structure.
 
 ## A. 208. Implement Trie (Prefix Tree)
 
@@ -14,326 +24,679 @@ These tasks differ in the type of question being asked of a branching collection
 Support inserting words, exact membership and prefix membership.
 
 ::: solution Solution
-A word is a path. The last node needs a terminal flag, because inserting apple also creates the path app without inserting app itself. Inserting app later sets that node's terminal flag. For this problem letters are lowercase English, so 26 child positions per node are sufficient.
 
-~~~pseudocode
-INSERT: follow/create one child for each character; mark endpoint
-SEARCH: follow word; return endpoint exists AND terminal
-STARTS_WITH: follow prefix; return endpoint exists
+Recall that a trie stores character paths separately from the information about which paths represent complete words.
+
+Suppose we insert `apple`.
+
+~~~tikz Trie after inserting apple
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (a) at (1.3,0) {a};
+  \node[dsa node] (p1) at (2.6,0) {p};
+  \node[dsa node] (p2) at (3.9,0) {p};
+  \node[dsa node] (l) at (5.2,0) {l};
+  \node[dsa node,dsa highlight] (e) at (6.5,0) {e};
+
+  \foreach \x/\y in {r/a,a/p1,p1/p2,p2/l,l/e}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+\end{tikzpicture}
 ~~~
 
-$O(L)$ time for a word of length $L$; a number of nodes proportional to the total number of inserted characters, each with 26 child positions.
+The path for `app` exists, but its endpoint is not terminal.
 
-C++17
+Inserting `app` requires no new nodes. We only need to mark its endpoint.
+
+~~~tikz Trie after also inserting app
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (a) at (1.3,0) {a};
+  \node[dsa node] (p1) at (2.6,0) {p};
+  \node[dsa node,dsa highlight] (p2) at (3.9,0) {p};
+  \node[dsa node] (l) at (5.2,0) {l};
+  \node[dsa node,dsa highlight] (e) at (6.5,0) {e};
+
+  \foreach \x/\y in {r/a,a/p1,p1/p2,p2/l,l/e}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+\end{tikzpicture}
+~~~
+
+| Operation | After inserting apple | After inserting app |
+| --- | --- | --- |
+| `search("apple")` | true | true |
+| `search("app")` | false | true |
+| `startsWith("app")` | true | true |
+
+### Implementation
+
+We can reuse the insertion and path-following algorithms from the main lesson.
+
+The problem restricts characters to lowercase English letters, so the C++ implementation can use an array of 26 child positions.
+
+### C++17
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Share character paths and mark complete words.
 class Trie {
     struct Node {
-        array<int, 26> next{};
-        bool end = false;
+        array<int, 26> children;
+        bool terminal = false;
 
         Node() {
-            next.fill(-1);
+            children.fill(-1);
         }
     };
 
-    vector<Node> a{Node{}};
+    vector<Node> nodes{Node{}};
 
-    // Follow the character path until a missing link.
     int follow(const string& s) {
-        int p = 0;
+        int node = 0;
+
         for (char c : s) {
-            p = a[p].next[c - 'a'];
-            if (p < 0) {
+            int child = nodes[node].children[c - 'a'];
+
+            if (child == -1) {
                 return -1;
             }
+
+            node = child;
         }
-        return p;
+
+        return node;
     }
 
 public:
-    void insert(string s) {
-        int p = 0;
-        for (char c : s) {
+    void insert(string word) {
+        int node = 0;
+
+        for (char c : word) {
             int i = c - 'a';
-            if (a[p].next[i] < 0) {
-                a[p].next[i] = a.size();
-                a.push_back(Node{});
+
+            if (nodes[node].children[i] == -1) {
+                nodes[node].children[i] = nodes.size();
+                nodes.push_back(Node{});
             }
-            p = a[p].next[i];
+
+            node = nodes[node].children[i];
         }
-        a[p].end = true;
+
+        nodes[node].terminal = true;
     }
 
-    bool search(string s) {
-        int p = follow(s);
-        return p >= 0 && a[p].end;
+    bool search(string word) {
+        int node = follow(word);
+        return node != -1 && nodes[node].terminal;
     }
 
-    bool startsWith(string s) {
-        return follow(s) >= 0;
+    bool startsWith(string prefix) {
+        return follow(prefix) != -1;
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-# Share character paths and mark complete words.
+class Node:
+    def __init__(self):
+        self.children = {}
+        self.terminal = False
+
+
 class Trie:
     def __init__(self):
-        self.root = {}
+        self.root = Node()
 
-    def insert(self, s):
-        p = self.root
-        for c in s:
-            if c not in p:
-                p[c] = {}
-            p = p[c]
-        p[""] = True
+    def insert(self, word):
+        node = self.root
 
-    # Follow the character path until a missing link.
+        for c in word:
+            if c not in node.children:
+                node.children[c] = Node()
+
+            node = node.children[c]
+
+        node.terminal = True
+
     def follow(self, s):
-        p = self.root
+        node = self.root
+
         for c in s:
-            if c not in p:
+            if c not in node.children:
                 return None
-            p = p[c]
-        return p
 
-    def search(self, s):
-        p = self.follow(s)
-        return p is not None and "" in p
+            node = node.children[c]
 
-    def startsWith(self, s):
-        return self.follow(s) is not None
+        return node
+
+    def search(self, word):
+        node = self.follow(word)
+        return node is not None and node.terminal
+
+    def startsWith(self, prefix):
+        return self.follow(prefix) is not None
 ~~~
+
+### Complexity
+
+Let $L$ be the length of the word or prefix.
+
+| Operation | Time |
+| --- | --- |
+| Insertion | $O(L)$ |
+| Exact membership | $O(L)$ |
+| Prefix membership | $O(L)$ |
+
+The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize.
+
+If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root.
+
+With a fixed alphabet, total storage is $O(N+1)$.
+
 :::
 
 ## B. 211. Design Add and Search Words Data Structure
 
 [LeetCode 211 — Medium](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
 
-Insert words and search for patterns where a dot can match any single letter.
+Insert words and search for patterns in which a dot (`.`) matches any single letter.
 
 ::: solution Solution
-Ordinary letters follow one child. A dot means any existing child is a possible next step, so recursively try each child. Stop successfully only when the entire pattern has been consumed at a terminal node. For words bad and dad, .ad matches both; $b$.. matches bad, while .. does not match a three-letter word.
 
-~~~pseudocode
-FUNCTION match(node,i)
-    IF i = LENGTH(pattern)
-        RETURN node.terminal
-    IF pattern[i] is a dot
-        RETURN any match(child,i+1) over children
-    RETURN matching child exists AND match(child,i+1)
+Insertion works exactly as before.
+
+Searching changes because a pattern may not specify which character to follow.
+
+| Pattern character | Search behaviour |
+| --- | --- |
+| Ordinary letter | Follow the corresponding child |
+| Dot | Try each existing child |
+
+### Searching with a wildcard
+
+Suppose the trie contains `bad`, `bat` and `dad`.
+
+~~~tikz Trie containing bad, bat and dad
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (b) at (-1.5,-1.1) {b};
+  \node[dsa node] (d) at (1.5,-1.1) {d};
+  \node[dsa node] (a1) at (-1.5,-2.2) {a};
+  \node[dsa node] (a2) at (1.5,-2.2) {a};
+  \node[dsa node,dsa highlight] (d1) at (-2.3,-3.3) {d};
+  \node[dsa node,dsa highlight] (t) at (-.7,-3.3) {t};
+  \node[dsa node,dsa highlight] (d2) at (1.5,-3.3) {d};
+
+  \foreach \x/\y in {r/b,r/d,b/a1,d/a2,a1/d1,a1/t,a2/d2}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+\end{tikzpicture}
 ~~~
 
-Insertion $O(L)$. Search visits only matching prefixes, but with many dots may explore the entire trie up to length $L$. Working stack $O(L)$.
+Consider searching for `.ad`.
 
-C++17
+The first character is a wildcard, so both `b` and `d` are possible choices.
+
+After choosing a branch, the remaining characters must match `ad`.
+
+Both `bad` and `dad` satisfy the pattern.
+
+~~~tikz Possible matching paths for the pattern .ad
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node,dsa highlight] (b) at (-1.5,-1.1) {b};
+  \node[dsa node,dsa highlight] (d) at (1.5,-1.1) {d};
+  \node[dsa node,dsa highlight] (a1) at (-1.5,-2.2) {a};
+  \node[dsa node,dsa highlight] (a2) at (1.5,-2.2) {a};
+  \node[dsa node,dsa highlight] (d1) at (-2.3,-3.3) {d};
+  \node[dsa node,opacity=.3] (t) at (-.7,-3.3) {t};
+  \node[dsa node,dsa highlight] (d2) at (1.5,-3.3) {d};
+
+  \foreach \x/\y in {r/b,r/d,b/a1,d/a2,a1/d1,a2/d2}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \draw[dsa edge,opacity=.3] (a1)--(t);
+
+  \node[dsa index,right] at (2.5,-1.1) {.};
+  \node[dsa index,right] at (2.5,-2.2) {a};
+  \node[dsa index,right] at (2.5,-3.3) {d};
+\end{tikzpicture}
+~~~
+
+We only need to determine whether a match exists.
+
+As soon as one branch succeeds, we can return true without exploring the remaining branches.
+
+| Pattern | Result |
+| --- | --- |
+| `bad` | true |
+| `.ad` | true |
+| `ba.` | true |
+| `...` | true |
+| `..` | false |
+| `b..d` | false |
+
+A dot matches exactly one character. The entire pattern must end at a terminal node.
+
+### Recursive search
+
+The recursive function needs two pieces of information:
+
+- The current trie node.
+- The index of the next pattern character.
+
+~~~pseudocode
+FUNCTION match(node, pattern, i)
+    IF i = LENGTH(pattern)
+        RETURN node.terminal
+
+    c ← pattern[i]
+
+    IF c = '.'
+        FOR EACH child IN node.children
+            IF match(child, pattern, i + 1)
+                RETURN true
+
+        RETURN false
+
+    IF c not in node.children
+        RETURN false
+
+    RETURN match(node.children[c], pattern, i + 1)
+~~~
+
+Every recursive call consumes one character.
+
+The search ends when the pattern is exhausted or no matching branch remains.
+
+### C++17
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Branch across all existing children for a wildcard.
 class WordDictionary {
     struct Node {
-        array<int, 26> ch;
-        bool end = false;
+        array<int, 26> children;
+        bool terminal = false;
 
         Node() {
-            ch.fill(-1);
+            children.fill(-1);
         }
     };
 
-    vector<Node> a{Node{}};
+    vector<Node> nodes{Node{}};
 
-    // Explore possible character paths recursively.
-    bool match(int p, const string& s, int i) {
-        if (i == int(s.size())) {
-            return a[p].end;
+    bool match(int node, const string& pattern, int i) {
+        if (i == int(pattern.size())) {
+            return nodes[node].terminal;
         }
-        if (s[i] == '.') {
-            for (int q : a[p].ch) {
-                if (q >= 0 && match(q, s, i + 1)) {
+
+        char c = pattern[i];
+
+        if (c == '.') {
+            for (int child : nodes[node].children) {
+                if (child != -1 &&
+                    match(child, pattern, i + 1)) {
                     return true;
                 }
             }
+
             return false;
         }
-        int q = a[p].ch[s[i] - 'a'];
-        return q >= 0 && match(q, s, i + 1);
+
+        int child = nodes[node].children[c - 'a'];
+
+        if (child == -1) {
+            return false;
+        }
+
+        return match(child, pattern, i + 1);
     }
 
 public:
-    void addWord(string s) {
-        int p = 0;
-        for (char c : s) {
+    void addWord(string word) {
+        int node = 0;
+
+        for (char c : word) {
             int i = c - 'a';
-            if (a[p].ch[i] < 0) {
-                a[p].ch[i] = a.size();
-                a.push_back(Node{});
+
+            if (nodes[node].children[i] == -1) {
+                nodes[node].children[i] = nodes.size();
+                nodes.push_back(Node{});
             }
-            p = a[p].ch[i];
+
+            node = nodes[node].children[i];
         }
-        a[p].end = true;
+
+        nodes[node].terminal = true;
     }
 
-    bool search(string s) {
-        return match(0, s, 0);
+    bool search(string word) {
+        return match(0, word, 0);
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-# Branch across all existing children for a wildcard.
+class Node:
+    def __init__(self):
+        self.children = {}
+        self.terminal = False
+
+
 class WordDictionary:
     def __init__(self):
-        self.root = {}
+        self.root = Node()
 
-    def addWord(self, s):
-        p = self.root
-        for c in s:
-            if c not in p:
-                p[c] = {}
-            p = p[c]
-        p[""] = True
+    def addWord(self, word):
+        node = self.root
 
-    def search(self, s):
-        # Explore possible character paths recursively.
-        def match(p, i):
-            if i == len(s):
-                return "" in p
-            if s[i] == ".":
-                for char in p:
-                    if char != "" and match(p[char], i + 1):
-                        return True
-                return False
-            if s[i] not in p:
-                return False
-            return match(p[s[i]], i + 1)
+        for c in word:
+            if c not in node.children:
+                node.children[c] = Node()
 
-        return match(self.root, 0)
+            node = node.children[c]
+
+        node.terminal = True
+
+    def match(self, node, pattern, i):
+        if i == len(pattern):
+            return node.terminal
+
+        c = pattern[i]
+
+        if c == ".":
+            for child in node.children.values():
+                if self.match(child, pattern, i + 1):
+                    return True
+
+            return False
+
+        if c not in node.children:
+            return False
+
+        return self.match(node.children[c], pattern, i + 1)
+
+    def search(self, word):
+        return self.match(self.root, word, 0)
 ~~~
+
+### Complexity
+
+Let $L$ be the pattern length and $d$ be the number of dots.
+
+Without wildcards, the search follows a single path and takes $O(L)$ time.
+
+With wildcards, each dot can introduce up to 26 possible branches.
+
+A general upper bound is
+
+$$
+O(L\cdot 26^d).
+$$
+
+However, the algorithm only explores branches that actually exist.
+
+If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet.
+
+The actual cost depends on the stored words, the pattern and whether a match is found early.
+
+The recursive call stack requires $O(L)$ auxiliary space.
+
+Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
+
 :::
 
 ## C. 648. Replace Words
 
 [LeetCode 648 — Medium](https://leetcode.com/problems/replace-words/)
 
-Replace each word in a sentence with the shortest dictionary root that is its prefix, if any.
+Replace each word in a sentence with the shortest dictionary root that is its prefix, if one exists.
 
 ::: solution Solution
-Insert the dictionary roots into a trie. Read each sentence word from the root of the trie. Stop at the first terminal node, because it is the shortest matching prefix. If no terminal is found, retain the original word. With roots cat and cattle, the word cattle becomes cat.
 
-~~~pseudocode
-INSERT every dictionary root
-FOR word IN sentence
-    p ← trie root
-    FOR each character
-        IF child missing BREAK
-        p ← child
-        IF terminal
-            replace word with consumed prefix
-            BREAK
-RETURN joined words
+Insert all dictionary roots into a trie.
+
+For each sentence word, follow its character path from the root.
+
+Unlike exact membership, we do not need to consume the entire word.
+
+We stop as soon as we reach a terminal node.
+
+### Finding the shortest matching prefix
+
+Suppose the dictionary contains `cat` and `cattle`.
+
+~~~tikz Trie containing two possible roots for cattle
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {$\epsilon$};
+  \node[dsa node] (c) at (1.2,0) {c};
+  \node[dsa node] (a) at (2.4,0) {a};
+  \node[dsa node,dsa highlight] (t1) at (3.6,0) {t};
+  \node[dsa node,dsa highlight] (t2) at (4.8,0) {t};
+  \node[dsa node] (l) at (6,0) {l};
+  \node[dsa node,dsa highlight] (e) at (7.2,0) {e};
+
+  \foreach \x/\y in {r/c,c/a,a/t1,t1/t2,t2/l,l/e}{
+    \draw[dsa edge] (\x)--(\y);
+  }
+
+  \node[dsa index,below] at (t1.south) {Stop here};
+\end{tikzpicture}
 ~~~
 
-time proportional to the total number of characters in the dictionary and sentence with constant-time character lookup, plus trie storage and output.
+The word `cattle` has two matching dictionary roots.
 
-C++17
+However, we encounter the terminal node for `cat` first.
+
+Every subsequent node on the path represents a longer prefix, so there is no reason to continue searching.
+
+| Dictionary roots | Word | Replacement |
+| --- | --- | --- |
+| `cat`, `cattle` | `cattle` | `cat` |
+| `cat`, `cattle` | `catching` | `cat` |
+| `cat`, `cattle` | `car` | `car` |
+| `cat`, `cattle` | `dog` | `dog` |
+
+If a required child is missing before we reach a terminal node, no dictionary root matches the word.
+
+We then retain the original word.
+
+### The algorithm
+
+~~~pseudocode
+FUNCTION shortest_root(word)
+    node ← root
+
+    FOR i FROM 0 TO LENGTH(word) - 1
+        c ← word[i]
+
+        IF c not in node.children
+            RETURN word
+
+        node ← node.children[c]
+
+        IF node.terminal
+            RETURN first i + 1 characters of word
+
+    RETURN word
+~~~
+
+After constructing the trie, apply this function independently to every word in the sentence.
+
+~~~pseudocode
+FUNCTION replace_words(dictionary, sentence)
+    INSERT every dictionary root into trie
+
+    result ← empty list
+
+    FOR EACH word IN sentence
+        APPEND shortest_root(word) TO result
+
+    RETURN result joined with spaces
+~~~
+
+### C++17
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Replace each word with its shortest matching dictionary root.
 class Solution {
     struct Node {
-        array<int, 26> ch;
-        bool end = false;
+        array<int, 26> children;
+        bool terminal = false;
 
         Node() {
-            ch.fill(-1);
+            children.fill(-1);
         }
     };
 
+    vector<Node> nodes{Node{}};
+
+    void insert(const string& word) {
+        int node = 0;
+
+        for (char c : word) {
+            int i = c - 'a';
+
+            if (nodes[node].children[i] == -1) {
+                nodes[node].children[i] = nodes.size();
+                nodes.push_back(Node{});
+            }
+
+            node = nodes[node].children[i];
+        }
+
+        nodes[node].terminal = true;
+    }
+
+    string shortest_root(const string& word) {
+        int node = 0;
+
+        for (int i = 0; i < int(word.size()); i++) {
+            int child = nodes[node].children[word[i] - 'a'];
+
+            if (child == -1) {
+                return word;
+            }
+
+            node = child;
+
+            if (nodes[node].terminal) {
+                return word.substr(0, i + 1);
+            }
+        }
+
+        return word;
+    }
+
 public:
-    string replaceWords(vector<string>& dict, string sentence) {
-        vector<Node> a{Node{}};
-        for (auto& s : dict) {
-            int p = 0;
-            for (char c : s) {
-                int i = c - 'a';
-                if (a[p].ch[i] < 0) {
-                    a[p].ch[i] = a.size();
-                    a.push_back(Node{});
-                }
-                p = a[p].ch[i];
-            }
-            a[p].end = true;
+    string replaceWords(vector<string>& dictionary,
+                        string sentence) {
+        nodes = {Node{}};
+
+        for (const string& word : dictionary) {
+            insert(word);
         }
-        istringstream in(sentence);
-        string w, out;
-        while (in >> w) {
-            int p = 0;
-            for (int i = 0; i < int(w.size()); ++i) {
-                p = a[p].ch[w[i] - 'a'];
-                if (p < 0) {
-                    break;
-                }
-                if (a[p].end) {
-                    w.resize(i + 1);
-                    break;
-                }
+
+        istringstream input(sentence);
+        string word;
+        string result;
+
+        while (input >> word) {
+            if (!result.empty()) {
+                result += ' ';
             }
-            if (!out.empty()) {
-                out += ' ';
-            }
-            out += w;
+
+            result += shortest_root(word);
         }
-        return out;
+
+        return result;
     }
 };
 ~~~
 
-Python
+### Python
 
 ~~~python
-# Replace each word with its shortest matching dictionary root.
+class Node:
+    def __init__(self):
+        self.children = {}
+        self.terminal = False
+
+
+class Trie:
+    def __init__(self):
+        self.root = Node()
+
+    def insert(self, word):
+        node = self.root
+
+        for c in word:
+            if c not in node.children:
+                node.children[c] = Node()
+
+            node = node.children[c]
+
+        node.terminal = True
+
+    def shortest_root(self, word):
+        node = self.root
+
+        for i, c in enumerate(word):
+            if c not in node.children:
+                return word
+
+            node = node.children[c]
+
+            if node.terminal:
+                return word[:i + 1]
+
+        return word
+
+
 class Solution:
     def replaceWords(self, dictionary, sentence):
-        root = {}
-        for s in dictionary:
-            p = root
-            for c in s:
-                if c not in p:
-                    p[c] = {}
-                p = p[c]
-            p[""] = True
+        trie = Trie()
 
-        # Stop at the first terminal prefix.
-        def replace(w):
-            p = root
-            for i in range(len(w)):
-                c = w[i]
-                if c not in p:
-                    break
-                p = p[c]
-                if "" in p:
-                    return w[: i + 1]
-            return w
+        for word in dictionary:
+            trie.insert(word)
 
-        words = []
+        result = []
+
         for word in sentence.split():
-            words.append(replace(word))
-        return " ".join(words)
+            result.append(trie.shortest_root(word))
+
+        return " ".join(result)
 ~~~
+
+### Complexity
+
+Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence.
+
+Constructing the trie takes $O(D)$ time.
+
+Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
+
+The total time is
+
+$$
+O(D+S).
+$$
+
+The trie requires $O(D+1)$ space for a fixed alphabet.
+
+Constructing the result requires up to $O(S)$ additional space.
+
+The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
+
 :::

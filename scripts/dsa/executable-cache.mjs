@@ -29,6 +29,10 @@ export function programKey(language, source, flags, timeout, environment) {
 // Store only successful executions, never binaries. The input includes the
 // complete generated program, including test harnesses and compiler flags.
 export async function verifyProgram(language, filename, flags = [], timeout = 30000) {
+  if (language === 'cpp') {
+    flags = ['-include', 'cassert', ...flags];
+  }
+
   const source = await readFile(filename, 'utf8');
   const key = cache ? programKey(language, source, flags, timeout, toolchain()) : null;
   const record = key ? path.join(cache, key) : null;
