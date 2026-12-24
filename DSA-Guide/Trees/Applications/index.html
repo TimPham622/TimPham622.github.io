@@ -1,99 +1,95 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tree applications | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Applications/"><meta name="description" content="Choose ordered collections and practise traversal, tree height, search, balancing and range queries."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/" aria-current="page">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Red-Black-Trees/">« Red-black trees</a></span><span><a rel="next" href="/DSA-Guide/Heaps/">Heaps »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Tree applications</nav><h1>Tree applications</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>Search trees support ordered collections and range queries.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-ordered-collections">A. Ordered collections</a></li><li><a href="#b-library-choices">B. Library choices</a></li><li><a href="#c-worked-problems">C. Worked problems</a><ol><li><a href="#94-binary-tree-inorder-traversal">94. Binary Tree Inorder Traversal</a></li><li><a href="#104-maximum-depth-of-binary-tree">104. Maximum Depth of Binary Tree</a></li><li><a href="#700-search-in-a-binary-search-tree">700. Search in a Binary Search Tree</a></li><li><a href="#110-balanced-binary-tree">110. Balanced Binary Tree</a></li><li><a href="#938-range-sum-of-bst">938. Range Sum of BST</a></li></ol></li></ol></nav></details><h2 id="a-ordered-collections" class="section-heading"><span class="letter">A</span><span>Ordered collections</span></h2><p>An ordered collection keeps keys available in sorted order.</p>
-<p>Consider a results table where students can arrive with new marks throughout the day. If all we need is a particular student&#39;s record, a map keyed by student ID may be sufficient. If we need every mark within a range, the order itself is useful information. On a number line, a range query identifies a connected interval. An ordered tree can skip subtrees lying outside that interval and report the keys inside it. That is the reason to pay for maintaining an ordered structure.</p>
-<p>We&#39;ve already used sets and maps in the <a href="/DSA-Guide/Hash-Tables/">Hash Tables chapter</a>. We can implement the same ADTs with a balanced search tree and keep the keys sorted at the same time. That becomes useful when we&#39;re interested in more than one particular key.</p>
-<p>Imagine looking up books in a library by their catalogue numbers. We might want the first number at least 50, or all the numbers from 50 to 80. With a hash table we can&#39;t immediately work out which key follows another. In a BST we can use the order to narrow down the search.</p>
-<aside class="context-box" aria-label="Database range queries"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/server-racks.jpg"><img src="/DSA-Guide/assets/photos/server-racks.jpg" alt="Row of computer server racks" width="4827" height="3218" loading="lazy" decoding="async"></a><figcaption>Computer servers housed in equipment racks, CSIRO ScienceImage, 2012.<small class="photo-credit">Photo: CSIRO · <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Database range queries</p><p>An online shop may need to find all orders placed during a selected week, or all products within a price range. A database index can organise the corresponding keys so that the database can locate the start of a range and read matching entries in order.</p><p>PostgreSQL offers B-tree indexes, which use branching search trees designed to store many keys per node. These indexes support both exact matches and range comparisons. Keeping keys ordered makes a range query possible without scanning every unrelated record.</p><p class="context-reference"><a href="https://www.postgresql.org/docs/18/indexes-types.html">PostgreSQL: index types</a></p></aside><p>For an inclusive range [low, high], I&#39;d start with inorder traversal and skip any branches we know can&#39;t contain an answer. When the node&#39;s key is below low, everything on its left is too small. When it exceeds high, everything on its right is too large.</p>
-<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9</pre><pre><code>PROCEDURE report_range(p, low, high)
-    IF p = NONE
-        RETURN
-    IF p.key &gt; low
-        report_range(p.left, low, high)
-    IF low ≤ p.key ≤ high
-        VISIT p.key
-    IF p.key &lt; high
-        report_range(p.right, low, high)</code></pre></div></details><p>For distinct keys and a valid range, this reports the keys in sorted order. The traversal visits the matching nodes and at most two boundary paths, so its time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> reported keys. For an AVL tree this is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span>. The result takes space proportional to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> and the recursive calls take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> working space.</p>
-<h2 id="b-library-choices" class="section-heading"><span class="letter">B</span><span>Library choices</span></h2><p>Choose a library structure according to the operations you need.</p>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tree applications | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Applications/"><meta name="description" content="Use ordered collections, range queries and recursive tree algorithms, and choose between search trees and other data structures."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/" aria-current="page">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Red-Black-Trees/">« Red-black trees</a></span><span><a rel="next" href="/DSA-Guide/Heaps/">Heaps »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Tree applications</nav><h1>Tree applications</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>We have seen how binary search trees maintain order and how balancing guarantees short search paths.</p>
+<p>We can now use these properties to solve problems involving sorted keys, neighbouring values and ranges.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-ordered-collections">A. Ordered collections</a><ol><li><a href="#when-order-matters">When order matters</a></li><li><a href="#finding-a-lower-bound">Finding a lower bound</a></li></ol></li><li><a href="#b-range-queries">B. Range queries</a><ol><li><a href="#starting-with-inorder-traversal">Starting with inorder traversal</a></li><li><a href="#eliminating-subtrees">Eliminating subtrees</a></li><li><a href="#range-reporting-algorithm">Range-reporting algorithm</a></li><li><a href="#counting-the-work">Counting the work</a></li></ol></li><li><a href="#c-library-choices">C. Library choices</a><ol><li><a href="#c-ordered-collections">C++ ordered collections</a></li><li><a href="#python-sorted-collections">Python sorted collections</a></li><li><a href="#further-reference">Further reference</a></li></ol></li><li><a href="#d-binary-tree-inorder-traversal">D. Binary Tree Inorder Traversal</a><ol><li><a href="#replacing-recursion-with-a-stack">Replacing recursion with a stack</a></li><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li><li><a href="#complexity">Complexity</a></li></ol></li><li><a href="#e-maximum-depth-of-binary-tree">E. Maximum Depth of Binary Tree</a><ol><li><a href="#104-maximum-depth-of-binary-tree">104. Maximum Depth of Binary Tree</a></li><li><a href="#computing-the-answer-recursively">Computing the answer recursively</a></li><li><a href="#c-17-2">C++17</a></li><li><a href="#python-2">Python</a></li><li><a href="#complexity-2">Complexity</a></li></ol></li><li><a href="#f-balanced-binary-tree">F. Balanced Binary Tree</a><ol><li><a href="#checking-every-node">Checking every node</a></li><li><a href="#avoiding-repeated-height-calculations">Avoiding repeated height calculations</a></li><li><a href="#returning-height-or-failure">Returning height or failure</a></li><li><a href="#c-17-3">C++17</a></li><li><a href="#python-3">Python</a></li><li><a href="#complexity-3">Complexity</a></li></ol></li><li><a href="#g-search-in-a-binary-search-tree">G. Search in a Binary Search Tree</a><ol><li><a href="#c-17-4">C++17</a></li><li><a href="#python-4">Python</a></li><li><a href="#complexity-4">Complexity</a></li></ol></li><li><a href="#h-range-sum-of-bst">H. Range Sum of BST</a><ol><li><a href="#computing-a-subtree-s-contribution">Computing a subtree&#39;s contribution</a></li><li><a href="#c-17-5">C++17</a></li><li><a href="#python-5">Python</a></li><li><a href="#complexity-5">Complexity</a></li></ol></li></ol></nav></details><h2 id="a-ordered-collections" class="section-heading"><span class="letter">A</span><span>Ordered collections</span></h2><p>Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored.</p>
+<p>In the <a href="/DSA-Guide/Hash-Tables/">Hash Tables chapter</a>, we implemented these collections using hash tables.</p>
+<p>A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.</p>
+<h3 id="when-order-matters">When order matters</h3><p>Suppose we maintain a collection of examination marks.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/034a075d113a065834c8ffd2.svg" width="542" alt="Array: 32, 45, 51, 58, 64, 72, 85, 93" loading="lazy"></figure><p>We might ask several different questions about these marks.</p>
 <table>
 <thead>
 <tr>
-<th>Need</th>
-<th>Suitable structure</th>
-<th>Typical cost</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Membership or key-value lookup without sorted order</td>
-<td>Hash table</td>
-<td>Expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> lookup under suitable assumptions</td>
-</tr>
-<tr>
-<td>Ordered keys, predecessor/successor or range queries</td>
-<td>Balanced BST</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> search and updates</td>
-</tr>
-<tr>
-<td>Read smallest or largest repeatedly</td>
-<td>Heap (next chapter)</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> read, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> heap updates</td>
-</tr>
-<tr>
-<td>Fixed sorted sequence with few updates</td>
-<td>Sorted array</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> binary search, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> worst-case insertion</td>
-</tr>
-</tbody></table>
-<p>C++ provides ordered associative containers <code>std::set</code> and <code>std::map</code> with logarithmic key search and updates (for ordinary single-key operations). The standard does not require their implementation to be AVL trees. Python&#39;s standard set and dict are hash-based. A sorted Python <code>list</code> can use bisect for logarithmic search of insertion points, but insertion still requires linear shifting in the worst case. The standard library does not provide a general balanced-tree ordered map or set.</p>
-<table>
-<thead>
-<tr>
+<th>Question</th>
 <th>Operation</th>
-<th>C++ ordered set</th>
-<th>Python <code>sorted</code> list (distinct keys)</th>
+<th>Answer</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Create</td>
-<td><code>std::set&lt;int&gt; s;</code></td>
-<td><code>a = []</code></td>
-</tr>
-<tr>
-<td>First position at least <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></td>
-<td><code>s.lower_bound(x)</code></td>
-<td><code>bisect_left(a,x)</code></td>
-</tr>
-<tr>
+<td>Does 58 exist?</td>
 <td>Membership</td>
-<td><code>s.find(x) != s.end()</code></td>
-<td><code>i &lt; len(a) and a[i] == x, after i = bisect_left(a,x)</code></td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Insert</td>
-<td><code>s.insert(x)</code></td>
-<td><code>a.insert(i,x), only if absent</code></td>
+<td>What is the smallest mark?</td>
+<td>Minimum</td>
+<td>32</td>
 </tr>
 <tr>
-<td>Delete</td>
-<td><code>s.erase(x)</code></td>
-<td><code>a.pop(i), only if present</code></td>
+<td>What is the largest mark?</td>
+<td>Maximum</td>
+<td>93</td>
+</tr>
+<tr>
+<td>What is the first mark at least 60?</td>
+<td>Lower bound</td>
+<td>64</td>
+</tr>
+<tr>
+<td>What is the first mark greater than 64?</td>
+<td>Upper bound</td>
+<td>72</td>
+</tr>
+<tr>
+<td>What is the largest mark below 60?</td>
+<td>Predecessor</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Which marks lie between 50 and 75?</td>
+<td>Range query</td>
+<td>51, 58, 64, 72</td>
 </tr>
 </tbody></table>
-<p>The C++ <code>lower_bound</code> result is an iterator (a way to refer to an element), not an integer index. If it equals end(), no qualifying key exists. The Python index can equal <code>len(a)</code>, with the same meaning. Use the set&#39;s member <code>lower_bound</code> rather than the generic binary-search algorithm on its iterators.</p>
-<p>For further reference, see <a href="https://en.cppreference.com/w/cpp/container/set">C++ set</a> and <a href="https://docs.python.org/3/library/bisect.html">Python bisect</a>. The <a href="/DSA-Guide/Tries/">Tries chapter</a> develops prefix trees. B-trees are introduced as an application here but their implementation is deferred.</p>
-<h2 id="c-worked-problems" class="section-heading"><span class="letter">C</span><span>Worked problems</span></h2><p>LeetCode provides a TreeNode type with val, left and right fields. Our solutions borrow those nodes rather than allocate or delete them. Each problem uses the tree structure already supplied by the caller.</p>
-<h3 id="94-binary-tree-inorder-traversal">94. Binary Tree Inorder Traversal</h3><p><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/">LeetCode 94 — Easy</a></p>
-<p>Return the node values in left-subtree, node, right-subtree order.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>The tree need not be a BST. For a root 5 with left child 9 and right child 2, the answer is <code>[9,5,2]</code>, not a sorted list.</p>
-<p>Use a stack to remember nodes whose left subtrees must finish before the nodes themselves are visited. Descend left until <code>NONE</code>. Pop the most recent waiting node, visit it and continue with its right subtree.</p>
+<p>A hash table is particularly useful for answering the membership question.</p>
+<p>The remaining questions depend on the relative ordering of keys.</p>
+<p>Without an additional ordered structure, a hash table may need to examine every key to answer them.</p>
+<p>A binary search tree can instead use its ordering rule to eliminate subtrees that cannot contain the answer.</p>
+<h3 id="finding-a-lower-bound">Finding a lower bound</h3><section class="callout definition"><header>Definition — Lower bound</header><div class="inside"><p>The lower bound of a key <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> is the smallest stored key greater than or equal to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>, if such a key exists.</p>
+</div></section><p>Consider finding the lower bound of 60 in the following binary search tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/e03a755bb5f51cdf035cd50a.svg" width="413" alt="Finding the smallest key greater than or equal to 60" loading="lazy"><figcaption>Finding the smallest key greater than or equal to 60</figcaption></figure><p>At node 64, we have found a qualifying key.</p>
+<p>However, there may be a smaller qualifying key in its left subtree.</p>
+<p>We remember 64 as our current candidate and continue searching left.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Current key</th>
+<th align="right">Candidate</th>
+<th>Next direction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">64</td>
+<td align="right">64</td>
+<td>Left</td>
+</tr>
+<tr>
+<td align="right">45</td>
+<td align="right">64</td>
+<td>Right</td>
+</tr>
+<tr>
+<td align="right">51</td>
+<td align="right">64</td>
+<td>Right</td>
+</tr>
+<tr>
+<td align="right">58</td>
+<td align="right">64</td>
+<td>Right</td>
+</tr>
+</tbody></table>
+<p>The search ends when we reach a missing child.</p>
+<p>Our best candidate is 64.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -105,19 +101,210 @@
 9
 10
 11
-12</pre><pre><code>FUNCTION inorder(root)
-    out ← []
-    s ← CREATE_STACK()
-    p ← root
-    WHILE p ≠ NONE OR NOT s.EMPTY()
-        WHILE p ≠ NONE
-            s.PUSH(p)
-            p ← p.left
-        p ← s.POP()
-        APPEND p.value TO out
-        p ← p.right
-    RETURN out</code></pre></div></details><p>Every node is pushed and popped once. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, excluding the output array.</p>
-<p>C++17</p>
+12</pre><pre><code>FUNCTION lower_bound(root, x)
+    candidate ← NONE
+    node ← root
+
+    WHILE node ≠ NONE
+        IF node.key ≥ x
+            candidate ← node
+            node ← node.left
+        ELSE
+            node ← node.right
+
+    RETURN candidate</code></pre></div></details><p>Unlike ordinary search, finding a qualifying key does not necessarily end the search.</p>
+<p>We remember that key and continue looking for a better candidate.</p>
+<p>The algorithm follows a single path, taking <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<p>In a balanced search tree, the time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span>.</p>
+<p>An upper-bound search works similarly, but requires the candidate key to be strictly greater than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>.</p>
+<h2 id="b-range-queries" class="section-heading"><span class="letter">B</span><span>Range queries</span></h2><p>A lower-bound search finds one key satisfying a condition.</p>
+<p>A range query finds every key between two boundaries.</p>
+<section class="callout definition"><header>Definition — Range query</header><div class="inside"><p>Given two boundaries <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>o</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">low</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">high</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span></span></span></span>, an inclusive range query reports every stored key <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> satisfying</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>l</mi><mi>o</mi><mi>w</mi><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">low\le x\le high.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mord">.</span></span></span></span></span></div></section><h3 id="starting-with-inorder-traversal">Starting with inorder traversal</h3><p>Recall that inorder traversal visits the keys of a binary search tree in sorted order.</p>
+<p>One way to answer a range query is to perform an inorder traversal and report only the keys within the range.</p>
+<p>However, this still examines every node.</p>
+<p>The BST ordering rule allows us to avoid some of that work.</p>
+<h3 id="eliminating-subtrees">Eliminating subtrees</h3><p>Consider reporting all keys between 4 and 10.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a1016dbfcf247f817caa911c.svg" width="420" alt="Reporting the keys in the inclusive range from 4 to 10" loading="lazy"><figcaption>Reporting the keys in the inclusive range from 4 to 10</figcaption></figure><p>At node 4, every key in its left subtree is smaller than the lower boundary.</p>
+<p>There is no reason to visit that subtree.</p>
+<p>At node 12, every key in its right subtree is larger than the upper boundary.</p>
+<p>We can skip that subtree as well.</p>
+<p>The general rules are:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi mathvariant="normal">.</mi><mi>k</mi><mi>e</mi><mi>y</mi><mo>&gt;</mo><mi>l</mi><mi>o</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">node.key&gt;low</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0359em;">ey</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></td>
+<td>Explore the left subtree</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>o</mi><mi>w</mi><mo>≤</mo><mi>n</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi mathvariant="normal">.</mi><mi>k</mi><mi>e</mi><mi>y</mi><mo>≤</mo><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">low\le node.key\le high</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0359em;">ey</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span></span></span></span></td>
+<td>Report the current key</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi mathvariant="normal">.</mi><mi>k</mi><mi>e</mi><mi>y</mi><mo>&lt;</mo><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">node.key&lt;high</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal">o</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal" style="margin-right:0.0359em;">ey</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span></span></span></span></td>
+<td>Explore the right subtree</td>
+</tr>
+</tbody></table>
+<p>These rules assume distinct keys, as in our BST implementations.</p>
+<h3 id="range-reporting-algorithm">Range-reporting algorithm</h3><p>We modify inorder traversal so that each recursive call is made only when its subtree might contain a qualifying key.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code>PROCEDURE report_range(node, low, high)
+    IF node = NONE
+        RETURN
+
+    IF node.key &gt; low
+        report_range(node.left, low, high)
+
+    IF low ≤ node.key ≤ high
+        VISIT node.key
+
+    IF node.key &lt; high
+        report_range(node.right, low, high)</code></pre></div></details><p>Because we retain the inorder visit order, the reported keys are sorted.</p>
+<p>For the previous example, the result is <code>[4, 6, 8, 10]</code>.</p>
+<h3 id="counting-the-work">Counting the work</h3><p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> be the number of keys within the requested range.</p>
+<p>The algorithm must visit all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> matching nodes because each one contributes to the result.</p>
+<p>It may also visit non-matching nodes while locating the boundaries of the range.</p>
+<p>These non-matching nodes lie along the search paths towards the lower and upper boundaries.</p>
+<p>Each boundary path has length at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<p>The total time is therefore</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(h+1+k).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>For a balanced binary search tree,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>This is an example of an output-sensitive time complexity: the running time depends partly on the number of results produced.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Cost in a balanced BST</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No matching keys</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+</tr>
+<tr>
+<td>A small number of matching keys</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Every key matches</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>Even a perfectly balanced tree cannot report all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> keys in logarithmic time.</p>
+<p>Producing the output itself requires linear time.</p>
+<p>The recursive calls require <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space. If we collect the reported keys in an array, the output requires another <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span> space.</p>
+<aside class="context-box" aria-label="Database range queries"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/server-racks.jpg"><img src="/DSA-Guide/assets/photos/server-racks.jpg" alt="Row of computer server racks" width="4827" height="3218" loading="lazy" decoding="async"></a><figcaption>Computer servers housed in equipment racks, CSIRO ScienceImage, 2012.<small class="photo-credit">Photo: CSIRO · <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Database range queries</p><p>An online shop may need to find all orders placed during a selected week, or all products within a price range. A database index can organise the corresponding keys so that the database can locate the start of a range and read matching entries in order.</p><p>PostgreSQL offers B-tree indexes, which use branching search trees designed to store many keys per node. These indexes support both exact matches and range comparisons. Keeping keys ordered makes a range query possible without scanning every unrelated record.</p><p class="context-reference"><a href="https://www.postgresql.org/docs/18/indexes-types.html">PostgreSQL: index types</a></p></aside><h2 id="c-library-choices" class="section-heading"><span class="letter">C</span><span>Library choices</span></h2><p>We now have several ways to implement a collection of keys.</p>
+<p>The appropriate structure depends on which operations we perform most often.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Hash table</th>
+<th>Balanced BST</th>
+<th>Sorted array</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Membership</td>
+<td>Expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>Expected amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Deletion by key</td>
+<td>Expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Lower bound</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span></td>
+</tr>
+<tr>
+<td>Report a range</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Traverse in sorted order</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>The hash table bounds assume suitable hashing and controlled load factors.</p>
+<p>The balanced BST and sorted array bounds are worst-case bounds.</p>
+<p>For hash tables, reporting a range in sorted order may require additional sorting of the matching keys.</p>
+<h3 id="c-ordered-collections">C++ ordered collections</h3><p>C++ provides both hash-based and ordered associative containers.</p>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Hash-based</th>
+<th>Ordered</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Set</td>
+<td><code>std::unordered_set</code></td>
+<td><code>std::set</code></td>
+</tr>
+<tr>
+<td>Map</td>
+<td><code>std::unordered_map</code></td>
+<td><code>std::map</code></td>
+</tr>
+</tbody></table>
+<p>The ordered containers guarantee logarithmic key search and ordinary single-key updates.</p>
+<p>They are commonly implemented using red-black trees, although the C++ standard does not require a particular tree implementation.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    set&lt;<span class="hljs-type">int</span>&gt; marks = {<span class="hljs-number">32</span>, <span class="hljs-number">45</span>, <span class="hljs-number">51</span>, <span class="hljs-number">58</span>, <span class="hljs-number">64</span>, <span class="hljs-number">72</span>, <span class="hljs-number">85</span>, <span class="hljs-number">93</span>};
+
+    <span class="hljs-keyword">auto</span> it = marks.<span class="hljs-built_in">lower_bound</span>(<span class="hljs-number">60</span>);
+
+    <span class="hljs-keyword">if</span> (it != marks.<span class="hljs-built_in">end</span>()) {
+        cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+    }
+}</code></pre></div></details><p>The function <code>lower_bound</code> returns an iterator referring to the first key greater than or equal to the requested key.</p>
+<p>If no qualifying key exists, it returns <code>end()</code>.</p>
+<p>We can also use iterators to report an entire range.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -130,39 +317,26 @@
 10
 11
 12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+13</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Visit the left subtree, node and right subtree.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
-<span class="hljs-keyword">public</span>:
-    <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">inorderTraversal</span><span class="hljs-params">(TreeNode* root)</span> </span>{
-        std::vector&lt;<span class="hljs-type">int</span>&gt; out;
-        std::stack&lt;TreeNode*&gt; s;
-        TreeNode* p = root;
-        <span class="hljs-keyword">while</span> (p || !s.<span class="hljs-built_in">empty</span>()) {
-            <span class="hljs-keyword">while</span> (p) {
-                s.<span class="hljs-built_in">push</span>(p);
-                p = p-&gt;left;
-            }
-            p = s.<span class="hljs-built_in">top</span>();
-            s.<span class="hljs-built_in">pop</span>();
-            out.<span class="hljs-built_in">push_back</span>(p-&gt;val);
-            p = p-&gt;right;
-        }
-        <span class="hljs-keyword">return</span> out;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+    set&lt;<span class="hljs-type">int</span>&gt; marks = {<span class="hljs-number">32</span>, <span class="hljs-number">45</span>, <span class="hljs-number">51</span>, <span class="hljs-number">58</span>, <span class="hljs-number">64</span>, <span class="hljs-number">72</span>, <span class="hljs-number">85</span>, <span class="hljs-number">93</span>};
+
+    <span class="hljs-keyword">auto</span> first = marks.<span class="hljs-built_in">lower_bound</span>(<span class="hljs-number">50</span>);
+    <span class="hljs-keyword">auto</span> last = marks.<span class="hljs-built_in">upper_bound</span>(<span class="hljs-number">75</span>);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> it = first; it != last; ++it) {
+        cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
     }
-};</code></pre></div></details><p>Python</p>
+}</code></pre></div></details><p>The lower bound locates the beginning of the range.</p>
+<p>The upper bound locates the first key after the range.</p>
+<p>Iterating between them reports <code>51 58 64 72</code>.</p>
+<p>The total time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> reported keys.</p>
+<p>Use the container&#39;s member functions <code>lower_bound</code> and <code>upper_bound</code> rather than applying the generic binary-search algorithms to its iterators.</p>
+<h3 id="python-sorted-collections">Python sorted collections</h3><p>Python&#39;s built-in <code>set</code> and <code>dict</code> are hash-based.</p>
+<p>The standard library does not provide a general balanced-tree ordered set or map.</p>
+<p>However, we can maintain a sorted list and use the <code>bisect</code> module to locate keys and range boundaries.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -175,22 +349,60 @@
 10
 11
 12
-13</pre><pre><code><span class="hljs-comment"># Visit the left subtree, node and right subtree.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">inorderTraversal</span>(<span class="hljs-params">self, root</span>):
-        out, s = [], []
-        p = root
-        <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> s:
-            <span class="hljs-keyword">while</span> p <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                s.append(p)
-                p = p.left
-            p = s.pop()
-            out.append(p.val)
-            p = p.right
-        <span class="hljs-keyword">return</span> out</code></pre></div></details></div></details><h3 id="104-maximum-depth-of-binary-tree">104. Maximum Depth of Binary Tree</h3><p><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">LeetCode 104 — Easy</a></p>
-<p>Return the largest number of nodes on a root-to-leaf path. The empty tree has answer zero. Notice that this problem counts nodes, whereas our chapter&#39;s height counts edges.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Use BFS. Each round removes all nodes on the current level and adds their children. The number of rounds equals the number of levels.</p>
-<p>For a root 8 with children 4 and 12, where 4 has child 6, the successive levels are <code>[8]</code>, <code>[4,12]</code>, <code>[6]</code>. The result is 3.</p>
+13</pre><pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, bisect_right
+
+marks = [<span class="hljs-number">32</span>, <span class="hljs-number">45</span>, <span class="hljs-number">51</span>, <span class="hljs-number">58</span>, <span class="hljs-number">64</span>, <span class="hljs-number">72</span>, <span class="hljs-number">85</span>, <span class="hljs-number">93</span>]
+
+i = bisect_left(marks, <span class="hljs-number">60</span>)
+
+<span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(marks):
+    <span class="hljs-built_in">print</span>(marks[i])
+
+first = bisect_left(marks, <span class="hljs-number">50</span>)
+last = bisect_right(marks, <span class="hljs-number">75</span>)
+
+<span class="hljs-built_in">print</span>(marks[first:last])</code></pre></div></details><p>The functions return integer positions rather than iterators.</p>
+<p>Both boundary searches take logarithmic time.</p>
+<p>However, inserting or removing an element from the middle of a list may require shifting many other elements.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left
+
+marks = [<span class="hljs-number">32</span>, <span class="hljs-number">45</span>, <span class="hljs-number">51</span>, <span class="hljs-number">58</span>, <span class="hljs-number">64</span>, <span class="hljs-number">72</span>, <span class="hljs-number">85</span>, <span class="hljs-number">93</span>]
+
+x = <span class="hljs-number">60</span>
+i = bisect_left(marks, x)
+
+<span class="hljs-keyword">if</span> i == <span class="hljs-built_in">len</span>(marks) <span class="hljs-keyword">or</span> marks[i] != x:
+    marks.insert(i, x)</code></pre></div></details><p>Finding the insertion position takes logarithmic time.</p>
+<p>Making room for the new element takes linear time in the worst case.</p>
+<p>A sorted list is therefore useful when searches are frequent but updates are relatively uncommon.</p>
+<h3 id="further-reference">Further reference</h3><ul>
+<li><a href="https://en.cppreference.com/w/cpp/container/set">C++ ordered sets</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/container/map">C++ ordered maps</a></li>
+<li><a href="https://docs.python.org/3/library/bisect.html">Python bisect</a></li>
+</ul>
+<h2 id="d-binary-tree-inorder-traversal" class="section-heading"><span class="letter">D</span><span>Binary Tree Inorder Traversal</span></h2><p><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/">LeetCode 94 — Easy</a></p>
+<p>Return the node values in inorder.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Recall the three stages of inorder traversal:</p>
+<ol>
+<li>Traverse the left subtree.</li>
+<li>Visit the current node.</li>
+<li>Traverse the right subtree.</li>
+</ol>
+<p>The tree does not need to be a binary search tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/95cd8a7a206f1ac4bc08e8fe.svg" width="220" alt="Inorder traversal of an unordered binary tree" loading="lazy"><figcaption>Inorder traversal of an unordered binary tree</figcaption></figure><p>The result is <code>[9, 5, 2]</code>.</p>
+<p>Inorder traversal produces sorted keys only when the tree satisfies the BST ordering rule.</p>
+<h3 id="replacing-recursion-with-a-stack">Replacing recursion with a stack</h3><p>In the recursive algorithm, a call waits while its left subtree is being traversed.</p>
+<p>We can represent these waiting nodes using an explicit stack.</p>
+<p>Starting at the root, repeatedly follow left children and push each encountered node onto the stack.</p>
+<p>When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -202,28 +414,18 @@
 9
 10
 11
-12
-13
-14
-15
-16</pre><pre><code>FUNCTION max_depth(root)
-    IF root = NONE
-        RETURN 0
-    q ← CREATE_QUEUE()
-    q.ENQUEUE(root)
-    depth ← 0
-    WHILE NOT q.EMPTY()
-        count ← q.SIZE()
-        REPEAT count TIMES
-            p ← q.DEQUEUE()
-            IF p.left ≠ NONE
-                q.ENQUEUE(p.left)
-            IF p.right ≠ NONE
-                q.ENQUEUE(p.right)
-        depth ← depth + 1
-    RETURN depth</code></pre></div></details><p>Save the queue size before each round; new children belong to the next level. The algorithm visits every node once. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and working space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(w)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span>, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> is the maximum level width. It avoids recursion on long chains.</p>
-<p>C++17</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+12</pre><pre><code>FUNCTION inorder(root)
+    result ← []
+    pending ← CREATE_STACK()
+    current ← root
+    WHILE current ≠ NONE OR NOT pending.EMPTY()
+        WHILE current ≠ NONE
+            pending.PUSH(current)
+            current ← current.left
+        current ← pending.POP()
+        APPEND current.value TO result
+        current ← current.right
+    RETURN result</code></pre></div></details><h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -247,42 +449,31 @@
 22
 23
 24
-25
-26
-27
-28
-29
-30</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Count the longest root-to-leaf path in nodes.</span>
+<span class="hljs-comment">// Wait to visit each node until its left subtree finishes.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">maxDepth</span><span class="hljs-params">(TreeNode* root)</span> </span>{
-        <span class="hljs-keyword">if</span> (!root) {
-            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
-        }
-        std::queue&lt;TreeNode*&gt; q;
-        q.<span class="hljs-built_in">push</span>(root);
-        <span class="hljs-type">int</span> depth = <span class="hljs-number">0</span>;
-        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) {
-            <span class="hljs-type">int</span> count = q.<span class="hljs-built_in">size</span>();
-            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; count; i++) {
-                TreeNode* p = q.<span class="hljs-built_in">front</span>();
-                q.<span class="hljs-built_in">pop</span>();
-                <span class="hljs-keyword">if</span> (p-&gt;left) {
-                    q.<span class="hljs-built_in">push</span>(p-&gt;left);
-                }
-                <span class="hljs-keyword">if</span> (p-&gt;right) {
-                    q.<span class="hljs-built_in">push</span>(p-&gt;right);
-                }
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">inorderTraversal</span><span class="hljs-params">(TreeNode* root)</span> </span>{
+        vector&lt;<span class="hljs-type">int</span>&gt; result;
+        stack&lt;TreeNode*&gt; pending;
+        TreeNode* current = root;
+
+        <span class="hljs-keyword">while</span> (current != <span class="hljs-literal">nullptr</span> || !pending.<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-keyword">while</span> (current != <span class="hljs-literal">nullptr</span>) {
+                pending.<span class="hljs-built_in">push</span>(current);
+                current = current-&gt;left;
             }
-            ++depth;
+
+            current = pending.<span class="hljs-built_in">top</span>();
+            pending.<span class="hljs-built_in">pop</span>();
+            result.<span class="hljs-built_in">push_back</span>(current-&gt;val);
+            current = current-&gt;right;
         }
-        <span class="hljs-keyword">return</span> depth;
+        <span class="hljs-keyword">return</span> result;
     }
-};</code></pre></div></details><p>Python</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -298,91 +489,168 @@
 14
 15
 16
-17
-18</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+17</pre><pre><code><span class="hljs-comment"># Wait to visit each node until its left subtree finishes.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">inorderTraversal</span>(<span class="hljs-params">self, root</span>):
+        result = []
+        pending = []
+        current = root
 
+        <span class="hljs-keyword">while</span> current <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> pending:
+            <span class="hljs-keyword">while</span> current <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+                pending.append(current)
+                current = current.left
 
-<span class="hljs-comment"># Count the longest root-to-leaf path in nodes.</span>
+            current = pending.pop()
+            result.append(current.val)
+            current = current.right
+
+        <span class="hljs-keyword">return</span> result</code></pre></div></details><h3 id="complexity">Complexity</h3><p>Every node is pushed and popped once. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, excluding the output array.</p>
+</div></details><h2 id="e-maximum-depth-of-binary-tree" class="section-heading"><span class="letter">E</span><span>Maximum Depth of Binary Tree</span></h2><h3 id="104-maximum-depth-of-binary-tree">104. Maximum Depth of Binary Tree</h3><p><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">LeetCode 104 — Easy</a></p>
+<p>Return the number of nodes on the longest path from the root to a leaf.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Recall that our Tree structure lesson measured height in edges.</p>
+<p>This problem instead counts nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th align="right">Edge-based height</th>
+<th align="right">Maximum depth in this problem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Empty tree</td>
+<td align="right">-1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Single node</td>
+<td align="right">0</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Root with a leaf child</td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<h3 id="computing-the-answer-recursively">Computing the answer recursively</h3><p>The longest path from a node must continue through either its left or its right subtree.</p>
+<p>We compute the maximum depth of both subtrees, choose the larger result and add one for the current node.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/acdebf8f45b447a61d35bbfe.svg" width="271" alt="Computing maximum depth from the leaves upwards" loading="lazy"><figcaption>Computing maximum depth from the leaves upwards</figcaption></figure><p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span> denote the maximum depth of the subtree rooted at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>.</p>
+<p>For an empty subtree,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">D(\mathrm{NONE})=0.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">NONE</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.</span></span></span></span></span><p>Otherwise,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">D(v)=1+\max(D(v.left),D(v.right)).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mord mathnormal">t</span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span><p>This gives a direct recursive algorithm.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8</pre><pre><code>FUNCTION max_depth(node)
+    IF node = NONE
+        RETURN 0
+
+    left_depth ← max_depth(node.left)
+    right_depth ← max_depth(node.right)
+
+    RETURN 1 + MAX(left_depth, right_depth)</code></pre></div></details><h3 id="c-17-2">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Combine the depths of both subtrees.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">maxDepth</span><span class="hljs-params">(TreeNode* root)</span> </span>{
+        <span class="hljs-keyword">if</span> (root == <span class="hljs-literal">nullptr</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+
+        <span class="hljs-type">int</span> left_depth = <span class="hljs-built_in">maxDepth</span>(root-&gt;left);
+        <span class="hljs-type">int</span> right_depth = <span class="hljs-built_in">maxDepth</span>(root-&gt;right);
+
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + std::<span class="hljs-built_in">max</span>(left_depth, right_depth);
+    }
+};</code></pre></div></details><h3 id="python-2">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14</pre><pre><code><span class="hljs-keyword">import</span> sys
+
+<span class="hljs-comment"># Allow deep trees in the bounded problem inputs.</span>
+sys.setrecursionlimit(<span class="hljs-built_in">max</span>(sys.getrecursionlimit(), <span class="hljs-number">30000</span>))
+
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">maxDepth</span>(<span class="hljs-params">self, root</span>):
         <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
             <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-        q, depth = deque([root]), <span class="hljs-number">0</span>
-        <span class="hljs-keyword">while</span> q:
-            <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(q)):
-                p = q.popleft()
-                <span class="hljs-keyword">if</span> p.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                    q.append(p.left)
-                <span class="hljs-keyword">if</span> p.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                    q.append(p.right)
-            depth += <span class="hljs-number">1</span>
-        <span class="hljs-keyword">return</span> depth</code></pre></div></details></div></details><h3 id="700-search-in-a-binary-search-tree">700. Search in a Binary Search Tree</h3><p><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/">LeetCode 700 — Easy</a></p>
-<p>Find the node containing a target value and return that node (with its subtree), or <code>NONE</code> if absent.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Use the BST rule. If the target is smaller than the current value, discard the right subtree; if larger, discard the left. In a tree with root 8 and children 4 and 12, searching for 12 visits 8 then 12. Returning the existing node preserves all its children.</p>
-<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10</pre><pre><code>FUNCTION search(root, target)
-    p ← root
-    WHILE p ≠ NONE
-        IF p.value = target
-            RETURN p
-        IF target &lt; p.value
-            p ← p.left
-        ELSE
-            p ← p.right
-    RETURN NONE</code></pre></div></details><p>Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, with constant auxiliary space. In an unbalanced tree <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> can be linear in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>.</p>
-<p>C++17</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Follow only the branch that can contain the key.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
-<span class="hljs-keyword">public</span>:
-    <span class="hljs-function">TreeNode* <span class="hljs-title">searchBST</span><span class="hljs-params">(TreeNode* root, <span class="hljs-type">int</span> val)</span> </span>{
-        <span class="hljs-keyword">while</span> (root &amp;&amp; root-&gt;val != val) {
-            root = val &lt; root-&gt;val ? root-&gt;left : root-&gt;right;
-        }
-        <span class="hljs-keyword">return</span> root;
-    }
-};</code></pre></div></details><p>Python</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9</pre><pre><code><span class="hljs-comment"># Follow only the branch that can contain the key.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">searchBST</span>(<span class="hljs-params">self, root, val</span>):
-        <span class="hljs-keyword">while</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> root.val != val:
-            <span class="hljs-keyword">if</span> val &lt; root.val:
-                root = root.left
-            <span class="hljs-keyword">else</span>:
-                root = root.right
-        <span class="hljs-keyword">return</span> root</code></pre></div></details></div></details><h3 id="110-balanced-binary-tree">110. Balanced Binary Tree</h3><p><a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110 — Easy</a></p>
-<p>Check whether the heights of the two child subtrees differ by at most one at every node. The tree is not necessarily a BST.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Compute subtree heights in postorder, so both child heights are known before checking their parent. To avoid repeating height calculations, use an action stack and a second stack of completed heights. For this calculation, use node-count height: <code>NONE</code> has height zero.</p>
+        left_depth = <span class="hljs-variable language_">self</span>.maxDepth(root.left)
+        right_depth = <span class="hljs-variable language_">self</span>.maxDepth(root.right)
+
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(left_depth, right_depth)</code></pre></div></details><h3 id="complexity-2">Complexity</h3><p>Every node is visited once.</p>
+<p>The time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for a non-empty tree.</p>
+<p>The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+</div></details><section class="callout note"><header>Note</header><div class="inside"><p>We could also solve this problem using breadth-first traversal by counting the number of levels.</p>
+<p>That approach requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(w)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span> auxiliary space, where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> is the maximum width of the tree, and avoids recursive calls.</p>
+</div></section><h2 id="f-balanced-binary-tree" class="section-heading"><span class="letter">F</span><span>Balanced Binary Tree</span></h2><p><a href="https://leetcode.com/problems/balanced-binary-tree/">LeetCode 110 — Easy</a></p>
+<p>Determine whether the heights of the left and right subtrees differ by at most one at every node.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Recall the balance condition used by AVL trees.</p>
+<p>For every node <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">|h(v.left)-h(v.right)|\le 1.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span><p>This problem asks us to check that condition throughout an existing binary tree.</p>
+<p>The tree does not need to satisfy the BST ordering rule.</p>
+<h3 id="checking-every-node">Checking every node</h3><p>Checking only the root is insufficient.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/132fd397cbbfefbe0195072e.svg" width="413" alt="A balanced root can contain an unbalanced subtree" loading="lazy"><figcaption>A balanced root can contain an unbalanced subtree</figcaption></figure><p>The root satisfies the balance condition.</p>
+<p>Node 4 does not, so the entire tree is unbalanced.</p>
+<h3 id="avoiding-repeated-height-calculations">Avoiding repeated height calculations</h3><p>We could compute the heights of both child subtrees at every node and then recursively check those subtrees.</p>
+<p>However, this would repeatedly calculate heights that we have already computed.</p>
+<p>On a long chain, repeatedly calculating subtree heights can take quadratic time.</p>
+<p>Instead, we combine height calculation and balance checking into one recursive traversal.</p>
+<h3 id="returning-height-or-failure">Returning height or failure</h3><p>Our recursive function returns one of two kinds of information:</p>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A non-negative integer</td>
+<td>The subtree is balanced and has this node-count height</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>The subtree is unbalanced</td>
+</tr>
+</tbody></table>
+<p>We use node-count height here so that -1 is available to represent failure.</p>
+<p>An empty subtree returns 0.</p>
+<p>If either child subtree is unbalanced, the current subtree must also be unbalanced.</p>
+<p>Otherwise, we compare their heights.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -400,26 +668,27 @@
 15
 16
 17
-18</pre><pre><code>FUNCTION balanced(root)
-    tasks ← [(root, false)]
-    heights ← []
-    WHILE tasks is not empty
-        (p, finish) ← POP(tasks)
-        IF p = NONE
-            PUSH(heights, 0)
-        ELSE IF NOT finish
-            PUSH(tasks, (p, true))
-            PUSH(tasks, (p.right, false))
-            PUSH(tasks, (p.left, false))
-        ELSE
-            r ← POP(heights)
-            l ← POP(heights)
-            IF ABS(l-r) &gt; 1
-                RETURN false
-            PUSH(heights, 1+MAX(l,r))
-    RETURN true</code></pre></div></details><p>The finish action is processed only after both children have produced heights. Since the right child&#39;s height is pushed last, pop it first. A chain of three nodes fails: at its root the two child heights are 2 and 0. An empty tree is balanced. Every node is expanded and finished at most once, so time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> and working space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. An explicit stack also handles deep trees without recursive calls.</p>
-<p>C++17</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+18</pre><pre><code>FUNCTION checked_height(node)
+    IF node = NONE
+        RETURN 0
+
+    left_height ← checked_height(node.left)
+
+    IF left_height = -1
+        RETURN -1
+
+    right_height ← checked_height(node.right)
+
+    IF right_height = -1
+        RETURN -1
+
+    IF ABS(left_height - right_height) &gt; 1
+        RETURN -1
+
+    RETURN 1 + MAX(left_height, right_height)</code></pre></div></details><p>The complete tree is balanced exactly when the function returns a value other than -1.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2</pre><pre><code>FUNCTION is_balanced(root)
+    RETURN checked_height(root) ≠ -1</code></pre></div></details><h3 id="c-17-3">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -451,40 +720,41 @@
 30
 31
 32
-33</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+33
+34</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Compute subtree heights while propagating imbalance.</span>
+<span class="hljs-comment">// Return a failure signal when a subtree is unbalanced.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">checkedHeight</span><span class="hljs-params">(TreeNode* node)</span> </span>{
+        <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+
+        <span class="hljs-type">int</span> left_height = <span class="hljs-built_in">checkedHeight</span>(node-&gt;left);
+
+        <span class="hljs-keyword">if</span> (left_height == <span class="hljs-number">-1</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+        }
+
+        <span class="hljs-type">int</span> right_height = <span class="hljs-built_in">checkedHeight</span>(node-&gt;right);
+
+        <span class="hljs-keyword">if</span> (right_height == <span class="hljs-number">-1</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+        }
+
+        <span class="hljs-keyword">if</span> (std::<span class="hljs-built_in">abs</span>(left_height - right_height) &gt; <span class="hljs-number">1</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+        }
+
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + std::<span class="hljs-built_in">max</span>(left_height, right_height);
+    }
+
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">isBalanced</span><span class="hljs-params">(TreeNode* root)</span> </span>{
-        std::stack&lt;std::pair&lt;TreeNode*, <span class="hljs-type">bool</span>&gt;&gt; tasks;
-        std::stack&lt;<span class="hljs-type">int</span>&gt; heights;
-        tasks.<span class="hljs-built_in">push</span>({root, <span class="hljs-literal">false</span>});
-        <span class="hljs-keyword">while</span> (!tasks.<span class="hljs-built_in">empty</span>()) {
-            <span class="hljs-keyword">auto</span> [p, finish] = tasks.<span class="hljs-built_in">top</span>();
-            tasks.<span class="hljs-built_in">pop</span>();
-            <span class="hljs-keyword">if</span> (!p) {
-                heights.<span class="hljs-built_in">push</span>(<span class="hljs-number">0</span>);
-            } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!finish) {
-                tasks.<span class="hljs-built_in">push</span>({p, <span class="hljs-literal">true</span>});
-                tasks.<span class="hljs-built_in">push</span>({p-&gt;right, <span class="hljs-literal">false</span>});
-                tasks.<span class="hljs-built_in">push</span>({p-&gt;left, <span class="hljs-literal">false</span>});
-            } <span class="hljs-keyword">else</span> {
-                <span class="hljs-type">int</span> r = heights.<span class="hljs-built_in">top</span>();
-                heights.<span class="hljs-built_in">pop</span>();
-                <span class="hljs-type">int</span> l = heights.<span class="hljs-built_in">top</span>();
-                heights.<span class="hljs-built_in">pop</span>();
-                <span class="hljs-keyword">if</span> (std::<span class="hljs-built_in">abs</span>(l - r) &gt; <span class="hljs-number">1</span>) {
-                    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
-                }
-                heights.<span class="hljs-built_in">push</span>(<span class="hljs-number">1</span> + std::<span class="hljs-built_in">max</span>(l, r));
-            }
-        }
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">checkedHeight</span>(root) != <span class="hljs-number">-1</span>;
     }
-};</code></pre></div></details><p>Python</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python-3">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -499,25 +769,169 @@
 13
 14
 15
-16</pre><pre><code><span class="hljs-comment"># Compute subtree heights while propagating imbalance.</span>
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27</pre><pre><code><span class="hljs-keyword">import</span> sys
+
+<span class="hljs-comment"># Allow deep trees in the bounded problem inputs.</span>
+sys.setrecursionlimit(<span class="hljs-built_in">max</span>(sys.getrecursionlimit(), <span class="hljs-number">30000</span>))
+
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">checked_height</span>(<span class="hljs-params">self, node</span>):
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+
+        left_height = <span class="hljs-variable language_">self</span>.checked_height(node.left)
+
+        <span class="hljs-keyword">if</span> left_height == -<span class="hljs-number">1</span>:
+            <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+
+        right_height = <span class="hljs-variable language_">self</span>.checked_height(node.right)
+
+        <span class="hljs-keyword">if</span> right_height == -<span class="hljs-number">1</span>:
+            <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">abs</span>(left_height - right_height) &gt; <span class="hljs-number">1</span>:
+            <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(left_height, right_height)
+
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">isBalanced</span>(<span class="hljs-params">self, root</span>):
-        tasks, heights = [(root, <span class="hljs-literal">False</span>)], []
-        <span class="hljs-keyword">while</span> tasks:
-            p, finish = tasks.pop()
-            <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                heights.append(<span class="hljs-number">0</span>)
-            <span class="hljs-keyword">elif</span> <span class="hljs-keyword">not</span> finish:
-                tasks.extend([(p, <span class="hljs-literal">True</span>), (p.right, <span class="hljs-literal">False</span>), (p.left, <span class="hljs-literal">False</span>)])
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.checked_height(root) != -<span class="hljs-number">1</span></code></pre></div></details><h3 id="complexity-3">Complexity</h3><p>Each visited node is processed once.</p>
+<p>The worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>The recursive calls require <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<p>The algorithm may terminate earlier if it discovers an unbalanced subtree.</p>
+<p>This is a postorder computation: information from both child subtrees is used to determine the result for their parent.</p>
+</div></details><h2 id="g-search-in-a-binary-search-tree" class="section-heading"><span class="letter">G</span><span>Search in a Binary Search Tree</span></h2><p><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/">LeetCode 700 — Easy</a></p>
+<p>Find the node containing a target value and return the subtree rooted at that node.</p>
+<p>If the value is absent, return <code>NONE</code>.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>This is the ordinary search operation from the Binary search trees lesson.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/e079da5c8e75006fffe68bfd.svg" width="413" alt="Searching for 10 in a binary search tree" loading="lazy"><figcaption>Searching for 10 in a binary search tree</figcaption></figure><p>At each node, the BST ordering rule tells us which subtree may contain the target.</p>
+<p>We do not need to visit the other subtree.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11</pre><pre><code>FUNCTION search(node, target)
+    WHILE node ≠ NONE
+        IF target = node.value
+            RETURN node
+
+        IF target &lt; node.value
+            node ← node.left
+        ELSE
+            node ← node.right
+
+    RETURN NONE</code></pre></div></details><h3 id="c-17-4">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">// Discard the subtree that cannot contain the target.</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">TreeNode* <span class="hljs-title">searchBST</span><span class="hljs-params">(TreeNode* root, <span class="hljs-type">int</span> val)</span> </span>{
+        <span class="hljs-keyword">while</span> (root != <span class="hljs-literal">nullptr</span>) {
+            <span class="hljs-keyword">if</span> (val == root-&gt;val) {
+                <span class="hljs-keyword">return</span> root;
+            }
+
+            <span class="hljs-keyword">if</span> (val &lt; root-&gt;val) {
+                root = root-&gt;left;
+            } <span class="hljs-keyword">else</span> {
+                root = root-&gt;right;
+            }
+        }
+
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
+    }
+};</code></pre></div></details><h3 id="python-4">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">searchBST</span>(<span class="hljs-params">self, root, val</span>):
+        <span class="hljs-keyword">while</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">if</span> val == root.val:
+                <span class="hljs-keyword">return</span> root
+
+            <span class="hljs-keyword">if</span> val &lt; root.val:
+                root = root.left
             <span class="hljs-keyword">else</span>:
-                r, l = heights.pop(), heights.pop()
-                <span class="hljs-keyword">if</span> <span class="hljs-built_in">abs</span>(l - r) &gt; <span class="hljs-number">1</span>:
-                    <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
-                heights.append(<span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(l, r))
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div></details></div></details><h3 id="938-range-sum-of-bst">938. Range Sum of BST</h3><p><a href="https://leetcode.com/problems/range-sum-of-bst/">LeetCode 938 — Easy</a></p>
-<p>Add the values of all nodes whose keys lie between low and high, including the endpoints.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Use the BST ordering to avoid unnecessary branches. If the current key is 8 and low is 9, no key in its left subtree can qualify. If high is 8, no key in the right subtree can qualify.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/05636df43f28ed3b90a4c909.svg" width="413" alt="Range from 4 to 10 in a binary search tree" loading="lazy"><figcaption>Range from 4 to 10 in a binary search tree</figcaption></figure><p>For the pictured tree and range <code>[4,10]</code>, the sum is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">4+6+8+10=28</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">28</span></span></span></span>. The algorithm never needs to examine 2 or 14. An explicit stack lets us visit only the possible branches.</p>
+                root = root.right
+
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span></code></pre></div></details><h3 id="complexity-4">Complexity</h3><p>The search follows a single path.</p>
+<p>Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> and auxiliary space is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>.</p>
+<p>A balanced tree guarantees logarithmic search time.</p>
+<p>However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+</div></details><h2 id="h-range-sum-of-bst" class="section-heading"><span class="letter">H</span><span>Range Sum of BST</span></h2><p><a href="https://leetcode.com/problems/range-sum-of-bst/">LeetCode 938 — Easy</a></p>
+<p>Return the sum of all node values within an inclusive range.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>Recall the range-reporting algorithm from Section B.</p>
+<p>We can use the same subtree-pruning rules, but calculate a sum instead of collecting the matching keys.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/f9a2c40c869e899c4b50efa8.svg" width="413" alt="Summing the keys between 4 and 10" loading="lazy"><figcaption>Summing the keys between 4 and 10</figcaption></figure><p>For the pictured tree, the answer is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>28.</mn></mrow><annotation encoding="application/x-tex">4+6+8+10=28.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">28.</span></span></span></span></span><h3 id="computing-a-subtree-s-contribution">Computing a subtree&#39;s contribution</h3><p>There are three possibilities at each node.</p>
+<table>
+<thead>
+<tr>
+<th>Current value</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Smaller than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>o</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">low</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></td>
+<td>Search only the right subtree</td>
+</tr>
+<tr>
+<td>Larger than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>i</mi><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">high</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">hi</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span></span></span></span></td>
+<td>Search only the left subtree</td>
+</tr>
+<tr>
+<td>Within the range</td>
+<td>Include the current value and any qualifying descendants</td>
+</tr>
+</tbody></table>
+<p>If the current value equals a boundary, the subtree beyond that boundary can also be skipped because the keys are distinct.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -531,22 +945,24 @@
 11
 12
 13
-14</pre><pre><code>FUNCTION range_sum(root, low, high)
-    s ← [root]
+14
+15
+16</pre><pre><code>FUNCTION range_sum(node, low, high)
+    IF node = NONE
+        RETURN 0
+
     total ← 0
-    WHILE s is not empty
-        p ← POP(s)
-        IF p = NONE
-            CONTINUE
-        IF low ≤ p.value ≤ high
-            total ← total + p.value
-        IF p.value &gt; low
-            PUSH(s,p.left)
-        IF p.value &lt; high
-            PUSH(s,p.right)
-    RETURN total</code></pre></div></details><p>Worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> because every value may belong to the range. More precisely, the work is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1+k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> qualifying distinct keys. Working storage is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. The endpoints are inclusive, so add the value even when it equals low or high.</p>
-<p>C++17</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+
+    IF node.value &gt; low
+        total ← total + range_sum(node.left, low, high)
+
+    IF low ≤ node.value ≤ high
+        total ← total + node.value
+
+    IF node.value &lt; high
+        total ← total + range_sum(node.right, low, high)
+
+    RETURN total</code></pre></div></details><h3 id="c-17-5">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -573,37 +989,34 @@
 25
 26
 27
-28
-29</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+28</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Skip subtrees whose keys cannot lie in the range.</span>
+<span class="hljs-comment">// Skip subtrees outside the requested range.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rangeSumBST</span><span class="hljs-params">(TreeNode* root, <span class="hljs-type">int</span> low, <span class="hljs-type">int</span> high)</span> </span>{
-        std::stack&lt;TreeNode*&gt; s;
-        s.<span class="hljs-built_in">push</span>(root);
-        <span class="hljs-type">int</span> total = <span class="hljs-number">0</span>;
-        <span class="hljs-keyword">while</span> (!s.<span class="hljs-built_in">empty</span>()) {
-            TreeNode* p = s.<span class="hljs-built_in">top</span>();
-            s.<span class="hljs-built_in">pop</span>();
-            <span class="hljs-keyword">if</span> (!p) {
-                <span class="hljs-keyword">continue</span>;
-            }
-            <span class="hljs-keyword">if</span> (low &lt;= p-&gt;val &amp;&amp; p-&gt;val &lt;= high) {
-                total += p-&gt;val;
-            }
-            <span class="hljs-keyword">if</span> (p-&gt;val &gt; low) {
-                s.<span class="hljs-built_in">push</span>(p-&gt;left);
-            }
-            <span class="hljs-keyword">if</span> (p-&gt;val &lt; high) {
-                s.<span class="hljs-built_in">push</span>(p-&gt;right);
-            }
+        <span class="hljs-keyword">if</span> (root == <span class="hljs-literal">nullptr</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
         }
+
+        <span class="hljs-type">int</span> total = <span class="hljs-number">0</span>;
+
+        <span class="hljs-keyword">if</span> (root-&gt;val &gt; low) {
+            total += <span class="hljs-built_in">rangeSumBST</span>(root-&gt;left, low, high);
+        }
+
+        <span class="hljs-keyword">if</span> (low &lt;= root-&gt;val &amp;&amp; root-&gt;val &lt;= high) {
+            total += root-&gt;val;
+        }
+
+        <span class="hljs-keyword">if</span> (root-&gt;val &lt; high) {
+            total += <span class="hljs-built_in">rangeSumBST</span>(root-&gt;right, low, high);
+        }
+
         <span class="hljs-keyword">return</span> total;
     }
-};</code></pre></div></details><p>Python</p>
-<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python-5">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -617,19 +1030,39 @@
 12
 13
 14
-15</pre><pre><code><span class="hljs-comment"># Skip subtrees whose keys cannot lie in the range.</span>
+15
+16
+17
+18
+19
+20
+21
+22</pre><pre><code><span class="hljs-keyword">import</span> sys
+
+<span class="hljs-comment"># Allow deep trees in the bounded problem inputs.</span>
+sys.setrecursionlimit(<span class="hljs-built_in">max</span>(sys.getrecursionlimit(), <span class="hljs-number">30000</span>))
+
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">rangeSumBST</span>(<span class="hljs-params">self, root, low, high</span>):
-        s, total = [root], <span class="hljs-number">0</span>
-        <span class="hljs-keyword">while</span> s:
-            p = s.pop()
-            <span class="hljs-keyword">if</span> p <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                <span class="hljs-keyword">continue</span>
-            <span class="hljs-keyword">if</span> low &lt;= p.val &lt;= high:
-                total += p.val
-            <span class="hljs-keyword">if</span> p.val &gt; low:
-                s.append(p.left)
-            <span class="hljs-keyword">if</span> p.val &lt; high:
-                s.append(p.right)
-        <span class="hljs-keyword">return</span> total</code></pre></div></details></div></details><p>A search tree maintains order throughout its branches. A heap uses a weaker parent-child rule instead, which makes it particularly convenient for repeatedly selecting an extreme value. Continue to <a href="/DSA-Guide/Heaps/">Heaps</a>.</p>
+        <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+
+        total = <span class="hljs-number">0</span>
+
+        <span class="hljs-keyword">if</span> root.val &gt; low:
+            total += <span class="hljs-variable language_">self</span>.rangeSumBST(root.left, low, high)
+
+        <span class="hljs-keyword">if</span> low &lt;= root.val &lt;= high:
+            total += root.val
+
+        <span class="hljs-keyword">if</span> root.val &lt; high:
+            total += <span class="hljs-variable language_">self</span>.rangeSumBST(root.right, low, high)
+
+        <span class="hljs-keyword">return</span> total</code></pre></div></details><h3 id="complexity-5">Complexity</h3><p>The algorithm visits the matching nodes and nodes along the boundary search paths.</p>
+<p>For <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> matching keys, time is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(h+1+k).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>If the tree is balanced, this becomes</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(\log(n+1)+k).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>The worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> because every key may belong to the range.</p>
+<p>The recursive calls require <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<p>Unlike range reporting, we do not need to allocate an array containing the matching keys.</p>
+</div></details><p>A search tree maintains order throughout its branches. A heap uses a weaker parent-child rule instead, which makes it particularly convenient for repeatedly selecting an extreme value. Continue to <a href="/DSA-Guide/Heaps/">Heaps</a>.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Red-Black-Trees/">« Red-black trees</a></span><span><a rel="next" href="/DSA-Guide/Heaps/">Heaps »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Applications.md">View Markdown source</a></footer></article></main></div></body></html>

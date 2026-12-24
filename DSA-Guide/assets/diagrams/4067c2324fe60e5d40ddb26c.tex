@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\v in {0/1,1/-1,2/1}{
+    \node[dsa cell,minimum width=1.4cm] (a\i) at (1.4*\i+.7,0) {\v};
+    \node[dsa index] at (1.4*\i+.7,-.65) {\i};
+  }
+
+  \foreach \i/\v in {0/0,1/1,2/0,3/1}{
+    \node[dsa cell,minimum width=1.2cm] (p\i) at (1.4*\i,1.5) {\v};
+    \node[dsa index] at (1.4*\i,2.1) {$P[\i]$};
+  }
+
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (0,1.5) {0};
+  \node[dsa cell,dsa highlight,minimum width=1.2cm] at (2.8,1.5) {0};
+
+  \draw[dsa arrow] (p0.north) to[out=70,in=110] (p3.north);
+  \draw[dsa arrow] (p2.south) to[out=-70,in=-110] (p3.south);
+
+  \node[left,font=\small] at (-.7,1.5) {Prefix};
+  \node[left,font=\small] at (-.7,0) {Array};
+\end{tikzpicture}
+\end{document}

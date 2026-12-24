@@ -1,0 +1,54 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  % Depth-first traversal
+  \begin{scope}
+    \node[dsa node,dsa highlight] (a1) at (0,0) {};
+    \node[dsa node,dsa highlight] (b1) at (-1.2,-1.2) {};
+    \node[dsa node] (c1) at (1.2,-1.2) {};
+    \node[dsa node,dsa highlight] (d1) at (-1.8,-2.4) {};
+    \node[dsa node] (e1) at (-.6,-2.4) {};
+    \node[dsa node] (f1) at (.6,-2.4) {};
+    \node[dsa node] (g1) at (1.8,-2.4) {};
+
+    \foreach \x/\y in {a1/b1,a1/c1,b1/d1,b1/e1,c1/f1,c1/g1}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {DFS: active recursive path};
+  \end{scope}
+
+  % Breadth-first traversal
+  \begin{scope}[xshift=5.5cm]
+    \node[dsa node] (a2) at (0,0) {};
+    \node[dsa node] (b2) at (-1.2,-1.2) {};
+    \node[dsa node] (c2) at (1.2,-1.2) {};
+    \node[dsa node,dsa highlight] (d2) at (-1.8,-2.4) {};
+    \node[dsa node,dsa highlight] (e2) at (-.6,-2.4) {};
+    \node[dsa node,dsa highlight] (f2) at (.6,-2.4) {};
+    \node[dsa node,dsa highlight] (g2) at (1.8,-2.4) {};
+
+    \foreach \x/\y in {a2/b2,a2/c2,b2/d2,b2/e2,c2/f2,c2/g2}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {BFS: waiting frontier};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

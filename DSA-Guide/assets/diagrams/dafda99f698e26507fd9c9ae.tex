@@ -1,0 +1,59 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\node[dsa node,dsa highlight,label={[dsa index]above right:0}] (n0) at (0,0) {$20$};
+\node[dsa node,dsa highlight,label={[dsa index]above right:1}] (n1) at (-3.5,-1.55) {$18$};
+\node[dsa node,dsa highlight,label={[dsa index]above right:2}] (n2) at (3.5,-1.55) {$16$};
+\node[dsa node,dsa highlight,label={[dsa index]above right:3}] (n3) at (-5.25,-3.1) {$14$};
+\node[dsa node,dsa highlight,label={[dsa index]above right:4}] (n4) at (-1.75,-3.1) {$12$};
+\node[dsa node,dsa highlight,label={[dsa index]above right:5}] (n5) at (1.75,-3.1) {$10$};
+\node[dsa node,label={[dsa index]above right:6}] (n6) at (5.25,-3.1) {$8$};
+\node[dsa node,label={[dsa index]above right:7}] (n7) at (-6.125,-4.65) {$6$};
+\node[dsa node,label={[dsa index]above right:8}] (n8) at (-4.375,-4.65) {$5$};
+\node[dsa node,label={[dsa index]above right:9}] (n9) at (-2.625,-4.65) {$4$};
+\node[dsa node,label={[dsa index]above right:10}] (n10) at (-0.875,-4.65) {$3$};
+\node[dsa node,label={[dsa index]above right:11}] (n11) at (0.875,-4.65) {$2$};
+\node[dsa node,label={[dsa index]above right:12}] (n12) at (2.625,-4.65) {$1$};
+\draw[dsa edge] (n0) -- (n1);
+\draw[dsa edge] (n0) -- (n2);
+\draw[dsa edge] (n1) -- (n3);
+\draw[dsa edge] (n1) -- (n4);
+\draw[dsa edge] (n2) -- (n5);
+\draw[dsa edge] (n2) -- (n6);
+\draw[dsa edge] (n3) -- (n7);
+\draw[dsa edge] (n3) -- (n8);
+\draw[dsa edge] (n4) -- (n9);
+\draw[dsa edge] (n4) -- (n10);
+\draw[dsa edge] (n5) -- (n11);
+\draw[dsa edge] (n5) -- (n12);
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:0}] at (-6.2308,-6) {$20$};
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:1}] at (-5.1923,-6) {$18$};
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:2}] at (-4.1538,-6) {$16$};
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:3}] at (-3.1154,-6) {$14$};
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:4}] at (-2.0769,-6) {$12$};
+\node[dsa cell,dsa highlight,minimum width=1.0385cm,label={[dsa index]above:5}] at (-1.0385,-6) {$10$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:6}] at (0,-6) {$8$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:7}] at (1.0385,-6) {$6$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:8}] at (2.0769,-6) {$5$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:9}] at (3.1154,-6) {$4$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:10}] at (4.1538,-6) {$3$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:11}] at (5.1923,-6) {$2$};
+\node[dsa cell,minimum width=1.0385cm,label={[dsa index]above:12}] at (6.2308,-6) {$1$};
+\end{tikzpicture}
+\end{document}

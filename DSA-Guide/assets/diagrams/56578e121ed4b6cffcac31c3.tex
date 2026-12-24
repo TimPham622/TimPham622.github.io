@@ -1,0 +1,28 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{rbblack/.style={dsa node,fill=black!78,draw=black!80,text=white},rbred/.style={dsa node,fill=red!65!black,draw=red!55!black,text=white}}
+\node[rbblack] (s0n8) at (0,0) {8};
+\node[rbblack] (s0n4) at (-1,-1.2) {4};
+\node[rbblack] (s0n12) at (1,-1.2) {12};
+\draw[dsa edge] (s0n8)--(s0n4);
+\draw[dsa edge] (s0n8)--(s0n12);
+\node[dsa index] at (0,-1.85) {Final tree};
+\end{tikzpicture}
+\end{document}

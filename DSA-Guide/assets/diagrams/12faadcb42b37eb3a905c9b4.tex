@@ -1,0 +1,66 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  % Full but not complete
+  \begin{scope}
+    \node[dsa node] (a1) at (0,0) {};
+    \node[dsa node] (b1) at (-.9,-1.2) {};
+    \node[dsa node] (c1) at (.9,-1.2) {};
+    \node[dsa node] (d1) at (.3,-2.4) {};
+    \node[dsa node] (e1) at (1.5,-2.4) {};
+
+    \foreach \x/\y in {a1/b1,a1/c1,c1/d1,c1/e1}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {Full};
+  \end{scope}
+
+  % Complete but not full
+  \begin{scope}[xshift=4.5cm]
+    \node[dsa node] (a2) at (0,0) {};
+    \node[dsa node] (b2) at (-.9,-1.2) {};
+    \node[dsa node] (c2) at (.9,-1.2) {};
+    \node[dsa node] (d2) at (-1.5,-2.4) {};
+
+    \foreach \x/\y in {a2/b2,a2/c2,b2/d2}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {Complete};
+  \end{scope}
+
+  % Perfect
+  \begin{scope}[xshift=9cm]
+    \node[dsa node] (a3) at (0,0) {};
+    \node[dsa node] (b3) at (-1.2,-1.2) {};
+    \node[dsa node] (c3) at (1.2,-1.2) {};
+    \node[dsa node] (d3) at (-1.8,-2.4) {};
+    \node[dsa node] (e3) at (-.6,-2.4) {};
+    \node[dsa node] (f3) at (.6,-2.4) {};
+    \node[dsa node] (g3) at (1.8,-2.4) {};
+
+    \foreach \x/\y in {a3/b3,a3/c3,b3/d3,b3/e3,c3/f3,c3/g3}{
+      \draw[dsa edge] (\x)--(\y);
+    }
+
+    \node[dsa index] at (0,-3.2) {Perfect};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

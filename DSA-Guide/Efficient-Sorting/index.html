@@ -1,12 +1,248 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Efficient sorting and selection | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Efficient-Sorting/"><meta name="description" content="Efficient sorting and selection"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/" aria-current="page">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Sorting-Fundamentals/">« Sorting fundamentals</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Efficient sorting and selection</nav><h1>Efficient sorting and selection</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>Efficient sorting reduces the work needed to order large collections.</p>
-<p>We&#39;ve seen that selection, bubble and insertion sort can all take quadratic work. I&#39;d now like to use what we know about recursion and heaps to deal with larger inputs, without going through nearly the whole array again and again.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-partitioning">A. Partitioning</a></li><li><a href="#b-quicksort">B. Quicksort</a></li><li><a href="#c-quickselect">C. Quickselect</a></li><li><a href="#d-merge-sort">D. Merge sort</a></li><li><a href="#e-heapsort">E. Heapsort</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-partitioning" class="section-heading"><span class="letter">A</span><span>Partitioning</span></h2><p>Partitioning groups values according to a pivot.</p>
-<p>A statistics problem may ask which observations fall below a chosen cut-off, equal it or above it. To answer that question we do not need a fully ordered data set. We need only three groups defined by an inequality. Partitioning performs that grouping in the original array. For a pivot <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, every value belongs in exactly one of the sets <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">x&lt;p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">x=p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">x&gt;p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>. Once the grouping is finished, a comparison between any member of the first and last groups is unnecessary: we already know their order relative to one another.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/fb83d6d6355516b19e381cc6.svg" width="390" alt="An inequality cut-off partitions observations into three groups" loading="lazy"><figcaption>An inequality cut-off partitions observations into three groups</figcaption></figure><p>Choose a value called the pivot. Our goal is to rearrange a range so that values smaller than the pivot come first, values equal to it come next, and larger values come last. Neither the smaller nor larger region has to be sorted yet.</p>
-<p>Take <code>[6,2,8,4,2,5]</code> and choose 4 as our pivot. We could end up with <code>[2,2,4,8,5,6]</code>. Notice that the middle region is already where it needs to be in the sorted range. Everything smaller is to its left and everything larger is to its right.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a97baa96ea48e6204b7d71a8.svg" width="412" alt="Array: 6, 2, 8, 4, 2, 5. Highlighted indices: 3" loading="lazy"><figcaption>Choose 4 as the pivot value.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9698a6eeeb720735d2a45f18.svg" width="412" alt="Array: 2, 2, 4, 8, 5, 6. Highlighted indices: 2" loading="lazy"><figcaption>One possible partition. Only the middle is fixed.</figcaption></figure><p>Use three boundaries: <code>lo</code> through <code>lt - 1</code> contains smaller values, <code>lt</code> through <code>i - 1</code> contains equal values, <code>i</code> through <code>gt - 1</code> is unexamined, and <code>gt</code> through <code>hi - 1</code> contains larger values. All ranges exclude their right endpoint. Start with <code>lt = i = lo</code> and <code>gt = hi</code>. The unexamined region initially contains everything.</p>
-<p>When a value is smaller, swap it to lt and move both lt and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> forward. If it is equal, move <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> forward. If it is larger, reduce gt and swap it with the value at gt. Do not move <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> yet: the incoming value has not been checked.</p>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Efficient sorting and selection | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Efficient-Sorting/"><meta name="description" content="Understand partitioning, quicksort, quickselect, merge sort and heapsort."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/" aria-current="page">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Sorting-Fundamentals/">« Sorting fundamentals</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Efficient sorting and selection</nav><h1>Efficient sorting and selection</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>In <a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a>, we examined algorithms that establish an ordering through repeated passes over an array.</p>
+<p>Selection, bubble and insertion sort all require quadratic time in the worst case.</p>
+<p>We can reduce this work using techniques we have already studied:</p>
+<ul>
+<li>Recursion allows us to divide a sorting problem into smaller problems.</li>
+<li>Heaps allow us to repeatedly locate the largest remaining value efficiently.</li>
+<li>Candidate elimination allows us to find a value of a particular rank without sorting the entire array.</li>
+</ul>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-partitioning">A. Partitioning</a><ol><li><a href="#three-way-partitioning">Three-way partitioning</a></li><li><a href="#examining-the-next-value">Examining the next value</a></li><li><a href="#the-algorithm">The algorithm</a></li></ol></li><li><a href="#b-quicksort">B. Quicksort</a><ol><li><a href="#the-algorithm-2">The algorithm</a></li><li><a href="#balanced-and-unbalanced-partitions">Balanced and unbalanced partitions</a></li><li><a href="#choosing-the-pivot">Choosing the pivot</a></li><li><a href="#space-and-stability">Space and stability</a></li></ol></li><li><a href="#c-quickselect">C. Quickselect</a><ol><li><a href="#selecting-a-partition">Selecting a partition</a></li><li><a href="#the-algorithm-3">The algorithm</a></li><li><a href="#counting-the-work">Counting the work</a></li></ol></li><li><a href="#d-merge-sort">D. Merge sort</a><ol><li><a href="#merging-two-sorted-arrays">Merging two sorted arrays</a></li><li><a href="#sorting-recursively">Sorting recursively</a></li><li><a href="#counting-the-work-2">Counting the work</a></li><li><a href="#space-and-stability-2">Space and stability</a></li></ol></li><li><a href="#e-heapsort">E. Heapsort</a><ol><li><a href="#building-the-heap">Building the heap</a></li><li><a href="#moving-the-maximum-into-place">Moving the maximum into place</a></li><li><a href="#the-algorithm-4">The algorithm</a></li><li><a href="#counting-the-work-3">Counting the work</a></li></ol></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li><li><a href="#g-comparing-the-methods">G. Comparing the methods</a><ol><li><a href="#time-and-space">Time and space</a></li><li><a href="#can-comparison-sorting-become-faster">Can comparison sorting become faster?</a></li><li><a href="#standard-library-algorithms">Standard library algorithms</a></li></ol></li></ol></nav></details><h2 id="a-partitioning" class="section-heading"><span class="letter">A</span><span>Partitioning</span></h2><p>Partitioning rearranges values according to their relationship with a chosen value called the pivot.</p>
+<p>For a pivot <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, every value belongs to one of three groups.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/d2b00632b5d936d59b034342.svg" width="390" alt="Partitioning around a pivot" loading="lazy"><figcaption>Partitioning around a pivot</figcaption></figure><p>Consider the following array with pivot 4.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/a97baa96ea48e6204b7d71a8.svg" width="412" alt="Array: 6, 2, 8, 4, 2, 5. Highlighted indices: 3" loading="lazy"><figcaption>Choose 4 as the pivot.</figcaption></figure><p>One possible partition is</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9698a6eeeb720735d2a45f18.svg" width="412" alt="Array: 2, 2, 4, 8, 5, 6. Highlighted indices: 2" loading="lazy"><figcaption>Smaller values precede the pivot, and larger values follow it.</figcaption></figure><p>The smaller and larger regions do not need to be internally sorted.</p>
+<p>However, we already know that every value in the smaller region belongs before every value in the larger region.</p>
+<p>The equal region is therefore in its final position relative to the range being partitioned.</p>
+<h3 id="three-way-partitioning">Three-way partitioning</h3><p>We partition a half-open range <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>l</mi><mi>o</mi><mo separator="true">,</mo><mi>h</mi><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[lo,hi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">hi</span><span class="mclose">)</span></span></span></span> using three indices: <code>lt</code>, <code>i</code> and <code>gt</code>.</p>
+<p>These divide the range into four regions.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/8be9bd712a4c95c09fd78bbe.svg" width="548" alt="The four regions maintained during partitioning" loading="lazy"><figcaption>The four regions maintained during partitioning</figcaption></figure><table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>l</mi><mi>o</mi><mo separator="true">,</mo><mi>l</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[lo,lt)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></td>
+<td>Values smaller than the pivot</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>l</mi><mi>t</mi><mo separator="true">,</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[lt,i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span></td>
+<td>Values equal to the pivot</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>i</mi><mo separator="true">,</mo><mi>g</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[i,gt)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></td>
+<td>Values not yet examined</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>g</mi><mi>t</mi><mo separator="true">,</mo><mi>h</mi><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[gt,hi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">hi</span><span class="mclose">)</span></span></span></span></td>
+<td>Values greater than the pivot</td>
+</tr>
+</tbody></table>
+<p>Initially,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>l</mi><mi>t</mi><mo>=</mo><mi>i</mi><mo>=</mo><mi>l</mi><mi>o</mi><mo separator="true">,</mo><mspace width="2em"/><mi>g</mi><mi>t</mi><mo>=</mo><mi>h</mi><mi>i</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">lt=i=lo,\qquad gt=hi.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">hi</span><span class="mord">.</span></span></span></span></span><p>Every entry belongs to the unchecked region.</p>
+<h3 id="examining-the-next-value">Examining the next value</h3><p>At each iteration, examine <code>a[i]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>a[i] &lt; pivot</code></td>
+<td>Swap with <code>a[lt]</code>, then advance <code>lt</code> and <code>i</code>.</td>
+</tr>
+<tr>
+<td><code>a[i] == pivot</code></td>
+<td>Advance <code>i</code>.</td>
+</tr>
+<tr>
+<td><code>a[i] &gt; pivot</code></td>
+<td>Decrease <code>gt</code>, then swap with <code>a[gt]</code>.</td>
+</tr>
+</tbody></table>
+<p>In the third case, we do not advance <code>i</code>.</p>
+<p>The value arriving from the end of the unchecked region has not yet been examined.</p>
+<section class="callout example"><header>Example 1 — Partitioning around 4</header><div class="inside"><p>Start with <code>[6,2,8,4,2,5]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th align="right"><code>lt</code></th>
+<th align="right"><code>i</code></th>
+<th align="right"><code>gt</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[6,2,8,4,2,5]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><code>[5,2,8,4,2,6]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><code>[2,2,8,4,5,6]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>[2,2,8,4,5,6]</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>[2,2,8,4,5,6]</code></td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>[2,2,4,8,5,6]</code></td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>[2,2,4,8,5,6]</code></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<p>The unchecked region is now empty because <code>i = gt</code>.</p>
+<p>The equal region is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[2,3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span>.</p>
+</div></section><h3 id="the-algorithm">The algorithm</h3><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19</pre><pre><code>FUNCTION partition(a,lo,hi,pivot)
+    lt ← lo
+    i ← lo
+    gt ← hi
+
+    WHILE i &lt; gt
+        IF a[i] &lt; pivot
+            SWAP a[i], a[lt]
+            lt ← lt + 1
+            i ← i + 1
+
+        ELSE IF a[i] &gt; pivot
+            gt ← gt - 1
+            SWAP a[i], a[gt]
+
+        ELSE
+            i ← i + 1
+
+    RETURN (lt,gt)</code></pre></div></details><p>When the algorithm terminates, the equal region is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>l</mi><mi>t</mi><mo separator="true">,</mo><mi>g</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">[lt,gt)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Each iteration decreases the length of the unchecked region by exactly one.</p>
+<p>For a range of length <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>, partitioning therefore requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<p>Choosing a pivot from the range guarantees that the equal region contains at least one entry.</p>
+<p>This guarantees progress when we use partitioning recursively.</p>
+<h2 id="b-quicksort" class="section-heading"><span class="letter">B</span><span>Quicksort</span></h2><p>After partitioning an array, we know that every smaller value belongs before the equal region and every larger value belongs after it.</p>
+<p>To finish sorting the array, we only need to sort the smaller and larger regions independently.</p>
+<p>This is the recursive idea behind quicksort.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/547b3bb614e1960549c78bdd.svg" width="399" alt="Quicksort partitions before making recursive calls" loading="lazy"><figcaption>Quicksort partitions before making recursive calls</figcaption></figure><p>The equal region requires no further work.</p>
+<p>A range containing zero or one entry is already sorted, giving us the recursive base case.</p>
+<h3 id="the-algorithm-2">The algorithm</h3><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>PROCEDURE quicksort(a,lo,hi)
+    IF hi-lo ≤ 1
+        RETURN
+
+    pivot ← RANDOM VALUE FROM a[lo:hi]
+
+    (lt,gt) ← partition(a,lo,hi,pivot)
+
+    quicksort(a,lo,lt)
+    quicksort(a,gt,hi)</code></pre></div></details><p>The notation <code>a[lo:hi]</code> describes the range from which we choose a pivot. We do not need to construct a copy of that range.</p>
+<p>To sort the entire array, begin with</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>quicksort(a,0,LENGTH(a))</code></pre></div></details><p>The recursive calls operate on separate regions of the original array.</p>
+<p>No merging step is required because partitioning has already established the ordering between those regions.</p>
+<h3 id="balanced-and-unbalanced-partitions">Balanced and unbalanced partitions</h3><p>The efficiency of quicksort depends on the sizes of the resulting partitions.</p>
+<p>Suppose the pivot divides the remaining entries into two approximately equal groups.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/b696b6f502dd434f072d5949.svg" width="534" alt="Approximately balanced recursive divisions" loading="lazy"><figcaption>Approximately balanced recursive divisions</figcaption></figure><p>Each node represents the size of a recursive problem.</p>
+<p>At each level, the total number of entries being partitioned is at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>.</p>
+<p>With approximately balanced divisions, there are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> levels.</p>
+<p>The resulting work is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Theta(n\log n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>However, suppose every pivot is the smallest remaining value.</p>
+<p>One recursive region is empty, while the other contains all but one of the remaining entries.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/d423b0e5061c0266fc0ca1cb.svg" width="413" alt="Remaining partition sizes" loading="lazy"><figcaption>Remaining partition sizes</figcaption></figure><p>The partitioning work follows the sum</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mo>⋯</mo><mo>+</mo><mn>2.</mn></mrow><annotation encoding="application/x-tex">n+(n-1)+(n-2)+\cdots+2.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.</span></span></span></span></span><p>This gives a worst-case time complexity of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p>
+<h3 id="choosing-the-pivot">Choosing the pivot</h3><p>Always choosing the first or last entry can produce poor partitions for particular inputs.</p>
+<p>Choosing a random entry from the current range makes repeatedly extreme pivots unlikely.</p>
+<p>Randomised quicksort has expected time complexity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for any fixed input.</p>
+<p>Its worst-case time complexity remains <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>.</p>
+<p>Three-way partitioning also avoids repeatedly processing equal values. If every entry is equal, one partitioning pass completes the sort in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time.</p>
+<h3 id="space-and-stability">Space and stability</h3><p>Partitioning uses constant auxiliary space.</p>
+<p>However, recursive quicksort also requires a call stack.</p>
+<p>The expected stack depth is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, while the worst-case depth is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>The partitioning swaps can change the relative order of equal records, so this implementation is not stable.</p>
+<aside class="context-box" aria-label="Hoare&#39;s sorting algorithms"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/tony-hoare.jpg"><img src="/DSA-Guide/assets/photos/tony-hoare.jpg" alt="Tony Hoare speaking at FLoC 2006" width="432" height="640" loading="lazy" decoding="async"></a><figcaption>Tony Hoare speaking at FLoC, August 2006.<small class="photo-credit">Photo: Dennis Hamilton · <a href="https://commons.wikimedia.org/wiki/File:Tony_Hoare_%28FLoC_2006%29.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Hoare&#39;s sorting algorithms</p><p>Tony Hoare developed quicksort and a selection algorithm called Find. Both divide the input around a chosen value.</p><p>Quicksort continues on both sides of the partition. Selection continues only on the side containing the required rank.</p><p class="context-reference"><a href="https://www.microsoft.com/en-us/research/people/thoare/">Microsoft Research: Tony Hoare</a></p></aside><h2 id="c-quickselect" class="section-heading"><span class="letter">C</span><span>Quickselect</span></h2><p>Sometimes we need a value of a particular rank rather than a completely sorted array.</p>
+<p>For example, finding the median requires locating the middle value or values in sorted order.</p>
+<p>The remaining entries do not need to be sorted.</p>
+<section class="callout definition"><header>Definition — Order statistic</header><div class="inside"><p>The <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th order statistic is the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th smallest value in a collection, counting repeated values separately.</p>
+</div></section><p>We will use zero-based ranks in our implementations.</p>
+<p>For example, rank 0 corresponds to the smallest value.</p>
+<h3 id="selecting-a-partition">Selecting a partition</h3><p>Consider the array</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/8320e380e3e5ab5a9eac0ba1.svg" width="412" alt="Array: 6, 2, 8, 4, 2, 5" loading="lazy"></figure><p>We want the value that would occupy index 4 after sorting.</p>
+<p>Partition around 4.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9698a6eeeb720735d2a45f18.svg" width="412" alt="Array: 2, 2, 4, 8, 5, 6. Highlighted indices: 2" loading="lazy"><figcaption>The equal region occupies index 2.</figcaption></figure><p>The desired rank lies in the larger region.</p>
+<p>We can ignore every position before index 3.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/c2ec4ae56b2e3dd70502767a.svg" width="412" alt="Array: 2, 2, 4, 8, 5, 6. Highlighted indices: 3, 4, 5" loading="lazy"><figcaption>Only the larger region can contain the required rank.</figcaption></figure><p>Partition this remaining region around 6.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9248a95fb343ec56b18a8c90.svg" width="412" alt="Array: 2, 2, 4, 5, 6, 8. Highlighted indices: 4" loading="lazy"><figcaption>The equal region now contains the required rank.</figcaption></figure><p>The answer is 6.</p>
+<p>The algorithm can stop as soon as the desired rank belongs to the equal region.</p>
+<p>It does not require the remaining regions to be sorted.</p>
+<h3 id="the-algorithm-3">The algorithm</h3><p>After partitioning, there are three possibilities.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>l</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">k&lt;lt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span></span></span></span></td>
+<td>Continue in the smaller region.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>t</mi><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>g</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">lt\le k&lt;gt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span></span></span></span></td>
+<td>Return the pivot value.</td>
+</tr>
+<tr>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mi>g</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">k\ge gt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">t</span></span></span></span></td>
+<td>Continue in the larger region.</td>
+</tr>
+</tbody></table>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -18,60 +254,75 @@
 9
 10
 11
-12</pre><pre><code>FUNCTION partition(a,lo,hi,pivot)
-    lt ← lo; i ← lo; gt ← hi
-    WHILE i &lt; gt
-        IF a[i] &lt; pivot
-            SWAP a[i], a[lt]
-            i ← i+1; lt ← lt+1
-        ELSE IF a[i] &gt; pivot
-            gt ← gt-1
-            SWAP a[i], a[gt]
-        ELSE
-            i ← i+1
-    RETURN (lt,gt)</code></pre></div></details><p>Each iteration shrinks the unexamined region by one, giving linear work and constant extra storage. Choosing a pivot from the range ensures the equal region is nonempty. This three-way scheme avoids repeatedly sorting equal values.</p>
-<h2 id="b-quicksort" class="section-heading"><span class="letter">B</span><span>Quicksort</span></h2><p>Quicksort recursively sorts the partitions around a pivot.</p>
-<p>Suppose a large batch of marked work is distributed among several graders. First divide the marks into those below, equal to and above a cut-off. The two remaining groups can be ordered independently, and we already know which group belongs first. That is the recursive step of quicksort. If a cut-off puts almost everything into one group, the next stage has nearly as much work as the first. The sizes of the groups determine whether division really saves time.</p>
-<p>After partitioning, recursively sort the smaller and larger regions. Leave the equal region alone. A range of length zero or one is already sorted.</p>
-<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7</pre><pre><code>PROCEDURE quicksort(a,lo,hi)
-    IF hi-lo ≤ 1
-        RETURN
-    pivot ← RANDOM VALUE FROM a[lo:hi]
-    (lt,gt) ← partition(a,lo,hi,pivot)
-    quicksort(a,lo,lt)
-    quicksort(a,gt,hi)</code></pre></div></details><p>If every split is roughly even, each level of calls processes about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> entries in total and there are about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2 n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span> levels. This gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> work. If one side repeatedly has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> entries, work is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n+(n-1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>+...+1, or quadratic. Random pivot selection makes the expected work <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for any fixed input with distinct keys; grouping equal values also helps repeated keys. Worst-case time remains quadratic. Recursive stack depth is expected logarithmic and worst-case linear. This implementation is unstable.</p>
-<aside class="context-box" aria-label="Hoare&#39;s sorting algorithms"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/tony-hoare.jpg"><img src="/DSA-Guide/assets/photos/tony-hoare.jpg" alt="Tony Hoare speaking at FLoC 2006" width="432" height="640" loading="lazy" decoding="async"></a><figcaption>Tony Hoare speaking at FLoC, August 2006.<small class="photo-credit">Photo: Dennis Hamilton · <a href="https://commons.wikimedia.org/wiki/File:Tony_Hoare_%28FLoC_2006%29.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Hoare&#39;s sorting algorithms</p><p>Tony Hoare developed quicksort and the selection algorithm he called Find. Both start by dividing the input around a chosen value. Quicksort continues on both sides; selection continues only on the side containing the desired rank.</p><p>The two algorithms illustrate how a single partitioning operation can answer different questions. The three-way version in this lesson also groups equal values.</p><p class="context-reference"><a href="https://www.microsoft.com/en-us/research/people/thoare/">Microsoft Research: Tony Hoare</a></p></aside><h2 id="c-quickselect" class="section-heading"><span class="letter">C</span><span>Quickselect</span></h2><p>Quickselect finds an entry of a specified rank without sorting everything.</p>
-<p>Finding a median is a rank question. If all we need is the middle observation, arranging the smallest half internally has no effect on the answer. Once a partition shows that the middle rank falls in one group, the other group can be left unordered. This is the extra saving of quickselect compared with quicksort. The argument works for any requested rank, including a quartile position.</p>
-<p>Suppose an application needs the kth smallest value but does not need a sorted array. After partitioning, we know which positions belong to each of the three regions. With zero-based <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>, if <code>lt &lt;= k &lt; gt</code>, the answer is the pivot. If <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> is smaller than <code>lt</code>, continue only on the smaller region. Otherwise continue on the larger region.</p>
-<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
-2
-3
-4
-5
-6
-7
-8
-9
-10</pre><pre><code>FUNCTION quickselect(a,k)
-    lo ← 0; hi ← LENGTH(a)
-    WHILE true
-        (lt,gt) ← partition(a,lo,hi,RANDOM VALUE FROM a[lo:hi])
+12
+13
+14
+15
+16
+17</pre><pre><code>FUNCTION quickselect(a,k)
+    lo ← 0
+    hi ← LENGTH(a)
+
+    WHILE TRUE
+        pivot ← RANDOM VALUE FROM a[lo:hi]
+
+        (lt,gt) ← partition(a,lo,hi,pivot)
+
         IF k &lt; lt
             hi ← lt
+
         ELSE IF k ≥ gt
             lo ← gt
+
         ELSE
-            RETURN a[k]</code></pre></div></details><p>With balanced partitions the work is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">n+n/2+n/4+\cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.313em;"></span><span class="minner">⋯</span></span></span></span>, less than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span>. With random pivots the expected time is linear; repeatedly unfortunate choices still give quadratic worst-case time. The loop uses constant extra working space. It changes the input, but it need not finish sorting it.</p>
-<h2 id="d-merge-sort" class="section-heading"><span class="letter">D</span><span>Merge sort</span></h2><p>Merge sort recursively sorts halves and merges them.</p>
-<p>Imagine two school classes that have already put their results in ascending order. To combine their lists, you only need to compare the first unused result from each class. All later results in each class must be at least as large as its first unused result. This establishes a very useful local decision: the smaller front value is the next overall value. Repeating it produces an ordered combination without sorting all the values again.</p>
-<p>Merge sort arranges for this situation by dividing the original data into smaller groups, sorting them independently, and then combining them. It is the sorting counterpart of adding totals from disjoint groups.</p>
-<p>Quicksort partitions first and sorts afterwards. Merge sort splits by position first, sorts the two halves, then combines them. If we have sorted halves <code>[2,6,8]</code> and <code>[1,4,5]</code>, compare their first unused entries. The smaller of those entries is the smallest remaining overall. Append it and advance only that half.</p>
+            RETURN a[k]</code></pre></div></details><p>The rank <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> remains an index relative to the original array.</p>
+<p>We do not need to adjust it when narrowing the search range.</p>
+<p>The algorithm assumes</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">0\le k&lt;n.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mord">.</span></span></span></span></span><h3 id="counting-the-work">Counting the work</h3><p>Unlike quicksort, quickselect continues into only one partition.</p>
+<p>With balanced divisions, the sizes of the successive problems decrease geometrically.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>+</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo>+</mo><mfrac><mi>n</mi><mn>8</mn></mfrac><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">n+\frac n2+\frac n4+\frac n8+\cdots</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.313em;"></span><span class="minner">⋯</span></span></span></span></span><p>This sum is less than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span>.</p>
+<p>The total work is therefore linear when the partitions are balanced.</p>
+<p>Random pivot selection gives expected time complexity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Repeatedly unbalanced partitions can still produce <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> worst-case time.</p>
+<p>The iterative implementation uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Quicksort</th>
+<th>Quickselect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goal</td>
+<td>Sort all entries</td>
+<td>Find one rank</td>
+</tr>
+<tr>
+<td>Regions processed</td>
+<td>Both outer regions</td>
+<td>One outer region</td>
+</tr>
+<tr>
+<td>Expected time</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Worst-case time</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>Quickselect modifies the original array but does not guarantee that it becomes sorted.</p>
+<section class="callout note"><header>Note</header><div class="inside"><p>For a collection of odd length, the median is the value at zero-based rank <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor n/2\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mord mathnormal">n</span><span class="mord">/2</span><span class="mclose">⌋</span></span></span></span>.</p>
+<p>For an even-length numerical collection, the usual median is the mean of the two middle values.</p>
+</div></section><h2 id="d-merge-sort" class="section-heading"><span class="letter">D</span><span>Merge sort</span></h2><p>Quicksort partitions an array before recursively sorting its remaining regions.</p>
+<p>Merge sort reverses this process.</p>
+<p>It divides the array into halves, recursively sorts each half, and then combines the sorted results.</p>
+<h3 id="merging-two-sorted-arrays">Merging two sorted arrays</h3><p>Suppose we have two sorted arrays.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9903819e765ecda055fdc9c1.svg" width="216" alt="Array: 2, 6, 8. Highlighted indices: 0" loading="lazy"><figcaption>Left array.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/13a1960e247729260422c4d7.svg" width="216" alt="Array: 1, 4, 5. Highlighted indices: 0" loading="lazy"><figcaption>Right array.</figcaption></figure><p>The smallest remaining value must be at the beginning of one of these arrays.</p>
+<p>Compare their first unused entries, append the smaller one to the output, and advance the corresponding index.</p>
 <table>
 <thead>
 <tr>
@@ -81,37 +332,39 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>2,6,8</td>
-<td>1,4,5</td>
-<td>empty</td>
+<td><code>[2,6,8]</code></td>
+<td><code>[1,4,5]</code></td>
+<td><code>[]</code></td>
 </tr>
 <tr>
-<td>2,6,8</td>
-<td>4,5</td>
-<td>1</td>
+<td><code>[2,6,8]</code></td>
+<td><code>[4,5]</code></td>
+<td><code>[1]</code></td>
 </tr>
 <tr>
-<td>6,8</td>
-<td>4,5</td>
-<td>1,2</td>
+<td><code>[6,8]</code></td>
+<td><code>[4,5]</code></td>
+<td><code>[1,2]</code></td>
 </tr>
 <tr>
-<td>6,8</td>
-<td>5</td>
-<td>1,2,4</td>
+<td><code>[6,8]</code></td>
+<td><code>[5]</code></td>
+<td><code>[1,2,4]</code></td>
 </tr>
 <tr>
-<td>6,8</td>
-<td>empty</td>
-<td>1,2,4,5</td>
+<td><code>[6,8]</code></td>
+<td><code>[]</code></td>
+<td><code>[1,2,4,5]</code></td>
 </tr>
 <tr>
-<td>empty</td>
-<td>empty</td>
-<td>1,2,4,5,6,8</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td><code>[1,2,4,5,6,8]</code></td>
 </tr>
 </tbody></table>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9094023357c84c770f1b23be.svg" width="412" alt="Array: 1, 2, 4, 5, 6, 8. Highlighted indices: 3" loading="lazy"><figcaption>Merging has preserved every value in sorted order.</figcaption></figure><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+<p>When either array becomes empty, append the remaining entries from the other array.</p>
+<p>They are already sorted.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -122,64 +375,247 @@
 9
 10
 11
-12</pre><pre><code>FUNCTION merge_sort(a)
-    IF LENGTH(a) ≤ 1
-        RETURN a
-    split a into left and right halves
-    left ← merge_sort(left)
-    right ← merge_sort(right)
+12
+13
+14
+15
+16
+17</pre><pre><code>FUNCTION merge(left,right)
+    i ← 0
+    j ← 0
     out ← []
-    WHILE both halves have unused values
-        APPEND the smaller front value to out
-        advance that half (choose left on ties)
-    APPEND remaining values
-    RETURN out</code></pre></div></details><p>A merge of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> entries performs at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> comparisons and writes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> entries. At a level, all ranges together contain <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> entries; each level costs linear work and the number of levels grows logarithmically. Time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, auxiliary space <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for the sequential array implementation, and stable when ties choose the left half. The returned array is output space; temporary arrays also need linear peak storage.</p>
-<h2 id="e-heapsort" class="section-heading"><span class="letter">E</span><span>Heapsort</span></h2><p>Heapsort repeatedly extracts an extreme value from a heap.</p>
-<p>Think of selecting successive winners from a competition. Instead of rechecking every score after announcing a winner, maintain the heap property that makes the highest remaining score easy to find. Move that score to its final rank and repair only the affected path. This changes selection sort&#39;s repeated full scans into repeated logarithmic repairs.</p>
-<p>The <a href="/DSA-Guide/Heaps/">Heaps chapter</a> showed how a max-heap keeps the largest value at its root. Build a max-heap inside the original array. Swap the root with the last entry. This fixes the largest value at the end. Exclude that entry from the heap and sift the new root down to restore heap order.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/07b9ffaf470a78214cc811b7.svg" width="347" alt="Array: 9, 6, 7, 2, 4. Highlighted indices: 0" loading="lazy"><figcaption>A max-heap in array form.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/af9bfc38c1296378d2fd507f.svg" width="347" alt="Array: 4, 6, 7, 2, 9. Highlighted indices: 4" loading="lazy"><figcaption>9 is final. Restore heap order only in the first four positions.</figcaption></figure><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+
+    WHILE i &lt; LENGTH(left) AND j &lt; LENGTH(right)
+        IF left[i] ≤ right[j]
+            APPEND left[i] TO out
+            i ← i + 1
+        ELSE
+            APPEND right[j] TO out
+            j ← j + 1
+
+    APPEND remaining entries of left TO out
+    APPEND remaining entries of right TO out
+
+    RETURN out</code></pre></div></details><p>Choosing the left entry when the keys are equal preserves their original relative order.</p>
+<p>This makes the merge stable.</p>
+<p>For two arrays containing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> entries in total, merging requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> time and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span> output space.</p>
+<h3 id="sorting-recursively">Sorting recursively</h3><p>An array containing zero or one entry is already sorted.</p>
+<p>We can therefore repeatedly divide an array until every resulting part contains a single entry.</p>
+<p>The recursive calls then merge these parts into increasingly large sorted arrays.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/21f4c05d9454a80725897ab8.svg" width="490" alt="Dividing and merging an array" loading="lazy"><figcaption>Dividing and merging an array</figcaption></figure><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
-4</pre><pre><code>BUILD_MAX_HEAP(a)
-FOR end FROM n-1 DOWN TO 1
-    SWAP a[0], a[end]
-    SIFT_DOWN(a,0,end)  // end is excluded from heap</code></pre></div></details><p>Bottom-up construction takes linear time. There are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> removals, each requiring at most logarithmic work. Worst-case time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, with constant working space for iterative sift-down. Swaps make heapsort unstable.</p>
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>FUNCTION merge_sort(a)
+    IF LENGTH(a) ≤ 1
+        RETURN a
+
+    mid ← FLOOR(LENGTH(a)/2)
+
+    left ← merge_sort(a[0:mid])
+    right ← merge_sort(a[mid:LENGTH(a)])
+
+    RETURN merge(left,right)</code></pre></div></details><h3 id="counting-the-work-2">Counting the work</h3><p>Unlike quicksort, merge sort always divides the array into halves of approximately equal length.</p>
+<p>For simplicity, suppose <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> is a power of two.</p>
+<p>The recurrence is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">T(n)=2T(n/2)+\Theta(n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord">/2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>The two recursive calls sort the halves, while the linear term represents merging.</p>
 <table>
 <thead>
 <tr>
-<th>Algorithm</th>
-<th>Time (worst)</th>
-<th>Extra working space (worst)</th>
-<th>Stable</th>
+<th align="right">Recursive level</th>
+<th align="right">Number of problems</th>
+<th align="right">Size of each problem</th>
+<th>Total work</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Quicksort</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> stack</td>
-<td>No</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 <tr>
-<td>Merge sort</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
-<td>Yes</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/2</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 <tr>
-<td>Heapsort</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
-<td>No</td>
+<td align="right">2</td>
+<td align="right">4</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">n/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/4</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 <tr>
-<td>Quickselect</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>, expected linear</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
-<td>Not a sort</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">2^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi mathvariant="normal">/</mi><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">n/2^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0991em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for non-base levels</td>
 </tr>
 </tbody></table>
-<p>Try <a href="https://visualgo.net/en/sorting">VisuAlgo sorting</a>. In applications use <code>std::sort</code> or <code>list.sort</code> for general sorting; C++ <code>std::nth_element</code> offers selection without fully sorting.</p>
-<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>The random generator is seeded here so test runs are reproducible. All ranges are half-open. Quickselect requires a valid <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>.</p>
+<p>There are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> levels containing merge operations.</p>
+<p>The total time complexity is therefore</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Theta(n\log n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>This bound holds even when the original array is reverse sorted or already sorted.</p>
+<h3 id="space-and-stability-2">Space and stability</h3><p>The array-based implementation constructs temporary arrays during merging.</p>
+<p>Although allocations occur at multiple recursive levels, the peak amount of simultaneously stored temporary data is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>The recursion stack requires another <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> space.</p>
+<p>The total auxiliary space complexity is therefore <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<p>Merge sort is stable when the merge operation chooses the left entry on equal keys.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Merge sort</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Best-case time</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Worst-case time</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<h2 id="e-heapsort" class="section-heading"><span class="letter">E</span><span>Heapsort</span></h2><p>Selection sort repeatedly scans the remaining array to find its smallest value.</p>
+<p>We can reduce the cost of repeatedly selecting an extreme value using a heap.</p>
+<p>Recall from <a href="/DSA-Guide/Heaps/">Heaps</a> that a max-heap stores its largest value at the root.</p>
+<p>Heapsort uses this property to move the largest remaining entry into its final position.</p>
+<h3 id="building-the-heap">Building the heap</h3><p>First, construct a max-heap within the original array using bottom-up heap construction.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/fd1972ed4a9849a1575c2981.svg" width="363" alt="Binary tree in level order and corresponding array: 9, 6, 7, 2, 4. Highlighted indices: 0" loading="lazy"><figcaption>The largest remaining value is at the root.</figcaption></figure><p>The heap is stored in array form.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/07b9ffaf470a78214cc811b7.svg" width="347" alt="Array: 9, 6, 7, 2, 4. Highlighted indices: 0" loading="lazy"></figure><h3 id="moving-the-maximum-into-place">Moving the maximum into place</h3><p>Swap the root with the last entry in the heap.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/af9bfc38c1296378d2fd507f.svg" width="347" alt="Array: 4, 6, 7, 2, 9. Highlighted indices: 4" loading="lazy"><figcaption>9 is now in its final position.</figcaption></figure><p>Exclude the final position from the heap.</p>
+<p>The remaining prefix may no longer satisfy the heap property, so apply sift-down to its root.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/22484e77780d09ee24e19aff.svg" width="347" alt="Array: 7, 6, 4, 2, 9. Highlighted indices: 0" loading="lazy"><figcaption>The heap property has been restored in the first four positions.</figcaption></figure><p>Repeat the process using the shortened heap.</p>
+<table>
+<thead>
+<tr>
+<th>Operation completed</th>
+<th>Heap prefix</th>
+<th>Sorted suffix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Build heap</td>
+<td><code>[9,6,7,2,4]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>Remove maximum</td>
+<td><code>[7,6,4,2]</code></td>
+<td><code>[9]</code></td>
+</tr>
+<tr>
+<td>Remove maximum</td>
+<td><code>[6,2,4]</code></td>
+<td><code>[7,9]</code></td>
+</tr>
+<tr>
+<td>Remove maximum</td>
+<td><code>[4,2]</code></td>
+<td><code>[6,7,9]</code></td>
+</tr>
+<tr>
+<td>Remove maximum</td>
+<td><code>[2]</code></td>
+<td><code>[4,6,7,9]</code></td>
+</tr>
+</tbody></table>
+<p>The heap shrinks while the sorted suffix grows.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/acace0682d07e549a84fafd3.svg" width="299" alt="The two regions maintained by heapsort" loading="lazy"><figcaption>The two regions maintained by heapsort</figcaption></figure><p>Every entry in the sorted suffix is already in its final position.</p>
+<h3 id="the-algorithm-4">The algorithm</h3><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code>PROCEDURE heap_sort(a)
+    n ← LENGTH(a)
+
+    FOR i FROM FLOOR(n/2)-1 DOWN TO 0
+        sift_down(a,i,n)
+
+    FOR end FROM n-1 DOWN TO 1
+        SWAP a[0], a[end]
+        sift_down(a,0,end)</code></pre></div></details><p>The first loop constructs the max-heap.</p>
+<p>The second loop repeatedly moves the maximum into its final position.</p>
+<p>The final parameter of <code>sift_down</code> is the exclusive endpoint of the heap.</p>
+<p>This prevents sift-down from disturbing the sorted suffix.</p>
+<h3 id="counting-the-work-3">Counting the work</h3><p>As established in the heap construction lesson, bottom-up heap construction takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time.</p>
+<p>Each subsequent extraction requires at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> work to restore the heap property.</p>
+<p>There are <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> extractions.</p>
+<p>The worst-case time complexity is therefore</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Theta(n\log n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>Because the heap occupies the original array and sift-down is iterative, heapsort uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> auxiliary space.</p>
+<p>Swapping distant entries can change the relative order of equal records, so heapsort is not stable.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Heapsort</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Worst-case time</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>No</td>
+</tr>
+</tbody></table>
+<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>The implementations below use the same operations and parameters as the preceding pseudocode.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>partition</code></td>
+<td>Rearranges a range around a pivot.</td>
+</tr>
+<tr>
+<td><code>quicksort</code></td>
+<td>Sorts the specified range in place.</td>
+</tr>
+<tr>
+<td><code>quickselect</code></td>
+<td>Returns the value at a specified rank.</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>Combines two sorted arrays.</td>
+</tr>
+<tr>
+<td><code>merge_sort</code></td>
+<td>Returns a new sorted array.</td>
+</tr>
+<tr>
+<td><code>heap_sort</code></td>
+<td>Sorts the original array in place.</td>
+</tr>
+</tbody></table>
+<p>All range endpoints are exclusive on the right.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -295,77 +731,100 @@ FOR end FROM n-1 DOWN TO 1
 113
 114
 115
-116</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Partition or merge smaller regions to reduce comparisons.</span>
-<span class="hljs-function">mt19937 <span class="hljs-title">random_generator</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
+<span class="hljs-function">mt19937 <span class="hljs-title">rng</span><span class="hljs-params">(<span class="hljs-number">23</span>)</span></span>;
 
-<span class="hljs-comment">// Separate values below, equal to and above the pivot.</span>
-<span class="hljs-function">pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; <span class="hljs-title">partition3</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> lower_limit, <span class="hljs-type">int</span> upper_limit)</span> </span>{
-    <span class="hljs-type">int</span> p = values[<span class="hljs-built_in">uniform_int_distribution</span>&lt;<span class="hljs-type">int</span>&gt;(lower_limit, upper_limit - <span class="hljs-number">1</span>)(random_generator)];
-    <span class="hljs-type">int</span> lt = lower_limit;
-    <span class="hljs-type">int</span> i = lower_limit;
-    <span class="hljs-type">int</span> gt = upper_limit;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">choose_pivot</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> lo, <span class="hljs-type">int</span> hi)</span> </span>{
+    <span class="hljs-function">uniform_int_distribution&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">index</span><span class="hljs-params">(lo, hi - <span class="hljs-number">1</span>)</span></span>;
+    <span class="hljs-keyword">return</span> a[<span class="hljs-built_in">index</span>(rng)];
+}
+
+<span class="hljs-function">pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; <span class="hljs-title">partition</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a,
+                         <span class="hljs-type">int</span> lo, <span class="hljs-type">int</span> hi, <span class="hljs-type">int</span> pivot)</span> </span>{
+    <span class="hljs-type">int</span> lt = lo;
+    <span class="hljs-type">int</span> i = lo;
+    <span class="hljs-type">int</span> gt = hi;
+
     <span class="hljs-keyword">while</span> (i &lt; gt) {
-        <span class="hljs-keyword">if</span> (values[i] &lt; p) {
-            <span class="hljs-built_in">swap</span>(values[lt], values[i]);
+        <span class="hljs-keyword">if</span> (a[i] &lt; pivot) {
+            <span class="hljs-built_in">swap</span>(a[i], a[lt]);
             lt++;
             i++;
-        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (values[i] &gt; p) {
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[i] &gt; pivot) {
             gt--;
-            <span class="hljs-built_in">swap</span>(values[i], values[gt]);
+            <span class="hljs-built_in">swap</span>(a[i], a[gt]);
         } <span class="hljs-keyword">else</span> {
             i++;
         }
     }
+
     <span class="hljs-keyword">return</span> {lt, gt};
 }
 
-<span class="hljs-comment">// Recurse only on regions outside the equal partition.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">quick</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> lower_limit, <span class="hljs-type">int</span> upper_limit)</span> </span>{
-    <span class="hljs-keyword">if</span> (upper_limit - lower_limit &lt;= <span class="hljs-number">1</span>) {
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">quicksort</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> lo, <span class="hljs-type">int</span> hi)</span> </span>{
+    <span class="hljs-keyword">if</span> (hi - lo &lt;= <span class="hljs-number">1</span>) {
         <span class="hljs-keyword">return</span>;
     }
-    pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; bounds = <span class="hljs-built_in">partition3</span>(values, lower_limit, upper_limit);
-    <span class="hljs-type">int</span> lt = bounds.first;
-    <span class="hljs-type">int</span> gt = bounds.second;
-    <span class="hljs-built_in">quick</span>(values, lower_limit, lt);
-    <span class="hljs-built_in">quick</span>(values, gt, upper_limit);
+
+    <span class="hljs-type">int</span> pivot = <span class="hljs-built_in">choose_pivot</span>(a, lo, hi);
+    <span class="hljs-keyword">auto</span> [lt, gt] = <span class="hljs-built_in">partition</span>(a, lo, hi, pivot);
+
+    <span class="hljs-built_in">quicksort</span>(a, lo, lt);
+    <span class="hljs-built_in">quicksort</span>(a, gt, hi);
 }
 
-<span class="hljs-comment">// Continue only in the partition containing the target rank.</span>
-<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">select_k</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> k)</span> </span>{
-    <span class="hljs-type">int</span> lower_limit = <span class="hljs-number">0</span>;
-    <span class="hljs-type">int</span> upper_limit = values.<span class="hljs-built_in">size</span>();
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">quickselect</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> k)</span> </span>{
+    <span class="hljs-type">int</span> lo = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> hi = a.<span class="hljs-built_in">size</span>();
+
     <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
-        pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; bounds = <span class="hljs-built_in">partition3</span>(values, lower_limit, upper_limit);
-        <span class="hljs-type">int</span> lt = bounds.first;
-        <span class="hljs-type">int</span> gt = bounds.second;
+        <span class="hljs-type">int</span> pivot = <span class="hljs-built_in">choose_pivot</span>(a, lo, hi);
+        <span class="hljs-keyword">auto</span> [lt, gt] = <span class="hljs-built_in">partition</span>(a, lo, hi, pivot);
+
         <span class="hljs-keyword">if</span> (k &lt; lt) {
-            upper_limit = lt;
+            hi = lt;
         } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (k &gt;= gt) {
-            lower_limit = gt;
+            lo = gt;
         } <span class="hljs-keyword">else</span> {
-            <span class="hljs-keyword">return</span> values[k];
+            <span class="hljs-keyword">return</span> a[k];
         }
     }
 }
 
-<span class="hljs-comment">// Merge two sorted halves in ascending order.</span>
-<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">merge_sort</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; values)</span> </span>{
-    <span class="hljs-keyword">if</span> (values.<span class="hljs-built_in">size</span>() &lt;= <span class="hljs-number">1</span>) {
-        <span class="hljs-keyword">return</span> values;
-    }
-    <span class="hljs-type">int</span> mid = values.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>;
-    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">left</span><span class="hljs-params">(values.begin(), values.begin() + mid)</span></span>;
-    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">right</span><span class="hljs-params">(values.begin() + mid, values.end())</span></span>;
-    left = <span class="hljs-built_in">merge_sort</span>(left);
-    right = <span class="hljs-built_in">merge_sort</span>(right);
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">merge</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; left,
+                  <span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; right)</span> </span>{
     vector&lt;<span class="hljs-type">int</span>&gt; out;
+
     <span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
     <span class="hljs-type">int</span> j = <span class="hljs-number">0</span>;
-    <span class="hljs-keyword">while</span> (i &lt; left.<span class="hljs-built_in">size</span>() &amp;&amp; j &lt; right.<span class="hljs-built_in">size</span>()) {
+
+    <span class="hljs-keyword">while</span> (i &lt; <span class="hljs-built_in">int</span>(left.<span class="hljs-built_in">size</span>()) &amp;&amp;
+           j &lt; <span class="hljs-built_in">int</span>(right.<span class="hljs-built_in">size</span>())) {
         <span class="hljs-keyword">if</span> (left[i] &lt;= right[j]) {
             out.<span class="hljs-built_in">push_back</span>(left[i]);
             i++;
@@ -374,43 +833,69 @@ FOR end FROM n-1 DOWN TO 1
             j++;
         }
     }
-    <span class="hljs-keyword">while</span> (i &lt; left.<span class="hljs-built_in">size</span>()) {
+
+    <span class="hljs-keyword">while</span> (i &lt; <span class="hljs-built_in">int</span>(left.<span class="hljs-built_in">size</span>())) {
         out.<span class="hljs-built_in">push_back</span>(left[i]);
         i++;
     }
-    <span class="hljs-keyword">while</span> (j &lt; right.<span class="hljs-built_in">size</span>()) {
+
+    <span class="hljs-keyword">while</span> (j &lt; <span class="hljs-built_in">int</span>(right.<span class="hljs-built_in">size</span>())) {
         out.<span class="hljs-built_in">push_back</span>(right[j]);
         j++;
     }
+
     <span class="hljs-keyword">return</span> out;
 }
 
-<span class="hljs-comment">// Move the parent down through its larger child.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sift</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values, <span class="hljs-type">int</span> i, <span class="hljs-type">int</span> n)</span> </span>{
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">merge_sort</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span> </span>{
+    <span class="hljs-keyword">if</span> (a.<span class="hljs-built_in">size</span>() &lt;= <span class="hljs-number">1</span>) {
+        <span class="hljs-keyword">return</span> a;
+    }
+
+    <span class="hljs-type">int</span> mid = a.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>;
+
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">left</span><span class="hljs-params">(a.begin(), a.begin() + mid)</span></span>;
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">right</span><span class="hljs-params">(a.begin() + mid, a.end())</span></span>;
+
+    left = <span class="hljs-built_in">merge_sort</span>(left);
+    right = <span class="hljs-built_in">merge_sort</span>(right);
+
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">merge</span>(left, right);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sift_down</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> i, <span class="hljs-type">int</span> n)</span> </span>{
     <span class="hljs-keyword">while</span> (<span class="hljs-number">2</span> * i + <span class="hljs-number">1</span> &lt; n) {
-        <span class="hljs-type">int</span> j = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>;
-        <span class="hljs-keyword">if</span> (j + <span class="hljs-number">1</span> &lt; n &amp;&amp; values[j + <span class="hljs-number">1</span>] &gt; values[j]) {
-            ++j;
+        <span class="hljs-type">int</span> child = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>;
+
+        <span class="hljs-keyword">if</span> (child + <span class="hljs-number">1</span> &lt; n &amp;&amp;
+            a[child + <span class="hljs-number">1</span>] &gt; a[child]) {
+            child++;
         }
-        <span class="hljs-keyword">if</span> (values[i] &gt;= values[j]) {
+
+        <span class="hljs-keyword">if</span> (a[i] &gt;= a[child]) {
             <span class="hljs-keyword">break</span>;
         }
-        <span class="hljs-built_in">swap</span>(values[i], values[j]);
-        i = j;
+
+        <span class="hljs-built_in">swap</span>(a[i], a[child]);
+        i = child;
     }
 }
 
-<span class="hljs-comment">// Build a max-heap, then move maxima into place.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">heap_sort</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; values)</span> </span>{
-    <span class="hljs-type">int</span> n = values.<span class="hljs-built_in">size</span>();
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n / <span class="hljs-number">2</span> - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; --i) {
-        <span class="hljs-built_in">sift</span>(values, i, n);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">heap_sort</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span> </span>{
+    <span class="hljs-type">int</span> n = a.<span class="hljs-built_in">size</span>();
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n / <span class="hljs-number">2</span> - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) {
+        <span class="hljs-built_in">sift_down</span>(a, i, n);
     }
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> end = n - <span class="hljs-number">1</span>; end &gt; <span class="hljs-number">0</span>; --end) {
-        <span class="hljs-built_in">swap</span>(values[<span class="hljs-number">0</span>], values[end]);
-        <span class="hljs-built_in">sift</span>(values, <span class="hljs-number">0</span>, end);
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> end = n - <span class="hljs-number">1</span>; end &gt; <span class="hljs-number">0</span>; end--) {
+        <span class="hljs-built_in">swap</span>(a[<span class="hljs-number">0</span>], a[end]);
+        <span class="hljs-built_in">sift_down</span>(a, <span class="hljs-number">0</span>, end);
     }
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+}</code></pre></div></details><p>The random number generator uses a fixed seed so that the examples and tests are reproducible.</p>
+<p>C++17 structured bindings allow us to assign the two returned partition boundaries directly to <code>lt</code> and <code>gt</code>.</p>
+<p>The quickselect function assumes that the supplied rank is valid.</p>
+<h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -500,62 +985,99 @@ FOR end FROM n-1 DOWN TO 1
 88
 89
 90
-91</pre><pre><code><span class="hljs-keyword">import</span> random
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119</pre><pre><code><span class="hljs-keyword">import</span> random
 
-<span class="hljs-comment"># Partition or merge smaller regions to reduce comparisons.</span>
-random_generator = random.Random(<span class="hljs-number">23</span>)
+rng = random.Random(<span class="hljs-number">23</span>)
 
 
-<span class="hljs-comment"># Separate values below, equal to and above the pivot.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">partition3</span>(<span class="hljs-params">values, lower_limit, upper_limit</span>):
-    p = values[random_generator.randrange(lower_limit, upper_limit)]
-    lt = i = lower_limit
-    gt = upper_limit
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">choose_pivot</span>(<span class="hljs-params">a, lo, hi</span>):
+    <span class="hljs-keyword">return</span> a[rng.randrange(lo, hi)]
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">partition</span>(<span class="hljs-params">a, lo, hi, pivot</span>):
+    lt = lo
+    i = lo
+    gt = hi
+
     <span class="hljs-keyword">while</span> i &lt; gt:
-        <span class="hljs-keyword">if</span> values[i] &lt; p:
-            values[lt], values[i] = values[i], values[lt]
+        <span class="hljs-keyword">if</span> a[i] &lt; pivot:
+            a[i], a[lt] = a[lt], a[i]
             lt += <span class="hljs-number">1</span>
             i += <span class="hljs-number">1</span>
-        <span class="hljs-keyword">elif</span> values[i] &gt; p:
+
+        <span class="hljs-keyword">elif</span> a[i] &gt; pivot:
             gt -= <span class="hljs-number">1</span>
-            values[i], values[gt] = values[gt], values[i]
+            a[i], a[gt] = a[gt], a[i]
+
         <span class="hljs-keyword">else</span>:
             i += <span class="hljs-number">1</span>
+
     <span class="hljs-keyword">return</span> lt, gt
 
 
-<span class="hljs-comment"># Recurse only on regions outside the equal partition.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">quick</span>(<span class="hljs-params">values, lower_limit, upper_limit</span>):
-    <span class="hljs-keyword">if</span> upper_limit - lower_limit &lt;= <span class="hljs-number">1</span>:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">quicksort</span>(<span class="hljs-params">a, lo, hi</span>):
+    <span class="hljs-keyword">if</span> hi - lo &lt;= <span class="hljs-number">1</span>:
         <span class="hljs-keyword">return</span>
-    lt, gt = partition3(values, lower_limit, upper_limit)
-    quick(values, lower_limit, lt)
-    quick(values, gt, upper_limit)
+
+    pivot = choose_pivot(a, lo, hi)
+    lt, gt = partition(a, lo, hi, pivot)
+
+    quicksort(a, lo, lt)
+    quicksort(a, gt, hi)
 
 
-<span class="hljs-comment"># Continue only in the partition containing the target rank.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">select_k</span>(<span class="hljs-params">values, k</span>):
-    lower_limit, upper_limit = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(values)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">quickselect</span>(<span class="hljs-params">a, k</span>):
+    lo = <span class="hljs-number">0</span>
+    hi = <span class="hljs-built_in">len</span>(a)
+
     <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
-        lt, gt = partition3(values, lower_limit, upper_limit)
+        pivot = choose_pivot(a, lo, hi)
+        lt, gt = partition(a, lo, hi, pivot)
+
         <span class="hljs-keyword">if</span> k &lt; lt:
-            upper_limit = lt
+            hi = lt
+
         <span class="hljs-keyword">elif</span> k &gt;= gt:
-            lower_limit = gt
+            lo = gt
+
         <span class="hljs-keyword">else</span>:
-            <span class="hljs-keyword">return</span> values[k]
+            <span class="hljs-keyword">return</span> a[k]
 
 
-<span class="hljs-comment"># Merge two sorted halves in ascending order.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_sort</span>(<span class="hljs-params">values</span>):
-    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(values) &lt;= <span class="hljs-number">1</span>:
-        <span class="hljs-keyword">return</span> values.copy()
-    mid = <span class="hljs-built_in">len</span>(values) // <span class="hljs-number">2</span>
-    left = merge_sort(values[:mid])
-    right = merge_sort(values[mid:])
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge</span>(<span class="hljs-params">left, right</span>):
+    out = []
+
     i = <span class="hljs-number">0</span>
     j = <span class="hljs-number">0</span>
-    out = []
+
     <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(left) <span class="hljs-keyword">and</span> j &lt; <span class="hljs-built_in">len</span>(right):
         <span class="hljs-keyword">if</span> left[i] &lt;= right[j]:
             out.append(left[i])
@@ -563,32 +1085,182 @@ random_generator = random.Random(<span class="hljs-number">23</span>)
         <span class="hljs-keyword">else</span>:
             out.append(right[j])
             j += <span class="hljs-number">1</span>
+
     <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(left):
         out.append(left[i])
         i += <span class="hljs-number">1</span>
+
     <span class="hljs-keyword">while</span> j &lt; <span class="hljs-built_in">len</span>(right):
         out.append(right[j])
         j += <span class="hljs-number">1</span>
+
     <span class="hljs-keyword">return</span> out
 
 
-<span class="hljs-comment"># Move the parent down through its larger child.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">sift</span>(<span class="hljs-params">values, i, n</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_sort</span>(<span class="hljs-params">a</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(a) &lt;= <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> a.copy()
+
+    mid = <span class="hljs-built_in">len</span>(a) // <span class="hljs-number">2</span>
+
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+
+    <span class="hljs-keyword">return</span> merge(left, right)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sift_down</span>(<span class="hljs-params">a, i, n</span>):
     <span class="hljs-keyword">while</span> <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span> &lt; n:
-        j = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>
-        <span class="hljs-keyword">if</span> j + <span class="hljs-number">1</span> &lt; n <span class="hljs-keyword">and</span> values[j + <span class="hljs-number">1</span>] &gt; values[j]:
-            j += <span class="hljs-number">1</span>
-        <span class="hljs-keyword">if</span> values[i] &gt;= values[j]:
+        child = <span class="hljs-number">2</span> * i + <span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">if</span> child + <span class="hljs-number">1</span> &lt; n <span class="hljs-keyword">and</span> a[child + <span class="hljs-number">1</span>] &gt; a[child]:
+            child += <span class="hljs-number">1</span>
+
+        <span class="hljs-keyword">if</span> a[i] &gt;= a[child]:
             <span class="hljs-keyword">break</span>
-        values[i], values[j] = values[j], values[i]
-        i = j
+
+        a[i], a[child] = a[child], a[i]
+        i = child
 
 
-<span class="hljs-comment"># Build a max-heap, then move maxima into place.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">heap_sort</span>(<span class="hljs-params">values</span>):
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(values) // <span class="hljs-number">2</span> - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
-        sift(values, i, <span class="hljs-built_in">len</span>(values))
-    <span class="hljs-keyword">for</span> end <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(values) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, -<span class="hljs-number">1</span>):
-        values[<span class="hljs-number">0</span>], values[end] = values[end], values[<span class="hljs-number">0</span>]
-        sift(values, <span class="hljs-number">0</span>, end)</code></pre></div></details><p>Continue to <a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a>.</p>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">heap_sort</span>(<span class="hljs-params">a</span>):
+    n = <span class="hljs-built_in">len</span>(a)
+
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n // <span class="hljs-number">2</span> - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        sift_down(a, i, n)
+
+    <span class="hljs-keyword">for</span> end <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, -<span class="hljs-number">1</span>):
+        a[<span class="hljs-number">0</span>], a[end] = a[end], a[<span class="hljs-number">0</span>]
+        sift_down(a, <span class="hljs-number">0</span>, end)</code></pre></div></details><p>Quicksort, quickselect and heapsort modify their input lists.</p>
+<p>Merge sort constructs new lists and leaves its input unchanged.</p>
+<p>Python list slicing creates copies, so merge sort requires additional storage for its recursive subproblems.</p>
+<p>The tests compare each sorting algorithm against the standard library and check quickselect against every valid rank.</p>
+<h2 id="g-comparing-the-methods" class="section-heading"><span class="letter">G</span><span>Comparing the methods</span></h2><p>The algorithms in this chapter reduce work in different ways.</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Main idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quicksort</td>
+<td>Partition values, then sort the remaining regions.</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td>Sort smaller arrays, then merge their results.</td>
+</tr>
+<tr>
+<td>Heapsort</td>
+<td>Maintain a heap and repeatedly extract its maximum.</td>
+</tr>
+<tr>
+<td>Quickselect</td>
+<td>Partition values and continue only towards the required rank.</td>
+</tr>
+</tbody></table>
+<h3 id="time-and-space">Time and space</h3><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Expected time</th>
+<th>Worst-case time</th>
+<th>Worst-case auxiliary space</th>
+<th>Stable?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Selection sort</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Insertion sort</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Quicksort</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td>No</td>
+</tr>
+<tr>
+<td>Merge sort</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Heapsort</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>No</td>
+</tr>
+</tbody></table>
+<p>For insertion sort, the expected time assumes a uniformly random initial ordering of distinct values.</p>
+<p>For randomised quicksort, the expectation is over the random pivot choices.</p>
+<p>Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank.</p>
+<p>Its expected running time is linear.</p>
+<h3 id="can-comparison-sorting-become-faster">Can comparison sorting become faster?</h3><p>Every sorting algorithm studied so far determines the ordering of entries by comparing their values.</p>
+<p>These are called comparison sorts.</p>
+<p>Suppose we have <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> distinct entries.</p>
+<p>There are</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span></span><p>possible initial orderings.</p>
+<p>A comparison between two distinct entries has two possible outcomes.</p>
+<p>We can represent a sequence of comparisons using a binary decision tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/c0278566a64f710ec897169c.svg" width="433" alt="Comparisons as binary decisions" loading="lazy"><figcaption>Comparisons as binary decisions</figcaption></figure><p>Each completed path must identify the correct ordering of the entries.</p>
+<p>The decision tree therefore needs at least <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span> leaves.</p>
+<p>A binary tree of height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> has at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>h</mi></msup></mrow><annotation encoding="application/x-tex">2^h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span></span></span></span></span></span></span> leaves.</p>
+<p>Consequently,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mi>h</mi></msup><mo>≥</mo><mi>n</mi><mo stretchy="false">!</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2^h\ge n!.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0351em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mord">.</span></span></span></span></span><p>Taking logarithms,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>≥</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">!</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">h\ge\log_2(n!).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">!)</span><span class="mord">.</span></span></span></span></span><p>Using the growth rate of the factorial,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">!</mo><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\log_2(n!)=\Theta(n\log n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">!)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>Therefore, any comparison-based sorting algorithm requires</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Omega(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Ω</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span><p>comparisons in the worst case.</p>
+<p>Merge sort and heapsort achieve this asymptotic bound.</p>
+<section class="callout note"><header>Note</header><div class="inside"><p>This lower bound applies to general comparison-based sorting.</p>
+<p>It does not prevent faster sorting when we know additional information about the keys, such as their integer range or digit representation.</p>
+</div></section><h3 id="standard-library-algorithms">Standard library algorithms</h3><p>In ordinary programs, standard library sorting functions are generally preferable to writing a sorting algorithm from scratch.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>C++</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>General sorting</td>
+<td><code>std::sort</code></td>
+<td><code>list.sort()</code></td>
+</tr>
+<tr>
+<td>Stable sorting</td>
+<td><code>std::stable_sort</code></td>
+<td><code>list.sort()</code></td>
+</tr>
+<tr>
+<td>Return a sorted copy</td>
+<td>Copy and sort</td>
+<td><code>sorted()</code></td>
+</tr>
+<tr>
+<td>Select a particular rank</td>
+<td><code>std::nth_element</code></td>
+<td>No direct built-in equivalent</td>
+</tr>
+</tbody></table>
+<p>Try <a href="https://visualgo.net/en/sorting">VisuAlgo sorting</a> to compare the operations performed by different sorting algorithms.</p>
+<p>Comparison sorting uses comparisons to discover the ordering of entries.</p>
+<p>However, comparisons are not the only source of information available to an algorithm.</p>
+<p>If the keys have a known structure, we may be able to establish their ordering without comparing every pair of candidates.</p>
+<p>Continue to <a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a>.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Sorting-Fundamentals/">« Sorting fundamentals</a></span><span><a rel="next" href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Efficient-Sorting/index.md">View Markdown source</a></footer></article></main></div></body></html>

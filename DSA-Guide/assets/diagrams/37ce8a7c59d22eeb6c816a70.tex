@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\v in {0/EMPTY,1/14,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.45cm] (a\i) at (1.45*\i,0) {\v};
+    \node[dsa index] at (1.45*\i,-.65) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.45cm] at (0,0) {EMPTY};
+  \draw[dsa arrow] (a4.north) to[out=90,in=90,looseness=.65] (a0.north);
+  \node[dsa index] at (0,-1.05) {Stop};
+  \node[dsa index] at (2.9,1.2) {Incorrect: key not found};
+  \foreach \i/\v in {0/DEL,1/14,2/-,3/-,4/4}{
+    \node[dsa cell,minimum width=1.45cm] (b\i) at (1.45*\i,-3) {\v};
+    \node[dsa index] at (1.45*\i,-3.65) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.45cm] at (1.45,-3) {14};
+  \draw[dsa arrow] (b4.north) to[out=90,in=90,looseness=.65] (b0.north);
+  \draw[dsa arrow] (b0.south east)--(b1.south west);
+  \node[dsa index] at (0,-4.05) {Continue};
+  \node[dsa index] at (1.45,-4.05) {Found};
+  \node[dsa index] at (2.9,-1.8) {Correct: FOUND};
+\end{tikzpicture}
+\end{document}

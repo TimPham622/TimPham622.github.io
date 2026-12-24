@@ -1,0 +1,31 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\v in {0/0,1/DEL,2/DEL,3/3,4/-,5/-,6/-,7/-}{
+    \node[dsa cell,minimum width=.9cm] (a\i) at (.95*\i,0) {\v};
+    \node[dsa index] at (.95*\i,-.65) {\i};
+  }
+  \node[dsa index,above=4mm of a3] {Before: 2 live, 4 used};
+  \foreach \i/\v in {0/0,1/-,2/-,3/3,4/-,5/-,6/-,7/-}{
+    \node[dsa cell,minimum width=.9cm] (b\i) at (.95*\i,-2.1) {\v};
+    \node[dsa index] at (.95*\i,-2.75) {\i};
+  }
+  \node[dsa index,above=4mm of b3] {After: 2 live, 2 used};
+\end{tikzpicture}
+\end{document}

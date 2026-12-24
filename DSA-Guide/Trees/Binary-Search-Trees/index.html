@@ -1,10 +1,43 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binary search trees | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Binary-Search-Trees/"><meta name="description" content="Search, insert and delete distinct keys using the ordering of entire subtrees."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/" aria-current="page">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Binary search trees</nav><h1>Binary search trees</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>A binary search tree stores keys in left-to-right order.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-finding-a-key">A. Finding a key</a></li><li><a href="#b-insertion">B. Insertion</a></li><li><a href="#c-deletion">C. Deletion</a></li><li><a href="#d-efficiency">D. Efficiency</a></li><li><a href="#e-implementations">E. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-finding-a-key" class="section-heading"><span class="letter">A</span><span>Finding a key</span></h2><p>Search uses the ordering rule to discard one subtree.</p>
-<p>Think of an inequality on a number line. If a chosen boundary is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, every number smaller than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> belongs on its left, and every greater number belongs on its right. A binary search tree makes that division repeatedly. At a node with key <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, the ordering condition applies to the entire subtree, not just to its immediate children. A search for a smaller key can therefore ignore the whole right subtree.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/6c1773213b6c7ec605aa9452.svg" width="390" alt="A key splits a number line into two possible search regions" loading="lazy"><figcaption>A key splits a number line into two possible search regions</figcaption></figure><p>We already have hash tables for finding particular keys. Here I&#39;d also like to be able to read the keys in sorted order or find those between two bounds. We&#39;ll use a binary search tree (BST), where that ordering is part of the structure itself.</p>
-<section class="callout definition"><header>Definition — Search tree rule</header><div class="inside"><p>For every node, all keys in its left subtree are smaller than its key, and all keys in its right subtree are larger. In this lesson we store distinct keys; inserting an existing key changes nothing.</p>
-</div></section><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/c050ae3a3bd28f44ffed6a00.svg" width="413" alt="Search for 6 by following the path from 8 to 4 to 6" loading="lazy"><figcaption>Search for 6 by following the path from 8 to 4 to 6</figcaption></figure><p>Follow the search for 6 with me. We start by comparing it with 8. Everything in the right subtree is greater than 8, so we can forget about that subtree and go left to 4. This time 6 is larger, so we go right and find the matching node.</p>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binary search trees | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Binary-Search-Trees/"><meta name="description" content="Search, insert and delete distinct keys using the ordering of entire subtrees."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/" aria-current="page">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Binary search trees</nav><h1>Binary search trees</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>If we arrange the keys according to an ordering rule, we can search for a particular key without visiting every node. A binary search tree (BST) maintains this ordering as keys are inserted and removed. It also allows us to retrieve keys in sorted order using inorder traversal.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-finding-a-key">A. Finding a key</a><ol><li><a href="#the-binary-search-tree-rule">The binary search tree rule</a></li><li><a href="#searching-for-a-key">Searching for a key</a></li><li><a href="#retrieving-keys-in-sorted-order">Retrieving keys in sorted order</a></li></ol></li><li><a href="#b-insertion">B. Insertion</a><ol><li><a href="#finding-the-insertion-position">Finding the insertion position</a></li><li><a href="#recursive-insertion">Recursive insertion</a></li></ol></li><li><a href="#c-deletion">C. Deletion</a><ol><li><a href="#case-1-removing-a-leaf">Case 1: Removing a leaf</a></li><li><a href="#case-2-removing-a-node-with-one-child">Case 2: Removing a node with one child</a></li><li><a href="#case-3-removing-a-node-with-two-children">Case 3: Removing a node with two children</a></li><li><a href="#finding-the-inorder-successor">Finding the inorder successor</a></li><li><a href="#combining-the-deletion-cases">Combining the deletion cases</a></li></ol></li><li><a href="#d-efficiency">D. Efficiency</a><ol><li><a href="#the-effect-of-tree-height">The effect of tree height</a></li><li><a href="#time-complexity">Time complexity</a></li><li><a href="#space-complexity">Space complexity</a></li><li><a href="#maintaining-a-short-tree">Maintaining a short tree</a></li></ol></li><li><a href="#e-implementations">E. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li><li><a href="#updating-the-root-reference">Updating the root reference</a></li></ol></li></ol></nav></details><h2 id="a-finding-a-key" class="section-heading"><span class="letter">A</span><span>Finding a key</span></h2><h3 id="the-binary-search-tree-rule">The binary search tree rule</h3><p>A binary tree restricts the number and positions of a node&#39;s children. A binary search tree introduces an additional restriction on the keys stored in those nodes.</p>
+<section class="callout definition"><header>Definition — Binary search tree</header><div class="inside"><p>For every node with key <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>:</p>
+<ul>
+<li>Every key in its left subtree is smaller than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>.</li>
+<li>Every key in its right subtree is greater than <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>.</li>
+</ul>
+<p>In this lesson, we store distinct keys. Inserting a key that already exists leaves the tree unchanged.</p>
+</div></section><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/cf1816d8411dae063b121ef3.svg" width="413" alt="The root separates smaller keys from larger keys" loading="lazy"><figcaption>The root separates smaller keys from larger keys</figcaption></figure><p>The ordering rule applies to entire subtrees, not just immediate children.</p>
+<p>Consider the following tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4116e35858c6cf584db28edc.svg" width="173" alt="The local comparisons are correct but 9 violates the ordering rule of 8" loading="lazy"><figcaption>The local comparisons are correct but 9 violates the ordering rule of 8</figcaption></figure><p>Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8.</p>
+<p>This is therefore not a valid binary search tree.</p>
+<h3 id="searching-for-a-key">Searching for a key</h3><p>Suppose we want to find the key 6 in the original tree.</p>
+<p>At each node, the ordering rule tells us which subtree could contain the required key.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/2d701636593b3247786bbe98.svg" width="413" alt="Search for 6 by following the path from 8 to 4 to 6" loading="lazy"><figcaption>Search for 6 by following the path from 8 to 4 to 6</figcaption></figure><table>
+<thead>
+<tr>
+<th>Current key</th>
+<th>Comparison</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>&lt;</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">6&lt;8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></td>
+<td>Follow the left child</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>&gt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6&gt;4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></td>
+<td>Follow the right child</td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6=6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></td>
+<td>Key found</td>
+</tr>
+</tbody></table>
+<p>If we reach a missing child, there are no remaining nodes that could contain the key.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -13,17 +46,53 @@
 6
 7
 8
-9</pre><pre><code>FUNCTION search(p, x)
-    WHILE p ≠ NONE
-        IF x = p.key
-            RETURN p
-        IF x &lt; p.key
-            p ← p.left
+9
+10
+11</pre><pre><code>FUNCTION search(node, x)
+    WHILE node ≠ NONE
+        IF x = node.key
+            RETURN node
+
+        IF x &lt; node.key
+            node ← node.left
         ELSE
-            p ← p.right
-    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array, but the two subtrees are not necessarily equal in size. Search visits at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> nodes for a tree of height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>.</p>
-<section class="callout note"><header>Note — Entire subtrees</header><div class="inside"><p>Comparing each parent only with its immediate children is insufficient. For example, if 4 is the left child of 8 and 9 is the right child of 4, the local comparisons are correct but 9 is in the wrong subtree of 8.</p>
-</div></section><h2 id="b-insertion" class="section-heading"><span class="letter">B</span><span>Insertion</span></h2><p>For insertion, we can begin exactly as we did for search. If the key isn&#39;t already there, we&#39;ll arrive at a missing child. That&#39;s where we connect a new leaf.</p>
+            node ← node.right
+
+    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array. Each comparison allows us to eliminate part of the remaining collection.</p>
+<p>However, unlike binary search on an array, the two remaining subtrees are not necessarily equal in size. The efficiency of the search depends on the height of the tree.</p>
+<h3 id="retrieving-keys-in-sorted-order">Retrieving keys in sorted order</h3><p>Recall that inorder traversal processes the left subtree, the current node and then the right subtree.</p>
+<p>Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.</p>
+<p>For our example tree, the result is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>10</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">2,\ 4,\ 6,\ 8,\ 10,\ 12,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>This is a property of binary search trees rather than binary trees in general.</p>
+<h2 id="b-insertion" class="section-heading"><span class="letter">B</span><span>Insertion</span></h2><p>To insert a new key, we first need to find a position where it satisfies the binary search tree rule. We begin in the same way as searching for a key. If the key does not already exist, the search eventually reaches a missing child. We can insert a new leaf at that position.</p>
+<h3 id="finding-the-insertion-position">Finding the insertion position</h3><p>Suppose we insert 5 into our example tree.</p>
+<table>
+<thead>
+<tr>
+<th>Current key</th>
+<th>Comparison</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>&lt;</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">5&lt;8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></td>
+<td>Follow the left child</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>&gt;</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">5&gt;4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></td>
+<td>Follow the right child</td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5&lt;6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></td>
+<td>Follow the left child</td>
+</tr>
+</tbody></table>
+<p>The left child of 6 is missing, so we insert the new node there.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/1f57a004c81cfb3bf9f422d2.svg" width="413" alt="Inserting 5 as the left child of 6" loading="lazy"><figcaption>Inserting 5 as the left child of 6</figcaption></figure><p>Every comparison along the search path places a restriction on where the new key can belong. In this example, the new key must be greater than 4 and smaller than 6. These conditions also place it correctly within the left subtree of 8.</p>
+<h3 id="recursive-insertion">Recursive insertion</h3><p>We can treat insertion into a subtree as a smaller version of insertion into the entire tree. If the subtree is empty, we create a new node and return it. Otherwise, we recursively insert the key into the appropriate subtree.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -31,40 +100,74 @@
 5
 6
 7
-8</pre><pre><code>FUNCTION insert(p, x)
-    IF p = NONE
+8
+9
+10</pre><pre><code>FUNCTION insert(node, x)
+    IF node = NONE
         RETURN NEW NODE(x)
-    IF x &lt; p.key
-        p.left ← insert(p.left, x)
-    ELSE IF x &gt; p.key
-        p.right ← insert(p.right, x)
-    RETURN p</code></pre></div></details><p>The result of each call is the root of that subtree after insertion. Assigning it back to the parent&#39;s child reference is essential: a missing child may now contain a node. Use root ← <code>insert(root, x)</code> for the entire tree.</p>
-<section class="callout example"><header>Example 1 — Insert 5</header><div class="inside"><p>In the pictured tree, 5 is smaller than 8, larger than 4 and smaller than 6. It becomes the left child of 6. All three comparisons constrain where the new node may go.</p>
-</div></section><h2 id="c-deletion" class="section-heading"><span class="letter">C</span><span>Deletion</span></h2><p>Deletion removes a key while preserving search-tree order.</p>
-<p>Removing a boundary value must leave the lower and upper groups in order. If both groups exist, the smallest value in the upper group is the next possible boundary. Every remaining value on the left is still smaller, and every remaining value on the right is greater. That explains why the inorder successor is a valid replacement rather than an arbitrary descendant.</p>
-<p>Find the node to remove. Its number of children determines what we must reconnect.</p>
-<table>
+
+    IF x &lt; node.key
+        node.left ← insert(node.left, x)
+    ELSE IF x &gt; node.key
+        node.right ← insert(node.right, x)
+
+    RETURN node</code></pre></div></details><p>Each call returns the root of the subtree after insertion. Consider the call that inserts 5 into the missing left subtree of 6.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>node.left ← insert(node.left, 5)</code></pre></div></details><p>The recursive call receives <code>NONE</code>, creates a new node containing 5 and returns its reference. Assigning that reference to <code>node.left</code> connects the new node to the tree. The remaining recursive calls return their existing subtree roots. We use the same idea when inserting into the entire tree.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>root ← insert(root, x)</code></pre></div></details><p>If the tree was empty, the returned node becomes its root.</p>
+<p>If the key already exists, neither recursive branch is taken, and the existing tree remains unchanged.</p>
+<h2 id="c-deletion" class="section-heading"><span class="letter">C</span><span>Deletion</span></h2><p>Deleting a key is more complicated than inserting one because the node we remove may have descendants that must remain in the tree.</p>
+<p>We first search for the required key using the binary search tree rule. Once we find it, the number of children determines how we reconnect the remaining nodes.</p>
+<h3 id="case-1-removing-a-leaf">Case 1: Removing a leaf</h3><p>A leaf has no children. We can remove it by replacing its parent&#39;s reference with <code>NONE</code>.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/430bb5aedb92a461e5e0e974.svg" width="441" alt="Removing the leaf containing 2" loading="lazy"><figcaption>Removing the leaf containing 2</figcaption></figure><p>No other nodes need to move, so the ordering of the remaining keys is unchanged.</p>
+<h3 id="case-2-removing-a-node-with-one-child">Case 2: Removing a node with one child</h3><p>If a node has one child, we replace the node with its child. The child&#39;s entire subtree remains connected.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/015ee269df4a8cf488770567.svg" width="356" alt="Removing 4 by reconnecting its child 6" loading="lazy"><figcaption>Removing 4 by reconnecting its child 6</figcaption></figure><p>Every key in the child&#39;s subtree already satisfied the ordering restrictions imposed by the removed node&#39;s ancestors. Reconnecting that subtree therefore preserves the binary search tree rule. The same operation works when removing the root of a tree with one child. The child simply becomes the new root.</p>
+<h3 id="case-3-removing-a-node-with-two-children">Case 3: Removing a node with two children</h3><p>When a node has two children, we cannot replace it with just one child without losing the connection to the other subtree. Instead, we can replace its key with another key that preserves the ordering rule.</p>
+<p>Inorder traversal of a binary search tree produces its keys in sorted order.</p>
+<p>Consider the following keys:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>10</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">4,\ 8,\ 10,\ 12,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>If we remove 8, the next larger key is 10. We call this key the inorder successor. The inorder successor of a node with two children is the smallest key in its right subtree.</p>
+<h3 id="finding-the-inorder-successor">Finding the inorder successor</h3><p>To find the smallest key in a subtree, we repeatedly follow left child references until there is no left child.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION minimum(node)
+    WHILE node.left ≠ NONE
+        node ← node.left
+
+    RETURN node</code></pre></div></details><p>This function assumes that the subtree is nonempty. To delete a node with two children, we perform the following steps:</p>
+<ol>
+<li>Find the smallest key in its right subtree.</li>
+<li>Copy that key into the node being removed.</li>
+<li>Remove the original occurrence of the successor from the right subtree.</li>
+</ol>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/5a7fe5a156e168001d8f0cb8.svg" width="566" alt="Replace 8 with its inorder successor 10" loading="lazy"><figcaption>Replace 8 with its inorder successor 10</figcaption></figure><p>Why does this preserve the ordering rule?</p>
+<ul>
+<li>Every key in the left subtree was smaller than 8, so it is also smaller than 10.</li>
+<li>Since 10 was the smallest key in the right subtree, every other key in that subtree is greater than 10.</li>
+</ul>
+<p>We must remove the original occurrence of 10 to avoid storing a duplicate. The successor cannot have a left child. If it did, that child would contain a smaller key, contradicting our choice of successor. The successor therefore has either zero children or one right child. Removing it reduces to one of the simpler cases we have already examined.</p>
+<h3 id="combining-the-deletion-cases">Combining the deletion cases</h3><table>
 <thead>
 <tr>
-<th>Children</th>
-<th>Replacement</th>
+<th>Number of children</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>None</code></td>
-<td><code>NONE</code></td>
+<td>Zero</td>
+<td>Return <code>NONE</code></td>
 </tr>
 <tr>
 <td>One</td>
-<td>Its only child</td>
+<td>Return the only child</td>
 </tr>
 <tr>
 <td>Two</td>
-<td>Copy the smallest key in its right subtree, then remove that original key from the right subtree</td>
+<td>Copy the inorder successor and remove its original occurrence</td>
 </tr>
 </tbody></table>
-<p>The smallest key in a subtree is found by following left references until there is no left child. This key is the next larger key after the deleted node, called its inorder successor.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/df86897ca15f4b9f3fcc1c48.svg" width="566" alt="Deleting 8 with two children: replace its key by 10, then remove the original 10" loading="lazy"><figcaption>Deleting 8 with two children: replace its key by 10, then remove the original 10</figcaption></figure><p>Why does the successor work? Every key on the left was smaller than 8, so it is also smaller than 10. Every other key on the right exceeds 10, because 10 was its smallest key. Removing the original 10 avoids a duplicate. It has no left child, so its deletion is a simpler case.</p>
+<p>Notice that the first two cases can be combined.</p>
+<p>If the left child is missing, return the right child. This also handles a leaf because its right child is <code>NONE</code>. Similarly, if the right child is missing, return the left child.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -85,38 +188,54 @@
 18
 19
 20
-21</pre><pre><code>FUNCTION minimum(p)
-    WHILE p.left ≠ NONE
-        p ← p.left
-    RETURN p
-
-FUNCTION erase(p, x)
-    IF p = NONE
+21
+22</pre><pre><code>FUNCTION erase(node, x)
+    IF node = NONE
         RETURN NONE
-    IF x &lt; p.key
-        p.left ← erase(p.left, x)
-    ELSE IF x &gt; p.key
-        p.right ← erase(p.right, x)
+
+    IF x &lt; node.key
+        node.left ← erase(node.left, x)
+
+    ELSE IF x &gt; node.key
+        node.right ← erase(node.right, x)
+
     ELSE
-        IF p.left = NONE
-            RETURN p.right
-        IF p.right = NONE
-            RETURN p.left
-        s ← minimum(p.right)
-        p.key ← s.key
-        p.right ← erase(p.right, s.key)
-    RETURN p</code></pre></div></details><p>Always assign root ← <code>erase(root, x)</code>. For example, removing a root with one child makes that child the new root. In an owning C++ implementation, release the removed node before returning its replacement. The pseudocode describes the reference changes; Python automatically manages unreachable objects.</p>
-<h2 id="d-efficiency" class="section-heading"><span class="letter">D</span><span>Efficiency</span></h2><p>Search, insertion and deletion follow paths down the tree. Finding a successor during deletion continues down a path within the right subtree, so the total work is still proportional to the height, rather than the number of nodes in every subtree.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/6f2d6a9f063b5e2b9ae1cc17.svg" width="413" alt="Sorted insertion creates a chain; median-first insertion can create a shorter tree" loading="lazy"><figcaption>Sorted insertion creates a chain; median-first insertion can create a shorter tree</figcaption></figure><p>Inserting 2, 4, 6, 8 in order creates the chain on the left. Inserting 6, 4, 8, 2 creates the tree on the right. Both store the same keys.</p>
+        IF node.left = NONE
+            RETURN node.right
+
+        IF node.right = NONE
+            RETURN node.left
+
+        successor ← minimum(node.right)
+        node.key ← successor.key
+        node.right ← erase(node.right, successor.key)
+
+    RETURN node</code></pre></div></details><p>As with insertion, each recursive call returns the root of the subtree after the operation. The returned root may be the original node, a replacement child or <code>NONE</code>. We must therefore assign the returned reference when deleting from the entire tree.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>root ← erase(root, x)</code></pre></div></details><p>If the key does not exist, the search reaches a missing child and the tree remains unchanged.</p>
+<section class="callout note"><header>Note — Alternative replacement</header><div class="inside"><p>We could also use the inorder predecessor, which is the largest key in the left subtree.</p>
+<p>Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.</p>
+</div></section><h2 id="d-efficiency" class="section-heading"><span class="letter">D</span><span>Efficiency</span></h2><h3 id="the-effect-of-tree-height">The effect of tree height</h3><p>A binary search tree&#39;s shape depends on the order in which its keys are inserted.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/deb2944f05a4c2d4a832970d.svg" width="413" alt="Different insertion orders produce different tree heights" loading="lazy"><figcaption>Different insertion orders produce different tree heights</figcaption></figure><p>Inserting the keys in the order <code>2, 4, 6, 8</code> produces the tree on the left. Each new key is larger than every existing key, so each insertion extends the rightmost branch.</p>
+<p>Inserting the same keys in the order <code>6, 4, 8, 2</code> produces the shorter tree on the right. Both trees satisfy the binary search tree rule. However, they have different heights and therefore different search costs.</p>
+<h3 id="time-complexity">Time complexity</h3><p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> be the number of nodes and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> be the height of a nonempty tree.</p>
+<p>Searching follows a single path from the root. Such a path contains at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> nodes. Insertion follows the same type of path before connecting a new node. Deletion may also need to find the inorder successor. This continues down a path within the right subtree, so the total work remains proportional to the height.</p>
 <table>
 <thead>
 <tr>
 <th>Operation</th>
-<th>Time</th>
+<th>Time complexity</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Search, insert, erase</td>
+<td>Search</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Deletion</td>
 <td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 <tr>
@@ -125,12 +244,66 @@ FUNCTION erase(p, x)
 </tr>
 <tr>
 <td>Inorder traversal</td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for nonempty tree</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 </tbody></table>
-<p>For a short tree with height proportional to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span>, updates and searches take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time. In a chain they may take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>. Recursive insertion and deletion use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> working space. The stored nodes use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> space. AVL trees will prevent the chain case.</p>
-<p>Try insertion and deletion at <a href="https://www.cs.usfca.edu/~galles/visualization/BST.html">David Galles&#39; BST visualiser</a> or <a href="https://visualgo.net/en/bst">VisuAlgo</a>.</p>
-<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>Both classes implement a set of distinct integer keys. The recursive update functions return the possibly changed subtree root. The C++ class owns its nodes, disables copying and releases its nodes on destruction. Deep unbalanced trees can exhaust the call stack; the AVL version reduces this risk by keeping paths short.</p>
+<p>If the tree has logarithmic height, searching, insertion and deletion take at most logarithmic time. If the tree forms a chain, these operations may require linear time.</p>
+<table>
+<thead>
+<tr>
+<th>Tree shape</th>
+<th>Height</th>
+<th>Worst-case search time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logarithmic-height tree</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Chain</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>An ordinary binary search tree does not guarantee logarithmic height.</p>
+<h3 id="space-complexity">Space complexity</h3><p>Each node stores a key and two child references. A tree containing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> nodes therefore requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage. Our iterative search and minimum functions use constant auxiliary space. Recursive insertion and deletion use the call stack to remember the nodes along the current path.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Iterative search</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Iterative minimum or maximum</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Recursive insertion</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Recursive deletion</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Recursive inorder traversal</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>These bounds exclude the stored nodes and any result collection returned by a traversal.</p>
+<h3 id="maintaining-a-short-tree">Maintaining a short tree</h3><p>The ordering rule tells us where keys belong, but it does not prevent the tree from becoming tall. Even a tree that begins with logarithmic height may become unbalanced after a sequence of insertions and deletions.</p>
+<p>In the next lesson, we will study AVL trees, which introduce an additional condition that maintains logarithmic height as the tree changes.</p>
+<p>Try different insertion and deletion sequences using <a href="https://visualgo.net/en/bst">VisuAlgo</a> or <a href="https://www.cs.usfca.edu/~galles/visualization/BST.html">David Galles&#39; BST visualiser</a>.</p>
+<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>We represent a binary search tree using the same node structure introduced in the Tree structure lesson.</p>
+<p>The root reference gives us access to the entire tree. An empty tree is represented by a missing root.</p>
+<p>Our insertion and deletion functions return the root of the modified subtree. We assign this reference back to the appropriate child or to the root of the entire tree.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -228,126 +401,115 @@ FUNCTION erase(p, x)
 95
 96
 97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+98</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Maintain smaller keys on the left and larger keys on the right.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">BST</span> {
-    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
-        <span class="hljs-type">int</span> key;
-        Node* left = <span class="hljs-literal">nullptr</span>;
-        Node* right = <span class="hljs-literal">nullptr</span>;
-    };
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
+    <span class="hljs-type">int</span> key;
+    Node* left = <span class="hljs-literal">nullptr</span>;
+    Node* right = <span class="hljs-literal">nullptr</span>;
+};
 
-    Node* root = <span class="hljs-literal">nullptr</span>;
+<span class="hljs-function">Node* <span class="hljs-title">search</span><span class="hljs-params">(Node* node, <span class="hljs-type">int</span> x)</span> </span>{
+    <span class="hljs-keyword">while</span> (node != <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">if</span> (x == node-&gt;key) {
+            <span class="hljs-keyword">return</span> node;
+        }
 
-    <span class="hljs-comment">// Follow search order to find the insertion position.</span>
-    <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">add</span><span class="hljs-params">(Node* node, <span class="hljs-type">int</span> target_key)</span> </span>{
-        <span class="hljs-keyword">if</span> (!node) {
-            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Node{target_key};
-        }
-        <span class="hljs-keyword">if</span> (target_key &lt; node-&gt;key) {
-            node-&gt;left = <span class="hljs-built_in">add</span>(node-&gt;left, target_key);
-        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (target_key &gt; node-&gt;key) {
-            node-&gt;right = <span class="hljs-built_in">add</span>(node-&gt;right, target_key);
-        }
-        <span class="hljs-keyword">return</span> node;
-    }
-
-    <span class="hljs-comment">// Replace a two-child node with its inorder successor.</span>
-    <span class="hljs-function"><span class="hljs-type">static</span> Node* <span class="hljs-title">remove</span><span class="hljs-params">(Node* node, <span class="hljs-type">int</span> target_key)</span> </span>{
-        <span class="hljs-keyword">if</span> (!node) {
-            <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
-        }
-        <span class="hljs-keyword">if</span> (target_key &lt; node-&gt;key) {
-            node-&gt;left = <span class="hljs-built_in">remove</span>(node-&gt;left, target_key);
-        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (target_key &gt; node-&gt;key) {
-            node-&gt;right = <span class="hljs-built_in">remove</span>(node-&gt;right, target_key);
+        <span class="hljs-keyword">if</span> (x &lt; node-&gt;key) {
+            node = node-&gt;left;
         } <span class="hljs-keyword">else</span> {
-            <span class="hljs-keyword">if</span> (!node-&gt;left || !node-&gt;right) {
-                Node* child = node-&gt;left ? node-&gt;left : node-&gt;right;
-                <span class="hljs-keyword">delete</span> node;
-                <span class="hljs-keyword">return</span> child;
-            }
-            Node* successor = node-&gt;right;
-            <span class="hljs-keyword">while</span> (successor-&gt;left) {
-                successor = successor-&gt;left;
-            }
-            node-&gt;key = successor-&gt;key;
-            node-&gt;right = <span class="hljs-built_in">remove</span>(node-&gt;right, node-&gt;key);
+            node = node-&gt;right;
         }
-        <span class="hljs-keyword">return</span> node;
     }
 
-    <span class="hljs-comment">// Visit keys in sorted order using inorder traversal.</span>
-    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">collect</span><span class="hljs-params">(Node* node, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; keys_in_order)</span> </span>{
-        <span class="hljs-keyword">if</span> (!node) {
-            <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
+}
+
+<span class="hljs-function">Node* <span class="hljs-title">insert</span><span class="hljs-params">(Node* node, <span class="hljs-type">int</span> x)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> Node{x};
+    }
+
+    <span class="hljs-keyword">if</span> (x &lt; node-&gt;key) {
+        node-&gt;left = <span class="hljs-built_in">insert</span>(node-&gt;left, x);
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x &gt; node-&gt;key) {
+        node-&gt;right = <span class="hljs-built_in">insert</span>(node-&gt;right, x);
+    }
+
+    <span class="hljs-keyword">return</span> node;
+}
+
+<span class="hljs-function">Node* <span class="hljs-title">minimum</span><span class="hljs-params">(Node* node)</span> </span>{
+    <span class="hljs-keyword">while</span> (node-&gt;left != <span class="hljs-literal">nullptr</span>) {
+        node = node-&gt;left;
+    }
+
+    <span class="hljs-keyword">return</span> node;
+}
+
+<span class="hljs-function">Node* <span class="hljs-title">erase</span><span class="hljs-params">(Node* node, <span class="hljs-type">int</span> x)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">nullptr</span>;
+    }
+
+    <span class="hljs-keyword">if</span> (x &lt; node-&gt;key) {
+        node-&gt;left = <span class="hljs-built_in">erase</span>(node-&gt;left, x);
+
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x &gt; node-&gt;key) {
+        node-&gt;right = <span class="hljs-built_in">erase</span>(node-&gt;right, x);
+
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">if</span> (node-&gt;left == <span class="hljs-literal">nullptr</span>) {
+            Node* child = node-&gt;right;
+            <span class="hljs-keyword">delete</span> node;
+            <span class="hljs-keyword">return</span> child;
         }
-        <span class="hljs-built_in">collect</span>(node-&gt;left, keys_in_order);
-        keys_in_order.<span class="hljs-built_in">push_back</span>(node-&gt;key);
-        <span class="hljs-built_in">collect</span>(node-&gt;right, keys_in_order);
-    }
 
-    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">void</span> <span class="hljs-title">clear</span><span class="hljs-params">(Node* node)</span> </span>{
-        <span class="hljs-keyword">if</span> (!node) {
-            <span class="hljs-keyword">return</span>;
+        <span class="hljs-keyword">if</span> (node-&gt;right == <span class="hljs-literal">nullptr</span>) {
+            Node* child = node-&gt;left;
+            <span class="hljs-keyword">delete</span> node;
+            <span class="hljs-keyword">return</span> child;
         }
-        <span class="hljs-built_in">clear</span>(node-&gt;left);
-        <span class="hljs-built_in">clear</span>(node-&gt;right);
-        <span class="hljs-keyword">delete</span> node;
+
+        Node* successor = <span class="hljs-built_in">minimum</span>(node-&gt;right);
+        node-&gt;key = successor-&gt;key;
+        node-&gt;right = <span class="hljs-built_in">erase</span>(node-&gt;right, successor-&gt;key);
     }
 
-<span class="hljs-keyword">public</span>:
-    <span class="hljs-built_in">BST</span>() = <span class="hljs-keyword">default</span>;
-    <span class="hljs-built_in">BST</span>(<span class="hljs-type">const</span> BST&amp;) = <span class="hljs-keyword">delete</span>;
-    BST&amp; <span class="hljs-keyword">operator</span>=(<span class="hljs-type">const</span> BST&amp;) = <span class="hljs-keyword">delete</span>;
+    <span class="hljs-keyword">return</span> node;
+}
 
-    ~<span class="hljs-built_in">BST</span>() {
-        <span class="hljs-built_in">clear</span>(root);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">inorder</span><span class="hljs-params">(Node* node, vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span>;
     }
 
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> target_key)</span> </span>{
-        root = <span class="hljs-built_in">add</span>(root, target_key);
+    <span class="hljs-built_in">inorder</span>(node-&gt;left, result);
+    result.<span class="hljs-built_in">push_back</span>(node-&gt;key);
+    <span class="hljs-built_in">inorder</span>(node-&gt;right, result);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">clear</span><span class="hljs-params">(Node* node)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span>;
     }
 
-    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">erase</span><span class="hljs-params">(<span class="hljs-type">int</span> target_key)</span> </span>{
-        root = <span class="hljs-built_in">remove</span>(root, target_key);
-    }
-
-    <span class="hljs-comment">// Follow only the branch that can contain the key.</span>
-    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">contains</span><span class="hljs-params">(<span class="hljs-type">int</span> target_key)</span> <span class="hljs-type">const</span> </span>{
-        Node* node = root;
-        <span class="hljs-keyword">while</span> (node) {
-            <span class="hljs-keyword">if</span> (target_key == node-&gt;key) {
-                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
-            }
-            <span class="hljs-keyword">if</span> (target_key &lt; node-&gt;key) {
-                node = node-&gt;left;
-            } <span class="hljs-keyword">else</span> {
-                node = node-&gt;right;
-            }
-        }
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
-    }
-
-    <span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">keys</span><span class="hljs-params">()</span> <span class="hljs-type">const</span> </span>{
-        std::vector&lt;<span class="hljs-type">int</span>&gt; keys_in_order;
-        <span class="hljs-built_in">collect</span>(root, keys_in_order);
-        <span class="hljs-keyword">return</span> keys_in_order;
-    }
-};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+    <span class="hljs-built_in">clear</span>(node-&gt;left);
+    <span class="hljs-built_in">clear</span>(node-&gt;right);
+    <span class="hljs-keyword">delete</span> node;
+}</code></pre></div></details><p>The functions follow the same structure as the pseudocode.</p>
+<p>Since C++ requires us to release dynamically allocated nodes, deletion saves the replacement child before releasing the removed node.</p>
+<p>For example,</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3</pre><pre><code>child ← node.right
+DELETE node
+RETURN child</code></pre></div></details><p>Saving the reference first allows us to reconnect the remaining subtree without accessing the deleted node.</p>
+<p>The <code>clear</code> function releases the entire tree when we no longer need it. It uses postorder traversal so that both children are released before their parent.</p>
+<h3 id="python">Python</h3><p>Python uses ordinary object references and represents missing children with <code>None</code>.</p>
+<p>The algorithms remain the same, but we do not need to release removed nodes manually.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -416,75 +578,81 @@ FUNCTION erase(p, x)
 67
 68
 69
-70
-71</pre><pre><code><span class="hljs-comment"># Maintain smaller keys on the left and larger keys on the right.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+70</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, key</span>):
         <span class="hljs-variable language_">self</span>.key = key
-        <span class="hljs-variable language_">self</span>.left = <span class="hljs-variable language_">self</span>.right = <span class="hljs-literal">None</span>
+        <span class="hljs-variable language_">self</span>.left = <span class="hljs-literal">None</span>
+        <span class="hljs-variable language_">self</span>.right = <span class="hljs-literal">None</span>
 
 
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">BST</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-variable language_">self</span>.root = <span class="hljs-literal">None</span>
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, target_key</span>):
-        <span class="hljs-comment"># Follow search order to find the insertion position.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">node</span>):
-            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                <span class="hljs-keyword">return</span> Node(target_key)
-            <span class="hljs-keyword">if</span> target_key &lt; node.key:
-                node.left = add(node.left)
-            <span class="hljs-keyword">elif</span> target_key &gt; node.key:
-                node.right = add(node.right)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">node, x</span>):
+    <span class="hljs-keyword">while</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> x == node.key:
             <span class="hljs-keyword">return</span> node
 
-        <span class="hljs-variable language_">self</span>.root = add(<span class="hljs-variable language_">self</span>.root)
+        <span class="hljs-keyword">if</span> x &lt; node.key:
+            node = node.left
+        <span class="hljs-keyword">else</span>:
+            node = node.right
 
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self, target_key</span>):
-        <span class="hljs-comment"># Replace a two-child node with its inorder successor.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">node, key</span>):
-            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
-            <span class="hljs-keyword">if</span> key &lt; node.key:
-                node.left = remove(node.left, key)
-            <span class="hljs-keyword">elif</span> key &gt; node.key:
-                node.right = remove(node.right, key)
-            <span class="hljs-keyword">else</span>:
-                <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                    <span class="hljs-keyword">return</span> node.right
-                <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-                    <span class="hljs-keyword">return</span> node.left
-                successor = node.right
-                <span class="hljs-keyword">while</span> successor.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                    successor = successor.left
-                node.key = successor.key
-                node.right = remove(node.right, successor.key)
-            <span class="hljs-keyword">return</span> node
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
 
-        <span class="hljs-variable language_">self</span>.root = remove(<span class="hljs-variable language_">self</span>.root, target_key)
 
-    <span class="hljs-comment"># Follow only the branch that can contain the key.</span>
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">contains</span>(<span class="hljs-params">self, target_key</span>):
-        node = <span class="hljs-variable language_">self</span>.root
-        <span class="hljs-keyword">while</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-            <span class="hljs-keyword">if</span> target_key == node.key:
-                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
-            <span class="hljs-keyword">if</span> target_key &lt; node.key:
-                node = node.left
-            <span class="hljs-keyword">else</span>:
-                node = node.right
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">node, x</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> Node(x)
 
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">keys</span>(<span class="hljs-params">self</span>):
-        keys_in_order = []
+    <span class="hljs-keyword">if</span> x &lt; node.key:
+        node.left = insert(node.left, x)
+    <span class="hljs-keyword">elif</span> x &gt; node.key:
+        node.right = insert(node.right, x)
 
-        <span class="hljs-comment"># Visit keys in sorted order using inorder traversal.</span>
-        <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">node</span>):
-            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-                walk(node.left)
-                keys_in_order.append(node.key)
-                walk(node.right)
+    <span class="hljs-keyword">return</span> node
 
-        walk(<span class="hljs-variable language_">self</span>.root)
-        <span class="hljs-keyword">return</span> keys_in_order</code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Binary-Search-Trees.md">View Markdown source</a></footer></article></main></div></body></html>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">minimum</span>(<span class="hljs-params">node</span>):
+    <span class="hljs-keyword">while</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        node = node.left
+
+    <span class="hljs-keyword">return</span> node
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">node, x</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+
+    <span class="hljs-keyword">if</span> x &lt; node.key:
+        node.left = erase(node.left, x)
+
+    <span class="hljs-keyword">elif</span> x &gt; node.key:
+        node.right = erase(node.right, x)
+
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> node.right
+
+        <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> node.left
+
+        successor = minimum(node.right)
+        node.key = successor.key
+        node.right = erase(node.right, successor.key)
+
+    <span class="hljs-keyword">return</span> node
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">inorder</span>(<span class="hljs-params">node, result</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span>
+
+    inorder(node.left, result)
+    result.append(node.key)
+    inorder(node.right, result)</code></pre></div></details><p>Notice that the C++ and Python implementations have almost identical control flow.</p>
+<p>The main difference is how the languages manage memory. In Python, a removed node can be reclaimed automatically when it is no longer referenced.</p>
+<h3 id="updating-the-root-reference">Updating the root reference</h3><p>Both implementations use the same pattern when modifying a tree.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2</pre><pre><code>root ← insert(root, x)
+root ← erase(root, x)</code></pre></div></details><p>The returned reference represents the root after the operation.</p>
+<p>This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.</p>
+<p>In the next lesson, we will use the same pattern when performing rotations, which can change the root of a subtree even when none of its nodes are removed.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Binary-Search-Trees.md">View Markdown source</a></footer></article></main></div></body></html>

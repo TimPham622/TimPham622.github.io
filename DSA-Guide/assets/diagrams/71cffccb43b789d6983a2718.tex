@@ -1,0 +1,36 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\v in {0/12:31,1/19:42,2/26:17}{
+    \node[dsa cell,minimum width=1.5cm] (a\i) at (1.7*\i,0) {\v};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.5cm] at (0,0) {12:31};
+  \node[dsa index,left=2mm of a0] {Before};
+  \draw[dsa arrow] (a2.north) to[out=90,in=90,looseness=.65] node[above,font=\small] {Copy last entry} (a0.north);
+  \foreach \i/\v in {0/26:17,1/19:42,2/26:17}{
+    \node[dsa cell,minimum width=1.5cm] (b\i) at (1.7*\i,-1.5) {\v};
+  }
+  \node[dsa cell,dsa highlight,minimum width=1.5cm] at (3.4,-1.5) {26:17};
+  \node[dsa index,left=2mm of b0] {Copy};
+  \node[dsa index,right=2mm of b2] {Remove last};
+  \node[dsa cell,minimum width=1.5cm] (c0) at (0,-3) {26:17};
+  \node[dsa cell,minimum width=1.5cm] (c1) at (1.7,-3) {19:42};
+  \node[dsa index,left=2mm of c0] {After};
+\end{tikzpicture}
+\end{document}

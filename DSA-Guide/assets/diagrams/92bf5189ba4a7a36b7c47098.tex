@@ -1,0 +1,42 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[anchor=east,font=\small] at (-.2,1.5) {Index 0};
+  \node[anchor=east,font=\small] at (-.2,.75) {Index 1};
+  \node[anchor=east,font=\small] at (-.2,0) {Index 2};
+
+  \foreach \x/\y in {0/1.5,1/1.5,0/.75,0/0}{
+    \draw[fill=dsablue,draw=dsablueedge]
+      (\x,\y-.25) rectangle (\x+.8,\y+.25);
+  }
+
+    \node[font=\small,align=center] at (.4,2.3) {First\\move};
+    \node[font=\small,align=center] at (1.4,2.3) {Second\\move};
+
+  \node[dsa index] at (2.5,1.5) {2};
+  \node[dsa index] at (2.5,.75) {1};
+  \node[dsa index] at (2.5,0) {1};
+
+  \node[dsa index] at (.4,-.65) {3};
+  \node[dsa index] at (1.4,-.65) {1};
+
+  \node[anchor=west,font=\small] at (2.8,.75) {By node};
+  \node[font=\small] at (.9,-1.15) {By distance};
+\end{tikzpicture}
+\end{document}

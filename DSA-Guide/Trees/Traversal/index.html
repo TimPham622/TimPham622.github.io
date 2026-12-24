@@ -1,60 +1,104 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tree traversal | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Traversal/"><meta name="description" content="Derive recursive and iterative depth-first traversal and queue-based breadth-first traversal."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/" aria-current="page">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Structure/">« Tree structure</a></span><span><a rel="next" href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Tree traversal</nav><h1>Tree traversal</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>Tree traversal visits nodes in a chosen order.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-choosing-an-order">A. Choosing an order</a></li><li><a href="#b-recursive-depth-first-search">B. Recursive depth-first search</a></li><li><a href="#c-iterative-depth-first-search">C. Iterative depth-first search</a></li><li><a href="#d-breadth-first-search">D. Breadth-first search</a></li><li><a href="#e-work-and-memory">E. Work and memory</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-choosing-an-order" class="section-heading"><span class="letter">A</span><span>Choosing an order</span></h2><p>Depth-first traversal follows branches; breadth-first traversal visits levels.</p>
-<p>When we read a probability tree, we can follow one sequence of outcomes all the way to its end, then return to try another. Alternatively, we could look at all the first-stage possibilities before moving down to the second stage. We call these approaches depth-first and breadth-first respectively. We&#39;ll visit the same nodes with either method, but we&#39;ll see their information in a different order.</p>
-<p>Reading a linked list has an obvious order: follow next until it is <code>NONE</code>. At a tree node we may have two branches. A traversal is a procedure that visits every node in a chosen order.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/b23a719279fe7f5856333092.svg" width="367" alt="Example tree used for all traversal orders" loading="lazy"><figcaption>Example tree used for all traversal orders</figcaption></figure><p>I&#39;ll keep using the same tree in these examples. Whenever I say we visit a node, I mean we perform the desired action once, such as adding its value to a result.</p>
-<h2 id="b-recursive-depth-first-search" class="section-heading"><span class="letter">B</span><span>Recursive depth-first search</span></h2><p>Depth-first search (DFS) finishes exploring a branch before moving to the next branch. Apply the <a href="/DSA-Guide/Recursion/Understanding-Recursion/">recursive problem-solving method</a>: a subtree is itself a smaller tree, and a missing node is the base case. The earlier recursion lesson explains how calls return; here we choose when to visit each node.</p>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tree traversal | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Trees/Traversal/"><meta name="description" content="Derive recursive and iterative depth-first traversal and queue-based breadth-first traversal."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/" aria-current="page">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Structure/">« Tree structure</a></span><span><a rel="next" href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Trees/">Trees and binary search trees</a> › Tree traversal</nav><h1>Tree traversal</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>A tree describes how nodes are connected, but it does not prescribe the order in which we should process them.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-choosing-a-traversal-order">A. Choosing a traversal order</a></li><li><a href="#b-recursive-depth-first-traversal">B. Recursive depth-first traversal</a><ol><li><a href="#preorder-traversal">Preorder traversal</a></li><li><a href="#inorder-traversal">Inorder traversal</a></li><li><a href="#postorder-traversal">Postorder traversal</a></li><li><a href="#comparing-depth-first-orders">Comparing depth-first orders</a></li></ol></li><li><a href="#c-iterative-depth-first-traversal">C. Iterative depth-first traversal</a><ol><li><a href="#iterative-preorder-traversal">Iterative preorder traversal</a></li><li><a href="#representing-unfinished-work">Representing unfinished work</a></li></ol></li><li><a href="#d-breadth-first-traversal">D. Breadth-first traversal</a><ol><li><a href="#why-visiting-levels-is-useful">Why visiting levels is useful</a></li></ol></li><li><a href="#e-comparing-traversal-costs">E. Comparing traversal costs</a><ol><li><a href="#time-complexity">Time complexity</a></li><li><a href="#space-complexity">Space complexity</a></li><li><a href="#how-tree-shape-affects-memory">How tree shape affects memory</a></li></ol></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li><li><a href="#comparing-the-implementations">Comparing the implementations</a></li></ol></li></ol></nav></details><h2 id="a-choosing-a-traversal-order" class="section-heading"><span class="letter">A</span><span>Choosing a traversal order</span></h2><p>Traversing a linked list involves following its next references until we reach <code>NONE</code>. Since each node has at most one successor, there is a natural order in which to visit the nodes.</p>
+<p>A tree introduces a choice. When we reach a node with two children, which branch should we explore first? Should we process the current node before or after its descendants?</p>
+<p>A traversal is a procedure that visits every node in a chosen order. By visiting a node, we mean performing some desired action, such as displaying its value or adding it to a result.</p>
+<p>There are two broad approaches:</p>
+<ul>
+<li><strong>Depth-first traversal:</strong> explore a branch before returning to explore other branches.</li>
+<li><strong>Breadth-first traversal:</strong> explore all nodes at the current depth before moving to the next depth.</li>
+</ul>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/b23a719279fe7f5856333092.svg" width="367" alt="Example tree used for all traversal orders" loading="lazy"><figcaption>Example tree used for all traversal orders</figcaption></figure><p>We will use this tree throughout the lesson to compare traversal orders.</p>
+<p>Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.</p>
+<h2 id="b-recursive-depth-first-traversal" class="section-heading"><span class="letter">B</span><span>Recursive depth-first traversal</span></h2><p>A subtree is itself a smaller tree. This makes recursion a natural way to traverse a tree.</p>
+<p>At each node, we have three tasks:</p>
+<ul>
+<li>Visit the current node.</li>
+<li>Traverse its left subtree.</li>
+<li>Traverse its right subtree.</li>
+</ul>
+<p>The order in which we perform these tasks determines the traversal order. A missing node is our base case. There is nothing to visit, so the recursive call returns immediately.</p>
+<h3 id="preorder-traversal">Preorder traversal</h3><p>In preorder traversal, we visit the current node before traversing its children.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
 5
 6
-7
-8
-9
-10
-11</pre><pre><code>PROCEDURE traverse(p, order)
-    IF p = NONE
+7</pre><pre><code>PROCEDURE preorder(node)
+    IF node = NONE
         RETURN
-    IF order = PREORDER
-        VISIT p.value
-    traverse(p.left, order)
-    IF order = INORDER
-        VISIT p.value
-    traverse(p.right, order)
-    IF order = POSTORDER
-        VISIT p.value</code></pre></div></details><p>Once we reach a missing connection, the base case stops us. Each call deals with its own node and leaves the two subtrees to smaller calls. All we&#39;re changing between these three traversal orders is the point at which we visit the current node.</p>
+
+    VISIT node.value
+    preorder(node.left)
+    preorder(node.right)</code></pre></div></details><p>Starting at the root, we visit 8, then traverse the subtree rooted at 4, followed by the subtree rooted at 12.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/98fc6bbaca3dc9f7a41ae46b.svg" width="372" alt="Preorder traversal visits each node before its descendants" loading="lazy"><figcaption>Preorder traversal visits each node before its descendants</figcaption></figure><p>The resulting order is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">8,\ 4,\ 2,\ 6,\ 12,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>Preorder is useful when we need to process a parent before processing its descendants, such as when copying a tree.</p>
+<h3 id="inorder-traversal">Inorder traversal</h3><p>In inorder traversal, we traverse the left subtree before visiting the current node, then traverse the right subtree.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>PROCEDURE inorder(node)
+    IF node = NONE
+        RETURN
+
+    inorder(node.left)
+    VISIT node.value
+    inorder(node.right)</code></pre></div></details><p>Starting at 8, we postpone visiting the root and recurse into its left subtree. We continue until we reach 2, whose left child is missing.</p>
+<p>We visit 2, return to 4, visit 4 and then traverse its right subtree. Only after finishing the entire left subtree do we visit 8.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/ee7261ba8d841d302bac28e0.svg" width="372" alt="Inorder traversal visits each node between its left and right subtrees" loading="lazy"><figcaption>Inorder traversal visits each node between its left and right subtrees</figcaption></figure><p>The resulting order is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">2,\ 4,\ 6,\ 8,\ 12,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>Notice that the values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson.</p>
+<p>Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.</p>
+<h3 id="postorder-traversal">Postorder traversal</h3><p>In postorder traversal, we visit the current node only after traversing both of its subtrees.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</pre><pre><code>PROCEDURE postorder(node)
+    IF node = NONE
+        RETURN
+
+    postorder(node.left)
+    postorder(node.right)
+    VISIT node.value</code></pre></div></details><p>Each node must wait until both of its subtrees have been processed.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/f3e20b3d8ff5f0a790e0040d.svg" width="372" alt="Postorder traversal visits each node after its descendants" loading="lazy"><figcaption>Postorder traversal visits each node after its descendants</figcaption></figure><p>The resulting order is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>14</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>8.</mn></mrow><annotation encoding="application/x-tex">2,\ 6,\ 4,\ 14,\ 12,\ 8.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8.</span></span></span></span></span><p>Postorder is useful when processing a node requires information from its children.</p>
+<p>Recall the recursive height relationship from the previous lesson:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">.</mi><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">h(v)=1+\max(h(v.left),h(v.right)).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">h</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">.</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mord mathnormal">t</span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span><p>We must determine the heights of both subtrees before calculating the height of the current node. This follows the same children-before-parent pattern as postorder traversal.</p>
+<h3 id="comparing-depth-first-orders">Comparing depth-first orders</h3><p>All three traversals use the same recursive structure. The only difference is when we visit the current node.</p>
 <table>
 <thead>
 <tr>
 <th>Order</th>
-<th>Visit sequence at each node</th>
-<th>Result</th>
+<th>Sequence</th>
+<th>When the current node is visited</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Preorder</td>
 <td>Node, left, right</td>
-<td>8, 4, 2, 6, 12, 14</td>
+<td>Before both subtrees</td>
 </tr>
 <tr>
 <td>Inorder</td>
 <td>Left, node, right</td>
-<td>2, 4, 6, 8, 12, 14</td>
+<td>Between the two subtrees</td>
 </tr>
 <tr>
 <td>Postorder</td>
 <td>Left, right, node</td>
-<td>2, 6, 4, 14, 12, 8</td>
+<td>After both subtrees</td>
 </tr>
 </tbody></table>
-<section class="callout example"><header>Example 1 — Inorder</header><div class="inside"><p>At 8, postpone the visit and recurse left to 4. At 4, postpone again and go to 2. The left child of 2 is <code>NONE</code>, so visit 2, then return from its empty right child. Resume at 4, visit it and traverse 6. Only after finishing the entire left subtree do we visit 8.</p>
-</div></section><p>Inorder gives sorted values for a binary search tree, but not for every binary tree. Preorder can describe a tree before its descendants; postorder is useful when a parent needs results from its children first.</p>
-<h2 id="c-iterative-depth-first-search" class="section-heading"><span class="letter">C</span><span>Iterative depth-first search</span></h2><p>Iterative depth-first search uses an explicit stack.</p>
-<p>The <a href="/DSA-Guide/Recursion/Call-Stack/">call stack</a> remembers unfinished recursive calls. We can represent that same work explicitly using a stack.</p>
-<p>A convenient general method stores pairs (node, emit). A false emit flag means expand this node; a true flag means visit its value. Push actions in reverse of the order in which we want them to run, because a stack removes the most recently pushed item first.</p>
+<p>The names pre, in and post describe the position of the current node&#39;s visit relative to the traversal of its subtrees.</p>
+<h2 id="c-iterative-depth-first-traversal" class="section-heading"><span class="letter">C</span><span>Iterative depth-first traversal</span></h2><p>Recursive traversal relies on the call stack to remember unfinished work. We can also manage that work ourselves using an explicit stack, as introduced in the Stacks and Queues chapter.</p>
+<h3 id="iterative-preorder-traversal">Iterative preorder traversal</h3><p>Preorder is the simplest depth-first traversal to implement using a stack. We begin by pushing the root onto the stack. At each iteration, we remove a node, visit it and push its children onto the stack.</p>
+<p>A stack follows last-in, first-out order. To visit the left child before the right child, we must push the right child first.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -70,35 +114,81 @@
 13
 14
 15
-16
-17
-18
-19
-20
-21</pre><pre><code>PROCEDURE iterative_dfs(root, order)
+16</pre><pre><code>PROCEDURE iterative_preorder(root)
+    IF root = NONE
+        RETURN
+
     s ← CREATE_STACK()
-    s.PUSH((root, false))
+    s.PUSH(root)
+
     WHILE NOT s.EMPTY()
-        (p, emit) ← s.POP()
-        IF p = NONE
-            CONTINUE
-        IF emit
-            VISIT p.value
-        ELSE IF order = PREORDER
-            s.PUSH((p.right, false))
-            s.PUSH((p.left, false))
-            s.PUSH((p, true))
-        ELSE IF order = INORDER
-            s.PUSH((p.right, false))
-            s.PUSH((p, true))
-            s.PUSH((p.left, false))
-        ELSE
-            s.PUSH((p, true))
-            s.PUSH((p.right, false))
-            s.PUSH((p.left, false))</code></pre></div></details><p>For preorder, the visit action is pushed last and therefore runs first. The left expansion then runs before the right expansion. This is equivalent to the recursive order. The explicit flag lets us express all three orders with one pattern.</p>
-<h2 id="d-breadth-first-search" class="section-heading"><span class="letter">D</span><span>Breadth-first search</span></h2><p>Breadth-first search visits nodes level by level.</p>
-<p>Suppose you want to find the nearest descendant in a family tree with a particular characteristic. The root&#39;s children are one edge away, grandchildren two edges away, and so on. Checking a great-grandchild before another child could return a more distant match. By visiting every level before the next, breadth-first search guarantees that the first matching level is the nearest one in edge count. This idea later extends to networks with cycles.</p>
-<p>Breadth-first search (BFS) visits a tree level by level. Use a queue so the nodes discovered earliest are processed first.</p>
+        node ← s.POP()
+        VISIT node.value
+
+        IF node.right ≠ NONE
+            s.PUSH(node.right)
+
+        IF node.left ≠ NONE
+            s.PUSH(node.left)</code></pre></div></details><p>Using the same example tree:</p>
+<table>
+<thead>
+<tr>
+<th>Node visited</th>
+<th>Stack after visiting (bottom to top)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td>12, 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12, 6, 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12, 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Empty</td>
+</tr>
+</tbody></table>
+<p>The right subtree rooted at 12 remains on the stack while we explore the entire left subtree.</p>
+<p>This produces the same order as recursive preorder traversal.</p>
+<h3 id="representing-unfinished-work">Representing unfinished work</h3><p>Preorder is straightforward because we visit each node as soon as we remove it from the stack.</p>
+<p>Inorder and postorder require us to postpone the visit until one or both subtrees have been processed.</p>
+<p>Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns.</p>
+<p>We can reproduce this behaviour by storing tasks on an explicit stack.</p>
+<p>Each task contains a node and a boolean indicating what should happen:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(node, false)</code></td>
+<td>Expand the node into its traversal tasks</td>
+</tr>
+<tr>
+<td><code>(node, true)</code></td>
+<td>Visit the node&#39;s value</td>
+</tr>
+</tbody></table>
+<p>For example, inorder traversal must process the left subtree, visit the current node and then process the right subtree.</p>
+<p>Since a stack processes its most recently pushed task first, we push these tasks in reverse order.</p>
+<h2 id="d-breadth-first-traversal" class="section-heading"><span class="letter">D</span><span>Breadth-first traversal</span></h2><p>Depth-first traversal explores one branch before returning to explore another. Breadth-first traversal takes a different approach: it visits every node at the current depth before moving to the next depth. The depth of a node is its distance from the root, measured in edges.</p>
+<p>Breadth-first search therefore visits nodes in increasing order of their distance from the root. Instead of using a stack, we use a queue. A queue processes nodes in the order in which they were added, so nodes discovered earlier are visited first. We begin by adding the root to the queue. Whenever we remove a node, we visit it and add its children to the back of the queue.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -153,12 +243,87 @@
 <td>empty</td>
 </tr>
 </tbody></table>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/15b3ffced71fffdc6e96cac6.svg" width="453" alt="Breadth-first traversal processes nodes one level at a time" loading="lazy"><figcaption>Breadth-first traversal processes nodes one level at a time</figcaption></figure><p>The resulting traversal order is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">8,\ 4,\ 12,\ 2,\ 6,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>The queue contains nodes that have been discovered but have not yet been visited.</p>
+<p>Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered.</p>
+<p>Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.</p>
+<h3 id="why-visiting-levels-is-useful">Why visiting levels is useful</h3><p>Suppose we want to find the nearest descendant of the root that satisfies a particular condition.</p>
+<p>A depth-first search might discover a matching node deep within one branch before examining a closer node in another branch.</p>
+<p>Breadth-first search examines nodes in increasing depth. If we stop at the first matching node, we are guaranteed to find a match at the smallest possible depth.</p>
+<p>This property will become particularly useful when we study shortest paths in graphs.</p>
 <p>The queue contains discovered but not yet visited nodes. Since every node in a tree has only one parent, we do not need a separate visited set here. Graph traversal later will need a way to handle repeated connections.</p>
-<h2 id="e-work-and-memory" class="section-heading"><span class="letter">E</span><span>Work and memory</span></h2><p>Traversal time depends on node count; working space depends on the structure.</p>
-<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> be the number of nodes, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> the height, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> the maximum number of nodes on any level. Each traversal visits all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> nodes and examines at most two children per node. Its time is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> for a nonempty tree.</p>
-<p>Recursive DFS keeps a chain of at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> active node calls, plus a fixed amount for the empty case. Iterative DFS keeps a fixed number of pending actions per level. Both use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> extra working space. BFS can hold parts of two neighbouring levels, so it needs at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">2w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> waiting nodes and uses <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(w)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span> extra space. All may use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> in the worst case, depending on the shape. The returned list of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> visited values is output space, separate from working memory.</p>
-<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>These programs implement the three DFS orders recursively and iteratively and implement BFS. The example nodes in C++ live in main, so the traversal functions borrow pointers and never delete nodes. Python uses ordinary references.</p>
-<h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+<h2 id="e-comparing-traversal-costs" class="section-heading"><span class="letter">E</span><span>Comparing traversal costs</span></h2><p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> be the number of nodes, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> the height of the tree and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> the maximum number of nodes at any single depth.</p>
+<h3 id="time-complexity">Time complexity</h3><p>Every complete traversal visits all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> nodes.</p>
+<p>At each node, we perform a constant amount of work and examine at most two child references.</p>
+<p>The total time complexity of each traversal is therefore</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Theta(n).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>This remains true regardless of the shape of the tree.</p>
+<p>A balanced tree may allow a binary search tree lookup to eliminate entire subtrees, but a complete traversal cannot skip nodes.</p>
+<h3 id="space-complexity">Space complexity</h3><p>Although the traversals perform the same amount of work, they remember different information while processing the tree.</p>
+<p>Recursive DFS remembers unfinished calls along the current path. Iterative DFS remembers pending nodes or traversal tasks using an explicit stack.</p>
+<p>Both require working memory proportional to the height of the tree.</p>
+<p>BFS remembers discovered nodes using a queue. Since the queue may contain nodes from two neighbouring levels, its size depends on the width of the tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/362eb08b7a9b9c7f4daff5f6.svg" width="588" alt="Depth-first traversal remembers paths while breadth-first traversal remembers a frontier" loading="lazy"><figcaption>Depth-first traversal remembers paths while breadth-first traversal remembers a frontier</figcaption></figure><table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Working storage</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recursive DFS</td>
+<td>Call stack</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Iterative DFS</td>
+<td>Explicit stack</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(h+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>BFS</td>
+<td>Queue</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(w)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>For a nonempty tree, the recursive call stack contains at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> active nonempty node calls, with an additional constant amount of space for the empty base case.</p>
+<p>The explicit DFS implementation stores only a constant number of pending tasks per depth.</p>
+<p>The BFS queue may contain nodes from two neighbouring levels. Since each level contains at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> nodes, the queue contains at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">2w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span> nodes.</p>
+<h3 id="how-tree-shape-affects-memory">How tree shape affects memory</h3><p>Recall the comparison between complete binary trees and chains from the previous lesson.</p>
+<table>
+<thead>
+<tr>
+<th>Tree shape</th>
+<th>Height</th>
+<th>Maximum width</th>
+<th>Recursive DFS space</th>
+<th>BFS space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Complete</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Chain</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>A complete binary tree has a short height but may have a very wide final level. A chain has a large height but contains only one node at each depth.</p>
+<p>DFS and BFS therefore have different memory requirements depending on the shape of the tree.</p>
+<section class="callout note"><header>Note — Working memory and output</header><div class="inside"><p>If we store every visited value in a result list, that list requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> space.</p>
+<p>The auxiliary space bounds above describe the working memory used to perform the traversal, excluding the returned result.</p>
+</div></section><h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>We can now translate the traversal algorithms into C++ and Python.</p>
+<p>Each recursive depth-first traversal follows the same structure. The difference is where we add the current node&#39;s value to the result.</p>
+<p>For iterative traversal, we use a stack for depth-first exploration and a queue for breadth-first exploration.</p>
+<h3 id="c-17">C++17</h3><p>Each node stores a value and two child pointers. A missing child is represented by <code>nullptr</code>.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -241,90 +406,107 @@
 81
 82
 83
-84</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+84
+85
+86
+87
+88
+89
+90
+91</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> {
     <span class="hljs-type">int</span> value;
     Node* left = <span class="hljs-literal">nullptr</span>;
     Node* right = <span class="hljs-literal">nullptr</span>;
 };
 
-<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Order</span> { PRE, IN, POST };
-
-<span class="hljs-comment">// Place the node visit before, between or after child visits.</span>
-<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(Node* node, Order order, std::vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
-    <span class="hljs-keyword">if</span> (!node) {
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">preorder</span><span class="hljs-params">(Node* node, vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
         <span class="hljs-keyword">return</span>;
     }
-    <span class="hljs-keyword">if</span> (order == PRE) {
-        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
-    }
-    <span class="hljs-built_in">dfs</span>(node-&gt;left, order, result);
-    <span class="hljs-keyword">if</span> (order == IN) {
-        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
-    }
-    <span class="hljs-built_in">dfs</span>(node-&gt;right, order, result);
-    <span class="hljs-keyword">if</span> (order == POST) {
-        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
-    }
+
+    result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+    <span class="hljs-built_in">preorder</span>(node-&gt;left, result);
+    <span class="hljs-built_in">preorder</span>(node-&gt;right, result);
 }
 
-<span class="hljs-comment">// Use an explicit stack to track pending traversal work.</span>
-<span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative</span><span class="hljs-params">(Node* root, Order order)</span> </span>{
-    std::vector&lt;<span class="hljs-type">int</span>&gt; result;
-    std::stack&lt;std::pair&lt;Node*, <span class="hljs-type">bool</span>&gt;&gt; pending_tasks;
-    pending_tasks.<span class="hljs-built_in">push</span>({root, <span class="hljs-literal">false</span>});
-    <span class="hljs-keyword">while</span> (!pending_tasks.<span class="hljs-built_in">empty</span>()) {
-        std::pair&lt;Node*, <span class="hljs-type">bool</span>&gt; task = pending_tasks.<span class="hljs-built_in">top</span>();
-        pending_tasks.<span class="hljs-built_in">pop</span>();
-        Node* node = task.first;
-        <span class="hljs-type">bool</span> visit_now = task.second;
-        <span class="hljs-keyword">if</span> (!node) {
-            <span class="hljs-keyword">continue</span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">inorder</span><span class="hljs-params">(Node* node, vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-built_in">inorder</span>(node-&gt;left, result);
+    result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+    <span class="hljs-built_in">inorder</span>(node-&gt;right, result);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">postorder</span><span class="hljs-params">(Node* node, vector&lt;<span class="hljs-type">int</span>&gt;&amp; result)</span> </span>{
+    <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">nullptr</span>) {
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-built_in">postorder</span>(node-&gt;left, result);
+    <span class="hljs-built_in">postorder</span>(node-&gt;right, result);
+    result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+}
+
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">iterative_preorder</span><span class="hljs-params">(Node* root)</span> </span>{
+    vector&lt;<span class="hljs-type">int</span>&gt; result;
+    stack&lt;Node*&gt; pending;
+
+    <span class="hljs-keyword">if</span> (root != <span class="hljs-literal">nullptr</span>) {
+        pending.<span class="hljs-built_in">push</span>(root);
+    }
+
+    <span class="hljs-keyword">while</span> (!pending.<span class="hljs-built_in">empty</span>()) {
+        Node* node = pending.<span class="hljs-built_in">top</span>();
+        pending.<span class="hljs-built_in">pop</span>();
+
+        result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
+
+        <span class="hljs-comment">// Push right first so that left is processed first.</span>
+        <span class="hljs-keyword">if</span> (node-&gt;right != <span class="hljs-literal">nullptr</span>) {
+            pending.<span class="hljs-built_in">push</span>(node-&gt;right);
         }
-        <span class="hljs-keyword">if</span> (visit_now) {
-            result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
-            <span class="hljs-keyword">continue</span>;
-        }
-        <span class="hljs-keyword">if</span> (order == PRE) {
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
-        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (order == IN) {
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
-        } <span class="hljs-keyword">else</span> {
-            pending_tasks.<span class="hljs-built_in">push</span>({node, <span class="hljs-literal">true</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;right, <span class="hljs-literal">false</span>});
-            pending_tasks.<span class="hljs-built_in">push</span>({node-&gt;left, <span class="hljs-literal">false</span>});
+
+        <span class="hljs-keyword">if</span> (node-&gt;left != <span class="hljs-literal">nullptr</span>) {
+            pending.<span class="hljs-built_in">push</span>(node-&gt;left);
         }
     }
+
     <span class="hljs-keyword">return</span> result;
 }
 
-<span class="hljs-comment">// Use a queue to visit one level at a time.</span>
-<span class="hljs-function">std::vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">bfs</span><span class="hljs-params">(Node* root)</span> </span>{
-    std::vector&lt;<span class="hljs-type">int</span>&gt; result;
-    std::queue&lt;Node*&gt; pending_nodes;
-    <span class="hljs-keyword">if</span> (root) {
-        pending_nodes.<span class="hljs-built_in">push</span>(root);
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">bfs</span><span class="hljs-params">(Node* root)</span> </span>{
+    vector&lt;<span class="hljs-type">int</span>&gt; result;
+    queue&lt;Node*&gt; pending;
+
+    <span class="hljs-keyword">if</span> (root != <span class="hljs-literal">nullptr</span>) {
+        pending.<span class="hljs-built_in">push</span>(root);
     }
-    <span class="hljs-keyword">while</span> (!pending_nodes.<span class="hljs-built_in">empty</span>()) {
-        Node* node = pending_nodes.<span class="hljs-built_in">front</span>();
-        pending_nodes.<span class="hljs-built_in">pop</span>();
+
+    <span class="hljs-keyword">while</span> (!pending.<span class="hljs-built_in">empty</span>()) {
+        Node* node = pending.<span class="hljs-built_in">front</span>();
+        pending.<span class="hljs-built_in">pop</span>();
+
         result.<span class="hljs-built_in">push_back</span>(node-&gt;value);
-        <span class="hljs-keyword">if</span> (node-&gt;left) {
-            pending_nodes.<span class="hljs-built_in">push</span>(node-&gt;left);
+
+        <span class="hljs-keyword">if</span> (node-&gt;left != <span class="hljs-literal">nullptr</span>) {
+            pending.<span class="hljs-built_in">push</span>(node-&gt;left);
         }
-        <span class="hljs-keyword">if</span> (node-&gt;right) {
-            pending_nodes.<span class="hljs-built_in">push</span>(node-&gt;right);
+
+        <span class="hljs-keyword">if</span> (node-&gt;right != <span class="hljs-literal">nullptr</span>) {
+            pending.<span class="hljs-built_in">push</span>(node-&gt;right);
         }
     }
+
     <span class="hljs-keyword">return</span> result;
-}</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+}</code></pre></div></details><p>The recursive functions receive <code>result</code> by reference. Every recursive call therefore adds values to the same vector rather than creating a separate vector for each subtree.</p>
+<p>The nodes in the test are created inside <code>main</code>. The traversal functions only read these nodes through pointers; they do not create or delete them.</p>
+<h3 id="python">Python</h3><p>Python represents missing children using <code>None</code>. We use a list as a stack and a <code>deque</code> as a queue.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -394,10 +576,14 @@
 68
 69
 70
-71</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+71
+72
+73
+74
+75
+76</pre><pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
 
 
-<span class="hljs-comment"># Choose the visit order to suit the traversal.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, left=<span class="hljs-literal">None</span>, right=<span class="hljs-literal">None</span></span>):
         <span class="hljs-variable language_">self</span>.value = value
@@ -405,66 +591,105 @@
         <span class="hljs-variable language_">self</span>.right = right
 
 
-<span class="hljs-comment"># Place the node visit before, between or after child visits.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">root, order</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">preorder</span>(<span class="hljs-params">node, result</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span>
+
+    result.append(node.value)
+    preorder(node.left, result)
+    preorder(node.right, result)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">inorder</span>(<span class="hljs-params">node, result</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span>
+
+    inorder(node.left, result)
+    result.append(node.value)
+    inorder(node.right, result)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">postorder</span>(<span class="hljs-params">node, result</span>):
+    <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span>
+
+    postorder(node.left, result)
+    postorder(node.right, result)
+    result.append(node.value)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative_preorder</span>(<span class="hljs-params">root</span>):
     result = []
+    pending = []
 
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">node</span>):
-        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-            <span class="hljs-keyword">return</span>
-        <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;pre&quot;</span>:
-            result.append(node.value)
-        walk(node.left)
-        <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;in&quot;</span>:
-            result.append(node.value)
-        walk(node.right)
-        <span class="hljs-keyword">if</span> order == <span class="hljs-string">&quot;post&quot;</span>:
-            result.append(node.value)
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        pending.append(root)
 
-    walk(root)
+    <span class="hljs-keyword">while</span> pending:
+        node = pending.pop()
+        result.append(node.value)
+
+        <span class="hljs-comment"># Push right first so that left is processed first.</span>
+        <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            pending.append(node.right)
+
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            pending.append(node.left)
+
     <span class="hljs-keyword">return</span> result
 
 
-<span class="hljs-comment"># Use an explicit stack to track pending traversal work.</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">iterative</span>(<span class="hljs-params">root, order</span>):
-    result = []
-    pending_tasks = [(root, <span class="hljs-literal">False</span>)]
-    <span class="hljs-keyword">while</span> pending_tasks:
-        node, visit_now = pending_tasks.pop()
-        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
-            <span class="hljs-keyword">continue</span>
-        <span class="hljs-keyword">if</span> visit_now:
-            result.append(node.value)
-        <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;pre&quot;</span>:
-            <span class="hljs-comment"># Push in reverse order because the stack is LIFO.</span>
-            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
-            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
-            pending_tasks.append((node, <span class="hljs-literal">True</span>))
-        <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;in&quot;</span>:
-            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
-            pending_tasks.append((node, <span class="hljs-literal">True</span>))
-            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
-        <span class="hljs-keyword">else</span>:
-            pending_tasks.append((node, <span class="hljs-literal">True</span>))
-            pending_tasks.append((node.right, <span class="hljs-literal">False</span>))
-            pending_tasks.append((node.left, <span class="hljs-literal">False</span>))
-    <span class="hljs-keyword">return</span> result
-
-
-<span class="hljs-comment"># Use a queue to visit one level at a time.</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs</span>(<span class="hljs-params">root</span>):
     result = []
-    pending_nodes = deque()
+    pending = deque()
+
     <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-        pending_nodes.append(root)
-    <span class="hljs-keyword">while</span> pending_nodes:
-        node = pending_nodes.popleft()
+        pending.append(root)
+
+    <span class="hljs-keyword">while</span> pending:
+        node = pending.popleft()
         result.append(node.value)
+
         <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-            pending_nodes.append(node.left)
+            pending.append(node.left)
+
         <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
-            pending_nodes.append(node.right)
-    <span class="hljs-keyword">return</span> result</code></pre></div></details><p>Very deep trees can exceed the language&#39;s recursion limit or available call stack. The iterative version avoids that recursion limit, but still needs enough memory for its explicit stack.</p>
+            pending.append(node.right)
+
+    <span class="hljs-keyword">return</span> result</code></pre></div></details><p>As in the C++ implementation, the recursive functions share a single result collection. Python lists are mutable, so changes made through <code>result.append</code> remain visible to the other recursive calls.</p>
+<h3 id="comparing-the-implementations">Comparing the implementations</h3><p>The three recursive traversals differ only in when they append the current node&#39;s value.</p>
+<p>The two iterative traversals also share a common pattern: remove a waiting node, visit it and add its children.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Iterative DFS</th>
+<th>BFS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Working structure</td>
+<td>Stack</td>
+<td>Queue</td>
+</tr>
+<tr>
+<td>Next node</td>
+<td>Most recently added</td>
+<td>Earliest added</td>
+</tr>
+<tr>
+<td>Child insertion order</td>
+<td>Right, then left</td>
+<td>Left, then right</td>
+</tr>
+<tr>
+<td>Exploration</td>
+<td>Branch by branch</td>
+<td>Level by level</td>
+</tr>
+</tbody></table>
+<p>Very deep trees can exceed the available call stack. An iterative implementation avoids this recursion limit, although it still requires memory for its pending nodes.</p>
 <p>Try the inorder operation in <a href="https://visualgo.net/en/bst">VisuAlgo</a> to see the visits on a different tree.</p>
-<p><a href="/DSA-Guide/Graphs/">Graphs</a> revisits both DFS and BFS for networks with cycles and multiple routes. The extra visited state prevents returning to an already discovered node.</p>
+<p>In the next lesson, we will introduce an ordering rule that allows us to search for a particular key without visiting every node.</p>
+<p>Later, <a href="/DSA-Guide/Graphs/">Graphs and graph searching</a> will extend DFS and BFS to networks with cycles and multiple paths. We will use the same stack and queue patterns, with additional information to remember which nodes have already been discovered.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Structure/">« Tree structure</a></span><span><a rel="next" href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Traversal.md">View Markdown source</a></footer></article></main></div></body></html>

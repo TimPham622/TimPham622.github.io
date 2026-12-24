@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (r) at (0,0) {};
+
+  \node[dsa cell,minimum width=2.5cm,minimum height=1.5cm]
+    (l) at (-2,-1.8) {$N(h-1)$};
+
+  \node[dsa cell,minimum width=2.5cm,minimum height=1.5cm]
+    (s) at (2,-1.8) {$N(h-2)$};
+
+  \draw[dsa edge] (r)--(l) (r)--(s);
+
+  \node[dsa index] at (-2,-3) {Height $h-1$};
+  \node[dsa index] at (2,-3) {Height $h-2$};
+\end{tikzpicture}
+\end{document}

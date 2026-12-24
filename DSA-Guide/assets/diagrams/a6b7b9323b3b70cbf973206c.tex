@@ -1,0 +1,48 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \begin{scope}
+    \foreach \i in {0,...,6}{
+      \ifnum\i>3
+        \node[dsa cell,dsa highlight] at (\i,0) {};
+      \else
+        \node[dsa cell,fill=gray!15] at (\i,0) {};
+      \fi
+    }
+
+    \node[above,font=\small] at (3,.6) {$a[mid]<x$};
+    \node[dsa index] at (3,-.65) {$mid$};
+    \node[dsa index] at (4,-1.2) {New $lo$};
+  \end{scope}
+
+  \begin{scope}[yshift=-3cm]
+    \foreach \i in {0,...,6}{
+      \ifnum\i<3
+        \node[dsa cell,dsa highlight] at (\i,0) {};
+      \else
+        \node[dsa cell,fill=gray!15] at (\i,0) {};
+      \fi
+    }
+
+    \node[above,font=\small] at (3,.6) {$a[mid]>x$};
+    \node[dsa index] at (3,-.65) {$mid$};
+    \node[dsa index] at (3,-1.2) {New $hi$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

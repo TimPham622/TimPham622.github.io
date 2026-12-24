@@ -1,0 +1,33 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\v in {0/2,1/1,2/2,3/1,4/2,5/1,6/2,7/1}{
+    \node[dsa cell,minimum width=.8cm] (a\i) at (.85*\i,0) {\v};
+    \node[dsa index] at (.85*\i,-.65) {\i};
+  }
+  \node[above,font=\small] at (2.975,.45) {Entries spread across buckets};
+  \foreach \i/\v in {0/12,1/0,2/0,3/0,4/0,5/0,6/0,7/0}{
+    \node[dsa cell,minimum width=.8cm] (b\i) at (.85*\i,-2.1) {\v};
+    \node[dsa index] at (.85*\i,-2.75) {\i};
+  }
+  \node[dsa cell,dsa highlight,minimum width=.8cm] at (0,-2.1) {12};
+  \node[above,font=\small] at (2.975,-1.65) {All entries in one bucket};
+  \node[dsa index] at (2.975,-3.4) {$n=12,\ m=8,\ \alpha=1.5$ in both tables};
+\end{tikzpicture}
+\end{document}

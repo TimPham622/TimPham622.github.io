@@ -1,0 +1,53 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[dsa cell,minimum width=4.5cm] (original) at (0,0)
+    {$[6,2,8,4,2,5]$};
+
+  \node[dsa cell,minimum width=4.5cm] (partitioned) at (0,-1.5)
+    {$[2,2\mid4\mid8,5,6]$};
+
+  \node[dsa cell] (left) at (-2.5,-3) {$[2,2]$};
+  \node[dsa cell,dsa highlight] (equal) at (0,-3) {$[4]$};
+  \node[dsa cell] (right) at (2.5,-3) {$[8,5,6]$};
+
+  \node[dsa cell] (ls) at (-2.5,-4.5) {$[2,2]$};
+  \node[dsa cell] (rs) at (2.5,-4.5) {$[5,6,8]$};
+
+  \node[dsa cell,minimum width=4.5cm] (result) at (0,-6)
+    {$[2,2,4,5,6,8]$};
+
+  \draw[dsa arrow] (original)--(partitioned)
+    node[midway,right,font=\small] {Partition};
+
+  \draw[dsa arrow] (partitioned)--(left);
+  \draw[dsa arrow] (partitioned)--(equal);
+  \draw[dsa arrow] (partitioned)--(right);
+
+  \draw[dsa arrow] (left)--(ls)
+    node[midway,left,font=\small] {Sort};
+
+  \draw[dsa arrow] (right)--(rs)
+    node[midway,right,font=\small] {Sort};
+
+  \draw[dsa arrow] (ls)--(result);
+  \draw[dsa arrow] (equal)--(result);
+  \draw[dsa arrow] (rs)--(result);
+\end{tikzpicture}
+\end{document}

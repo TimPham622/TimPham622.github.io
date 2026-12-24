@@ -1,0 +1,48 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[dsa cell] (a) at (0,0) {$a<b$?};
+
+  \node[dsa cell] (b) at (-2,-1.4) {$b<c$?};
+  \node[dsa cell] (c) at (2,-1.4) {$a<c$?};
+
+  \node[dsa cell] (d) at (-3,-2.8) {$a,b,c$};
+  \node[dsa cell] (e) at (-1,-2.8) {More tests};
+  \node[dsa cell] (f) at (1,-2.8) {$b,a,c$};
+  \node[dsa cell] (g) at (3,-2.8) {More tests};
+
+  \draw[dsa arrow] (a)--(b)
+    node[midway,left,font=\small] {Yes};
+
+  \draw[dsa arrow] (a)--(c)
+    node[midway,right,font=\small] {No};
+
+  \draw[dsa arrow] (b)--(d)
+    node[midway,left,font=\small] {Yes};
+
+  \draw[dsa arrow] (b)--(e)
+    node[midway,right,font=\small] {No};
+
+  \draw[dsa arrow] (c)--(f)
+    node[midway,left,font=\small] {Yes};
+
+  \draw[dsa arrow] (c)--(g)
+    node[midway,right,font=\small] {No};
+\end{tikzpicture}
+\end{document}
