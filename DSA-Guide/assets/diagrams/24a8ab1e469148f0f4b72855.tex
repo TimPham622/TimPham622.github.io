@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \draw[dsa arrow] (0,0)--(7.5,0);
+
+  \foreach \x in {0,...,7}{
+    \node[dsa index] at (\x,-.3) {\x};
+  }
+
+  \draw[fill=dsablue,draw=dsablueedge]
+    (0,.4) rectangle (7,.9);
+
+  \draw[fill=dsaamber,draw=dsaamberedge]
+    (1,1.1) rectangle (3,1.6);
+
+  \draw[fill=dsaamber,draw=dsaamberedge]
+    (3,1.8) rectangle (5,2.3);
+
+  \draw[fill=dsaamber,draw=dsaamberedge]
+    (5,2.5) rectangle (7,3);
+
+  \node at (3.5,.65) {A};
+  \node at (2,1.35) {B};
+  \node at (4,2.05) {C};
+  \node at (6,2.75) {D};
+\end{tikzpicture}
+\end{document}

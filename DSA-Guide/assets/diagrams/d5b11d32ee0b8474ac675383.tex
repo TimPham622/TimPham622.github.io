@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[dsa cell] (r) at (0,0) {$\emptyset$};
+
+  \node[dsa cell] (a) at (-2.4,-1.5) {A};
+  \node[dsa cell] (b) at (2.4,-1.5) {$\emptyset$};
+
+  \node[dsa cell] (c) at (-3.6,-3) {A,B};
+  \node[dsa cell] (d) at (-1.2,-3) {A};
+  \node[dsa cell] (e) at (1.2,-3) {B};
+  \node[dsa cell] (f) at (3.6,-3) {$\emptyset$};
+
+  \draw[dsa arrow] (r)--node[above left,font=\small]{Take A}(a);
+  \draw[dsa arrow] (r)--node[above right,font=\small]{Skip A}(b);
+
+  \draw[dsa arrow] (a)--node[left,font=\small]{Take B}(c);
+  \draw[dsa arrow] (a)--node[right,font=\small]{Skip B}(d);
+
+  \draw[dsa arrow] (b)--node[left,font=\small]{Take B}(e);
+  \draw[dsa arrow] (b)--node[right,font=\small]{Skip B}(f);
+\end{tikzpicture}
+\end{document}

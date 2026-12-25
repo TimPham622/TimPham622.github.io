@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \i/\name in {0/A,1/B,2/C}{
+    \node[dsa index] at (\i*.8,.65) {\name};
+    \node[dsa index] at (-.65,-\i*.7) {\name};
+  }
+
+  \foreach \r/\vals in {
+    0/{0,1,1},
+    1/{0,0,1},
+    2/{0,0,0}%
+  }{
+    \foreach \v [count=\c from 0] in \vals {
+      \ifnum\v=1
+        \node[dsa cell,dsa highlight] at (\c*.8,-\r*.7) {\v};
+      \else
+        \node[dsa cell] at (\c*.8,-\r*.7) {\v};
+      \fi
+    }
+  }
+\end{tikzpicture}
+\end{document}

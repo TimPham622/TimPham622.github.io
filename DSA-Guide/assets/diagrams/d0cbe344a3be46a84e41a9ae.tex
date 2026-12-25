@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \k/\x in {1/0,2/2,3/4}{
+    \node[dsa cell,minimum width=1cm] (m\k) at (\x,2) {\k};
+  }
+
+  \node[dsa cell] (head) at (-1.5,0) {head};
+  \node[dsa cell,minimum width=1.4cm] (n2) at (0,0) {2:20};
+  \node[dsa cell,minimum width=1.4cm] (n1) at (2,0) {1:10};
+  \node[dsa cell,minimum width=1.4cm] (n3) at (4,0) {3:30};
+  \node[dsa cell] (tail) at (5.5,0) {tail};
+
+  \foreach \a/\b in {head/n2,n2/n1,n1/n3,n3/tail}{
+    \draw[dsa arrow] (\a.east) to[bend left=15] (\b.west);
+    \draw[dsa arrow] (\b.west) to[bend left=15] (\a.east);
+  }
+
+  \draw[dsa arrow] (m1)--(n1);
+  \draw[dsa arrow] (m2)--(n2);
+  \draw[dsa arrow] (m3)--(n3);
+
+  \node[dsa index] at (2,2.7) {Hash map};
+  \node[dsa index] at (0,-.7) {LRU};
+  \node[dsa index] at (4,-.7) {MRU};
+\end{tikzpicture}
+\end{document}

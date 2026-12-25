@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[font=\bfseries] at (0,2.7) {Price};
+  \node[font=\bfseries] at (3,2.7) {FIFO queue};
+
+  \node[dsa cell] (p1) at (0,2) {101};
+  \node[dsa cell] (p2) at (0,1) {102};
+  \node[dsa cell] (p3) at (0,0) {104};
+
+  \node[dsa cell,minimum width=1.7cm] (a) at (2,2) {ID 1: 5};
+  \node[dsa cell,minimum width=1.7cm] (b) at (4,2) {ID 2: 4};
+  \node[dsa cell,minimum width=1.7cm] (c) at (2,1) {ID 3: 3};
+  \node[dsa cell,minimum width=1.7cm] (d) at (2,0) {ID 4: 2};
+
+  \draw[dsa arrow] (p1)--(a);
+  \draw[dsa arrow] (a)--(b);
+  \draw[dsa arrow] (p2)--(c);
+  \draw[dsa arrow] (p3)--(d);
+
+  \node[dsa index] at (0,-.65) {Ordered prices};
+  \node[dsa index] at (3,-.65) {Arrival order};
+\end{tikzpicture}
+\end{document}

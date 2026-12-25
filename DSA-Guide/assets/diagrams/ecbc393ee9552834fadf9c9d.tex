@@ -1,0 +1,34 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,trees,matrix,fit}
+\definecolor{dsablue}{HTML}{E2EDF2}
+\definecolor{dsablueedge}{HTML}{517487}
+\definecolor{dsaamber}{HTML}{F3DFAA}
+\definecolor{dsaamberedge}{HTML}{A37C2C}
+\definecolor{dsaedge}{HTML}{70838B}
+\definecolor{dsatext}{HTML}{253744}
+\tikzset{
+  dsa node/.style={circle,draw=dsablueedge,fill=dsablue,minimum size=9mm,inner sep=1pt,text=dsatext,thick},
+  dsa cell/.style={rectangle,draw=dsablueedge,fill=dsablue,minimum height=8mm,inner sep=1pt,text=dsatext},
+  dsa highlight/.style={draw=dsaamberedge,fill=dsaamber},
+  dsa index/.style={font=\scriptsize,text=black!65,inner sep=1pt},
+  dsa edge/.style={draw=dsaedge,semithick},
+  dsa arrow/.style={dsa edge,-{Stealth[length=2mm]}}
+}
+\begin{document}
+\begin{tikzpicture}
+\node[dsa node] (a) at (0,1.4) {A};
+\node[dsa node] (b) at (2,1.4) {B};
+\node[dsa node] (c) at (0,0) {C};
+\node[dsa node] (d) at (2,0) {D};
+\node[dsa node] (e) at (4,.7) {E};
+\draw[dsa edge,dashed] (a)--(c);
+\draw[dsa arrow] (a)--(b);
+\draw[dsa arrow] (b)--(c);
+\draw[dsa arrow] (b)--(d);
+\node[dsa index,above=3mm of a] {1};
+\node[dsa index,above=3mm of b] {2};
+\node[dsa index,below=3mm of c] {3};
+\node[dsa index,below=3mm of d] {4};
+\end{tikzpicture}
+\end{document}

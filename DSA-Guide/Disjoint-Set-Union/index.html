@@ -1,19 +1,99 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Disjoint-set union | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Disjoint-Set-Union/"><meta name="description" content="Disjoint-set union"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/" aria-current="page">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Disjoint-set union</nav><h1>Disjoint-set union</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>Disjoint-set union tracks groups that can be merged.</p>
-<p>Say we&#39;re connecting computers with cables, one at a time. After each cable is added we&#39;d like to know whether two computers belong to the same connected group. We could run BFS again for every addition, but we&#39;d keep doing work we&#39;ve already done. I&#39;d rather keep track of the groups as they change.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-groups-and-representatives">A. Groups and representatives</a></li><li><a href="#b-union-by-size-and-rank">B. Union by size and rank</a></li><li><a href="#c-path-compression">C. Path compression</a></li><li><a href="#d-implementations">D. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-groups-and-representatives" class="section-heading"><span class="letter">A</span><span>Groups and representatives</span></h2><p>Each disjoint set has a representative identifying its group.</p>
-<p>Picture a class where every student starts out working alone. When two study groups merge, everyone in either group now belongs to the combined group. Instead of updating every student&#39;s record, we&#39;ll give each group a representative and link one old representative to the other. We can then follow those links to find a student&#39;s group. In mathematical terms the groups form a partition of a set: each element belongs to exactly one group.</p>
-<p>A disjoint-set union structure (DSU), also called union-find, maintains groups that do not overlap. Initially every element is alone. A representative identifies a group. FIND returns the representative of an element; UNION joins two groups.</p>
-<p>We&#39;ll store parent links, with each representative pointing to itself. To find the group containing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>, keep following those links until we reach a root. We don&#39;t care which label the root has; we only need to know whether two elements have the same root.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/afebc2f777aaa3c7c45fd5f2.svg" width="299" alt="Disjoint groups with root zero and root three, before union" loading="lazy"><figcaption>Disjoint groups with root zero and root three, before union</figcaption></figure><p><code>Union(2,4)</code> must join the roots of both groups, not simply point node 2 at node 4. Otherwise part of the old group might be disconnected. If the roots already match, do nothing.</p>
-<h2 id="b-union-by-size-and-rank" class="section-heading"><span class="letter">B</span><span>Union by size and rank</span></h2><p>Union by size or rank keeps the representative trees shallow.</p>
-<p>Think of a geometric sequence. When a small group is attached to a group at least as large, its members become part of a group at least twice their previous size. For any one member to gain another level in the representative tree, another doubling must occur. After <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> such increases its group must contain at least <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">2^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span> members. Since the entire collection contains only <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> elements, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2^k\le n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9851em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> and hence <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">k\le\log_2 n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span></span></span></span>. That is the reason attaching the smaller group to the larger one prevents a long chain.</p>
-<section class="callout why"><header>Why does this work? — Doubling and depth</header><div class="inside"><p>For a collection of 16 members, a member starting in a group of size 1 can experience at most four such doublings: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>8</mn><mo separator="true">,</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">1,2,4,8,16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">16</span></span></span></span>. The member&#39;s depth can therefore increase at most four times under union by size, even before applying path compression. The group sizes are lower bounds after each depth increase, not a requirement that every union doubles every group.</p>
-</div></section><p>Attaching a large tree below a small tree could make many paths longer. Store the size of each root&#39;s group and attach the smaller root to the larger root. Whenever a node&#39;s depth grows by one, its group size at least doubles. A group cannot exceed <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> elements. Therefore without any further optimisation, the depth is at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">floor</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{floor}(\log_2 n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">floor</span></span><span class="mopen">(</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
-<p>Union by rank is an alternative: maintain an upper estimate of tree height, attach lower rank to higher rank, and increase the winning rank only when ranks tie. Do not confuse rank with the actual height after path compression.</p>
-<h2 id="c-path-compression" class="section-heading"><span class="letter">C</span><span>Path compression</span></h2><p>Path compression shortens the links traversed during future searches.</p>
-<p>When <code>find(x)</code> follows a chain to the root, we have learned that every node on that chain belongs to the same group. Make each of those nodes point straight to the root. Future searches are shorter.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9262e7b7579176b0304f3f17.svg" width="367" alt="Path compression turns a chain into direct parent links to the root" loading="lazy"><figcaption>Path compression turns a chain into direct parent links to the root</figcaption></figure><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Disjoint-set union | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Disjoint-Set-Union/"><meta name="description" content="Disjoint-set union"><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/" aria-current="page">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › Disjoint-set union</nav><h1>Disjoint-set union</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>In <a href="/DSA-Guide/Graphs/">Graphs and graph searching</a>, we used BFS and DFS to identify connected components.</p>
+<p>Suppose we now have a graph whose edges are added one at a time. After each addition, we want to know whether two vertices belong to the same connected component.</p>
+<p>Running another graph search after every addition would repeat much of our previous work.</p>
+<p>Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-groups-and-representatives">A. Groups and representatives</a><ol><li><a href="#representing-groups-using-trees">Representing groups using trees</a></li><li><a href="#finding-a-representative">Finding a representative</a></li><li><a href="#merging-groups">Merging groups</a></li></ol></li><li><a href="#b-union-by-size">B. Union by size</a><ol><li><a href="#attaching-the-smaller-group">Attaching the smaller group</a></li><li><a href="#why-the-depth-stays-logarithmic">Why the depth stays logarithmic</a></li></ol></li><li><a href="#c-path-compression">C. Path compression</a><ol><li><a href="#compressing-paths-recursively">Compressing paths recursively</a></li><li><a href="#combining-both-optimisations">Combining both optimisations</a></li><li><a href="#amortised-complexity">Amortised complexity</a></li></ol></li><li><a href="#d-maintaining-connectivity">D. Maintaining connectivity</a><ol><li><a href="#detecting-cycles">Detecting cycles</a></li><li><a href="#graph-searching-or-dsu">Graph searching or DSU?</a></li></ol></li><li><a href="#e-implementations">E. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li><li><a href="#complexity">Complexity</a></li></ol></li></ol></nav></details><h2 id="a-groups-and-representatives" class="section-heading"><span class="letter">A</span><span>Groups and representatives</span></h2><p>Consider six vertices, initially with no edges between them.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/299b9027989db083da727f5d.svg" width="413" alt="Six vertices belonging to six separate components" loading="lazy"><figcaption>Six vertices belonging to six separate components</figcaption></figure><p>Each vertex initially belongs to its own connected component.</p>
+<p>Adding edges between vertices merges their components.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/c854d5d63d7be8d138e68267.svg" width="458" alt="Adding edges produces three connected components" loading="lazy"><figcaption>Adding edges produces three connected components</figcaption></figure><p>The vertices now form the groups</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">}</mo><mo separator="true">,</mo><mspace width="1em"/><mo stretchy="false">{</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">}</mo><mo separator="true">,</mo><mspace width="1em"/><mo stretchy="false">{</mo><mn>5</mn><mo stretchy="false">}</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\{0,1,2\},\quad \{3,4\},\quad \{5\}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">{</span><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">{</span><span class="mord">5</span><span class="mclose">}</span><span class="mord">.</span></span></span></span></span><p>Every vertex belongs to exactly one group.</p>
+<section class="callout definition"><header>Definition — Partition</header><div class="inside"><p>A partition of a set divides its elements into nonempty, non-overlapping subsets, such that every element belongs to exactly one subset.</p>
+</div></section><p>A disjoint-set union structure (DSU), also called union-find, maintains a partition while allowing its groups to merge.</p>
+<p>It supports two main operations.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>find(x)</code></td>
+<td>Return the representative of the group containing x.</td>
+</tr>
+<tr>
+<td><code>union(a,b)</code></td>
+<td>Merge the groups containing a and b.</td>
+</tr>
+</tbody></table>
+<p>Two elements belong to the same group precisely when</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">find</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">find</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\operatorname{find}(a)=\operatorname{find}(b).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">find</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">find</span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><h3 id="representing-groups-using-trees">Representing groups using trees</h3><p>We could assign a group identifier to every element.</p>
+<p>However, merging two groups would then require updating the identifiers of every element in at least one group.</p>
+<p>Instead, we represent each group using a rooted tree.</p>
+<p>Each element stores a parent reference. The root acts as the representative of the entire group and points to itself.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/c19d28284f0d74e3ca0c9e29.svg" width="401" alt="Parent trees representing three disjoint sets" loading="lazy"><figcaption>Parent trees representing three disjoint sets</figcaption></figure><p>The corresponding parent array is</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/fd7b3ccaa13541e8f92bd251.svg" width="412" alt="Array: 0, 0, 0, 3, 3, 5" loading="lazy"></figure><p>An element x is a root when</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">parent</mi><mo>⁡</mo><mo stretchy="false">[</mo><mi>x</mi><mo stretchy="false">]</mo><mo>=</mo><mi>x</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\operatorname{parent}[x]=x.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">parent</span></span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mord">.</span></span></span></span></span><p>Initially, every element is its own representative.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2</pre><pre><code>FOR x ← 0 TO n-1
+    parent[x] ← x</code></pre></div></details><section class="callout note"><header>Note</header><div class="inside"><p>The parent trees are internal to the DSU structure.</p>
+<p>Their parent links do not necessarily correspond to edges in the original graph. They represent group membership rather than routes between vertices.</p>
+</div></section><h3 id="finding-a-representative">Finding a representative</h3><p>To find the representative of an element, follow its parent references until reaching a root.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION find(x)
+    WHILE parent[x] ≠ x
+        x ← parent[x]
+
+    RETURN x</code></pre></div></details><p>In the previous example,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">find</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{find}(2)=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">find</span></span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span><p>and</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">find</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3.</mn></mrow><annotation encoding="application/x-tex">\operatorname{find}(4)=3.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">find</span></span><span class="mopen">(</span><span class="mord">4</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3.</span></span></span></span></span><p>The two elements belong to different groups.</p>
+<h3 id="merging-groups">Merging groups</h3><p>Suppose we want to merge the groups containing 2 and 4.</p>
+<p>First find their representatives, 0 and 3.</p>
+<p>We can merge the entire groups by making one representative a child of the other.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/f248e615483c78aa56935cfc.svg" width="243" alt="Joining two groups by linking their representatives" loading="lazy"><figcaption>Joining two groups by linking their representatives</figcaption></figure><p>The updated parent array is</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/03122bb7fc505d4d0425c91c.svg" width="412" alt="Array: 0, 0, 0, 0, 3, 5. Highlighted indices: 3" loading="lazy"></figure><p>Only one parent reference needed to change.</p>
+<p>Every element in the merged group now reaches representative 0.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><code>FUNCTION union(a,b)
+    a ← find(a)
+    b ← find(b)
+
+    IF a = b
+        RETURN false
+
+    parent[b] ← a
+
+    RETURN true</code></pre></div></details><p>We must join the representatives rather than the original elements.</p>
+<p>Changing the parent of an arbitrary non-root element could move only part of its group.</p>
+<p>If both representatives are already equal, the elements belong to the same group and no merge is needed.</p>
+<h2 id="b-union-by-size" class="section-heading"><span class="letter">B</span><span>Union by size</span></h2><p>The cost of finding a representative depends on how many parent references we must follow.</p>
+<p>If we merge groups without considering their shapes, the parent trees can become long chains.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/fcdae63284ec6d4ee93ed1f0.svg" width="399" alt="Two representative trees containing the same five elements" loading="lazy"><figcaption>Two representative trees containing the same five elements</figcaption></figure><p>Both trees represent the same group.</p>
+<p>However, finding a representative in the second tree may require following every parent reference.</p>
+<p>With n elements, an unbalanced representative tree can have height n-1, giving a worst-case search time of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+<h3 id="attaching-the-smaller-group">Attaching the smaller group</h3><p>When merging two groups, we can choose which representative becomes the parent.</p>
+<p>Union by size always attaches the root of the smaller group to the root of the larger group.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/e4ccef54bbca284874ccc4be.svg" width="303" alt="Attaching the smaller group to the larger group" loading="lazy"><figcaption>Attaching the smaller group to the larger group</figcaption></figure><p>The merged group has size 5.</p>
+<p>We maintain a size array alongside the parent array.</p>
+<p>Initially, every group contains one element.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3</pre><pre><code>FOR x ← 0 TO n-1
+    parent[x] ← x
+    size[x] ← 1</code></pre></div></details><p>The union operation becomes</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -26,22 +106,291 @@
 11
 12
 13
-14</pre><pre><code>FUNCTION find(x)
-    IF parent[x] ≠ x
-        parent[x] ← find(parent[x])
-    RETURN parent[x]
+14</pre><pre><code>FUNCTION union(a,b)
+    a ← find(a)
+    b ← find(b)
 
-FUNCTION union(a,b)
-    a ← find(a); b ← find(b)
     IF a = b
         RETURN false
+
     IF size[a] &lt; size[b]
         SWAP a,b
+
     parent[b] ← a
-    size[a] ← size[a]+size[b]
-    RETURN true</code></pre></div></details><p>With union by size and compression, the amortised cost of operations is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha (n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span>, where α is the inverse Ackermann function. It grows so slowly that for realistic collections the cost is effectively constant on average over operations. The proof requires more mathematics than we need here. A single operation is not guaranteed constant time; the logarithmic depth bound still applies. The parent and size arrays take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage.</p>
-<p>Try <a href="https://visualgo.net/en/ufds">VisuAlgo union-find</a>. The next chapter uses DSU to detect whether adding an edge would create a cycle in a growing spanning forest.</p>
-<h2 id="d-implementations" class="section-heading"><span class="letter">D</span><span>Implementations</span></h2><p>We return true only when union changes the group partition. This makes it easy to maintain the number of groups.</p>
+    size[a] ← size[a] + size[b]
+
+    RETURN true</code></pre></div></details><p>Only the sizes stored at representatives need to be correct.</p>
+<p>To obtain the size of the group containing x, use</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>RETURN size[find(x)]</code></pre></div></details><h3 id="why-the-depth-stays-logarithmic">Why the depth stays logarithmic</h3><p>Consider an arbitrary element x.</p>
+<p>Its depth increases only when the root of its group is attached beneath another root.</p>
+<p>Suppose its group contains s elements immediately before such a merge.</p>
+<p>Under union by size, the other group contains at least s elements.</p>
+<p>The combined group therefore contains at least</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>+</mo><mi>s</mi><mo>=</mo><mn>2</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">s+s=2s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">s</span></span></span></span></span><p>elements.</p>
+<p>Every time the depth of x increases, the size of its group at least doubles.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/6f51fcaa26e8a26bf05f1d9b.svg" width="468" alt="Minimum group size after successive increases in depth" loading="lazy"><figcaption>Minimum group size after successive increases in depth</figcaption></figure><p>After k increases in depth, the group must contain at least</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">2^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8991em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></span><p>elements.</p>
+<p>Since there are only n elements in the entire collection,</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>≤</mo><mi>n</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2^k\leq n.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0351em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mord">.</span></span></span></span></span><p>Taking logarithms gives</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi><mo>≤</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">k\leq\log_2 n.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mord">.</span></span></span></span></span><p>The maximum depth is therefore at most</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⌊</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mo stretchy="false">⌋</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\lfloor\log_2 n\rfloor.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">⌋</span><span class="mord">.</span></span></span></span></span><p>Finding a representative now takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time in the worst case.</p>
+<p>A union operation performs two searches followed by a constant number of updates, so it also takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time.</p>
+<section class="callout note"><header>Note — Union by rank</header><div class="inside"><p>Union by rank is an alternative to union by size.</p>
+<p>It maintains a rank for each root, attaches the lower-ranked root to the higher-ranked root and increases the winning rank when both ranks are equal.</p>
+<p>After path compression, rank remains an upper bound on height rather than the actual height.</p>
+<p>We use union by size throughout this chapter.</p>
+</div></section><h2 id="c-path-compression" class="section-heading"><span class="letter">C</span><span>Path compression</span></h2><p>When finding a representative, we follow parent references until reaching a root.</p>
+<p>Every element encountered along that path belongs to the same group.</p>
+<p>We can use this information to shorten future searches.</p>
+<p>Consider the following parent tree.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/bc31baadcacbdd10aa6e60e5.svg" width="220" alt="Finding the representative of element three" loading="lazy"><figcaption>Finding the representative of element three</figcaption></figure><p>The call <code>find(3)</code> follows the path</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>3</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">3\to2\to0.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.</span></span></span></span></span><p>Once we reach representative 0, there is no reason for element 3 to continue pointing to element 2.</p>
+<p>We can make it point directly to the root.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/9986c2a1909d1f56216644b4.svg" width="220" alt="The same group after path compression" loading="lazy"><figcaption>The same group after path compression</figcaption></figure><p>The group membership has not changed.</p>
+<p>Only the internal representation has changed.</p>
+<p>This optimisation is called path compression.</p>
+<h3 id="compressing-paths-recursively">Compressing paths recursively</h3><p>Recursion provides a convenient way to perform path compression.</p>
+<p>The recursive call finds the representative of the parent. When that call returns, we update the current element&#39;s parent to point directly to the representative.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>FUNCTION find(x)
+    IF parent[x] ≠ x
+        parent[x] ← find(parent[x])
+
+    RETURN parent[x]</code></pre></div></details><p>For the previous example, the recursive calls are</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/268141dfc100e2a7af49260d.svg" width="225" alt="Recursive calls descend to the root and return its representative" loading="lazy"><figcaption>Recursive calls descend to the root and return its representative</figcaption></figure><p>As the recursive calls return, the parent references are updated.</p>
+<table>
+<thead>
+<tr>
+<th>Returning call</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>find(0)</code></td>
+<td>No change; 0 is the root.</td>
+</tr>
+<tr>
+<td><code>find(2)</code></td>
+<td><code>parent[2] = 0</code></td>
+</tr>
+<tr>
+<td><code>find(3)</code></td>
+<td><code>parent[3] = 0</code></td>
+</tr>
+</tbody></table>
+<p>The next search for element 3 reaches the representative directly.</p>
+<h3 id="combining-both-optimisations">Combining both optimisations</h3><p>Union by size limits how much the parent trees can grow.</p>
+<p>Path compression shortens existing paths whenever they are traversed.</p>
+<p>The two techniques work together without changing the meaning of the groups.</p>
+<table>
+<thead>
+<tr>
+<th>Optimisation</th>
+<th>Applied during</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Union by size</td>
+<td>Union</td>
+<td>Limits increases in depth.</td>
+</tr>
+<tr>
+<td>Path compression</td>
+<td>Find</td>
+<td>Reduces existing depths.</td>
+</tr>
+</tbody></table>
+<h3 id="amortised-complexity">Amortised complexity</h3><p>Recall from <a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a> that amortised analysis considers the total cost of a sequence of operations.</p>
+<p>A particular search may still need to follow several parent references.</p>
+<p>However, that search compresses its path, reducing the work needed by later searches.</p>
+<p>When union by size and path compression are combined, a sequence of m operations on n elements takes</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n+m\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></span><p>time, including initialisation.</p>
+<p>Here <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> is the inverse Ackermann function.</p>
+<p>It grows extremely slowly and remains a very small number for any practical input size.</p>
+<p>The proof of this bound requires more mathematics than we need here.</p>
+<p>We can therefore treat DSU operations as nearly constant time in practice, while remembering that this is an amortised bound rather than a guarantee for every individual operation.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Worst-case time per operation</th>
+<th>Amortised time per operation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Basic parent trees</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Union by size</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Size and path compression</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>The parent and size arrays require <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage.</p>
+<p>The recursive find operation uses at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> additional stack space when union by size is also used.</p>
+<p>Try <a href="https://visualgo.net/en/ufds">VisuAlgo union-find</a>.</p>
+<h2 id="d-maintaining-connectivity" class="section-heading"><span class="letter">D</span><span>Maintaining connectivity</span></h2><p>Suppose an undirected graph initially contains six vertices and no edges.</p>
+<p>We add edges one at a time.</p>
+<p>Whenever an edge connects vertices in different components, those components merge.</p>
+<p>Whenever an edge connects vertices already in the same component, the component partition remains unchanged.</p>
+<p>We can represent each edge addition using a union operation.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5</pre><pre><code>groups ← V
+
+FOR EACH (u,v) IN edges
+    IF union(u,v)
+        groups ← groups - 1</code></pre></div></details><p>Initially, every vertex belongs to its own component, so there are V groups.</p>
+<p>Every successful union reduces the number of groups by exactly one.</p>
+<table>
+<thead>
+<tr>
+<th>Edge added</th>
+<th>Groups after addition</th>
+<th align="right">Number of groups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>None</td>
+<td>{0}, {1}, {2}, {3}, {4}, {5}</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>(0,1)</td>
+<td>{0,1}, {2}, {3}, {4}, {5}</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>(1,2)</td>
+<td>{0,1,2}, {3}, {4}, {5}</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>(3,4)</td>
+<td>{0,1,2}, {3,4}, {5}</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>(2,4)</td>
+<td>{0,1,2,3,4}, {5}</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>(0,3)</td>
+<td>{0,1,2,3,4}, {5}</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<p>The final edge does not merge any groups.</p>
+<h3 id="detecting-cycles">Detecting cycles</h3><p>Consider the graph immediately before adding the final edge.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/cc78361d5bb115ca404c3843.svg" width="356" alt="Adding an edge between already connected vertices creates a cycle" loading="lazy"><figcaption>Adding an edge between already connected vertices creates a cycle</figcaption></figure><p>Vertices 0 and 3 are already connected through the path</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mn>2</mn><mo>→</mo><mn>4</mn><mo>→</mo><mn>3.</mn></mrow><annotation encoding="application/x-tex">0\to1\to2\to4\to3.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3.</span></span></span></span></span><p>Adding the edge between 0 and 3 creates a cycle.</p>
+<p>We do not need to search for the existing path.</p>
+<p>DSU tells us that the two vertices already belong to the same component.</p>
+<p>For a new edge between distinct vertices in an undirected graph:</p>
+<ul>
+<li>Different representatives mean that adding the edge merges two components.</li>
+<li>Equal representatives mean that adding the edge creates a cycle containing the new edge.</li>
+</ul>
+<p>This provides a simple algorithm for processing edges while maintaining an acyclic graph.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9</pre><pre><code>FUNCTION build_forest(V,edges)
+    INITIALISE DSU with V elements
+    chosen ← []
+
+    FOR EACH (u,v) IN edges
+        IF union(u,v)
+            APPEND (u,v) TO chosen
+
+    RETURN chosen</code></pre></div></details><p>Every accepted edge joins two previously disconnected components.</p>
+<p>The resulting graph cannot contain a cycle.</p>
+<p>This is the operation we will use in Kruskal&#39;s algorithm in the next chapter.</p>
+<h3 id="graph-searching-or-dsu">Graph searching or DSU?</h3><p>Both graph searching and DSU can determine connected components, but they are useful in different situations.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>BFS or DFS</th>
+<th>DSU</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Find all components of a fixed graph</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Maintain components as edges are added</td>
+<td>Requires further searching</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Check whether two vertices are connected</td>
+<td>Graph search or stored component labels</td>
+<td>Compare representatives</td>
+</tr>
+<tr>
+<td>Find an actual path</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Find shortest unweighted distances</td>
+<td>BFS</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Maintain components after arbitrary edge deletions</td>
+<td>Can search again</td>
+<td>Not directly</td>
+</tr>
+</tbody></table>
+<p>Finding the connected components of a fixed graph using BFS or DFS takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span> time.</p>
+<p>DSU is particularly useful when edge additions and connectivity queries are interleaved.</p>
+<p>It maintains the partition without needing to store the original graph&#39;s adjacency lists.</p>
+<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>The DSU structure maintains three pieces of information.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>parent</code></td>
+<td>Parent reference of each element.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>Number of elements in each root&#39;s group.</td>
+</tr>
+<tr>
+<td><code>groups</code></td>
+<td>Current number of disjoint groups.</td>
+</tr>
+</tbody></table>
+<p>The find operation uses path compression.</p>
+<p>The unite operation uses union by size and returns true only when two previously separate groups are merged.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -79,12 +428,23 @@ FUNCTION union(a,b)
 35
 36
 37
-38</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Track component representatives and sizes.</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">DSU</span> {
-    vector&lt;<span class="hljs-type">int</span>&gt; parent, size;
+    vector&lt;<span class="hljs-type">int</span>&gt; parent;
+    vector&lt;<span class="hljs-type">int</span>&gt; size;
     <span class="hljs-type">int</span> groups;
 
     <span class="hljs-built_in">DSU</span>(<span class="hljs-type">int</span> n) : <span class="hljs-built_in">parent</span>(n), <span class="hljs-built_in">size</span>(n, <span class="hljs-number">1</span>), <span class="hljs-built_in">groups</span>(n) {
@@ -93,30 +453,44 @@ FUNCTION union(a,b)
         }
     }
 
-    <span class="hljs-comment">// Compress the path to the representative.</span>
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
         <span class="hljs-keyword">if</span> (parent[x] != x) {
             parent[x] = <span class="hljs-built_in">find</span>(parent[x]);
         }
+
         <span class="hljs-keyword">return</span> parent[x];
     }
 
-    <span class="hljs-comment">// Attach the smaller component to the larger one.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">unite</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
         a = <span class="hljs-built_in">find</span>(a);
         b = <span class="hljs-built_in">find</span>(b);
+
         <span class="hljs-keyword">if</span> (a == b) {
             <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
         }
+
         <span class="hljs-keyword">if</span> (size[a] &lt; size[b]) {
             <span class="hljs-built_in">swap</span>(a, b);
         }
+
         parent[b] = a;
         size[a] += size[b];
-        --groups;
+        groups--;
+
         <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
-};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">connected</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> </span>{
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">find</span>(a) == <span class="hljs-built_in">find</span>(b);
+    }
+
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">component_size</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+        <span class="hljs-keyword">return</span> size[<span class="hljs-built_in">find</span>(x)];
+    }
+};</code></pre></div></details><p>The constructor creates n independent groups.</p>
+<p>The <code>unite</code> function first finds the representatives. If they differ, it attaches the smaller group to the larger group and decreases the group count.</p>
+<p>The name <code>unite</code> is used because <code>union</code> is a reserved keyword in C++.</p>
+<h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -140,28 +514,84 @@ FUNCTION union(a,b)
 22
 23
 24
-25</pre><pre><code><span class="hljs-comment"># Track component representatives and sizes.</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">DSU</span>:
+25
+26
+27
+28
+29
+30
+31
+32
+33</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">DSU</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, n</span>):
         <span class="hljs-variable language_">self</span>.parent = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n))
         <span class="hljs-variable language_">self</span>.size = [<span class="hljs-number">1</span>] * n
         <span class="hljs-variable language_">self</span>.groups = n
 
-    <span class="hljs-comment"># Compress the path to the representative.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">self, x</span>):
         <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.parent[x] != x:
             <span class="hljs-variable language_">self</span>.parent[x] = <span class="hljs-variable language_">self</span>.find(<span class="hljs-variable language_">self</span>.parent[x])
+
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.parent[x]
 
-    <span class="hljs-comment"># Attach the smaller component to the larger one.</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">unite</span>(<span class="hljs-params">self, a, b</span>):
         a = <span class="hljs-variable language_">self</span>.find(a)
         b = <span class="hljs-variable language_">self</span>.find(b)
+
         <span class="hljs-keyword">if</span> a == b:
             <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+
         <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.size[a] &lt; <span class="hljs-variable language_">self</span>.size[b]:
             a, b = b, a
+
         <span class="hljs-variable language_">self</span>.parent[b] = a
         <span class="hljs-variable language_">self</span>.size[a] += <span class="hljs-variable language_">self</span>.size[b]
         <span class="hljs-variable language_">self</span>.groups -= <span class="hljs-number">1</span>
-        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre></div></details><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Disjoint-Set-Union/index.md">View Markdown source</a></footer></article></main></div></body></html>
+
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">connected</span>(<span class="hljs-params">self, a, b</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.find(a) == <span class="hljs-variable language_">self</span>.find(b)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">component_size</span>(<span class="hljs-params">self, x</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.size[<span class="hljs-variable language_">self</span>.find(x)]</code></pre></div></details><p>Both implementations use integer identifiers from 0 to n-1.</p>
+<p>The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.</p>
+<h3 id="complexity">Complexity</h3><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Initialisation</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Find representative</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Merge groups</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Check connectivity</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Obtain component size</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\alpha(n))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">))</span></span></span></span> amortised</td>
+</tr>
+<tr>
+<td>Read group count</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>The structure requires <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Theta(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Θ</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> storage.</p>
+<hr>
+<p>Disjoint-set union maintains connected components as groups merge.</p>
+<p>Union by size prevents long parent chains, while path compression reduces the lengths of existing paths.</p>
+<p>We can now process graph edges and determine whether each edge connects two separate components or creates a cycle.</p>
+<p>In <a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a>, we will combine this operation with the greedy reasoning developed earlier to connect vertices at minimum total cost.</p>
+<nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Shortest-Paths/Applications/">« Shortest-path worked problems</a></span><span><a rel="next" href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Disjoint-Set-Union/index.md">View Markdown source</a></footer></article></main></div></body></html>

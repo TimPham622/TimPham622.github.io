@@ -1,120 +1,241 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Matching engine | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Systems-in-Practice/Matching-Engine/"><meta name="description" content="Build a small limit-order book with price priority, FIFO queues and partial fills."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/" aria-current="page">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">« LRU cache</a></span><span><a rel="next" href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a> › Matching engine</nav><h1>Matching engine</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>A matching engine pairs compatible buy and sell orders.</p>
-<p>Imagine two people want to trade the same item. One person offers to sell five units for 101 price ticks each. Another is willing to buy up to seven units and pay as much as 103 ticks. A trade can happen because the buyer&#39;s limit is at least the seller&#39;s price.</p>
-<p>Now suppose two sellers are both asking 101. We need a rule for deciding which order trades first, and a way to handle a buyer who wants more units than that seller has.</p>
-<p>We&#39;ll use an order book to keep the orders that haven&#39;t traded and a matching engine to check whether each new order can trade against the waiting ones.</p>
-<p>For this implementation, we&#39;ll only accept limit orders. Each order gives us a side (buy or sell), an integer price and a positive integer quantity. We&#39;ll use whole ticks for prices to avoid floating-point rounding issues, and process one order completely before accepting the next. There won&#39;t be cancellation, market orders, fees or simultaneous users.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-agree-on-the-rules-first">A. Agree on the rules first</a></li><li><a href="#b-price-levels-and-fifo">B. Price levels and FIFO</a></li><li><a href="#c-walk-through-one-incoming-order">C. Walk through one incoming order</a></li><li><a href="#d-follow-partial-fills">D. Follow partial fills</a></li><li><a href="#e-cost-and-standard-libraries">E. Cost and standard libraries</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-agree-on-the-rules-first" class="section-heading"><span class="letter">A</span><span>Agree on the rules first</span></h2><p>A buy limit means &quot;pay no more than this price.&quot; A sell limit means &quot;receive no less than this price.&quot; The incoming order is the new order; a resting order is already waiting in the book.</p>
-<p>We apply two ordering rules:</p>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Matching engine | DSA Guide</title><link rel="canonical" href="https://timpham622.github.io/DSA-Guide/Systems-in-Practice/Matching-Engine/"><meta name="description" content="Combine ordered price levels and FIFO queues to match buy and sell orders."><link rel="stylesheet" href="/DSA-Guide/assets/katex.min.css"><link rel="stylesheet" href="/DSA-Guide/assets/guide.css"><script defer src="/DSA-Guide/assets/navigation.js"></script></head><body><a class="skip" href="#main-content">Skip to content</a><header class="guide-header"><div class="guide-header-inner"><a class="guide-brand" href="/DSA-Guide/">DSA Guide</a><nav aria-label="Guide header" class="guide-header-links"><a href="/DSA-Guide/">Contents</a><a href="https://github.com/TimPham622/TimPham622.github.io">GitHub</a><a href="/">Home</a><button type="button" class="header-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>Hide navigation</button></nav></div></header><div class="shell"><aside class="sidebar"><button type="button" class="sidebar-toggle" aria-controls="guide-navigation" aria-expanded="true" hidden>« <span>Hide navigation</span></button><nav id="guide-navigation" aria-label="Guide navigation"><details class="nav-group" open data-nav-key="group:Foundations"><summary>Foundations</summary><ul><li><details open data-nav-key="chapter:Algorithm-Analysis"><summary>Algorithm analysis</summary><ul><li><a href="/DSA-Guide/Algorithm-Analysis/">Algorithm analysis</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Time-Complexity/">Time complexity</a></li><li><a href="/DSA-Guide/Algorithm-Analysis/Space-Complexity/">Space complexity</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Data structures"><summary>Data structures</summary><ul><li><a href="/DSA-Guide/Introduction-to-Data-Structures/">Introduction to data structures</a></li><li><details open data-nav-key="chapter:Arrays"><summary>Arrays</summary><ul><li><a href="/DSA-Guide/Arrays/">Arrays</a></li><li><a href="/DSA-Guide/Arrays/Operations/">Array operations</a></li><li><a href="/DSA-Guide/Arrays/Patterns/">Array patterns</a></li><li><a href="/DSA-Guide/Arrays/Two-Dimensional/">Two-dimensional arrays</a></li><li><a href="/DSA-Guide/Arrays/Advanced-Patterns/">Advanced array patterns</a></li></ul></details></li><li><details open data-nav-key="chapter:Stacks-and-Queues"><summary>Stacks, queues and abstract data types</summary><ul><li><a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and abstract data types</a></li><li><a href="/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/">Monotonic stacks and queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Recursion"><summary>Recursion</summary><ul><li><a href="/DSA-Guide/Recursion/">Recursion</a></li><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></li></ul></details></li><li><details open data-nav-key="chapter:Node-Based-Data-Structures"><summary>Node-based data structures</summary><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/">Node-based data structures</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></li></ul></details></li><li><details open data-nav-key="chapter:Hash-Tables"><summary>Hash tables</summary><ul><li><a href="/DSA-Guide/Hash-Tables/">Hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/">Understanding hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/">Collisions and efficiency</a></li><li><a href="/DSA-Guide/Hash-Tables/Implementation/">Implementing hash tables</a></li><li><a href="/DSA-Guide/Hash-Tables/Interview-Applications/">Interview applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Trees"><summary>Trees and binary search trees</summary><ul><li><a href="/DSA-Guide/Trees/">Trees and binary search trees</a></li><li><a href="/DSA-Guide/Trees/Structure/">Tree structure</a></li><li><a href="/DSA-Guide/Trees/Traversal/">Tree traversal</a></li><li><a href="/DSA-Guide/Trees/Binary-Search-Trees/">Binary search trees</a></li><li><a href="/DSA-Guide/Trees/AVL-Trees/">AVL trees</a></li><li><a href="/DSA-Guide/Trees/Red-Black-Trees/">Red-black trees</a></li><li><a href="/DSA-Guide/Trees/Applications/">Tree applications</a></li></ul></details></li><li><details open data-nav-key="chapter:Heaps"><summary>Heaps</summary><ul><li><a href="/DSA-Guide/Heaps/">Heaps</a></li><li><a href="/DSA-Guide/Heaps/Construction/">Constructing a binary heap</a></li><li><a href="/DSA-Guide/Heaps/Priority-Queues/">Priority queues</a></li></ul></details></li><li><details open data-nav-key="chapter:Tries"><summary>Tries and prefix searching</summary><ul><li><a href="/DSA-Guide/Tries/">Tries and prefix searching</a></li><li><a href="/DSA-Guide/Tries/Applications/">Prefix search worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Algorithms"><summary>Algorithms</summary><ul><li><a href="/DSA-Guide/Introduction-to-Algorithms/">Algorithms</a></li><li><a href="/DSA-Guide/Bit-Manipulation/">Bit manipulation</a></li><li><a href="/DSA-Guide/Searching/">Searching algorithms</a></li><li><a href="/DSA-Guide/Sorting-Fundamentals/">Sorting fundamentals</a></li><li><a href="/DSA-Guide/Efficient-Sorting/">Efficient sorting and selection</a></li><li><details open data-nav-key="chapter:Non-Comparison-Sorting"><summary>Non-comparison sorting</summary><ul><li><a href="/DSA-Guide/Non-Comparison-Sorting/">Non-comparison sorting</a></li><li><a href="/DSA-Guide/Non-Comparison-Sorting/Applications/">Sorting worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Representing-Connections/">Representing connections</a></li><li><details open data-nav-key="chapter:Graphs"><summary>Graphs and graph searching</summary><ul><li><a href="/DSA-Guide/Graphs/">Graphs and graph searching</a></li><li><a href="/DSA-Guide/Graphs/Applications/">Graph traversal worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Greedy-Algorithms"><summary>Greedy algorithms</summary><ul><li><a href="/DSA-Guide/Greedy-Algorithms/">Greedy algorithms</a></li><li><a href="/DSA-Guide/Greedy-Algorithms/Applications/">Greedy worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Shortest-Paths"><summary>Shortest paths</summary><ul><li><a href="/DSA-Guide/Shortest-Paths/">Shortest paths</a></li><li><a href="/DSA-Guide/Shortest-Paths/Applications/">Shortest-path worked problems</a></li></ul></details></li><li><a href="/DSA-Guide/Disjoint-Set-Union/">Disjoint-set union</a></li><li><details open data-nav-key="chapter:Minimum-Spanning-Trees"><summary>Minimum spanning trees</summary><ul><li><a href="/DSA-Guide/Minimum-Spanning-Trees/">Minimum spanning trees</a></li><li><a href="/DSA-Guide/Minimum-Spanning-Trees/Applications/">Connectivity and spanning-tree worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Dynamic-Programming"><summary>Dynamic programming</summary><ul><li><a href="/DSA-Guide/Dynamic-Programming/">Dynamic programming</a></li><li><a href="/DSA-Guide/Dynamic-Programming/Applications/">Dynamic programming worked problems</a></li></ul></details></li><li><details open data-nav-key="chapter:Backtracking-and-Search"><summary>Backtracking and heuristic search</summary><ul><li><a href="/DSA-Guide/Backtracking-and-Search/">Backtracking and heuristic search</a></li><li><a href="/DSA-Guide/Backtracking-and-Search/Applications/">Backtracking worked problems</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="group:Advanced topics"><summary>Advanced topics</summary><ul><li><a href="/DSA-Guide/Probabilistic-Data-Structures/">Probabilistic data structures</a></li><li><a href="/DSA-Guide/Computational-Complexity/">P, NP and computational complexity</a></li></ul></details><details class="nav-group" open data-nav-key="group:Applications"><summary>Applications</summary><ul><li><details open data-nav-key="chapter:Systems-in-Practice"><summary>Building small systems</summary><ul><li><a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a></li><li><a href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">LRU cache</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Matching-Engine/" aria-current="page">Matching engine</a></li><li><a href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler</a></li></ul></details></li></ul></details><details class="nav-group" open data-nav-key="elsewhere"><summary>Elsewhere</summary><ul><li><a href="/">Tim Pham</a></li><li><a href="https://github.com/TimPham622/TimPham622.github.io/tree/main/dsa">Source files</a></li></ul></details></nav></aside><main class="paper" id="main-content"><article><nav class="pager pager-top" aria-label="Top page navigation"><span><a rel="prev" href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">« LRU cache</a></span><span><a rel="next" href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler »</a></span></nav><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/DSA-Guide/">DSA Guide</a> › <a href="/DSA-Guide/Systems-in-Practice/">Building small systems</a> › Matching engine</nav><h1>Matching engine</h1><div class="code-controls" role="group" aria-label="Code block controls" hidden><span>Code blocks</span><button type="button" data-code-action="expand">Expand all</button><button type="button" data-code-action="collapse">Collapse all</button></div><p>In the previous lesson, we combined a hash map and a doubly linked list to maintain a cache ordered by recency.</p>
+<p>We will now build a system in which records must be ordered according to two different criteria.</p>
+<p>Suppose several people want to buy or sell the same item.</p>
+<p>One person offers to sell five units at a price of 101 per unit. Another is willing to buy seven units at a maximum price of 103 per unit.</p>
+<p>Their prices are compatible, so they can trade five units.</p>
+<p>However, there may be several buyers and sellers waiting at different prices. We need a rule for determining which orders should trade first.</p>
+<p>An order book stores the buy and sell orders that have not yet been completely filled.</p>
+<p>A matching engine processes incoming orders and determines which existing orders they can trade against.</p>
+<p>We will organise orders by price and arrival order, using ordered collections and FIFO queues.</p>
+<p>Our implementation will process one order at a time, use integer prices and quantities, and support only limit orders. We will leave cancellation, amendments and other order types outside the scope of this lesson.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-defining-orders-and-matching-rules">A. Defining orders and matching rules</a><ol><li><a href="#bids-and-asks">Bids and asks</a></li><li><a href="#price-time-priority">Price–time priority</a></li><li><a href="#executing-a-trade">Executing a trade</a></li><li><a href="#system-interface">System interface</a></li></ol></li><li><a href="#b-representing-the-order-book">B. Representing the order book</a><ol><li><a href="#price-levels">Price levels</a></li><li><a href="#ordering-the-prices">Ordering the prices</a></li><li><a href="#tracking-order-ids">Tracking order IDs</a></li><li><a href="#combining-the-structures">Combining the structures</a></li></ol></li><li><a href="#c-matching-an-incoming-order">C. Matching an incoming order</a><ol><li><a href="#matching-one-resting-order">Matching one resting order</a></li><li><a href="#submitting-an-order">Submitting an order</a></li><li><a href="#why-this-follows-price-time-priority">Why this follows price–time priority</a></li></ol></li><li><a href="#d-maintaining-the-order-book">D. Maintaining the order book</a><ol><li><a href="#orders-at-the-same-price">Orders at the same price</a></li><li><a href="#prices-that-do-not-cross">Prices that do not cross</a></li><li><a href="#resting-an-unfilled-remainder">Resting an unfilled remainder</a></li><li><a href="#matching-across-price-levels">Matching across price levels</a></li><li><a href="#order-book-invariants">Order-book invariants</a></li></ol></li><li><a href="#e-analysing-the-matching-engine">E. Analysing the matching engine</a><ol><li><a href="#c-ordered-maps">C++ ordered maps</a></li><li><a href="#python-dictionaries-and-sorted-lists">Python dictionaries and sorted lists</a></li><li><a href="#storage">Storage</a></li></ol></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li><li><a href="#extending-the-system">Extending the system</a></li></ol></li></ol></nav></details><h2 id="a-defining-orders-and-matching-rules" class="section-heading"><span class="letter">A</span><span>Defining orders and matching rules</span></h2><p>An order describes a request to buy or sell a quantity of an item.</p>
+<p>Our system will accept limit orders.</p>
+<section class="callout definition"><header>Definition — Limit order</header><div class="inside"><p>A limit order specifies the maximum price a buyer is willing to pay, or the minimum price a seller is willing to accept.</p>
+</div></section><p>Each submitted order contains four fields.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ID</td>
+<td>A unique identifier for the order</td>
+</tr>
+<tr>
+<td>Side</td>
+<td>Buy or sell</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>The limit price per unit</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>The number of units requested</td>
+</tr>
+</tbody></table>
+<p>We will represent prices using integer ticks rather than floating-point numbers.</p>
+<p>A tick is the smallest price increment permitted by the system.</p>
+<p>For example, if one tick represents one cent, a price of 101 represents $1.01.</p>
+<h3 id="bids-and-asks">Bids and asks</h3><p>Buy orders are called bids.</p>
+<p>Sell orders are called asks.</p>
+<p>An order that is already waiting in the book is called a resting order. A newly submitted order is called an incoming order.</p>
+<p>A trade is possible when the buyer&#39;s limit price is at least the seller&#39;s limit price.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mtext>buy</mtext></msub><mo>≥</mo><msub><mi>p</mi><mtext>sell</mtext></msub></mrow><annotation encoding="application/x-tex">p_{\text{buy}}\geq p_{\text{sell}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9221em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">buy</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sell</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><p>When this condition holds, we say that the prices cross.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Buy limit</th>
+<th align="right">Sell limit</th>
+<th>Compatible?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">100</td>
+<td align="right">101</td>
+<td>No</td>
+</tr>
+<tr>
+<td align="right">101</td>
+<td align="right">101</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td align="right">103</td>
+<td align="right">101</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<p>If the prices do not cross, the two orders cannot trade.</p>
+<h3 id="price-time-priority">Price–time priority</h3><p>There may be several compatible resting orders.</p>
+<p>Our matching engine selects between them using two rules.</p>
 <ol>
-<li>Price priority. A buyer trades with the lowest eligible resting sell price. A seller trades with the highest eligible resting buy price.</li>
-<li>Time priority. Among orders at the same price, the one accepted earlier trades first. This is FIFO, first in, first out.</li>
+<li>Price priority: select the lowest resting ask when buying, or the highest resting bid when selling.</li>
+<li>Time priority: among resting orders at the same price, select the earliest submitted order.</li>
 </ol>
-<p>A trade uses the resting order&#39;s price, and its quantity is the smaller of the incoming quantity and the resting quantity. A partial fill leaves the untraded units available. If an incoming order still has quantity after all eligible matches, that remainder joins the book.</p>
-<table>
-<thead>
-<tr>
-<th>Operation</th>
-<th>Input</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>SUBMIT</td>
-<td>Unique ID, B or S, price, quantity</td>
-<td>Zero or more trades; any unfilled quantity rests</td>
-</tr>
-<tr>
-<td>Trade record</td>
-<td>Incoming ID, resting ID, price, traded quantity</td>
-<td>Records what actually matched</td>
-</tr>
-</tbody></table>
-<p>We reject duplicate order IDs, invalid sides, nonpositive prices and nonpositive quantities. IDs cannot be reused even after an order fully trades; the implementation retains them for this simple uniqueness rule.</p>
-<section class="callout example"><header>Example 1 — Two sellers</header><div class="inside"><p>Suppose these orders arrive in the order listed. Both sellers are asking 101 ticks.</p>
-<table>
-<thead>
-<tr>
-<th>Arrival</th>
-<th>Order</th>
-<th>Book or trade</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>Sell 5 at 101, ID 1</td>
-<td>Five units rest at 101</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Sell 4 at 101, ID 2</td>
-<td>Four units join behind ID 1</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Buy 7 at 103, ID 3</td>
-<td>Match ID 1 for 5, then ID 2 for 2</td>
-</tr>
-</tbody></table>
-<p>The engine produces two trades, both at 101, the resting price:</p>
-<table>
-<thead>
-<tr>
-<th>Incoming</th>
-<th>Resting</th>
-<th>Price</th>
-<th>Quantity</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>3</td>
-<td>1</td>
-<td>101</td>
-<td>5</td>
-</tr>
-<tr>
-<td>3</td>
-<td>2</td>
-<td>101</td>
-<td>2</td>
-</tr>
-</tbody></table>
-<p>ID 3 has bought all seven units, so no part of it rests. ID 2 has two units still waiting at 101. We did not give ID 3 its maximum price of 103; that was the highest price it would accept, not the price an existing seller was asking.</p>
-</div></section><h2 id="b-price-levels-and-fifo" class="section-heading"><span class="letter">B</span><span>Price levels and FIFO</span></h2><p>Orders at the same price are processed in arrival order.</p>
-<p>A simple list of all orders would work, but finding the best compatible price could require scanning every order. Instead, gather all orders with the same price into a price level.</p>
-<p>Each price level holds a FIFO queue. We only need to inspect the front of the best opposing level. When an order is fully filled, remove it from the front. When its entire level becomes empty, remove the level itself.</p>
-<p>Think about the information we need:</p>
+<p>Together, these rules are called price–time priority.</p>
+<p>Time priority is simply the FIFO ordering introduced in the queues chapter.</p>
+<p>We do not need to store timestamps because our system processes submissions sequentially.</p>
+<h3 id="executing-a-trade">Executing a trade</h3><p>Suppose an incoming order has remaining quantity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">q_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and a compatible resting order has remaining quantity <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">q_r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p>
+<p>The quantity traded is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>q</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>q</mi><mi>r</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">q=\min(q_i,q_r).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>After the trade, their remaining quantities become</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>q</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">q_i&#x27;=q_i-q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0489em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span></span><p>and</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>q</mi><mi>r</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><msub><mi>q</mi><mi>r</mi></msub><mo>−</mo><mi>q</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">q_r&#x27;=q_r-q.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0489em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mord">.</span></span></span></span></span><p>The trade occurs at the resting order&#39;s price.</p>
+<p>If an order reaches zero remaining quantity, it has been completely filled.</p>
+<p>Otherwise, it has been partially filled and its remaining quantity is still available.</p>
+<h3 id="system-interface">System interface</h3><p>Our matching engine supports one public operation.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>SUBMIT(id, side, price, quantity)</code></pre></div></details><p>It returns a list of trades in the order they occur.</p>
+<p>Each trade records:</p>
 <ul>
-<li>Ordered prices: find the lowest sell price or highest buy price without scanning all resting orders.</li>
-<li>A queue at each price: preserve arrival order and remove fully filled orders from the front.</li>
-<li>A hash set of IDs: reject a second submission with an ID we have already accepted.</li>
+<li>The incoming order ID.</li>
+<li>The resting order ID.</li>
+<li>The execution price.</li>
+<li>The quantity traded.</li>
 </ul>
-<p>In C++, <code>std::map</code> keeps price levels ordered and <code>std::list</code> stores each FIFO queue. In Python&#39;s standard library, we can use a dictionary from price to <code>collections.deque</code>, plus a sorted list of prices maintained with <code>bisect</code>. A deque provides FIFO removal. The sorted price list replaces a specialised ordered-map container.</p>
+<p>If the incoming order cannot be completely filled, its remaining quantity is added to the order book.</p>
+<p>Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell.</p>
+<p>We will retain previously accepted IDs, even after their orders have been completely filled.</p>
+<h2 id="b-representing-the-order-book" class="section-heading"><span class="letter">B</span><span>Representing the order book</span></h2><p>Before choosing data structures, consider the operations our matching engine needs to perform.</p>
+<table>
+<thead>
+<tr>
+<th>Required operation</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Find the highest bid</td>
+<td>Select the best resting buyer</td>
+</tr>
+<tr>
+<td>Find the lowest ask</td>
+<td>Select the best resting seller</td>
+</tr>
+<tr>
+<td>Find a particular price</td>
+<td>Insert an order at its limit price</td>
+</tr>
+<tr>
+<td>Append an order</td>
+<td>Preserve arrival order</td>
+</tr>
+<tr>
+<td>Remove the earliest order</td>
+<td>Remove a completely filled order</td>
+</tr>
+<tr>
+<td>Remove an empty price</td>
+<td>Maintain the available price levels</td>
+</tr>
+<tr>
+<td>Check an order ID</td>
+<td>Reject duplicate submissions</td>
+</tr>
+</tbody></table>
+<h3 id="price-levels">Price levels</h3><p>We could store every buy order in one collection and every sell order in another.</p>
+<p>However, finding the best available order could require searching through the entire collection.</p>
+<p>Instead, group orders according to their limit prices.</p>
+<section class="callout definition"><header>Definition — Price level</header><div class="inside"><p>A price level is the collection of resting orders on the same side of the book with the same limit price.</p>
+</div></section><p>Each price level contains a FIFO queue.</p>
+<p>New orders join the back of the queue. Completely filled orders leave from the front.</p>
+<p>A partially filled order remains at the front because its arrival time has not changed.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/78cdac47044d189022ec3301.svg" width="348" alt="Two levels of ordering within the order book" loading="lazy"><figcaption>Two levels of ordering within the order book</figcaption></figure><p>The price level determines the price of every order in its queue.</p>
+<p>Therefore, a resting order only needs to store its ID and remaining quantity.</p>
+<p>Its side and price are already represented by its position in the order book.</p>
+<h3 id="ordering-the-prices">Ordering the prices</h3><p>Recall that balanced binary search trees maintain keys in sorted order.</p>
+<p>We can represent the buy and sell sides using two ordered maps.</p>
+<p>Each map associates a price with a queue of orders.</p>
+<p>The buy side is ordered from highest to lowest price.</p>
+<p>The sell side is ordered from lowest to highest price.</p>
+<p>The first level on either side is therefore its best available price.</p>
+<h3 id="tracking-order-ids">Tracking order IDs</h3><p>We also need to reject an order if its ID has already been accepted.</p>
+<p>A hash set provides expected constant-time membership checking.</p>
+<p>We do not need to associate an ID with the location of its order because our system does not support cancellation.</p>
+<h3 id="combining-the-structures">Combining the structures</h3><table>
+<thead>
+<tr>
+<th>Data structure</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ordered map of bids</td>
+<td>Maintain buy prices</td>
+</tr>
+<tr>
+<td>Ordered map of asks</td>
+<td>Maintain sell prices</td>
+</tr>
+<tr>
+<td>FIFO queue at each price</td>
+<td>Maintain arrival order</td>
+</tr>
+<tr>
+<td>Hash set</td>
+<td>Track previously accepted IDs</td>
+</tr>
+</tbody></table>
+<p>The order book uses price ordering to select a queue and FIFO ordering to select an order within that queue.</p>
+<section class="callout note"><header>Note — Could we use a priority queue?</header><div class="inside"><p>A priority queue could also maintain the best available price.</p>
+<p>However, we must also find an existing price level when inserting an order.</p>
+<p>An ordered map supports both ordered price selection and lookup by price.</p>
+<p>A heap-based representation is possible, but it would require additional information to associate prices with their queues.</p>
+<p>We will use ordered price levels because they make the relationship between price priority and time priority explicit.</p>
+</div></section><h2 id="c-matching-an-incoming-order" class="section-heading"><span class="letter">C</span><span>Matching an incoming order</span></h2><p>An incoming buy order searches the sell side of the book.</p>
+<p>An incoming sell order searches the buy side.</p>
+<p>In either case, we begin with the best opposing price.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
-5
-6
-7
-8
-9
-10
-11</pre><pre><code>FUNCTION BEST_OPPOSING_LEVEL(side)
-    IF side = BUY
-        RETURN smallest resting sell price
-    ELSE
-        RETURN largest resting buy price
-
-FUNCTION CROSSES(side, incoming_price, resting_price)
+5</pre><pre><code>FUNCTION CROSSES(side, incoming_price, resting_price)
     IF side = BUY
         RETURN incoming_price &gt;= resting_price
     ELSE
-        RETURN incoming_price &lt;= resting_price</code></pre></div></details><p>That comparison is important. A buy with a limit of 100 does not match a resting sell at 101. The order stays in the book rather than trading at a price the buyer did not agree to.</p>
-<h2 id="c-walk-through-one-incoming-order" class="section-heading"><span class="letter">C</span><span>Walk through one incoming order</span></h2><p>An incoming order trades against compatible resting orders until it is filled or blocked.</p>
-<p>Now add the loop. Start with the incoming quantity. While it is positive, look at the best opposing level. If there is no such level, or the prices do not cross, stop matching.</p>
-<p>Otherwise, take the first resting order from that level. Trade the smaller remaining quantity, reduce both quantities, remove a resting order that reaches zero, and delete an empty price level. Then look again. This may produce several trades from one submitted order.</p>
+        RETURN incoming_price &lt;= resting_price</code></pre></div></details><p>Suppose an incoming buy has a limit price of 100.</p>
+<p>If the lowest resting ask is 101, no sell order can match it.</p>
+<p>Every other ask has a price greater than or equal to 101.</p>
+<p>Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid.</p>
+<p>We therefore never need to search past an incompatible best price.</p>
+<h3 id="matching-one-resting-order">Matching one resting order</h3><p>Once we have selected a compatible price level, take the first order from its queue.</p>
+<p>Calculate the traded quantity and reduce both remaining quantities.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+2
+3
+4</pre><pre><code>filled ← MIN(incoming.remaining, resting.remaining)
+
+incoming.remaining ← incoming.remaining - filled
+resting.remaining ← resting.remaining - filled</code></pre></div></details><p>At least one of the two remaining quantities becomes zero.</p>
+<p>There are three possible outcomes.</p>
+<table>
+<thead>
+<tr>
+<th>Incoming quantity</th>
+<th>Resting quantity</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zero</td>
+<td>Positive</td>
+<td>Stop matching</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td>Zero</td>
+<td>Remove resting order and continue</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>Zero</td>
+<td>Remove resting order and stop</td>
+</tr>
+</tbody></table>
+<p>Whenever a price level becomes empty, remove it from the ordered collection.</p>
+<h3 id="submitting-an-order">Submitting an order</h3><details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -138,44 +259,305 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 22
 23
 24
-25</pre><pre><code>FUNCTION SUBMIT(id, side, price, quantity)
-    VALIDATE inputs and reject reused ID
-    RECORD id as used
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35</pre><pre><code>FUNCTION SUBMIT(id, side, price, quantity)
+    VALIDATE id, side, price, quantity
+    ADD id to used_ids
+
     remaining ← quantity
     trades ← EMPTY LIST
 
-    WHILE remaining &gt; 0 AND opposing book is not empty
-        best ← BEST_OPPOSING_LEVEL(side)
+    own ← book for side
+    opposite ← book for opposing side
+
+    WHILE remaining &gt; 0 AND opposite is not empty
+        best ← first price level in opposite
+
         IF NOT CROSSES(side, price, best.price)
             BREAK
 
-        resting ← first order in best FIFO queue
+        resting ← FRONT(best.queue)
+
         filled ← MIN(remaining, resting.remaining)
-        APPEND TRADE(id, resting.id, best.price, filled)
+
+        APPEND (id, resting.id, best.price, filled) to trades
+
         remaining ← remaining - filled
         resting.remaining ← resting.remaining - filled
 
         IF resting.remaining = 0
-            REMOVE resting from front of its queue
-        IF best queue is empty
-            REMOVE best price level
+            REMOVE FRONT(best.queue)
+
+        IF best.queue is empty
+            REMOVE best from opposite
 
     IF remaining &gt; 0
-        APPEND (id, remaining) to the FIFO queue at own price
-    RETURN trades</code></pre></div></details><section class="callout rule"><header>Rule — Order-book invariant</header><div class="inside"><p>Resting buy and sell prices do not cross. Within each price level, orders remain in arrival order. Every resting order has positive remaining quantity, and a trade never exceeds either participant&#39;s remaining quantity.</p>
-</div></section><p>The last rule also tells us when to stop. If there is no match, do not skip a cheaper seller or a more expensive buyer to reach a worse price. The best opposing price has already told us whether any match is possible.</p>
-<h2 id="d-follow-partial-fills" class="section-heading"><span class="letter">D</span><span>Follow partial fills</span></h2><p>A partial fill reduces an order&#39;s remaining quantity.</p>
-<p>Continue the earlier example. ID 2 still offers two units at 101.</p>
-<p>Now a buyer (ID 4) submits a buy for one unit at 100. The best sell price is 101, so nothing crosses. ID 4 waits as a bid at 100.</p>
-<p>Next, seller ID 5 submits two units at 100. The bid from ID 4 is compatible, so the engine trades one unit against ID 4 at the resting bid price of 100. ID 5 has one unit left and rests as an ask at 100.</p>
-<p>Finally, buyer ID 6 submits two units at 101. It first takes the one unit at 100 from ID 5, then one unit at 101 from the older remaining seller ID 2. The trade prices are 100 and 101, respectively. At all times we follow the best price, then FIFO within that price.</p>
-<section class="callout note"><header>Note — Pure matching core</header><div class="inside"><p>A real exchange must also deal with cancellations, amendments, order types, trading sessions, risk checks, concurrency and persistence. We leave those out so the price–time priority rule is visible. A cancellation-capable design would normally keep a map from active order ID to its location in a price-level linked list for efficient removal.</p>
-</div></section><h2 id="e-cost-and-standard-libraries" class="section-heading"><span class="letter">E</span><span>Cost and standard libraries</span></h2><p>Matching cost depends on how many orders trade and how price levels are maintained.</p>
-<p>Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> be the number of resting orders, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> the number of distinct resting price levels (at most the initial number plus one during a submission) and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> the number of trades made by one new order. Let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span> be the number of IDs accepted over the engine&#39;s lifetime. Our duplicate-ID set keeps <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(U)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mclose">)</span></span></span></span> history even after fills.</p>
-<p>In C++, finding or inserting a price level by key in <code>std::map</code> takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(P+2))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">))</span></span></span></span> time; the extra two inside the logarithm keep the bound meaningful for an empty book. Reading the first map entry takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> time, and erasing it by iterator takes amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> time. Removing an order from the front of a <code>std::list</code> also takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>. Each trade performs a fixed amount of work and can remove at most one price level. Only the final unfilled remainder needs a price-level lookup or insertion. Thus the ordered-book and trade-list work takes amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T+\log(P+2))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">))</span></span></span></span> time, plus expected amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> ID checking. The book and ID history use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>P</mi><mo>+</mo><mi>U</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N+P+U+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> storage; the returned trades use another <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span>.</p>
-<p>In Python, <code>bisect</code> finds the insertion position of a new price in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(P+2))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">))</span></span></span></span> comparisons, but a built-in list may have to shift <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(P)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span></span></span></span> entries to insert or remove a price. Deque operations at a price level take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> time at the front or back. A submission takes at most <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((T+1)(P+1))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">((</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">))</span></span></span></span> time under expected, amortised constant-time dictionary and set operations; a sell removes prices from the end, so it avoids the front-removal shifts of a buy. The book and ID history use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>P</mi><mo>+</mo><mi>U</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N+P+U+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> storage, plus <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span> for the returned trades. It remains a good small teaching model; a balanced ordered-map library would improve price-level updates.</p>
-<p>The important distinction is that binary search finds a position, but an array insertion can still be linear. The C++ map and Python sorted-list versions implement the same matching rules, not identical storage costs.</p>
-<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>Both programs record trades in the order they happen. The C++ code uses <code>&#39;B&#39;</code> for buy and <code>&#39;S&#39;</code> for sell; Python uses the same letters. Each test covers two orders at one price, a partial fill, crossing several price levels, a non-crossing order and duplicate-ID rejection.</p>
+        APPEND (id, remaining) to own[price]
+
+    RETURN trades</code></pre></div></details><p>If the incoming order is completely filled, it never enters the order book.</p>
+<p>Otherwise, its remaining quantity joins the back of the queue at its limit price.</p>
+<h3 id="why-this-follows-price-time-priority">Why this follows price–time priority</h3><p>At each iteration, we select the best available opposing price.</p>
+<p>Within that price level, we select the earliest remaining order.</p>
+<p>If the resting order is partially filled, it retains its position.</p>
+<p>If it is completely filled, the next order in the queue becomes eligible.</p>
+<p>The algorithm therefore applies price–time priority throughout the matching process.</p>
+<section class="callout note"><header>Note — Local selection</header><div class="inside"><p>The matching loop resembles the greedy algorithms studied earlier because it repeatedly selects the best available candidate.</p>
+<p>However, our objective here is to implement a specified matching policy.</p>
+<p>Price–time priority defines which order must be selected. We are not trying to prove that this policy maximises trading volume or some other global objective.</p>
+</div></section><h2 id="d-maintaining-the-order-book" class="section-heading"><span class="letter">D</span><span>Maintaining the order book</span></h2><p>Consider the following sequence of submissions.</p>
+<p>Each submission is processed completely before the next one arrives.</p>
+<table>
+<thead>
+<tr>
+<th align="right">ID</th>
+<th>Side</th>
+<th align="right">Limit price</th>
+<th align="right">Quantity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>Sell</td>
+<td align="right">101</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Sell</td>
+<td align="right">101</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Buy</td>
+<td align="right">103</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Buy</td>
+<td align="right">100</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Sell</td>
+<td align="right">100</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Buy</td>
+<td align="right">101</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<h3 id="orders-at-the-same-price">Orders at the same price</h3><p>The first two orders are both sells.</p>
+<p>There are no resting buyers, so both orders join the sell side at price 101.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/22fcc15e30dadf6c08e7b92e.svg" width="344" alt="Two resting orders at the same price" loading="lazy"><figcaption>Two resting orders at the same price</figcaption></figure><p>Order 3 is willing to buy seven units at a maximum price of 103.</p>
+<p>It first trades five units against order 1.</p>
+<p>Order 1 is completely filled and removed.</p>
+<p>The remaining two units trade against order 2.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Incoming ID</th>
+<th align="right">Resting ID</th>
+<th align="right">Trade price</th>
+<th align="right">Trade quantity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">101</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">101</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<p>Order 3 is now completely filled.</p>
+<p>Order 2 remains at the front of the queue with two units.</p>
+<h3 id="prices-that-do-not-cross">Prices that do not cross</h3><p>Order 4 is a buy with a limit price of 100.</p>
+<p>The lowest ask is 101, so no match is possible.</p>
+<p>Order 4 becomes a resting bid at 100.</p>
+<p>The book now contains:</p>
+<table>
+<thead>
+<tr>
+<th>Side</th>
+<th align="right">Price</th>
+<th>Resting orders</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Buy</td>
+<td align="right">100</td>
+<td>ID 4: 1</td>
+</tr>
+<tr>
+<td>Sell</td>
+<td align="right">101</td>
+<td>ID 2: 2</td>
+</tr>
+</tbody></table>
+<h3 id="resting-an-unfilled-remainder">Resting an unfilled remainder</h3><p>Order 5 offers to sell two units at 100.</p>
+<p>It trades one unit against order 4 at the resting price of 100.</p>
+<p>Order 4 is removed.</p>
+<p>Order 5 still has one unit remaining, so it creates a new sell level at 100.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4fa071ed4766886963d6fe5e.svg" width="318" alt="The sell side now contains two price levels" loading="lazy"><figcaption>The sell side now contains two price levels</figcaption></figure><h3 id="matching-across-price-levels">Matching across price levels</h3><p>Order 6 requests two units at a maximum price of 101.</p>
+<p>The engine first selects the cheapest ask at 100.</p>
+<p>After filling order 5, that price level becomes empty and is removed.</p>
+<p>The engine then selects the next best ask at 101.</p>
+<table>
+<thead>
+<tr>
+<th align="right">Incoming ID</th>
+<th align="right">Resting ID</th>
+<th align="right">Trade price</th>
+<th align="right">Trade quantity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">6</td>
+<td align="right">5</td>
+<td align="right">100</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">2</td>
+<td align="right">101</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<p>Only order 2 remains in the book, with one unit at 101.</p>
+<p>Notice that order 5 traded before order 2 even though it arrived later.</p>
+<p>Price priority takes precedence over time priority.</p>
+<h3 id="order-book-invariants">Order-book invariants</h3><p>As with the LRU cache, we need conditions that describe a valid internal state.</p>
+<section class="callout definition"><header>Definition — Order-book invariant</header><div class="inside"><p>After every successful submission:</p>
+<ul>
+<li>Every resting order has positive remaining quantity.</li>
+<li>Every stored price level contains at least one order.</li>
+<li>Orders within each price level remain in arrival order.</li>
+<li>Every resting order has an accepted ID.</li>
+<li>If both sides are nonempty, the highest bid is strictly less than the lowest ask.</li>
+</ul>
+</div></section><p>The final condition means that no compatible pair of resting orders remains in the book.</p>
+<p>Before an incoming order is allowed to rest, the matching loop must have exhausted every compatible opposing order.</p>
+<p>Consequently, adding its remaining quantity cannot leave crossing prices in the book.</p>
+<h2 id="e-analysing-the-matching-engine" class="section-heading"><span class="letter">E</span><span>Analysing the matching engine</span></h2><p>Let:</p>
+<ul>
+<li>N be the number of resting orders.</li>
+<li>P be the number of distinct resting price levels across both sides.</li>
+<li>T be the number of trades produced by one submission.</li>
+<li>U be the total number of previously accepted order IDs.</li>
+</ul>
+<p>The cost of processing an order depends on how many resting orders it matches and how we maintain the price levels.</p>
+<h3 id="c-ordered-maps">C++ ordered maps</h3><p>C++ provides <code>std::map</code>, an ordered associative container.</p>
+<p>We can configure its ordering so that the first entry always represents the best available price.</p>
+<p>Each price level contains a <code>std::deque</code> of orders.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read the best price level</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Read the first order</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove the first order</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Append an order to a queue</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Erase a price level by iterator</td>
+<td>Amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Find or insert a price level</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log(P+2))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">))</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>Each iteration of the matching loop produces one trade.</p>
+<p>It performs a fixed amount of work and may remove a resting order or price level.</p>
+<p>Only the final unfilled remainder requires a lookup or insertion by price.</p>
+<p>The ordered-book work therefore takes amortised time</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(T+\log(P+2)).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span><p>Checking and recording an order ID adds expected amortised constant time.</p>
+<h3 id="python-dictionaries-and-sorted-lists">Python dictionaries and sorted lists</h3><p>Python&#39;s standard library does not provide an equivalent balanced ordered-map container.</p>
+<p>Instead, we will use a dictionary from price keys to FIFO deques, together with a sorted list of those keys.</p>
+<p>For both sides, the best price key is stored at the end of the sorted list.</p>
+<p>Buy prices use their original values.</p>
+<p>Sell prices use their negated values.</p>
+<p>This allows us to remove the best price using <code>pop()</code> without shifting other entries.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Read the best price key</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Find its queue</td>
+<td>Expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Remove the best price key</td>
+<td>Amortised <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Append or remove an order</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+<tr>
+<td>Insert a new price key</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(P+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>Recall from the searching and arrays chapters that binary search can find an insertion position in logarithmic time.</p>
+<p>However, inserting into an array-based list may still require shifting its elements.</p>
+<p>If the incoming order is completely filled, no new price level is inserted.</p>
+<p>If its remaining quantity rests at an existing price, no sorted-list insertion is needed.</p>
+<p>Only when the remainder creates a new price level do we incur the linear insertion cost.</p>
+<p>Under the usual hashing assumptions, the submission therefore takes expected amortised time</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo>+</mo><mi>P</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T+P+1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><p>in the worst case over price-level insertion positions.</p>
+<h3 id="storage">Storage</h3><p>The book stores N resting orders and P price levels.</p>
+<p>The ID set stores U previously accepted identifiers.</p>
+<p>The total retained storage is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>P</mi><mo>+</mo><mi>U</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">O(N+P+U+1).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span><p>The returned trade list requires an additional <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(T)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mclose">)</span></span></span></span> space.</p>
+<p>The ID set can continue growing even when the number of resting orders remains small.</p>
+<p>This follows from our decision to prohibit reuse of previously accepted IDs.</p>
+<h2 id="f-implementations" class="section-heading"><span class="letter">F</span><span>Implementations</span></h2><p>Both implementations maintain two sides of the order book.</p>
+<p>Buy prices are stored directly, while sell prices are negated.</p>
+<p>The largest stored price key therefore identifies the best price on either side.</p>
+<p>Each price level contains a FIFO queue of resting orders.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -256,10 +638,38 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 78
 79
 80
-81</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cassert&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;deque&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unordered_set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+
 <span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-<span class="hljs-comment">// Match by best price, then by arrival order.</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Order</span> {
     <span class="hljs-type">int</span> id;
     <span class="hljs-type">int</span> remaining;
@@ -273,70 +683,86 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 };
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MatchingEngine</span> {
-    <span class="hljs-comment">// The first buy level has the highest price.</span>
-    std::map&lt;<span class="hljs-type">int</span>, std::list&lt;Order&gt;, std::greater&lt;<span class="hljs-type">int</span>&gt;&gt; bids;
-    <span class="hljs-comment">// The first sell level has the lowest price.</span>
-    std::map&lt;<span class="hljs-type">int</span>, std::list&lt;Order&gt;&gt; asks;
-    std::unordered_set&lt;<span class="hljs-type">int</span>&gt; used_ids;
+    <span class="hljs-keyword">using</span> BookSide = map&lt;<span class="hljs-type">int</span>, deque&lt;Order&gt;, greater&lt;<span class="hljs-type">int</span>&gt;&gt;;
+
+    BookSide bids;
+    BookSide asks;
+
+    unordered_set&lt;<span class="hljs-type">int</span>&gt; used_ids;
+
+    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">crosses</span><span class="hljs-params">(<span class="hljs-type">char</span> side, <span class="hljs-type">int</span> price, <span class="hljs-type">int</span> resting_price)</span> </span>{
+        <span class="hljs-keyword">if</span> (side == <span class="hljs-string">&#x27;B&#x27;</span>) {
+            <span class="hljs-keyword">return</span> price &gt;= resting_price;
+        }
+
+        <span class="hljs-keyword">return</span> price &lt;= resting_price;
+    }
 
 <span class="hljs-keyword">public</span>:
-    <span class="hljs-comment">// Match crossing orders before resting any remaining quantity.</span>
-    <span class="hljs-function">std::vector&lt;Trade&gt; <span class="hljs-title">submit</span><span class="hljs-params">(<span class="hljs-type">int</span> id, <span class="hljs-type">char</span> side, <span class="hljs-type">int</span> price, <span class="hljs-type">int</span> quantity)</span> </span>{
+    <span class="hljs-function">vector&lt;Trade&gt; <span class="hljs-title">submit</span><span class="hljs-params">(
+        <span class="hljs-type">int</span> id, <span class="hljs-type">char</span> side, <span class="hljs-type">int</span> price, <span class="hljs-type">int</span> quantity
+    )</span> </span>{
         <span class="hljs-keyword">if</span> (side != <span class="hljs-string">&#x27;B&#x27;</span> &amp;&amp; side != <span class="hljs-string">&#x27;S&#x27;</span>) {
-            <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;side must be B or S&quot;</span>);
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;invalid side&quot;</span>);
         }
+
         <span class="hljs-keyword">if</span> (price &lt;= <span class="hljs-number">0</span> || quantity &lt;= <span class="hljs-number">0</span>) {
-            <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;price and quantity must be positive&quot;</span>);
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;invalid price or quantity&quot;</span>);
         }
+
         <span class="hljs-keyword">if</span> (!used_ids.<span class="hljs-built_in">insert</span>(id).second) {
-            <span class="hljs-keyword">throw</span> std::<span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;duplicate order ID&quot;</span>);
+            <span class="hljs-keyword">throw</span> <span class="hljs-built_in">invalid_argument</span>(<span class="hljs-string">&quot;duplicate order ID&quot;</span>);
         }
+
+        <span class="hljs-type">bool</span> buying = side == <span class="hljs-string">&#x27;B&#x27;</span>;
+
+        BookSide&amp; own = buying ? bids : asks;
+        BookSide&amp; opposite = buying ? asks : bids;
 
         <span class="hljs-type">int</span> remaining = quantity;
-        std::vector&lt;Trade&gt; trades;
+        vector&lt;Trade&gt; trades;
 
-        <span class="hljs-keyword">if</span> (side == <span class="hljs-string">&#x27;B&#x27;</span>) {
-            <span class="hljs-comment">// Take the oldest order at the lowest eligible ask.</span>
-            <span class="hljs-keyword">while</span> (remaining &gt; <span class="hljs-number">0</span> &amp;&amp; !asks.<span class="hljs-built_in">empty</span>() &amp;&amp; asks.<span class="hljs-built_in">begin</span>()-&gt;first &lt;= price) {
-                <span class="hljs-keyword">auto</span> level = asks.<span class="hljs-built_in">begin</span>();
-                Order&amp; resting = level-&gt;second.<span class="hljs-built_in">front</span>();
-                <span class="hljs-type">int</span> filled = std::<span class="hljs-built_in">min</span>(remaining, resting.remaining);
-                trades.<span class="hljs-built_in">push_back</span>({id, resting.id, level-&gt;first, filled});
-                remaining -= filled;
-                resting.remaining -= filled;
-                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) {
-                    level-&gt;second.<span class="hljs-built_in">pop_front</span>();
-                }
-                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) {
-                    asks.<span class="hljs-built_in">erase</span>(level);
-                }
+        <span class="hljs-keyword">while</span> (remaining &gt; <span class="hljs-number">0</span> &amp;&amp; !opposite.<span class="hljs-built_in">empty</span>()) {
+            <span class="hljs-keyword">auto</span> level = opposite.<span class="hljs-built_in">begin</span>();
+
+            <span class="hljs-type">int</span> best = buying ? -level-&gt;first : level-&gt;first;
+
+            <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">crosses</span>(side, price, best)) {
+                <span class="hljs-keyword">break</span>;
             }
-            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) {
-                bids[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+
+            <span class="hljs-keyword">auto</span>&amp; queue = level-&gt;second;
+            Order&amp; resting = queue.<span class="hljs-built_in">front</span>();
+
+            <span class="hljs-type">int</span> filled = <span class="hljs-built_in">min</span>(remaining, resting.remaining);
+
+            trades.<span class="hljs-built_in">push_back</span>({
+                id, resting.id, best, filled
+            });
+
+            remaining -= filled;
+            resting.remaining -= filled;
+
+            <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) {
+                queue.<span class="hljs-built_in">pop_front</span>();
             }
-        } <span class="hljs-keyword">else</span> {
-            <span class="hljs-comment">// Take the oldest order at the highest eligible bid.</span>
-            <span class="hljs-keyword">while</span> (remaining &gt; <span class="hljs-number">0</span> &amp;&amp; !bids.<span class="hljs-built_in">empty</span>() &amp;&amp; bids.<span class="hljs-built_in">begin</span>()-&gt;first &gt;= price) {
-                <span class="hljs-keyword">auto</span> level = bids.<span class="hljs-built_in">begin</span>();
-                Order&amp; resting = level-&gt;second.<span class="hljs-built_in">front</span>();
-                <span class="hljs-type">int</span> filled = std::<span class="hljs-built_in">min</span>(remaining, resting.remaining);
-                trades.<span class="hljs-built_in">push_back</span>({id, resting.id, level-&gt;first, filled});
-                remaining -= filled;
-                resting.remaining -= filled;
-                <span class="hljs-keyword">if</span> (resting.remaining == <span class="hljs-number">0</span>) {
-                    level-&gt;second.<span class="hljs-built_in">pop_front</span>();
-                }
-                <span class="hljs-keyword">if</span> (level-&gt;second.<span class="hljs-built_in">empty</span>()) {
-                    bids.<span class="hljs-built_in">erase</span>(level);
-                }
-            }
-            <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) {
-                asks[price].<span class="hljs-built_in">push_back</span>({id, remaining});
+
+            <span class="hljs-keyword">if</span> (queue.<span class="hljs-built_in">empty</span>()) {
+                opposite.<span class="hljs-built_in">erase</span>(level);
             }
         }
+
+        <span class="hljs-keyword">if</span> (remaining &gt; <span class="hljs-number">0</span>) {
+            <span class="hljs-type">int</span> key = buying ? price : -price;
+
+            own[key].<span class="hljs-built_in">push_back</span>({id, remaining});
+        }
+
         <span class="hljs-keyword">return</span> trades;
     }
-};</code></pre></div></details><h3 id="python">Python</h3><details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
+};</code></pre></div></details><h3 id="python">Python</h3><p>The <code>BookSide</code> class maintains a dictionary of price levels and a sorted list of their keys.</p>
+<p>The matching engine uses this class to find the best level, remove empty levels and append resting orders.</p>
+<details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
 4
@@ -413,82 +839,139 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 75
 76
 77
-78</pre><pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> insort
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98</pre><pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> insort
 <span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
 
 
-<span class="hljs-comment"># Match by best price, then by arrival order.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Order</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, order_id, remaining</span>):
         <span class="hljs-variable language_">self</span>.<span class="hljs-built_in">id</span> = order_id
         <span class="hljs-variable language_">self</span>.remaining = remaining
 
 
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BookSide</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.levels = {}
+        <span class="hljs-variable language_">self</span>.prices = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">empty</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.prices
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">best</span>(<span class="hljs-params">self</span>):
+        key = <span class="hljs-variable language_">self</span>.prices[-<span class="hljs-number">1</span>]
+        <span class="hljs-keyword">return</span> key, <span class="hljs-variable language_">self</span>.levels[key]
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">append</span>(<span class="hljs-params">self, key, order</span>):
+        <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.levels:
+            <span class="hljs-variable language_">self</span>.levels[key] = deque()
+            insort(<span class="hljs-variable language_">self</span>.prices, key)
+
+        <span class="hljs-variable language_">self</span>.levels[key].append(order)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove_best</span>(<span class="hljs-params">self</span>):
+        key = <span class="hljs-variable language_">self</span>.prices.pop()
+        <span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.levels[key]
+
+
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">MatchingEngine</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-variable language_">self</span>.bids = {}  <span class="hljs-comment"># price -&gt; FIFO deque of orders</span>
-        <span class="hljs-variable language_">self</span>.asks = {}
-        <span class="hljs-variable language_">self</span>.bid_prices = []  <span class="hljs-comment"># sorted from lowest to highest</span>
-        <span class="hljs-variable language_">self</span>.ask_prices = []
+        <span class="hljs-variable language_">self</span>.bids = BookSide()
+        <span class="hljs-variable language_">self</span>.asks = BookSide()
         <span class="hljs-variable language_">self</span>.used_ids = <span class="hljs-built_in">set</span>()
 
-    <span class="hljs-comment"># Match crossing orders before resting any remaining quantity.</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_crosses</span>(<span class="hljs-params">self, side, price, resting_price</span>):
+        <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span>:
+            <span class="hljs-keyword">return</span> price &gt;= resting_price
+
+        <span class="hljs-keyword">return</span> price &lt;= resting_price
+
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">submit</span>(<span class="hljs-params">self, order_id, side, price, quantity</span>):
         <span class="hljs-keyword">if</span> side <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;S&quot;</span>):
-            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;side must be B or S&quot;</span>)
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;invalid side&quot;</span>)
+
         <span class="hljs-keyword">if</span> price &lt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> quantity &lt;= <span class="hljs-number">0</span>:
-            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;price and quantity must be positive&quot;</span>)
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;invalid price or quantity&quot;</span>)
+
         <span class="hljs-keyword">if</span> order_id <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.used_ids:
             <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;duplicate order ID&quot;</span>)
+
         <span class="hljs-variable language_">self</span>.used_ids.add(order_id)
+
+        buying = side == <span class="hljs-string">&quot;B&quot;</span>
+
+        own = <span class="hljs-variable language_">self</span>.bids <span class="hljs-keyword">if</span> buying <span class="hljs-keyword">else</span> <span class="hljs-variable language_">self</span>.asks
+        opposite = <span class="hljs-variable language_">self</span>.asks <span class="hljs-keyword">if</span> buying <span class="hljs-keyword">else</span> <span class="hljs-variable language_">self</span>.bids
 
         remaining = quantity
         trades = []
-        <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span>:
-            opposite = <span class="hljs-variable language_">self</span>.asks
-            opposite_prices = <span class="hljs-variable language_">self</span>.ask_prices
-        <span class="hljs-keyword">else</span>:
-            opposite = <span class="hljs-variable language_">self</span>.bids
-            opposite_prices = <span class="hljs-variable language_">self</span>.bid_prices
 
-        <span class="hljs-comment"># Stop matching when the best price no longer crosses.</span>
-        <span class="hljs-keyword">while</span> remaining &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> opposite_prices:
-            <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span>:
-                best = opposite_prices[<span class="hljs-number">0</span>]
-            <span class="hljs-keyword">else</span>:
-                best = opposite_prices[-<span class="hljs-number">1</span>]
-            <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span> <span class="hljs-keyword">and</span> best &gt; price:
-                <span class="hljs-keyword">break</span>
-            <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;S&quot;</span> <span class="hljs-keyword">and</span> best &lt; price:
+        <span class="hljs-keyword">while</span> remaining &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> opposite.empty():
+            key, queue = opposite.best()
+
+            best = -key <span class="hljs-keyword">if</span> buying <span class="hljs-keyword">else</span> key
+
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>._crosses(side, price, best):
                 <span class="hljs-keyword">break</span>
 
-            queue = opposite[best]
             resting = queue[<span class="hljs-number">0</span>]
             filled = <span class="hljs-built_in">min</span>(remaining, resting.remaining)
-            trades.append((order_id, resting.<span class="hljs-built_in">id</span>, best, filled))
+
+            trades.append((
+                order_id, resting.<span class="hljs-built_in">id</span>, best, filled
+            ))
+
             remaining -= filled
             resting.remaining -= filled
 
             <span class="hljs-keyword">if</span> resting.remaining == <span class="hljs-number">0</span>:
                 queue.popleft()
-            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> queue:
-                <span class="hljs-keyword">del</span> opposite[best]
-                <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span>:
-                    opposite_prices.pop(<span class="hljs-number">0</span>)
-                <span class="hljs-keyword">else</span>:
-                    opposite_prices.pop()
 
-        <span class="hljs-comment"># Rest the unfilled quantity at its limit price.</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> queue:
+                opposite.remove_best()
+
         <span class="hljs-keyword">if</span> remaining &gt; <span class="hljs-number">0</span>:
-            <span class="hljs-keyword">if</span> side == <span class="hljs-string">&quot;B&quot;</span>:
-                own = <span class="hljs-variable language_">self</span>.bids
-                own_prices = <span class="hljs-variable language_">self</span>.bid_prices
-            <span class="hljs-keyword">else</span>:
-                own = <span class="hljs-variable language_">self</span>.asks
-                own_prices = <span class="hljs-variable language_">self</span>.ask_prices
-            <span class="hljs-keyword">if</span> price <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> own:
-                own[price] = deque()
-                insort(own_prices, price)
-            own[price].append(Order(order_id, remaining))
-        <span class="hljs-keyword">return</span> trades</code></pre></div></details><p>The data structures are doing different jobs. Ordered prices tell us which level to visit; FIFO tells us which order at that level goes first; the trade loop updates both quantities until no more compatible units remain.</p>
+            key = price <span class="hljs-keyword">if</span> buying <span class="hljs-keyword">else</span> -price
+
+            own.append(
+                key, Order(order_id, remaining)
+            )
+
+        <span class="hljs-keyword">return</span> trades</code></pre></div></details><h3 id="extending-the-system">Extending the system</h3><p>Our engine can remove completely filled orders from the front of a queue.</p>
+<p>Suppose we also want to support cancellation by order ID.</p>
+<p>A cancelled order could appear anywhere within a price level.</p>
+<p>Searching through every queue to locate it would be inefficient.</p>
+<p>Recall the LRU cache, where a hash map associated each key with its corresponding linked-list node.</p>
+<p>We could use the same approach here.</p>
+<p>A hash map could associate each active order ID with its price level and its corresponding node in a doubly linked list.</p>
+<p>This would allow us to locate and unlink a particular order without searching through the queue.</p>
+<p>We would also need to remove the price level if cancellation leaves it empty.</p>
+<p>This illustrates how adding a new system operation can change which data structures are appropriate.</p>
+<p>We will leave cancellation outside our implementation.</p>
+<p>The matching engine illustrates how a system can maintain several forms of ordering simultaneously.</p>
+<p>Ordered price levels determine which orders have price priority.</p>
+<p>FIFO queues determine which orders have time priority.</p>
+<p>The matching loop updates quantities and removes completed orders while preserving the order-book invariants.</p>
+<p>The choice of data structures follows directly from the operations required by the matching policy.</p>
+<p>In the next lesson, we will build a task scheduler.</p>
+<p>Instead of selecting an order according to price and arrival time, we will select tasks according to priority and whether their dependencies have been satisfied.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Systems-in-Practice/LRU-Cache/">« LRU cache</a></span><span><a rel="next" href="/DSA-Guide/Systems-in-Practice/Task-Scheduler/">Task scheduler »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Systems-in-Practice/Matching-Engine.md">View Markdown source</a></footer></article></main></div></body></html>
