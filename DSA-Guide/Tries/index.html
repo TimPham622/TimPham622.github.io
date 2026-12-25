@@ -7,8 +7,7 @@
 </div></section><p>For example, the prefixes of <code>cat</code> are <code>&quot;&quot;</code>, <code>c</code>, <code>ca</code> and <code>cat</code>.</p>
 <p>The words <code>cat</code>, <code>car</code> and <code>care</code> all share the prefix <code>ca</code>.</p>
 <p>Instead of storing a separate path for each word, we can share the first two character positions and branch only when the next characters differ.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/0b2d38a6876a7e41f5022b86.svg" width="356" alt="Trie containing cat, car, care and dog; highlighted nodes mark complete words" loading="lazy"><figcaption>Trie containing cat, car, care and dog; highlighted nodes mark complete words</figcaption></figure><p>Each node represents the prefix formed by following the path from the root to that node.</p>
-<p>The root represents the empty prefix, denoted by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span>.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/0b2d38a6876a7e41f5022b86.svg" width="356" alt="Trie containing cat, car, care and dog; highlighted nodes mark complete words" loading="lazy"><figcaption>Trie containing cat, car, care and dog; highlighted nodes mark complete words</figcaption></figure><p>Each node represents the prefix formed by following the path from the root to that node. The root represents the empty prefix, denoted by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span></span></span></span>.</p>
 <h3 id="paths-and-complete-words">Paths and complete words</h3><p>The existence of a path does not necessarily mean that its corresponding string is a stored word.</p>
 <table>
 <thead>
@@ -39,8 +38,7 @@
 <td>No</td>
 </tr>
 </tbody></table>
-<p>We therefore store a terminal flag at each node.</p>
-<p>A terminal node marks the end of a stored word. It does not need to be a leaf.</p>
+<p>We therefore store a terminal flag at each node. A terminal node marks the end of a stored word. It does not need to be a leaf.</p>
 <p>For example, the node representing <code>car</code> is terminal even though it has a child representing <code>care</code>.</p>
 <h3 id="representing-a-trie-node">Representing a trie node</h3><p>Unlike a binary tree, a trie node may have many children.</p>
 <p>Each child is identified by the next character in the string.</p>
@@ -81,8 +79,7 @@ FUNCTION follow(prefix)
         p ← p.children[c]
     RETURN p</code></pre></div></details><p>To test exact membership, follow the entire word and check terminal. To test whether a prefix exists, only check that the path exists. If ca exists but ca is not a word, <code>starts_with(&quot;ca&quot;)</code> is true and <code>contains(&quot;ca&quot;)</code> is false.</p>
 <p>To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.</p>
-<h3 id="exact-membership-and-prefix-membership">Exact membership and prefix membership</h3><p>Both operations begin by following a character path.</p>
-<p>They differ in what they require at the endpoint.</p>
+<h3 id="exact-membership-and-prefix-membership">Exact membership and prefix membership</h3><p>Both operations begin by following a character path. They differ in what they require at the endpoint.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -93,10 +90,8 @@ FUNCTION follow(prefix)
     RETURN node ≠ NONE AND node.terminal
 
 FUNCTION starts_with(prefix)
-    RETURN follow(prefix) ≠ NONE</code></pre></div></details><p>Exact membership requires the endpoint to be terminal.</p>
-<p>Prefix membership requires only that the path exists.</p>
-<h2 id="c-autocomplete" class="section-heading"><span class="letter">C</span><span>Autocomplete</span></h2><p>Autocomplete finds stored words extending a given prefix.</p>
-<p>First, follow the prefix from the root. If the path does not exist, there are no matching words.</p>
+    RETURN follow(prefix) ≠ NONE</code></pre></div></details><p>Exact membership requires the endpoint to be terminal. Prefix membership requires only that the path exists.</p>
+<h2 id="c-autocomplete" class="section-heading"><span class="letter">C</span><span>Autocomplete</span></h2><p>Autocomplete finds stored words extending a given prefix. First, follow the prefix from the root. If the path does not exist, there are no matching words.</p>
 <p>Otherwise, perform a depth-first traversal of the subtree rooted at the prefix&#39;s endpoint.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/aaeeeac0b7effedd6b245e53.svg" width="356" alt="The subtree containing all words beginning with ca" loading="lazy"><figcaption>The subtree containing all words beginning with ca</figcaption></figure><p>Whenever we encounter a terminal node, report the word represented by its path.</p>
 <p>For the prefix <code>ca</code>, the matching words are <code>car</code>, <code>care</code> and <code>cat</code>.</p>
