@@ -4,131 +4,623 @@ group: Algorithms
 order: 27
 ---
 
-A minimum spanning tree connects every vertex at minimum total edge cost.
+In [Shortest paths](/DSA-Guide/Shortest-Paths/), we minimised the cost of reaching vertices from a starting vertex.
 
+Suppose instead that we want to connect a collection of buildings using the smallest possible total length of cable. The cost of the entire network matters more than the distance between any particular pair of buildings.
 
-Imagine we're connecting a collection of buildings with cables. Every building needs to be able to communicate with the others, but we don't need a direct cable between every pair. Each possible connection has a cost, and we'd like to choose the cheapest collection of cables that connects everyone.
+This is a minimum spanning tree problem.
+
+We will develop two greedy algorithms for solving it: Kruskal's algorithm, which uses disjoint-set union, and Prim's algorithm, which uses a priority queue.
 
 ## A. Spanning trees
 
-A spanning tree connects all vertices without forming a cycle.
+Consider a connected, weighted, undirected graph.
 
-This is a minimum-cost connection problem. Imagine connecting several buildings with fibre-optic cables. The goal is to make the entire network connected while minimising the amount of cable installed. It is not necessary for every building to have a direct cable to every other building, and the cheapest connected network need not give the shortest route between every pair.
-
-In a connected network, an edge on a cycle can be removed without losing connectivity: the rest of the cycle still provides a route between its endpoints. If all cable costs are positive, a minimum-cost connected network therefore has no cycle. We are looking for a tree that spans every vertex. Minimum spanning tree algorithms solve that tree optimisation problem even when the edge weights are not physical cable lengths.
-
-
-A spanning tree of a connected undirected graph uses all its vertices, remains connected and contains no cycle. It has $V-1$ edges. A minimum spanning tree (MST) has the smallest sum of edge weights among spanning trees.
-
-~~~tikz Four vertices with possible cable costs; chosen edges of costs 1, 2 and 3 form a minimum spanning tree
+~~~tikz A weighted undirected graph with six possible connections
 \begin{tikzpicture}
-\node[dsa node] (a) at (0,1.5) {A};
-\node[dsa node] (b) at (3,1.5) {B};
-\node[dsa node] (c) at (0,0) {C};
-\node[dsa node] (d) at (3,0) {D};
-\draw[dsa edge,very thick,dsaamberedge] (a)--node[above]{1}(b);
-\draw[dsa edge,very thick,dsaamberedge] (a)--node[left]{2}(c);
-\draw[dsa edge,very thick,dsaamberedge] (b)--node[right]{3}(d);
-\draw[dsa edge] (b)--node[above left]{4}(c);
-\draw[dsa edge] (c)--node[below]{5}(d);
+  \node[dsa node] (a) at (0,2) {A};
+  \node[dsa node] (b) at (3,2) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (3,0) {D};
+
+  \draw[dsa edge] (a)--node[above]{1}(b);
+  \draw[dsa edge] (a)--node[left]{2}(c);
+  \draw[dsa edge] (b)--node[above left]{3}(c);
+  \draw[dsa edge] (b)--node[right]{4}(d);
+  \draw[dsa edge] (c)--node[below]{5}(d);
+  \draw[dsa edge]
+    (a) to[bend right=65] node[below left]{10}(d);
 \end{tikzpicture}
 ~~~
 
-Add the selected costs and we get 6. Compare this with the shortest-path trees we used before. There we were interested in the distance from one starting vertex to each of the others. Here we're minimising the total cost of the selected connections, regardless of how long the individual routes are.
+We do not need every edge to keep the graph connected.
 
-## B. The safe edge idea
+An edge belonging to a cycle can be removed without disconnecting the graph, because the remainder of the cycle still connects its endpoints.
 
-A safe edge can be added without ruling out a minimum spanning tree.
+Repeatedly removing cycle edges eventually leaves a connected graph without cycles.
 
-Suppose a group of buildings has already been connected and must now be joined to the rest. Every complete network must contain at least one edge crossing the boundary. If an expensive crossing is chosen, there is a natural question: can we replace it with a cheaper crossing while keeping the network connected? The exchange argument answers yes for the chosen cut and an appropriate tree. It is the same principle as comparing two feasible solutions with one changed decision.
+::: definition Spanning tree
+A spanning tree of a connected undirected graph is a subgraph that contains every vertex, is connected and contains no cycles.
+:::
 
-~~~tikz A cut divides vertices into two groups; crossing edges compete to connect them
+Recall from [Tree structure](/DSA-Guide/Trees/Structure/) that a tree containing V vertices has exactly V-1 edges.
+
+Different spanning trees can have different total weights.
+
+~~~tikz Two spanning trees of the same graph with different total costs
 \begin{tikzpicture}
-\draw[dsa edge,dashed] (0,-1.5)--(0,1.8);
-\node[dsa node] (a) at (-2,1){A};
-\node[dsa node] (b) at (-1,-.8){B};
-\node[dsa node] (c) at (1,1){C};
-\node[dsa node] (d) at (2,-.8){D};
-\draw[dsa edge] (a)--(b) (c)--(d);
-\draw[dsa edge,very thick,dsaamberedge] (a)--node[above]{2}(c);
-\draw[dsa edge] (b)--node[below]{5}(d);
-\node[font=\small] at (-1.5,-1.7){One side};
-\node[font=\small] at (1.5,-1.7){Other side};
+  \node[dsa node] (a) at (0,2) {A};
+  \node[dsa node] (b) at (2.5,2) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (2.5,0) {D};
+
+  \draw[dsa edge] (a)--node[above]{1}(b);
+  \draw[dsa edge] (a)--node[left]{2}(c);
+  \draw[dsa edge] (b)--node[right]{4}(d);
+
+  \node[font=\small] at (1.25,-.8)
+    {Total weight: 7};
+
+  \begin{scope}[xshift=4.5cm]
+    \node[dsa node] (e) at (0,2) {A};
+    \node[dsa node] (f) at (2.5,2) {B};
+    \node[dsa node] (g) at (0,0) {C};
+    \node[dsa node] (h) at (2.5,0) {D};
+
+    \draw[dsa edge] (e)--node[left]{2}(g);
+    \draw[dsa edge] (g)--node[above left]{3}(f);
+    \draw[dsa edge] (g)--node[below]{5}(h);
+
+    \node[font=\small] at (1.25,-.8)
+      {Total weight: 10};
+  \end{scope}
 \end{tikzpicture}
 ~~~
 
+::: definition Minimum spanning tree
+A minimum spanning tree (MST) is a spanning tree whose total edge weight is as small as possible.
+:::
 
-Divide the vertices into two groups. An edge crossing between the groups connects one side to the other. If we choose the cheapest crossing edge, there is an MST containing it (provided the cut does not split any edge we have already committed to).
+For a spanning tree T, its total weight is
 
-To see why, start with an MST not containing the chosen edge. Adding the edge creates a cycle. That cycle must cross the boundary again, so it contains another crossing edge. Remove that other edge. Connectivity is preserved, and the cost cannot increase because the new edge was cheapest. This exchange argument explains why the greedy algorithms below work.
+$$
+w(T)=\sum_{e\in T}w(e).
+$$
 
-## C. Prim's algorithm
+Our objective is to minimise this sum over all possible spanning trees.
 
-Prim's algorithm grows a tree using the cheapest edge crossing its boundary.
+### Spanning trees and shortest-path trees
 
-Imagine extending an existing connected cable installation one building at a time. Only cables with exactly one endpoint in the connected region can expand it. The cheapest among those cables is the next candidate. Prim remembers the expanding region, while its priority queue maintains possible additions. Kruskal takes a different approach: consider cables in cost order across the entire site and refuse a cable whose endpoints are already connected. Both approaches are justified by the same safe-edge reasoning, not by a rule that every cheapest edge is always useful.
+These are different optimisation problems.
 
+| Shortest-path tree | Minimum spanning tree |
+| --- | --- |
+| Has a designated starting vertex. | Does not require a starting vertex. |
+| Minimises distances from the starting vertex. | Minimises the total weight of selected edges. |
+| Preserves shortest routes from the source. | May contain routes that are longer than the original shortest routes. |
 
-Start at any vertex. Keep a group of vertices already included in the tree. Choose the cheapest edge that crosses from the included group to a new vertex. A min-heap stores candidate edges.
+A minimum spanning tree need not preserve the shortest path between any particular pair of vertices.
 
-| Included before choice | Cheapest crossing edge | Included afterwards |
-| --- | --- | --- |
-| A | A–$B$, 1 | A,$B$ |
-| A,$B$ | A–$C$, 2 | A,$B$,$C$ |
-| A,$B$,$C$ | $B$–$D$, 3 | A,$B$,$C$,$D$ |
+If the graph is disconnected, no spanning tree exists. We can instead find a minimum spanning forest, containing a minimum spanning tree for each connected component.
 
-~~~pseudocode
-pq ← MIN_HEAP containing (0,start)
-seen ← V false values
-total ← 0
-WHILE pq not empty
-    (weight,u) ← POP_MIN(pq)
-    IF seen[u]
-        CONTINUE
-    seen[u] ← true
-    total ← total+weight
-    FOR EACH (v,w) IN adj[u]
-        IF NOT seen[v]
-            PUSH (w,v) INTO pq
-IF some vertex is not seen
-    RETURN NO_SPANNING_TREE
-RETURN total
+## B. The cut property
+
+In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we established that a greedy choice is safe when it can be included in an optimal solution without undoing earlier choices.
+
+For minimum spanning trees, we use the boundaries between groups of vertices to identify safe edges.
+
+### Cuts
+
+::: definition Cut
+A cut divides the vertices of a graph into two nonempty, disjoint sets S and V \ S.
+
+An edge crosses the cut if its endpoints belong to different sides.
+:::
+
+~~~tikz Two sides of a cut with three crossing edges
+\begin{tikzpicture}
+  \draw[dsa edge,dashed] (0,-1.5)--(0,2);
+
+  \node[dsa node] (a) at (-2,1.3) {A};
+  \node[dsa node] (b) at (-2,-.8) {B};
+  \node[dsa node] (c) at (2,1.3) {C};
+  \node[dsa node] (d) at (2,-.8) {D};
+
+  \draw[dsa edge] (a)--(b);
+  \draw[dsa edge] (c)--(d);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[above]{2}(c);
+
+  \draw[dsa edge] (b)--node[below]{5}(d);
+  \draw[dsa edge] (b)--node[above left]{4}(c);
+
+  \node[font=\small] at (-2,-1.7) {$S$};
+  \node[font=\small] at (2,-1.7) {$V\setminus S$};
+\end{tikzpicture}
 ~~~
 
-The artificial first edge of cost zero adds the start vertex. A heap entry stores the weight of a single edge, not a path distance; this is the difference from Dijkstra. We can also keep its source to reconstruct the actual selected edges. Time is $O((V+E) \log(E+2))$ with the lazy heap.
+Every spanning tree must contain at least one edge crossing this cut.
 
-## D. Kruskal's algorithm
+Otherwise, vertices on opposite sides would remain disconnected.
 
-Kruskal's algorithm considers edges by increasing weight and skips cycles.
+The cheapest crossing edge has weight 2.
 
-Sort every edge by weight. Initially each vertex is a separate group. For each edge in order, accept it only if its endpoints belong to different groups. A DSU tells us whether the connection would close a cycle.
+### Why the cheapest crossing edge is safe
 
-~~~pseudocode
-SORT edges by increasing weight
-dsu ← DISJOINT_SETS(V)
-total ← 0
-FOR EACH (u,v,w) IN edges
-    IF dsu.UNION(u,v)
-        total ← total+w
-IF dsu has more than one group
-    RETURN NO_SPANNING_TREE
-RETURN total
+Suppose we have already selected some edges that belong to a minimum spanning tree.
+
+Choose a cut that none of these selected edges crosses.
+
+Let e be a minimum-weight edge crossing that cut.
+
+We want to show that e can be added without excluding every optimal solution.
+
+Take a minimum spanning tree T containing all previously selected edges.
+
+If T already contains e, the choice is safe.
+
+Otherwise, adding e to T creates exactly one cycle.
+
+~~~tikz Adding the cheaper crossing edge creates a cycle
+\begin{tikzpicture}
+  \draw[dsa edge,dashed] (0,-1.5)--(0,2);
+
+  \node[dsa node] (a) at (-2,1.3) {A};
+  \node[dsa node] (b) at (-2,-.8) {B};
+  \node[dsa node] (c) at (2,1.3) {C};
+  \node[dsa node] (d) at (2,-.8) {D};
+
+  \draw[dsa edge,very thick] (a)--(b);
+  \draw[dsa edge,very thick] (c)--(d);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[above]{$e:2$}(c);
+
+  \draw[dsa edge,dsaamberedge,very thick,dashed]
+    (b)--node[below]{$f:5$}(d);
+\end{tikzpicture}
 ~~~
 
-When an edge joins two different groups, it is the cheapest remaining way to cross the boundary of at least one of those groups. The safe edge argument applies. Edges inside a group add no connectivity and would create a cycle. With $E$ edges, sorting costs $O(E \log(E+1))$, with near-constant amortised DSU operations. Both algorithms accept negative weights and ties. Several MSTs may share the same total cost.
+Because e crosses the cut, the cycle must contain another crossing edge f that returns to the original side.
 
-If the graph is disconnected, no single spanning tree exists. Kruskal naturally produces a minimum spanning forest; the teaching implementations report missing results instead.
+Remove f.
 
-Try [VisuAlgo minimum spanning trees](https://visualgo.net/en/mst).
+The graph remains connected and no longer contains the cycle, so it is again a spanning tree.
 
-## E. Implementations
+Its total weight is
 
-Each edge appears once in the edge list and twice in the undirected adjacency list. Both functions return total cost (not the list of selected edges); add a source field to heap entries or record accepted DSU edges if the actual tree is needed. An empty graph has total cost zero by convention.
+$$
+w(T')=w(T)+w(e)-w(f).
+$$
+
+Since e was a cheapest crossing edge,
+
+$$
+w(e)\leq w(f).
+$$
+
+Therefore,
+
+$$
+w(T')\leq w(T).
+$$
+
+The original tree was already optimal, so the replacement tree must also be optimal.
+
+Furthermore, removing f does not undo an earlier choice, because none of the previously selected edges crosses this cut.
+
+::: definition Cut property
+If a cut is not crossed by any previously selected edge, a minimum-weight edge crossing that cut is safe to add, provided the previously selected edges belong to some minimum spanning tree.
+:::
+
+This exchange argument provides the justification for both Kruskal's and Prim's algorithms.
+
+The algorithms differ in how they choose the cut and locate its cheapest crossing edge.
+
+
+## C. Kruskal's algorithm
+
+In [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/), we constructed a spanning forest by accepting edges only when they joined different components.
+
+That procedure prevented cycles, but it did not consider edge weights.
+
+Kruskal's algorithm extends it by processing edges in increasing weight order.
+
+### Choosing edges
+
+Initially, every vertex belongs to a separate component.
+
+For each edge in increasing weight order:
+
+- If its endpoints belong to different components, accept it and merge those components.
+- If its endpoints already belong to the same component, skip it.
+
+Return to the graph from Section A.
+
+| Edge | Weight | Decision | Number of components |
+| --- | ---: | --- | ---: |
+| Initial state | — | — | 4 |
+| A–B | 1 | Accept | 3 |
+| A–C | 2 | Accept | 2 |
+| B–C | 3 | Reject | 2 |
+| B–D | 4 | Accept | 1 |
+
+The edge B–C is rejected because A, B and C already belong to the same component.
+
+~~~tikz The third edge would create a cycle and is rejected
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,2) {A};
+  \node[dsa node] (b) at (3,2) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (3,0) {D};
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[above]{1}(b);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[left]{2}(c);
+
+  \draw[dsa edge,dsaamberedge,very thick,dashed]
+    (b)--node[above left]{3}(c);
+
+  \draw[dsa edge] (b)--node[right]{4}(d);
+  \draw[dsa edge] (c)--node[below]{5}(d);
+
+  \node[font=\small] at (1.5,-.8)
+    {Reject B--C};
+\end{tikzpicture}
+~~~
+
+After accepting B–D, all vertices belong to one component.
+
+The selected edges form a minimum spanning tree.
+
+~~~tikz The completed minimum spanning tree
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,2) {A};
+  \node[dsa node] (b) at (3,2) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (3,0) {D};
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[above]{1}(b);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[left]{2}(c);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (b)--node[right]{4}(d);
+
+  \node[font=\small] at (1.5,-.8)
+    {Total weight: 7};
+\end{tikzpicture}
+~~~
+
+### Why the choice is safe
+
+Suppose Kruskal is considering an edge e joining two different components.
+
+Let S contain all vertices in the component of one endpoint.
+
+No previously accepted edge crosses the boundary of S. Otherwise, that edge would already have merged S with another component.
+
+The current edge e crosses this cut.
+
+There cannot be a strictly cheaper crossing edge that was skipped earlier.
+
+Any earlier edge crossing the current cut would also have joined different components when it was examined, because components only merge and never split.
+
+It would therefore have been accepted.
+
+Consequently, e is a minimum-weight edge crossing this cut.
+
+The cut property establishes that accepting e is safe.
+
+### The algorithm
+
+We can reuse the DSU structure from the previous chapter directly.
+
+Its `unite` operation returns true precisely when two different components are merged.
+
+~~~pseudocode
+FUNCTION kruskal(V,edges)
+    SORT edges by increasing weight
+
+    dsu ← DSU(V)
+    chosen ← []
+    total ← 0
+
+    FOR EACH (u,v,weight) IN edges
+        IF dsu.unite(u,v)
+            APPEND (u,v,weight) TO chosen
+            total ← total + weight
+
+            IF dsu.groups = 1
+                BREAK
+
+    IF dsu.groups > 1
+        RETURN NONE
+
+    RETURN (total,chosen)
+~~~
+
+The algorithm stops when all vertices belong to one component.
+
+Every successful union reduces the component count by one, so a completed spanning tree contains exactly V-1 accepted edges.
+
+### Time and space
+
+Initialising DSU takes $\Theta(V)$ time.
+
+Sorting E edges takes $O(E\log(E+1))$ time.
+
+Processing the edges requires at most E union operations, with a total amortised cost of
+
+$$
+O(E\alpha(V)).
+$$
+
+Sorting dominates this term, giving an overall running time of
+
+$$
+O(V+E\log(E+1)).
+$$
+
+For a connected simple graph, this is commonly written as
+
+$$
+O(E\log V).
+$$
+
+DSU and the selected edges require $O(V)$ storage.
+
+If we create a separate sorted copy of the edge list, that requires another $O(E)$ space.
+
+### Disconnected graphs
+
+If the graph is disconnected, Kruskal cannot reduce the number of components to one.
+
+However, the accepted edges still form a minimum spanning forest.
+
+Our implementation reports that no spanning tree exists. Returning the forest instead would require removing the final connectivity check.
+
+## D. Prim's algorithm
+
+Kruskal considers edges throughout the entire graph, gradually merging separate components.
+
+Prim's algorithm instead maintains one growing tree.
+
+Start at any vertex. Repeatedly select the cheapest edge connecting a vertex already in the tree to a vertex outside it.
+
+### Growing the tree
+
+Let S be the set of vertices already included.
+
+Every candidate edge crosses the cut between S and the remaining vertices.
+
+~~~tikz Prim selects the cheapest edge leaving the included vertices
+\begin{tikzpicture}
+  \draw[dsa edge,dashed,rounded corners=10pt]
+    (-.65,1.35) rectangle (3.65,2.65);
+
+  \node[dsa node,dsa highlight] (a) at (0,2) {A};
+  \node[dsa node,dsa highlight] (b) at (3,2) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (3,0) {D};
+
+  \draw[dsa edge,very thick] (a)--node[above]{1}(b);
+
+  \draw[dsa edge,dsablueedge,very thick]
+    (a)--node[left]{2}(c);
+
+  \draw[dsa edge] (b)--node[above left]{3}(c);
+  \draw[dsa edge] (b)--node[right]{4}(d);
+  \draw[dsa edge] (c)--node[below]{5}(d);
+
+  \node[font=\small] at (1.5,3) {Included vertices};
+\end{tikzpicture}
+~~~
+
+Starting at A, the choices are:
+
+| Included vertices | Selected edge | Weight |
+| --- | --- | ---: |
+| A | A–B | 1 |
+| A, B | A–C | 2 |
+| A, B, C | B–D | 4 |
+
+Every selected edge introduces exactly one new vertex.
+
+It therefore cannot create a cycle.
+
+All previously selected edges lie entirely inside S. None crosses its boundary.
+
+The cheapest edge leaving S is consequently safe by the cut property.
+
+### Maintaining candidate edges
+
+We could search every edge to find the cheapest crossing edge after each addition.
+
+Instead, we maintain candidates using a minimum-priority queue.
+
+Whenever a new vertex joins the tree, insert its edges leading to vertices outside the tree.
+
+Each heap entry stores
+
+$$
+(\text{weight},\text{source},\text{destination}).
+$$
+
+An entry may become unnecessary while it waits in the heap.
+
+For example, after accepting A–C, the previously inserted edge B–C no longer leads to a new vertex.
+
+We can leave this entry in the heap and skip it when removed.
+
+This resembles the lazy-heap approach used in Dijkstra's algorithm.
+
+### The algorithm
+
+~~~pseudocode
+FUNCTION prim(adj,start)
+    seen ← V false values
+    pq ← MIN_HEAP containing (0,NONE,start)
+
+    chosen ← []
+    total ← 0
+    count ← 0
+
+    WHILE NOT pq.EMPTY()
+        (weight,u,v) ← pq.POP_MIN()
+
+        IF seen[v]
+            CONTINUE
+
+        seen[v] ← true
+        count ← count + 1
+
+        IF u ≠ NONE
+            APPEND (u,v,weight) TO chosen
+            total ← total + weight
+
+        FOR EACH (next,cost) IN adj[v]
+            IF NOT seen[next]
+                pq.PUSH((cost,v,next))
+
+    IF count ≠ V
+        RETURN NONE
+
+    RETURN (total,chosen)
+~~~
+
+The initial entry has no source because the starting vertex does not require an edge to join the tree.
+
+If the heap becomes empty before every vertex is included, the graph is disconnected.
+
+### Prim and Dijkstra
+
+The two algorithms use similar data structures but different priorities.
+
+~~~tikz Dijkstra compares accumulated path costs while Prim compares individual edge costs
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,0) {A};
+  \node[dsa node] (b) at (2,0) {B};
+  \node[dsa node] (c) at (4,0) {C};
+
+  \draw[dsa edge] (a)--node[above]{5}(b);
+  \draw[dsa edge] (b)--node[above]{2}(c);
+
+  \node[font=\small] at (2,-.8)
+    {Dijkstra: $5+2=7$};
+
+  \node[font=\small] at (2,-1.4)
+    {Prim: $2$};
+\end{tikzpicture}
+~~~
+
+| Dijkstra | Prim |
+| --- | --- |
+| Priority is total distance from the source. | Priority is the weight of a single edge. |
+| Maintains tentative distances. | Maintains candidate crossing edges. |
+| Discards outdated distance entries. | Discards edges leading to included vertices. |
+| Requires nonnegative weights. | Permits negative weights. |
+
+Prim does not need to accumulate a path cost when inserting a candidate.
+
+It is choosing the next connection, rather than finding the cheapest route from the starting vertex.
+
+### Time and space
+
+Every vertex joins the tree at most once.
+
+Each adjacency list is examined when its vertex joins.
+
+Across the graph, this requires $O(V+E)$ work.
+
+There are at most $E+1$ heap insertions, including the initial entry.
+
+The total running time is therefore
+
+$$
+O(V+(E+1)\log(E+2)).
+$$
+
+For a connected simple graph, this is commonly written as
+
+$$
+O(E\log V).
+$$
+
+The visited array and selected edges require $O(V)$ space.
+
+The lazy heap may contain $O(E+1)$ entries, giving total auxiliary space of $O(V+E)$.
+
+
+### E. Implementations
+
+Kruskal uses an edge list, because it processes edges in sorted order.
+
+Prim uses a weighted adjacency list, because it examines the neighbours of each newly included vertex.
+
+Both functions return the total weight and the selected edges.
+
+If no spanning tree exists, they return no result.
+
+For an empty graph, we return zero cost and an empty edge list by convention.
 
 ### C++17
+
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+struct DSU {
+    vector<int> parent;
+    vector<int> size;
+    int groups;
+
+    DSU(int n) : parent(n), size(n, 1), groups(n) {
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int x) {
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]);
+        }
+
+        return parent[x];
+    }
+
+    bool unite(int a, int b) {
+        a = find(a);
+        b = find(b);
+
+        if (a == b) {
+            return false;
+        }
+
+        if (size[a] < size[b]) {
+            swap(a, b);
+        }
+
+        parent[b] = a;
+        size[a] += size[b];
+        groups--;
+
+        return true;
+    }
+
+    bool connected(int a, int b) {
+        return find(a) == find(b);
+    }
+
+    int component_size(int x) {
+        return size[find(x)];
+    }
+};
 
 struct Edge {
     int u;
@@ -136,183 +628,421 @@ struct Edge {
     int weight;
 };
 
+using Graph = vector<vector<pair<int, int>>>;
+using Result = pair<long long, vector<Edge>>;
+
 bool lighter(const Edge& a, const Edge& b) {
     return a.weight < b.weight;
 }
 
-// Build a spanning tree without creating cycles.
-struct DSU {
-    vector<int> p, s;
+optional<Result> kruskal(int n, vector<Edge> edges) {
+    sort(edges.begin(), edges.end(), lighter);
 
-    DSU(int n) : p(n), s(n, 1) {
-        for (int i = 0; i < n; i++) {
-            p[i] = i;
-        }
-    }
-
-    // Compress the path to the representative.
-    int find(int x) {
-        if (p[x] != x) {
-            p[x] = find(p[x]);
-        }
-        return p[x];
-    }
-
-    // Join distinct components only.
-    bool join(int a, int b) {
-        a = find(a);
-        b = find(b);
-        if (a == b) {
-            return false;
-        }
-        if (s[a] < s[b]) {
-            swap(a, b);
-        }
-        p[b] = a;
-        s[a] += s[b];
-        return true;
-    }
-};
-
-// Consider edges in increasing weight order.
-optional<long long> kruskal(int n, vector<Edge> e) {
-    sort(e.begin(), e.end(), lighter);
-    DSU d(n);
+    DSU dsu(n);
+    vector<Edge> chosen;
     long long total = 0;
-    int count = 0;
-    for (const Edge& edge : e) {
-        if (d.join(edge.u, edge.v)) {
+
+    for (const Edge& edge : edges) {
+        if (dsu.unite(edge.u, edge.v)) {
+            chosen.push_back(edge);
             total += edge.weight;
-            count++;
-        }
-    }
-    if (n > 0 && count != n - 1) {
-        return nullopt;
-    }
-    return total;
-}
 
-// Extend the tree using the cheapest crossing edge.
-optional<long long> prim(int n, const vector<Edge>& e) {
-    if (!n) {
-        return 0;
-    }
-    vector<vector<pair<int, int>>> g(n);
-    for (const Edge& edge : e) {
-        g[edge.u].push_back({edge.v, edge.weight});
-        g[edge.v].push_back({edge.u, edge.weight});
-    }
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> q;
-    vector<bool> seen(n);
-    q.push({0, 0});
-    long long total = 0;
-    int count = 0;
-    while (!q.empty()) {
-        pair<int, int> entry = q.top();
-        q.pop();
-        int weight = entry.first;
-        int u = entry.second;
-        if (seen[u]) {
-            continue;
-        }
-        seen[u] = true;
-        total += weight;
-        count++;
-        for (const pair<int, int>& edge : g[u]) {
-            int v = edge.first;
-            int cost = edge.second;
-            if (!seen[v]) {
-                q.push({cost, v});
+            if (dsu.groups == 1) {
+                break;
             }
         }
     }
+
+    if (dsu.groups > 1) {
+        return nullopt;
+    }
+
+    return Result{total, chosen};
+}
+
+optional<Result> prim(const Graph& adj, int start = 0) {
+    int n = adj.size();
+
+    if (n == 0) {
+        return Result{0, {}};
+    }
+
+    vector<bool> seen(n, false);
+    vector<Edge> chosen;
+
+    using Entry = tuple<int, int, int>;
+
+    priority_queue<
+        Entry,
+        vector<Entry>,
+        greater<Entry>
+    > pq;
+
+    pq.push({0, -1, start});
+
+    long long total = 0;
+    int count = 0;
+
+    while (!pq.empty()) {
+        auto [weight, u, v] = pq.top();
+        pq.pop();
+
+        if (seen[v]) {
+            continue;
+        }
+
+        seen[v] = true;
+        count++;
+
+        if (u != -1) {
+            chosen.push_back({u, v, weight});
+            total += weight;
+        }
+
+        for (auto [next, cost] : adj[v]) {
+            if (!seen[next]) {
+                pq.push({cost, v, next});
+            }
+        }
+    }
+
     if (count != n) {
         return nullopt;
     }
-    return total;
+
+    return Result{total, chosen};
+}
+
+Graph make_adjacency_list(
+    int n,
+    const vector<Edge>& edges
+) {
+    Graph adj(n);
+
+    for (const Edge& edge : edges) {
+        adj[edge.u].push_back({edge.v, edge.weight});
+        adj[edge.v].push_back({edge.u, edge.weight});
+    }
+
+    return adj;
 }
 ~~~
 
 ~~~cpp-test
 int main() {
-    vector<Edge> e{{0, 1, 1}, {0, 2, 2}, {1, 3, 3}, {1, 2, 4}, {2, 3, 5}};
-    assert(prim(4, e) == 6 && kruskal(4, e) == 6);
-    assert(!prim(5, e) && !kruskal(5, e));
-    assert(prim(0, {}) == 0 && kruskal(0, {}) == 0);
-    assert(prim(2, {{0, 1, -3}}) == -3 && kruskal(2, {{0, 1, -3}}) == -3);
+    vector<Edge> edges{
+        {0, 1, 1},
+        {0, 2, 2},
+        {1, 2, 3},
+        {1, 3, 4},
+        {2, 3, 5},
+        {0, 3, 10}
+    };
+
+    Graph adj = make_adjacency_list(4, edges);
+
+    auto k = kruskal(4, edges);
+    auto p = prim(adj);
+
+    assert(k.has_value());
+    assert(p.has_value());
+
+    assert(k->first == 7);
+    assert(p->first == 7);
+
+    assert(k->second.size() == 3);
+    assert(p->second.size() == 3);
+
+    // Prim can start at any vertex.
+    assert(prim(adj, 3)->first == 7);
+
+    // Disconnected graph.
+    assert(!kruskal(5, edges));
+    assert(!prim(make_adjacency_list(5, edges)));
+
+    // Negative weights.
+    vector<Edge> negative{
+        {0, 1, -3},
+        {1, 2, 2},
+        {0, 2, 4}
+    };
+
+    assert(kruskal(3, negative)->first == -1);
+    assert(prim(make_adjacency_list(3, negative))->first == -1);
+
+    // Equal weights.
+    vector<Edge> equal{
+        {0, 1, 1},
+        {1, 2, 1},
+        {0, 2, 1}
+    };
+
+    assert(kruskal(3, equal)->first == 2);
+    assert(prim(make_adjacency_list(3, equal))->first == 2);
+
+    // Single vertex.
+    assert(kruskal(1, {})->first == 0);
+    assert(prim(Graph(1))->first == 0);
+
+    // Empty graph.
+    assert(kruskal(0, {})->first == 0);
+    assert(prim(Graph(0))->first == 0);
 }
 ~~~
 
+The DSU class is unchanged from the previous chapter.
+
+Kruskal uses its `unite` operation to decide whether an edge can be accepted.
+
+Prim stores tuples containing the edge weight, source and destination. The weight is the first component, so it determines the priority.
+
+We use `long long` for the total weight because adding several integer edge weights may exceed the range of `int`.
+
 ### Python
+
 ~~~python
 import heapq
 
 
-# Consider edges in increasing weight order.
+class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.groups = n
+
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+
+        return self.parent[x]
+
+    def unite(self, a, b):
+        a = self.find(a)
+        b = self.find(b)
+
+        if a == b:
+            return False
+
+        if self.size[a] < self.size[b]:
+            a, b = b, a
+
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.groups -= 1
+
+        return True
+
+    def connected(self, a, b):
+        return self.find(a) == self.find(b)
+
+    def component_size(self, x):
+        return self.size[self.find(x)]
+
+
 def kruskal(n, edges):
-    p = list(range(n))
-    s = [1] * n
+    dsu = DSU(n)
+    chosen = []
+    total = 0
 
-    # Compress the path to the representative.
-    def find(x):
-        if p[x] != x:
-            p[x] = find(p[x])
-        return p[x]
+    for u, v, weight in sorted(edges, key=lambda e: e[2]):
+        if dsu.unite(u, v):
+            chosen.append((u, v, weight))
+            total += weight
 
-    def weight(edge):
-        return edge[2]
+            if dsu.groups == 1:
+                break
 
+    if dsu.groups > 1:
+        return None
+
+    return total, chosen
+
+
+def prim(adj, start=0):
+    n = len(adj)
+
+    if n == 0:
+        return 0, []
+
+    seen = [False] * n
+    chosen = []
+
+    pq = [(0, -1, start)]
     total = 0
     count = 0
-    for u, v, w in sorted(edges, key=weight):
-        a, b = find(u), find(v)
-        if a == b:
-            continue
-        if s[a] < s[b]:
-            a, b = b, a
-        p[b] = a
-        s[a] += s[b]
-        total += w
-        count += 1
-    if n > 0 and count != n - 1:
-        return None
-    return total
 
+    while pq:
+        weight, u, v = heapq.heappop(pq)
 
-# Extend the tree using the cheapest crossing edge.
-def prim(n, edges):
-    if n == 0:
-        return 0
-    g = []
-    for i in range(n):
-        g.append([])
-    for u, v, w in edges:
-        g[u].append((v, w))
-        g[v].append((u, w))
-    seen = [False] * n
-    q = [(0, 0)]
-    total = count = 0
-    while q:
-        w, u = heapq.heappop(q)
-        if seen[u]:
+        if seen[v]:
             continue
-        seen[u] = True
-        total += w
+
+        seen[v] = True
         count += 1
-        for v, c in g[u]:
-            if not seen[v]:
-                heapq.heappush(q, (c, v))
+
+        if u != -1:
+            chosen.append((u, v, weight))
+            total += weight
+
+        for next_vertex, cost in adj[v]:
+            if not seen[next_vertex]:
+                heapq.heappush(
+                    pq, (cost, v, next_vertex)
+                )
+
     if count != n:
         return None
-    return total
+
+    return total, chosen
+
+
+def make_adjacency_list(n, edges):
+    adj = [[] for _ in range(n)]
+
+    for u, v, weight in edges:
+        adj[u].append((v, weight))
+        adj[v].append((u, weight))
+
+    return adj
 ~~~
 
 ~~~python-test
-e = [(0, 1, 1), (0, 2, 2), (1, 3, 3), (1, 2, 4), (2, 3, 5)]
-assert prim(4, e) == kruskal(4, e) == 6
-assert prim(5, e) is None and kruskal(5, e) is None
-assert prim(0, []) == kruskal(0, []) == 0
-assert prim(2, [(0, 1, -3)]) == kruskal(2, [(0, 1, -3)]) == -3
+edges = [
+    (0, 1, 1),
+    (0, 2, 2),
+    (1, 2, 3),
+    (1, 3, 4),
+    (2, 3, 5),
+    (0, 3, 10)
+]
+
+adj = make_adjacency_list(4, edges)
+
+k_total, k_edges = kruskal(4, edges)
+p_total, p_edges = prim(adj)
+
+assert k_total == p_total == 7
+assert len(k_edges) == len(p_edges) == 3
+
+# Prim can start at any vertex.
+assert prim(adj, 3)[0] == 7
+
+# Disconnected graph.
+assert kruskal(5, edges) is None
+assert prim(make_adjacency_list(5, edges)) is None
+
+# Negative weights.
+negative = [
+    (0, 1, -3),
+    (1, 2, 2),
+    (0, 2, 4)
+]
+
+assert kruskal(3, negative)[0] == -1
+assert prim(make_adjacency_list(3, negative))[0] == -1
+
+# Equal weights.
+equal = [
+    (0, 1, 1),
+    (1, 2, 1),
+    (0, 2, 1)
+]
+
+assert kruskal(3, equal)[0] == 2
+assert prim(make_adjacency_list(3, equal))[0] == 2
+
+# Single vertex.
+assert kruskal(1, []) == (0, [])
+assert prim([[]]) == (0, [])
+
+# Empty graph.
+assert kruskal(0, []) == (0, [])
+assert prim([]) == (0, [])
 ~~~
 
+Python's `sorted` function creates a sorted copy of the edge list. The key function selects the weight of each edge.
 
+The `heapq` module compares tuples in lexicographic order, so the first component determines the priority.
+
+The adjacency list stores each undirected edge twice, while the edge list stores it once.
+
+## F. Comparing the algorithms
+
+Kruskal and Prim solve the same optimisation problem using different strategies.
+
+Kruskal begins with a forest of separate vertices and merges its components.
+
+Prim begins with one vertex and expands a single tree.
+
+~~~tikz Kruskal merges components while Prim expands one connected tree
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,1.5) {A};
+  \node[dsa node,dsa highlight] (b) at (1.5,1.5) {B};
+  \node[dsa node,dsa highlight] (c) at (0,0) {C};
+  \node[dsa node,dsa highlight] (d) at (1.5,0) {D};
+
+  \draw[dsa edge,very thick] (a)--(b);
+  \draw[dsa edge,very thick] (c)--(d);
+
+  \draw[dsa edge,dsablueedge,dashed,very thick]
+    (a)--(c);
+
+  \node[font=\small] at (.75,-.8)
+    {Kruskal};
+
+  \begin{scope}[xshift=4cm]
+    \node[dsa node,dsa highlight] (e) at (0,1.5) {A};
+    \node[dsa node,dsa highlight] (f) at (1.5,1.5) {B};
+    \node[dsa node,dsa highlight] (g) at (0,0) {C};
+    \node[dsa node] (h) at (1.5,0) {D};
+
+    \draw[dsa edge,very thick] (e)--(f);
+    \draw[dsa edge,very thick] (e)--(g);
+
+    \draw[dsa edge,dsablueedge,dashed,very thick]
+      (f)--(h);
+
+    \node[font=\small] at (.75,-.8)
+      {Prim};
+  \end{scope}
+\end{tikzpicture}
+~~~
+
+| Property | Kruskal | Prim |
+| --- | --- | --- |
+| Starting structure | Separate components | One vertex |
+| Greedy choice | Cheapest edge joining different components | Cheapest edge leaving the current tree |
+| Graph representation | Edge list | Weighted adjacency list |
+| Main data structure | DSU | Minimum-priority queue |
+| Time | $O(V+E\log(E+1))$ | $O(V+(E+1)\log(E+2))$ |
+| Auxiliary space | $O(V+E)$ with copied edges | $O(V+E)$ |
+
+For connected simple graphs, both time bounds can be written as $O(E\log V)$.
+
+Kruskal is convenient when the graph is already represented as an edge list.
+
+Prim is convenient when a weighted adjacency list is already available.
+
+Prim can also be implemented by scanning the vertices rather than using a heap. With an adjacency matrix, this gives an $O(V^2)$ algorithm that can be useful for dense graphs.
+
+### Edge weights and optimality
+
+Both algorithms permit negative and zero edge weights.
+
+Their correctness depends on comparing individual edge weights across cuts, rather than assuming that accumulated path costs cannot decrease.
+
+Equal edge weights may lead to several different minimum spanning trees.
+
+The algorithms need not return the same edges, but their total weights must agree.
+
+Try [VisuAlgo minimum spanning trees](https://visualgo.net/en/mst).
+
+---
+
+Minimum spanning tree algorithms combine several techniques developed in earlier chapters.
+
+Kruskal uses sorting and disjoint-set union to process connections in increasing cost order. Prim uses a priority queue to maintain the cheapest available connections.
+
+The cut property explains why their greedy choices preserve optimality.
+
+In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we will consider optimisation problems where a permanent local choice cannot always be justified. Instead, we will compare alternatives and reuse the results of smaller problems.

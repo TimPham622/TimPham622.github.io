@@ -4,208 +4,936 @@ group: Algorithms
 order: 28
 ---
 
-Dynamic programming stores and reuses solutions to subproblems.
+In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we made permanent choices when we could prove that they preserved an optimal solution.
 
+Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer.
 
-We've already used recursion to express an answer in terms of smaller answers. Sometimes, though, several branches of the computation need exactly the same result. Instead of calculating it every time, we can store it when we first work it out. That's the idea we'll develop into dynamic programming (DP).
+Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
+
+Dynamic programming (DP) solves these subproblems and stores their answers for reuse.
+
+Instead of repeatedly exploring every possible sequence of decisions, we identify the distinct questions that need to be answered.
 
 ## A. The problem with repeated recursion
 
-Repeated recursive calls can calculate the same result many times.
+Suppose a staircase contains n steps. We can move either one or two steps at a time.
 
-Think of calculating a loan balance month by month. Once we've worked out the balance for month one, we can use it to find month two. I'd keep those balances in a table rather than calculate months zero through eleven again whenever I need another result.
+How many different sequences of moves reach the top exactly?
 
-This becomes particularly useful when each new calculation depends on the answers to the previous two. If we expand all those requests into smaller ones, we'll come across the same request in several places. I think of a state as the question we're trying to answer, rather than as a particular invocation of a function. If its inputs haven't changed, we can keep the answer we've already found.
+For a staircase of four steps, the possible sequences are
 
+~~~tikz Five different ways to climb four steps
+\begin{tikzpicture}
+  \foreach \r/\seq in {
+    0/{1,1,1,1},
+    1/{1,1,2},
+    2/{1,2,1},
+    3/{2,1,1},
+    4/{2,2}%
+  }{
+    \pgfmathsetmacro{\pos}{0}
+    \foreach \w in \seq {
+      \draw[fill=dsablue,draw=dsablueedge]
+        (\pos,-\r*.7) rectangle ++(\w,.45);
+      \node[font=\small]
+        at ({\pos+\w/2},{-\r*.7+.225}) {\w};
+      \pgfmathsetmacro{\nextpos}{\pos+\w}
+      \global\let\pos\nextpos
+    }
+  }
+\end{tikzpicture}
+~~~
 
-Imagine a staircase of $n$ steps. We can move one or two steps at a time. Let `ways(n)` count the possible sequences that reach the top exactly. If the first move uses one step, the rest is a staircase of $n-1$ steps. If it uses two, the rest has $n-2$ steps. These are disjoint choices, so add the counts.
+Let $f(n)$ denote the number of ways to climb n remaining steps.
 
-There is exactly one way to finish a staircase of zero remaining steps: make no further moves. For one remaining step there is one way.
+Every valid sequence begins with one of two moves:
+
+- Move one step, leaving n-1 steps.
+- Move two steps, leaving n-2 steps.
+
+These two groups of sequences do not overlap.
+
+Therefore, for $n\geq 2$,
+
+$$
+f(n)=f(n-1)+f(n-2).
+$$
+
+We also need base cases.
+
+$$
+f(0)=1
+$$
+
+$$
+f(1)=1
+$$
+
+There is one way to complete a staircase with no remaining steps: make no further moves.
+
+The recurrence translates directly into a recursive algorithm.
 
 ~~~pseudocode
 FUNCTION ways(n)
     IF n = 0 OR n = 1
         RETURN 1
-    RETURN ways(n-1)+ways(n-2)
+
+    RETURN ways(n-1) + ways(n-2)
 ~~~
 
-~~~tikz Call tree for ways(4), with repeated ways(2) states highlighted
+### Repeated subproblems
+
+Consider the calls required to calculate `ways(4)`.
+
+~~~tikz Repeated calls to ways(2) perform identical computations
 \begin{tikzpicture}
-\node[dsa node] (a) at (0,0) {4};
-\node[dsa node] (b) at (-2,-1.2) {3};
-\node[dsa node,dsa highlight] (c) at (2,-1.2) {2};
-\node[dsa node,dsa highlight] (d) at (-3,-2.4) {2};
-\node[dsa node] (e) at (-1,-2.4) {1};
-\node[dsa node] (f) at (1.3,-2.4) {1};
-\node[dsa node] (g) at (2.7,-2.4) {0};
-\node[dsa node] (h) at (-3.7,-3.6) {1};
-\node[dsa node] (i) at (-2.3,-3.6) {0};
-\foreach \x/\y in {a/b,a/c,b/d,b/e,c/f,c/g,d/h,d/i}{\draw[dsa edge] (\x)--(\y);}
+  \node[dsa node] (a) at (0,0) {4};
+
+  \node[dsa node] (b) at (-2,-1.2) {3};
+  \node[dsa node,dsa highlight] (c) at (2,-1.2) {2};
+
+  \node[dsa node,dsa highlight] (d) at (-3,-2.4) {2};
+  \node[dsa node] (e) at (-1,-2.4) {1};
+  \node[dsa node] (f) at (1.3,-2.4) {1};
+  \node[dsa node] (g) at (2.7,-2.4) {0};
+
+  \node[dsa node] (h) at (-3.7,-3.6) {1};
+  \node[dsa node] (i) at (-2.3,-3.6) {0};
+  
+    \foreach \x/\y in {
+    a/b,a/c,b/d,b/e,c/f,c/g,d/h,d/i%
+    }{
+    \draw[dsa edge] (\x)--(\y);
+  }
 \end{tikzpicture}
 ~~~
 
-The two `ways(2)` calls have identical inputs and identical answers. The direct recursion performs the same work twice. For larger $n$ the number of repeated calls grows rapidly. The time is exponential (bounded above by $O(2^n)$); the peak depth is linear. Recursion itself is not the problem. Binary search has just one smaller call, and merge sort splits into disjoint halves. It is repeated subproblems that we want to eliminate.
+Each node represents a function call.
 
+However, several calls represent the same mathematical question.
+
+Both calls to `ways(2)` ask how many ways there are to climb two remaining steps. Their answers must be identical.
+
+::: definition State
+A state contains the information needed to identify a subproblem and determine its answer.
+:::
+
+For the staircase problem, the state is simply the number of remaining steps.
+
+Although the recursive call tree grows exponentially, there are only n+1 distinct states:
+
+$$
+0,1,2,\ldots,n.
+$$
+
+The direct recursive algorithm takes exponential time, with an upper bound of $O(2^n)$, and uses $O(n)$ stack space.
+
+The problem is not recursion itself.
+
+Binary search makes only one smaller recursive call. Merge sort divides its input into separate parts. Neither repeatedly solves identical subproblems in this way.
+
+Dynamic programming avoids recomputing states whose answers are already known.
 ## B. Top-down dynamic programming
 
-Top-down dynamic programming solves states recursively and caches their answers.
+Both calls to `ways(2)` in the previous example require the same answer.
 
-Imagine a student filling in an incomplete recurrence table only when a later calculation requests an earlier cell. Once a cell is filled, it can be read by any later calculation. Top-down memoisation works in that order: start with the requested answer, discover its dependencies, and save each result when it returns. The table is not a list of function calls; it is a collection indexed by the information that determines the answer.
+After computing it once, we can store the result in an array indexed by the state.
 
+Whenever another call requests that state, return the stored answer instead of repeating the computation.
 
-A state is the information needed to describe a subproblem. For the staircase the state is just the number of remaining steps. If two calls have the same state, they must have the same answer. Save results in an array indexed by state.
+This technique is called memoisation, which we first encountered in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/).
 
 ~~~pseudocode
 memo ← n+1 unknown entries
-FUNCTION ways(n)
-    IF n ≤ 1
+
+FUNCTION ways(k)
+    IF k = 0 OR k = 1
         RETURN 1
-    IF memo[n] is known
-        RETURN memo[n]
-    memo[n] ← ways(n-1)+ways(n-2)
-    RETURN memo[n]
+
+    IF memo[k] is known
+        RETURN memo[k]
+
+    memo[k] ← ways(k-1) + ways(k-2)
+
+    RETURN memo[k]
 ~~~
 
-This is memoisation, first introduced in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/). It is called top-down because we begin with the requested state and compute only the smaller states it needs. Each state is computed once, and each computation makes at most two calls. There are $n+1$ states, so time and memory are $O(n)$. The stack still has linear depth.
+### Following the computation
+
+Suppose we request `ways(4)`.
+
+The recursive calls first calculate `ways(2)`.
+
+~~~tikz The first computation stores the answer for state two
+\begin{tikzpicture}
+  \foreach \i/\v in {0/{?},1/{?},2/2,3/{?},4/{?}}{
+    \ifnum\i=2
+      \node[dsa cell,dsa highlight] at (\i,0) {\v};
+    \else
+      \node[dsa cell] at (\i,0) {\v};
+    \fi
+    \node[dsa index] at (\i,-.65) {\i};
+  }
+  \node[font=\small] at (2,1) {memo};
+\end{tikzpicture}
+~~~
+
+Using this result, `ways(3)` can be calculated and stored.
+
+~~~tikz Memoisation after calculating state three
+\begin{tikzpicture}
+  \foreach \i/\entry/\flag in {0/?/0,1/?/0,2/2/0,3/3/1,4/?/0}{
+    \ifnum\flag=1\relax
+      \node[dsa cell,dsa highlight,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \else
+      \node[dsa cell,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \fi
+    \node[dsa index] at (\i,.65) {\i};
+  }
+\end{tikzpicture}
+~~~
+
+When `ways(4)` requests `ways(2)` again, the answer is already available.
+
+No further recursive calls are needed for that state.
+
+~~~tikz Memoisation after calculating state four
+\begin{tikzpicture}
+  \foreach \i/\entry/\flag in {0/?/0,1/?/0,2/2/0,3/3/0,4/5/1}{
+    \ifnum\flag=1\relax
+      \node[dsa cell,dsa highlight,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \else
+      \node[dsa cell,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \fi
+    \node[dsa index] at (\i,.65) {\i};
+  }
+\end{tikzpicture}
+~~~
+
+The base cases return directly, so they do not need to be stored in this implementation.
+
+### Counting the work
+
+There are at most n+1 distinct states.
+
+Each non-base state is computed at most once. Its computation requires a constant amount of work and at most two recursive calls.
+
+Therefore, under fixed-size arithmetic:
+
+| Resource | Complexity |
+| --- | --- |
+| Time | $\Theta(n)$ |
+| Memoisation array | $\Theta(n)$ |
+| Recursive stack | $O(n)$ |
+| Total auxiliary space | $\Theta(n)$ |
+
+Memoisation removes repeated computations, but it does not remove the recursive call stack.
+
+This approach is called top-down dynamic programming because we begin with the requested state and recursively discover the states needed to answer it.
 
 ## C. Bottom-up dynamic programming
 
-Bottom-up dynamic programming solves states in dependency order.
+The staircase recurrence tells us exactly which states are needed to calculate another state.
 
-A spreadsheet that calculates monthly account balances uses the opposite order. Fill the initial row, then fill rows in increasing month order. When a formula needs an earlier row, the answer already exists. In dynamic programming we can do the same whenever there is an order in which every required smaller state comes first.
+To calculate $f(i)$, we need $f(i-1)$ and $f(i-2)$.
 
-~~~tikz A table of recurrence states filled forwards; each new state reads earlier ones
+We can represent these dependencies using a directed graph.
+
+~~~tikz Dependencies between staircase states
 \begin{tikzpicture}
-\foreach \i/\lab in {0/{initial},1/{initial},2/{known},3/{known},4/{next}}{
-\ifnum\i=4
-\node[dsa cell,dsa highlight,minimum width=1.2cm] (n\i) at (1.45*\i,0){\lab};
-\else
-\node[dsa cell,minimum width=1.2cm] (n\i) at (1.45*\i,0){\lab};
-\fi
-\node[dsa index] at (1.45*\i,-.65){\i};
-}
-\draw[dsa arrow] (n2.north) to[bend left=30] (n4.north);
-\draw[dsa arrow] (n3.north) to[bend left=20] (n4.north);
+  \foreach \i in {0,...,5}{
+    \node[dsa node] (n\i) at (\i*1.2,0) {\i};
+  }
+
+  \foreach \a/\b in {1/2,2/3,3/4,4/5}{
+    \draw[dsa arrow] (n\a)--(n\b);
+  }
+
+  \foreach \a/\b in {0/2,1/3,2/4,3/5}{
+    \draw[dsa arrow]
+      (n\a) to[bend left=45] (n\b);
+  }
 \end{tikzpicture}
 ~~~
 
+An edge points from a required state to a state that uses its answer.
 
-We can also fill the answers in an order that guarantees the smaller states are ready first. This is called tabulation or bottom-up DP.
+Recall topological ordering from [Graphs and graph searching](/DSA-Guide/Graphs/).
 
-| Remaining steps $i$ | 0 | 1 | 2 | 3 | 4 | 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ways[i]` | 1 | 1 | 2 | 3 | 5 | 8 |
+A state can be evaluated once all its dependencies have been evaluated.
 
-~~~pseudocode
-dp[0] ← 1
-IF n ≥ 1
-    dp[1] ← 1
-FOR i FROM 2 TO n
-    dp[i] ← dp[i-1]+dp[i-2]
-RETURN dp[n]
+For this problem, increasing numerical order already provides a valid dependency order.
+
+We can therefore calculate the states directly, without recursion.
+
+### Tabulation
+
+Start by storing the base cases.
+
+~~~tikz Tabulation initialised with base cases
+\begin{tikzpicture}
+  \foreach \i/\entry/\flag in {0/1/1,1/1/1,2/?/0,3/?/0,4/?/0,5/?/0}{
+    \ifnum\flag=1\relax
+      \node[dsa cell,dsa highlight,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \else
+      \node[dsa cell,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \fi
+    \node[dsa index] at (\i,.65) {\i};
+  }
+\end{tikzpicture}
 ~~~
 
-There are no suspended calls. Every table entry refers only to earlier entries. If we need only the final count, retain the last two numbers instead of the entire table: the next answer never reads older values. This gives constant working storage under fixed-size arithmetic.
+The next entry is the sum of the preceding two entries.
+
+~~~tikz Tabulation after calculating state two
+\begin{tikzpicture}
+  \foreach \i/\entry/\flag in {0/1/0,1/1/0,2/2/1,3/?/0,4/?/0,5/?/0}{
+    \ifnum\flag=1\relax
+      \node[dsa cell,dsa highlight,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \else
+      \node[dsa cell,minimum width=1cm]
+        at (\i,0) {$\entry$};
+    \fi
+    \node[dsa index] at (\i,.65) {\i};
+  }
+\end{tikzpicture}
+~~~
+
+Continue until the requested state has been calculated.
+
+~~~array
+{"values":[1,1,2,3,5,8],"highlight":[5]}
+~~~
+
+This approach is called tabulation or bottom-up dynamic programming.
+
+~~~pseudocode
+FUNCTION ways(n)
+    dp ← n+1 entries
+
+    dp[0] ← 1
+
+    IF n ≥ 1
+        dp[1] ← 1
+
+    FOR i ← 2 TO n
+        dp[i] ← dp[i-1] + dp[i-2]
+
+    RETURN dp[n]
+~~~
+
+The algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space.
+
+Unlike memoisation, it does not require a recursive call stack.
+
+### Reducing storage
+
+Before calculating `dp[i]`, only two earlier values are needed.
+
+~~~tikz The next state depends only on the two preceding states
+\begin{tikzpicture}
+  \foreach \i/\v in {0/1,1/1,2/2,3/3,4/5}{
+    \node[dsa cell] (n\i) at (\i,0) {\v};
+    \node[dsa index] at (\i,-.65) {\i};
+  }
+
+  \node[dsa cell,dsa highlight] (n5) at (5,0) {?};
+  \node[dsa index] at (5,-.65) {5};
+
+  \draw[dsa arrow,dsablueedge]
+    (n3.north) to[bend left=40] (n5.north);
+
+  \draw[dsa arrow,dsablueedge]
+    (n4.north) to[bend left=30] (n5.north);
+\end{tikzpicture}
+~~~
+
+Once the next value has been calculated, the oldest value will never be needed again.
+
+Instead of storing the entire table, keep only the two most recent answers.
+
+~~~pseudocode
+FUNCTION ways_compact(n)
+    previous ← 1
+    current ← 1
+
+    FOR i ← 2 TO n
+        next ← previous + current
+        previous ← current
+        current ← next
+
+    RETURN current
+~~~
+
+Time remains $\Theta(n)$, but auxiliary storage becomes $\Theta(1)$ under fixed-size arithmetic.
+
+This is an example of space optimisation: discard states once they can no longer affect future computations.
+
+### Comparing the approaches
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Direct recursion | Exponential | $O(n)$ |
+| Memoisation | $\Theta(n)$ | $\Theta(n)$ |
+| Tabulation | $\Theta(n)$ | $\Theta(n)$ |
+| Space-optimised tabulation | $\Theta(n)$ | $\Theta(1)$ |
+
+Memoisation discovers the required states through recursive calls.
+
+Tabulation requires us to determine a suitable evaluation order ourselves.
+
+Both approaches solve the same recurrence.
 
 ## D. Designing states and transitions
 
-A state records the information needed to determine a subproblem's answer.
+In the staircase problem, the recurrence was relatively easy to identify.
 
-In financial mathematics the current balance is sufficient to calculate the next balance if the interest rate and payment are fixed. We do not need the entire history of deposits to determine the next state. That is a good model for choosing a dynamic programming state: keep every part of the past that can affect future choices, but discard details that cannot affect the answer.
+For other problems, determining the state and its dependencies requires more thought.
 
-If two partial solutions have the same remaining capacity and the same set of items still available, their future options are identical. We can keep the best result for that state instead of preserving every different history that reached it. Choosing a state that forgets an important constraint, however, would merge questions with different answers.
+Before writing an implementation, establish the following.
 
+| Part | Question |
+| --- | --- |
+| State | What exactly does one stored answer represent? |
+| Base cases | Which answers are already known? |
+| Transition | How can a state be calculated from other states? |
+| Evaluation order | When will the required states be available? |
+| Final answer | Which state answers the original problem? |
 
-Before choosing loops or recursion, write a sentence describing exactly what one table entry means. Then identify the possible last or first decisions and express the answer using smaller states. A transition is the rule that combines those earlier answers.
+A state must retain every piece of information that can affect the answer to its subproblem.
 
-For minimum coin change, `dp[x]` is the minimum number of coins needed to make amount $x$. To make $x$ using a final coin of value $c$, the remaining amount is $x-c$. Try each valid coin and choose the smallest answer plus one. `dp[0]=0`; impossible states have infinity. All coins must be positive so the remaining amount is smaller.
+It does not need to retain the entire history of decisions that produced it.
 
-For coins 1,3,4 and target 6, greedy chooses 4,1,1. DP finds 3,3. The table records the best result for each amount rather than committing to the largest coin.
+### Minimum coin change
 
-~~~pseudocode
-dp ← W+1 entries of INFINITY
-dp[0] ← 0
-FOR x FROM 1 TO W
-    FOR EACH c IN coins
-        IF c ≤ x
-            dp[x] ← MIN(dp[x],dp[x-c]+1)
-RETURN dp[W]
-~~~
+Recall the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/).
 
-If there are $c$ coin denominations, time is $O(Wc)$ and auxiliary space is $O(W)$. This is polynomial in the numerical amount, not necessarily its number of binary digits.
+We have coins of denominations 1, 3 and 4, with an unlimited supply of each.
 
-## E. The 0/1 knapsack problem
+We want to make an amount of 6 using as few coins as possible.
 
-The 0/1 knapsack problem selects whole items within a capacity limit.
+Choosing the largest available coin first gives
 
-A linear programming problem may allow a continuous quantity of a resource. Here the choices are binary: take an item or leave it. Imagine preparing a school event with a spending limit. Each indivisible purchase has a cost and a benefit. Spending a given amount on one purchase leaves a smaller budget for the earlier purchases. We cannot safely replace an exact choice with a fraction.
+$$
+4+1+1=6.
+$$
 
-Let $V(i,c)$ be the best benefit from the first $i$ purchases with budget $c$. Compare two cases. If we do not purchase item $i$, the budget is unchanged and the best result is $V(i-1,c)$. If we do purchase it, subtract its cost $w_i$ from the budget and add its benefit $v_i$ to the best result obtainable with the remaining budget. The two choices exhaust the possibilities, so the larger result must be the best one. This is how the transition formula arises from the constraints, rather than appearing as a rule to memorise.
+However, the optimal solution is
 
-~~~tikz The two cases for one knapsack state lead to smaller item sets
+$$
+3+3=6.
+$$
+
+Instead of permanently choosing a coin, we compare the possible choices.
+
+### Defining the state
+
+Let `dp[x]` represent the minimum number of coins required to make exactly amount x.
+
+The state only needs to contain the amount.
+
+Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
+
+### Deriving the transition
+
+Suppose the final coin used has value c.
+
+Before adding that coin, we must have formed amount x-c.
+
+If the best solution for that smaller amount uses `dp[x-c]` coins, adding the final coin gives
+
+$$
+1+\operatorname{dp}[x-c].
+$$
+
+For amount 6, there are three possible final coins.
+
+~~~tikz Three possible final coins for amount six
 \begin{tikzpicture}
-\node[dsa cell,dsa highlight,minimum width=2cm] (a) at (0,0){$V(i,c)$};
-\node[dsa cell,minimum width=2.7cm] (b) at (-2.1,-1.5){$V(i-1,c)$};
-\node[dsa cell,minimum width=3.3cm] (d) at (2.2,-1.5){$v_i+V(i-1,c-w_i)$};
-\draw[dsa arrow] (a)--node[above left,font=\small]{skip}(b);
-\draw[dsa arrow] (a)--node[above right,font=\small]{take if it fits}(d);
-\node[font=\small] at (0,-2.3){Choose the larger feasible value};
+  \node[dsa cell,dsa highlight,minimum width=1.8cm]
+    (a) at (0,0) {dp[6]};
+
+  \node[dsa cell,minimum width=2cm]
+    (b) at (-2.6,-1.6) {1 + dp[5]};
+
+  \node[dsa cell,minimum width=2cm]
+    (c) at (0,-1.6) {1 + dp[3]};
+
+  \node[dsa cell,minimum width=2cm]
+    (d) at (2.6,-1.6) {1 + dp[2]};
+
+  \draw[dsa arrow] (a)--node[left,font=\small]{Coin 1}(b);
+  \draw[dsa arrow] (a)--node[right,font=\small]{Coin 3}(c);
+  \draw[dsa arrow] (a)--node[right,font=\small]{Coin 4}(d);
+
+  \node[font=\small] at (-2.6,-2.4) {3 coins};
+  \node[font=\small] at (0,-2.4) {2 coins};
+  \node[font=\small] at (2.6,-2.4) {3 coins};
 \end{tikzpicture}
 ~~~
 
+We do not know in advance which final coin produces the best answer.
 
-Recall [fractional knapsack](/DSA-Guide/Greedy-Algorithms/). When items cannot be split, greedy value-per-weight is not guaranteed to work.
+Try every denomination that fits and take the minimum.
 
-Let `dp[i][c]` mean the best value obtainable using only the first $i$ items and capacity at most $c$. We have two possibilities for item $i$: leave it out (keep `dp[i-1][c]`), or take it if its weight $w$ fits (add its value $v$ to `dp[i-1][c-w]`). Both choices look at the previous row, so the same item cannot be used again.
+If C is the set of denominations, the recurrence is
+
+$$
+\operatorname{dp}[x]
+=
+\min_{\substack{c\in C\\c\leq x}}
+\left(1+\operatorname{dp}[x-c]\right).
+$$
+
+### Base cases and impossible states
+
+Making amount zero requires no coins.
+
+$$
+\operatorname{dp}[0]=0.
+$$
+
+An amount that cannot be formed has value infinity.
+
+This prevents an impossible subproblem from being selected as the minimum.
+
+All coin denominations must be positive, so every transition refers to a strictly smaller amount.
+
+We can therefore evaluate the states in increasing amount order.
+
+### Filling the table
+
+| Amount | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Minimum coins | 0 | 1 | 2 | 1 | 1 | 2 | 2 |
+
+For amount 6,
+
+$$
+\operatorname{dp}[6]
+=
+\min(1+2,\;1+1,\;1+2)
+$$
+
+$$
+=2.
+$$
+
+The best final coin is 3.
 
 ~~~pseudocode
-dp[0][c] ← 0 for every c
-FOR i FROM 1 TO n
-    FOR c FROM 0 TO W
-        dp[i][c] ← dp[i-1][c]
-        IF weight[i] ≤ c
-            dp[i][c] ← MAX(dp[i][c],value[i]+dp[i-1][c-weight[i]])
-RETURN dp[n][W]
+FUNCTION min_coins(coins,W)
+    dp ← W+1 entries of INFINITY
+    dp[0] ← 0
+
+    FOR x ← 1 TO W
+        FOR EACH coin IN coins
+            IF coin ≤ x
+                dp[x] ← MIN(
+                    dp[x],
+                    1 + dp[x-coin]
+                )
+
+    IF dp[W] = INFINITY
+        RETURN -1
+
+    RETURN dp[W]
 ~~~
 
-For items (weight,value) = (2,3), (3,4), (4,5) and capacity 5:
+### Why smaller optimal answers are sufficient
 
-| Items available | 0 | 1 | 2 | 3 | 4 | 5 |
+Suppose an optimal solution for amount x ends with coin c.
+
+The remaining coins must form an optimal solution for amount x-c.
+
+If a better solution for x-c existed, replacing the remaining coins with that solution would improve the original answer.
+
+::: definition Optimal substructure
+An optimisation problem has optimal substructure when an optimal solution can be constructed from optimal solutions to its subproblems.
+:::
+
+This property justifies using only the best stored answer for each amount.
+
+We do not need to retain every possible sequence of coins.
+
+### Complexity
+
+Let W be the target amount and m the number of denominations.
+
+There are W+1 states, and each non-base state examines m possible coins.
+
+Time is $O(Wm)$ and auxiliary space is $\Theta(W)$.
+
+The running time depends on the numerical value of W rather than the number of digits needed to represent it.
+
+## E. The 0/1 knapsack problem
+
+In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), fractional knapsack allowed us to take part of an item.
+
+When items must be taken whole, the greedy value-per-weight rule can fail.
+
+| Item | Weight | Value |
+| --- | ---: | ---: |
+| A | 10 | 60 |
+| B | 20 | 100 |
+| C | 30 | 120 |
+
+With capacity 50, choosing A and B gives value 160.
+
+Choosing B and C instead gives value 220.
+
+We need to compare the consequences of taking or leaving each item.
+
+### Defining a two-dimensional state
+
+In coin change, the remaining amount was sufficient to describe a subproblem because every coin remained available.
+
+In 0/1 knapsack, each item may be selected at most once.
+
+The remaining capacity alone is therefore insufficient. We must also know which items are available.
+
+Define `dp[i][c]` as the maximum value obtainable using only the first i items, with total weight at most c.
+
+The state has two dimensions:
+
+- i identifies the available items.
+- c identifies the capacity limit.
+
+### Deriving the transition
+
+Consider item i, with weight $w_i$ and value $v_i$.
+
+Every feasible solution either contains this item or does not contain it.
+
+~~~tikz Taking and skipping an item lead to different smaller subproblems
+\begin{tikzpicture}
+  \node[dsa cell,dsa highlight,minimum width=2.5cm]
+    (a) at (0,0) {$dp[i][c]$};
+
+  \node[dsa cell,minimum width=2.8cm]
+    (b) at (-2.3,-1.6) {$dp[i-1][c]$};
+
+  \node[dsa cell,minimum width=3.8cm]
+    (d) at (2.3,-1.6) {$v_i+dp[i-1][c-w_i]$};
+
+  \draw[dsa arrow]
+    (a)--node[above left,font=\small]{Skip}(b);
+
+  \draw[dsa arrow]
+    (a)--node[above right,font=\small]{Take}(d);
+\end{tikzpicture}
+~~~
+
+If we skip the item, the capacity remains unchanged.
+
+$$
+\text{skip}=dp[i-1][c].
+$$
+
+If we take the item, it contributes its value but reduces the available capacity.
+
+$$
+\text{take}=v_i+dp[i-1][c-w_i].
+$$
+
+Taking the item is possible only when its weight does not exceed c.
+
+The recurrence is therefore
+
+$$
+dp[i][c]=
+\begin{cases}
+dp[i-1][c], & w_i>c,\\
+\max(dp[i-1][c],v_i+dp[i-1][c-w_i]),
+& w_i\leq c.
+\end{cases}
+$$
+
+Both alternatives refer to the previous row.
+
+This ensures that item i cannot be selected more than once.
+
+### Base cases
+
+With no available items, the maximum value is zero regardless of capacity.
+
+$$
+dp[0][c]=0.
+$$
+
+Assuming positive item weights, zero capacity also gives zero value.
+
+$$
+dp[i][0]=0.
+$$
+
+### Filling the table
+
+Consider a smaller example.
+
+| Item | Weight | Value |
+| --- | ---: | ---: |
+| A | 2 | 3 |
+| B | 3 | 4 |
+| C | 4 | 5 |
+
+The capacity is 5.
+
+Each row introduces one additional available item.
+
+| Available items | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `None` | 0 | 0 | 0 | 0 | 0 | 0 |
-| First | 0 | 0 | 3 | 3 | 3 | 3 |
-| First two | 0 | 0 | 3 | 4 | 4 | 7 |
-| All three | 0 | 0 | 3 | 4 | 5 | 7 |
+| None | 0 | 0 | 0 | 0 | 0 | 0 |
+| A | 0 | 0 | 3 | 3 | 3 | 3 |
+| A, B | 0 | 0 | 3 | 4 | 4 | 7 |
+| A, B, C | 0 | 0 | 3 | 4 | 5 | 7 |
 
-At capacity 5 in the second row, taking the second item leaves capacity 2 for the first, giving $4+3=7$. The third item leaves capacity 1, giving only 5. Leaving it out preserves 7. The optimal value is 7.
+Consider the state `dp[2][5]`.
 
-The table contains ($n+1$)($W+1$) entries, each doing constant work. Time and space are $O(nW)$ for positive $n$,$W$. This is called pseudo-polynomial: a large capacity can make the table enormous even if $W$ takes only a few digits to write.
+Skipping item B preserves the best answer from the previous row.
 
-We can reuse one row of $W+1$ entries, processing capacities from $W$ down to $w$. At that moment `dp[c-w]` still belongs to the previous item set. If we process upwards, `dp[c-w]` may already include the current item and we can accidentally take it twice. For reconstruction of chosen items keep the full table and trace decisions backwards. The compact implementation returns the value only.
+$$
+\text{skip}=dp[1][5]=3.
+$$
 
-~~~context
-{"title":"Text comparison","paragraphs":["Text editors and version-control tools often compare two versions of a document to identify changed lines. One classic approach computes a longest common subsequence, preserving the order of matching lines even when other lines have been inserted or removed.","Python's difflib provides sequence-comparison tools; its SequenceMatcher uses a different matching strategy. DP is useful when we specifically need an optimal longest common subsequence."],"reference":{"label":"Python difflib documentation","url":"https://docs.python.org/3/library/difflib.html"}}
+Taking B leaves capacity 2.
+
+$$
+\text{take}=4+dp[1][2]=7.
+$$
+
+~~~tikz Calculating a knapsack state from two entries in the previous row
+\begin{tikzpicture}
+  \foreach \i/\c/\v in {
+    0/0/0,0/1/0,0/2/0,0/3/0,0/4/0,0/5/0,
+    1/0/0,1/1/0,1/2/3,1/3/3,1/4/3,1/5/3,
+    2/0/0,2/1/0,2/2/3,2/3/4,2/4/4,2/5/7
+  }{
+    \node[dsa cell,minimum size=.8cm]
+      (n\i\c) at (\c*.8,-\i*.9) {\v};
+  }
+
+  \foreach \c in {0,...,5}{
+    \node[dsa index] at (\c*.8,.65) {\c};
+  }
+
+  \foreach \i in {0,1,2}{
+    \node[dsa index] at (-.7,-\i*.9) {\i};
+  }
+
+  \node[dsa cell,dsa highlight,minimum size=.8cm]
+    at (1.6,-.9) {3};
+
+  \node[dsa cell,dsa highlight,minimum size=.8cm]
+    at (4,-.9) {3};
+
+  \node[dsa cell,dsa highlight,minimum size=.8cm]
+    at (4,-1.8) {7};
+
+  \draw[dsa arrow,dsablueedge,very thick]
+    (n12.south) to[bend right=20] (n25.west);
+
+  \draw[dsa arrow,dsablueedge,very thick]
+    (n15.south)--(n25.north);
+\end{tikzpicture}
 ~~~
 
-Try [VisuAlgo recursion and memoisation](https://visualgo.net/en/recursion) or [University of San Francisco dynamic programming](https://www.cs.usfca.edu/~galles/visualization/DPChange.html).
+The larger answer is 7.
+
+When item C becomes available, taking it gives value 5 with one unit of capacity remaining.
+
+Skipping it preserves value 7.
+
+The optimal answer remains 7.
+
+### Tabulation
+
+~~~pseudocode
+FUNCTION knapsack(weights,values,W)
+    n ← number of items
+    dp ← (n+1) by (W+1) table of zeros
+
+    FOR i ← 1 TO n
+        w ← weights[i-1]
+        v ← values[i-1]
+
+        FOR c ← 0 TO W
+            dp[i][c] ← dp[i-1][c]
+
+            IF w ≤ c
+                dp[i][c] ← MAX(
+                    dp[i][c],
+                    v + dp[i-1][c-w]
+                )
+
+    RETURN dp[n][W]
+~~~
+
+The table contains $(n+1)(W+1)$ entries.
+
+Each entry requires a constant amount of work.
+
+Time and auxiliary space are both $\Theta((n+1)(W+1))$, commonly written as $\Theta(nW)$ for positive n and W.
+
+### Reducing the table to one row
+
+Each row depends only on the previous row.
+
+We could therefore keep two rows instead of the entire table.
+
+However, it is also possible to reuse a single row.
+
+Let `dp[c]` store the best value obtainable with capacity c using the items processed so far.
+
+For an item of weight w and value v, the update becomes
+
+$$
+dp[c]\gets\max(dp[c],v+dp[c-w]).
+$$
+
+The difficulty is ensuring that `dp[c-w]` still represents the previous set of items.
+
+### Why the iteration direction matters
+
+Suppose we have only one item, with weight 2 and value 3.
+
+The capacity is 4.
+
+Initially, every entry is zero.
+
+~~~array
+{"values":[0,0,0,0,0]}
+~~~
+
+If we process capacities in increasing order, updating capacity 2 gives
+
+~~~array
+{"values":[0,0,3,0,0],"highlight":[2]}
+~~~
+
+When we reach capacity 4, the update reads the newly modified value at capacity 2.
+
+$$
+dp[4]=3+dp[2]=6.
+$$
+
+~~~array
+{"values":[0,0,3,3,6],"highlight":[4]}
+~~~
+
+This incorrectly selects the same item twice.
+
+Instead, process capacities in decreasing order.
+
+When capacity 4 is updated, capacity 2 has not yet been modified.
+
+$$
+dp[4]=3+0=3.
+$$
+
+~~~array
+{"values":[0,0,0,0,3],"highlight":[4]}
+~~~
+
+After completing the remaining updates, the array becomes
+
+~~~array
+{"values":[0,0,3,3,3]}
+~~~
+
+The item has been used at most once.
+
+~~~pseudocode
+FUNCTION knapsack_compact(weights,values,W)
+    dp ← W+1 zeros
+
+    FOR i ← 0 TO number of items-1
+        w ← weights[i]
+        v ← values[i]
+
+        FOR c ← W DOWN TO w
+            dp[c] ← MAX(dp[c],v+dp[c-w])
+
+    RETURN dp[W]
+~~~
+
+Time remains $O(nW)$ for positive n and W.
+
+Auxiliary space decreases to $\Theta(W+1)$.
+
+::: note
+The direction of iteration is determined by the meaning of the state.
+
+In 0/1 knapsack, decreasing capacity order prevents an item from being used again.
+
+In problems where items may be reused, increasing capacity order can be appropriate.
+:::
+
+### Recovering the selected items
+
+The compact implementation returns the optimal value.
+
+If we also need to identify which items were selected, we can retain the full table and trace the decisions backwards.
+
+At state `dp[i][c]`:
+
+- If its value equals `dp[i-1][c]`, we can skip item i.
+- Otherwise, item i was taken. Record it and reduce the capacity by its weight.
+
+Continue until no items remain.
+
+### Pseudo-polynomial complexity
+
+The running time depends on the numerical capacity W.
+
+However, an integer W requires only $\Theta(\log(W+1))$ bits to represent.
+
+A capacity can therefore be large even when its representation is short.
+
+An algorithm whose running time is polynomial in the numerical values of its inputs, rather than necessarily in their representation lengths, is called pseudo-polynomial.
+
+Both the coin change and knapsack algorithms have this property.
 
 ## F. Implementations
 
-The staircase functions use small nonnegative $n$ (up to 91 for signed 64-bit counts). Coin denominations and weights are positive integers, values nonnegative, capacities nonnegative. Coin change returns -1 when impossible.
+The following implementations demonstrate memoisation, tabulation and space optimisation.
+
+| Function | Purpose |
+| --- | --- |
+| `top_down` | Staircase counting using memoisation. |
+| `bottom_up` | Staircase counting using a table. |
+| `bottom_up_compact` | Staircase counting using two stored values. |
+| `min_coins` | Minimum number of coins for an exact amount. |
+| `knapsack_table` | 0/1 knapsack using a two-dimensional table. |
+| `knapsack` | 0/1 knapsack using a single row. |
+
+Assume nonnegative staircase lengths and capacities, positive integer coin denominations and item weights, and nonnegative item values.
+
+The C++ staircase functions require $n\leq91$ for signed 64-bit counts. The knapsack functions assume that the optimal value fits in the chosen integer type.
 
 ### C++17
+
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-// Memoise each staircase count after computing it.
 long long ways(int n, vector<long long>& memo) {
     if (n <= 1) {
         return 1;
     }
+
     if (memo[n] == -1) {
-        memo[n] = ways(n - 1, memo) + ways(n - 2, memo);
+        memo[n] = ways(n - 1, memo)
+                + ways(n - 2, memo);
     }
+
     return memo[n];
 }
 
@@ -214,155 +942,370 @@ long long top_down(int n) {
     return ways(n, memo);
 }
 
-// Keep only the two preceding staircase counts.
 long long bottom_up(int n) {
+    vector<long long> dp(n + 1);
+
+    dp[0] = 1;
+
+    if (n >= 1) {
+        dp[1] = 1;
+    }
+
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+
+    return dp[n];
+}
+
+long long bottom_up_compact(int n) {
     long long previous = 1;
     long long current = 1;
+
     for (int i = 2; i <= n; i++) {
         long long next = previous + current;
         previous = current;
         current = next;
     }
+
     return current;
 }
 
-// Extend smaller attainable amounts with one more coin.
-int coins(const vector<int>& denominations, int amount) {
-    vector<int> min_coins(amount + 1, amount + 1);
-    min_coins[0] = 0;
-    for (int subtotal = 1; subtotal <= amount; ++subtotal) {
-        for (int coin : denominations) {
-            if (coin <= subtotal) {
-                min_coins[subtotal] = min(min_coins[subtotal], min_coins[subtotal - coin] + 1);
+int min_coins(const vector<int>& coins, int amount) {
+    int impossible = amount + 1;
+
+    vector<int> dp(amount + 1, impossible);
+    dp[0] = 0;
+
+    for (int x = 1; x <= amount; x++) {
+        for (int coin : coins) {
+            if (coin <= x) {
+                dp[x] = min(dp[x], dp[x - coin] + 1);
             }
         }
     }
-    if (min_coins[amount] > amount) {
+
+    if (dp[amount] == impossible) {
         return -1;
     }
-    return min_coins[amount];
+
+    return dp[amount];
 }
 
-// Compare taking the item with leaving it behind.
-int knapsack_table(const vector<int>& weights, const vector<int>& values, int capacity) {
+int knapsack_table(
+    const vector<int>& weights,
+    const vector<int>& values,
+    int capacity
+) {
     int n = weights.size();
-    vector<vector<int>> best_value(n + 1, vector<int>(capacity + 1));
-    for (int i = 1; i <= n; ++i) {
-        for (int capacity_limit = 0; capacity_limit <= capacity; ++capacity_limit) {
-            best_value[i][capacity_limit] = best_value[i - 1][capacity_limit];
-            if (weights[i - 1] <= capacity_limit) {
-                int take_item = values[i - 1] + best_value[i - 1][capacity_limit - weights[i - 1]];
-                best_value[i][capacity_limit] = max(best_value[i][capacity_limit], take_item);
+
+    vector<vector<int>> dp(
+        n + 1, vector<int>(capacity + 1, 0)
+    );
+
+    for (int i = 1; i <= n; i++) {
+        int w = weights[i - 1];
+        int v = values[i - 1];
+
+        for (int c = 0; c <= capacity; c++) {
+            dp[i][c] = dp[i - 1][c];
+
+            if (w <= c) {
+                dp[i][c] = max(
+                    dp[i][c],
+                    v + dp[i - 1][c - w]
+                );
             }
         }
     }
-    return best_value[n][capacity];
+
+    return dp[n][capacity];
 }
 
-// Scan capacities backwards to avoid reusing an item.
-int knapsack(const vector<int>& weights, const vector<int>& values, int capacity) {
-    vector<int> best_value(capacity + 1);
-    for (int i = 0; i < int(weights.size()); ++i) {
-        for (int capacity_limit = capacity; capacity_limit >= weights[i]; --capacity_limit) {
-            int take_item = values[i] + best_value[capacity_limit - weights[i]];
-            best_value[capacity_limit] = max(best_value[capacity_limit], take_item);
+int knapsack(
+    const vector<int>& weights,
+    const vector<int>& values,
+    int capacity
+) {
+    vector<int> dp(capacity + 1, 0);
+
+    for (int i = 0; i < int(weights.size()); i++) {
+        int w = weights[i];
+        int v = values[i];
+
+        for (int c = capacity; c >= w; c--) {
+            dp[c] = max(dp[c], v + dp[c - w]);
         }
     }
-    return best_value[capacity];
+
+    return dp[capacity];
 }
 ~~~
 
 ~~~cpp-test
 int main() {
-    for (int n = 0; n <= 30; ++n) {
+    assert(top_down(0) == 1);
+    assert(bottom_up(1) == 1);
+    assert(bottom_up_compact(5) == 8);
+
+    for (int n = 0; n <= 91; n++) {
         assert(top_down(n) == bottom_up(n));
+        assert(bottom_up(n) == bottom_up_compact(n));
     }
-    assert(bottom_up(5) == 8);
-    assert(coins({1, 3, 4}, 6) == 2 && coins({2}, 3) == -1 && coins({}, 0) == 0);
-    assert(knapsack({2, 3, 4}, {3, 4, 5}, 5) == 7);
+
+    assert(min_coins({1, 3, 4}, 6) == 2);
+    assert(min_coins({2}, 3) == -1);
+    assert(min_coins({}, 0) == 0);
+    assert(min_coins({}, 5) == -1);
+    assert(min_coins({2}, 6) == 3);
+
     assert(knapsack_table({2, 3, 4}, {3, 4, 5}, 5) == 7);
+    assert(knapsack({2, 3, 4}, {3, 4, 5}, 5) == 7);
+
     assert(knapsack({10, 20, 30}, {60, 100, 120}, 50) == 220);
+
+    // The same item cannot be selected twice.
     assert(knapsack({2}, {3}, 4) == 3);
+
+    assert(knapsack({}, {}, 5) == 0);
+    assert(knapsack({2}, {3}, 0) == 0);
+    assert(knapsack({5}, {10}, 3) == 0);
+
+    vector<int> weights{2, 3, 4, 5};
+    vector<int> values{3, 4, 5, 8};
+
+    for (int c = 0; c <= 20; c++) {
+        assert(
+            knapsack_table(weights, values, c)
+            == knapsack(weights, values, c)
+        );
+    }
 }
 ~~~
 
+The coin change implementation uses `amount + 1` to represent an impossible state.
+
+Because every coin has a positive integer value, any feasible solution requires at most `amount` coins.
+
+This provides a finite sentinel without needing to add to `INT_MAX`.
+
+Assume `amount + 2` fits in an `int`.
+
 ### Python
+
 ~~~python
-# Memoise each staircase count after computing it.
+def ways(n, memo):
+    if n <= 1:
+        return 1
+
+    if memo[n] is None:
+        memo[n] = ways(n - 1, memo) + ways(n - 2, memo)
+
+    return memo[n]
+
+
 def top_down(n):
     memo = [None] * (n + 1)
     return ways(n, memo)
 
 
-def ways(n, memo):
-    if n <= 1:
-        return 1
-    if memo[n] is None:
-        memo[n] = ways(n - 1, memo) + ways(n - 2, memo)
-    return memo[n]
-
-
-# Keep only the two preceding staircase counts.
 def bottom_up(n):
+    dp = [0] * (n + 1)
+
+    dp[0] = 1
+
+    if n >= 1:
+        dp[1] = 1
+
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+
+    return dp[n]
+
+
+def bottom_up_compact(n):
     previous = 1
     current = 1
+
     for i in range(2, n + 1):
         next_count = previous + current
         previous = current
         current = next_count
+
     return current
 
 
-# Extend smaller attainable amounts with one more coin.
-def coins(denominations, amount):
-    min_coins = [amount + 1] * (amount + 1)
-    min_coins[0] = 0
-    for subtotal in range(1, amount + 1):
-        for coin in denominations:
-            if coin <= subtotal:
-                min_coins[subtotal] = min(min_coins[subtotal], min_coins[subtotal - coin] + 1)
-    if min_coins[amount] > amount:
+def min_coins(coins, amount):
+    impossible = amount + 1
+
+    dp = [impossible] * (amount + 1)
+    dp[0] = 0
+
+    for x in range(1, amount + 1):
+        for coin in coins:
+            if coin <= x:
+                dp[x] = min(dp[x], dp[x - coin] + 1)
+
+    if dp[amount] == impossible:
         return -1
-    return min_coins[amount]
+
+    return dp[amount]
 
 
-# Compare taking the item with leaving it behind.
 def knapsack_table(weights, values, capacity):
-    best_value = []
-    for i in range(len(weights) + 1):
-        best_value.append([0] * (capacity + 1))
-    for i in range(1, len(weights) + 1):
-        weight = weights[i - 1]
-        value = values[i - 1]
-        for capacity_limit in range(capacity + 1):
-            best_value[i][capacity_limit] = best_value[i - 1][capacity_limit]
-            if weight <= capacity_limit:
-                take_item = value + best_value[i - 1][capacity_limit - weight]
-                best_value[i][capacity_limit] = max(best_value[i][capacity_limit], take_item)
-    return best_value[-1][capacity]
+    n = len(weights)
+
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        w = weights[i - 1]
+        v = values[i - 1]
+
+        for c in range(capacity + 1):
+            dp[i][c] = dp[i - 1][c]
+
+            if w <= c:
+                dp[i][c] = max(
+                    dp[i][c],
+                    v + dp[i - 1][c - w]
+                )
+
+    return dp[n][capacity]
 
 
-# Scan capacities backwards to avoid reusing an item.
 def knapsack(weights, values, capacity):
-    best_value = [0] * (capacity + 1)
+    dp = [0] * (capacity + 1)
+
     for i in range(len(weights)):
-        weight = weights[i]
-        value = values[i]
-        for capacity_limit in range(capacity, weight - 1, -1):
-            take_item = value + best_value[capacity_limit - weight]
-            best_value[capacity_limit] = max(best_value[capacity_limit], take_item)
-    return best_value[capacity]
+        w = weights[i]
+        v = values[i]
+
+        for c in range(capacity, w - 1, -1):
+            dp[c] = max(dp[c], v + dp[c - w])
+
+    return dp[capacity]
 ~~~
 
 ~~~python-test
-for n in range(31):
+assert top_down(0) == 1
+assert bottom_up(1) == 1
+assert bottom_up_compact(5) == 8
+
+for n in range(92):
     assert top_down(n) == bottom_up(n)
-assert bottom_up(5) == 8
-assert coins([1, 3, 4], 6) == 2 and coins([2], 3) == -1 and coins([], 0) == 0
-assert knapsack([2, 3, 4], [3, 4, 5], 5) == 7
+    assert bottom_up(n) == bottom_up_compact(n)
+
+assert min_coins([1, 3, 4], 6) == 2
+assert min_coins([2], 3) == -1
+assert min_coins([], 0) == 0
+assert min_coins([], 5) == -1
+assert min_coins([2], 6) == 3
+
 assert knapsack_table([2, 3, 4], [3, 4, 5], 5) == 7
+assert knapsack([2, 3, 4], [3, 4, 5], 5) == 7
+
 assert knapsack([10, 20, 30], [60, 100, 120], 50) == 220
+
+# The same item cannot be selected twice.
 assert knapsack([2], [3], 4) == 3
+
+assert knapsack([], [], 5) == 0
+assert knapsack([2], [3], 0) == 0
+assert knapsack([5], [10], 3) == 0
+
+weights = [2, 3, 4, 5]
+values = [3, 4, 5, 8]
+
+for c in range(21):
+    assert knapsack_table(weights, values, c) == knapsack(
+        weights, values, c
+    )
 ~~~
 
+Python supports arbitrary-size integers, so the staircase counts are not limited to signed 64-bit values.
 
+However, large integers require more storage and arithmetic work, and the recursive implementation remains subject to Python's recursion limit.
+
+### Built-in memoisation
+
+Python also provides `functools.cache`, which stores function results using their arguments as keys.
+
+~~~python
+from functools import cache
+
+@cache
+def ways(n):
+    if n <= 1:
+        return 1
+
+    return ways(n - 1) + ways(n - 2)
+~~~
+
+~~~python-test
+assert ways(0) == 1
+assert ways(5) == 8
+assert ways(10) == 89
+~~~
+
+This provides the same memoisation strategy without manually maintaining an array.
+
+An array remains useful when the possible states are known integer indices.
+
+## G. Recognising dynamic programming problems
+
+Dynamic programming is useful when a problem can be expressed using smaller states whose answers can be reused.
+
+For optimisation problems, we also need to establish that optimal answers to the smaller states are sufficient to construct an optimal answer to the larger state.
+
+The problems in this chapter use different transitions.
+
+| Problem | State | Transition |
+| --- | --- | --- |
+| Staircase counting | Remaining steps | Add possible counts |
+| Minimum coin change | Target amount | Minimise over possible final coins |
+| 0/1 knapsack | Available items and capacity | Maximise over taking or skipping an item |
+
+The table is only a way to store the answers.
+
+The main work is determining what those answers represent and how they depend on one another.
+
+### Counting the work
+
+A useful way to analyse a dynamic programming algorithm is to count its states and the work required to evaluate each state.
+
+If there are S states and each requires at most T work, the total evaluation time is
+
+$$
+O(ST).
+$$
+
+For the problems in this chapter:
+
+| Problem | Number of states | Work per state | Time |
+| --- | --- | --- | --- |
+| Staircase | $O(n)$ | $O(1)$ | $O(n)$ |
+| Coin change | $O(W)$ | $O(m)$ | $O(Wm)$ |
+| Knapsack | $O(nW)$ | $O(1)$ | $O(nW)$ |
+
+These bounds assume positive problem sizes and constant-cost arithmetic.
+
+### Comparing algorithmic approaches
+
+| Technique | Main idea |
+| --- | --- |
+| Divide and conquer | Solve smaller, usually separate subproblems and combine their answers. |
+| Greedy algorithms | Commit to a choice that can be proved safe. |
+| Dynamic programming | Compare alternatives using stored subproblem answers. |
+| Backtracking | Explore choices and abandon branches that cannot produce a valid solution. |
+
+These techniques are not mutually exclusive. A recursive algorithm may use memoisation, and a search algorithm may use dynamic programming to avoid exploring equivalent states repeatedly.
+
+Try [VisuAlgo recursion and memoisation](https://visualgo.net/en/recursion) or [University of San Francisco dynamic programming](https://www.cs.usfca.edu/~galles/visualization/DPChange.html).
+
+---
+
+Dynamic programming replaces repeated computations with reusable state answers.
+
+When designing a solution, begin by defining the state and deriving its transition. Only then decide whether to use memoisation, tabulation or a space-optimised representation.
+
+The next chapter considers backtracking and heuristic search, where we explore sequences of choices that may not have a convenient dynamic programming representation.

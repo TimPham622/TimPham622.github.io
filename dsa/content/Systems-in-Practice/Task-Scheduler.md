@@ -4,125 +4,261 @@ order: 3
 description: Combine a dependency graph and a priority queue to choose the next runnable task.
 ---
 
-A task scheduler chooses which ready task runs next.
+In the previous systems, we combined data structures to support operations that would be inefficient using a single structure. Here, we will combine a graph with a priority queue to determine the order in which tasks should be completed.
 
-Suppose a computer needs to prepare data, send a report and clean up some old files. The report is urgent, but it cannot be sent until the data has been prepared. Cleanup is independent of both jobs.
+Suppose a computer needs to prepare some data, send a report and clean up old files. Sending the report may be the most urgent task, but it cannot be completed until the data has been prepared. Cleaning up the files is independent of both tasks.
 
-If I simply sort all tasks by urgency, I might try to send the report first and discover that its input does not exist. If I only follow dependencies, I may run a low-priority task while a more urgent ready task waits. We need to respect both rules at the same time.
+Sorting the tasks by priority alone would ignore their dependencies. A topological ordering would respect their dependencies, but would not necessarily prioritise the most urgent tasks.
 
-I'll keep this scheduler fairly simple. We'll run the tasks one after another and return the order we chose, without running them in parallel, estimating durations, interrupting tasks or using a clock.
+We want a scheduler that accounts for both.
 
-## A. Define the scheduling rule
+## A. Defining the scheduling rule
 
-A priority scheduler chooses the most urgent task whose dependencies are complete.
+A task is ready when all of its prerequisites have been completed. Our scheduler will always select the highest-priority task among those that are currently ready.
 
-Represent each task by a unique integer ID and an integer priority. A larger priority means greater urgency. Each dependency is a pair before → after: before must finish before after can start.
+Each task has:
 
-We will provide one operation:
+- A unique integer ID.
+- An integer priority, where a larger value means greater urgency.
+- Zero or more prerequisites that must be completed before it can run.
 
-| Operation | Result | Missing or invalid case |
-| --- | --- | --- |
-| SCHEDULE(tasks, dependencies) | A valid execution order | No order exists if there is a dependency cycle |
+We represent a dependency as a pair $(u,v)$, meaning task $u$ must be completed before task $v$ can begin.
 
-An empty task list with no dependencies has a valid, empty result. Duplicate task IDs and dependencies that name unknown tasks are invalid input. For equal priorities, choose the smaller task ID first, making the output reproducible.
+| Operation | Meaning |
+| --- | --- |
+| `SCHEDULE(tasks, dependencies)` | Return an execution order that respects dependencies and selects the highest-priority ready task at each step |
 
-Pay attention to the word ready here. We can only call a task ready once all of its prerequisites have finished. The task with the highest priority in the input may not be ready at the moment we want to choose the next one.
+If two ready tasks have the same priority, we select the one with the smaller ID. This makes the scheduling order consistent regardless of the order in which the tasks were supplied.
 
-::: example Three jobs
+Duplicate task IDs and dependencies involving unknown tasks are invalid inputs. If the dependencies contain a cycle, no valid execution order exists.
 
-| ID | Task | Priority | Must wait for |
-| --- | --- | --- | --- |
-| 1 | Prepare data | 1 | Nothing |
+::: example Scheduling three tasks
+
+| ID | Task | Priority | Prerequisites |
+| --- | --- | ---: | --- |
+| 1 | Prepare data | 1 | None |
 | 2 | Send report | 9 | Task 1 |
-| 3 | Clean files | 5 | Nothing |
+| 3 | Clean files | 5 | None |
 
-Look at the initial state. Task 2 is the most urgent, but we can't run it yet. We're choosing between tasks 1 and 3, and of those two, task 3 has the higher priority.
+Although task 2 has the highest priority, it cannot run until task 1 has been completed.
 
-| Step | Ready before choosing | Choose | What changes |
+Initially, only tasks 1 and 3 are ready.
+
+| Step | Ready tasks before selection | Selected task | What changes |
 | --- | --- | --- | --- |
-| 1 | 1, 3 | 3 | Nothing new becomes ready |
-| 2 | 1 | 1 | Task 2 has no prerequisites left |
-| 3 | 2 | 2 | All work is complete |
+| 1 | 1, 3 | 3 | No new tasks become ready |
+| 2 | 1 | 1 | Task 2 becomes ready |
+| 3 | 2 | 2 | All tasks are complete |
 
-The schedule is 3, 1, 2. That is a valid dependency order, and at each step we chose the highest-priority task we were actually allowed to run.
+The resulting execution order is `[3, 1, 2]`.
+
+At every step, we select the highest-priority task that is available to us, rather than the highest-priority task in the entire collection.
+
 :::
 
-## B. Let the graph describe what is blocked
+For this implementation, we will assume tasks are completed one at a time. We only calculate their execution order; we do not execute them, measure their duration or run them in parallel.
 
-A directed graph records dependencies between tasks.
+## B. Managing dependencies
 
-The dependency pairs form a [directed graph](/DSA-Guide/Representing-Connections/). An edge from task $u$ to task $v$ means that completing $u$ helps unlock $v$.
+Recall from [Graphs and graph searching](/DSA-Guide/Graphs/) that we can use topological sorting to find an ordering that respects the dependencies in a directed acyclic graph (DAG).
 
-For every task, count how many incoming prerequisite edges it still has. This count is called its in-degree. A task with in-degree zero is ready.
+Our tasks form a directed graph. Each vertex represents a task, and each directed edge represents a dependency.
 
-Imagine removing a completed task from the graph. Every outgoing edge from that task disappears, so the in-degree of its dependent tasks decreases by one. If one of those counts reaches zero, a new task becomes ready.
+~~~tikz Task 1 must be completed before task 2, while task 3 is independent
+\begin{tikzpicture}
+\node[dsa node,dsa highlight] (a) at (0,0) {1};
+\node[dsa node] (b) at (3,0) {2};
+\node[dsa node,dsa highlight] (c) at (1.5,-1.5) {3};
+\draw[dsa arrow] (a)--(b);
+\node[dsa index,above=4mm of a] {Ready};
+\node[dsa index,above=4mm of b] {Blocked};
+\node[dsa index,below=4mm of c] {Ready};
+\end{tikzpicture}
+~~~
 
-This is the mechanism of Kahn's topological sorting algorithm, introduced in the [graph traversal worked problems](/DSA-Guide/Graphs/Applications/). Ordinary Kahn's algorithm uses a FIFO queue. We will replace that queue with a priority queue.
+Recall how Kahn's algorithm works:
 
-## C. Let the heap choose among ready tasks
+1. Calculate the in-degree of every vertex.
+2. Add vertices with an in-degree of zero to a queue.
+3. Remove a vertex from the queue and process its outgoing edges.
+4. Decrease the in-degree of its neighbours, adding any that reach zero to the queue.
 
-A heap selects the highest-priority ready task.
+We can interpret these steps in terms of our scheduler.
 
-We do not put every task in the heap. We put only tasks whose remaining in-degree is zero. A high-priority blocked task cannot jump the queue because it is not in that queue yet.
+| Graph terminology | Scheduling terminology |
+| --- | --- |
+| Vertex | Task |
+| Directed edge | Dependency |
+| Remaining in-degree | Number of outstanding prerequisite edges |
+| Unprocessed vertex with zero remaining in-degree | Ready task |
+| Processing a vertex | Completing a task |
+| Topological ordering | Valid execution order |
 
-The priority queue stores a pair of priority and ID. The highest priority wins. If priorities are equal, the smaller ID wins. A binary heap handles insertion and removal without sorting the entire ready set after every completion.
+When a task is completed, we decrease the remaining in-degree of every task that depends on it. Once a task's remaining in-degree reaches zero, all of its prerequisites have been completed and it becomes ready.
 
-We therefore maintain three pieces of information:
+Kahn's algorithm already gives us the dependency behaviour we need. The only part we need to change is how we choose between multiple ready tasks.
 
-- A hash map from task ID to priority.
-- An adjacency list and an in-degree count for the dependency graph.
-- A priority queue of tasks that are currently ready.
+## C. Choosing the next task
+
+In Kahn's algorithm, we used a FIFO queue to store vertices with no remaining incoming edges. This is sufficient when we only need to find a valid topological ordering.
+
+However, our scheduler has an additional requirement: whenever several tasks are ready, we must select the one with the highest priority.
+
+Recall from [Priority queues](/DSA-Guide/Heaps/Priority-Queues/) that a priority queue allows us to retrieve an item according to its priority rather than its arrival order.
+
+We can therefore replace the FIFO queue in Kahn's algorithm with a priority queue.
+
+| Data structure | Purpose |
+| --- | --- |
+| Hash map | Retrieve a task's priority using its ID |
+| Adjacency list | Find the tasks that depend on a completed task |
+| Hash map of remaining in-degrees | Track outstanding prerequisites |
+| Priority queue | Select the highest-priority ready task |
+
+The priority queue contains only ready tasks. A blocked task is added as soon as its last prerequisite has been completed.
 
 ::: rule Scheduling invariant
-At the start of each iteration, the heap contains every unprocessed task with zero remaining prerequisites, and contains no blocked or completed task.
+At the start of each iteration, the priority queue contains every uncompleted task with zero remaining in-degree. It contains no blocked or completed tasks.
 :::
 
 ~~~pseudocode
 FUNCTION SCHEDULE(tasks, dependencies)
     VALIDATE unique task IDs and dependency endpoints
-    BUILD outgoing neighbours and remaining in-degree
-    ready ← MAX-PRIORITY QUEUE
+
+    BUILD adjacency list
+    CALCULATE remaining in-degree of each task
+
+    ready ← CREATE_PRIORITY_QUEUE()
+
     FOR EACH task
         IF remaining[task] = 0
-            INSERT ready WITH (priority, smallest-ID tie-break)
+            ready.INSERT(task)
 
-    order ← EMPTY LIST
-    WHILE ready is not empty
-        u ← REMOVE HIGHEST PRIORITY READY TASK
+    order ← []
+
+    WHILE NOT ready.EMPTY()
+        u ← ready.REMOVE_HIGHEST_PRIORITY()
         APPEND u TO order
-        FOR EACH dependent v of u
-            remaining[v] ← remaining[v] - 1
-            IF remaining[v] = 0
-                INSERT v INTO ready
 
-    IF length(order) ≠ number of tasks
+        FOR EACH v IN adj[u]
+            remaining[v] ← remaining[v] - 1
+
+            IF remaining[v] = 0
+                ready.INSERT(v)
+
+    IF LENGTH(order) ≠ LENGTH(tasks)
         RETURN CYCLE_DETECTED
+
     RETURN order
 ~~~
 
-Notice why we count completed tasks at the end. A directed cycle such as $1 \to 2 \to 1$ leaves both tasks waiting for each other. Neither ever reaches in-degree zero. If the heap becomes empty before every task has run, no valid order exists.
+The priority queue compares tasks by priority first, then by ID when their priorities are equal.
 
-## D. Priorities do not override dependencies
+Unlike sorting the tasks by priority at the beginning, this approach allows the available tasks to change as we progress through the schedule.
 
-Here is a subtle distinction. This is not a globally optimal schedule by completion time. We have defined a local rule: among all currently ready tasks, run the one with highest priority. That rule is precise and easy to check, but it does not account for how long each task runs or whether completing a modest-priority task would unlock many urgent tasks later.
+For example, suppose task 1 from our earlier example has priority 6 instead of 1. We would select task 1 before task 3. Completing task 1 makes task 2 ready, and its priority of 9 means it is selected next.
 
-Suppose tasks 4 and 7 are both ready and both have priority 5. Our tie-breaker runs task 4 first, regardless of which task was listed first in the input. This gives the same result for the same IDs, priorities and dependencies.
+The resulting order becomes `[1, 2, 3]`.
 
-Repeated dependency pairs are redundant. The implementations count and process them consistently, though a real application would normally reject or deduplicate such pairs.
+### Detecting dependency cycles
 
-## E. Cost and standard libraries
+The same cycle detection property from Kahn's algorithm still applies.
 
-Scheduling cost depends on the number of tasks and dependencies.
+Suppose task 1 depends on task 2, while task 2 also depends on task 1.
 
-Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs. Building the graph takes expected amortised $O(n+m)$ time under the usual hash-table assumptions. Each task enters and leaves the heap once, for $O(n\log(n+1))$ total heap work. Processing all edges takes $O(m)$ time.
+~~~tikz Two tasks waiting for each other
+\begin{tikzpicture}
+\node[dsa node] (a) at (0,0) {1};
+\node[dsa node] (b) at (2.5,0) {2};
+\draw[dsa arrow] (a) to[bend left=30] (b);
+\draw[dsa arrow] (b) to[bend left=30] (a);
+\node[dsa index,below=7mm of a] {Blocked};
+\node[dsa index,below=7mm of b] {Blocked};
+\end{tikzpicture}
+~~~
 
-The combined bound is expected $O(n+m+n\log(n+1))$ time under those hash-table assumptions and $O(n+m)$ space, counting the graph, maps, heap and returned order. This is distinct from the $O(n+m)$ time of an unprioritised FIFO topological sort.
+Neither task can become ready because each is waiting for the other.
 
-In C++, the essential containers are `std::unordered_map`, `std::vector` and `std::priority_queue`. In Python, they are `dict`, `list` and `heapq`. Python's `heapq` is a min-heap, so we insert a negative priority to make a larger original priority come out first.
+If the priority queue becomes empty before every task has been completed, the dependency graph contains a cycle and no valid execution order exists. This remains true even if some independent tasks were successfully completed before the scheduler became blocked.
+
+An empty task collection, however, has a valid empty execution order.
+
+## D. What does the scheduler optimise?
+
+Recall from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/) that choosing the best available option at each step does not necessarily produce the best overall solution.
+
+Our scheduler makes a greedy choice by selecting the highest-priority ready task. However, we have defined this behaviour as a scheduling rule rather than an optimisation problem.
+
+Consider the original example. Task 1 has a lower priority than task 3, but completing task 1 would allow the urgent report to be sent sooner.
+
+Our scheduler does not account for this. It only compares the priorities of tasks that are currently ready.
+
+A more advanced scheduler might consider:
+
+- How long each task takes to complete.
+- The deadlines associated with each task.
+- Which tasks would become available after completing a prerequisite.
+- Whether multiple tasks can run simultaneously.
+
+These requirements would change the scheduling problem itself and could require different algorithms.
+
+For our implementation, we only need to produce a valid dependency order that follows the specified priority rule.
+
+## E. Time and space complexity
+
+Let $n$ be the number of tasks and $m$ the number of supplied dependency pairs.
+
+We can analyse the scheduler using the complexities of the data structures we have already studied.
+
+| Operation | Number of operations | Total time |
+| --- | --- | --- |
+| Build the graph and initialise task information | $O(n+m)$ | Expected amortised $O(n+m)$ |
+| Insert tasks into the priority queue | At most $n$ | $O(n\log(n+1))$ |
+| Remove tasks from the priority queue | At most $n$ | $O(n\log(n+1))$ |
+| Process dependency edges | At most $m$ | Expected $O(m)$ |
+
+Each task can enter the priority queue at most once, when its remaining in-degree reaches zero. Each task can also be removed at most once.
+
+Under the usual hash table assumptions, this gives an expected amortised time complexity of
+
+$$
+O(m+n\log(n+1)).
+$$
+
+The space complexity is $O(n+m)$, including the graph, task information, priority queue and returned execution order.
+
+Repeated dependency pairs are redundant, but our implementation handles them consistently: every supplied pair contributes to the initial in-degree and is processed when its source task is completed.
+
+Recall that ordinary Kahn's algorithm uses a FIFO queue and takes $O(n+m)$ time.
+
+| Approach | Time complexity | Selection rule |
+| --- | --- | --- |
+| Kahn's algorithm with a FIFO queue | $O(n+m)$ | Earliest discovered ready task |
+| Kahn's algorithm with a binary heap | Expected amortised $O(m+n\log(n+1))$ | Highest-priority ready task |
+
+The additional heap operations cost more, but they allow us to satisfy a stronger scheduling requirement.
+
+### Standard library containers
+
+We can implement the scheduler using containers already provided by C++ and Python.
+
+| Purpose | C++17 | Python |
+| --- | --- | --- |
+| Task information | `std::unordered_map` | `dict` |
+| Adjacency lists | `std::vector` | `list` |
+| Priority queue | `std::priority_queue` | `heapq` |
+
+Recall that Python's `heapq` is a min-heap. We can store each task as a pair `(-priority, id)` so that a larger priority is selected first. When priorities are equal, the smaller ID is selected.
 
 ## F. Implementations
 
-Both programs accept a batch of tasks and dependency pairs. They return a list of task IDs or report a cycle. They also reject unknown dependency endpoints and duplicate task IDs. The test cases include a blocked high-priority task, equal priorities, an empty schedule and a cycle.
+## F. Implementations
+
+The implementations follow the same process as our modified version of Kahn's algorithm. We first construct the dependency graph, initialise the remaining in-degrees and add all initially ready tasks to the priority queue.
+
+In C++, we define a comparison function to establish the priority and ID ordering. In Python, we achieve the same ordering using tuples of the form `(-priority, id)`.
+
+Both implementations return the execution order when a valid schedule exists. C++ returns `std::nullopt` and Python returns `None` when a dependency cycle prevents all tasks from being completed. Invalid task IDs or dependency endpoints raise an exception.
 
 ### C++17
 

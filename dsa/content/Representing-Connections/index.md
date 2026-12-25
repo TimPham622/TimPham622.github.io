@@ -2,412 +2,1431 @@
 title: Representing connections
 group: Algorithms
 order: 17
-description: Store relationships using edge lists, adjacency matrices and adjacency lists before studying graph algorithms.
+description: Represent graphs using edge lists, adjacency matrices and adjacency lists, and compare their time and storage requirements.
 ---
 
-We can represent connections using edge lists, matrices or adjacency lists.
+In the preceding chapters, we studied algorithms that search, rearrange and process collections of values.
 
-A diagram of roads tells us which locations are joined; a matrix can record the same information as a table. For a computer, choosing how to store the connections is itself an algorithm-design decision. A table answers an individual connection question directly, while a list of neighbours makes it easier to inspect all roads leaving a location.
+However, many problems also involve relationships between those values.
 
-Imagine we have five computers, A, $B$, $C$, $D$ and $E$, on a network with direct connections between some of them. We might want to check whether A is connected directly to $C$, find the computers that can receive data directly from $B$, or work out how much memory we need to represent the network.
+Computers communicate through networks, locations are connected by roads, and tasks may depend on other tasks being completed first.
 
-~~~tikz Five computers A through E, with connections AB, AC, BC and BD; E has no connections
-\begin{tikzpicture}
-\node[dsa node] (a) at (0,1.3) {A};
-\node[dsa node] (b) at (2,1.3) {B};
-\node[dsa node] (c) at (0,0) {C};
-\node[dsa node] (d) at (2,0) {D};
-\node[dsa node] (e) at (4,0.65) {E};
-\draw[dsa edge] (a)--(b) (a)--(c) (b)--(c) (b)--(d);
-\end{tikzpicture}
-~~~
-
-We've already seen arrays and maps, and we can use either in several ways to represent exactly the same connections. What I'd like to focus on is how that choice changes the work involved in answering each question.
+Before developing algorithms that explore these relationships, we need a way to represent them.
 
 ## A. Storing connections
 
-Each computer is a node, also called a vertex. Each direct connection is an edge. Two nodes connected by an edge are neighbours. A node with no neighbours, such as $E$, is isolated.
+Consider a network of five computers with direct connections between some of them.
 
-Let $V$ denote the number of nodes and $E$ the number of edges (here the mathematical symbol $E$ counts edges, rather than naming computer $E$). This example has five nodes and four edges.
+~~~tikz A network of five computers
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,1.3) {A};
+  \node[dsa node] (b) at (2,1.3) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node] (d) at (2,0) {D};
+  \node[dsa node] (e) at (4,.65) {E};
 
-For now, we'll use connections in both directions, with no connections from a node back to itself and at most one connection between any pair. Later we'll give connections a direction and attach values to them.
+  \draw[dsa edge] (a)--(b);
+  \draw[dsa edge] (a)--(c);
+  \draw[dsa edge] (b)--(c);
+  \draw[dsa edge] (b)--(d);
+\end{tikzpicture}
+~~~
 
-A tree is one particular arrangement of nodes and edges. As seen in [Tree structure](/DSA-Guide/Trees/Structure/), a tree is connected and has no cycles. A general network may have loops of connections and isolated nodes. We will study the algorithms that use these connections in the Graphs chapter.
+This arrangement is an example of a graph.
+
+::: definition Graph
+A graph consists of a set of vertices and a set of edges connecting pairs of vertices.
+:::
+
+We can write a graph mathematically as
+
+$$
+G=(\mathcal{V},\mathcal{E}),
+$$
+
+where $\mathcal{V}$ is the vertex set and $\mathcal{E}$ is the edge set.
+
+For the network above,
+
+$$
+\mathcal{V}=\{A,B,C,D,E\}
+$$
+
+and
+
+$$
+\mathcal{E}=\{AB,AC,BC,BD\}.
+$$
+
+Throughout the following chapters, we will use
+
+$$
+V=|\mathcal{V}|,
+\qquad
+E=|\mathcal{E}|
+$$
+
+to denote the number of vertices and edges.
+
+### Graph terminology
+
+| Term | Meaning | Example |
+| --- | --- | --- |
+| Vertex (node) | An individual object in the graph. | B |
+| Edge | A connection between two vertices. | AB |
+| Neighbours | Vertices joined directly by an edge. | A and B |
+| Degree | The number of edges incident to a vertex. | B has degree 3. |
+| Isolated vertex | A vertex with no incident edges. | E |
+
+For now, assume that every connection works in both directions, no vertex connects to itself, and there is at most one edge between each pair of vertices.
+
+This is called a simple undirected graph.
+
+### From trees to graphs
+
+We have already studied one particular type of graph in [Tree structure](/DSA-Guide/Trees/Structure/).
+
+A tree is a connected, undirected graph with no cycles.
+
+General graphs do not have these restrictions.
+
+~~~tikz A tree and a more general graph
+\begin{tikzpicture}
+  \node[font=\small] at (0,1) {Tree};
+
+  \node[dsa node] (t1) at (0,0) {A};
+  \node[dsa node] (t2) at (-1,-1.3) {B};
+  \node[dsa node] (t3) at (1,-1.3) {C};
+  \node[dsa node] (t4) at (-1,-2.6) {D};
+
+  \draw[dsa edge] (t1)--(t2);
+  \draw[dsa edge] (t1)--(t3);
+  \draw[dsa edge] (t2)--(t4);
+
+  \begin{scope}[xshift=5cm]
+    \node[font=\small] at (0,1) {General graph};
+
+    \node[dsa node] (a) at (0,0) {A};
+    \node[dsa node] (b) at (-1,-1.3) {B};
+    \node[dsa node] (c) at (1,-1.3) {C};
+    \node[dsa node] (d) at (0,-2.6) {D};
+
+    \draw[dsa edge] (a)--(b);
+    \draw[dsa edge] (a)--(c);
+    \draw[dsa edge] (b)--(c);
+  \end{scope}
+\end{tikzpicture}
+~~~
+
+Unlike a tree, a general graph may contain cycles, disconnected groups of vertices and isolated vertices.
+
+There is also no inherent root or parent-child relationship.
+
+### Choosing a representation
+
+A graph diagram is useful for understanding connections visually.
+
+A program, however, needs a data structure that stores those connections.
+
+We will examine three representations:
+
+| Representation | Information stored |
+| --- | --- |
+| Edge list | A collection of connected pairs. |
+| Adjacency matrix | A table indicating which pairs are connected. |
+| Adjacency list | A collection of neighbours for each vertex. |
+
+Each representation stores the same graph, but supports different operations efficiently.
 
 ## B. Edge lists
 
-The most direct way to record the network is to write down each connected pair. This is called an edge list.
+The simplest way to represent a graph is to record the endpoints of every edge.
 
-~~~tikz An edge list containing pairs AB, AC, BC and BD
+::: definition Edge list
+An edge list stores each edge as a pair of vertices.
+:::
+
+~~~tikz Edge list for the computer network
 \begin{tikzpicture}
-\foreach \i/\u/\v in {0/A/B,1/A/C,2/B/C,3/B/D}{
-  \node[dsa index] at (-.9,-.65*\i) {\i};
-  \node[dsa cell,minimum width=1cm] at (0,-.65*\i) {\u};
-  \node[dsa cell,minimum width=1cm] at (1,-.65*\i) {\v};
-}
-\node[dsa index] at (0,.6) {First};
-\node[dsa index] at (1,.6) {Second};
+  \foreach \i/\u/\v in {0/A/B,1/A/C,2/B/C,3/B/D}{
+    \node[dsa index] at (-.9,-.65*\i) {\i};
+    \node[dsa cell,minimum width=1cm] at (0,-.65*\i) {\u};
+    \node[dsa cell,minimum width=1cm] at (1,-.65*\i) {\v};
+  }
+
+  \node[dsa index] at (0,.6) {First};
+  \node[dsa index] at (1,.6) {Second};
 \end{tikzpicture}
 ~~~
 
-The order of pairs is unimportant. For two-way connections, (A,$B$) and ($B$,A) describe the same edge; store it once. We also keep a separate list of nodes, because $E$ never appears in an edge.
+For an undirected graph, the pairs $(A,B)$ and $(B,A)$ represent the same edge.
+
+We only need to store one of them.
+
+### Representing vertices
+
+An edge list alone does not necessarily identify every vertex.
+
+In our example, E does not appear in any edge.
+
+We must therefore store the vertex information separately.
+
+When vertices have consecutive integer indices, the vertex count is sufficient.
+
+| Label | Index |
+| --- | ---: |
+| A | 0 |
+| B | 1 |
+| C | 2 |
+| D | 3 |
+| E | 4 |
+
+The graph can then be represented as
 
 ~~~pseudocode
-nodes ← [A, B, C, D, E]
-edges ← [(A,B), (A,C), (B,C), (B,D)]
+V ← 5
+edges ← [(0,1), (0,2), (1,2), (1,3)]
 ~~~
 
-::: example Neighbours of B
-Read every pair. AB gives A, AC does not involve $B$, BC gives $C$, and BD gives $D$. Therefore $B$ has neighbours A, $C$ and $D$.
+Even though index 4 does not appear in the edge list, the vertex count tells us that it exists.
 
-Even if $B$ has only one neighbour, we may need to read every pair to find it. This takes $O(E)$ time. If instead we want to process every connection, the edge list is already in the form we need.
-:::
+### Finding neighbours
 
-We store $E$ pairs and $V$ node records, using $O(V+E)$ space. When all node IDs are consecutive integers, we can store only the node count and the pairs.
+Suppose we want to find every neighbour of B.
+
+We must examine each edge and determine whether B is one of its endpoints.
+
+| Edge examined | Neighbour found |
+| --- | --- |
+| AB | A |
+| AC | None |
+| BC | C |
+| BD | D |
+
+~~~pseudocode
+FUNCTION neighbours(edges,u)
+    out ← []
+
+    FOR EACH (a,b) IN edges
+        IF a = u
+            APPEND b TO out
+        ELSE IF b = u
+            APPEND a TO out
+
+    RETURN out
+~~~
+
+Even when a vertex has very few neighbours, the entire edge list must be examined.
+
+### Time and space
+
+| Operation | Complexity |
+| --- | --- |
+| Check whether an edge exists | $O(E)$ |
+| Find all neighbours | $O(E)$ |
+| Read every edge | $\Theta(E)$ |
+| Store the edge list | $\Theta(E)$ |
+
+If vertex labels must also be stored, the total storage becomes $\Theta(V+E)$.
+
+An edge list is particularly useful when an algorithm needs to process edges individually.
+
+However, it is less convenient when an algorithm repeatedly asks which vertices are connected.
 
 ## C. Adjacency matrices
 
-An adjacency matrix records connections in a table indexed by two vertices.
+Can we determine whether two vertices are connected without searching through the edge list?
 
-Consider a connectivity matrix. In an unweighted network, use a 1 if a direct connection exists and a 0 if it does not. A row represents the starting vertex and a column represents the destination. Reading one row is like reading all the possible next moves from one location.
-
-::: why Two-step connections
-
-Matrix multiplication gives a useful mathematical connection. Let $A$ be a zero-one adjacency matrix. The entry in row $i$, column $j$ of $A^2$ is
-
-$$
-(A^2)_{ij}=\sum_{k=0}^{V-1} A_{ik}A_{kj}.
-$$
-
-Here $V$ is the number of vertices. Each product equals 1 precisely when the two edges through intermediate vertex $k$ both exist. Adding the products counts the two-edge walks from $i$ to $j$. A walk may repeat vertices; it need not be a simple path. Higher powers count longer walks in the same way. This is a direct connection between matrix algebra and graph traversal, although BFS is usually a more direct way to find an unweighted shortest path.
-
-:::
-
-
-Can we check a connection without searching the edge list? Give each node an index: A is 0, $B$ is 1, $C$ is 2, $D$ is 3 and $E$ is 4. Use a two-dimensional array $M$ with one row and one column per node.
+Since each vertex has an integer index, we can use those indices to access a two-dimensional array directly.
 
 ::: definition Adjacency matrix
-`M[u][v]` is 1 when a direct connection from $u$ to $v$ exists and 0 otherwise.
+An adjacency matrix is a $V\times V$ table in which entry $M[u][v]$ indicates whether an edge exists from vertex $u$ to vertex $v$.
 :::
 
-~~~tikz Symmetric five by five adjacency matrix, with ones for AB, AC, BC and BD in both directions and a zero row for E
+For an unweighted graph, we use 1 to represent an existing edge and 0 to represent its absence.
+
+~~~tikz Adjacency matrix for the computer network
 \begin{tikzpicture}
-\foreach \i/\name in {0/A,1/B,2/C,3/D,4/E}{
-  \node[dsa index] at (\i*.7,.65) {\name};
-  \node[dsa index] at (-.65,-\i*.65) {\name};
-}
-\foreach \r/\vals in {0/{0,1,1,0,0},1/{1,0,1,1,0},2/{1,1,0,0,0},3/{0,1,0,0,0},4/{0,0,0,0,0}}{
-  \foreach \v [count=\c from 0] in \vals {
-    \ifnum\v=1
-      \node[dsa cell,dsa highlight,minimum width=.7cm,minimum height=.65cm] at (\c*.7,-\r*.65) {\v};
-    \else
-      \node[dsa cell,minimum width=.7cm,minimum height=.65cm] at (\c*.7,-\r*.65) {\v};
-    \fi
+  \foreach \i/\name in {0/A,1/B,2/C,3/D,4/E}{
+    \node[dsa index] at (\i*.7,.65) {\name};
+    \node[dsa index] at (-.65,-\i*.65) {\name};
   }
-}
+
+  \foreach \r/\vals in {
+    0/{0,1,1,0,0},
+    1/{1,0,1,1,0},
+    2/{1,1,0,0,0},
+    3/{0,1,0,0,0},
+    4/{0,0,0,0,0}%
+  }{
+    \foreach \v [count=\c from 0] in \vals {
+      \ifnum\v=1
+        \node[dsa cell,dsa highlight,
+          minimum width=.7cm,minimum height=.65cm]
+          at (\c*.7,-\r*.65) {\v};
+      \else
+        \node[dsa cell,
+          minimum width=.7cm,minimum height=.65cm]
+          at (\c*.7,-\r*.65) {\v};
+      \fi
+    }
+  }
 \end{tikzpicture}
 ~~~
 
-A is connected to $C$ because `M[0][2]` is 1. $C$ is not connected to $D$ because `M[2][3]` is 0. Every connection is two-way, so `M[u][v]` equals `M[v][u]`. The matrix is symmetric across its main diagonal. The diagonal contains zeros because no node connects to itself.
+A row represents a starting vertex.
 
-Build the matrix from the edge list:
+A column represents a destination vertex.
+
+For example:
+
+- `M[0][2] = 1` means A is connected to C.
+- `M[2][3] = 0` means C is not connected to D.
+- Every entry in row 4 is zero because E is isolated.
+
+### Properties of the matrix
+
+Since the graph is undirected, every connection appears in both directions.
+
+Consequently,
+
+$$
+M[u][v]=M[v][u].
+$$
+
+The matrix is symmetric across its main diagonal.
+
+Since our graph does not contain self-loops,
+
+$$
+M[u][u]=0.
+$$
+
+The degree of a vertex is the number of ones in its row.
+
+$$
+\deg(u)=\sum_{v=0}^{V-1}M[u][v].
+$$
+
+For example, row B contains three ones, so B has degree 3.
+
+### Constructing the matrix
+
+Begin with a matrix containing only zeros.
+
+For each undirected edge, set both corresponding entries to 1.
 
 ~~~pseudocode
-M ← V independent rows, each containing V zeros
-FOR EACH (u, v) IN edges
-    M[u][v] ← 1
-    M[v][u] ← 1
+FUNCTION to_matrix(V,edges)
+    M ← V independent rows of V zeros
+
+    FOR EACH (u,v) IN edges
+        M[u][v] ← 1
+        M[v][u] ← 1
+
+    RETURN M
 ~~~
 
-Creating the matrix writes $V^2$ zeros, even if the network has no edges. Checking any particular connection takes $O(1)$ time because both indices are known. Finding all neighbours of $u$ requires reading row $u$, which takes $\Theta(V)$ time. The matrix occupies $\Theta(V^2)$ space.
+The rows must be independent arrays.
 
-The [Two-dimensional arrays lesson](/DSA-Guide/Arrays/Two-Dimensional/) explains why each row must be independent, especially in Python.
+See [Two-dimensional arrays](/DSA-Guide/Arrays/Two-Dimensional/) for the distinction between independent rows and repeated references to the same row.
+
+### Finding neighbours
+
+To find every neighbour of a vertex, examine its row.
+
+~~~pseudocode
+FUNCTION neighbours(M,u)
+    out ← []
+
+    FOR v FROM 0 TO LENGTH(M)-1
+        IF M[u][v] = 1
+            APPEND v TO out
+
+    RETURN out
+~~~
+
+Even if the vertex has no neighbours, we must still examine every column.
+
+### Time and space
+
+| Operation | Complexity |
+| --- | --- |
+| Check whether an edge exists | $\Theta(1)$ |
+| Find all neighbours | $\Theta(V)$ |
+| Read every edge | $\Theta(V^2)$ |
+| Construct from an edge list | $\Theta(V^2+E)$ |
+| Storage | $\Theta(V^2)$ |
+
+An adjacency matrix gives direct access to any possible connection.
+
+However, it reserves space for connections that do not exist.
+
+### A connection to matrix multiplication
+
+::: why Counting walks with matrix powers
+
+An adjacency matrix can also be interpreted as a mathematical matrix.
+
+Consider the entry in row $u$, column $v$ of its square.
+
+$$
+(M^2)_{uv}
+=
+\sum_{k=0}^{V-1}M_{uk}M_{kv}.
+$$
+
+Each product equals 1 precisely when both edges $u\to k$ and $k\to v$ exist.
+
+The sum therefore counts the number of two-edge walks from $u$ to $v$.
+
+~~~tikz Two-edge walks from A to D
+\begin{tikzpicture}
+  \node[dsa node,dsa highlight] (a) at (0,1.3) {A};
+  \node[dsa node,dsa highlight] (b) at (2,1.3) {B};
+  \node[dsa node] (c) at (0,0) {C};
+  \node[dsa node,dsa highlight] (d) at (2,0) {D};
+
+  \draw[dsa edge,dsablueedge,very thick] (a)--(b);
+  \draw[dsa edge,dsablueedge,very thick] (b)--(d);
+  \draw[dsa edge] (a)--(c);
+  \draw[dsa edge] (b)--(c);
+\end{tikzpicture}
+~~~
+
+There is exactly one two-edge walk from A to D:
+
+$$
+A\to B\to D.
+$$
+
+Consequently,
+
+$$
+(M^2)_{AD}=1.
+$$
+
+More generally, the entries of $M^k$ count walks containing exactly $k$ edges.
+
+A walk may revisit vertices or edges.
+
+We will study more direct methods of exploring graphs in the following chapter.
+:::
 
 ## D. Adjacency lists
 
-An adjacency list stores the neighbours of each vertex.
+An adjacency matrix reserves a position for every possible connection.
 
-The matrix reserves a position for every possible connection. Most positions may be zero. Instead, keep a separate collection of existing neighbours for each node.
+However, many graphs contain relatively few edges.
 
-~~~tikz Adjacency list with A connected to B and C, B to A C and D, C to A and B, D to B, and E empty
+Instead of recording every possible connection, we can store only the neighbours that actually exist.
+
+::: definition Adjacency list
+An adjacency list stores a separate collection of neighbours for each vertex.
+:::
+
+~~~tikz Adjacency list for the computer network
 \begin{tikzpicture}
-\foreach \i/\name in {0/A,1/B,2/C,3/D,4/E}{
-  \node[dsa cell,minimum width=.7cm] (r\i) at (0,-.75*\i) {\name};
-}
-\foreach \i/\j/\name in {0/0/B,0/1/C,1/0/A,1/1/C,1/2/D,2/0/A,2/1/B,3/0/B}{
-  \node[dsa cell,minimum width=.7cm] at (1.6+.7*\j,-.75*\i) {\name};
-}
-\foreach \i in {0,1,2,3}{\draw[dsa arrow] (r\i.east)--(1.22,-.75*\i);}
-\node[dsa index] at (1.6,-3) {empty};
-\draw[dsa arrow] (r4.east)--(1.1,-3);
+  \foreach \i/\name in {0/A,1/B,2/C,3/D,4/E}{
+    \node[dsa cell,minimum width=.7cm]
+      (r\i) at (0,-.75*\i) {\name};
+  }
+
+  \foreach \i/\j/\name in {
+    0/0/B,0/1/C,
+    1/0/A,1/1/C,1/2/D,
+    2/0/A,2/1/B,
+    3/0/B
+  }{
+    \node[dsa cell,minimum width=.7cm]
+      at (1.6+.7*\j,-.75*\i) {\name};
+  }
+
+  \foreach \i in {0,1,2,3}{
+    \draw[dsa arrow] (r\i.east)--(1.22,-.75*\i);
+  }
+
+  \node[dsa index] at (1.6,-3) {empty};
+  \draw[dsa arrow] (r4.east)--(1.1,-3);
 \end{tikzpicture}
 ~~~
 
-This representation is called an adjacency list. The word list describes the collection of neighbours; it does not require a linked list. A nested vector or Python `list` is usually sufficient.
+Using integer vertex indices, the same representation is
 
 ~~~pseudocode
-adj ← V independent empty lists
-FOR EACH (u, v) IN edges
-    APPEND v TO adj[u]
-    APPEND u TO adj[v]
+adj ← [
+    [1,2],
+    [0,2,3],
+    [0,1],
+    [1],
+    []
+]
 ~~~
 
-The degree of a node $u$, written $\deg(u)$, is the number of edges connected to it in our two-way network. Here $B$ has degree 3. Reading all its neighbours takes $\Theta(\deg(u))$ work for its entries, plus constant work to access the list. Every edge creates two neighbour entries, so the total number of entries is $2E$. The outer array has $V$ positions, giving $O(V+E)$ storage.
+The outer array contains one position for each vertex.
+
+Each inner array contains the indices of its neighbours.
+
+An adjacency list does not need to use linked lists. Resizable arrays, such as C++ vectors and Python lists, are usually sufficient.
+
+### Constructing the adjacency list
+
+Begin with an independent empty list for each vertex.
+
+For every undirected edge $(u,v)$, append $v$ to the neighbours of $u$ and append $u$ to the neighbours of $v$.
+
+~~~pseudocode
+FUNCTION to_adj(V,edges)
+    adj ← V independent empty lists
+
+    FOR EACH (u,v) IN edges
+        APPEND v TO adj[u]
+        APPEND u TO adj[v]
+
+    RETURN adj
+~~~
+
+Every edge appears in two neighbour lists.
+
+### Finding neighbours
+
+Unlike an adjacency matrix, an adjacency list already contains exactly the neighbours we want to examine.
+
+~~~pseudocode
+FOR EACH v IN adj[u]
+    PROCESS v
+~~~
+
+If vertex $u$ has degree $\deg(u)$, its neighbour list contains exactly $\deg(u)$ entries.
+
+Examining those entries takes
+
+$$
+\Theta(1+\deg(u))
+$$
+
+time, including the initial access to the list.
+
+There is no need to examine vertices that are not neighbours of $u$.
+
+### Counting the stored entries
+
+For our example graph,
+
+| Vertex | Degree |
+| --- | ---: |
+| A | 2 |
+| B | 3 |
+| C | 2 |
+| D | 1 |
+| E | 0 |
+| Total | 8 |
+
+The graph contains four edges but eight neighbour entries.
+
+Why?
+
+Every undirected edge contributes one to the degree of each of its endpoints.
+
+~~~tikz One edge contributes to two vertex degrees
+\begin{tikzpicture}
+  \node[dsa node] (u) at (0,0) {$u$};
+  \node[dsa node] (v) at (3,0) {$v$};
+
+  \draw[dsa edge,very thick] (u)--(v);
+
+  \node[below,font=\small] at (0,-.6)
+    {$+1$ to $\deg(u)$};
+
+  \node[below,font=\small] at (3,-.6)
+    {$+1$ to $\deg(v)$};
+\end{tikzpicture}
+~~~
+
+Summing the degrees over all vertices therefore counts every edge twice.
+
+$$
+\sum_{u\in\mathcal{V}}\deg(u)=2E.
+$$
+
+This identity is known as the handshaking lemma.
+
+The adjacency list stores:
+
+- $V$ neighbour lists.
+- $2E$ neighbour entries.
+
+Its total storage is therefore
+
+$$
+\Theta(V+E).
+$$
+
+The same reasoning tells us that examining every neighbour list requires
+
+$$
+\Theta\left(
+V+\sum_{u\in\mathcal{V}}\deg(u)
+\right).
+$$
+
+Substituting the degree sum gives
+
+$$
+\Theta(V+2E)=\Theta(V+E).
+$$
+
+This result will be important when analysing graph traversal algorithms.
+
+### Time and space
+
+| Operation | Complexity |
+| --- | --- |
+| Check whether $u$ is connected to $v$ | $O(1+\deg(u))$ |
+| Find all neighbours of $u$ | $\Theta(1+\deg(u))$ |
+| Examine every neighbour list | $\Theta(V+E)$ |
+| Construct from an edge list | $\Theta(V+E)$ amortised |
+| Storage | $\Theta(V+E)$ |
 
 ### Labels and indices
 
-Real node labels may be strings, such as computer names. A map can associate each label with a unique integer index. Keep both the original list of labels and the map so that we can translate in either direction.
+Vertices do not always have consecutive integer labels.
 
-Alternatively, use a map from labels directly to neighbour lists. For example, `adj["B"]` can hold ["A","$C$","$D$"]. Create an empty entry for $E$ as well.
+They may represent names, addresses or other identifiers.
+
+A map can associate each original label with an integer index.
+
+Alternatively, we can use a map directly from labels to neighbour lists.
+
+~~~pseudocode
+adj[A] ← [B,C]
+adj[B] ← [A,C,D]
+adj[C] ← [A,B]
+adj[D] ← [B]
+adj[E] ← []
+~~~
+
+Remember to create entries for isolated vertices.
 
 ### Neighbour sets
 
-If a program frequently asks whether two nodes are connected, it can use a hash set instead of an array for each node's neighbours. Membership then takes expected $O(1)$ time under the usual hashing assumptions, with extra storage overhead. Use a neighbour map when each connection also needs associated information.
+If a program frequently checks whether two vertices are connected, we can replace each neighbour list with a hash set.
+
+| Neighbour collection | Check membership | Examine neighbours |
+| --- | --- | --- |
+| Array | $O(1+\deg(u))$ | $\Theta(1+\deg(u))$ |
+| Hash set | Expected $O(1)$ | Typically $O(1+\deg(u))$ |
+
+Hash sets require additional storage and depend on the usual hashing assumptions.
+
+A neighbour map can also associate information with each connection.
 
 ~~~context
-{"title":"NetworkX adjacency","paragraphs":["A Python program analysing a computer network can use NetworkX, a library for working with connected data. NetworkX stores adjacency information in dictionaries: a node identifies a dictionary of its neighbours, and each neighbour entry can hold connection information such as a cost.","This combines the map operations from the Hash Tables chapter with the idea of keeping a separate collection of neighbours for every node."],"reference":{"label":"NetworkX: graph representation","url":"https://networkx.org/documentation/stable/reference/introduction.html"}}
+{
+  "title": "NetworkX adjacency",
+  "paragraphs": [
+    "NetworkX is a Python library for working with graphs. It stores adjacency information using dictionaries, where each vertex identifies a collection of its neighbours.",
+    "Neighbour entries can also store information associated with edges. This combines the map operations from the Hash Tables chapter with the adjacency representation developed here."
+  ],
+  "reference": {
+    "label": "NetworkX: graph representation",
+    "url": "https://networkx.org/documentation/stable/reference/introduction.html"
+  }
+}
 ~~~
 
 ## E. Direction and cost
 
-Edges can have a direction and a weight.
+So far, every edge has represented a connection that works in both directions.
 
-### Directed connections
+Graphs can also represent connections that have a direction, a numerical weight, or both.
 
-A connection need not work in both directions. For example, a webpage may link to another webpage without a link back. This is called a directed edge.
+### Directed graphs
 
-~~~tikz Directed edges A to B and B to C, without reverse connections
+In a directed graph, each edge has a starting vertex and a destination vertex.
+
+An edge from $u$ to $v$ does not imply that an edge from $v$ to $u$ exists.
+
+~~~tikz Directed and undirected edges
 \begin{tikzpicture}
-\node[dsa node] (a) at (0,0) {A};
-\node[dsa node] (b) at (2,0) {B};
-\node[dsa node] (c) at (4,0) {C};
-\draw[dsa arrow] (a)--(b);
-\draw[dsa arrow] (b)--(c);
+  \node[font=\small] at (1,.9) {Undirected};
+
+  \node[dsa node] (a) at (0,0) {A};
+  \node[dsa node] (b) at (2,0) {B};
+  \draw[dsa edge] (a)--(b);
+
+  \begin{scope}[xshift=4cm]
+    \node[font=\small] at (1,.9) {Directed};
+
+    \node[dsa node] (c) at (0,0) {A};
+    \node[dsa node] (d) at (2,0) {B};
+    \draw[dsa arrow] (c)--(d);
+  \end{scope}
 \end{tikzpicture}
 ~~~
 
-For an edge ($u$,$v$), write only `M[u][v]` or append $v$ only to `adj[u]`. Do not automatically add the reverse edge. Row $u$ describes outgoing connections. A directed adjacency matrix need not be symmetric, and the total number of outgoing neighbour entries is $E$, not $2E$.
+A webpage linking to another webpage is an example of a directed connection.
 
-### Weighted connections
+The destination webpage does not necessarily contain a link back.
 
-A connection can also store a number, called its weight. It might represent a travel time, network cost or distance. Store the weight alongside the endpoints.
+Consider the following directed graph.
 
-| Representation | Example of an edge from A to $B$ with weight 5 |
+~~~tikz A directed graph with three edges
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {A};
+  \node[dsa node] (b) at (2,1.3) {B};
+  \node[dsa node] (c) at (4,0) {C};
+
+  \draw[dsa arrow] (a)--(b);
+  \draw[dsa arrow] (b)--(c);
+  \draw[dsa arrow] (a)--(c);
+\end{tikzpicture}
+~~~
+
+Its edge list contains ordered pairs.
+
+~~~pseudocode
+edges ← [(A,B), (A,C), (B,C)]
+~~~
+
+Its adjacency list contains only outgoing neighbours.
+
+~~~pseudocode
+adj[A] ← [B,C]
+adj[B] ← [C]
+adj[C] ← []
+~~~
+
+Its adjacency matrix is no longer necessarily symmetric.
+
+~~~tikz Adjacency matrix of the directed graph
+\begin{tikzpicture}
+  \foreach \i/\name in {0/A,1/B,2/C}{
+    \node[dsa index] at (\i*.8,.65) {\name};
+    \node[dsa index] at (-.65,-\i*.7) {\name};
+  }
+
+  \foreach \r/\vals in {
+    0/{0,1,1},
+    1/{0,0,1},
+    2/{0,0,0}%
+  }{
+    \foreach \v [count=\c from 0] in \vals {
+      \ifnum\v=1
+        \node[dsa cell,dsa highlight] at (\c*.8,-\r*.7) {\v};
+      \else
+        \node[dsa cell] at (\c*.8,-\r*.7) {\v};
+      \fi
+    }
+  }
+\end{tikzpicture}
+~~~
+
+When constructing a directed representation, store only the specified direction.
+
+~~~pseudocode
+FOR EACH (u,v) IN edges
+    M[u][v] ← 1
+    APPEND v TO adj[u]
+~~~
+
+Do not automatically create the reverse connection.
+
+### Incoming and outgoing degree
+
+For directed graphs, distinguish between two kinds of degree.
+
+::: definition Indegree and outdegree
+The indegree of a vertex is the number of edges entering it.
+
+The outdegree is the number of edges leaving it.
+:::
+
+| Vertex | Indegree | Outdegree |
+| --- | ---: | ---: |
+| A | 0 | 2 |
+| B | 1 | 1 |
+| C | 2 | 0 |
+
+Every directed edge contributes one to an outdegree and one to an indegree.
+
+Therefore,
+
+$$
+\sum_{u\in\mathcal{V}}\deg^+(u)=E
+$$
+
+and
+
+$$
+\sum_{u\in\mathcal{V}}\deg^-(u)=E.
+$$
+
+An outgoing adjacency list stores exactly $E$ neighbour entries.
+
+### Weighted graphs
+
+Sometimes knowing that a connection exists is insufficient.
+
+We may also need to know its distance, travel time or cost.
+
+::: definition Weighted graph
+A weighted graph associates a numerical value, called a weight, with each edge.
+:::
+
+~~~tikz A weighted directed graph
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {A};
+  \node[dsa node] (b) at (2,1.3) {B};
+  \node[dsa node] (c) at (4,0) {C};
+
+  \draw[dsa arrow] (a)--node[above left]{5}(b);
+  \draw[dsa arrow] (b)--node[above right]{0}(c);
+  \draw[dsa arrow] (a)--node[below]{8}(c);
+\end{tikzpicture}
+~~~
+
+The weight becomes part of the stored edge information.
+
+| Representation | Edge from A to B with weight 5 |
 | --- | --- |
-| Edge list | (A,$B$,5) |
-| Adjacency list | `adj[A]` contains ($B$,5) |
+| Edge list | `(A,B,5)` |
+| Adjacency list | `adj[A]` contains `(B,5)` |
 | Adjacency matrix | `M[A][B] = 5` |
 
-For weighted matrices, use a separate missing-edge marker such as `NONE`, rather than zero, because a real connection may have weight zero. Negative weights can also be represented; whether an algorithm accepts them is a separate question.
+For example, the weighted adjacency list is
 
-~~~tikz Three weighted directed connections, A to B cost five, B to C cost zero, A to C cost eight
+~~~pseudocode
+adj[A] ← [(B,5), (C,8)]
+adj[B] ← [(C,0)]
+adj[C] ← []
+~~~
+
+Each neighbour entry contains both a destination and a weight.
+
+### Missing edges and zero weights
+
+In an unweighted adjacency matrix, zero represents a missing edge.
+
+This convention is insufficient for weighted graphs because an existing edge may have weight zero.
+
+Use a separate missing-edge marker such as `NONE`.
+
+~~~tikz Weighted adjacency matrix
 \begin{tikzpicture}
-\node[dsa node] (a) at (0,0) {A};
-\node[dsa node] (b) at (2,1.3) {B};
-\node[dsa node] (c) at (4,0) {C};
-\draw[dsa arrow] (a)--node[above left]{5}(b);
-\draw[dsa arrow] (b)--node[above right]{0}(c);
-\draw[dsa arrow] (a)--node[below]{8}(c);
+  \foreach \i/\name in {0/A,1/B,2/C}{
+    \node[dsa index] at (\i*.9,.65) {\name};
+    \node[dsa index] at (-.65,-\i*.75) {\name};
+  }
+
+  \foreach \r/\vals in {
+    0/{--,5,8},
+    1/{--,--,0},
+    2/{--,--,--}
+  }{
+    \foreach \v [count=\c from 0] in \vals {
+      \node[dsa cell,minimum width=.9cm]
+        at (\c*.9,-\r*.75) {\v};
+    }
+  }
 \end{tikzpicture}
 ~~~
 
+Here a dash represents a missing edge.
+
+The zero in row B, column C represents an existing edge with weight zero.
+
+Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
+
+### Direction and weight are independent
+
+A graph may be directed or undirected, regardless of whether its edges have weights.
+
+| Graph type | Example |
+| --- | --- |
+| Undirected, unweighted | Mutual friendships |
+| Directed, unweighted | Webpage links |
+| Undirected, weighted | Two-way roads with distances |
+| Directed, weighted | One-way roads with travel times |
+
+The choice depends on which relationships the problem requires us to represent.
+
 ~~~context
-{"title":"Internet routing","image":"router","caption":"The Ethernet ports of a home ADSL modem-router.","paragraphs":["When data travels across networks, routers decide where to send each packet next. In networks using the OSPF routing protocol, routers exchange information about links to build a shared description of network topology.","OSPF represents routers and networks as nodes connected by directed edges with costs. It calculates routes from this stored topology. The costs are part of the connection data, which is why weighted representations are useful."],"reference":{"label":"RFC 2328: OSPF version 2","url":"https://www.rfc-editor.org/rfc/rfc2328.html"}}
+{
+  "title": "Internet routing",
+  "image": "router",
+  "caption": "The Ethernet ports of a home ADSL modem-router.",
+  "paragraphs": [
+    "Routers decide where to send packets as they travel through networks. Routing protocols such as OSPF allow routers to exchange information about network connections.",
+    "OSPF represents network topology using directed connections with associated costs. Routing algorithms use this information to calculate routes."
+  ],
+  "reference": {
+    "label": "RFC 2328: OSPF version 2",
+    "url": "https://www.rfc-editor.org/rfc/rfc2328.html"
+  }
+}
 ~~~
 
 ### Special connections
 
-A self-loop connects a node to itself. If allowed, it uses a diagonal matrix position or a neighbour entry referring to the same node. Our undirected examples store such an entry once. Repeated edges between the same two nodes require a convention: an edge list can store several records, while a single matrix cell cannot distinguish them unless it stores a collection or count. The following conversion routines assume at most one edge per ordered pair, and no self-loops, so no information is lost.
+A self-loop is an edge from a vertex to itself.
+
+Parallel edges are multiple edges connecting the same pair of vertices.
+
+~~~tikz Self-loop and parallel edges
+\begin{tikzpicture}
+  \node[dsa node] (a) at (0,0) {A};
+  \draw[dsa edge] (a) edge[loop above] (a);
+
+  \node[below,font=\small] at (0,-.65) {Self-loop};
+
+  \node[dsa node] (b) at (3,0) {B};
+  \node[dsa node] (c) at (5,0) {C};
+
+  \draw[dsa edge] (b) to[bend left=25] (c);
+  \draw[dsa edge] (b) to[bend right=25] (c);
+
+  \node[below,font=\small] at (4,-.65) {Parallel edges};
+\end{tikzpicture}
+~~~
+
+An edge list or adjacency list can store repeated edges directly.
+
+A single adjacency matrix entry cannot distinguish multiple edges unless it stores a count or a collection of edge records.
+
+Unless otherwise stated, the representations and algorithms in the following chapters assume no self-loops or parallel edges.
 
 ## F. Comparing representations
 
-The best representation depends on the number of edges and the operations needed.
+All three representations describe the same graph.
 
-For $V$ nodes with no self-loops, each node could connect to $V-1$ others. That gives $V(V-1)$ possible ordered pairs. In a two-way network each pair would be counted twice, so at most $V(V-1)/2$ distinct edges are possible.
+Their differences arise from which information they store directly.
 
-A sparse network has relatively few edges compared with its possible connections. A dense network has many. A matrix can be convenient for a dense network or frequent direct connection checks. An adjacency list avoids reserving space for absent edges.
+### Sparse and dense graphs
+
+How many edges can a graph contain?
+
+For a simple undirected graph, each vertex can connect to at most $V-1$ other vertices.
+
+This gives
+
+$$
+V(V-1)
+$$
+
+possible ordered pairs.
+
+However, every undirected edge would be counted twice.
+
+The maximum number of edges is therefore
+
+$$
+E_{\max}=\frac{V(V-1)}{2}.
+$$
+
+Equivalently, an edge corresponds to choosing two distinct vertices.
+
+$$
+E_{\max}=\binom{V}{2}.
+$$
+
+A graph containing every possible edge is called a complete graph.
+
+~~~tikz Sparse and complete graphs with the same vertices
+\begin{tikzpicture}
+  \node[font=\small] at (1,1) {Sparse graph};
+
+  \node[dsa node] (a) at (0,0) {A};
+  \node[dsa node] (b) at (2,0) {B};
+  \node[dsa node] (c) at (0,-2) {C};
+  \node[dsa node] (d) at (2,-2) {D};
+
+  \draw[dsa edge] (a)--(b);
+  \draw[dsa edge] (a)--(c);
+  \draw[dsa edge] (b)--(d);
+
+  \begin{scope}[xshift=5cm]
+    \node[font=\small] at (1,1) {Complete graph};
+
+    \node[dsa node] (a) at (0,0) {A};
+    \node[dsa node] (b) at (2,0) {B};
+    \node[dsa node] (c) at (0,-2) {C};
+    \node[dsa node] (d) at (2,-2) {D};
+
+    \draw[dsa edge] (a)--(b);
+    \draw[dsa edge] (a)--(c);
+    \draw[dsa edge] (a)--(d);
+    \draw[dsa edge] (b)--(c);
+    \draw[dsa edge] (b)--(d);
+    \draw[dsa edge] (c)--(d);
+  \end{scope}
+\end{tikzpicture}
+~~~
+
+A sparse graph contains relatively few edges compared with the maximum possible number.
+
+A dense graph contains many edges.
+
+In algorithm analysis, we often encounter sparse graphs where $E=O(V)$ and dense graphs where $E=\Theta(V^2)$.
+
+### How storage grows
+
+An adjacency matrix always stores $V^2$ entries.
+
+An undirected adjacency list stores $V$ lists and $2E$ neighbour entries.
+
+Consequently, the relative storage requirements depend on how $E$ grows with $V$.
+
+| Graph | Adjacency matrix | Adjacency list |
+| --- | --- | --- |
+| Sparse, $E=O(V)$ | $\Theta(V^2)$ | $\Theta(V)$ |
+| Dense, $E=\Theta(V^2)$ | $\Theta(V^2)$ | $\Theta(V^2)$ |
+
+For sparse graphs, adjacency lists can require substantially less storage.
+
+For dense graphs, both representations have quadratic storage complexity, although their actual memory requirements may differ.
 
 ::: example Storage counts
-A two-way network with 1000 nodes and 1500 edges needs 1500 pairs in an edge list, 3000 neighbour entries plus 1000 lists in an adjacency list, or 1 000 000 cells in an adjacency matrix. These are counts of entries, not exact byte measurements. The actual memory depends on how the language stores the records.
+
+Consider an undirected graph containing 1000 vertices and 1500 edges.
+
+| Representation | Stored entries |
+| --- | --- |
+| Edge list | 1500 edge records |
+| Adjacency list | 1000 lists and 3000 neighbour entries |
+| Adjacency matrix | 1,000,000 cells |
+
+These are counts of stored entries rather than exact byte measurements.
+
+The actual memory requirements depend on the language and data types used.
 :::
+
+### Comparing operations
 
 | Operation | Edge list | Adjacency matrix | Adjacency list |
 | --- | --- | --- | --- |
-| Storage including node information | $O(V+E)$ | $\Theta(V^2)$ | $O(V+E)$ |
-| Check $u$ to $v$ | $O(E)$ | $O(1)$ | $O(1+\deg(u))$ |
-| Read neighbours of $u$ | $O(E)$ | $\Theta(V)$ | $O(1+\deg(u))$ |
-| Read all edges | $O(E)$ | $\Theta(V^2)$ | $O(V+E)$ |
-| Build from edge list | Already stored | $\Theta(V^2+E)$ | $O(V+E)$ amortised |
+| Storage including vertex information | $\Theta(V+E)$ | $\Theta(V^2)$ | $\Theta(V+E)$ |
+| Check edge $(u,v)$ | $O(E)$ | $\Theta(1)$ | $O(1+\deg(u))$ |
+| Examine neighbours of $u$ | $O(E)$ | $\Theta(V)$ | $\Theta(1+\deg(u))$ |
+| Examine all edges | $\Theta(E)$ | $\Theta(V^2)$ | $\Theta(V+E)$ |
+| Construct from edge list | Already stored | $\Theta(V^2+E)$ | $\Theta(V+E)$ amortised |
 
-The table assumes valid integer indices, ordinary array lists and simple nonempty networks. For directed connections, degree in the table means the number of outgoing neighbours. The edge list alone uses $O(E)$ storage, plus node information if labels or isolated nodes need to be kept.
+The table assumes ordinary array-based neighbour lists and valid integer vertex indices.
 
-An edge list is useful when an algorithm processes edges as records, such as Bellman–Ford or Kruskal's algorithm. An adjacency list is useful when an algorithm repeatedly needs the neighbours of a particular node, as in BFS, DFS and many shortest-path algorithms. A matrix is useful when all possible pairs need to be examined, as in Floyd–Warshall.
+For directed graphs, $\deg(u)$ in the table refers to the outdegree of $u$.
 
-### Converting back
+### Choosing a representation
 
-To recover an edge list from a two-way adjacency matrix, scan only the cells above the diagonal; each connection is stored twice in the matrix. For a directed matrix scan every cell. From a two-way adjacency list, keep a pair only when $u$ is smaller than $v$. For a directed list keep every pair.
+The representation should match the operations performed by the algorithm.
 
-~~~pseudocode
-FUNCTION list_to_edges(adj, directed)
-    edges ← []
-    FOR u FROM 0 TO LENGTH(adj)-1
-        FOR EACH (v, weight) IN adj[u]
-            IF directed OR u < v
-                APPEND (u, v, weight) TO edges
-    RETURN edges
-~~~
+| Algorithm or task | Suitable representation | Reason |
+| --- | --- | --- |
+| Breadth-first search | Adjacency list | Repeatedly examines neighbours. |
+| Depth-first search | Adjacency list | Repeatedly examines neighbours. |
+| Dijkstra's algorithm | Adjacency list | Examines outgoing weighted edges. |
+| Bellman–Ford algorithm | Edge list | Repeatedly processes every edge. |
+| Kruskal's algorithm | Edge list | Sorts and processes weighted edges. |
+| Floyd–Warshall algorithm | Matrix | Maintains information for every vertex pair. |
+| Frequent direct connection checks | Adjacency matrix | Direct indexing gives constant-time access. |
 
-The array of neighbour lists still records the node count, including isolated nodes. Converting from a matrix takes $\Theta(V^2)$ time; converting from an adjacency list takes $O(V+E)$ time.
+We will develop these algorithms in the following chapters.
 
-## G. C++ and Python
+The important distinction for now is whether an algorithm needs to process individual edges, inspect a vertex's neighbours or access arbitrary pairs of vertices.
 
-The following functions convert a weighted edge list to a matrix or adjacency list, then recover the edge list from either. Unweighted connections use weight 1. The node count is passed separately. All inputs have valid indices, distinct pairs and no self-loops. For a two-way connection the reverse pair must not also appear in the input. The output order is not significant. C++ uses optional integers and Python uses `None` to distinguish missing edges from zero-weight edges.
+## G. Implementations
+
+The following implementations construct adjacency matrices and adjacency lists from edge lists.
+
+Vertices are represented by consecutive integer indices in the range $[0,V)$.
+
+We assume that the input contains valid indices, no self-loops and no repeated edges.
 
 ### C++17
+
+| Representation | C++ type |
+| --- | --- |
+| Edge list | `vector<pair<int,int>>` |
+| Adjacency matrix | `vector<vector<int>>` |
+| Adjacency list | `vector<vector<int>>` |
+
+Both adjacency representations use nested vectors.
+
+The difference is that every matrix row has length $V$, while each adjacency list contains only the neighbours of its vertex.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<vector<int>> to_matrix(
+    int n,
+    const vector<pair<int, int>>& edges,
+    bool directed = false
+) {
+    vector<vector<int>> m(n, vector<int>(n, 0));
+
+    for (auto [u, v] : edges) {
+        m[u][v] = 1;
+
+        if (!directed) {
+            m[v][u] = 1;
+        }
+    }
+
+    return m;
+}
+
+vector<vector<int>> to_adj(
+    int n,
+    const vector<pair<int, int>>& edges,
+    bool directed = false
+) {
+    vector<vector<int>> adj(n);
+
+    for (auto [u, v] : edges) {
+        adj[u].push_back(v);
+
+        if (!directed) {
+            adj[v].push_back(u);
+        }
+    }
+
+    return adj;
+}
+~~~
+
+~~~cpp-test
+int main() {
+    vector<pair<int, int>> edges{
+        {0, 1},
+        {0, 2},
+        {1, 2},
+        {1, 3}
+    };
+
+    auto m = to_matrix(5, edges);
+    auto adj = to_adj(5, edges);
+
+    vector<vector<int>> expected_matrix{
+        {0, 1, 1, 0, 0},
+        {1, 0, 1, 1, 0},
+        {1, 1, 0, 0, 0},
+        {0, 1, 0, 0, 0},
+        {0, 0, 0, 0, 0}
+    };
+
+    vector<vector<int>> expected_adj{
+        {1, 2},
+        {0, 2, 3},
+        {0, 1},
+        {1},
+        {}
+    };
+
+    assert(m == expected_matrix);
+    assert(adj == expected_adj);
+
+    // Direct connection checks.
+    assert(m[0][2] == 1);
+    assert(m[2][3] == 0);
+
+    // Isolated vertex.
+    assert(adj[4].empty());
+
+    // Directed connections.
+    auto dm = to_matrix(5, edges, true);
+    auto da = to_adj(5, edges, true);
+
+    assert(dm[0][1] == 1);
+    assert(dm[1][0] == 0);
+
+    assert(da[0] == vector<int>({1, 2}));
+    assert(da[1] == vector<int>({2, 3}));
+    assert(da[2].empty());
+
+    // Empty and disconnected graphs.
+    assert(to_adj(0, {}).empty());
+    assert(to_matrix(0, {}).empty());
+
+    assert(to_adj(3, {}) ==
+           vector<vector<int>>(3));
+
+    assert(to_matrix(3, {}) ==
+           vector<vector<int>>(3, vector<int>(3, 0)));
+}
+~~~
+
+The `directed` parameter determines whether the reverse connection is also stored.
+
+The number of vertices is supplied separately so that isolated vertices are preserved.
+
+The order of neighbours depends on the order of edges in the input. An adjacency list does not require its neighbours to be sorted.
+
+### Python
+
+| Representation | Python structure |
+| --- | --- |
+| Edge list | List of pairs |
+| Adjacency matrix | List of lists of integers |
+| Adjacency list | List of neighbour lists |
+
+~~~python
+def to_matrix(n, edges, directed=False):
+    m = [[0] * n for _ in range(n)]
+
+    for u, v in edges:
+        m[u][v] = 1
+
+        if not directed:
+            m[v][u] = 1
+
+    return m
+
+
+def to_adj(n, edges, directed=False):
+    adj = [[] for _ in range(n)]
+
+    for u, v in edges:
+        adj[u].append(v)
+
+        if not directed:
+            adj[v].append(u)
+
+    return adj
+~~~
+
+~~~python-test
+edges = [
+    (0, 1),
+    (0, 2),
+    (1, 2),
+    (1, 3)
+]
+
+m = to_matrix(5, edges)
+adj = to_adj(5, edges)
+
+assert m == [
+    [0, 1, 1, 0, 0],
+    [1, 0, 1, 1, 0],
+    [1, 1, 0, 0, 0],
+    [0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0]
+]
+
+assert adj == [
+    [1, 2],
+    [0, 2, 3],
+    [0, 1],
+    [1],
+    []
+]
+
+# Direct connection checks.
+assert m[0][2] == 1
+assert m[2][3] == 0
+
+# Isolated vertex.
+assert adj[4] == []
+
+# Directed connections.
+dm = to_matrix(5, edges, directed=True)
+da = to_adj(5, edges, directed=True)
+
+assert dm[0][1] == 1
+assert dm[1][0] == 0
+
+assert da == [
+    [1, 2],
+    [2, 3],
+    [],
+    [],
+    []
+]
+
+# Empty and disconnected graphs.
+assert to_adj(0, []) == []
+assert to_matrix(0, []) == []
+assert to_adj(3, []) == [[], [], []]
+
+assert to_matrix(3, []) == [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0]
+]
+~~~
+
+The list comprehensions create independent inner lists.
+
+Using `[[]] * n` for an adjacency list would instead create repeated references to the same list.
+
+### Extending the representations to weighted graphs
+
+For a weighted graph, each edge contains an additional value.
+
+| Representation | Unweighted entry | Weighted entry |
+| --- | --- | --- |
+| Edge list | `(u,v)` | `(u,v,w)` |
+| Adjacency list | `v` | `(v,w)` |
+| Adjacency matrix | `0` or `1` | Weight or missing-edge marker |
+
+The construction algorithms remain almost identical.
+
+Only the stored entries change.
+
+#### C++17
 
 ~~~cpp
 #include <bits/stdc++.h>
 using namespace std;
 
 using Edge = tuple<int, int, int>;
-using Matrix = vector<vector<optional<int>>>;
-using Adj = vector<vector<pair<int, int>>>;
 
-// Mark each edge at its endpoint indices.
-Matrix to_matrix(int n, const vector<Edge>& edges, bool directed) {
-    Matrix m(n, vector<optional<int>>(n));
+vector<vector<pair<int, int>>> to_weighted_adj(
+    int n,
+    const vector<Edge>& edges,
+    bool directed = false
+) {
+    vector<vector<pair<int, int>>> adj(n);
+
+    for (auto [u, v, w] : edges) {
+        adj[u].push_back({v, w});
+
+        if (!directed) {
+            adj[v].push_back({u, w});
+        }
+    }
+
+    return adj;
+}
+
+vector<vector<optional<int>>> to_weighted_matrix(
+    int n,
+    const vector<Edge>& edges,
+    bool directed = false
+) {
+    vector<vector<optional<int>>> m(
+        n, vector<optional<int>>(n)
+    );
+
     for (auto [u, v, w] : edges) {
         m[u][v] = w;
+
         if (!directed) {
             m[v][u] = w;
         }
     }
+
     return m;
-}
-
-// Store neighbours together for each vertex.
-Adj to_adj(int n, const vector<Edge>& edges, bool directed) {
-    Adj adjacency_list(n);
-    for (auto [u, v, w] : edges) {
-        adjacency_list[u].push_back({v, w});
-        if (!directed) {
-            adjacency_list[v].push_back({u, w});
-        }
-    }
-    return adjacency_list;
-}
-
-// Read each represented edge once.
-vector<Edge> from_matrix(const Matrix& m, bool directed) {
-    vector<Edge> edges;
-    int n = static_cast<int>(m.size());
-    for (int u = 0; u < n; ++u) {
-        for (int v = 0; v < n; ++v) {
-            if ((directed || u < v) && m[u][v].has_value()) {
-                edges.emplace_back(u, v, *m[u][v]);
-            }
-        }
-    }
-    return edges;
-}
-
-// Avoid emitting both directions of an undirected edge.
-vector<Edge> from_adj(const Adj& adjacency_list, bool directed) {
-    vector<Edge> edges;
-    for (int u = 0; u < static_cast<int>(adjacency_list.size()); ++u) {
-        for (auto [v, w] : adjacency_list[u]) {
-            if (directed || u < v) {
-                edges.emplace_back(u, v, w);
-            }
-        }
-    }
-    return edges;
 }
 ~~~
 
 ~~~cpp-test
 int main() {
-    vector<Edge> edges{{0, 1, 5}, {0, 2, 1}, {1, 2, 0}, {1, 3, -2}};
-    Matrix m = to_matrix(5, edges, false);
-    Adj adjacency_list = to_adj(5, edges, false);
-    assert(m[1][2] == 0 && m[2][1] == 0 && !m[0][4]);
-    assert(adjacency_list[4].empty() && adjacency_list[1].size() == 3);
-    vector<Edge> a = from_matrix(m, false);
-    vector<Edge> b = from_adj(adjacency_list, false);
-    sort(a.begin(), a.end());
-    sort(b.begin(), b.end());
-    assert(a == edges && b == edges);
-    Matrix dm = to_matrix(5, edges, true);
-    assert(!dm[1][0] && dm[0][1] == 5);
-    assert(from_matrix(dm, true) == edges);
-    assert(from_adj(to_adj(5, edges, true), true) == edges);
-    assert(to_adj(3, {}, false).size() == 3);
-    assert(to_matrix(0, {}, true).empty());
+    vector<Edge> edges{
+        {0, 1, 5},
+        {1, 2, 0},
+        {0, 2, 8}
+    };
+
+    auto adj = to_weighted_adj(3, edges, true);
+    auto m = to_weighted_matrix(3, edges, true);
+
+    assert(adj[0] ==
+           (vector<pair<int, int>>{{1, 5}, {2, 8}}));
+
+    assert(adj[1] ==
+           (vector<pair<int, int>>{{2, 0}}));
+
+    assert(adj[2].empty());
+
+    assert(m[0][1] == 5);
+    assert(m[1][2] == 0);
+    assert(!m[2][1].has_value());
+
+    auto undirected = to_weighted_matrix(3, edges);
+
+    assert(undirected[2][1] == 0);
 }
 ~~~
 
-### Python
+An adjacency list entry is now a pair containing the neighbour index and edge weight.
+
+The matrix uses `optional<int>` so that an absent edge is distinguishable from an existing edge with weight zero.
+
+#### Python
 
 ~~~python
-# Mark each edge at its endpoint indices.
-def to_matrix(n, edges, directed=False):
-    m = []
-    for i in range(n):
-        m.append([None] * n)
+def to_weighted_adj(n, edges, directed=False):
+    adj = [[] for _ in range(n)]
+
+    for u, v, w in edges:
+        adj[u].append((v, w))
+
+        if not directed:
+            adj[v].append((u, w))
+
+    return adj
+
+
+def to_weighted_matrix(n, edges, directed=False):
+    m = [[None] * n for _ in range(n)]
+
     for u, v, w in edges:
         m[u][v] = w
+
         if not directed:
             m[v][u] = w
+
     return m
-
-
-# Store neighbours together for each vertex.
-def to_adj(n, edges, directed=False):
-    adjacency_list = []
-    for i in range(n):
-        adjacency_list.append([])
-    for u, v, w in edges:
-        adjacency_list[u].append((v, w))
-        if not directed:
-            adjacency_list[v].append((u, w))
-    return adjacency_list
-
-
-# Read each represented edge once.
-def from_matrix(m, directed=False):
-    edges = []
-    for u in range(len(m)):
-        for v in range(len(m[u])):
-            weight = m[u][v]
-            if weight is not None and (directed or u < v):
-                edges.append((u, v, weight))
-    return edges
-
-
-# Avoid emitting both directions of an undirected edge.
-def from_adj(adjacency_list, directed=False):
-    edges = []
-    for u in range(len(adjacency_list)):
-        for v, weight in adjacency_list[u]:
-            if directed or u < v:
-                edges.append((u, v, weight))
-    return edges
 ~~~
 
 ~~~python-test
-edges = [(0, 1, 5), (0, 2, 1), (1, 2, 0), (1, 3, -2)]
-m = to_matrix(5, edges)
-adjacency_list = to_adj(5, edges)
-assert m[1][2] == m[2][1] == 0 and m[0][4] is None
-assert adjacency_list[4] == [] and len(adjacency_list[1]) == 3
-assert sorted(from_matrix(m)) == sorted(from_adj(adjacency_list)) == edges
+edges = [
+    (0, 1, 5),
+    (1, 2, 0),
+    (0, 2, 8)
+]
 
-dm = to_matrix(5, edges, True)
-assert dm[1][0] is None and dm[0][1] == 5
-assert from_matrix(dm, True) == edges
-assert from_adj(to_adj(5, edges, True), True) == edges
-assert to_adj(3, []) == [[], [], []]
-assert to_matrix(0, []) == []
+adj = to_weighted_adj(3, edges, directed=True)
+m = to_weighted_matrix(3, edges, directed=True)
+
+assert adj == [
+    [(1, 5), (2, 8)],
+    [(2, 0)],
+    []
+]
+
+assert m == [
+    [None, 5, 8],
+    [None, None, 0],
+    [None, None, None]
+]
+
+assert m[1][2] == 0
+assert m[2][1] is None
+
+undirected = to_weighted_matrix(3, edges)
+
+assert undirected[2][1] == 0
 ~~~
 
-The three representations store the same relationships. The next step is to use those relationships to explore a network, find routes and answer questions about connectivity. Continue to [Graphs](/DSA-Guide/Graphs/), where we develop those algorithms.
+Python uses `None` to represent missing edges.
+
+When examining a weighted adjacency list, we can unpack each neighbour entry into its destination and weight.
+
+```python
+for v, weight in adj[u]:
+    ...
+```
+
+We will use this representation when studying weighted graph algorithms.
+
+---
+
+A graph describes relationships between vertices.
+
+An edge list stores those relationships as individual records. An adjacency matrix provides direct access to possible connections. An adjacency list groups existing connections by their starting vertex.
+
+Now that we can represent these relationships, we can develop algorithms that follow edges to discover other vertices.
+
+Continue to [Graphs](/DSA-Guide/Graphs/), where we examine graph traversal, reachability and connectivity.

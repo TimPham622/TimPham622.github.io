@@ -4,183 +4,646 @@ group: Algorithms
 order: 29
 ---
 
-Backtracking and informed search explore possible solutions selectively.
+In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we combined different sequences of decisions into shared states whenever their remaining subproblems were identical.
 
+Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available.
 
-Sometimes there are so many possible answers that I'd rather not construct every complete one. We can build an answer piece by piece and check whether the choices we've made still allow us to finish it. If they don't, there's no reason to keep exploring that branch.
+Instead of storing answers for every possible state, we can explore possible solutions selectively.
+
+Backtracking builds partial solutions and abandons branches that cannot succeed.
+
+Heuristic search uses estimates to decide which states are worth exploring first.
+
+Both approaches aim to avoid unnecessary exploration, but they do so in different ways.
 
 ## A. Backtracking
 
-Backtracking builds a solution incrementally and abandons invalid branches.
+Backtracking explores a sequence of decisions by building a partial solution, exploring its possible extensions and undoing decisions when returning to an earlier state.
 
-When solving simultaneous equations, we do not normally test every possible pair of values. We use constraints to eliminate choices that cannot work. Backtracking applies a related idea to problems whose unknowns have discrete possible values. Imagine choosing subjects for a timetable: after selecting a subject, discard any later choice that clashes with it. If no remaining choice is legal, undo the earlier decision and try another subject.
+### Exploring a decision tree
 
-We can use a probability tree to picture the search, with a branch for each possible decision. Once our partial decisions make a valid answer impossible, we can cross out the entire branch. This is pruning: we don't need to know the outcomes of all its descendants to know that none of them will work.
+Consider the items A, B and C.
 
+To construct a subset, we make one decision for each item: include it or exclude it.
 
-Take three items A,$B$,$C$ and suppose we want to choose a subset. As we go through the items, we either include the next one or leave it out. Draw those choices as a tree and we'll have a way to follow the decisions remembered by each call.
-
-~~~tikz Decision tree for including or excluding the first two items
+~~~tikz Each level represents a decision about one item
 \begin{tikzpicture}
-\node[dsa cell] (r) at (0,0) {Start};
-\node[dsa cell] (a) at (-2,-1.3) {A};
-\node[dsa cell] (b) at (2,-1.3) {none};
-\node[dsa cell] (c) at (-3,-2.6) {A,B};
-\node[dsa cell] (d) at (-1,-2.6) {A};
-\node[dsa cell] (e) at (1,-2.6) {B};
-\node[dsa cell] (f) at (3,-2.6) {none};
-\foreach \x/\y in {r/a,r/b,a/c,a/d,b/e,b/f}{\draw[dsa arrow] (\x)--(\y);}
+  \node[dsa cell] (r) at (0,0) {$\emptyset$};
+
+  \node[dsa cell] (a) at (-2.4,-1.5) {A};
+  \node[dsa cell] (b) at (2.4,-1.5) {$\emptyset$};
+
+  \node[dsa cell] (c) at (-3.6,-3) {A,B};
+  \node[dsa cell] (d) at (-1.2,-3) {A};
+  \node[dsa cell] (e) at (1.2,-3) {B};
+  \node[dsa cell] (f) at (3.6,-3) {$\emptyset$};
+
+  \draw[dsa arrow] (r)--node[above left,font=\small]{Take A}(a);
+  \draw[dsa arrow] (r)--node[above right,font=\small]{Skip A}(b);
+
+  \draw[dsa arrow] (a)--node[left,font=\small]{Take B}(c);
+  \draw[dsa arrow] (a)--node[right,font=\small]{Skip B}(d);
+
+  \draw[dsa arrow] (b)--node[left,font=\small]{Take B}(e);
+  \draw[dsa arrow] (b)--node[right,font=\small]{Skip B}(f);
 \end{tikzpicture}
 ~~~
 
-Choose, explore, then undo the choice before exploring another option. This is called backtracking. When we change a shared collection, the undo step matters: the next branch must start with exactly the earlier partial answer.
+The tree represents possible sequences of decisions.
+
+Unlike the trees stored in earlier data structures, we do not need to construct this tree in memory.
+
+Recursive calls allow us to explore its branches as needed.
+
+At each call, we maintain:
+
+- The index of the next item to consider.
+- The items selected so far.
 
 ~~~pseudocode
 PROCEDURE subsets(i)
     IF i = n
         REPORT a copy of chosen
         RETURN
-    subsets(i+1)
+
     APPEND a[i] TO chosen
     subsets(i+1)
     REMOVE last item FROM chosen
+
+    subsets(i+1)
 ~~~
 
-There are $2^n$ possible subsets, so even the best algorithm that explicitly reports all subsets must produce exponentially many results. Backtracking becomes more helpful when we can reject branches early. This is called pruning.
+The first recursive call explores subsets containing the current item.
 
-## B. Sudoku
+After it returns, remove that item before exploring subsets that exclude it.
 
-Sudoku can be solved by trying legal values and undoing unsuccessful choices.
+This restores the partial solution to its earlier state.
 
-Think of each empty cell as an unknown with a small domain: the digits that are still possible. Filling one cell changes the allowed values of other cells in its row, column and box. A cell with no remaining allowed value is like an inconsistent set of equations. Rather than continuing to fill the board, return to the most recent choice that may have caused the inconsistency. The solver keeps the valid part of the working and changes only what is necessary.
+::: definition Backtracking
+Backtracking explores possible extensions of a partial solution and returns to earlier decisions when an extension has been fully explored or cannot succeed.
+:::
 
+### Pruning the search
 
-A Sudoku grid has nine rows, nine columns and nine $3\cdot 3$ boxes. Each must contain digits 1 through 9 without repetition. Start with a valid partially filled grid. Find an empty cell. Try digits that are absent from that cell's row, column and box. If none work, return failure to the caller.
+Suppose we now want only subsets whose elements sum to 5.
 
-If a candidate leads to a contradiction later, restore the cell to empty and try another candidate. A successful recursive call leaves the completed grid in place. A failed call restores the grid to the state it received.
+The available values are 2, 3 and 4, and all values are positive.
+
+If the current sum exceeds 5, adding more elements cannot produce a valid solution.
+
+There is no need to explore the remaining decisions in that branch.
+
+~~~tikz A subset search with branches pruned when their sum exceeds five
+\begin{tikzpicture}
+  \node[dsa node] (r) at (0,0) {0};
+
+  \node[dsa node] (a) at (-2.6,-1.3) {2};
+  \node[dsa node] (b) at (2.6,-1.3) {0};
+
+  \node[dsa node,dsa highlight] (c) at (-3.9,-2.6) {5};
+  \node[dsa node] (d) at (-1.3,-2.6) {2};
+  \node[dsa node] (e) at (1.3,-2.6) {3};
+  \node[dsa node] (f) at (3.9,-2.6) {0};
+
+  \draw[dsa arrow] (r)--(a) (r)--(b);
+  \draw[dsa arrow] (a)--(c) (a)--(d);
+  \draw[dsa arrow] (b)--(e) (b)--(f);
+
+  \node[dsa node,fill=dsaamber,draw=dsaamberedge]
+    (g) at (-2,-4) {6};
+
+  \node[dsa node,fill=dsaamber,draw=dsaamberedge]
+    (h) at (.7,-4) {7};
+
+  \draw[dsa arrow,dsaamberedge] (d)--(g);
+  \draw[dsa arrow,dsaamberedge] (e)--(h);
+
+  \node[font=\small,below] at (c.south) {Solution};
+  \node[font=\small,below] at (g.south) {Prune};
+  \node[font=\small,below] at (h.south) {Prune};
+\end{tikzpicture}
+~~~
+
+Only selected branches of the final level are shown.
+
+The subset containing 2 and 3 reaches the target.
+
+The subsets containing 2 and 4 or 3 and 4 exceed it.
+
+::: definition Pruning
+Pruning discards a branch of the search when we can establish that none of its extensions can produce a required solution.
+:::
+
+~~~pseudocode
+PROCEDURE subset_sum(i,total)
+    IF total > target
+        RETURN
+
+    IF total = target
+        REPORT a copy of chosen
+        RETURN
+
+    IF i = n
+        RETURN
+
+    APPEND a[i] TO chosen
+    subset_sum(i+1,total+a[i])
+    REMOVE last item FROM chosen
+
+    subset_sum(i+1,total)
+~~~
+
+The pruning rule relies on all values being strictly positive.
+
+If negative values were allowed, a later choice could reduce the total again.
+
+### Backtracking and dynamic programming
+
+For the subset sum problem, different sequences of decisions can reach the same index and current sum.
+
+If we only need to determine whether a solution exists, these states can share an answer.
+
+Dynamic programming could store the result for each pair `(i,total)`.
+
+If we need to report every valid subset, however, the selected items themselves matter. Different subsets may reach the same total but still represent different required outputs.
+
+| Approach | What it does |
+| --- | --- |
+| Exhaustive search | Explores every complete sequence of decisions. |
+| Backtracking with pruning | Rejects partial solutions that cannot succeed. |
+| Dynamic programming | Reuses answers to equivalent subproblems. |
+
+Backtracking and dynamic programming can also be combined by memoising the results of repeated search states.
+
+### Complexity
+
+For n items, the complete binary decision tree contains $2^n$ leaves.
+
+Exploring the tree without copying the output takes $\Theta(2^n)$ time.
+
+Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage.
+
+The recursive stack and current subset require $O(n)$ auxiliary space.
+
+Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
+
+## B. Constraint-based search
+
+In the subset example, we used a numerical constraint to reject branches.
+
+Other problems have constraints involving several different parts of a partial solution.
+
+Sudoku is an example of a constraint satisfaction problem.
+
+We have variables representing empty cells, possible values for each variable and constraints describing which combinations of values are allowed.
+
+### Sudoku
+
+A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes.
+
+Every completed row, column and box must contain the digits 1 through 9 without repetition.
+
+When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
+
+~~~tikz The constraints affecting a selected Sudoku cell
+\begin{tikzpicture}
+  \foreach \r in {0,...,8}{
+    \foreach \c in {0,...,8}{
+      \pgfmathtruncatemacro{\affected}{
+        (\r==4)||(\c==4)||
+        ((\r>=3)&&(\r<=5)&&(\c>=3)&&(\c<=5))
+      }
+
+      \ifnum\affected=1
+        \node[dsa cell,fill=dsablue,minimum size=.45cm]
+          at (\c*.45,-\r*.45) {};
+      \else
+        \node[dsa cell,minimum size=.45cm]
+          at (\c*.45,-\r*.45) {};
+      \fi
+    }
+  }
+
+  \foreach \k in {0,3,6,9}{
+    \draw[thick] ({\k*.45-.225},.225)
+      --({\k*.45-.225},-3.825);
+
+    \draw[thick] (-.225,{.225-\k*.45})
+      --(3.825,{.225-\k*.45});
+  }
+
+  \node[dsa cell,dsa highlight,minimum size=.45cm]
+    at (1.8,-1.8) {?};
+\end{tikzpicture}
+~~~
+
+The highlighted row, column and box determine which digits are currently legal.
+
+A digit may satisfy all immediate constraints but still prevent the board from being completed later.
+
+We therefore need to explore the consequences of each legal choice.
+
+### Solving the board
+
+Choose an empty cell and try each legal digit.
+
+If a recursive call succeeds, retain the completed board.
+
+If it fails, restore the cell to empty and try another digit.
 
 ~~~pseudocode
 FUNCTION solve(board)
     find an empty cell (r,c)
+
     IF no empty cell exists
         RETURN true
-    FOR digit FROM 1 TO 9
+
+    FOR digit ← 1 TO 9
         IF digit is allowed at (r,c)
             board[r][c] ← digit
+
             IF solve(board)
                 RETURN true
+
             board[r][c] ← EMPTY
+
     RETURN false
 ~~~
 
-The algorithm never tries an immediately illegal move. It can still take exponential time in the number of empty cells: a crude upper bound is $9^e$ attempted combinations for $e$ empty cells. Choosing the empty cell with the fewest legal options can reveal contradictions sooner. Our code uses the first empty cell for clarity. The stack has at most $e+1$ calls.
+A failed call restores the board to the state it received.
 
-~~~context
-{
-  "title": "Checking a Sudoku board",
-  "paragraphs": [
-    "A Sudoku application displays fixed clues and editable cells. Every proposed digit must satisfy the constraints of its row, column and three-by-three box.",
-    "A backtracking solver can keep the same grid in memory, try a legal digit and undo that choice when it leads to a contradiction. The interface shows the type of board that the solver operates on."
-  ],
-  "image": "sudoku",
-  "caption": "GNOME Sudoku running on Debian Lenny.",
-  "reference": {
-    "label": "GNOME Sudoku",
-    "url": "https://apps.gnome.org/Sudoku/"
-  }
-}
-~~~
+A successful call leaves the completed solution in place.
+
+This is different from subset enumeration, where we continue searching after finding a solution.
+
+### Choosing which cell to fill
+
+The order in which we explore choices can affect the size of the search tree.
+
+Suppose three empty cells have the following possible digits.
+
+| Cell | Legal digits |
+| --- | --- |
+| A | 2, 4, 7 |
+| B | 5 |
+| C | 1, 3 |
+
+Choosing A creates three possible branches.
+
+Choosing B creates only one.
+
+A useful strategy is to select the empty cell with the fewest legal values.
+
+This is called the minimum remaining values heuristic (MRV).
+
+It can reveal contradictions earlier and reduce unnecessary branching.
+
+The heuristic changes the order of exploration. It does not discard any legal solution.
+
+Our implementation uses the first empty cell to keep the algorithm simple.
+
+### Complexity
+
+If there are e empty cells, each recursive level has at most nine possible choices.
+
+A crude upper bound on the search time is $O(9^e)$.
+
+For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work.
+
+The recursive stack contains at most e+1 calls, giving $O(e)$ auxiliary stack space.
+
+Constraint checking and better choice ordering can reduce the number of explored states considerably.
 
 ## C. Best-first search
 
-Best-first search explores the most promising candidate next.
+In graph searching, we maintained a collection of discovered vertices waiting to be explored.
 
-For pathfinding, we often want to choose the next location based on how promising it looks. BFS uses a queue, DFS a stack and Dijkstra a priority queue ordered by known cost. Best-first search is a broader family in which a priority determines the next state explored.
+The data structure used for this collection determined the exploration order.
 
-Let $h(u)$ estimate how far a vertex $u$ is from the goal. Greedy best-first search chooses the vertex with the smallest $h$. It can find a route quickly when the estimate is informative, but it ignores the cost already spent. A location that appears close to the goal may require a long detour to reach.
+| Algorithm | Next vertex selected |
+| --- | --- |
+| BFS | Earliest discovered vertex |
+| DFS | Most recently added vertex |
+| Dijkstra | Vertex with the smallest known distance from the start |
 
-## D. A* search
+Best-first search uses a priority to determine which candidate should be explored next.
 
-A* combines the cost so far with an estimate of the remaining cost.
+Dijkstra is one example of this general approach.
 
-The magnitude of a displacement vector provides a lower bound on path length. Suppose a path goes from point A to point $B$ through several intermediate points. Adding the displacement vectors produces the direct displacement from A to $B$. The sum of their magnitudes is at least the magnitude of that direct displacement, by the triangle inequality.
+When we have a particular destination, we can also use information about how close a vertex appears to be to that destination.
 
-If edge costs represent physical lengths, straight-line distance to the goal is therefore a lower bound on the remaining cost. On a grid allowing only horizontal and vertical steps of unit cost, the sum of the absolute coordinate differences is an even more natural lower bound. Neither calculation tells us exactly how to avoid walls. They tell us how optimistic a route can be, which helps decide where to search next.
+### Heuristics
 
-::: why A distance lower bound
-
-Suppose two locations differ by three horizontal units and two vertical units. The direct distance is $\sqrt{3^2+2^2}=\sqrt{13}$. If movement is restricted to unit horizontal and vertical steps, at least $3+2=5$ moves are necessary. Obstacles can increase the required number of moves, but cannot reduce it. This explains the choice of Manhattan distance for that grid model.
-
+::: definition Heuristic
+A heuristic is a rule or estimate used to guide a search towards promising states.
 :::
 
-~~~tikz A direct displacement vector is no longer than the sum of the detour vectors
+For pathfinding, let $h(u)$ estimate the remaining cost from vertex u to the goal.
+
+Greedy best-first search gives priority to the vertex with the smallest heuristic value.
+
+Consider the following weighted graph.
+
+~~~tikz The apparently closer vertex A leads to a more expensive route
 \begin{tikzpicture}
-\node[dsa node] (a) at (0,0){A};
-\node[dsa node] (b) at (0,2){B};
-\node[dsa node,dsa highlight] (g) at (3,2){G};
-\draw[dsa arrow,thick] (a)--node[left]{$\mathbf u$}(b);
-\draw[dsa arrow,thick] (b)--node[above]{$\mathbf v$}(g);
-\draw[dsa arrow,very thick,dsaamberedge] (a)--node[below right]{$\mathbf u+\mathbf v$}(g);
-\node[font=\small] at (1.5,-.7){Direct distance is a lower bound};
+  \node[dsa node,dsa highlight] (s) at (0,0) {S};
+  \node[dsa node] (a) at (2,1.3) {A};
+  \node[dsa node] (b) at (2,-1.3) {B};
+  \node[dsa node,dsa highlight] (g) at (4,0) {G};
+
+  \draw[dsa arrow] (s)--node[above left]{10}(a);
+  \draw[dsa arrow] (s)--node[below left]{1}(b);
+  \draw[dsa arrow] (a)--node[above right]{1}(g);
+  \draw[dsa arrow] (b)--node[below right]{3}(g);
+
+  \node[font=\small,above=.25cm] at (a.north) {$h(A)=1$};
+  \node[font=\small,below=.25cm] at (b.south) {$h(B)=3$};
+  \node[font=\small,right=.25cm] at (g.east) {$h(G)=0$};
 \end{tikzpicture}
 ~~~
 
+Vertex A appears closer to the goal because its heuristic value is smaller.
 
-A* combines the two kinds of information. Let $g(u)$ be the best known cost from the start to $u$, and $h(u)$ an estimate of the remaining cost. The priority is
+Greedy best-first search therefore explores A before B.
+
+It then reaches G and returns the route
+
+$$
+S\to A\to G.
+$$
+
+The total cost is 11.
+
+However, the route
+
+$$
+S\to B\to G
+$$
+
+has total cost 4.
+
+The heuristic estimates the remaining cost, but greedy best-first search ignores the cost already spent reaching each vertex.
+
+Even an accurate estimate of the remaining distance does not make this selection rule optimal.
+
+### Combining known and estimated costs
+
+Let $g(u)$ be the best known cost from the start to vertex u.
+
+We now have two pieces of information.
+
+| Quantity | Meaning |
+| --- | --- |
+| $g(u)$ | Cost already spent reaching u |
+| $h(u)$ | Estimated cost remaining |
+
+Dijkstra prioritises the first quantity.
+
+Greedy best-first search prioritises the second.
+
+A* combines both.
+
+## D. A* search
+
+A* uses the priority
 
 $$
 f(u)=g(u)+h(u).
 $$
 
-On a four-direction grid where each step costs one, Manhattan distance (the absolute row difference plus absolute column difference) is a lower bound on the remaining cost. Walls can make the actual route longer, but cannot make it shorter. A heuristic that never overestimates the true remaining cost is called admissible.
+Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost.
 
-~~~tikz Grid with start S, goal G, walls and a possible route around them
+Their sum estimates the total cost of a route that passes through u.
+
+Recall the graph from the previous section.
+
+After expanding S, the two candidate vertices have the following values.
+
+| Vertex | Known cost g | Estimated cost h | Priority f |
+| --- | ---: | ---: | ---: |
+| A | 10 | 1 | 11 |
+| B | 1 | 3 | 4 |
+
+A* selects B because its estimated total route cost is smaller.
+
+Expanding B discovers the goal with cost 4.
+
+The goal now has priority 4, which is smaller than the remaining priority of A.
+
+A* removes the goal and returns the optimal cost.
+
+### Comparing priorities
+
+| Algorithm | Priority |
+| --- | --- |
+| Dijkstra | $g(u)$ |
+| Greedy best-first | $h(u)$ |
+| A* | $g(u)+h(u)$ |
+
+Setting every heuristic value to zero reduces A* to Dijkstra's algorithm.
+
+### Choosing a heuristic
+
+A useful heuristic should provide information about the remaining cost without overestimating it.
+
+Consider a grid where movement is restricted to horizontal and vertical steps, each costing one.
+
+For a position $(r,c)$ and a goal $(r_g,c_g)$, the Manhattan distance is
+
+$$
+h(r,c)=|r-r_g|+|c-c_g|.
+$$
+
+Recall that Manhattan distance also appeared in the minimum-cost point connection problem.
+
+Here, we use it as an estimate rather than as the actual edge weight.
+
+~~~tikz Walls can increase the route length without changing the Manhattan distance
 \begin{tikzpicture}
-\foreach \r in {0,...,3}{\foreach \c in {0,...,4}{
-\node[dsa cell,minimum width=.75cm,minimum height=.75cm] at (.75*\c,-.75*\r) {};
-}}
-\foreach \r/\c in {0/2,1/2,2/2}{\node[dsa cell,fill=gray!40,minimum width=.75cm,minimum height=.75cm] at (.75*\c,-.75*\r) {};}
-\node[dsa cell,dsa highlight,minimum width=.75cm,minimum height=.75cm] at (0,0) {S};
-\node[dsa cell,dsa highlight,minimum width=.75cm,minimum height=.75cm] at (3,0) {G};
-\draw[dsa arrow,very thick] (0,-.4)--(0,-2.25)--(3,-2.25)--(3,-.4);
+  \foreach \r in {0,...,3}{
+    \foreach \c in {0,...,4}{
+      \node[dsa cell,minimum size=.75cm]
+        at (.75*\c,-.75*\r) {};
+    }
+  }
+
+  \foreach \r/\c in {0/2,1/2,2/2}{
+    \node[dsa cell,fill=gray!45,minimum size=.75cm]
+      at (.75*\c,-.75*\r) {};
+  }
+
+  \node[dsa cell,dsa highlight,minimum size=.75cm]
+    at (0,0) {S};
+
+  \node[dsa cell,dsa highlight,minimum size=.75cm]
+    at (3,0) {G};
+
+  \draw[dsa arrow,dsablueedge,very thick]
+    (0,-.4)--(0,-2.25)--(3,-2.25)--(3,-.4);
 \end{tikzpicture}
 ~~~
 
-A consistent heuristic also satisfies $h(u) \le  w(u,v)+h(v)$ for every edge. Manhattan distance is consistent for the grid above. With nonnegative costs, an admissible heuristic, $h(goal)=0$ and the ability to reopen improved vertices, A* can stop when it removes the goal with its current best cost. A cheaper goal path would still contain a frontier vertex with $f$ no greater than that cheaper path cost, contradicting the choice of goal as minimum $f$.
+The start and goal differ by four columns and zero rows.
+
+Their Manhattan distance is 4.
+
+The shortest available route requires a detour around the wall and has cost 10.
+
+The heuristic underestimates the actual remaining cost, but still provides useful information about the direction of the goal.
+
+### Admissibility
+
+Let $d^*(u,G)$ denote the true minimum cost from u to the goal G.
+
+::: definition Admissible heuristic
+A heuristic is admissible if it never overestimates the true minimum remaining cost.
+:::
+
+Mathematically,
+
+$$
+0\leq h(u)\leq d^*(u,G).
+$$
+
+We also require
+
+$$
+h(G)=0.
+$$
+
+Manhattan distance is admissible for the grid above.
+
+Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary.
+
+Obstacles can increase the required cost but cannot reduce it.
+
+For a graph whose edge weights represent physical distances, straight-line Euclidean distance can provide a similar lower bound through the triangle inequality.
+
+The correct heuristic depends on the movement rules and edge costs.
+
+### Consistency
+
+A stronger condition is consistency.
+
+For every edge from u to v with weight $w(u,v)$, a consistent heuristic satisfies
+
+$$
+h(u)\leq w(u,v)+h(v).
+$$
+
+Reaching the goal through v should not make the estimated remaining cost decrease by more than the cost of travelling from u to v.
+
+Rearranging gives
+
+$$
+w(u,v)+h(v)-h(u)\geq0.
+$$
+
+This means that the adjusted edge costs remain nonnegative.
+
+Consequently, with a consistent heuristic, A* has a similar finalisation property to Dijkstra: when a vertex is removed with its current best cost, that cost is optimal.
+
+Manhattan distance is consistent for four-direction movement with unit edge costs.
+### The A* algorithm
+
+A* uses the same relaxation operation as Dijkstra.
+
+If travelling through u provides a cheaper route to v, update the best known cost of v and insert a new priority queue entry.
+
+The difference is that the queue is ordered by $g(v)+h(v)$.
 
 ~~~pseudocode
-g[start] ← 0; other g values ← INFINITY
-pq ← MIN_HEAP containing (h(start),0,start)
-WHILE pq not empty
-    (priority,cost,u) ← POP_MIN(pq)
-    IF cost ≠ g[u]
-        CONTINUE
-    IF u = goal
-        RETURN cost
-    FOR EACH (v,w) IN adj[u]
-        IF cost+w < g[v]
-            g[v] ← cost+w
-            PUSH (g[v]+h(v),g[v],v) INTO pq
-RETURN NO_PATH
+FUNCTION astar(adj,start,goal,h)
+    g ← INFINITY for every vertex
+    g[start] ← 0
+
+    pq ← empty MIN_HEAP
+    PUSH (h[start],0,start) INTO pq
+
+    WHILE pq is not empty
+        (priority,cost,u) ← POP_MIN(pq)
+
+        IF cost ≠ g[u]
+            CONTINUE
+
+        IF u = goal
+            RETURN cost
+
+        FOR EACH (v,w) IN adj[u]
+            candidate ← cost+w
+
+            IF candidate < g[v]
+                g[v] ← candidate
+
+                PUSH (g[v]+h[v],g[v],v) INTO pq
+
+    RETURN NO_PATH
 ~~~
 
-Setting $h$ to zero gives Dijkstra. Greedy best-first uses $h$ alone and cannot guarantee a cheapest route. A* can avoid exploring many unpromising vertices, but it has no general guarantee of exploring fewer vertices than Dijkstra. For a finite grid with a consistent heuristic each vertex is expanded at most once; lazy heap storage can be linear in edges. In implicit search spaces the number of possible states can itself be exponential.
+Each queue entry stores the priority, the known cost and the vertex.
 
-~~~context
-{
-  "title": "Route finding",
-  "paragraphs": [
-    "A map application can represent roads or paths as weighted connections and use a heuristic based on distance to the destination. A* is particularly useful when the target is known, unlike a single-source search that needs distances to every location.",
-    "NetworkX provides an astar_path function that accepts a heuristic for estimating remaining cost."
-  ],
-  "reference": {
-    "label": "NetworkX A* documentation",
-    "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html"
-  },
-  "image": "route-planner",
-  "caption": "OpenTripPlanner displaying a route on an OpenStreetMap base map."
-}
-~~~
+As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored.
+
+If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again.
+
+This is called reopening a vertex.
+
+### Why stopping at the goal works
+
+Assume nonnegative edge costs and an admissible heuristic.
+
+Suppose A* removes the goal from the priority queue with cost C.
+
+Since the heuristic at the goal is zero, its priority is also C.
+
+Now suppose a cheaper route to the goal exists, with total cost $C^*<C$.
+
+Some vertex u along that cheaper route must still be waiting to be explored with an optimal prefix cost.
+
+Because the heuristic is admissible,
+
+$$
+h(u)\leq d^*(u,G).
+$$
+
+Therefore,
+
+$$
+g(u)+h(u)\leq C^*.
+$$
+
+Its priority would be smaller than C.
+
+The priority queue would have selected that vertex before the goal.
+
+This contradicts the assumption that the goal was removed first.
+
+The returned cost must therefore be optimal.
+
+::: note
+With an admissible but inconsistent heuristic, vertices may need to be reopened.
+
+With a consistent heuristic, a vertex does not need to be expanded again after it has been removed with its current best cost.
+:::
+
+### Complexity
+
+For an explicitly represented graph and a consistent heuristic, each vertex is expanded at most once.
+
+Using adjacency lists and a lazy binary heap gives the same worst-case bounds as the corresponding Dijkstra implementation.
+
+| Resource | Complexity |
+| --- | --- |
+| Time | $O(V+E\log(E+1))$ |
+| Auxiliary space | $O(V+E)$ |
+
+A* may explore fewer vertices when the heuristic provides useful information about the goal.
+
+However, the heuristic does not guarantee an improvement over Dijkstra on every input.
+
+With an inconsistent heuristic, repeated expansions can increase the running time beyond these bounds.
+
+In implicit search spaces, the number of possible states may itself be exponential.
 
 ## E. Implementations
 
