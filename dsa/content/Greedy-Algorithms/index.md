@@ -6,7 +6,7 @@ order: 24
 
 A greedy algorithm constructs a solution by making local choices without reconsidering earlier decisions.
 
-We have already encountered this idea in [Searching algorithms](/DSA-Guide/Searching-Algorithms/), where placing an object at the earliest available position helped us determine whether a minimum separation was possible.
+We have already encountered this idea in [Searching algorithms](/DSA-Guide/Searching/), where placing an object at the earliest available position helped us determine whether a minimum separation was possible.
 
 Greedy algorithms use similar reasoning to solve optimisation problems directly.
 

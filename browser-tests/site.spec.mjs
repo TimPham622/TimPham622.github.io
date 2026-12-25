@@ -120,9 +120,9 @@ test('DSA dynamic array operations, shifts and capacity on desktop and mobile', 
 test('DSA systems chapter navigation and lesson code disclosure', async ({ page }) => {
   const chapter = '/DSA-Guide/Systems-in-Practice/';
   const lessons = [
-    ['LRU cache', 'LRU-Cache'],
-    ['Matching engine', 'Matching-Engine'],
-    ['Task scheduler', 'Task-Scheduler'],
+    ['LRU cache', 'LRU-Cache', ['C++', 'Python', 'Python']],
+    ['Matching engine', 'Matching-Engine', ['C++', 'Python']],
+    ['Task scheduler', 'Task-Scheduler', ['C++', 'Python']],
   ];
   const main = page.getByRole('main');
   const directory = main.locator('.directory');
@@ -133,7 +133,7 @@ test('DSA systems chapter navigation and lesson code disclosure', async ({ page 
     main.getByRole('heading', { name: 'Building small systems', exact: true }),
   ).toBeVisible();
 
-  for (const [title, slug] of lessons) {
+  for (const [title, slug, expectedLanguages] of lessons) {
     await page.goto(chapter);
     await directory.getByRole('link', { name: title, exact: true }).click();
     await expect(page).toHaveURL(new URL(chapter + slug + '/', page.url()).href);
@@ -145,7 +145,7 @@ test('DSA systems chapter navigation and lesson code disclosure', async ({ page 
     const pseudocode = main.locator('details.code-block[data-code-default="open"]');
     const implementations = main.locator('details.code-block[data-code-default="closed"]');
     expect(await pseudocode.count()).toBeGreaterThan(0);
-    await expect(implementations).toHaveCount(2);
+    await expect(implementations.locator('summary')).toHaveText(expectedLanguages);
     await expect(implementations.and(main.locator('[open]'))).toHaveCount(0);
     await expect(pseudocode.and(main.locator('[open]'))).toHaveCount(await pseudocode.count());
     await main.getByRole('button', { name: 'Expand all' }).click();

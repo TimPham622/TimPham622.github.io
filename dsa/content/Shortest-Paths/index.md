@@ -4,7 +4,7 @@ group: Algorithms
 order: 25
 ---
 
-In [Graphs and graph searching](/DSA-Guide/Graphs-and-Graph-Searching/), we used breadth-first search to find paths containing the fewest edges.
+In [Graphs and graph searching](/DSA-Guide/Graphs/), we used breadth-first search to find paths containing the fewest edges.
 
 When edges have different weights, the path containing the fewest edges may no longer be the cheapest.
 

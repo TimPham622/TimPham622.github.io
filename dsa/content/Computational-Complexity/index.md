@@ -112,7 +112,7 @@ We will use polynomial time as the mathematical distinction between different cl
 
 ## B. P and NP
 
-In [Backtracking and heuristic search](/DSA-Guide/Backtracking-and-Heuristic-Search/), we developed a Sudoku solver that tried possible assignments and rejected branches that violated the constraints.
+In [Backtracking and heuristic search](/DSA-Guide/Backtracking-and-Search/), we developed a Sudoku solver that tried possible assignments and rejected branches that violated the constraints.
 
 Finding a completed board could require exploring many partial assignments.
 
