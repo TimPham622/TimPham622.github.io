@@ -525,12 +525,12 @@ Each price level contains a `std::deque` of orders.
 
 | Operation | Time |
 | --- | --- |
-| Read the best price level | O(1) |
-| Read the first order | O(1) |
-| Remove the first order | O(1) |
-| Append an order to a queue | O(1) |
-| Erase a price level by iterator | Amortised O(1) |
-| Find or insert a price level | O(log(P+2)) |
+| Read the best price level | $O(1)$ |
+| Read the first order | $O(1)$ |
+| Remove the first order | $O(1)$ |
+| Append an order to a queue | $O(1)$ |
+| Erase a price level by iterator | Amortised $O(1)$ |
+| Find or insert a price level | $O(\log(P+2))$ |
 
 Each iteration of the matching loop produces one trade.
 
@@ -562,11 +562,11 @@ This allows us to remove the best price using `pop()` without shifting other ent
 
 | Operation | Time |
 | --- | --- |
-| Read the best price key | O(1) |
-| Find its queue | Expected O(1) |
-| Remove the best price key | Amortised O(1) |
-| Append or remove an order | O(1) |
-| Insert a new price key | O(P+1) |
+| Read the best price key | $O(1)$ |
+| Find its queue | Expected $O(1)$ |
+| Remove the best price key | Amortised $O(1)$ |
+| Append or remove an order | $O(1)$ |
+| Insert a new price key | $O(P+1)$ |
 
 Recall from the searching and arrays chapters that binary search can find an insertion position in logarithmic time.
 
@@ -598,7 +598,7 @@ $$
 O(N+P+U+1).
 $$
 
-The returned trade list requires an additional O(T) space.
+The returned trade list requires an additional $O(T)$ space.
 
 The ID set can continue growing even when the number of resting orders remains small.
 

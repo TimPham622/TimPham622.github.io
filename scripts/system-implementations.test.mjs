@@ -25,7 +25,7 @@ for (const [filename, label] of [
     const pythonBlocks = [...source.matchAll(python)].map((match) => match[1]);
 
     assert.equal(cppBlocks.length, 1, 'each lesson needs one complete C++ program');
-    assert.equal(pythonBlocks.length, 1, 'each lesson needs one complete Python program');
+    assert.equal(pythonBlocks.length, filename === 'LRU-Cache.md' ? 2 : 1);
     assert.match(source, /~~~pseudocode\n/);
 
     const directory = await mkdtemp(path.join(tmpdir(), 'dsa-systems-'));
@@ -33,10 +33,12 @@ for (const [filename, label] of [
       const cppPath = path.join(directory, 'program.cpp');
       const pythonPath = path.join(directory, 'program.py');
       await writeFile(cppPath, cppBlocks[0] + '\n');
-      await writeFile(pythonPath, pythonBlocks[0] + '\n');
 
       await verifyProgram('cpp', cppPath, ['-std=c++17', '-Wall', '-Wextra', '-pedantic'], 5000);
-      await verifyProgram('python', pythonPath, [], 5000);
+      for (const block of pythonBlocks) {
+        await writeFile(pythonPath, block);
+        await verifyProgram('python', pythonPath, [], 5000);
+      }
     } finally {
       await rm(directory, { recursive: true, force: true });
     }

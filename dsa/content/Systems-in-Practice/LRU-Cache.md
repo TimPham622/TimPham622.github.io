@@ -82,11 +82,11 @@ To implement the behaviour described above, we need to perform several internal 
 
 | Required operation | Desired running time |
 | --- | --- |
-| Find an entry by key | Expected O(1) |
-| Move a known entry to the most-recent position | O(1) |
-| Insert a new entry | Expected amortised O(1) |
-| Find the least recently used entry | O(1) |
-| Remove the least recently used entry | Expected O(1) |
+| Find an entry by key | Expected $O(1)$ |
+| Move a known entry to the most-recent position | $O(1)$ |
+| Insert a new entry | Expected amortised $O(1)$ |
+| Find the least recently used entry | $O(1)$ |
+| Remove the least recently used entry | Expected $O(1)$ |
 
 ### Using a hash map
 
@@ -96,7 +96,7 @@ We could also store a timestamp alongside each value to record when it was last 
 
 However, finding the entry with the oldest timestamp would require examining every stored entry.
 
-Eviction would therefore take O(n) time for n stored entries.
+Eviction would therefore take $O(n)$ time for n stored entries.
 
 ### Using a doubly linked list
 
@@ -331,13 +331,13 @@ The hash map operations have the same complexity guarantees discussed in the has
 
 | Operation | Time complexity |
 | --- | --- |
-| Unlink a known node | O(1) |
-| Append a node | O(1) |
-| Update recency | O(1) |
-| Find an entry by key | Expected O(1) |
-| Evict an entry | Expected O(1) |
-| GET | Expected O(1) |
-| PUT | Expected amortised O(1) |
+| Unlink a known node | $O(1)$ |
+| Append a node | $O(1)$ |
+| Update recency | $O(1)$ |
+| Find an entry by key | Expected $O(1)$ |
+| Evict an entry | Expected $O(1)$ |
+| GET | Expected $O(1)$ |
+| PUT | Expected amortised $O(1)$ |
 
 PUT may insert a new entry into the hash map, which can occasionally require resizing.
 
@@ -349,7 +349,7 @@ The list contains one real node per stored entry and two permanent sentinel node
 
 The map contains one association per stored entry.
 
-Since the cache stores at most k entries after each operation, its storage requirement is O(k+1).
+Since the cache stores at most k entries after each operation, its storage requirement is $O(k+1)$.
 
 Combining the structures increases the amount of information stored per entry, but allows us to support both key lookup and recency updates efficiently.
 

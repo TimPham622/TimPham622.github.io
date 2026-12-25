@@ -723,28 +723,19 @@ int main() {
     assert(d.groups == 6);
     assert(d.component_size(0) == 1);
     assert(!d.connected(0, 1));
-}
-~~~
 
-~~~cpp-continue
 assert(d.unite(0, 1));
 assert(d.unite(1, 2));
 assert(d.unite(3, 4));
-~~~
 
-~~~cpp-test
 assert(d.groups == 3);
 assert(d.connected(0, 2));
 assert(!d.connected(0, 4));
 assert(d.component_size(2) == 3);
 assert(d.component_size(4) == 2);
-~~~
 
-~~~cpp-continue
 assert(d.unite(2, 4));
-~~~
 
-~~~cpp-test
 assert(d.groups == 2);
 assert(d.connected(0, 4));
 assert(d.component_size(4) == 5);
@@ -754,21 +745,18 @@ assert(!d.connected(0, 5));
 assert(!d.unite(0, 3));
 assert(!d.unite(2, 2));
 assert(d.groups == 2);
-~~~
 
-~~~cpp-continue
 DSU compression(4);
 
 compression.unite(0, 1);
 compression.unite(2, 3);
 compression.unite(0, 2);
-~~~
 
-~~~cpp-test
 assert(compression.parent[3] == 2);
 assert(compression.find(3) == 0);
 assert(compression.parent[3] == 0);
 assert(compression.groups == 1);
+}
 ~~~
 
 The constructor creates n independent groups.
@@ -821,27 +809,19 @@ d = DSU(6)
 assert d.groups == 6
 assert d.component_size(0) == 1
 assert not d.connected(0, 1)
-~~~
 
-~~~python-continue
 assert d.unite(0, 1)
 assert d.unite(1, 2)
 assert d.unite(3, 4)
-~~~
 
-~~~python-test
 assert d.groups == 3
 assert d.connected(0, 2)
 assert not d.connected(0, 4)
 assert d.component_size(2) == 3
 assert d.component_size(4) == 2
-~~~
 
-~~~python-continue
 assert d.unite(2, 4)
-~~~
 
-~~~python-test
 assert d.groups == 2
 assert d.connected(0, 4)
 assert d.component_size(4) == 5
@@ -851,17 +831,13 @@ assert not d.connected(0, 5)
 assert not d.unite(0, 3)
 assert not d.unite(2, 2)
 assert d.groups == 2
-~~~
 
-~~~python-continue
 compression = DSU(4)
 
 compression.unite(0, 1)
 compression.unite(2, 3)
 compression.unite(0, 2)
-~~~
 
-~~~python-test
 assert compression.parent[3] == 2
 assert compression.find(3) == 0
 assert compression.parent[3] == 0

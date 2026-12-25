@@ -518,7 +518,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       'd-adjacency-lists',
       'e-direction-and-cost',
       'f-comparing-representations',
-      'g-c-and-python',
+      'g-implementations',
     ]) {
       assert.ok(connections.includes('id="' + section + '"'), section);
     }
@@ -615,6 +615,13 @@ test('builds the actual guide including foundational analysis and all lesson dia
     const reviewedMedia = JSON.parse(
       await readFile(new URL('../dsa/media/manifest.json', import.meta.url), 'utf8'),
     );
+    for (const id of ['sudoku', 'route-planner', 'cook']) {
+      const photo = reviewedMedia[id];
+      verifyPhoto(
+        await readFile(new URL('../dsa/media/' + photo.filename, import.meta.url)),
+        photo,
+      );
+    }
     const reviewedPlacements = [
       ['Sorting-Fundamentals', 'dolphin'],
       ['Tries', 'firefox-address'],
@@ -624,9 +631,9 @@ test('builds the actual guide including foundational analysis and all lesson dia
       ['Stacks-and-Queues/Monotonic-Structures', 'wireshark'],
       ['Non-Comparison-Sorting', 'gimp'],
       ['Arrays/Advanced-Patterns', 'gimp'],
-      ['Backtracking-and-Search', 'sudoku'],
-      ['Backtracking-and-Search', 'route-planner'],
-      ['Computational-Complexity', 'cook'],
+      ['Trees/Structure', 'directory-tree'],
+      ['Heaps', 'dijkstra'],
+      ['Probabilistic-Data-Structures', 'servers'],
     ];
     for (const [route, id] of reviewedPlacements) {
       const photo = reviewedMedia[id];
@@ -1432,30 +1439,22 @@ test('context screenshots preserve the verified PNG original and reject incorrec
 });
 
 test('connection representations preserve edges, direction, isolated nodes and zero weights in both languages', async () => {
-  const temp = await mkdtemp(path.join(tmpdir(), 'dsa-connections-'));
-  try {
-    const src = await readFile(
-      new URL('../dsa/content/Representing-Connections/index.md', import.meta.url),
-      'utf8',
-    );
-    const cpp = [
-      ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm),
-    ].map((m) => m[1]);
-    const py = [
-      ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(
-        /^~~~python\n([\s\S]*?)^~~~$/gm,
-      ),
-    ].map((m) => m[1]);
-    assert.equal(cpp.length, 1);
-    assert.equal(py.length, 1);
-    const cf = path.join(temp, 'connections.cpp');
-    await writeFile(cf, cpp[0]);
-    await verifyProgram('cpp', cf, ['-std=c++17', '-Wall', '-Wextra']);
-    const pf = path.join(temp, 'connections.py');
-    await writeFile(pf, py[0]);
-    await verifyProgram('python', pf);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
+  const src = await readFile(
+    new URL('../dsa/content/Representing-Connections/index.md', import.meta.url),
+    'utf8',
+  );
+  const cpp = [
+    ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(/^~~~cpp\n([\s\S]*?)^~~~$/gm),
+  ].map((m) => m[1]);
+  const py = [
+    ...prepareExampleMarkdown(src, { includeTests: true }).matchAll(
+      /^~~~python\n([\s\S]*?)^~~~$/gm,
+    ),
+  ].map((m) => m[1]);
+  assert.equal(cpp.length, 2);
+  assert.equal(py.length, 2);
+  for (let i = 0; i < cpp.length; i++) {
+    await executeExample({ cpp: cpp[i], py: py[i] });
   }
 });
 
@@ -1519,8 +1518,27 @@ async function collectExamples(routes, expectedCount) {
       ),
     ].map((m) => m[1]);
     assert.ok(cpp.length >= expectedCount(route), route + ': missing existing examples');
-    assert.equal(py.length, cpp.length, route);
-    for (let i = 0; i < cpp.length; i++) {
+    if (route === 'Non-Comparison-Sorting/index.md') {
+      assert.equal(cpp.length, 2);
+      assert.equal(py.length, 4);
+      const identity = cpp.pop();
+      assert.match(cpp[0], /int main\(\) \{/);
+      cpp[0] = cpp[0].replace(
+        'int main() {',
+        'int main() {\nauto identitySnippet = ' + identity + '; assert(identitySnippet(7)==7);',
+      );
+      py[0] +=
+        '\nplace = 10\nn = 2\nassert (' +
+        py[1] +
+        ')(7)==7\nassert (' +
+        py[2] +
+        ')(123)==2\n' +
+        py[3] +
+        '\nassert buckets[0] is not buckets[1]\n';
+      py.splice(1);
+    }
+    assert.equal(py.length, cpp.length + Number(route === 'Dynamic-Programming/index.md'), route);
+    for (let i = 0; i < py.length; i++) {
       examples.push({ name: route + ' example ' + (i + 1), cpp: cpp[i], py: py[i] });
     }
   }
@@ -1533,9 +1551,11 @@ async function executeExample({ cpp, py }) {
     const cf = path.join(temp, 'example.cpp');
 
     const pf = path.join(temp, 'example.py');
-    await writeFile(cf, cpp);
+    if (cpp !== undefined) {
+      await writeFile(cf, cpp);
+      await verifyProgram('cpp', cf, ['-std=c++17', '-O2', '-Wall', '-Wextra']);
+    }
     await writeFile(pf, py);
-    await verifyProgram('cpp', cf, ['-std=c++17', '-O2', '-Wall', '-Wextra']);
     await verifyProgram('python', pf);
   } finally {
     await rm(temp, { recursive: true, force: true });
