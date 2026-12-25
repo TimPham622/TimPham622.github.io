@@ -61,13 +61,9 @@ An algorithm must work for every valid instance, not just a particular example.
 
 In earlier chapters, we often measured input size using quantities such as the number of array elements, vertices or edges.
 
-In computational complexity, input length refers to the amount of information needed to represent an instance, usually measured in bits.
+In computational complexity, input length refers to the amount of information needed to represent an instance, usually measured in bits. This distinction matters when the input contains large integers.
 
-This distinction matters when the input contains large integers.
-
-Recall the capacity-based algorithm for 0/1 knapsack from [Dynamic programming](/DSA-Guide/Dynamic-Programming/).
-
-Its running time is $O(nW)$, where n is the number of items and W is the capacity.
+Consider the capacity-based algorithm for 0/1 knapsack from [Dynamic programming](/DSA-Guide/Dynamic-Programming/). Its running time is $O(nW)$, where n is the number of items and W is the capacity.
 
 However, representing W in binary requires only
 
@@ -87,9 +83,7 @@ bits for positive W.
 
 Adding one bit can approximately double the numerical capacity and therefore double the number of capacity states.
 
-The algorithm is polynomial in the numerical value of W, but not necessarily in the length of its binary representation.
-
-This is called pseudo-polynomial time.
+The algorithm is polynomial in the numerical value of W, but not necessarily in the length of its binary representation. This is called pseudo-polynomial time.
 
 ### Polynomial time
 
@@ -114,9 +108,7 @@ We will use polynomial time as the mathematical distinction between different cl
 
 In [Backtracking and heuristic search](/DSA-Guide/Backtracking-and-Search/), we developed a Sudoku solver that tried possible assignments and rejected branches that violated the constraints.
 
-Finding a completed board could require exploring many partial assignments.
-
-However, if someone gives us a completed board, we can check it directly.
+Finding a completed board could require exploring many partial assignments. However, if someone gives us a completed board, we can check it directly.
 
 We only need to verify that:
 
@@ -194,9 +186,7 @@ Generalised Sudoku belongs to NP because a completed board can be checked in pol
 
 We consider generalised Sudoku because complexity classes describe families of inputs that can grow in size, rather than a single fixed-size puzzle.
 
-NP stands for nondeterministic polynomial time.
-
-It does not mean "not polynomial".
+NP stands for nondeterministic polynomial time. It does not mean "not polynomial".
 
 ### The relationship between P and NP
 
@@ -286,9 +276,7 @@ If we can reduce A to B, then an efficient algorithm for B would also give us an
 This allows us to transfer a known hardness result from one problem to another.
 
 ::: note Direction of a reduction
-To establish that a new problem B is hard, reduce a known hard problem A to B.
-
-Reducing B to A does not establish that B is hard.
+To establish that a new problem B is hard, reduce a known hard problem A to B. Reducing B to A does not establish that B is hard.
 :::
 
 ### NP-hard problems
@@ -297,9 +285,7 @@ Reducing B to A does not establish that B is hard.
 A problem is NP-hard if every decision problem in NP can be reduced to it in polynomial time.
 :::
 
-An NP-hard problem is therefore at least as hard as every problem in NP.
-
-It does not necessarily belong to NP and need not itself be a decision problem.
+An NP-hard problem is therefore at least as hard as every problem in NP. It does not necessarily belong to NP and need not itself be a decision problem.
 
 ### NP-complete problems
 
@@ -314,15 +300,11 @@ To establish that a decision problem B is NP-complete, we must show two things.
 
 The second condition is sufficient to establish NP-hardness because reductions can be composed.
 
-Every problem in NP reduces to A, and A reduces to B.
-
-Therefore, every problem in NP also reduces to B.
+Every problem in NP reduces to A, and A reduces to B. Therefore, every problem in NP also reduces to B.
 
 ### Why NP-completeness matters
 
-Suppose we discover a polynomial-time algorithm for any NP-complete problem.
-
-Every other problem in NP could then be solved by transforming its input and running that algorithm.
+Suppose we discover a polynomial-time algorithm for any NP-complete problem. Every other problem in NP could then be solved by transforming its input and running that algorithm.
 
 Consequently,
 
@@ -336,7 +318,7 @@ This is why NP-complete problems are studied together. Finding a polynomial-time
 
 The Boolean satisfiability problem, usually called SAT, asks whether a Boolean formula can be made true.
 
-Recall the logical operations introduced in [Bit manipulation](/DSA-Guide/Bit-Manipulation/).
+We can use the logical operations introduced in [Bit manipulation](/DSA-Guide/Bit-Manipulation/).
 
 A Boolean variable can take one of two values: true or false.
 
@@ -361,11 +343,9 @@ It contains two clauses.
 
 For the complete formula to be true, both clauses must be true.
 
-Suppose we choose x to be false and y to be true.
+Choose x to be false and y to be true.
 
-The first clause becomes true because y is true.
-
-The second clause becomes true because the negation of x is true.
+The first clause becomes true because y is true. The second clause becomes true because the negation of x is true.
 
 The value of z no longer matters.
 
@@ -383,9 +363,7 @@ We will represent SAT instances using CNF formulas.
 
 For n Boolean variables, there are $2^n$ possible complete assignments.
 
-We could enumerate every assignment and evaluate the formula.
-
-However, we can use backtracking to reject partial assignments before assigning every variable.
+We could enumerate every assignment and evaluate the formula. However, we can use backtracking to reject partial assignments before assigning every variable.
 
 Each clause can be in one of three states.
 
@@ -447,9 +425,7 @@ A certificate is a truth assignment for the variables. We can check whether it s
 
 However, SAT has another important property.
 
-The Cook–Levin theorem establishes that every decision problem in NP can be reduced to SAT in polynomial time.
-
-Therefore, SAT is NP-complete.
+The Cook–Levin theorem establishes that every decision problem in NP can be reduced to SAT in polynomial time. Therefore, SAT is NP-complete.
 
 The proof is beyond the scope of this guide.
 
@@ -482,9 +458,7 @@ Connect two vertices when:
 - They belong to different clauses.
 - Their literals do not contradict one another.
 
-For example, x and its negation cannot be connected.
-
-They cannot both be true in the same assignment.
+For example, x and its negation cannot be connected. They cannot both be true in the same assignment.
 
 We now ask whether the graph contains a clique of size three.
 
@@ -518,9 +492,7 @@ The construction uses one vertex per literal occurrence and examines at most eve
 
 Its running time is polynomial in the formula length.
 
-Clique is therefore NP-hard.
-
-It also belongs to NP because we can verify a proposed clique by checking its size and the edges between its vertices.
+Clique is therefore NP-hard. It also belongs to NP because we can verify a proposed clique by checking its size and the edges between its vertices.
 
 Hence clique is NP-complete.
 
@@ -585,7 +557,7 @@ For symmetric edge costs, a tour and its reverse have the same cost. Avoiding th
 
 ### Reusing subproblems
 
-Recall that dynamic programming allows different sequences of decisions to share answers when they lead to equivalent states.
+Dynamic programming allows different sequences of decisions to share answers when they lead to equivalent states.
 
 For TSP, the remaining problem depends on:
 
@@ -625,9 +597,7 @@ This algorithm is known as the Held–Karp algorithm.
 
 There are at most $n2^n$ states, and each state considers at most n preceding vertices.
 
-Its running time is $O(n^2 2^n)$, with $O(n2^n)$ storage.
-
-This improves upon factorial enumeration, but the running time remains exponential.
+Its running time is $O(n^2 2^n)$, with $O(n2^n)$ storage. This improves upon factorial enumeration, but the running time remains exponential.
 
 Dynamic programming can reduce the amount of repeated work without necessarily producing a polynomial-time algorithm.
 
@@ -635,9 +605,7 @@ Dynamic programming can reduce the amount of repeated work without necessarily p
 
 A Hamiltonian cycle is a cycle that visits every vertex exactly once before returning to its starting vertex.
 
-The Hamiltonian cycle decision problem asks whether a given graph contains such a cycle.
-
-This problem is known to be NP-complete.
+The Hamiltonian cycle decision problem asks whether a given graph contains such a cycle. This problem is known to be NP-complete.
 
 Unlike TSP, it does not assign costs to edges. It only asks whether a suitable cycle exists.
 
@@ -657,13 +625,9 @@ $$
 
 Set the TSP decision threshold to n.
 
-Every tour contains exactly n edges, and every edge costs at least one.
+Every tour contains exactly n edges, and every edge costs at least one. Therefore, a tour costs at most n if and only if every selected edge costs exactly one.
 
-Therefore, a tour costs at most n if and only if every selected edge costs exactly one.
-
-These are precisely the edges that existed in the original graph.
-
-Consequently, the original graph contains a Hamiltonian cycle if and only if the constructed graph contains a tour costing at most n.
+These are precisely the edges that existed in the original graph. Consequently, the original graph contains a Hamiltonian cycle if and only if the constructed graph contains a tour costing at most n.
 
 Constructing the complete weight matrix requires $O(n^2)$ time and space.
 
@@ -673,19 +637,13 @@ $$
 \text{Hamiltonian Cycle}\leq_p\text{TSP}.
 $$
 
-The decision version of TSP is therefore NP-hard.
+The decision version of TSP is therefore NP-hard. It also belongs to NP because a proposed tour can be checked in polynomial time.
 
-It also belongs to NP because a proposed tour can be checked in polynomial time.
-
-Hence decision TSP is NP-complete.
-
-The optimisation version of TSP is NP-hard because an algorithm that finds the minimum tour cost can also answer the decision question.
+Hence decision TSP is NP-complete. The optimisation version of TSP is NP-hard because an algorithm that finds the minimum tour cost can also answer the decision question.
 
 ## F. What hardness means in practice
 
-Establishing that a problem is NP-complete does not tell us exactly how long every instance will take to solve.
-
-It establishes a relationship between that problem and every other problem in NP.
+Establishing that a problem is NP-complete does not tell us exactly how long every instance will take to solve. It establishes a relationship between that problem and every other problem in NP.
 
 Unless P equals NP, no deterministic polynomial-time algorithm can solve every instance of an NP-complete problem exactly.
 
@@ -729,7 +687,7 @@ For TSP, one possible heuristic is to repeatedly visit the nearest unvisited ver
 
 This may produce a short tour, but it does not always produce an optimal tour.
 
-Recall that heuristics can also guide exact algorithms, as we saw with A* search.
+Heuristics can also guide exact algorithms, as we saw with A* search.
 
 Whether an algorithm guarantees an optimal answer depends on how the heuristic is used.
 
@@ -739,9 +697,7 @@ In [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/), w
 
 The same distinction applies to algorithms.
 
-Randomised choices may improve expected running time or provide probabilistic guarantees.
-
-However, randomisation alone does not establish that an NP-complete problem can be solved in polynomial time.
+Randomised choices may improve expected running time or provide probabilistic guarantees. However, randomisation alone does not establish that an NP-complete problem can be solved in polynomial time.
 
 ### Choosing an approach
 

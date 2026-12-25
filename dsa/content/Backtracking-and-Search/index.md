@@ -6,9 +6,7 @@ order: 29
 
 In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we combined different sequences of decisions into shared states whenever their remaining subproblems were identical.
 
-Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available.
-
-Instead of storing answers for every possible state, we can explore possible solutions selectively.
+Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available. Instead of storing answers for every possible state, we can explore possible solutions selectively.
 
 Backtracking builds partial solutions and abandons branches that cannot succeed.
 
@@ -49,9 +47,7 @@ To construct a subset, we make one decision for each item: include it or exclude
 \end{tikzpicture}
 ~~~
 
-The tree represents possible sequences of decisions.
-
-Unlike the trees stored in earlier data structures, we do not need to construct this tree in memory.
+The tree represents possible sequences of decisions. Unlike the trees stored in earlier data structures, we do not need to construct this tree in memory.
 
 Recursive calls allow us to explore its branches as needed.
 
@@ -75,9 +71,7 @@ PROCEDURE subsets(i)
 
 The first recursive call explores subsets containing the current item.
 
-After it returns, remove that item before exploring subsets that exclude it.
-
-This restores the partial solution to its earlier state.
+After it returns, remove that item before exploring subsets that exclude it. This restores the partial solution to its earlier state.
 
 ::: definition Backtracking
 Backtracking explores possible extensions of a partial solution and returns to earlier decisions when an extension has been fully explored or cannot succeed.
@@ -85,7 +79,7 @@ Backtracking explores possible extensions of a partial solution and returns to e
 
 ### Pruning the search
 
-Suppose we now want only subsets whose elements sum to 5.
+We now want only subsets whose elements sum to 5.
 
 The available values are 2, 3 and 4, and all values are positive.
 
@@ -126,9 +120,7 @@ There is no need to explore the remaining decisions in that branch.
 
 Only selected branches of the final level are shown.
 
-The subset containing 2 and 3 reaches the target.
-
-The subsets containing 2 and 4 or 3 and 4 exceed it.
+The subset containing 2 and 3 reaches the target. The subsets containing 2 and 4 or 3 and 4 exceed it.
 
 ::: definition Pruning
 Pruning discards a branch of the search when we can establish that none of its extensions can produce a required solution.
@@ -153,9 +145,7 @@ PROCEDURE subset_sum(i,total)
     subset_sum(i+1,total)
 ~~~
 
-The pruning rule relies on all values being strictly positive.
-
-If negative values were allowed, a later choice could reduce the total again.
+The pruning rule relies on all values being strictly positive. If negative values were allowed, a later choice could reduce the total again.
 
 ### Backtracking and dynamic programming
 
@@ -179,9 +169,7 @@ Backtracking and dynamic programming can also be combined by memoising the resul
 
 For n items, the complete binary decision tree contains $2^n$ leaves.
 
-Exploring the tree without copying the output takes $\Theta(2^n)$ time.
-
-Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage.
+Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage.
 
 The recursive stack and current subset require $O(n)$ auxiliary space.
 
@@ -201,9 +189,7 @@ We have variables representing empty cells, possible values for each variable an
 
 A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes.
 
-Every completed row, column and box must contain the digits 1 through 9 without repetition.
-
-When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
+Every completed row, column and box must contain the digits 1 through 9 without repetition. When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
 
 ~~~tikz The constraints affecting a selected Sudoku cell
 \begin{tikzpicture}
@@ -272,9 +258,7 @@ FUNCTION solve(board)
 
 A failed call restores the board to the state it received.
 
-A successful call leaves the completed solution in place.
-
-This is different from subset enumeration, where we continue searching after finding a solution.
+A successful call leaves the completed solution in place. This is different from subset enumeration, where we continue searching after finding a solution.
 
 ### Choosing which cell to fill
 
@@ -288,13 +272,9 @@ Suppose three empty cells have the following possible digits.
 | B | 5 |
 | C | 1, 3 |
 
-Choosing A creates three possible branches.
+Choosing A creates three possible branches. Choosing B creates only one.
 
-Choosing B creates only one.
-
-A useful strategy is to select the empty cell with the fewest legal values.
-
-This is called the minimum remaining values heuristic (MRV).
+A useful strategy is to select the empty cell with the fewest legal values. This is called the minimum remaining values heuristic (MRV).
 
 It can reveal contradictions earlier and reduce unnecessary branching.
 
@@ -397,9 +377,7 @@ We now have two pieces of information.
 | $g(u)$ | Cost already spent reaching u |
 | $h(u)$ | Estimated cost remaining |
 
-Dijkstra prioritises the first quantity.
-
-Greedy best-first search prioritises the second.
+Dijkstra prioritises the first quantity. Greedy best-first search prioritises the second.
 
 A* combines both.
 
@@ -411,11 +389,9 @@ $$
 f(u)=g(u)+h(u).
 $$
 
-Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost.
+Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through u.
 
-Their sum estimates the total cost of a route that passes through u.
-
-Recall the graph from the previous section.
+Consider the graph from the previous section.
 
 After expanding S, the two candidate vertices have the following values.
 
@@ -424,13 +400,9 @@ After expanding S, the two candidate vertices have the following values.
 | A | 10 | 1 | 11 |
 | B | 1 | 3 | 4 |
 
-A* selects B because its estimated total route cost is smaller.
+A* selects B because its estimated total route cost is smaller. Expanding B discovers the goal with cost 4.
 
-Expanding B discovers the goal with cost 4.
-
-The goal now has priority 4, which is smaller than the remaining priority of A.
-
-A* removes the goal and returns the optimal cost.
+The goal now has priority 4, which is smaller than the remaining priority of A. A* removes the goal and returns the optimal cost.
 
 ### Comparing priorities
 
@@ -454,7 +426,7 @@ $$
 h(r,c)=|r-r_g|+|c-c_g|.
 $$
 
-Recall that Manhattan distance also appeared in the minimum-cost point connection problem.
+Manhattan distance also appeared in the minimum-cost point connection problem.
 
 Here, we use it as an estimate rather than as the actual edge weight.
 
@@ -511,9 +483,7 @@ $$
 h(G)=0.
 $$
 
-Manhattan distance is admissible for the grid above.
-
-Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary.
+Manhattan distance is admissible for the grid above. Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary.
 
 Obstacles can increase the required cost but cannot reduce it.
 
@@ -539,18 +509,14 @@ $$
 w(u,v)+h(v)-h(u)\geq0.
 $$
 
-This means that the adjusted edge costs remain nonnegative.
-
-Consequently, with a consistent heuristic, A* has a similar finalisation property to Dijkstra: when a vertex is removed with its current best cost, that cost is optimal.
+This means that the adjusted edge costs remain nonnegative. Consequently, with a consistent heuristic, A* has a similar finalisation property to Dijkstra: when a vertex is removed with its current best cost, that cost is optimal.
 
 Manhattan distance is consistent for four-direction movement with unit edge costs.
 ### The A* algorithm
 
 A* uses the same relaxation operation as Dijkstra.
 
-If travelling through u provides a cheaper route to v, update the best known cost of v and insert a new priority queue entry.
-
-The difference is that the queue is ordered by $g(v)+h(v)$.
+If travelling through u provides a cheaper route to v, update the best known cost of v and insert a new priority queue entry. The difference is that the queue is ordered by $g(v)+h(v)$.
 
 ~~~pseudocode
 FUNCTION astar(adj,start,goal,h)
@@ -580,13 +546,9 @@ FUNCTION astar(adj,start,goal,h)
     RETURN NO_PATH
 ~~~
 
-Each queue entry stores the priority, the known cost and the vertex.
+Each queue entry stores the priority, the known cost and the vertex. As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored.
 
-As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored.
-
-If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again.
-
-This is called reopening a vertex.
+If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again. This is called reopening a vertex.
 
 ### Why stopping at the goal works
 
@@ -596,9 +558,7 @@ Suppose A* removes the goal from the priority queue with cost C.
 
 Since the heuristic at the goal is zero, its priority is also C.
 
-Now suppose a cheaper route to the goal exists, with total cost $C^*<C$.
-
-Some vertex u along that cheaper route must still be waiting to be explored with an optimal prefix cost.
+Now suppose a cheaper route to the goal exists, with total cost $C^*<C$. Some vertex u along that cheaper route must still be waiting to be explored with an optimal prefix cost.
 
 Because the heuristic is admissible,
 
@@ -614,16 +574,12 @@ $$
 
 Its priority would be smaller than C.
 
-The priority queue would have selected that vertex before the goal.
-
-This contradicts the assumption that the goal was removed first.
+The priority queue would have selected that vertex before the goal. This contradicts the assumption that the goal was removed first.
 
 The returned cost must therefore be optimal.
 
 ::: note
-With an admissible but inconsistent heuristic, vertices may need to be reopened.
-
-With a consistent heuristic, a vertex does not need to be expanded again after it has been removed with its current best cost.
+With an admissible but inconsistent heuristic, vertices may need to be reopened. With a consistent heuristic, a vertex does not need to be expanded again after it has been removed with its current best cost.
 :::
 
 ### Complexity
@@ -637,9 +593,7 @@ Using adjacency lists and a lazy binary heap gives the same worst-case bounds as
 | Time | $O(V+E\log(E+1))$ |
 | Auxiliary space | $O(V+E)$ |
 
-A* may explore fewer vertices when the heuristic provides useful information about the goal.
-
-However, the heuristic does not guarantee an improvement over Dijkstra on every input.
+A* may explore fewer vertices when the heuristic provides useful information about the goal. However, the heuristic does not guarantee an improvement over Dijkstra on every input.
 
 With an inconsistent heuristic, repeated expansions can increase the running time beyond these bounds.
 

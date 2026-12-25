@@ -29,9 +29,7 @@ Examining the first value tells us that it is not the target, but gives us no in
 {"values":[8,2,5,3],"highlight":[2],"caption":"5 is found at index 2."}
 ~~~
 
-This approach is called linear search.
-
-It examines entries one at a time until a match is found or there are no entries remaining.
+This approach is called linear search. It examines entries one at a time until a match is found or there are no entries remaining.
 
 ~~~pseudocode
 FUNCTION linear_search(a,x)
@@ -86,9 +84,7 @@ Instead of beginning at the first entry, we examine the middle entry.
 {"values":[1,3,5,7,9,12,15],"highlight":[3],"caption":"The middle value is 7."}
 ~~~
 
-Since $7<12$, every entry before 7 must also be smaller than 12.
-
-We can eliminate the middle entry and everything before it.
+Since $7<12$, every entry before 7 must also be smaller than 12. We can eliminate the middle entry and everything before it.
 
 ~~~tikz Eliminating positions that cannot contain the target
 \begin{tikzpicture}
@@ -250,9 +246,7 @@ Each comparison eliminates only positions that cannot contain the target. The in
 
 ### Why the algorithm terminates
 
-Every unsuccessful iteration reduces the number of remaining candidates, where both possible updates strictly decrease $hi-lo$.
-
-Since the interval length is a nonnegative integer, it cannot decrease indefinitely and eventually, the algorithm either finds the target or reaches an empty interval.
+Every unsuccessful iteration reduces the number of remaining candidates, where both possible updates strictly decrease $hi-lo$. Since the interval length is a nonnegative integer, it cannot decrease indefinitely and eventually, the algorithm either finds the target or reaches an empty interval.
 
 ### Counting the work
 
@@ -311,11 +305,9 @@ Consider the sorted array
 {"values":[1,4,4,4,7]}
 ~~~
 
-Suppose we want to determine how many times 4 occurs.
+We want to determine how many times 4 occurs.
 
-An ordinary binary search may return any of the three matching positions.
-
-Instead, we need to identify where the matching values begin and where they end.
+An ordinary binary search may return any of the three matching positions. Instead, we need to identify where the matching values begin and where they end.
 
 ### Lower and upper bounds
 
@@ -426,7 +418,7 @@ We can locate the boundary without evaluating every predicate value.
 
 ### Finding the first true position
 
-Suppose we evaluate the predicate at `mid`.
+Evaluate the predicate at `mid`.
 
 If it is false, the first true position must be strictly after `mid`.
 
@@ -592,9 +584,7 @@ The important idea is that binary search can find the boundary of any monotonic 
 
 ## D. Searching a rotated sorted array
 
-Binary search normally relies on the entire search range being sorted.
-
-However, some arrays retain enough ordering to eliminate candidates even when they are no longer completely sorted.
+Binary search normally relies on the entire search range being sorted. However, some arrays retain enough ordering to eliminate candidates even when they are no longer completely sorted.
 
 ### Rotating a sorted array
 
@@ -610,9 +600,7 @@ Move the first three entries to the end, preserving their order.
 {"values":[6,8,9,1,2,4]}
 ~~~
 
-The resulting array is called a rotated sorted array.
-
-It consists of two increasing sections separated by a rotation point.
+The resulting array is called a rotated sorted array. It consists of two increasing sections separated by a rotation point.
 
 ~~~tikz The two sorted sections of a rotated array
 \begin{tikzpicture}
@@ -631,9 +619,7 @@ It consists of two increasing sections separated by a rotation point.
 \end{tikzpicture}
 ~~~
 
-An ordinary binary search cannot determine which half to discard using only a comparison with the middle value.
-
-However, at least one side of the middle position must still be sorted.
+An ordinary binary search cannot determine which half to discard using only a comparison with the middle value. However, at least one side of the middle position must still be sorted.
 
 ### Identifying the sorted half
 
@@ -746,9 +732,7 @@ Consider the array
 
 Initially, the candidate interval is $[0,6)$.
 
-The middle index is 3, containing 1.
-
-Since $6>1$, the right section must be sorted.
+The middle index is 3, containing 1. Since $6>1$, the right section must be sorted.
 
 The target 2 lies between 1 and 4, so we search the positions after the middle.
 
@@ -795,17 +779,13 @@ This illustrates an important principle: binary search depends on having enough 
 
 ## E. Binary search on the answer
 
-So far, our search spaces have consisted of array indices.
-
-However, binary search only requires an ordered search space and enough information to eliminate candidates.
+So far, our search spaces have consisted of array indices. However, binary search only requires an ordered search space and enough information to eliminate candidates.
 
 The possible answers do not need to be stored in an array.
 
-Suppose we want to find the smallest integer satisfying a condition.
+Our goal is to find the smallest integer satisfying a condition.
 
-If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers.
-
-This technique is called binary search on the answer.
+If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers. This technique is called binary search on the answer.
 
 ### From optimisation to feasibility
 
@@ -819,9 +799,7 @@ The vehicle can make at most two trips.
 
 Packages cannot be split or reordered, and each trip must carry a consecutive group of packages.
 
-We want to determine the smallest vehicle capacity that allows every package to be delivered.
-
-This is an optimisation problem: we want to minimise the required capacity.
+We want to determine the smallest vehicle capacity that allows every package to be delivered. This is an optimisation problem: we want to minimise the required capacity.
 
 Instead of trying to determine the optimal capacity directly, consider a simpler question.
 
@@ -887,9 +865,7 @@ $$
 P(c)=\text{capacity }c\text{ permits delivery within the trip limit}.
 $$
 
-If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule.
-
-The same groups of packages would still fit.
+If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule. The same groups of packages would still fit.
 
 Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
 
@@ -966,9 +942,7 @@ FUNCTION can_ship(a,trip_limit,capacity)
 
 This strategy minimises the number of trips for a fixed capacity.
 
-The first trip carries the longest possible prefix of the remaining packages.
-
-No valid schedule can transport more packages in its first trip.
+The first trip carries the longest possible prefix of the remaining packages. No valid schedule can transport more packages in its first trip.
 
 Applying the same reasoning to subsequent trips shows that this strategy progresses through the package sequence at least as far as any other valid schedule using the same number of trips.
 
@@ -980,9 +954,7 @@ The predicate is false for insufficient capacities and true for sufficient capac
 
 We want the first true answer.
 
-If the middle capacity works, the optimal capacity is at most `mid`.
-
-Otherwise, the optimal capacity must be greater than `mid`.
+If the middle capacity works, the optimal capacity is at most `mid`. Otherwise, the optimal capacity must be greater than `mid`.
 
 ~~~pseudocode
 FUNCTION minimum_capacity(a,trip_limit)
@@ -1010,9 +982,7 @@ For package weights `[3,2,2,4]` and a limit of two trips:
 | 4 | 7 | 5 | 3 | `lo = 6` |
 | 6 | 7 | 6 | 2 | `hi = 6` |
 
-The interval converges to capacity 6.
-
-This is the smallest feasible capacity.
+The interval converges to capacity 6. This is the smallest feasible capacity.
 :::
 
 ### Counting the work
@@ -1025,9 +995,7 @@ $$
 
 be the size of the initial candidate interval.
 
-Each feasibility test examines at most $n$ packages, requiring $O(n)$ time.
-
-Binary search performs $O(\log R)$ feasibility tests when $R>1$.
+Each feasibility test examines at most $n$ packages, requiring $O(n)$ time. Binary search performs $O(\log R)$ feasibility tests when $R>1$.
 
 Including the initial calculation of the bounds, the total time complexity is
 
@@ -1061,7 +1029,7 @@ We need to find the last true answer.
 
 ### Maximising the minimum distance
 
-Suppose we have baskets at the following positions.
+Consider baskets at the following positions.
 
 ~~~tikz Available basket positions
 \begin{tikzpicture}
@@ -1117,9 +1085,7 @@ Can we achieve a larger minimum distance?
 
 Suppose we require every pair of balls to be at least distance $d$ apart.
 
-Place the first ball at the earliest available basket.
-
-For each subsequent ball, choose the earliest basket that is at least distance $d$ from the previously placed ball.
+Place the first ball at the earliest available basket. For each subsequent ball, choose the earliest basket that is at least distance $d$ from the previously placed ball.
 
 Choosing the earliest valid position leaves at least as much space for the remaining balls as choosing any later position.
 
@@ -1150,9 +1116,7 @@ $$
 P(d)=\text{at least the required number of balls can be placed}.
 $$
 
-If a placement satisfies a minimum distance of $d$, it also satisfies every smaller minimum distance.
-
-The same placement remains valid.
+If a placement satisfies a minimum distance of $d$, it also satisfies every smaller minimum distance. The same placement remains valid.
 
 Therefore, feasibility changes from true to false as the required distance increases.
 
@@ -1227,9 +1191,7 @@ $$
 mid=3.
 $$
 
-If 3 is feasible, the update `lo ← mid` leaves the interval unchanged.
-
-The next iteration would repeat exactly the same calculation.
+If 3 is feasible, the update `lo ← mid` leaves the interval unchanged. The next iteration would repeat exactly the same calculation.
 
 To guarantee progress, we instead round the midpoint upwards.
 
@@ -1366,9 +1328,7 @@ The following implementations correspond to the algorithms developed throughout 
 | `minimum_capacity` | Find the first feasible capacity |
 | `maximum_distance` | Find the last feasible distance |
 
-The ordinary array searches return -1 when an exact target is absent.
-
-Boundary searches return the length of the array when no qualifying entry exists.
+The ordinary array searches return -1 when an exact target is absent. Boundary searches return the length of the array when no qualifying entry exists.
 
 ### C++17
 

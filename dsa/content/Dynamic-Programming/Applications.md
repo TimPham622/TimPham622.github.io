@@ -14,7 +14,7 @@ Think of a recurrence table with an exact meaning for every entry. For stairs th
 Count the ways to climb $n$ stairs by taking one or two steps.
 
 ::: solution Solution
-Suppose we start with four stairs remaining. We can take one step (three remain) or two steps (two remain). A brute-force recursive solution counts both choices until there are zero stairs left. If there is one stair left, only a one-step move is possible.
+Start with four stairs remaining. We can take one step (three remain) or two steps (two remain). A brute-force recursive solution counts both choices until there are zero stairs left. If there is one stair left, only a one-step move is possible.
 
 ~~~tikz Recursive counts for four remaining stairs; repeated two-stair subproblems are marked.
 \begin{tikzpicture}
@@ -185,7 +185,7 @@ For [1,5,11,5], the target is 11. Instead of printing every false entry, list th
 
 The final row contains 11, so an equal partition exists. The table requires $O(nW)$ time and storage. Since each row reads only the preceding row, we can reuse one array of $W+1$ booleans.
 
-Why iterate backwards? Suppose the only value is 3 and the target is 6. Start with only sum 0 reachable. If we scan forwards, we first mark 3 reachable, then incorrectly use that newly marked 3 to reach 6 with the same item. Scanning from 6 down to 3 checks 6 before 3 has changed. The source entry still represents the previous row. This enforces the rule that every item is used at most once.
+Why iterate backwards? Consider the case where the only value is 3 and the target is 6. Start with only sum 0 reachable. If we scan forwards, we first mark 3 reachable, then incorrectly use that newly marked 3 to reach 6 with the same item. Scanning from 6 down to 3 checks 6 before 3 has changed. The source entry still represents the previous row. This enforces the rule that every item is used at most once.
 
 ~~~pseudocode
 IF total is odd RETURN false

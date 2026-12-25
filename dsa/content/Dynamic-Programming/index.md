@@ -6,9 +6,7 @@ order: 28
 
 In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we made permanent choices when we could prove that they preserved an optimal solution.
 
-Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer.
-
-Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
+Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer. Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
 
 Dynamic programming (DP) solves these subproblems and stores their answers for reuse.
 
@@ -108,9 +106,7 @@ Consider the calls required to calculate `ways(4)`.
 \end{tikzpicture}
 ~~~
 
-Each node represents a function call.
-
-However, several calls represent the same mathematical question.
+Each node represents a function call. However, several calls represent the same mathematical question.
 
 Both calls to `ways(2)` ask how many ways there are to climb two remaining steps. Their answers must be identical.
 
@@ -139,9 +135,7 @@ Both calls to `ways(2)` in the previous example require the same answer.
 
 After computing it once, we can store the result in an array indexed by the state.
 
-Whenever another call requests that state, return the stored answer instead of repeating the computation.
-
-This technique is called memoisation, which we first encountered in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/).
+Whenever another call requests that state, return the stored answer instead of repeating the computation. This technique is called memoisation, which we first encountered in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/).
 
 ~~~pseudocode
 memo ← n+1 unknown entries
@@ -160,7 +154,7 @@ FUNCTION ways(k)
 
 ### Following the computation
 
-Suppose we request `ways(4)`.
+Consider the call `ways(4)`.
 
 The recursive calls first calculate `ways(2)`.
 
@@ -231,9 +225,7 @@ Therefore, under fixed-size arithmetic:
 | Recursive stack | $O(n)$ |
 | Total auxiliary space | $\Theta(n)$ |
 
-Memoisation removes repeated computations, but it does not remove the recursive call stack.
-
-This approach is called top-down dynamic programming because we begin with the requested state and recursively discover the states needed to answer it.
+Memoisation removes repeated computations, but it does not remove the recursive call stack. This approach is called top-down dynamic programming because we begin with the requested state and recursively discover the states needed to answer it.
 
 ## C. Bottom-up dynamic programming
 
@@ -262,7 +254,7 @@ We can represent these dependencies using a directed graph.
 
 An edge points from a required state to a state that uses its answer.
 
-Recall topological ordering from [Graphs and graph searching](/DSA-Guide/Graphs/).
+We can use topological ordering from [Graphs and graph searching](/DSA-Guide/Graphs/).
 
 A state can be evaluated once all its dependencies have been evaluated.
 
@@ -372,9 +364,7 @@ FUNCTION ways_compact(n)
     RETURN current
 ~~~
 
-Time remains $\Theta(n)$, but auxiliary storage becomes $\Theta(1)$ under fixed-size arithmetic.
-
-This is an example of space optimisation: discard states once they can no longer affect future computations.
+Time remains $\Theta(n)$, but auxiliary storage becomes $\Theta(1)$ under fixed-size arithmetic. This is an example of space optimisation: discard states once they can no longer affect future computations.
 
 ### Comparing the approaches
 
@@ -407,13 +397,11 @@ Before writing an implementation, establish the following.
 | Evaluation order | When will the required states be available? |
 | Final answer | Which state answers the original problem? |
 
-A state must retain every piece of information that can affect the answer to its subproblem.
-
-It does not need to retain the entire history of decisions that produced it.
+A state must retain every piece of information that can affect the answer to its subproblem. It does not need to retain the entire history of decisions that produced it.
 
 ### Minimum coin change
 
-Recall the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/).
+Consider the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/).
 
 We have coins of denominations 1, 3 and 4, with an unlimited supply of each.
 
@@ -437,9 +425,7 @@ Instead of permanently choosing a coin, we compare the possible choices.
 
 Let `dp[x]` represent the minimum number of coins required to make exactly amount x.
 
-The state only needs to contain the amount.
-
-Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
+The state only needs to contain the amount. Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
 
 ### Deriving the transition
 
@@ -500,9 +486,7 @@ $$
 \operatorname{dp}[0]=0.
 $$
 
-An amount that cannot be formed has value infinity.
-
-This prevents an impossible subproblem from being selected as the minimum.
+An amount that cannot be formed has value infinity. This prevents an impossible subproblem from being selected as the minimum.
 
 All coin denominations must be positive, so every transition refers to a strictly smaller amount.
 
@@ -565,13 +549,9 @@ We do not need to retain every possible sequence of coins.
 
 ### Complexity
 
-Let W be the target amount and m the number of denominations.
+Let W be the target amount and m the number of denominations. There are W+1 states, and each non-base state examines m possible coins.
 
-There are W+1 states, and each non-base state examines m possible coins.
-
-Time is $O(Wm)$ and auxiliary space is $\Theta(W)$.
-
-The running time depends on the numerical value of W rather than the number of digits needed to represent it.
+Time is $O(Wm)$ and auxiliary space is $\Theta(W)$. The running time depends on the numerical value of W rather than the number of digits needed to represent it.
 
 ## E. The 0/1 knapsack problem
 
@@ -585,9 +565,7 @@ When items must be taken whole, the greedy value-per-weight rule can fail.
 | B | 20 | 100 |
 | C | 30 | 120 |
 
-With capacity 50, choosing A and B gives value 160.
-
-Choosing B and C instead gives value 220.
+With capacity 50, choosing A and B gives value 160. Choosing B and C instead gives value 220.
 
 We need to compare the consequences of taking or leaving each item.
 
@@ -595,9 +573,7 @@ We need to compare the consequences of taking or leaving each item.
 
 In coin change, the remaining amount was sufficient to describe a subproblem because every coin remained available.
 
-In 0/1 knapsack, each item may be selected at most once.
-
-The remaining capacity alone is therefore insufficient. We must also know which items are available.
+In 0/1 knapsack, each item may be selected at most once. The remaining capacity alone is therefore insufficient. We must also know which items are available.
 
 Define `dp[i][c]` as the maximum value obtainable using only the first i items, with total weight at most c.
 
@@ -656,9 +632,7 @@ dp[i-1][c], & w_i>c,\\
 \end{cases}
 $$
 
-Both alternatives refer to the previous row.
-
-This ensures that item i cannot be selected more than once.
+Both alternatives refer to the previous row. This ensures that item i cannot be selected more than once.
 
 ### Base cases
 
@@ -786,9 +760,7 @@ Time and auxiliary space are both $\Theta((n+1)(W+1))$, commonly written as $\Th
 
 Each row depends only on the previous row.
 
-We could therefore keep two rows instead of the entire table.
-
-However, it is also possible to reuse a single row.
+We could therefore keep two rows instead of the entire table. However, it is also possible to reuse a single row.
 
 Let `dp[c]` store the best value obtainable with capacity c using the items processed so far.
 
@@ -802,7 +774,7 @@ The difficulty is ensuring that `dp[c-w]` still represents the previous set of i
 
 ### Why the iteration direction matters
 
-Suppose we have only one item, with weight 2 and value 3.
+Consider a single item with weight 2 and value 3.
 
 The capacity is 4.
 
@@ -828,9 +800,7 @@ $$
 {"values":[0,0,3,3,6],"highlight":[4]}
 ~~~
 
-This incorrectly selects the same item twice.
-
-Instead, process capacities in decreasing order.
+This incorrectly selects the same item twice. Instead, process capacities in decreasing order.
 
 When capacity 4 is updated, capacity 2 has not yet been modified.
 
@@ -891,9 +861,7 @@ Continue until no items remain.
 
 ### Pseudo-polynomial complexity
 
-The running time depends on the numerical capacity W.
-
-However, an integer W requires only $\Theta(\log(W+1))$ bits to represent.
+The running time depends on the numerical capacity W. However, an integer W requires only $\Theta(\log(W+1))$ bits to represent.
 
 A capacity can therefore be large even when its representation is short.
 
@@ -1083,9 +1051,7 @@ int main() {
 }
 ~~~
 
-The coin change implementation uses `amount + 1` to represent an impossible state.
-
-Because every coin has a positive integer value, any feasible solution requires at most `amount` coins.
+The coin change implementation uses `amount + 1` to represent an impossible state. Because every coin has a positive integer value, any feasible solution requires at most `amount` coins.
 
 This provides a finite sentinel without needing to add to `INT_MAX`.
 
@@ -1222,9 +1188,7 @@ for c in range(21):
     )
 ~~~
 
-Python supports arbitrary-size integers, so the staircase counts are not limited to signed 64-bit values.
-
-However, large integers require more storage and arithmetic work, and the recursive implementation remains subject to Python's recursion limit.
+Python supports arbitrary-size integers, so the staircase counts are not limited to signed 64-bit values. However, large integers require more storage and arithmetic work, and the recursive implementation remains subject to Python's recursion limit.
 
 ### Built-in memoisation
 
@@ -1253,9 +1217,7 @@ An array remains useful when the possible states are known integer indices.
 
 ## G. Recognising dynamic programming problems
 
-Dynamic programming is useful when a problem can be expressed using smaller states whose answers can be reused.
-
-For optimisation problems, we also need to establish that optimal answers to the smaller states are sufficient to construct an optimal answer to the larger state.
+Dynamic programming is useful when a problem can be expressed using smaller states whose answers can be reused. For optimisation problems, we also need to establish that optimal answers to the smaller states are sufficient to construct an optimal answer to the larger state.
 
 The problems in this chapter use different transitions.
 

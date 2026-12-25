@@ -82,9 +82,7 @@ A sorting algorithm is stable if records with equal keys retain their original r
 \end{tikzpicture}
 ~~~
 
-Both results are correctly sorted by mark.
-
-However, only the stable result preserves the original relative order of Ada and Chen.
+Both results are correctly sorted by mark. However, only the stable result preserves the original relative order of Ada and Chen.
 
 Stability is useful when sorting records by multiple fields.
 
@@ -184,17 +182,13 @@ We remember the index of the smallest value during the scan and perform the swap
 
 ### Why it works
 
-Before each pass, the sorted prefix contains the smallest values in their final positions.
-
-Selecting the smallest remaining value extends this prefix by one entry.
+Before each pass, the sorted prefix contains the smallest values in their final positions. Selecting the smallest remaining value extends this prefix by one entry.
 
 When only one entry remains, it must already be in its correct position.
 
 ### Counting the work
 
-The first pass requires $n-1$ comparisons.
-
-The next requires $n-2$, followed by $n-3$, and so on.
+The first pass requires $n-1$ comparisons. The next requires $n-2$, followed by $n-3$, and so on.
 
 The total number of comparisons is
 
@@ -208,9 +202,7 @@ $$
 C(n)=\frac{n(n-1)}{2}.
 $$
 
-Therefore, selection sort performs $\Theta(n^2)$ comparisons regardless of the initial ordering.
-
-However, it performs at most $n-1$ swaps.
+Therefore, selection sort performs $\Theta(n^2)$ comparisons regardless of the initial ordering. However, it performs at most $n-1$ swaps.
 
 | Property | Selection sort |
 | --- | --- |
@@ -227,9 +219,7 @@ Selection sort is useful for illustrating how repeated minimum selection establi
 
 Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order.
 
-Unlike selection sort, it does not first search for the smallest remaining value.
-
-Instead, larger values gradually move towards the end of the array.
+Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array.
 
 Consider the same starting array.
 
@@ -288,9 +278,7 @@ FUNCTION bubble_sort(a)
 
 ### Stopping early
 
-If a complete pass makes no swaps, every neighbouring pair in the examined portion is already in order.
-
-The remaining suffix is also in its final positions, so the entire array is sorted.
+If a complete pass makes no swaps, every neighbouring pair in the examined portion is already in order. The remaining suffix is also in its final positions, so the entire array is sorted.
 
 There is no need to perform another pass.
 
@@ -315,15 +303,11 @@ For an already sorted array, the early-stop version performs one pass containing
 | Auxiliary space | $O(1)$ |
 | Stable | Yes |
 
-Bubble sort is stable because it swaps neighbouring entries only when the left key is strictly greater than the right key.
-
-Equal entries never move past one another.
+Bubble sort is stable because it swaps neighbouring entries only when the left key is strictly greater than the right key. Equal entries never move past one another.
 
 ## D. Insertion sort
 
-Insertion sort builds a sorted prefix by inserting one additional entry at a time.
-
-A single entry is already sorted, so we begin with the first position.
+Insertion sort builds a sorted prefix by inserting one additional entry at a time. A single entry is already sorted, so we begin with the first position.
 
 ~~~array
 {"values":[5,2,4,1],"highlight":[0],"caption":"The initial sorted prefix contains one entry."}
@@ -392,9 +376,7 @@ Then shift larger entries one position to the right.
 \end{tikzpicture}
 ~~~
 
-The empty cells represent the available insertion position.
-
-In the actual array, shifting copies a value into the next position. We treat the previous position as available because its value has already been preserved elsewhere.
+The empty cells represent the available insertion position. In the actual array, shifting copies a value into the next position. We treat the previous position as available because its value has already been preserved elsewhere.
 
 Saving the key is necessary because the first shift overwrites its original position.
 
@@ -419,9 +401,7 @@ FUNCTION insertion_sort(a)
 
 Before each iteration, the prefix $[0,i)$ is sorted and contains exactly the values originally belonging to that prefix.
 
-Shifting larger entries creates room for the next key without changing their relative order.
-
-Inserting the key extends the sorted prefix to $[0,i+1)$.
+Shifting larger entries creates room for the next key without changing their relative order. Inserting the key extends the sorted prefix to $[0,i+1)$.
 
 Unlike selection sort, the entries in this prefix are not necessarily in their final positions. Later keys may still need to be inserted before them.
 
@@ -506,9 +486,7 @@ All three algorithms establish a sorted ordering, but they maintain different pr
 | Bubble with early stop | $\Theta(n)$ | $\Theta(n^2)$ | $O(1)$ | Yes |
 | Insertion | $\Theta(n)$ | $\Theta(n^2)$ | $O(1)$ | Yes |
 
-Selection sort performs relatively few swaps but does not benefit from an already sorted input.
-
-Bubble sort can recognise sorted input, but may perform many adjacent swaps.
+Selection sort performs relatively few swaps but does not benefit from an already sorted input. Bubble sort can recognise sorted input, but may perform many adjacent swaps.
 
 Insertion sort benefits from existing ordering because entries that are near their correct positions require few shifts.
 

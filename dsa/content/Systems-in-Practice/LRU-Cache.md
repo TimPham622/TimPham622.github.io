@@ -6,17 +6,13 @@ description: Combine a hash map and a doubly linked list to support efficient lo
 
 A cache stores previously obtained information so that it can be retrieved without repeating the work needed to obtain it.
 
-For example, a program might cache the result of a database query rather than execute the query again whenever the same information is requested.
-
-However, a cache has limited storage. When it becomes full, we must decide which entry to remove.
+For example, a program might cache the result of a database query rather than execute the query again whenever the same information is requested. However, a cache has limited storage. When it becomes full, we must decide which entry to remove.
 
 Consider a cache with room for two entries.
 
 We store A, then B, and subsequently read A again. We now want to store C.
 
-Although A was inserted first, B is the entry that has gone longest without being used.
-
-Removing B follows the least recently used (LRU) eviction policy.
+Although A was inserted first, B is the entry that has gone longest without being used. Removing B follows the least recently used (LRU) eviction policy.
 
 We will implement a cache that stores integer keys and values, with a fixed capacity measured in entries.
 
@@ -25,9 +21,7 @@ Our objective is to support both key-based lookup and recency-based eviction wit
 
 ## A. Defining the cache
 
-Our cache associates keys with values, much like the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/).
-
-However, it also maintains an ordering based on when each entry was last used.
+Our cache associates keys with values, much like the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/). However, it also maintains an ordering based on when each entry was last used.
 
 We will support two operations.
 
@@ -36,9 +30,7 @@ We will support two operations.
 | GET(key) | Return the stored value if the key exists |
 | PUT(key, value) | Insert a new entry or update an existing entry |
 
-A successful GET is called a cache hit.
-
-An unsuccessful GET is called a cache miss.
+A successful GET is called a cache hit. An unsuccessful GET is called a cache miss.
 
 Both a successful GET and a PUT make the corresponding entry the most recently used entry.
 
@@ -63,15 +55,11 @@ Entries are ordered from least recently used (LRU) to most recently used (MRU).
 
 Reading key 1 changes its position without changing its value.
 
-When key 3 is inserted, key 2 is evicted because it was the least recently used entry.
-
-Updating key 1 changes its value and recency without creating another entry.
+When key 3 is inserted, key 2 is evicted because it was the least recently used entry. Updating key 1 changes its value and recency without creating another entry.
 
 :::
 
-The capacity is a nonnegative integer.
-
-A cache with capacity zero stores no entries, so every GET returns MISSING.
+The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every GET returns MISSING.
 
 We will represent a missing value using `std::nullopt` in C++ and `None` in Python.
 
@@ -92,9 +80,7 @@ To implement the behaviour described above, we need to perform several internal 
 
 A hash map allows us to find an entry by key in expected constant time.
 
-We could also store a timestamp alongside each value to record when it was last used.
-
-However, finding the entry with the oldest timestamp would require examining every stored entry.
+We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry.
 
 Eviction would therefore take $O(n)$ time for n stored entries.
 
@@ -104,21 +90,15 @@ Instead, suppose we maintain the entries in a doubly linked list ordered by rece
 
 The first entry is the least recently used, and the last entry is the most recently used.
 
-Recall from [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) that removing a known node and inserting it at either end require only a fixed number of pointer changes.
-
-This gives us efficient recency updates and eviction.
+As shown in [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), removing a known node and inserting it at either end require only a fixed number of pointer changes. This gives us efficient recency updates and eviction.
 
 However, finding a node by its key would still require a traversal of the list.
 
 ### Combining the structures
 
-We can use a hash map to find nodes and a doubly linked list to maintain their recency order.
+We can use a hash map to find nodes and a doubly linked list to maintain their recency order. The hash map associates each key with a reference to its corresponding list node.
 
-The hash map associates each key with a reference to its corresponding list node.
-
-The list node stores the key, value and links to its neighbours.
-
-Because the map refers directly to the node, we can move that node without searching the list or changing its map entry.
+The list node stores the key, value and links to its neighbours. Because the map refers directly to the node, we can move that node without searching the list or changing its map entry.
 
 Each structure provides the operation that the other lacks.
 
@@ -133,9 +113,7 @@ Each real node in the linked list contains four fields.
 | prev | Refers to the preceding node |
 | next | Refers to the following node |
 
-The hash map associates each key with its corresponding node.
-
-Notice that the key is also stored inside the node.
+The hash map associates each key with its corresponding node. Notice that the key is also stored inside the node.
 
 When evicting an entry, we obtain the least recently used node directly from the list. Its key tells us which map entry to remove.
 
@@ -168,9 +146,7 @@ When evicting an entry, we obtain the least recently used node directly from the
 
 ### Sentinel nodes
 
-We will place two permanent sentinel nodes at the ends of the list.
-
-These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map.
+We will place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map.
 
 When the cache is empty, head and tail refer directly to one another.
 
@@ -184,9 +160,7 @@ When the cache is empty, head and tail refer directly to one another.
 \end{tikzpicture}
 ~~~
 
-Every real node therefore has both a predecessor and a successor.
-
-This allows us to use the same pointer operations when removing the first, last or an intermediate node.
+Every real node therefore has both a predecessor and a successor. This allows us to use the same pointer operations when removing the first, last or an intermediate node.
 
 ### Maintaining consistency
 
@@ -207,9 +181,7 @@ An operation may temporarily violate a condition while modifying the structures,
 
 ## D. Implementing cache operations
 
-We will first define the operations that modify the linked list.
-
-These are the same pointer operations introduced in the doubly linked list chapter.
+We will first define the operations that modify the linked list. These are the same pointer operations introduced in the doubly linked list chapter.
 
 ### Removing a node from the list
 
@@ -317,15 +289,11 @@ An existing key is updated in place, so no duplicate node is created.
 
 A new key is added to both structures.
 
-Eviction removes the same entry from both structures and restores the capacity limit.
-
-Consequently, each operation preserves the cache invariant.
+Eviction removes the same entry from both structures and restores the capacity limit. Consequently, each operation preserves the cache invariant.
 
 ## E. Analysing the cache
 
-Let n be the number of stored entries and k be the cache capacity.
-
-The linked list operations modify a fixed number of references, regardless of the number of stored entries.
+Let n be the number of stored entries and k be the cache capacity. The linked list operations modify a fixed number of references, regardless of the number of stored entries.
 
 The hash map operations have the same complexity guarantees discussed in the hash tables chapter.
 
@@ -345,9 +313,7 @@ The cost of resizing is amortised across insertions.
 
 Poor hash distributions can still cause individual map operations to take longer.
 
-The list contains one real node per stored entry and two permanent sentinel nodes.
-
-The map contains one association per stored entry.
+The list contains one real node per stored entry and two permanent sentinel nodes. The map contains one association per stored entry.
 
 Since the cache stores at most k entries after each operation, its storage requirement is $O(k+1)$.
 
@@ -357,9 +323,7 @@ Combining the structures increases the amount of information stored per entry, b
 
 ### C++17
 
-The cache owns its dynamically allocated nodes.
-
-The map stores pointers to those nodes, while the linked list maintains their recency order.
+The cache owns its dynamically allocated nodes. The map stores pointers to those nodes, while the linked list maintains their recency order.
 
 Copying the cache is disabled because a shallow copy would cause multiple caches to refer to the same allocated nodes.
 
@@ -661,13 +625,9 @@ assert empty.get(5) is None
 
 ## G. Using standard library structures
 
-Our implementation explicitly maintains the links between nodes.
+Our implementation explicitly maintains the links between nodes. However, standard library containers can provide many of these operations for us.
 
-However, standard library containers can provide many of these operations for us.
-
-Python provides `collections.OrderedDict`, which supports moving an existing key to either end of its ordering and removing the first or last entry.
-
-These operations correspond directly to our recency updates and eviction.
+Python provides `collections.OrderedDict`, which supports moving an existing key to either end of its ordering and removing the first or last entry. These operations correspond directly to our recency updates and eviction.
 
 ~~~python
 from collections import OrderedDict
@@ -730,8 +690,6 @@ The LRU cache illustrates how a system can maintain different representations of
 
 The hash map provides efficient access by key, while the linked list maintains the order required for eviction.
 
-Neither structure needs to perform every operation.
-
-Instead, each operation updates the relevant structures while preserving the cache invariant.
+Neither structure needs to perform every operation. Instead, each operation updates the relevant structures while preserving the cache invariant.
 
 In the next lesson, we will apply a similar approach to a matching engine, where orders must be organised according to both price and arrival order.

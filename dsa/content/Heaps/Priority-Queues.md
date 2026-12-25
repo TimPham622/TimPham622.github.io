@@ -74,9 +74,7 @@ There are two conditions to preserve after every operation: the tree must remain
 
 ### Inspecting the root
 
-For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it does not change the heap.
-
-In the example above, reading the top returns 10. If we read the top again without making any changes, it returns 10 again. This operation is different from removing the top value, which changes what the next call returns.
+For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it does not change the heap. In the example above, reading the top returns 10. If we read the top again without making any changes, it returns 10 again. This operation is different from removing the top value, which changes what the next call returns.
 
 ## C. Inserting an item: sift up
 
@@ -118,9 +116,7 @@ At every swap the inserted value is larger than its old parent. Moving the large
 
 ## D. Removing the highest-priority item: sift down
 
-Removing the root requires restoring the heap property.
-
-Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root's position and delete its old position. This preserves completeness.
+Removing the root requires restoring the heap property. Removing the root leaves a gap. Moving every subsequent array element one position left would change parent-child relationships throughout the tree. Instead, move the final value into the root's position and delete its old position. This preserves completeness.
 
 ::: example Remove 12
 Use the heap produced by the previous example. Save 12 as the value to return and replace it with the last element, 4.
@@ -219,9 +215,7 @@ The difference between the two default orderings matters. A min-heap can be used
 
 ## G. Application: scheduling named jobs
 
-A scheduler can use priorities and arrival order to select waiting jobs.
-
-So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.
+A scheduler can use priorities and arrival order to select waiting jobs. So far we have only stored integer priorities. In a real program we want the job itself. We can store a tuple containing the priority, arrival sequence and job name.
 
 If two jobs have equal priority, the job with the smaller arrival number should be processed first. A tuple is a group of values stored together. Compare the priority first. If the priorities are equal, compare the arrival numbers so that the earlier job wins. Comparing a group of values from first to last is called lexicographic comparison.
 

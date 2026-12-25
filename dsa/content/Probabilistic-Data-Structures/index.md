@@ -8,7 +8,7 @@ In the [Hash tables chapter](/DSA-Guide/Hash-Tables/), we obtained expected cons
 
 We will now examine how randomly choosing a hash function can justify some of those performance assumptions, and how hashing allows us to retain less information when exact answers are unnecessary.
 
-Suppose an online service receives a stream of user identifiers.
+An online service receives a stream of user identifiers.
 
 | Question | Exact approach | Alternative |
 | --- | --- | --- |
@@ -23,11 +23,9 @@ The distinction throughout this chapter is between uncertainty about performance
 
 ## A. Hashing and randomness
 
-Recall that our hash tables computed a home index from a key and resolved collisions by comparing the original keys. A simple home index such as $x\bmod m$ can work well for some inputs and poorly for others. If all keys differ by multiples of $m$, they will all have the same home index.
+Our hash tables computed a home index from a key and resolved collisions by comparing the original keys. A simple home index such as $x\bmod m$ can work well for some inputs and poorly for others. If all keys differ by multiples of $m$, they will all have the same home index.
 
-Instead of choosing a single function in advance for every table, we can select one randomly from a family of hash functions.
-
-The function is selected when the table is created. Once selected, the same function must be used for every insertion and lookup. Equal keys still produce equal hash codes, and the table still resolves collisions exactly as before.
+Instead of choosing a single function in advance for every table, we can select one randomly from a family of hash functions. The function is selected when the table is created. Once selected, the same function must be used for every insertion and lookup. Equal keys still produce equal hash codes, and the table still resolves collisions exactly as before.
 
 ### A family of hash functions
 
@@ -108,9 +106,7 @@ We do not need modular inverses in the implementation; they explain why the rand
 
 ### Returning to expected lookup time
 
-Recall the analysis of [separate chaining and load factor](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/). We said that the expected number of other keys in the bucket of a queried key was at most $\alpha=n/m$.
-
-We can now see why a universal hash family is sufficient for this result.
+In the analysis of [separate chaining and load factor](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/), we said that the expected number of other keys in the bucket of a queried key was at most $\alpha=n/m$. We can now see why a universal hash family is sufficient for this result.
 
 Suppose we store n distinct keys and query a key x. For each stored key $y\ne x$, define an indicator variable
 
@@ -153,9 +149,9 @@ Bloom filters and HyperLogLog take this second approach. They deliberately disca
 
 ## B. Bloom filters
 
-Recall that a hash set can answer whether a key is present. To answer exactly, it must retain enough information to distinguish keys even when they collide.
+A hash set can answer whether a key is present. To answer exactly, it must retain enough information to distinguish keys even when they collide.
 
-Suppose the actual records are stored in a database or on disk, where checking a record is relatively expensive. We can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary.
+If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary.
 
 A Bloom filter answers membership queries using only a bit array. It has m bits, initially zero, and k hash positions for each key.
 
@@ -251,9 +247,7 @@ This is an approximation, not an exact guarantee for every realised filter. It b
 
 ### Choosing the size and number of hashes
 
-Both m and k affect the probability of a false positive.
-
-Increasing m gives the same insertions more space. Increasing k means that an absent query must match more positions, but also means that each insertion sets more bits.
+Both m and k affect the probability of a false positive. Increasing m gives the same insertions more space. Increasing k means that an absent query must match more positions, but also means that each insertion sets more bits.
 
 For a fixed positive number n of distinct keys and a fixed number m of bits, the usual approximation is minimised near
 
@@ -264,7 +258,7 @@ $$
 At this setting, roughly half the bits remain zero and half are one. The integer value of k is chosen near this optimum.
 
 ::: example Designing a Bloom filter
-Suppose we expect 1000 distinct keys and allocate 10000 bits.
+For example, we expect 1000 distinct keys and allocate 10000 bits.
 
 The approximate optimal number of hash positions is
 
@@ -373,9 +367,7 @@ PROCEDURE add(x)
 
 ### Estimating the cardinality
 
-The registers store information about the scale of the number of distinct hashes assigned to each group. To combine these observations, the standard raw HLL estimator uses a harmonic-style average of the quantities $2^{R_j}$.
-
-Instead of allowing a single large rank to dominate an arithmetic average, the estimator uses the sum of the reciprocals.
+The registers store information about the scale of the number of distinct hashes assigned to each group. To combine these observations, the standard raw HLL estimator uses a harmonic-style average of the quantities $2^{R_j}$. Instead of allowing a single large rank to dominate an arithmetic average, the estimator uses the sum of the reciprocals.
 
 $$
 \widehat N=\alpha_m\frac{m^2}{\sum_{j=0}^{m-1}2^{-R_j}}.
@@ -482,7 +474,7 @@ The summaries must use the same hash function, hash configuration, register prec
 
 Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We will use randomness to improve search performance rather than to reduce the information stored about the keys.
 
-Recall that searching a sorted linked list can take linear time because we cannot jump directly to an index.
+Searching a sorted linked list can take linear time because we cannot jump directly to an index.
 
 Could we add extra forward links that let us skip entire portions of the list, without introducing the rotations needed by a balanced BST?
 
@@ -516,9 +508,7 @@ The header is a sentinel with forward links at every possible level. Nodes shown
 
 Start at the highest level of the header. Move right while the next key is smaller than the target. If the next key would reach or pass the target, or no next node exists, move down one level. At level 0, the next node is either the target or the first key greater than it (if any).
 
-For target 8, we move from the header to 2 at level 2, drop to level 1 and then level 0 because the next key on level 1 is already 8. At level 0, we move past 5 and find 8 as its successor.
-
-This search can record the last node before the target at every level, which is useful for insertion and deletion.
+For target 8, we move from the header to 2 at level 2, drop to level 1 and then level 0 because the next key on level 1 is already 8. At level 0, we move past 5 and find 8 as its successor. This search can record the last node before the target at every level, which is useful for insertion and deletion.
 
 ~~~pseudocode
 FUNCTION predecessors(x)
@@ -608,9 +598,7 @@ Deleting a node requires bypassing it on every level it occupies. We must not re
 
 ### Why searching is efficient in expectation
 
-At level i, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes.
-
-To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
+At level i, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes. To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
 
 With a height cap chosen around $\log_2 n$ (for a suitable maximum collection size), there are logarithmically many levels and an expected constant amount of horizontal work per level. Search, insertion and deletion therefore take expected $O(\log n)$ time.
 
@@ -637,9 +625,7 @@ The structures in this chapter solve different problems.
 | HyperLogLog | How many distinct keys? | Statistical estimate | $\Theta(m)$ registers |
 | Skip list | Is this key stored in an ordered collection? | Exact | Expected $O(n+L)$ |
 
-Here n counts stored distinct keys, m counts buckets, bits or registers depending on the structure, and L is the skip list level cap.
-
-A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers.
+Here n counts stored distinct keys, m counts buckets, bits or registers depending on the structure, and L is the skip list level cap. A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers.
 
 A Bloom filter and HyperLogLog maintain summaries rather than the keys themselves. Their storage advantage comes from allowing a restricted form of uncertainty: one-sided membership error or an approximate distinct count.
 

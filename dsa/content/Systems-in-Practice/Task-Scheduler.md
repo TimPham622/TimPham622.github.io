@@ -6,7 +6,7 @@ description: Combine a dependency graph and a priority queue to choose the next 
 
 In the previous systems, we combined data structures to support operations that would be inefficient using a single structure. Here, we will combine a graph with a priority queue to determine the order in which tasks should be completed.
 
-Suppose a computer needs to prepare some data, send a report and clean up old files. Sending the report may be the most urgent task, but it cannot be completed until the data has been prepared. Cleaning up the files is independent of both tasks.
+A computer needs to prepare some data, send a report and clean up old files. Sending the report may be the most urgent task, but it cannot be completed until the data has been prepared. Cleaning up the files is independent of both tasks.
 
 Sorting the tasks by priority alone would ignore their dependencies. A topological ordering would respect their dependencies, but would not necessarily prioritise the most urgent tasks.
 
@@ -60,9 +60,7 @@ For this implementation, we will assume tasks are completed one at a time. We on
 
 ## B. Managing dependencies
 
-Recall from [Graphs and graph searching](/DSA-Guide/Graphs/) that we can use topological sorting to find an ordering that respects the dependencies in a directed acyclic graph (DAG).
-
-Our tasks form a directed graph. Each vertex represents a task, and each directed edge represents a dependency.
+As shown in [Graphs and graph searching](/DSA-Guide/Graphs/), we can use topological sorting to find an ordering that respects the dependencies in a directed acyclic graph (DAG). Our tasks form a directed graph. Each vertex represents a task, and each directed edge represents a dependency.
 
 ~~~tikz Task 1 must be completed before task 2, while task 3 is independent
 \begin{tikzpicture}
@@ -104,9 +102,7 @@ In Kahn's algorithm, we used a FIFO queue to store vertices with no remaining in
 
 However, our scheduler has an additional requirement: whenever several tasks are ready, we must select the one with the highest priority.
 
-Recall from [Priority queues](/DSA-Guide/Heaps/Priority-Queues/) that a priority queue allows us to retrieve an item according to its priority rather than its arrival order.
-
-We can therefore replace the FIFO queue in Kahn's algorithm with a priority queue.
+As described in [Priority queues](/DSA-Guide/Heaps/Priority-Queues/), a priority queue allows us to retrieve an item according to its priority rather than its arrival order. We can therefore replace the FIFO queue in Kahn's algorithm with a priority queue.
 
 | Data structure | Purpose |
 | --- | --- |
@@ -152,13 +148,9 @@ FUNCTION SCHEDULE(tasks, dependencies)
     RETURN order
 ~~~
 
-The priority queue compares tasks by priority first, then by ID when their priorities are equal.
+The priority queue compares tasks by priority first, then by ID when their priorities are equal. Unlike sorting the tasks by priority at the beginning, this approach allows the available tasks to change as we progress through the schedule.
 
-Unlike sorting the tasks by priority at the beginning, this approach allows the available tasks to change as we progress through the schedule.
-
-For example, suppose task 1 from our earlier example has priority 6 instead of 1. We would select task 1 before task 3. Completing task 1 makes task 2 ready, and its priority of 9 means it is selected next.
-
-The resulting order becomes `[1, 2, 3]`.
+For example, suppose task 1 from our earlier example has priority 6 instead of 1. We would select task 1 before task 3. Completing task 1 makes task 2 ready, and its priority of 9 means it is selected next. The resulting order becomes `[1, 2, 3]`.
 
 ### Detecting dependency cycles
 
@@ -179,13 +171,11 @@ Suppose task 1 depends on task 2, while task 2 also depends on task 1.
 
 Neither task can become ready because each is waiting for the other.
 
-If the priority queue becomes empty before every task has been completed, the dependency graph contains a cycle and no valid execution order exists. This remains true even if some independent tasks were successfully completed before the scheduler became blocked.
-
-An empty task collection, however, has a valid empty execution order.
+If the priority queue becomes empty before every task has been completed, the dependency graph contains a cycle and no valid execution order exists. This remains true even if some independent tasks were successfully completed before the scheduler became blocked. An empty task collection, however, has a valid empty execution order.
 
 ## D. What does the scheduler optimise?
 
-Recall from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/) that choosing the best available option at each step does not necessarily produce the best overall solution.
+As shown in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), choosing the best available option at each step does not necessarily produce the best overall solution.
 
 Our scheduler makes a greedy choice by selecting the highest-priority ready task. However, we have defined this behaviour as a scheduling rule rather than an optimisation problem.
 
@@ -229,7 +219,7 @@ The space complexity is $O(n+m)$, including the graph, task information, priorit
 
 Repeated dependency pairs are redundant, but our implementation handles them consistently: every supplied pair contributes to the initial in-degree and is processed when its source task is completed.
 
-Recall that ordinary Kahn's algorithm uses a FIFO queue and takes $O(n+m)$ time.
+Ordinary Kahn's algorithm uses a FIFO queue and takes $O(n+m)$ time.
 
 | Approach | Time complexity | Selection rule |
 | --- | --- | --- |
@@ -248,7 +238,7 @@ We can implement the scheduler using containers already provided by C++ and Pyth
 | Adjacency lists | `std::vector` | `list` |
 | Priority queue | `std::priority_queue` | `heapq` |
 
-Recall that Python's `heapq` is a min-heap. We can store each task as a pair `(-priority, id)` so that a larger priority is selected first. When priorities are equal, the smaller ID is selected.
+Python's `heapq` is a min-heap. We can store each task as a pair `(-priority, id)` so that a larger priority is selected first. When priorities are equal, the smaller ID is selected.
 
 ## F. Implementations
 

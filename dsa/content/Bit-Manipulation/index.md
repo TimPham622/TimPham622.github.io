@@ -8,15 +8,13 @@ In the Algorithms introduction, we saw that an algorithm can use properties of i
 
 One property we have not yet considered is how individual values are represented.
 
-Computers represent integers using binary digits. By working directly with these digits, we can store multiple Boolean values in one integer, perform operations on sets and solve certain problems without additional data structures.
-
-These techniques are collectively known as bit manipulation.
+Computers represent integers using binary digits. By working directly with these digits, we can store multiple Boolean values in one integer, perform operations on sets and solve certain problems without additional data structures. These techniques are collectively known as bit manipulation.
 
 ## A. Binary representation
 
 ### Place values
 
-Recall how we interpret the decimal number 507.
+Consider how we interpret the decimal number 507.
 
 Each digit contributes a value according to its position.
 
@@ -86,9 +84,7 @@ $$
 
 different patterns.
 
-The smallest unsigned value has every bit set to zero.
-
-The largest has every bit set to one.
+The smallest unsigned value has every bit set to zero. The largest has every bit set to one.
 
 $$
 1+2+4+\cdots+2^{w-1}=2^w-1.
@@ -113,9 +109,7 @@ The number of available bits depends on the integer representation.
 
 Throughout this lesson, we will primarily work with nonnegative integers.
 
-In C++, we will use unsigned integers when manipulating fixed-width bit patterns.
-
-Python integers are not restricted to a fixed width. When we need to model a fixed-width representation, we will explicitly select the bits belonging to that width.
+In C++, we will use unsigned integers when manipulating fixed-width bit patterns. Python integers are not restricted to a fixed width. When we need to model a fixed-width representation, we will explicitly select the bits belonging to that width.
 
 ::: note
 Leading zeroes do not change the numerical value of an integer.
@@ -136,9 +130,7 @@ Bitwise operations apply Boolean operations independently to the corresponding b
 | 1 | 0 | 0 | 1 | 1 |
 | 1 | 1 | 1 | 1 | 0 |
 
-AND produces one when both input bits are one.
-
-OR produces one when at least one input bit is one.
+AND produces one when both input bits are one. OR produces one when at least one input bit is one.
 
 XOR, or exclusive OR, produces one when the input bits differ.
 
@@ -240,14 +232,10 @@ Logical operations instead interpret their operands according to their truth val
 | Bitwise NOT | `~` | `~` |
 | Logical NOT | `!` | `not` |
 
-For example, the bitwise AND of `0100` and `0010` is zero because they have no set bits in common.
-
-However, both integers are nonzero, so their logical conjunction is true.
+For example, the bitwise AND of `0100` and `0010` is zero because they have no set bits in common. However, both integers are nonzero, so their logical conjunction is true.
 
 ::: note
-Python's `and` and `or` operators return one of their operands rather than necessarily returning a Boolean value.
-
-They should not be used as replacements for bitwise operations.
+Python's `and` and `or` operators return one of their operands rather than necessarily returning a Boolean value. They should not be used as replacements for bitwise operations.
 :::
 
 We will now use these operations to select and modify individual bits.
@@ -325,9 +313,7 @@ $$
 
 For fixed-width unsigned integers, bits shifted beyond the available width are discarded.
 
-In C++, shift counts must be nonnegative and smaller than the width of the promoted left operand.
-
-We will use unsigned operands and valid shift counts throughout this lesson.
+In C++, shift counts must be nonnegative and smaller than the width of the promoted left operand. We will use unsigned operands and valid shift counts throughout this lesson.
 
 ### Creating a mask
 
@@ -335,7 +321,7 @@ We will use unsigned operands and valid shift counts throughout this lesson.
 A bit mask is a bit pattern used to select or modify particular positions in another bit pattern.
 :::
 
-Suppose we want to work with bit 2 of an integer.
+We will work with bit 2 of an integer.
 
 We need a pattern containing a one at bit 2 and zeroes everywhere else.
 
@@ -365,7 +351,7 @@ For bit 2, this produces `0100`.
 
 ### Testing a bit
 
-Recall that AND produces one only when both input bits are one.
+AND produces one only when both input bits are one.
 
 For any bit $b$,
 
@@ -442,13 +428,9 @@ The expression is `x | mask`.
 
 ### Clearing a bit
 
-To clear a bit, we want to preserve every other position.
+To clear a bit, we want to preserve every other position. We complement the mask so that the selected position contains zero and every other position contains one.
 
-We complement the mask so that the selected position contains zero and every other position contains one.
-
-For example, the four-bit mask for bit 1 is `0010`.
-
-Its complement is `1101`.
+For example, the four-bit mask for bit 1 is `0010`. Its complement is `1101`.
 
 ~~~tikz Clearing bit 1 using AND with a complemented mask
 \begin{tikzpicture}
@@ -597,9 +579,7 @@ Find the unpaired value using linear time and constant auxiliary space.
 
 Solution
 
-One approach would be to count the occurrences of each value using a hash map.
-
-However, the problem guarantees that all values except one occur in pairs.
+One approach would be to count the occurrences of each value using a hash map. However, the problem guarantees that all values except one occur in pairs.
 
 We can use this information to avoid storing the occurrence counts.
 
@@ -651,13 +631,9 @@ For fixed-width integers, the time complexity is $\Theta(n)$ and the auxiliary s
 
 The algorithm depends on the occurrence condition.
 
-More generally, values occurring an even number of times cancel completely.
+More generally, values occurring an even number of times cancel completely. Values occurring an odd number of times contribute one copy to the final XOR.
 
-Values occurring an odd number of times contribute one copy to the final XOR.
-
-If several distinct values occur an odd number of times, the result is their combined XOR.
-
-It does not identify those values individually.
+If several distinct values occur an odd number of times, the result is their combined XOR. It does not identify those values individually.
 
 This is an example of using a mathematical property of an operation together with a guarantee about the input to design an algorithm.currences is essential: if several values occur an odd number of times, the result is their combined XOR rather than a list of them.
 
@@ -699,17 +675,13 @@ For the value 12, the algorithm processes the following patterns.
 | `0011` | 1 | 1 |
 | `0001` | 1 | 2 |
 
-The algorithm performs at most $w$ iterations for a $w$-bit integer.
-
-However, we can avoid examining zero bits individually.
+The algorithm performs at most $w$ iterations for a $w$-bit integer. However, we can avoid examining zero bits individually.
 
 ### Subtracting one
 
 Consider the binary number `101100`.
 
-Its lowest set bit is followed by two zeroes.
-
-When we subtract one, binary borrowing changes that lowest set bit to zero and changes the trailing zeroes to ones.
+Its lowest set bit is followed by two zeroes. When we subtract one, binary borrowing changes that lowest set bit to zero and changes the trailing zeroes to ones.
 
 ~~~tikz How subtracting one changes the lowest set bit
 \begin{tikzpicture}
@@ -770,9 +742,7 @@ Now combine the original value with the result of subtracting one.
 
 The higher bits are preserved because they are identical in both values.
 
-The lowest set bit becomes zero because it is zero in $x-1$.
-
-The trailing bits remain zero because they were already zero in $x$.
+The lowest set bit becomes zero because it is zero in $x-1$. The trailing bits remain zero because they were already zero in $x$.
 
 Therefore, for any positive integer $x$,
 
@@ -898,9 +868,7 @@ A subset can then be represented by setting the bits corresponding to its member
 \end{tikzpicture}
 ~~~
 
-The mask `0101` represents the set $\{A,C\}$.
-
-This representation is called a bitset.
+The mask `0101` represents the set $\{A,C\}$. This representation is called a bitset.
 
 Each bit independently records whether its corresponding element belongs to the set.
 
@@ -946,9 +914,7 @@ Their bitset representations are `0101` and `0110`.
 
 AND selects elements belonging to both sets.
 
-OR selects elements belonging to either set.
-
-XOR selects elements belonging to exactly one set.
+OR selects elements belonging to either set. XOR selects elements belonging to exactly one set.
 
 | Set operation | Bitwise expression |
 | --- | --- |
@@ -964,7 +930,7 @@ When the entire set fits within one machine word, these operations require only 
 
 ### Enumerating subsets
 
-Recall from Section A that $n$ bits have $2^n$ possible patterns.
+As shown in Section A, $n$ bits have $2^n$ possible patterns.
 
 Each pattern can represent one subset of a collection containing $n$ elements.
 
@@ -1043,9 +1009,7 @@ The inner loop determines which elements belong to it.
 
 ### Counting the work
 
-The outer loop performs $2^n$ iterations.
-
-For each mask, the inner loop examines $n$ bit positions.
+The outer loop performs $2^n$ iterations. For each mask, the inner loop examines $n$ bit positions.
 
 The total time for constructing every subset explicitly is therefore
 
@@ -1085,9 +1049,7 @@ This is proportional to $n2^n$.
 | 20 | 1,048,576 |
 | 30 | 1,073,741,824 |
 
-Bit masks provide a compact representation of individual subsets.
-
-They do not reduce the number of possible subsets.
+Bit masks provide a compact representation of individual subsets. They do not reduce the number of possible subsets.
 
 Enumeration is therefore practical only when the number of elements is sufficiently small.
 
@@ -1257,9 +1219,7 @@ int main() {
 }
 ~~~
 
-The expression `U(1) << i` uses an unsigned value when constructing the mask.
-
-This is particularly important when working with the highest bit of a fixed-width integer.
+The expression `U(1) << i` uses an unsigned value when constructing the mask. This is particularly important when working with the highest bit of a fixed-width integer.
 
 The subset enumeration function uses a small input limit to avoid attempting to construct an excessively large result.
 
@@ -1401,9 +1361,7 @@ assert subsets([10, 20, 30]) == [
 assert subsets([]) == [[]]
 ~~~
 
-The bit-counting functions require nonnegative integers.
-
-This restriction matters in Python because right-shifting a negative integer does not necessarily cause it to reach zero.
+The bit-counting functions require nonnegative integers. This restriction matters in Python because right-shifting a negative integer does not necessarily cause it to reach zero.
 
 ### Standard library support
 

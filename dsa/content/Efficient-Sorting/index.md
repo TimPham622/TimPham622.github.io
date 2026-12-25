@@ -17,9 +17,7 @@ We can reduce this work using techniques we have already studied:
 
 ## A. Partitioning
 
-Partitioning rearranges values according to their relationship with a chosen value called the pivot.
-
-For a pivot $p$, every value belongs to one of three groups.
+Partitioning rearranges values according to their relationship with a chosen value called the pivot. For a pivot $p$, every value belongs to one of three groups.
 
 ~~~tikz Partitioning around a pivot
 \begin{tikzpicture}
@@ -51,17 +49,13 @@ One possible partition is
 {"values":[2,2,4,8,5,6],"highlight":[2],"caption":"Smaller values precede the pivot, and larger values follow it."}
 ~~~
 
-The smaller and larger regions do not need to be internally sorted.
-
-However, we already know that every value in the smaller region belongs before every value in the larger region.
+The smaller and larger regions do not need to be internally sorted. However, we already know that every value in the smaller region belongs before every value in the larger region.
 
 The equal region is therefore in its final position relative to the range being partitioned.
 
 ### Three-way partitioning
 
-We partition a half-open range $[lo,hi)$ using three indices: `lt`, `i` and `gt`.
-
-These divide the range into four regions.
+We partition a half-open range $[lo,hi)$ using three indices: `lt`, `i` and `gt`. These divide the range into four regions.
 
 ~~~tikz The four regions maintained during partitioning
 \begin{tikzpicture}
@@ -172,15 +166,11 @@ Each iteration decreases the length of the unchecked region by exactly one.
 
 For a range of length $m$, partitioning therefore requires $\Theta(m)$ time and $O(1)$ auxiliary space.
 
-Choosing a pivot from the range guarantees that the equal region contains at least one entry.
-
-This guarantees progress when we use partitioning recursively.
+Choosing a pivot from the range guarantees that the equal region contains at least one entry. This guarantees progress when we use partitioning recursively.
 
 ## B. Quicksort
 
-After partitioning an array, we know that every smaller value belongs before the equal region and every larger value belongs after it.
-
-To finish sorting the array, we only need to sort the smaller and larger regions independently.
+After partitioning an array, we know that every smaller value belongs before the equal region and every larger value belongs after it. To finish sorting the array, we only need to sort the smaller and larger regions independently.
 
 This is the recursive idea behind quicksort.
 
@@ -328,17 +318,13 @@ Always choosing the first or last entry can produce poor partitions for particul
 
 Choosing a random entry from the current range makes repeatedly extreme pivots unlikely.
 
-Randomised quicksort has expected time complexity $O(n\log n)$ for any fixed input.
-
-Its worst-case time complexity remains $\Theta(n^2)$.
+Randomised quicksort has expected time complexity $O(n\log n)$ for any fixed input. Its worst-case time complexity remains $\Theta(n^2)$.
 
 Three-way partitioning also avoids repeatedly processing equal values. If every entry is equal, one partitioning pass completes the sort in $\Theta(n)$ time.
 
 ### Space and stability
 
-Partitioning uses constant auxiliary space.
-
-However, recursive quicksort also requires a call stack.
+Partitioning uses constant auxiliary space. However, recursive quicksort also requires a call stack.
 
 The expected stack depth is $O(\log n)$, while the worst-case depth is $O(n)$.
 
@@ -364,9 +350,7 @@ The partitioning swaps can change the relative order of equal records, so this i
 
 Sometimes we need a value of a particular rank rather than a completely sorted array.
 
-For example, finding the median requires locating the middle value or values in sorted order.
-
-The remaining entries do not need to be sorted.
+For example, finding the median requires locating the middle value or values in sorted order. The remaining entries do not need to be sorted.
 
 ::: definition Order statistic
 The $k$th order statistic is the $k$th smallest value in a collection, counting repeated values separately.
@@ -408,9 +392,7 @@ Partition this remaining region around 6.
 
 The answer is 6.
 
-The algorithm can stop as soon as the desired rank belongs to the equal region.
-
-It does not require the remaining regions to be sorted.
+The algorithm can stop as soon as the desired rank belongs to the equal region. It does not require the remaining regions to be sorted.
 
 ### The algorithm
 
@@ -466,9 +448,7 @@ This sum is less than $2n$.
 
 The total work is therefore linear when the partitions are balanced.
 
-Random pivot selection gives expected time complexity $\Theta(n)$.
-
-Repeatedly unbalanced partitions can still produce $\Theta(n^2)$ worst-case time.
+Random pivot selection gives expected time complexity $\Theta(n)$. Repeatedly unbalanced partitions can still produce $\Theta(n^2)$ worst-case time.
 
 The iterative implementation uses $O(1)$ auxiliary space.
 
@@ -482,22 +462,18 @@ The iterative implementation uses $O(1)$ auxiliary space.
 Quickselect modifies the original array but does not guarantee that it becomes sorted.
 
 ::: note
-For a collection of odd length, the median is the value at zero-based rank $\lfloor n/2\rfloor$.
-
-For an even-length numerical collection, the usual median is the mean of the two middle values.
+For a collection of odd length, the median is the value at zero-based rank $\lfloor n/2\rfloor$. For an even-length numerical collection, the usual median is the mean of the two middle values.
 :::
 
 ## D. Merge sort
 
 Quicksort partitions an array before recursively sorting its remaining regions.
 
-Merge sort reverses this process.
-
-It divides the array into halves, recursively sorts each half, and then combines the sorted results.
+Merge sort reverses this process. It divides the array into halves, recursively sorts each half, and then combines the sorted results.
 
 ### Merging two sorted arrays
 
-Suppose we have two sorted arrays.
+Start with two sorted arrays.
 
 ~~~array
 {"values":[2,6,8],"highlight":[0],"caption":"Left array."}
@@ -520,9 +496,7 @@ Compare their first unused entries, append the smaller one to the output, and ad
 | `[6,8]` | `[]` | `[1,2,4,5]` |
 | `[]` | `[]` | `[1,2,4,5,6,8]` |
 
-When either array becomes empty, append the remaining entries from the other array.
-
-They are already sorted.
+When either array becomes empty, append the remaining entries from the other array. They are already sorted.
 
 ~~~pseudocode
 FUNCTION merge(left,right)
@@ -544,17 +518,13 @@ FUNCTION merge(left,right)
     RETURN out
 ~~~
 
-Choosing the left entry when the keys are equal preserves their original relative order.
-
-This makes the merge stable.
+Choosing the left entry when the keys are equal preserves their original relative order. This makes the merge stable.
 
 For two arrays containing $m$ entries in total, merging requires $\Theta(m)$ time and $O(m)$ output space.
 
 ### Sorting recursively
 
-An array containing zero or one entry is already sorted.
-
-We can therefore repeatedly divide an array until every resulting part contains a single entry.
+An array containing zero or one entry is already sorted. We can therefore repeatedly divide an array until every resulting part contains a single entry.
 
 The recursive calls then merge these parts into increasingly large sorted arrays.
 
@@ -645,9 +615,7 @@ The array-based implementation constructs temporary arrays during merging.
 
 Although allocations occur at multiple recursive levels, the peak amount of simultaneously stored temporary data is $O(n)$.
 
-The recursion stack requires another $O(\log n)$ space.
-
-The total auxiliary space complexity is therefore $O(n)$.
+The recursion stack requires another $O(\log n)$ space. The total auxiliary space complexity is therefore $O(n)$.
 
 Merge sort is stable when the merge operation chooses the left entry on equal keys.
 
@@ -664,7 +632,7 @@ Selection sort repeatedly scans the remaining array to find its smallest value.
 
 We can reduce the cost of repeatedly selecting an extreme value using a heap.
 
-Recall from [Heaps](/DSA-Guide/Heaps/) that a max-heap stores its largest value at the root.
+A max-heap stores its largest value at the root, as shown in [Heaps](/DSA-Guide/Heaps/).
 
 Heapsort uses this property to move the largest remaining entry into its final position.
 
@@ -690,9 +658,7 @@ Swap the root with the last entry in the heap.
 {"values":[4,6,7,2,9],"highlight":[4],"caption":"9 is now in its final position."}
 ~~~
 
-Exclude the final position from the heap.
-
-The remaining prefix may no longer satisfy the heap property, so apply sift-down to its root.
+Exclude the final position from the heap. The remaining prefix may no longer satisfy the heap property, so apply sift-down to its root.
 
 ~~~array
 {"values":[7,6,4,2,9],"highlight":[0],"caption":"The heap property has been restored in the first four positions."}
@@ -748,9 +714,7 @@ The first loop constructs the max-heap.
 
 The second loop repeatedly moves the maximum into its final position.
 
-The final parameter of `sift_down` is the exclusive endpoint of the heap.
-
-This prevents sift-down from disturbing the sorted suffix.
+The final parameter of `sift_down` is the exclusive endpoint of the heap. This prevents sift-down from disturbing the sorted suffix.
 
 ### Counting the work
 
@@ -1177,9 +1141,7 @@ for values in cases:
         assert quickselect(a, k) == expected[k]
 ~~~
 
-Quicksort, quickselect and heapsort modify their input lists.
-
-Merge sort constructs new lists and leaves its input unchanged.
+Quicksort, quickselect and heapsort modify their input lists. Merge sort constructs new lists and leaves its input unchanged.
 
 Python list slicing creates copies, so merge sort requires additional storage for its recursive subproblems.
 
@@ -1210,15 +1172,11 @@ For insertion sort, the expected time assumes a uniformly random initial orderin
 
 For randomised quicksort, the expectation is over the random pivot choices.
 
-Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank.
-
-Its expected running time is linear.
+Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank. Its expected running time is linear.
 
 ### Can comparison sorting become faster?
 
-Every sorting algorithm studied so far determines the ordering of entries by comparing their values.
-
-These are called comparison sorts.
+Every sorting algorithm studied so far determines the ordering of entries by comparing their values. These are called comparison sorts.
 
 Suppose we have $n$ distinct entries.
 
@@ -1268,9 +1226,7 @@ We can represent a sequence of comparisons using a binary decision tree.
 
 Each completed path must identify the correct ordering of the entries.
 
-The decision tree therefore needs at least $n!$ leaves.
-
-A binary tree of height $h$ has at most $2^h$ leaves.
+The decision tree therefore needs at least $n!$ leaves. A binary tree of height $h$ has at most $2^h$ leaves.
 
 Consequently,
 
@@ -1301,9 +1257,7 @@ comparisons in the worst case.
 Merge sort and heapsort achieve this asymptotic bound.
 
 ::: note
-This lower bound applies to general comparison-based sorting.
-
-It does not prevent faster sorting when we know additional information about the keys, such as their integer range or digit representation.
+This lower bound applies to general comparison-based sorting. It does not prevent faster sorting when we know additional information about the keys, such as their integer range or digit representation.
 :::
 
 ### Standard library algorithms
@@ -1321,9 +1275,7 @@ Try [VisuAlgo sorting](https://visualgo.net/en/sorting) to compare the operation
 
 
 
-Comparison sorting uses comparisons to discover the ordering of entries.
-
-However, comparisons are not the only source of information available to an algorithm.
+Comparison sorting uses comparisons to discover the ordering of entries. However, comparisons are not the only source of information available to an algorithm.
 
 If the keys have a known structure, we may be able to establish their ordering without comparing every pair of candidates.
 

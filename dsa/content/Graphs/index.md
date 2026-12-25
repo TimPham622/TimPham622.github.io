@@ -12,9 +12,7 @@ We will begin with two familiar techniques from [Tree traversal](/DSA-Guide/Tree
 
 ## A. Moving through a graph
 
-Unlike trees, graphs may contain several routes to the same vertex.
-
-Recall that a graph consists of vertices (nodes) and edges (connections). An edge may be undirected or directed, and it may have an associated weight. We will use adjacency lists throughout this chapter.
+Unlike trees, graphs may contain several routes to the same vertex. A graph consists of vertices (nodes) and edges (connections). An edge may be undirected or directed, and it may have an associated weight. We will use adjacency lists throughout this chapter.
 
 ~~~tikz An undirected graph containing a cycle and an isolated vertex
 \begin{tikzpicture}
@@ -39,7 +37,7 @@ For the pseudocode and implementations, let $V$ be the number of vertices and $E
 
 ## B. Breadth-first search (BFS)
 
-Recall that breadth-first traversal of a tree visits nodes one level at a time. In a graph, we can think of these levels as distances from a starting vertex, measured by the minimum number of edges needed to reach each vertex.
+Breadth-first traversal of a tree visits nodes one level at a time. In a graph, we can think of these levels as distances from a starting vertex, measured by the minimum number of edges needed to reach each vertex.
 
 ~~~tikz BFS layers from A in the same graph
 \begin{tikzpicture}
@@ -129,7 +127,7 @@ An empty result indicates that the target is unreachable. If the target is the s
 
 While BFS explores vertices by distance, depth-first search follows a branch before returning to explore other branches.
 
-Recall how recursive DFS worked in a tree: we visited a node, recursively explored its children, and returned when that work was complete. For a graph, we follow the same idea, but we only recurse into neighbours that have not already been visited.
+In recursive DFS on a tree, we visited a node, recursively explored its children, and returned when that work was complete. For a graph, we follow the same idea, but we only recurse into neighbours that have not already been visited.
 
 ~~~pseudocode
 PROCEDURE dfs(adj, u, visited, order)
@@ -168,7 +166,7 @@ DFS finds reachable vertices, but it does not necessarily find shortest paths. I
 
 ### Using an explicit stack
 
-Recall from the call stack lesson that we can replace recursive calls with an explicit stack. We can use that idea here to explore the reachable vertices without recursive function calls.
+As shown in the call stack lesson, we can replace recursive calls with an explicit stack. We can use that idea here to explore the reachable vertices without recursive function calls.
 
 ~~~pseudocode
 FUNCTION dfs_iterative(adj, start)
@@ -193,9 +191,7 @@ The recursive version will be particularly useful when we need to distinguish a 
 
 ## D. Connected components
 
-A traversal from a single vertex only explores vertices reachable from that starting point.
-
-In our example, starting at $A$ visits four vertices, but $E$ remains unvisited. If we want to explore the entire undirected graph, we need to start another traversal at $E$.
+A traversal from a single vertex only explores vertices reachable from that starting point. In our example, starting at $A$ visits four vertices, but $E$ remains unvisited. If we want to explore the entire undirected graph, we need to start another traversal at $E$.
 
 A connected component is a maximal group of vertices in an undirected graph in which every vertex can reach every other vertex. The graph in Section A has two connected components: $\{A,B,C,D\}$ and $\{E\}$. An isolated vertex forms a component of its own.
 
@@ -315,9 +311,7 @@ FUNCTION directed_cycle(adj)
     RETURN false
 ~~~
 
-Every directed cycle eventually leads back to an active vertex during DFS. To see why, consider the first vertex on that cycle that DFS discovers. It cannot finish before its reachable neighbours are explored, including the other vertices of the cycle. A search around the cycle must encounter an edge back to an active vertex.
-
-This distinction becomes useful when a directed graph represents dependencies: a cycle can make it impossible to complete all tasks.
+Every directed cycle eventually leads back to an active vertex during DFS. To see why, consider the first vertex on that cycle that DFS discovers. It cannot finish before its reachable neighbours are explored, including the other vertices of the cycle. A search around the cycle must encounter an edge back to an active vertex. This distinction becomes useful when a directed graph represents dependencies: a cycle can make it impossible to complete all tasks.
 
 ## F. Directed acyclic graphs (DAGs)
 
@@ -415,7 +409,7 @@ The same reasoning applies when we start new searches for disconnected component
 
 The space bounds exclude the graph itself. Each algorithm uses arrays of length $V$ and, where applicable, a queue, an explicit stack or the recursive call stack. The returned traversal, distance and parent arrays also occupy at most $O(V)$ space in total, so including output storage does not change these bounds. Reconstructing a path of $k$ vertices takes $O(k)$ time and $O(k)$ output space.
 
-Recall that an adjacency matrix requires us to scan an entire row to find a vertex's neighbours. If we visit every vertex, this takes $O(V^2)$ time rather than $O(V+E)$.
+An adjacency matrix requires us to scan an entire row to find a vertex's neighbours. If we visit every vertex, this takes $O(V^2)$ time rather than $O(V+E)$.
 
 Try [VisuAlgo graph traversal](https://visualgo.net/en/dfsbfs) to compare BFS and DFS on different graphs. In [Shortest paths](/DSA-Guide/Shortest-Paths/), we will consider graphs with different edge weights, where BFS is no longer sufficient.
 

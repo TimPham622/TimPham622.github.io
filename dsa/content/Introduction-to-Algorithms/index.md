@@ -7,9 +7,7 @@ description: Understand why the steps we choose matter when solving a problem.
 
 An algorithm is a precise procedure for solving a problem or completing a task.
 
-In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships.
-
-We will now focus on how to use these structures to solve problems.
+In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. We will now focus on how to use these structures to solve problems.
 
 The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
 
@@ -29,9 +27,7 @@ One approach is to examine the values from left to right until we find the targe
 {"values":[3,8,12,17,24],"highlight":[0,1,2,3]}
 ~~~
 
-This approach does not require the array to be sorted.
-
-However, if we know that the values are sorted, we can use that information.
+This approach does not require the array to be sorted. However, if we know that the values are sorted, we can use that information.
 
 Consider examining the middle value first.
 
@@ -43,9 +39,7 @@ Since 17 is greater than 12, it cannot appear anywhere to the left of 12.
 
 We can eliminate that part of the array without examining its individual values.
 
-Both approaches can find the correct answer. The second approach uses a property of the input to avoid unnecessary work.
-
-This is a recurring idea in algorithm design.
+Both approaches can find the correct answer. The second approach uses a property of the input to avoid unnecessary work. This is a recurring idea in algorithm design.
 
 | Available information | How an algorithm can use it |
 | --- | --- |
@@ -55,9 +49,7 @@ This is a recurring idea in algorithm design.
 | A trie shares common prefixes | Eliminate words with different beginnings |
 | A hash table associates keys with values | Locate information without scanning the collection |
 
-Many of the algorithms in this section will use properties of their inputs to reduce the amount of work required.
-
-Others will reorganise the input to create properties that make subsequent operations easier.
+Many of the algorithms in this section will use properties of their inputs to reduce the amount of work required. Others will reorganise the input to create properties that make subsequent operations easier.
 
 ## B. Thinking about an algorithm
 
@@ -80,9 +72,7 @@ The assumptions are part of the problem definition.
 
 Once we understand the problem, we can decide how to process the available information.
 
-Sometimes the simplest approach is to examine every possible candidate.
-
-This can provide a useful starting point, even when a more efficient solution exists.
+Sometimes the simplest approach is to examine every possible candidate. This can provide a useful starting point, even when a more efficient solution exists.
 
 We can then look for ways to reduce the work.
 
@@ -92,9 +82,7 @@ Different algorithmic techniques provide different answers to these questions.
 
 ### Correctness and termination
 
-An algorithm must produce the required result for every allowed input.
-
-It must also finish after a finite number of steps.
+An algorithm must produce the required result for every allowed input. It must also finish after a finite number of steps.
 
 Testing an implementation on examples helps us discover mistakes, but passing a collection of tests does not establish correctness for every possible input.
 

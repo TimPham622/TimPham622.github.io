@@ -42,9 +42,7 @@ Instead of storing a separate path for each word, we can share the first two cha
 \end{tikzpicture}
 ~~~
 
-Each node represents the prefix formed by following the path from the root to that node.
-
-The root represents the empty prefix, denoted by $\epsilon$.
+Each node represents the prefix formed by following the path from the root to that node. The root represents the empty prefix, denoted by $\epsilon$.
 
 ### Paths and complete words
 
@@ -57,9 +55,7 @@ The existence of a path does not necessarily mean that its corresponding string 
 | `care` | Yes | Yes |
 | `can` | No | No |
 
-We therefore store a terminal flag at each node.
-
-A terminal node marks the end of a stored word. It does not need to be a leaf.
+We therefore store a terminal flag at each node. A terminal node marks the end of a stored word. It does not need to be a leaf.
 
 For example, the node representing `car` is terminal even though it has a child representing `care`.
 
@@ -107,9 +103,7 @@ To delete a word, clear terminal at its endpoint. Walk back towards the root, de
 
 ### Exact membership and prefix membership
 
-Both operations begin by following a character path.
-
-They differ in what they require at the endpoint.
+Both operations begin by following a character path. They differ in what they require at the endpoint.
 
 ~~~pseudocode
 FUNCTION contains(word)
@@ -120,15 +114,11 @@ FUNCTION starts_with(prefix)
     RETURN follow(prefix) ≠ NONE
 ~~~
 
-Exact membership requires the endpoint to be terminal.
-
-Prefix membership requires only that the path exists.
+Exact membership requires the endpoint to be terminal. Prefix membership requires only that the path exists.
 
 ## C. Autocomplete
 
-Autocomplete finds stored words extending a given prefix.
-
-First, follow the prefix from the root. If the path does not exist, there are no matching words.
+Autocomplete finds stored words extending a given prefix. First, follow the prefix from the root. If the path does not exist, there are no matching words.
 
 Otherwise, perform a depth-first traversal of the subtree rooted at the prefix's endpoint.
 

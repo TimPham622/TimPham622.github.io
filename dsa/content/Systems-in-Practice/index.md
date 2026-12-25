@@ -15,9 +15,7 @@ Consider a cache that stores a limited number of entries. We need to find entrie
 
 A hash table supports the first operation, while a doubly linked list can maintain the order needed for the second.
 
-By combining the two, we can support both operations efficiently.
-
-However, combining data structures introduces another requirement: their contents must remain consistent after every operation.
+By combining the two, we can support both operations efficiently. However, combining data structures introduces another requirement: their contents must remain consistent after every operation.
 
 In this chapter, we will build three small systems.
 
