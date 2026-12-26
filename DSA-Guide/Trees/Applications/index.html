@@ -608,7 +608,7 @@ sys.setrecursionlimit(<span class="hljs-built_in">max</span>(sys.getrecursionlim
 <td>The subtree is unbalanced</td>
 </tr>
 </tbody></table>
-<p>We use node-count height here so that -1 is available to represent failure. An empty subtree returns 0. If either child subtree is unbalanced, the current subtree must also be unbalanced. Otherwise, we compare their heights.</p>
+<p>We use node-count height here so that <code>-1</code> is available to represent failure. An empty subtree returns 0. If either child subtree is unbalanced, the current subtree must also be unbalanced. Otherwise, we compare their heights.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -643,7 +643,7 @@ sys.setrecursionlimit(<span class="hljs-built_in">max</span>(sys.getrecursionlim
     IF ABS(left_height - right_height) &gt; 1
         RETURN -1
 
-    RETURN 1 + MAX(left_height, right_height)</code></pre></div></details><p>The complete tree is balanced exactly when the function returns a value other than -1.</p>
+    RETURN 1 + MAX(left_height, right_height)</code></pre></div></details><p>The complete tree is balanced exactly when the function returns a value other than <code>-1</code>.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2</pre><pre><code>FUNCTION is_balanced(root)
     RETURN checked_height(root) ≠ -1</code></pre></div></details><h3 id="c-17-3">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1

@@ -39,7 +39,7 @@
 </div></section><p>The school register is an example of a map: each student ID has an associated locker number. If we only wanted to record which students had submitted a form, a set of student IDs would be sufficient. A hash table is one possible implementation of either ADT.</p>
 <div id="a-simple-api" aria-hidden="true"></div>
 <p>Here is the interface we will use throughout the chapter. The notation is independent of any language.</p>
-<p>An API is a list of operations that a program makes available to other code. Here, PUT means &quot;store this value under this key&quot;, and GET means &quot;give me the value for this key&quot;. These names are pseudocode; the real library names are introduced in the implementation lesson.</p>
+<p>An API is a list of operations that a program makes available to other code. Here, <code>PUT</code> means &quot;store this value under this key&quot;, and <code>GET</code> means &quot;give me the value for this key&quot;. These names are pseudocode; the real library names are introduced in the implementation lesson.</p>
 <table>
 <thead>
 <tr>
@@ -48,31 +48,31 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>CREATE()</td>
+<td><code>CREATE()</code></td>
 <td>Make an empty map</td>
 </tr>
 <tr>
-<td>PUT(key, value)</td>
+<td><code>PUT(key, value)</code></td>
 <td>Insert a new key or replace its value</td>
 </tr>
 <tr>
-<td>GET(key)</td>
+<td><code>GET(key)</code></td>
 <td>Retrieve the associated value, or <code>NOT_FOUND</code></td>
 </tr>
 <tr>
-<td>CONTAINS(key)</td>
+<td><code>CONTAINS(key)</code></td>
 <td>Test whether the key exists</td>
 </tr>
 <tr>
-<td>REMOVE(key)</td>
+<td><code>REMOVE(key)</code></td>
 <td>Remove the entry; return whether it was present</td>
 </tr>
 <tr>
-<td>SIZE()</td>
+<td><code>SIZE()</code></td>
 <td>Return the number of distinct keys</td>
 </tr>
 <tr>
-<td>ITERATE()</td>
+<td><code>ITERATE()</code></td>
 <td>Visit each key-value association once</td>
 </tr>
 </tbody></table>
@@ -84,27 +84,27 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>CREATE()</td>
+<td><code>CREATE()</code></td>
 <td>Make an empty set</td>
 </tr>
 <tr>
-<td>ADD(key)</td>
+<td><code>ADD(key)</code></td>
 <td>Store the key if absent</td>
 </tr>
 <tr>
-<td>CONTAINS(key)</td>
+<td><code>CONTAINS(key)</code></td>
 <td>Test membership</td>
 </tr>
 <tr>
-<td>REMOVE(key)</td>
+<td><code>REMOVE(key)</code></td>
 <td>Remove the key if present</td>
 </tr>
 <tr>
-<td>SIZE()</td>
+<td><code>SIZE()</code></td>
 <td>Count distinct keys</td>
 </tr>
 <tr>
-<td>ITERATE()</td>
+<td><code>ITERATE()</code></td>
 <td>Visit the keys</td>
 </tr>
 </tbody></table>
@@ -131,28 +131,28 @@ lockers.REMOVE(19)</code></pre></div></details><p>Solution</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>PUT(12, 31)</td>
+<td><code>PUT(12, 31)</code></td>
 <td>12 maps to 31</td>
 </tr>
 <tr>
-<td>PUT(19, 42)</td>
+<td><code>PUT(19, 42)</code></td>
 <td>12 maps to 31; 19 maps to 42</td>
 </tr>
 <tr>
-<td>PUT(12, 50)</td>
+<td><code>PUT(12, 50)</code></td>
 <td>12 maps to 50; 19 maps to 42</td>
 </tr>
 <tr>
-<td>GET(12)</td>
+<td><code>GET(12)</code></td>
 <td>50</td>
 </tr>
 <tr>
-<td>CONTAINS(26)</td>
-<td>false</td>
+<td><code>CONTAINS(26)</code></td>
+<td><code>false</code></td>
 </tr>
 <tr>
-<td>REMOVE(19)</td>
-<td>true; only 12 maps to 50</td>
+<td><code>REMOVE(19)</code></td>
+<td><code>true</code>; only 12 maps to 50</td>
 </tr>
 </tbody></table>
 <p>The final size is 1. Updating key 12 did not create a second entry.</p>

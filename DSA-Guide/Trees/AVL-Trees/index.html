@@ -3,7 +3,7 @@
 <details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-keeping-paths-short">A. Keeping paths short</a><ol><li><a href="#measuring-imbalance">Measuring imbalance</a></li></ol></li><li><a href="#b-rotations">B. Rotations</a><ol><li><a href="#right-rotation">Right rotation</a></li><li><a href="#left-rotation-and-height-updates">Left rotation and height updates</a></li></ol></li><li><a href="#c-four-imbalance-cases">C. Four imbalance cases</a><ol><li><a href="#choosing-and-combining-rotations">Choosing and combining rotations</a></li></ol></li><li><a href="#d-insertion-and-deletion">D. Insertion and deletion</a><ol><li><a href="#insertion">Insertion</a></li><li><a href="#deletion">Deletion</a></li></ol></li><li><a href="#e-why-height-stays-logarithmic">E. Why height stays logarithmic</a><ol><li><a href="#deriving-the-height-bound">Deriving the height bound</a></li><li><a href="#tree-shapes-and-operation-costs">Tree shapes and operation costs</a></li></ol></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-keeping-paths-short" class="section-heading"><span class="letter">A</span><span>Keeping paths short</span></h2><h3 id="measuring-imbalance">Measuring imbalance</h3><p>An AVL tree is a binary search tree that checks the heights of its subtrees and repairs its shape when necessary. The structure is named after G. M. Adelson-Velsky and E. M. Landis, who introduced it in 1962.</p>
 <p>We use the same height convention as in the Tree structure lesson:</p>
 <ul>
-<li>An empty subtree has height -1.</li>
+<li>An empty subtree has height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>.</li>
 <li>A leaf has height 0.</li>
 <li>Every other node has height one greater than its taller child subtree.</li>
 </ul>
@@ -21,7 +21,7 @@
 </thead>
 <tbody><tr>
 <td align="right">0</td>
-<td align="right">-1</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></td>
 <td align="right">1</td>
 </tr>
 <tr>
@@ -30,9 +30,9 @@
 <td align="right">0</td>
 </tr>
 <tr>
-<td align="right">-1</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></td>
 <td align="right">0</td>
-<td align="right">-1</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></td>
 </tr>
 </tbody></table>
 <p>All three arrangements are permitted in an AVL tree.</p>
@@ -40,7 +40,7 @@
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>b</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">|b(p)|\le 1.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">b</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span><p>The heights of the two child subtrees may differ by at most one.</p>
 </div></section><div id="detecting-an-imbalance" aria-hidden="true"></div>
 <p>Consider inserting 30, 20 and 10 into an ordinary binary search tree.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/356883a881c6ee66d970786b.svg" width="303" alt="The root becomes unbalanced after inserting 10" loading="lazy"><figcaption>The root becomes unbalanced after inserting 10</figcaption></figure><p>At node 30, the left subtree has height 1 and the right subtree has height -1.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/356883a881c6ee66d970786b.svg" width="303" alt="The root becomes unbalanced after inserting 10" loading="lazy"><figcaption>The root becomes unbalanced after inserting 10</figcaption></figure><p>At node 30, the left subtree has height 1 and the right subtree has height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>.</p>
 <p>Its balance factor is</p>
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo stretchy="false">(</mo><mn>30</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.</mn></mrow><annotation encoding="application/x-tex">b(30)=1-(-1)=2.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mopen">(</span><span class="mord">30</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.</span></span></span></span></span><p>The AVL rule is violated at this node, even though the nodes below it remain balanced. We need to change the shape of the tree without changing the ordering of its keys.</p>
 <div id="storing-heights" aria-hidden="true"></div>
@@ -404,7 +404,7 @@ root ← erase(root, x)</code></pre></div></details><p>A rotation can change the
 </tr>
 </thead>
 <tbody><tr>
-<td align="right">-1</td>
+<td align="right"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></td>
 <td align="right">0</td>
 </tr>
 <tr>

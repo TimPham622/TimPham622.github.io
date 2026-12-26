@@ -63,7 +63,7 @@
 <tr>
 <td>2</td>
 <td>2, 6, 8</td>
-<td>Already present; return true</td>
+<td>Already present; return <code>true</code></td>
 </tr>
 </tbody></table>
 <p>The displayed order of the set is only for readability.</p>
@@ -138,25 +138,25 @@
                 <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
             seen.add(x)
         <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre></div></details></div></details><h2 id="c-frequency-counting-valid-anagram" class="section-heading"><span class="letter">C</span><span>Frequency counting: Valid Anagram</span></h2><p><a href="https://leetcode.com/problems/valid-anagram/">LeetCode 242 — Valid Anagram (Easy)</a></p>
-<p>Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order. In other words, every character must occur the same number of times in both strings. The strings &quot;aab&quot; and &quot;aba&quot; qualify; &quot;aab&quot; and &quot;abb&quot; do not, even though both contain the letters a and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>.</p>
+<p>Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order. In other words, every character must occur the same number of times in both strings. The strings <code>&quot;aab&quot;</code> and <code>&quot;aba&quot;</code> qualify; <code>&quot;aab&quot;</code> and <code>&quot;abb&quot;</code> do not, even though both contain the letters <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>.</p>
 <p>Unlike Contains Duplicate, knowing whether a character exists is not enough. Two strings may contain the same distinct characters but have different numbers of occurrences. We therefore associate each character with a count using a map.</p>
 <details class="worked-solution"><summary>Solution — Valid Anagram</summary><div class="solution-body"><p>If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.</p>
-<p>For the strings &quot;baba&quot; and &quot;abba&quot;:</p>
+<p>For the strings <code>&quot;baba&quot;</code> and <code>&quot;abba&quot;</code>:</p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
-<th>Count of a</th>
+<th>Count of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></th>
 <th>Count of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></th>
 </tr>
 </thead>
 <tbody><tr>
-<td>After counting baba</td>
+<td>After counting <code>baba</code></td>
 <td>2</td>
 <td>2</td>
 </tr>
 <tr>
-<td>Read a</td>
+<td>Read <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></td>
 <td>1</td>
 <td>2</td>
 </tr>
@@ -171,13 +171,13 @@
 <td>0</td>
 </tr>
 <tr>
-<td>Read a</td>
+<td>Read <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></td>
 <td>0</td>
 <td>0</td>
 </tr>
 </tbody></table>
 <p>If a requested character is absent or its count is already zero, the second string contains too many copies of it. With equal lengths, successfully subtracting every character leaves every count at zero.</p>
-<p>For example, if we compare &quot;aab&quot; with &quot;abb&quot;, the first string produces counts a: 2 and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>: 1. The second string uses one a and one <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. When we encounter its second <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, the count for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> is already zero. We can return false immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.</p>
+<p>For example, if we compare <code>&quot;aab&quot;</code> with <code>&quot;abb&quot;</code>, the first string produces counts <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>: 2 and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>: 1. The second string uses one <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> and one <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. When we encounter its second <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>, the count for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> is already zero. We can return <code>false</code> immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -418,27 +418,27 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>a</td>
-<td>a</td>
-<td>a: 1</td>
+<td><code>a</code></td>
+<td><code>a</code></td>
+<td><code>a: 1</code></td>
 <td>1</td>
 </tr>
 <tr>
-<td>b</td>
-<td>ab</td>
-<td>a: 1, b: 1</td>
+<td><code>b</code></td>
+<td><code>ab</code></td>
+<td><code>a: 1, b: 1</code></td>
 <td>2</td>
 </tr>
 <tr>
-<td>c</td>
-<td>abc</td>
-<td>a: 1, b: 1, c: 1</td>
+<td><code>c</code></td>
+<td><code>abc</code></td>
+<td><code>a: 1, b: 1, c: 1</code></td>
 <td>3</td>
 </tr>
 <tr>
-<td>a</td>
-<td>bca</td>
-<td>a: 1, b: 1, c: 1</td>
+<td><code>a</code></td>
+<td><code>bca</code></td>
+<td><code>a: 1, b: 1, c: 1</code></td>
 <td>3</td>
 </tr>
 </tbody></table>

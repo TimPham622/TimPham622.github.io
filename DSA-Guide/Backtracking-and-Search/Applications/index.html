@@ -103,7 +103,7 @@
         <span class="hljs-variable language_">self</span>.visit(a, index + <span class="hljs-number">1</span>, chosen, result)
         chosen.pop()</code></pre></div></details></div></details><h2 id="b-46-permutations" class="section-heading"><span class="letter">B</span><span>46. Permutations</span></h2><p><a href="https://leetcode.com/problems/permutations/">LeetCode 46 — Medium</a></p>
 <p>Return every possible ordering of distinct input values.</p>
-<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a used array so no item is chosen twice. For <code>[1,2,3]</code>, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.</p>
+<details class="worked-solution"><summary>Solution</summary><div class="solution-body"><p>For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a <code>used</code> array so no item is chosen twice. For <code>[1,2,3]</code>, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3

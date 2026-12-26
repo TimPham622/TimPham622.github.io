@@ -54,7 +54,7 @@
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/43bd3cc4bbf33d2fec6b4a4d.svg" width="477" alt="Binary tree in level order and corresponding array: 4, 10, 8, 5, 1, 3, 2. Highlighted indices: 0, 1, 2" loading="lazy"><figcaption>After moving 4 to the root, compare it with both children.</figcaption></figure><p>The larger child is 10. Moving 8 up instead would leave the root smaller than its other child.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/89756c7717fbfa5458865da9.svg" width="477" alt="Binary tree in level order and corresponding array: 10, 4, 8, 5, 1, 3, 2. Highlighted indices: 1, 3" loading="lazy"><figcaption>Swap 4 with 10. The displaced value is still smaller than 5.</figcaption></figure><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/1d24eea3eb3e92b12c35142e.svg" width="477" alt="Binary tree in level order and corresponding array: 10, 5, 8, 4, 1, 3, 2. Highlighted indices: 3" loading="lazy"><figcaption>Swap 4 with 5. Return the removed value 12.</figcaption></figure></div></section><p>This is the same sift-down operation used in bottom-up heap construction. If the heap contained just one item, deleting it makes the queue empty; no sift is needed.</p>
 <p>The two operations repair the tree in opposite directions. Inserting a value starts at the bottom, where the only possible problem is with a parent above it. Removing the top moves a value into the root, where the possible problem is with a child below it. Both operations follow one path. Neither needs to sort the whole array.</p>
-<h2 id="e-putting-the-operations-together" class="section-heading"><span class="letter">E</span><span>Putting the operations together</span></h2><p>We now know how to read, insert and remove the largest value. To build a priority queue, keep an array A that obeys the max-heap rule. The operations below describe what the queue does. The language-specific code comes after the application example.</p>
+<h2 id="e-putting-the-operations-together" class="section-heading"><span class="letter">E</span><span>Putting the operations together</span></h2><p>We now know how to read, insert and remove the largest value. To build a priority queue, keep an array <code>A</code> that obeys the max-heap rule. The operations below describe what the queue does. The language-specific code comes after the application example.</p>
 <table>
 <thead>
 <tr>
@@ -63,23 +63,23 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>EMPTY()</td>
-<td>Return true if no values are stored</td>
+<td><code>EMPTY()</code></td>
+<td>Return <code>true</code> if no values are stored</td>
 </tr>
 <tr>
-<td>TOP()</td>
+<td><code>TOP()</code></td>
 <td>Return the highest-priority value without removing it</td>
 </tr>
 <tr>
-<td>PUSH(value)</td>
+<td><code>PUSH(value)</code></td>
 <td>Add a value, then restore the heap rule</td>
 </tr>
 <tr>
-<td>POP()</td>
+<td><code>POP()</code></td>
 <td>Remove and return the highest-priority value</td>
 </tr>
 </tbody></table>
-<p>TOP and POP require a nonempty queue. If the queue is empty, there is no value at position 0, so the implementation reports an error instead of reading an invalid position.</p>
+<p><code>TOP</code> and <code>POP</code> require a nonempty queue. If the queue is empty, there is no value at position 0, so the implementation reports an error instead of reading an invalid position.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -122,7 +122,7 @@ FUNCTION POP()
     REMOVE_LAST(A)
     IF LENGTH(A) &gt; 0
         SIFT_DOWN(A, 0)
-    RETURN result</code></pre></div></details><p>In PUSH, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In POP, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.</p>
+    RETURN result</code></pre></div></details><p>In <code>PUSH</code>, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In <code>POP</code>, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.</p>
 <div id="how-much-work-does-a-priority-queue-perform" aria-hidden="true"></div>
 <p>A complete binary tree containing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> elements has height <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌊</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mo stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\log_2 n\rfloor</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌊</span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">⌋</span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\geq 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. A sift moves at most one level per iteration.</p>
 <table>
@@ -872,7 +872,7 @@ order = []
 
 FUNCTION ADD(value)
     INSERT_SCORE(value)
-    RETURN q.TOP()</code></pre></div></details><p>Start with an empty min-heap and call <code>INSERT_SCORE</code> for every initial score. Once it contains <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.</p>
+    RETURN q.TOP()</code></pre></div></details><p>Start with an empty min-heap and call <code>INSERT_SCORE</code> for every initial score. Once it contains <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> scores, the smallest kept score is the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>th largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
