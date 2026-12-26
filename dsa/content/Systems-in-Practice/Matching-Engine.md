@@ -4,27 +4,15 @@ order: 2
 description: Combine ordered price levels and FIFO queues to match buy and sell orders.
 ---
 
-In the previous lesson, we combined a hash map and a doubly linked list to maintain a cache ordered by recency.
+In the previous lesson, we combined a hash map and a doubly linked list to maintain a cache ordered by recency. We will now build a system in which records must be ordered according to two different criteria.
 
-We will now build a system in which records must be ordered according to two different criteria.
+Several people want to buy or sell the same item. One person offers to sell five units at a price of 101 per unit. Another is willing to buy seven units at a maximum price of 103 per unit. Their prices are compatible, so they can trade five units. However, there may be several buyers and sellers waiting at different prices. We need a rule for determining which orders should trade first.
 
-Several people want to buy or sell the same item. One person offers to sell five units at a price of 101 per unit. Another is willing to buy seven units at a maximum price of 103 per unit.
-
-Their prices are compatible, so they can trade five units. However, there may be several buyers and sellers waiting at different prices. We need a rule for determining which orders should trade first.
-
-An order book stores the buy and sell orders that have not yet been completely filled.
-
-A matching engine processes incoming orders and determines which existing orders they can trade against.
-
-We will organise orders by price and arrival order, using ordered collections and FIFO queues.
-
-Our implementation will process one order at a time, use integer prices and quantities, and support only limit orders. We will leave cancellation, amendments and other order types outside the scope of this lesson.
+An order book stores the buy and sell orders that have not yet been completely filled. A matching engine processes incoming orders and determines which existing orders they can trade against. We will organise orders by price and arrival order, using ordered collections and FIFO queues. Our implementation will process one order at a time, use integer prices and quantities, and support only limit orders. We will leave cancellation, amendments and other order types outside the scope of this lesson.
 
 ## A. Defining orders and matching rules
 
-An order describes a request to buy or sell a quantity of an item.
-
-Our system will accept limit orders.
+An order describes a request to buy or sell a quantity of an item. Our system will accept limit orders.
 
 ::: definition Limit order
 
@@ -41,19 +29,13 @@ Each submitted order contains four fields.
 | Price | The limit price per unit |
 | Quantity | The number of units requested |
 
-We will represent prices using integer ticks rather than floating-point numbers.
-
-A tick is the smallest price increment permitted by the system.
+We will represent prices using integer ticks rather than floating-point numbers. A tick is the smallest price increment permitted by the system.
 
 For example, if one tick represents one cent, a price of 101 represents $1.01.
 
 ### Bids and asks
 
-Buy orders are called bids. Sell orders are called asks.
-
-An order that is already waiting in the book is called a resting order. A newly submitted order is called an incoming order.
-
-A trade is possible when the buyer's limit price is at least the seller's limit price.
+Buy orders are called bids. Sell orders are called asks. An order that is already waiting in the book is called a resting order. A newly submitted order is called an incoming order. A trade is possible when the buyer's limit price is at least the seller's limit price.
 
 $$
 p_{\text{buy}}\geq p_{\text{sell}}
@@ -71,16 +53,12 @@ If the prices do not cross, the two orders cannot trade.
 
 ### Price–time priority
 
-There may be several compatible resting orders.
-
-Our matching engine selects between them using two rules.
+There may be several compatible resting orders. Our matching engine selects between them using two rules.
 
 1. Price priority: select the lowest resting ask when buying, or the highest resting bid when selling.
 2. Time priority: among resting orders at the same price, select the earliest submitted order.
 
-Together, these rules are called price–time priority. Time priority is simply the FIFO ordering introduced in the queues chapter.
-
-We do not need to store timestamps because our system processes submissions sequentially.
+Together, these rules are called price–time priority. Time priority is simply the FIFO ordering introduced in the queues chapter. We do not need to store timestamps because our system processes submissions sequentially.
 
 ### Executing a trade
 
@@ -104,9 +82,7 @@ $$
 q_r'=q_r-q.
 $$
 
-The trade occurs at the resting order's price.
-
-If an order reaches zero remaining quantity, it has been completely filled. Otherwise, it has been partially filled and its remaining quantity is still available.
+The trade occurs at the resting order's price. If an order reaches zero remaining quantity, it has been completely filled. Otherwise, it has been partially filled and its remaining quantity is still available.
 
 ### System interface
 
@@ -125,11 +101,7 @@ Each trade records:
 - The execution price.
 - The quantity traded.
 
-If the incoming order cannot be completely filled, its remaining quantity is added to the order book.
-
-Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell.
-
-We will retain previously accepted IDs, even after their orders have been completely filled.
+If the incoming order cannot be completely filled, its remaining quantity is added to the order book. Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell. We will retain previously accepted IDs, even after their orders have been completely filled.
 
 ## B. Representing the order book
 
@@ -147,9 +119,7 @@ Before choosing data structures, consider the operations our matching engine nee
 
 ### Price levels
 
-We could store every buy order in one collection and every sell order in another. However, finding the best available order could require searching through the entire collection.
-
-Instead, group orders according to their limit prices.
+We could store every buy order in one collection and every sell order in another. However, finding the best available order could require searching through the entire collection. Instead, group orders according to their limit prices.
 
 ::: definition Price level
 
@@ -157,11 +127,7 @@ A price level is the collection of resting orders on the same side of the book w
 
 :::
 
-Each price level contains a FIFO queue.
-
-New orders join the back of the queue. Completely filled orders leave from the front.
-
-A partially filled order remains at the front because its arrival time has not changed.
+Each price level contains a FIFO queue. New orders join the back of the queue. Completely filled orders leave from the front. A partially filled order remains at the front because its arrival time has not changed.
 
 ~~~tikz Two levels of ordering within the order book
 \begin{tikzpicture}
@@ -187,29 +153,15 @@ A partially filled order remains at the front because its arrival time has not c
 \end{tikzpicture}
 ~~~
 
-The price level determines the price of every order in its queue. Therefore, a resting order only needs to store its ID and remaining quantity.
-
-Its side and price are already represented by its position in the order book.
+The price level determines the price of every order in its queue. Therefore, a resting order only needs to store its ID and remaining quantity. Its side and price are already represented by its position in the order book.
 
 ### Ordering the prices
 
-Balanced binary search trees maintain keys in sorted order.
-
-We can represent the buy and sell sides using two ordered maps.
-
-Each map associates a price with a queue of orders.
-
-The buy side is ordered from highest to lowest price. The sell side is ordered from lowest to highest price.
-
-The first level on either side is therefore its best available price.
+Balanced binary search trees maintain keys in sorted order. We can represent the buy and sell sides using two ordered maps. Each map associates a price with a queue of orders. The buy side is ordered from highest to lowest price. The sell side is ordered from lowest to highest price. The first level on either side is therefore its best available price.
 
 ### Tracking order IDs
 
-We also need to reject an order if its ID has already been accepted.
-
-A hash set provides expected constant-time membership checking.
-
-We do not need to associate an ID with the location of its order because our system does not support cancellation.
+We also need to reject an order if its ID has already been accepted. A hash set provides expected constant-time membership checking. We do not need to associate an ID with the location of its order because our system does not support cancellation.
 
 ### Combining the structures
 
@@ -224,21 +176,13 @@ The order book uses price ordering to select a queue and FIFO ordering to select
 
 ::: note Could we use a priority queue?
 
-A priority queue could also maintain the best available price. However, we must also find an existing price level when inserting an order.
-
-An ordered map supports both ordered price selection and lookup by price.
-
-A heap-based representation is possible, but it would require additional information to associate prices with their queues.
-
-We will use ordered price levels because they make the relationship between price priority and time priority explicit.
+A priority queue could also maintain the best available price. However, we must also find an existing price level when inserting an order. An ordered map supports both ordered price selection and lookup by price. A heap-based representation is possible, but it would require additional information to associate prices with their queues. We will use ordered price levels because they make the relationship between price priority and time priority explicit.
 
 :::
 
 ## C. Matching an incoming order
 
-An incoming buy order searches the sell side of the book. An incoming sell order searches the buy side.
-
-In either case, we begin with the best opposing price.
+An incoming buy order searches the sell side of the book. An incoming sell order searches the buy side. In either case, we begin with the best opposing price.
 
 ~~~pseudocode
 FUNCTION CROSSES(side, incoming_price, resting_price)
@@ -248,21 +192,11 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
         RETURN incoming_price <= resting_price
 ~~~
 
-Consider an incoming buy with a limit price of 100.
-
-If the lowest resting ask is 101, no sell order can match it.
-
-Every other ask has a price greater than or equal to 101.
-
-Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid.
-
-We therefore never need to search past an incompatible best price.
+Consider an incoming buy with a limit price of 100. If the lowest resting ask is 101, no sell order can match it. Every other ask has a price greater than or equal to 101. Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid. We therefore never need to search past an incompatible best price.
 
 ### Matching one resting order
 
-Once we have selected a compatible price level, take the first order from its queue.
-
-Calculate the traded quantity and reduce both remaining quantities.
+Once we have selected a compatible price level, take the first order from its queue. Calculate the traded quantity and reduce both remaining quantities.
 
 ~~~pseudocode
 filled ← MIN(incoming.remaining, resting.remaining)
@@ -271,9 +205,7 @@ incoming.remaining ← incoming.remaining - filled
 resting.remaining ← resting.remaining - filled
 ~~~
 
-At least one of the two remaining quantities becomes zero.
-
-There are three possible outcomes.
+At least one of the two remaining quantities becomes zero. There are three possible outcomes.
 
 | Incoming quantity | Resting quantity | Next action |
 | --- | --- | --- |
@@ -323,33 +255,21 @@ FUNCTION SUBMIT(id, side, price, quantity)
     RETURN trades
 ~~~
 
-If the incoming order is completely filled, it never enters the order book.
-
-Otherwise, its remaining quantity joins the back of the queue at its limit price.
+If the incoming order is completely filled, it never enters the order book. Otherwise, its remaining quantity joins the back of the queue at its limit price.
 
 ### Why this follows price–time priority
 
-At each iteration, we select the best available opposing price. Within that price level, we select the earliest remaining order.
-
-If the resting order is partially filled, it retains its position.
-
-If it is completely filled, the next order in the queue becomes eligible.
-
-The algorithm therefore applies price–time priority throughout the matching process.
+At each iteration, we select the best available opposing price. Within that price level, we select the earliest remaining order. If the resting order is partially filled, it retains its position. If it is completely filled, the next order in the queue becomes eligible. The algorithm therefore applies price–time priority throughout the matching process.
 
 ::: note Local selection
 
-The matching loop resembles the greedy algorithms studied earlier because it repeatedly selects the best available candidate. However, our objective here is to implement a specified matching policy.
-
-Price–time priority defines which order must be selected. We are not trying to prove that this policy maximises trading volume or some other global objective.
+The matching loop resembles the greedy algorithms studied earlier because it repeatedly selects the best available candidate. However, our objective here is to implement a specified matching policy. Price–time priority defines which order must be selected. We are not trying to prove that this policy maximises trading volume or some other global objective.
 
 :::
 
 ## D. Maintaining the order book
 
-Consider the following sequence of submissions.
-
-Each submission is processed completely before the next one arrives.
+Consider the following sequence of submissions. Each submission is processed completely before the next one arrives.
 
 | ID | Side | Limit price | Quantity |
 | ---: | --- | ---: | ---: |
@@ -378,26 +298,18 @@ The first two orders are both sells. There are no resting buyers, so both orders
 \end{tikzpicture}
 ~~~
 
-Order 3 is willing to buy seven units at a maximum price of 103. It first trades five units against order 1.
-
-Order 1 is completely filled and removed. The remaining two units trade against order 2.
+Order 3 is willing to buy seven units at a maximum price of 103. It first trades five units against order 1. Order 1 is completely filled and removed. The remaining two units trade against order 2.
 
 | Incoming ID | Resting ID | Trade price | Trade quantity |
 | ---: | ---: | ---: | ---: |
 | 3 | 1 | 101 | 5 |
 | 3 | 2 | 101 | 2 |
 
-Order 3 is now completely filled.
-
-Order 2 remains at the front of the queue with two units.
+Order 3 is now completely filled. Order 2 remains at the front of the queue with two units.
 
 ### Prices that do not cross
 
-Order 4 is a buy with a limit price of 100.
-
-The lowest ask is 101, so no match is possible.
-
-Order 4 becomes a resting bid at 100.
+Order 4 is a buy with a limit price of 100. The lowest ask is 101, so no match is possible. Order 4 becomes a resting bid at 100.
 
 The book now contains:
 
@@ -408,11 +320,7 @@ The book now contains:
 
 ### Resting an unfilled remainder
 
-Order 5 offers to sell two units at 100. It trades one unit against order 4 at the resting price of 100.
-
-Order 4 is removed.
-
-Order 5 still has one unit remaining, so it creates a new sell level at 100.
+Order 5 offers to sell two units at 100. It trades one unit against order 4 at the resting price of 100. Order 4 is removed. Order 5 still has one unit remaining, so it creates a new sell level at 100.
 
 ~~~tikz The sell side now contains two price levels
 \begin{tikzpicture}
@@ -431,24 +339,14 @@ Order 5 still has one unit remaining, so it creates a new sell level at 100.
 
 ### Matching across price levels
 
-Order 6 requests two units at a maximum price of 101.
-
-The engine first selects the cheapest ask at 100.
-
-After filling order 5, that price level becomes empty and is removed.
-
-The engine then selects the next best ask at 101.
+Order 6 requests two units at a maximum price of 101. The engine first selects the cheapest ask at 100. After filling order 5, that price level becomes empty and is removed. The engine then selects the next best ask at 101.
 
 | Incoming ID | Resting ID | Trade price | Trade quantity |
 | ---: | ---: | ---: | ---: |
 | 6 | 5 | 100 | 1 |
 | 6 | 2 | 101 | 1 |
 
-Only order 2 remains in the book, with one unit at 101.
-
-Notice that order 5 traded before order 2 even though it arrived later.
-
-Price priority takes precedence over time priority.
+Only order 2 remains in the book, with one unit at 101. Notice that order 5 traded before order 2 even though it arrived later. Price priority takes precedence over time priority.
 
 ### Order-book invariants
 
@@ -466,9 +364,7 @@ After every successful submission:
 
 :::
 
-The final condition means that no compatible pair of resting orders remains in the book.
-
-Before an incoming order is allowed to rest, the matching loop must have exhausted every compatible opposing order. Consequently, adding its remaining quantity cannot leave crossing prices in the book.
+The final condition means that no compatible pair of resting orders remains in the book. Before an incoming order is allowed to rest, the matching loop must have exhausted every compatible opposing order. Consequently, adding its remaining quantity cannot leave crossing prices in the book.
 
 ## E. Analysing the matching engine
 
@@ -483,11 +379,7 @@ The cost of processing an order depends on how many resting orders it matches an
 
 ### C++ ordered maps
 
-C++ provides `std::map`, an ordered associative container.
-
-We can configure its ordering so that the first entry always represents the best available price.
-
-Each price level contains a `std::deque` of orders.
+C++ provides `std::map`, an ordered associative container. We can configure its ordering so that the first entry always represents the best available price. Each price level contains a `std::deque` of orders.
 
 | Operation | Time |
 | --- | --- |
@@ -498,9 +390,7 @@ Each price level contains a `std::deque` of orders.
 | Erase a price level by iterator | Amortised $O(1)$ |
 | Find or insert a price level | $O(\log(P+2))$ |
 
-Each iteration of the matching loop produces one trade. It performs a fixed amount of work and may remove a resting order or price level.
-
-Only the final unfilled remainder requires a lookup or insertion by price.
+Each iteration of the matching loop produces one trade. It performs a fixed amount of work and may remove a resting order or price level. Only the final unfilled remainder requires a lookup or insertion by price.
 
 The ordered-book work therefore takes amortised time
 
@@ -512,13 +402,7 @@ Checking and recording an order ID adds expected amortised constant time.
 
 ### Python dictionaries and sorted lists
 
-Python's standard library does not provide an equivalent balanced ordered-map container.
-
-Instead, we will use a dictionary from price keys to FIFO deques, together with a sorted list of those keys. For both sides, the best price key is stored at the end of the sorted list.
-
-Buy prices use their original values. Sell prices use their negated values.
-
-This allows us to remove the best price using `pop()` without shifting other entries.
+Python's standard library does not provide an equivalent balanced ordered-map container. Instead, we will use a dictionary from price keys to FIFO deques, together with a sorted list of those keys. For both sides, the best price key is stored at the end of the sorted list. Buy prices use their original values. Sell prices use their negated values. This allows us to remove the best price using `pop()` without shifting other entries.
 
 | Operation | Time |
 | --- | --- |
@@ -528,13 +412,7 @@ This allows us to remove the best price using `pop()` without shifting other ent
 | Append or remove an order | $O(1)$ |
 | Insert a new price key | $O(P+1)$ |
 
-As shown in the searching and arrays chapters, binary search can find an insertion position in logarithmic time. However, inserting into an array-based list may still require shifting its elements.
-
-If the incoming order is completely filled, no new price level is inserted.
-
-If its remaining quantity rests at an existing price, no sorted-list insertion is needed.
-
-Only when the remainder creates a new price level do we incur the linear insertion cost.
+As shown in the searching and arrays chapters, binary search can find an insertion position in logarithmic time. However, inserting into an array-based list may still require shifting its elements. If the incoming order is completely filled, no new price level is inserted. If its remaining quantity rests at an existing price, no sorted-list insertion is needed. Only when the remainder creates a new price level do we incur the linear insertion cost.
 
 Under the usual hashing assumptions, the submission therefore takes expected amortised time
 
@@ -546,9 +424,7 @@ in the worst case over price-level insertion positions.
 
 ### Storage
 
-The book stores N resting orders and P price levels.
-
-The ID set stores U previously accepted identifiers.
+The book stores N resting orders and P price levels. The ID set stores U previously accepted identifiers.
 
 The total retained storage is
 
@@ -556,21 +432,11 @@ $$
 O(N+P+U+1).
 $$
 
-The returned trade list requires an additional $O(T)$ space.
-
-The ID set can continue growing even when the number of resting orders remains small.
-
-This follows from our decision to prohibit reuse of previously accepted IDs.
+The returned trade list requires an additional $O(T)$ space. The ID set can continue growing even when the number of resting orders remains small. This follows from our decision to prohibit reuse of previously accepted IDs.
 
 ## F. Implementations
 
-Both implementations maintain two sides of the order book.
-
-Buy prices are stored directly, while sell prices are negated.
-
-The largest stored price key therefore identifies the best price on either side.
-
-Each price level contains a FIFO queue of resting orders.
+Both implementations maintain two sides of the order book. Buy prices are stored directly, while sell prices are negated. The largest stored price key therefore identifies the best price on either side. Each price level contains a FIFO queue of resting orders.
 
 ### C++17
 
@@ -789,9 +655,7 @@ int main() {
 
 ### Python
 
-The `BookSide` class maintains a dictionary of price levels and a sorted list of their keys.
-
-The matching engine uses this class to find the best level, remove empty levels and append resting orders.
+The `BookSide` class maintains a dictionary of price levels and a sorted list of their keys. The matching engine uses this class to find the best level, remove empty levels and append resting orders.
 
 ~~~python
 from bisect import insort
@@ -966,34 +830,12 @@ assert engine.submit(30, "B", 90, 1) == []
 
 ### Extending the system
 
-Our engine can remove completely filled orders from the front of a queue.
+Our engine can remove completely filled orders from the front of a queue. We also want to support cancellation by order ID. A cancelled order could appear anywhere within a price level. Searching through every queue to locate it would be inefficient.
 
-We also want to support cancellation by order ID.
+In the LRU cache, a hash map associated each key with its corresponding linked-list node. We could use the same approach here. A hash map could associate each active order ID with its price level and its corresponding node in a doubly linked list. This would allow us to locate and unlink a particular order without searching through the queue. We would also need to remove the price level if cancellation leaves it empty.
 
-A cancelled order could appear anywhere within a price level.
+This illustrates how adding a new system operation can change which data structures are appropriate. We will leave cancellation outside our implementation.
 
-Searching through every queue to locate it would be inefficient.
+The matching engine illustrates how a system can maintain several forms of ordering simultaneously. Ordered price levels determine which orders have price priority. FIFO queues determine which orders have time priority. The matching loop updates quantities and removes completed orders while preserving the order-book invariants. The choice of data structures follows directly from the operations required by the matching policy.
 
-In the LRU cache, a hash map associated each key with its corresponding linked-list node.
-
-We could use the same approach here.
-
-A hash map could associate each active order ID with its price level and its corresponding node in a doubly linked list. This would allow us to locate and unlink a particular order without searching through the queue.
-
-We would also need to remove the price level if cancellation leaves it empty.
-
-This illustrates how adding a new system operation can change which data structures are appropriate.
-
-We will leave cancellation outside our implementation.
-
-The matching engine illustrates how a system can maintain several forms of ordering simultaneously.
-
-Ordered price levels determine which orders have price priority. FIFO queues determine which orders have time priority.
-
-The matching loop updates quantities and removes completed orders while preserving the order-book invariants.
-
-The choice of data structures follows directly from the operations required by the matching policy.
-
-In the next lesson, we will build a task scheduler.
-
-Instead of selecting an order according to price and arrival time, we will select tasks according to priority and whether their dependencies have been satisfied.
+In the next lesson, we will build a task scheduler. Instead of selecting an order according to price and arrival time, we will select tasks according to priority and whether their dependencies have been satisfied.

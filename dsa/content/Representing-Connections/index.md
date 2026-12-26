@@ -5,11 +5,7 @@ order: 17
 description: Represent graphs using edge lists, adjacency matrices and adjacency lists, and compare their time and storage requirements.
 ---
 
-In the preceding chapters, we studied algorithms that search, rearrange and process collections of values. However, many problems also involve relationships between those values.
-
-Computers communicate through networks, locations are connected by roads, and tasks may depend on other tasks being completed first.
-
-Before developing algorithms that explore these relationships, we need a way to represent them.
+In the preceding chapters, we studied algorithms that search, rearrange and process collections of values. However, many problems also involve relationships between those values. Computers communicate through networks, locations are connected by roads, and tasks may depend on other tasks being completed first. Before developing algorithms that explore these relationships, we need a way to represent them.
 
 ## A. Storing connections
 
@@ -80,9 +76,7 @@ For now, assume that every connection works in both directions, no vertex connec
 
 ### From trees to graphs
 
-We have already studied one particular type of graph in [Tree structure](/DSA-Guide/Trees/Structure/). A tree is a connected, undirected graph with no cycles.
-
-General graphs do not have these restrictions.
+We have already studied one particular type of graph in [Tree structure](/DSA-Guide/Trees/Structure/). A tree is a connected, undirected graph with no cycles. General graphs do not have these restrictions.
 
 ~~~tikz A tree and a more general graph
 \begin{tikzpicture}
@@ -112,15 +106,11 @@ General graphs do not have these restrictions.
 \end{tikzpicture}
 ~~~
 
-Unlike a tree, a general graph may contain cycles, disconnected groups of vertices and isolated vertices.
-
-There is also no inherent root or parent-child relationship.
+Unlike a tree, a general graph may contain cycles, disconnected groups of vertices and isolated vertices. There is also no inherent root or parent-child relationship.
 
 ### Choosing a representation
 
-A graph diagram is useful for understanding connections visually.
-
-A program, however, needs a data structure that stores those connections.
+A graph diagram is useful for understanding connections visually. A program, however, needs a data structure that stores those connections.
 
 We will examine three representations:
 
@@ -153,17 +143,11 @@ An edge list stores each edge as a pair of vertices.
 \end{tikzpicture}
 ~~~
 
-For an undirected graph, the pairs $(A,B)$ and $(B,A)$ represent the same edge.
-
-We only need to store one of them.
+For an undirected graph, the pairs $(A,B)$ and $(B,A)$ represent the same edge. We only need to store one of them.
 
 ### Representing vertices
 
-An edge list alone does not necessarily identify every vertex. In our example, E does not appear in any edge.
-
-We must therefore store the vertex information separately.
-
-When vertices have consecutive integer indices, the vertex count is sufficient.
+An edge list alone does not necessarily identify every vertex. In our example, E does not appear in any edge. We must therefore store the vertex information separately. When vertices have consecutive integer indices, the vertex count is sufficient.
 
 | Label | Index |
 | --- | ---: |
@@ -184,9 +168,7 @@ Even though index 4 does not appear in the edge list, the vertex count tells us 
 
 ### Finding neighbours
 
-We want to find every neighbour of B.
-
-We must examine each edge and determine whether B is one of its endpoints.
+We want to find every neighbour of B. We must examine each edge and determine whether B is one of its endpoints.
 
 | Edge examined | Neighbour found |
 | --- | --- |
@@ -219,9 +201,7 @@ Even when a vertex has very few neighbours, the entire edge list must be examine
 | Read every edge | $\Theta(E)$ |
 | Store the edge list | $\Theta(E)$ |
 
-If vertex labels must also be stored, the total storage becomes $\Theta(V+E)$.
-
-An edge list is particularly useful when an algorithm needs to process edges individually. However, it is less convenient when an algorithm repeatedly asks which vertices are connected.
+If vertex labels must also be stored, the total storage becomes $\Theta(V+E)$. An edge list is particularly useful when an algorithm needs to process edges individually. However, it is less convenient when an algorithm repeatedly asks which vertices are connected.
 
 ## C. Adjacency matrices
 
@@ -300,9 +280,7 @@ For example, row B contains three ones, so B has degree 3.
 
 ### Constructing the matrix
 
-Begin with a matrix containing only zeros.
-
-For each undirected edge, set both corresponding entries to 1.
+Begin with a matrix containing only zeros. For each undirected edge, set both corresponding entries to 1.
 
 ~~~pseudocode
 FUNCTION to_matrix(V,edges)
@@ -352,9 +330,7 @@ An adjacency matrix gives direct access to any possible connection. However, it 
 
 ::: why Counting walks with matrix powers
 
-An adjacency matrix can also be interpreted as a mathematical matrix.
-
-Consider the entry in row $u$, column $v$ of its square.
+An adjacency matrix can also be interpreted as a mathematical matrix. Consider the entry in row $u$, column $v$ of its square.
 
 $$
 (M^2)_{uv}
@@ -390,18 +366,12 @@ $$
 (M^2)_{AD}=1.
 $$
 
-More generally, the entries of $M^k$ count walks containing exactly $k$ edges.
-
-A walk may revisit vertices or edges.
-
-We will study more direct methods of exploring graphs in the following chapter.
+More generally, the entries of $M^k$ count walks containing exactly $k$ edges. A walk may revisit vertices or edges. We will study more direct methods of exploring graphs in the following chapter.
 :::
 
 ## D. Adjacency lists
 
-An adjacency matrix reserves a position for every possible connection. However, many graphs contain relatively few edges.
-
-Instead of recording every possible connection, we can store only the neighbours that actually exist.
+An adjacency matrix reserves a position for every possible connection. However, many graphs contain relatively few edges. Instead of recording every possible connection, we can store only the neighbours that actually exist.
 
 ::: definition Adjacency list
 An adjacency list stores a separate collection of neighbours for each vertex.
@@ -445,15 +415,11 @@ adj ← [
 ]
 ~~~
 
-The outer array contains one position for each vertex. Each inner array contains the indices of its neighbours.
-
-An adjacency list does not need to use linked lists. Resizable arrays, such as C++ vectors and Python lists, are usually sufficient.
+The outer array contains one position for each vertex. Each inner array contains the indices of its neighbours. An adjacency list does not need to use linked lists. Resizable arrays, such as C++ vectors and Python lists, are usually sufficient.
 
 ### Constructing the adjacency list
 
-Begin with an independent empty list for each vertex.
-
-For every undirected edge $(u,v)$, append $v$ to the neighbours of $u$ and append $u$ to the neighbours of $v$.
+Begin with an independent empty list for each vertex. For every undirected edge $(u,v)$, append $v$ to the neighbours of $u$ and append $u$ to the neighbours of $v$.
 
 ~~~pseudocode
 FUNCTION to_adj(V,edges)
@@ -570,9 +536,7 @@ This result will be important when analysing graph traversal algorithms.
 
 ### Labels and indices
 
-Vertices do not always have consecutive integer labels. They may represent names, addresses or other identifiers.
-
-A map can associate each original label with an integer index.
+Vertices do not always have consecutive integer labels. They may represent names, addresses or other identifiers. A map can associate each original label with an integer index.
 
 Alternatively, we can use a map directly from labels to neighbour lists.
 
@@ -595,9 +559,7 @@ If a program frequently checks whether two vertices are connected, we can replac
 | Array | $O(1+\deg(u))$ | $\Theta(1+\deg(u))$ |
 | Hash set | Expected $O(1)$ | Typically $O(1+\deg(u))$ |
 
-Hash sets require additional storage and depend on the usual hashing assumptions.
-
-A neighbour map can also associate information with each connection.
+Hash sets require additional storage and depend on the usual hashing assumptions. A neighbour map can also associate information with each connection.
 
 ~~~context
 {
@@ -615,15 +577,11 @@ A neighbour map can also associate information with each connection.
 
 ## E. Direction and cost
 
-So far, every edge has represented a connection that works in both directions.
-
-Graphs can also represent connections that have a direction, a numerical weight, or both.
+So far, every edge has represented a connection that works in both directions. Graphs can also represent connections that have a direction, a numerical weight, or both.
 
 ### Directed graphs
 
-In a directed graph, each edge has a starting vertex and a destination vertex.
-
-An edge from $u$ to $v$ does not imply that an edge from $v$ to $u$ exists.
+In a directed graph, each edge has a starting vertex and a destination vertex. An edge from $u$ to $v$ does not imply that an edge from $v$ to $u$ exists.
 
 ~~~tikz Directed and undirected edges
 \begin{tikzpicture}
@@ -643,9 +601,7 @@ An edge from $u$ to $v$ does not imply that an edge from $v$ to $u$ exists.
 \end{tikzpicture}
 ~~~
 
-A webpage linking to another webpage is an example of a directed connection.
-
-The destination webpage does not necessarily contain a link back.
+A webpage linking to another webpage is an example of a directed connection. The destination webpage does not necessarily contain a link back.
 
 Consider the following directed graph.
 
@@ -744,9 +700,7 @@ An outgoing adjacency list stores exactly $E$ neighbour entries.
 
 ### Weighted graphs
 
-Sometimes knowing that a connection exists is insufficient.
-
-We may also need to know its distance, travel time or cost.
+Sometimes knowing that a connection exists is insufficient. We may also need to know its distance, travel time or cost.
 
 ::: definition Weighted graph
 A weighted graph associates a numerical value, called a weight, with each edge.
@@ -784,9 +738,7 @@ Each neighbour entry contains both a destination and a weight.
 
 ### Missing edges and zero weights
 
-In an unweighted adjacency matrix, zero represents a missing edge. This convention is insufficient for weighted graphs because an existing edge may have weight zero.
-
-Use a separate missing-edge marker such as `NONE`.
+In an unweighted adjacency matrix, zero represents a missing edge. This convention is insufficient for weighted graphs because an existing edge may have weight zero. Use a separate missing-edge marker such as `NONE`.
 
 ~~~tikz Weighted adjacency matrix
 \begin{tikzpicture}
@@ -808,9 +760,7 @@ Use a separate missing-edge marker such as `NONE`.
 \end{tikzpicture}
 ~~~
 
-Here a dash represents a missing edge. The zero in row B, column C represents an existing edge with weight zero.
-
-Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
+Here a dash represents a missing edge. The zero in row B, column C represents an existing edge with weight zero. Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
 
 ### Direction and weight are independent
 
@@ -843,9 +793,7 @@ The choice depends on which relationships the problem requires us to represent.
 
 ### Special connections
 
-A self-loop is an edge from a vertex to itself.
-
-Parallel edges are multiple edges connecting the same pair of vertices.
+A self-loop is an edge from a vertex to itself. Parallel edges are multiple edges connecting the same pair of vertices.
 
 ~~~tikz Self-loop and parallel edges
 \begin{tikzpicture}
@@ -864,15 +812,11 @@ Parallel edges are multiple edges connecting the same pair of vertices.
 \end{tikzpicture}
 ~~~
 
-An edge list or adjacency list can store repeated edges directly. A single adjacency matrix entry cannot distinguish multiple edges unless it stores a count or a collection of edge records.
-
-Unless otherwise stated, the representations and algorithms in the following chapters assume no self-loops or parallel edges.
+An edge list or adjacency list can store repeated edges directly. A single adjacency matrix entry cannot distinguish multiple edges unless it stores a count or a collection of edge records. Unless otherwise stated, the representations and algorithms in the following chapters assume no self-loops or parallel edges.
 
 ## F. Comparing representations
 
-All three representations describe the same graph.
-
-Their differences arise from which information they store directly.
+All three representations describe the same graph. Their differences arise from which information they store directly.
 
 ### Sparse and dense graphs
 
@@ -935,15 +879,11 @@ A graph containing every possible edge is called a complete graph.
 \end{tikzpicture}
 ~~~
 
-A sparse graph contains relatively few edges compared with the maximum possible number. A dense graph contains many edges.
-
-In algorithm analysis, we often encounter sparse graphs where $E=O(V)$ and dense graphs where $E=\Theta(V^2)$.
+A sparse graph contains relatively few edges compared with the maximum possible number. A dense graph contains many edges. In algorithm analysis, we often encounter sparse graphs where $E=O(V)$ and dense graphs where $E=\Theta(V^2)$.
 
 ### How storage grows
 
-An adjacency matrix always stores $V^2$ entries. An undirected adjacency list stores $V$ lists and $2E$ neighbour entries.
-
-Consequently, the relative storage requirements depend on how $E$ grows with $V$.
+An adjacency matrix always stores $V^2$ entries. An undirected adjacency list stores $V$ lists and $2E$ neighbour entries. Consequently, the relative storage requirements depend on how $E$ grows with $V$.
 
 | Graph | Adjacency matrix | Adjacency list |
 | --- | --- | --- |
@@ -962,9 +902,7 @@ Consider an undirected graph containing 1000 vertices and 1500 edges.
 | Adjacency list | 1000 lists and 3000 neighbour entries |
 | Adjacency matrix | 1,000,000 cells |
 
-These are counts of stored entries rather than exact byte measurements.
-
-The actual memory requirements depend on the language and data types used.
+These are counts of stored entries rather than exact byte measurements. The actual memory requirements depend on the language and data types used.
 :::
 
 ### Comparing operations
@@ -977,9 +915,7 @@ The actual memory requirements depend on the language and data types used.
 | Examine all edges | $\Theta(E)$ | $\Theta(V^2)$ | $\Theta(V+E)$ |
 | Construct from edge list | Already stored | $\Theta(V^2+E)$ | $\Theta(V+E)$ amortised |
 
-The table assumes ordinary array-based neighbour lists and valid integer vertex indices.
-
-For directed graphs, $\deg(u)$ in the table refers to the outdegree of $u$.
+The table assumes ordinary array-based neighbour lists and valid integer vertex indices. For directed graphs, $\deg(u)$ in the table refers to the outdegree of $u$.
 
 ### Choosing a representation
 
@@ -995,17 +931,11 @@ The representation should match the operations performed by the algorithm.
 | Floyd–Warshall algorithm | Matrix | Maintains information for every vertex pair. |
 | Frequent direct connection checks | Adjacency matrix | Direct indexing gives constant-time access. |
 
-We will develop these algorithms in the following chapters.
-
-The important distinction for now is whether an algorithm needs to process individual edges, inspect a vertex's neighbours or access arbitrary pairs of vertices.
+We will develop these algorithms in the following chapters. The important distinction for now is whether an algorithm needs to process individual edges, inspect a vertex's neighbours or access arbitrary pairs of vertices.
 
 ## G. Implementations
 
-The following implementations construct adjacency matrices and adjacency lists from edge lists.
-
-Vertices are represented by consecutive integer indices in the range $[0,V)$.
-
-We assume that the input contains valid indices, no self-loops and no repeated edges.
+The following implementations construct adjacency matrices and adjacency lists from edge lists. Vertices are represented by consecutive integer indices in the range $[0,V)$. We assume that the input contains valid indices, no self-loops and no repeated edges.
 
 ### C++17
 
@@ -1119,11 +1049,7 @@ int main() {
 }
 ~~~
 
-The `directed` parameter determines whether the reverse connection is also stored.
-
-The number of vertices is supplied separately so that isolated vertices are preserved.
-
-The order of neighbours depends on the order of edges in the input. An adjacency list does not require its neighbours to be sorted.
+The `directed` parameter determines whether the reverse connection is also stored. The number of vertices is supplied separately so that isolated vertices are preserved. The order of neighbours depends on the order of edges in the input. An adjacency list does not require its neighbours to be sorted.
 
 ### Python
 
@@ -1231,9 +1157,7 @@ For a weighted graph, each edge contains an additional value.
 | Adjacency list | `v` | `(v,w)` |
 | Adjacency matrix | `0` or `1` | Weight or missing-edge marker |
 
-The construction algorithms remain almost identical.
-
-Only the stored entries change.
+The construction algorithms remain almost identical. Only the stored entries change.
 
 #### C++17
 
@@ -1370,9 +1294,7 @@ undirected = to_weighted_matrix(3, edges)
 assert undirected[2][1] == 0
 ~~~
 
-Python uses `None` to represent missing edges.
-
-When examining a weighted adjacency list, we can unpack each neighbour entry into its destination and weight.
+Python uses `None` to represent missing edges. When examining a weighted adjacency list, we can unpack each neighbour entry into its destination and weight.
 
 ```python
 for v, weight in adj[u]:
@@ -1383,9 +1305,7 @@ We will use this representation when studying weighted graph algorithms.
 
 ---
 
-A graph describes relationships between vertices.
-
-An edge list stores those relationships as individual records. An adjacency matrix provides direct access to possible connections. An adjacency list groups existing connections by their starting vertex.
+A graph describes relationships between vertices. An edge list stores those relationships as individual records. An adjacency matrix provides direct access to possible connections. An adjacency list groups existing connections by their starting vertex.
 
 Now that we can represent these relationships, we can develop algorithms that follow edges to discover other vertices.
 

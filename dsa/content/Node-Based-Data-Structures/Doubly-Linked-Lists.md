@@ -48,9 +48,7 @@ If `a.next` refers to `b`, then `b.prev` must refer to `a`. Similarly, if `b.pre
 - `head.prev = NONE`
 - `tail.next = NONE`
 
-For an empty list, both `head` and `tail` are `NONE`, and $n=0$.
-
-These conditions describe the structure of a valid doubly linked list. When we insert or remove a node, we must ensure that they still hold after the operation. The insertion and deletion procedures therefore follow the same principles as before, but we must now maintain connections in both directions.
+For an empty list, both `head` and `tail` are `NONE`, and $n=0$. These conditions describe the structure of a valid doubly linked list. When we insert or remove a node, we must ensure that they still hold after the operation. The insertion and deletion procedures therefore follow the same principles as before, but we must now maintain connections in both directions.
 
 ## B. Insertion and deletion
 
@@ -155,11 +153,7 @@ As with singly linked lists, the pseudocode describes the changes to the list's 
 
 ### Cost of changing connections
 
-Both insertion and deletion change only a fixed number of references once the required nodes are known.
-
-Recall the problem that motivated doubly linked lists: removing the last node. Since its predecessor is now available through `tail.prev`, we can remove it directly using `remove(tail)` without traversing the list, provided the list is non-empty.
-
-We will compare the costs of these operations with those of singly linked lists and dynamic arrays in Section E.
+Both insertion and deletion change only a fixed number of references once the required nodes are known. Recall the problem that motivated doubly linked lists: removing the last node. Since its predecessor is now available through `tail.prev`, we can remove it directly using `remove(tail)` without traversing the list, provided the list is non-empty. We will compare the costs of these operations with those of singly linked lists and dynamic arrays in Section E.
 
 ## C. Interactive list
 
@@ -171,9 +165,7 @@ doubly-linked
 
 ## D. Stacks and queues using nodes
 
-Linked nodes can implement stacks, queues and deques.
-
-The [container lesson](/DSA-Guide/Stacks-and-Queues/) defined a stack by LIFO behaviour and a queue by FIFO behaviour. Neither definition requires an array or a particular library container. A singly linked list with both head and tail is already enough to implement both efficiently.
+Linked nodes can implement stacks, queues and deques. The [container lesson](/DSA-Guide/Stacks-and-Queues/) defined a stack by LIFO behaviour and a queue by FIFO behaviour. Neither definition requires an array or a particular library container. A singly linked list with both head and tail is already enough to implement both efficiently.
 
 | ADT operation | Linked-list operation |
 | --- | --- |

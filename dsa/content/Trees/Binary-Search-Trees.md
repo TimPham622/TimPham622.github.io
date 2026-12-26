@@ -56,15 +56,11 @@ Consider the following tree.
 \end{tikzpicture}
 ~~~
 
-Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8.
-
-This is therefore not a valid binary search tree.
+Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8. This is therefore not a valid binary search tree.
 
 ### Searching for a key
 
-Suppose we want to find the key 6 in the original tree.
-
-At each node, the ordering rule tells us which subtree could contain the required key.
+Suppose we want to find the key 6 in the original tree. At each node, the ordering rule tells us which subtree could contain the required key.
 
 ~~~tikz Search for 6 by following the path from 8 to 4 to 6
 \begin{tikzpicture}
@@ -107,15 +103,11 @@ FUNCTION search(node, x)
     RETURN NONE
 ~~~
 
-This resembles binary search on a sorted array. Each comparison allows us to eliminate part of the remaining collection.
-
-However, unlike binary search on an array, the two remaining subtrees are not necessarily equal in size. The efficiency of the search depends on the height of the tree.
+This resembles binary search on a sorted array. Each comparison allows us to eliminate part of the remaining collection. However, unlike binary search on an array, the two remaining subtrees are not necessarily equal in size. The efficiency of the search depends on the height of the tree.
 
 ### Retrieving keys in sorted order
 
-Recall that inorder traversal processes the left subtree, the current node and then the right subtree.
-
-Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.
+Recall that inorder traversal processes the left subtree, the current node and then the right subtree. Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.
 
 For our example tree, the result is
 
@@ -191,15 +183,11 @@ The recursive call receives `NONE`, creates a new node containing 5 and returns 
 root ← insert(root, x)
 ~~~
 
-If the tree was empty, the returned node becomes its root.
-
-If the key already exists, neither recursive branch is taken, and the existing tree remains unchanged.
+If the tree was empty, the returned node becomes its root. If the key already exists, neither recursive branch is taken, and the existing tree remains unchanged.
 
 ## C. Deletion
 
-Deleting a key is more complicated than inserting one because the node we remove may have descendants that must remain in the tree.
-
-We first search for the required key using the binary search tree rule. Once we find it, the number of children determines how we reconnect the remaining nodes.
+Deleting a key is more complicated than inserting one because the node we remove may have descendants that must remain in the tree. We first search for the required key using the binary search tree rule. Once we find it, the number of children determines how we reconnect the remaining nodes.
 
 ### Case 1: Removing a leaf
 
@@ -359,9 +347,7 @@ root ← erase(root, x)
 If the key does not exist, the search reaches a missing child and the tree remains unchanged.
 
 ::: note Alternative replacement
-We could also use the inorder predecessor, which is the largest key in the left subtree.
-
-Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.
+We could also use the inorder predecessor, which is the largest key in the left subtree. Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.
 :::
 
 ## D. Efficiency
@@ -447,11 +433,7 @@ Try different insertion and deletion sequences using [VisuAlgo](https://visualgo
 
 ## E. Implementations
 
-We represent a binary search tree using the same node structure introduced in the Tree structure lesson.
-
-The root reference gives us access to the entire tree. An empty tree is represented by a missing root.
-
-Our insertion and deletion functions return the root of the modified subtree. We assign this reference back to the appropriate child or to the root of the entire tree.
+We represent a binary search tree using the same node structure introduced in the Tree structure lesson. The root reference gives us access to the entire tree. An empty tree is represented by a missing root. Our insertion and deletion functions return the root of the modified subtree. We assign this reference back to the appropriate child or to the root of the entire tree.
 
 ### C++17
 
@@ -626,9 +608,7 @@ int main() {
 }
 ~~~
 
-The functions follow the same structure as the pseudocode.
-
-Since C++ requires us to release dynamically allocated nodes, deletion saves the replacement child before releasing the removed node.
+The functions follow the same structure as the pseudocode. Since C++ requires us to release dynamically allocated nodes, deletion saves the replacement child before releasing the removed node.
 
 For example,
 
@@ -797,8 +777,6 @@ root ← insert(root, x)
 root ← erase(root, x)
 ~~~
 
-The returned reference represents the root after the operation.
-
-This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.
+The returned reference represents the root after the operation. This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.
 
 In the next lesson, we will use the same pattern when performing rotations, which can change the root of a subtree even when none of its nodes are removed.

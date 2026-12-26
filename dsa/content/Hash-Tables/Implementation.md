@@ -42,9 +42,7 @@ The keys 4, 12 and 20 collide under the initial capacities used by our implement
 ## B. Standard library API at a glance
 Although we will implement our own hash maps to understand how they work, we would normally use the containers provided by the language's standard library.
 
-C++ provides `unordered_map` and `unordered_set`, while Python provides `dict` and `set`. These containers already handle collisions, resizing and the underlying storage for us.
-
-The following tables show how to perform common map and set operations in both languages.
+C++ provides `unordered_map` and `unordered_set`, while Python provides `dict` and `set`. These containers already handle collisions, resizing and the underlying storage for us. The following tables show how to perform common map and set operations in both languages.
 
 | Map operation | C++ `unordered_map` | Python `dict` |
 | --- | --- | --- |
@@ -72,9 +70,7 @@ C++ `unordered_map` and `unordered_set` have no guaranteed sorted or insertion i
 
 Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys. C++ `std::map` is a different, ordered associative container, and is entirely differnet to `std::unordered_map`. 
 
-For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.
-
-Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
+For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant. Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
 
 ## C. C++ implementations
 
@@ -171,9 +167,7 @@ public:
 
 ### Linear probing
 
-Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`.
-
-Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
+Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`. Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
 
 | Field or method | Purpose |
 | --- | --- |
@@ -392,11 +386,7 @@ We represent each entry as a tuple containing a key and its associated value. Ea
 | `_home(key)` | Calculates the home index |
 | `_grow()` | Doubles the capacity and redistributes existing entries |
 
-Unlike C++, Python's modulo operation produces a nonnegative remainder when the divisor is positive. We can therefore calculate the home index directly using `%`, even for negative keys.
-
-When creating the table, each bucket must be an independent list. The list comprehension `[[] for _ in range(4)]` creates four separate lists.
-
-Using `[[]] * 4` instead would create four references to the same list. Adding an entry to one bucket would then affect every bucket.
+Unlike C++, Python's modulo operation produces a nonnegative remainder when the divisor is positive. We can therefore calculate the home index directly using `%`, even for negative keys. When creating the table, each bucket must be an independent list. The list comprehension `[[] for _ in range(4)]` creates four separate lists. Using `[[]] * 4` instead would create four references to the same list. Adding an entry to one bucket would then affect every bucket.
 
 ~~~python
 class ChainedMap:
@@ -541,9 +531,7 @@ assert m.get(20) == 17
 assert m.get(4) is None
 ~~~
 
-Notice that `put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket.
-
-During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
+Notice that `put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket. During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
 
 The tests check that collisions do not prevent us from retrieving individual keys, updating an existing value does not increase the size, and entries remain accessible after deletion and resizing.
 ### Linear probing

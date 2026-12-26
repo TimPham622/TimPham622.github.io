@@ -5,11 +5,7 @@ order: 12
 description: Understand why the steps we choose matter when solving a problem.
 ---
 
-An algorithm is a precise procedure for solving a problem or completing a task.
-
-In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. We will now focus on how to use these structures to solve problems.
-
-The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
+An algorithm is a precise procedure for solving a problem or completing a task. In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. We will now focus on how to use these structures to solve problems. The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
 
 ## A. Why the steps matter
 
@@ -27,19 +23,13 @@ One approach is to examine the values from left to right until we find the targe
 {"values":[3,8,12,17,24],"highlight":[0,1,2,3]}
 ~~~
 
-This approach does not require the array to be sorted. However, if we know that the values are sorted, we can use that information.
-
-Consider examining the middle value first.
+This approach does not require the array to be sorted. However, if we know that the values are sorted, we can use that information. Consider examining the middle value first.
 
 ~~~array
 {"values":[3,8,12,17,24],"highlight":[2]}
 ~~~
 
-Since 17 is greater than 12, it cannot appear anywhere to the left of 12.
-
-We can eliminate that part of the array without examining its individual values.
-
-Both approaches can find the correct answer. The second approach uses a property of the input to avoid unnecessary work. This is a recurring idea in algorithm design.
+Since 17 is greater than 12, it cannot appear anywhere to the left of 12. We can eliminate that part of the array without examining its individual values. Both approaches can find the correct answer. The second approach uses a property of the input to avoid unnecessary work. This is a recurring idea in algorithm design.
 
 | Available information | How an algorithm can use it |
 | --- | --- |
@@ -64,17 +54,11 @@ Consider the following questions.
 - What assumptions can we make about the input?
 - What happens in unusual cases, such as an empty collection or a missing value?
 
-For example, an algorithm that searches a sorted array may rely on its ordering. If the input is not guaranteed to be sorted, the same approach may produce an incorrect result.
-
-The assumptions are part of the problem definition.
+For example, an algorithm that searches a sorted array may rely on its ordering. If the input is not guaranteed to be sorted, the same approach may produce an incorrect result. The assumptions are part of the problem definition.
 
 ### Designing the steps
 
-Once we understand the problem, we can decide how to process the available information.
-
-Sometimes the simplest approach is to examine every possible candidate. This can provide a useful starting point, even when a more efficient solution exists.
-
-We can then look for ways to reduce the work.
+Once we understand the problem, we can decide how to process the available information. Sometimes the simplest approach is to examine every possible candidate. This can provide a useful starting point, even when a more efficient solution exists. We can then look for ways to reduce the work.
 
 Can we eliminate candidates without examining them individually? Can we reuse a result that we have already computed? Can we divide the problem into smaller problems?
 
@@ -101,9 +85,7 @@ Recall the tools developed in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis
 - Asymptotic notation.
 - Amortised analysis.
 
-These allow us to compare approaches without relying on a particular computer or programming language.
-
-An efficient algorithm for one problem is not necessarily the best choice for another. The input size, available information and required operations all affect that choice.
+These allow us to compare approaches without relying on a particular computer or programming language. An efficient algorithm for one problem is not necessarily the best choice for another. The input size, available information and required operations all affect that choice.
 
 ## C. Algorithmic techniques
 
@@ -122,12 +104,6 @@ The following chapters develop several ways of approaching computational problem
 | Dynamic programming | Store and reuse solutions to recurring subproblems |
 | Backtracking and heuristic search | Explore possible solutions and use available information to guide or reduce the search |
 
-These techniques are not independent.
+These techniques are not independent. A shortest-path algorithm may use a heap to select its next vertex. A minimum spanning tree algorithm may use sorting and disjoint-set union. Dynamic programming may use arrays or hash tables to store previously computed results.
 
-A shortest-path algorithm may use a heap to select its next vertex. A minimum spanning tree algorithm may use sorting and disjoint-set union. Dynamic programming may use arrays or hash tables to store previously computed results.
-
-As we progress, we will combine familiar data structures with new algorithmic techniques.
-
-The aim is to understand why an approach works, recognise when it is applicable and determine how efficiently it solves the problem.
-
-We begin with Bit manipulation, where the representation of individual values provides opportunities to simplify computations.
+As we progress, we will combine familiar data structures with new algorithmic techniques. The aim is to understand why an approach works, recognise when it is applicable and determine how efficiently it solves the problem. We begin with Bit manipulation, where the representation of individual values provides opportunities to simplify computations.

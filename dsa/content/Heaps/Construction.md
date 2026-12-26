@@ -4,15 +4,11 @@ order: 10
 description: Represent binary heaps in arrays, repair the heap property using sift down and derive linear-time bottom-up construction.
 ---
 
-We have seen that a heap maintains an extreme value without keeping every element sorted.
-
-We will now develop an array representation that supports this behaviour and an algorithm that converts an arbitrary array into a heap.
+We have seen that a heap maintains an extreme value without keeping every element sorted. We will now develop an array representation that supports this behaviour and an algorithm that converts an arbitrary array into a heap.
 
 ## A. Comparing representations
 
-Return to the task scheduler from the chapter introduction.
-
-The seven tasks have the following priorities.
+Return to the task scheduler from the chapter introduction. The seven tasks have the following priorities.
 
 ~~~heap
 {"values":[4,10,3,5,1,8,2],"arrayOnly":true,"highlight":[1],"caption":"Seven tasks stored in an unordered array."}
@@ -20,11 +16,7 @@ The seven tasks have the following priorities.
 
 ### An unordered array
 
-We can append a new priority without maintaining any ordering. However, finding the largest priority requires examining the entire array.
-
-Once we find it, we can replace it with the last element and shorten the array. Since the array is unordered, we do not need to shift the remaining elements.
-
-The expensive part is finding the largest value.
+We can append a new priority without maintaining any ordering. However, finding the largest priority requires examining the entire array. Once we find it, we can replace it with the last element and shorten the array. Since the array is unordered, we do not need to shift the remaining elements. The expensive part is finding the largest value.
 
 ### A sorted array
 
@@ -52,9 +44,7 @@ A heap uses a weaker ordering rule that avoids maintaining a fully sorted sequen
 {"values":[10,5,8,4,1,3,2],"highlight":[0],"caption":"The same priorities arranged as a max-heap."}
 ~~~
 
-The largest value remains immediately accessible.
-
-As we will see in the Priority queues lesson, adding or removing a value requires repairing only a path through the tree.
+The largest value remains immediately accessible. As we will see in the Priority queues lesson, adding or removing a value requires repairing only a path through the tree.
 
 | Representation | Inspect largest | Insert | Remove largest |
 | --- | --- | --- | --- |
@@ -62,11 +52,7 @@ As we will see in the Priority queues lesson, adding or removing a value require
 | Sorted dynamic array | $\Theta(1)$ | $O(n)$ | $\Theta(1)$ |
 | Binary max-heap | $\Theta(1)$ | $O(\log(n+1))$ | $O(\log(n+1))$ |
 
-The sorted array is arranged in ascending order. Heap insertion and array removal costs exclude any occasional array resizing.
-
-The heap is particularly useful when insertions and removals are both frequent.
-
-To understand how it achieves these costs, we first need to examine its shape and ordering rule.
+The sorted array is arranged in ascending order. Heap insertion and array removal costs exclude any occasional array resizing. The heap is particularly useful when insertions and removals are both frequent. To understand how it achieves these costs, we first need to examine its shape and ordering rule.
 
 ## B. The heap property
 
@@ -133,9 +119,7 @@ $$
 v_0.value\ge v_1.value\ge\cdots\ge v_k.value.
 $$
 
-Therefore, the root's value is at least as large as the value of every other node.
-
-The maximum is available without performing a search.
+Therefore, the root's value is at least as large as the value of every other node. The maximum is available without performing a search.
 
 ### A maximum root is not sufficient
 
@@ -154,11 +138,7 @@ Are both trees valid max-heaps?
 
 Solution
 
-Tree A is a valid max-heap.
-
-Tree B is not. Although its root contains the largest value, the parent 5 is smaller than its child 9.
-
-The heap property must hold throughout the entire tree.
+Tree A is a valid max-heap. Tree B is not. Although its root contains the largest value, the parent 5 is smaller than its child 9. The heap property must hold throughout the entire tree.
 :::
 
 ### Min-heaps
@@ -171,9 +151,7 @@ A binary min-heap is a complete binary tree in which every parent is less than o
 {"values":[1,4,2,10,5,8,3],"highlight":[0],"caption":"A min-heap stores a minimum at the root."}
 ~~~
 
-The same path argument shows that the root of a min-heap contains a minimum. We will develop our construction algorithms using max-heaps. Reversing the comparisons produces the corresponding min-heap algorithms.
-
-Duplicate values are allowed in both types of heap.
+The same path argument shows that the root of a min-heap contains a minimum. We will develop our construction algorithms using max-heaps. Reversing the comparisons produces the corresponding min-heap algorithms. Duplicate values are allowed in both types of heap.
 
 ### Heaps and binary search trees
 
@@ -189,23 +167,13 @@ A heap trades the ability to perform efficient arbitrary key searches for a simp
 
 ## C. Storing the tree in an array
 
-In the Trees chapter, we represented binary trees using nodes containing left and right child references.
-
-A complete binary tree allows a simpler representation.
-
-Breadth-first traversal visits nodes level by level, from left to right.
-
-If we store the nodes of a complete binary tree in this order, their positions form a continuous sequence with no gaps.
+In the Trees chapter, we represented binary trees using nodes containing left and right child references. A complete binary tree allows a simpler representation. Breadth-first traversal visits nodes level by level, from left to right. If we store the nodes of a complete binary tree in this order, their positions form a continuous sequence with no gaps.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[1,3,4],"caption":"Level-order numbering gives the array representation of a complete binary tree."}
 ~~~
 
-The array is the tree's representation. We do not need to allocate a separate tree alongside it.
-
-Because the shape is fixed by the number of elements, the position of a node determines the positions of its children.
-
-Consider the nodes at index 1 and index 2. Their children occupy positions 3 and 4, then positions 5 and 6. Each new parent accounts for two more child positions.
+The array is the tree's representation. We do not need to allocate a separate tree alongside it. Because the shape is fixed by the number of elements, the position of a node determines the positions of its children. Consider the nodes at index 1 and index 2. Their children occupy positions 3 and 4, then positions 5 and 6. Each new parent accounts for two more child positions.
 
 Write the child positions in a table:
 
@@ -274,11 +242,7 @@ Appending a value to the array creates the next available position in the comple
 {"values":[10,5,8,4,1,3,2],"highlight":[6],"caption":"Appending a value fills the next available tree position."}
 ~~~
 
-Similarly, removing the last array element removes the rightmost node on the deepest level.
-
-Both operations preserve completeness. However, appending a value does not necessarily preserve the heap ordering rule.
-
-This distinction will be important when we implement priority queue operations.
+Similarly, removing the last array element removes the rightmost node on the deepest level. Both operations preserve completeness. However, appending a value does not necessarily preserve the heap ordering rule. This distinction will be important when we implement priority queue operations.
 
 ### Expressing the heap property in an array
 
@@ -295,9 +259,7 @@ A_{\lfloor(i-1)/2\rfloor}\ge A_i,
 \qquad 1\le i<n.
 $$
 
-A min-heap reverses this inequality.
-
-Checking the heap property requires only the array and its length. No child references are needed.
+A min-heap reverses this inequality. Checking the heap property requires only the array and its length. No child references are needed.
 
 ## D. Repairing a heap: sift down
 
@@ -309,11 +271,7 @@ Suppose both child subtrees of a node are valid max-heaps, but the node itself v
 {"values":[4,10,8,5,1,3,2],"highlight":[0,1,2],"caption":"Both child subtrees are heaps, but their parent is too small."}
 ~~~
 
-We want to repair the entire subtree without rebuilding either of its child subtrees.
-
-The operation that performs this repair is called sift down.
-
-Which child should we swap with 4? If we choose 8, the new root is still smaller than 10. Choosing the larger child, 10, establishes the correct ordering at the root.
+We want to repair the entire subtree without rebuilding either of its child subtrees. The operation that performs this repair is called sift down. Which child should we swap with 4? If we choose 8, the new root is still smaller than 10. Choosing the larger child, 10, establishes the correct ordering at the root.
 
 ~~~heap
 {"values":[10,4,8,5,1,3,2],"highlight":[1,3],"caption":"After swapping 4 and 10. The violation has moved down one level."}
@@ -335,11 +293,7 @@ The child subtrees must already be heaps before the operation begins.
 
 ### The algorithm
 
-At each step, identify the larger existing child.
-
-If the current value is at least as large as that child, the heap property is satisfied and the repair is complete.
-
-Otherwise, swap the two values and continue from the child's position.
+At each step, identify the larger existing child. If the current value is at least as large as that child, the heap property is satisfied and the repair is complete. Otherwise, swap the two values and continue from the child's position.
 
 ~~~pseudocode
 PROCEDURE sift_down(A, i)
@@ -359,9 +313,7 @@ PROCEDURE sift_down(A, i)
         i ← child
 ~~~
 
-The loop condition guarantees that a left child exists.
-
-A right child may not exist, so we check its index before reading its value.
+The loop condition guarantees that a left child exists. A right child may not exist, so we check its index before reading its value.
 
 ### Why sift down works
 
@@ -382,11 +334,7 @@ Sift down does not repair an arbitrary unordered subtree. It assumes that both c
 
 ### Counting the work
 
-Each iteration performs a constant number of comparisons and at most one swap.
-
-After a swap, the current position moves one level deeper into the tree.
-
-If the subtree has height $t$, sift down requires at most $t$ downward moves. Its running time is therefore $O(t+1)$.
+Each iteration performs a constant number of comparisons and at most one swap. After a swap, the current position moves one level deeper into the tree. If the subtree has height $t$, sift down requires at most $t$ downward moves. Its running time is therefore $O(t+1)$.
 
 Since a complete binary tree has logarithmic height, the worst-case running time for a single sift-down operation is
 
@@ -402,9 +350,7 @@ Sift down can repair a subtree when both of its child subtrees are already heaps
 
 ### Starting with the smallest subtrees
 
-Every leaf is already a valid heap because it has no children. This gives us a starting point. We can repair the internal nodes from the bottom upwards, ensuring that both child subtrees are heaps before repairing their parent.
-
-This is similar to computing subtree heights using postorder traversal. However, the array representation lets us process the nodes in reverse index order without using recursion.
+Every leaf is already a valid heap because it has no children. This gives us a starting point. We can repair the internal nodes from the bottom upwards, ensuring that both child subtrees are heaps before repairing their parent. This is similar to computing subtree heights using postorder traversal. However, the array representation lets us process the nodes in reverse index order without using recursion.
 
 ### Finding the last parent
 
@@ -483,9 +429,7 @@ The displaced value has reached a leaf, so no further repair is needed.
 {"values":[4,10,8,5,1,3,2],"highlight":[1,3,4],"caption":"Compare the value 10 with its children, 5 and 1."}
 ~~~
 
-The value 10 is already larger than both children. No swap is needed.
-
-Both subtrees below the root are now valid max-heaps.
+The value 10 is already larger than both children. No swap is needed. Both subtrees below the root are now valid max-heaps.
 
 **Step 3: Repair the subtree rooted at index 0.**
 
@@ -499,9 +443,7 @@ The larger child is 10, so swap it with 4.
 {"values":[10,4,8,5,1,3,2],"highlight":[0,1],"caption":"The ordering at the root is repaired, but 4 may still violate the heap property."}
 ~~~
 
-Continue sifting down from index 1.
-
-The value 4 is smaller than its child 5, so swap them.
+Continue sifting down from index 1. The value 4 is smaller than its child 5, so swap them.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[1,3],"caption":"The displaced value reaches a leaf. The entire tree is now a max-heap."}
@@ -524,9 +466,7 @@ PROCEDURE build_max_heap(A)
         sift_down(A, i)
 ~~~
 
-The algorithm modifies the given array in place.
-
-For an empty array or an array containing one element, there are no internal nodes, so the loop performs no iterations.
+The algorithm modifies the given array in place. For an empty array or an array containing one element, there are no internal nodes, so the loop performs no iterations.
 
 ### Why the algorithm works
 
@@ -574,9 +514,7 @@ However, this overestimates the work. Most nodes cannot move all the way down th
 
 The height of a node is the maximum number of edges from that node to a descendant leaf. This height determines how far a value can move during sift down.
 
-Consider a perfect binary tree. Approximately half its nodes are leaves, a quarter are parents of leaves, and an eighth are one level above those parents.
-
-As the possible repair distance increases, the number of nodes that can incur that cost decreases geometrically.
+Consider a perfect binary tree. Approximately half its nodes are leaves, a quarter are parents of leaves, and an eighth are one level above those parents. As the possible repair distance increases, the number of nodes that can incur that cost decreases geometrically.
 
 ~~~tikz Maximum sift-down work at different subtree heights
 \begin{tikzpicture}
@@ -662,13 +600,7 @@ These are two ways of counting the same possible work.
 \end{tikzpicture}
 ~~~
 
-Each square represents one possible downward move.
-
-Counting across the rows gives the maximum repair cost of each node. Counting down the columns gives the number of nodes that can perform each additional move.
-
-A particular sift-down operation may stop earlier, so this is an upper bound rather than an exact count of the swaps performed.
-
-Counting by distance will give us a simpler expression for a tree of arbitrary size.
+Each square represents one possible downward move. Counting across the rows gives the maximum repair cost of each node. Counting down the columns gives the number of nodes that can perform each additional move. A particular sift-down operation may stop earlier, so this is an upper bound rather than an exact count of the swaps performed. Counting by distance will give us a simpler expression for a tree of arbitrary size.
 
 ### Generalising the count
 
@@ -849,9 +781,7 @@ The total number of downward moves across the entire construction is at most lin
 
 ### Counting the remaining work
 
-Counting swaps alone is not sufficient to determine the running time.
-
-A sift-down call also performs comparisons, even if the current value is already in a valid position.
+Counting swaps alone is not sufficient to determine the running time. A sift-down call also performs comparisons, even if the current value is already in a valid position.
 
 The construction algorithm calls sift down on each of the
 
@@ -901,9 +831,7 @@ This is a tight bound for the algorithm, regardless of whether the initial array
 
 ### Auxiliary space
 
-The construction algorithm rearranges the original array.
-
-Sift down uses a fixed number of variables and does not allocate additional nodes or arrays. The outer construction loop also requires only a fixed number of variables.
+The construction algorithm rearranges the original array. Sift down uses a fixed number of variables and does not allocate additional nodes or arrays. The outer construction loop also requires only a fixed number of variables.
 
 The auxiliary space complexity is therefore
 
@@ -915,29 +843,17 @@ The array itself occupies $\Theta(n)$ space, but this is the storage for the inp
 
 ### Comparing construction methods
 
-Another way to construct a heap is to begin with an empty heap and insert the elements individually.
-
-Each insertion may require moving the new value towards the root, a distance of at most logarithmic length.
-
-Over $n$ insertions, the worst-case running time is $\Theta(n\log n)$.
-
-We will develop this insertion operation in the next lesson.
+Another way to construct a heap is to begin with an empty heap and insert the elements individually. Each insertion may require moving the new value towards the root, a distance of at most logarithmic length. Over $n$ insertions, the worst-case running time is $\Theta(n\log n)$. We will develop this insertion operation in the next lesson.
 
 | Construction method | Worst-case time |
 | --- | --- |
 | Repeated insertion | $\Theta(n\log n)$ |
 | Bottom-up construction | $\Theta(n)$ |
 
-Bottom-up construction is preferable when all the initial values are already available.
-
-Repeated insertion is useful when values arrive over time and the heap property must be maintained after each arrival.
+Bottom-up construction is preferable when all the initial values are already available. Repeated insertion is useful when values arrive over time and the heap property must be maintained after each arrival.
 
 ::: note
-A logarithmic upper bound for an individual operation does not imply that performing $n$ such operations must take $\Theta(n\log n)$ time.
-
-For bottom-up heap construction, the maximum cost of each sift-down call depends on its starting position.
-
-Counting the work across all positions gives a tighter linear bound.
+A logarithmic upper bound for an individual operation does not imply that performing $n$ such operations must take $\Theta(n\log n)$ time. For bottom-up heap construction, the maximum cost of each sift-down call depends on its starting position. Counting the work across all positions gives a tighter linear bound.
 :::
 
 ## G. Implementations
@@ -1077,15 +993,11 @@ assert is_max_heap(negative)
 assert negative[0] == -1
 ~~~
 
-Python's `range(start, stop, step)` excludes the stopping value. Using a stopping value of -1 and a step of -1 allows the loop to process index 0 before terminating.
-
-The list is mutable, so both functions modify the original list.
+Python's `range(start, stop, step)` excludes the stopping value. Using a stopping value of -1 and a step of -1 allows the loop to process index 0 before terminating. The list is mutable, so both functions modify the original list.
 
 ### Standard library construction
 
-We do not normally need to implement heap construction ourselves.
-
-Both C++ and Python provide library functions for rearranging an existing array into a heap.
+We do not normally need to implement heap construction ourselves. Both C++ and Python provide library functions for rearranging an existing array into a heap.
 
 | Operation | C++ | Python |
 | --- | --- | --- |
@@ -1148,19 +1060,13 @@ heapq.heapify_max(a)
 All these construction functions rearrange the existing array in place and take linear time.
 
 ::: note
-A heap is not a unique arrangement of its values.
-
-Different correct construction algorithms may produce different arrays containing the same elements.
-
-We should generally test whether the heap property holds rather than expect a particular arrangement.
+A heap is not a unique arrangement of its values. Different correct construction algorithms may produce different arrays containing the same elements. We should generally test whether the heap property holds rather than expect a particular arrangement.
 :::
 
 For further reference, see [C++ make_heap](https://en.cppreference.com/w/cpp/algorithm/make_heap) and [Python heapq](https://docs.python.org/3/library/heapq.html).
 
 
-We can now convert an arbitrary array into a valid binary heap in linear time. However, rebuilding the entire heap whenever a value arrives or leaves would require linear work after every update.
-
-The complete tree shape and the heap property allow us to do better.
+We can now convert an arbitrary array into a valid binary heap in linear time. However, rebuilding the entire heap whenever a value arrives or leaves would require linear work after every update. The complete tree shape and the heap property allow us to do better.
 
 In the next lesson, we will use sift down and a complementary operation called sift up to maintain an existing heap in logarithmic time. These operations allow a heap to implement a priority queue.
 

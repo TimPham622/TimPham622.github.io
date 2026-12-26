@@ -50,9 +50,7 @@ The worst-case time is $\Theta(n)$, just as with linear search in an ordinary ar
 
 ## B. Maps and sets
 
-A map associates keys with values; a set records membership.
-
-An abstract data type describes what operations are available, independently of how they are implemented. Maps and sets are also abstract data types. Instead of selecting entries according to their position or arrival order, we identify entries by key.
+A map associates keys with values; a set records membership. An abstract data type describes what operations are available, independently of how they are implemented. Maps and sets are also abstract data types. Instead of selecting entries according to their position or arrival order, we identify entries by key.
 
 ::: definition Map
 A map associates each distinct key with one value. It resembles a mathematical function defined over a collection of stored keys.
@@ -137,9 +135,7 @@ Imagine a different school where student IDs are consecutive integers from 0 to 
 
 Reading one indexed cell takes constant time. Inserting or removing a value also changes just one cell.
 
-For ID 4, read cell 4 and return 42. There is no need to compare the ID with the keys in cells 0, 1, 2 or 3. To change the locker for ID 4, replace the contents of cell 4. If ID 3 has no locker, its cell needs a special marker for an unused position.
-
-This approach is called direct addressing: the key itself gives the address (array index) of the value.
+For ID 4, read cell 4 and return 42. There is no need to compare the ID with the keys in cells 0, 1, 2 or 3. To change the locker for ID 4, replace the contents of cell 4. If ID 3 has no locker, its cell needs a special marker for an unused position. This approach is called direct addressing: the key itself gives the address (array index) of the value.
 
 But suppose IDs can be any integer from 0 to 999,999, even if the school has only a small number of students. We would need a million positions regardless of how many are used.
 
@@ -286,11 +282,7 @@ $$
 The two strings reach different home indices in this example. Changing the base or table capacity may cause them to collide.
 :::
 
-The base 31 is a choice for this teaching function. It does not guarantee a good distribution for every collection of strings.
-
-For a string of length $L$, this procedure processes every character once, taking $\Theta(L)$ time and $\Theta(1)$ auxiliary space.
-
-When we describe hash table operations as taking expected constant time, we usually assume fixed-size keys and constant-cost hashing and equality comparisons. For longer strings, these costs must be accounted for separately.
+The base 31 is a choice for this teaching function. It does not guarantee a good distribution for every collection of strings. For a string of length $L$, this procedure processes every character once, taking $\Theta(L)$ time and $\Theta(1)$ auxiliary space. When we describe hash table operations as taking expected constant time, we usually assume fixed-size keys and constant-cost hashing and equality comparisons. For longer strings, these costs must be accounted for separately.
 
 ## F. From a key to a value
 

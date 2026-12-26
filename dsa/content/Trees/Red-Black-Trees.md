@@ -4,9 +4,7 @@ order: 45
 description: Understand colour rules, left-leaning red-black balancing, insertion, deletion and comparison with AVL trees.
 ---
 
-The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how we can maintain a binary search tree's balance by comparing the heights of its subtrees. A red-black tree keeps track of balance differently: instead of storing a height or balance factor, each node has a colour.
-
-The colours impose rules on the paths through the tree. These rules allow more variation in shape than an AVL tree, while still keeping its height logarithmic.
+The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how we can maintain a binary search tree's balance by comparing the heights of its subtrees. A red-black tree keeps track of balance differently: instead of storing a height or balance factor, each node has a colour. The colours impose rules on the paths through the tree. These rules allow more variation in shape than an AVL tree, while still keeping its height logarithmic.
 
 ## A. Why colours help
 
@@ -39,9 +37,7 @@ Equal black counts alone would not be enough to keep the tree balanced. We could
 - Every path from a given node to a missing child contains the same number of black nodes.
 :::
 
-Missing children are conceptual black leaves. We can represent them with the usual null pointers or references rather than allocating additional nodes.
-
-In the example above, all paths from 8 to a missing child have the same black count. The same must also be true when starting at any other node, such as 4.
+Missing children are conceptual black leaves. We can represent them with the usual null pointers or references rather than allocating additional nodes. In the example above, all paths from 8 to a missing child have the same black count. The same must also be true when starting at any other node, such as 4.
 
 ## B. Height and the black-node count
 
@@ -121,9 +117,7 @@ The height is therefore $O(\log n)$ for growing $n$. Searching a red-black tree 
 
 As in AVL trees, rotations change the shape of the tree without changing its inorder sequence. Red-black trees also adjust node colours during these rotations.
 
-There are several ways to implement red-black balancing. Here we use a left-leaning red-black tree (LLRB), which has an additional rule: a red node must be a left child once an operation is complete.
-
-We can think of a black node and its red left child as a single group containing two ordered keys. The group still contributes just one black node to any path through it. This interpretation will help us understand both insertion and deletion.
+There are several ways to implement red-black balancing. Here we use a left-leaning red-black tree (LLRB), which has an additional rule: a red node must be a left child once an operation is complete. We can think of a black node and its red left child as a single group containing two ordered keys. The group still contributes just one black node to any path through it. This interpretation will help us understand both insertion and deletion.
 
 ~~~tikz A black node and its red left child represent a group of two ordered keys
 \begin{tikzpicture}
@@ -205,9 +199,7 @@ If a black node has two red children, we can change the parent to red and both c
 
 Every path through these three nodes still contains one black node, but that black node is now one level lower. The red parent may create another violation higher up the tree, so we continue checking as we return through the recursive calls.
 
-A colour flip also works in reverse: a red parent with two black children becomes a black parent with two red children. This reverse operation will be useful during deletion.
-
-The following helper functions carry out the rotations and colour flips. We use `is_red` rather than directly reading a node's colour because a missing child must be treated as black.
+A colour flip also works in reverse: a red parent with two black children becomes a black parent with two red children. This reverse operation will be useful during deletion. The following helper functions carry out the rotations and colour flips. We use `is_red` rather than directly reading a node's colour because a missing child must be treated as black.
 
 ~~~pseudocode
 FUNCTION is_red(node)
@@ -496,9 +488,7 @@ The intermediate states temporarily violate the red-link rules. The complete seq
 
 ### Preparing the branch
 
-The previous examples are both cases of `move_red_left`. It performs a colour flip and, if the right sibling has a red left child, borrows a key through the two rotations and another flip.
-
-The `move_red_right` helper has a similar purpose when descending right. Because red links lean left, its sequence of rotations is different.
+The previous examples are both cases of `move_red_left`. It performs a colour flip and, if the right sibling has a red left child, borrows a key through the two rotations and another flip. The `move_red_right` helper has a similar purpose when descending right. Because red links lean left, its sequence of rotations is different.
 
 ~~~pseudocode
 FUNCTION move_red_left(node)
@@ -607,9 +597,7 @@ An AVL tree imposes a stricter height condition, which can result in shorter sea
 
 ## G. Implementations
 
-The following implementations use distinct integer keys and the same functions as the pseudocode. As with our AVL implementation, insertions and deletions return the new root of the tree because a rotation may change it. Assign that return value back to `root`.
-
-Searching, finding the minimum and performing an inorder traversal use the ordinary BST algorithms. The balancing rules only change how we insert and remove keys.
+The following implementations use distinct integer keys and the same functions as the pseudocode. As with our AVL implementation, insertions and deletions return the new root of the tree because a rotation may change it. Assign that return value back to `root`. Searching, finding the minimum and performing an inorder traversal use the ordinary BST algorithms. The balancing rules only change how we insert and remove keys.
 
 Each tree stores $O(n)$ nodes. The recursive update algorithms use $O(\log n)$ auxiliary space for their call stacks for a nonempty tree. The tests check both ordering and colour properties after updates, rather than relying on sorted output alone. These checks take linear time and are separate from the normal operations.
 

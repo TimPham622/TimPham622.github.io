@@ -7,9 +7,7 @@ description: Learn tree structure, traversal, binary search trees and AVL balanc
 
 In the previous chapter, we used hash tables to retrieve information associated with particular keys. However, hash tables do not generally maintain keys in sorted order. Operations such as finding the smallest key, finding the next larger key or retrieving keys within a range require a different approach.
 
-Additionally, a linked list connects nodes in a sequence. Instead of having each node lead to the next one, we can allow a node to lead to several other nodes, forming a branching structure called a tree.
-
-A tree is a connected structure without cycles. In this chapter, we focus on rooted trees, where one node acts as the starting point and the remaining nodes are organised into branches below it.
+Additionally, a linked list connects nodes in a sequence. Instead of having each node lead to the next one, we can allow a node to lead to several other nodes, forming a branching structure called a tree. A tree is a connected structure without cycles. In this chapter, we focus on rooted trees, where one node acts as the starting point and the remaining nodes are organised into branches below it.
 
 A binary search tree arranges keys according to their relative order. Smaller keys belong in the left subtree and larger keys belong in the right subtree. This allows us to eliminate entire branches when searching for a key.
 ~~~tikz A binary search tree with seven nodes
@@ -36,8 +34,4 @@ The efficiency of these operations depends on the height of the tree. A poorly a
 | Hash table | Keys mapped to storage positions | Expected constant-time key lookup |
 | Balanced binary search tree | Nodes arranged in ordered branches | Efficient key lookup and ordered operations |
 
-Throughout this chapter, we will build on [recursion](/DSA-Guide/Recursion/), linked nodes, stacks and queues, and algorithm analysis.
-
-When we reach Heaps in the next chapter, we will see how a different ordering rule allows binary trees to support priority-based operations.
-
-For interactive practice, try [VisuAlgo's binary search tree and AVL tree demonstrations](https://visualgo.net/en/bst).
+Throughout this chapter, we will build on [recursion](/DSA-Guide/Recursion/), linked nodes, stacks and queues, and algorithm analysis. When we reach Heaps in the next chapter, we will see how a different ordering rule allows binary trees to support priority-based operations. For interactive practice, try [VisuAlgo's binary search tree and AVL tree demonstrations](https://visualgo.net/en/bst).

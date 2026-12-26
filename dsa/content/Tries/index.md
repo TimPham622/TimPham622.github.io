@@ -4,13 +4,7 @@ group: Data structures
 order: 11
 ---
 
-A hash table can efficiently determine whether a complete key exists.
-
-However, suppose we type `ca` into a search box and want to find every stored word beginning with those letters.
-
-A hash table does not organise keys according to their common beginnings.
-
-A trie is a tree structure that stores strings by sharing their common prefixes.
+A hash table can efficiently determine whether a complete key exists. However, suppose we type `ca` into a search box and want to find every stored word beginning with those letters. A hash table does not organise keys according to their common beginnings. A trie is a tree structure that stores strings by sharing their common prefixes.
 
 ## A. Sharing prefixes
 
@@ -18,11 +12,7 @@ A trie is a tree structure that stores strings by sharing their common prefixes.
 A prefix of a string consists of its first zero or more characters.
 :::
 
-For example, the prefixes of `cat` are `""`, `c`, `ca` and `cat`.
-
-The words `cat`, `car` and `care` all share the prefix `ca`.
-
-Instead of storing a separate path for each word, we can share the first two character positions and branch only when the next characters differ.
+For example, the prefixes of `cat` are `""`, `c`, `ca` and `cat`. The words `cat`, `car` and `care` all share the prefix `ca`. Instead of storing a separate path for each word, we can share the first two character positions and branch only when the next characters differ.
 
 ~~~tikz Trie containing cat, car, care and dog; highlighted nodes mark complete words
 \begin{tikzpicture}
@@ -61,9 +51,7 @@ For example, the node representing `car` is terminal even though it has a child 
 
 ### Representing a trie node
 
-Unlike a binary tree, a trie node may have many children.
-
-Each child is identified by the next character in the string.
+Unlike a binary tree, a trie node may have many children. Each child is identified by the next character in the string.
 
 ~~~pseudocode
 NODE
@@ -71,9 +59,7 @@ NODE
     terminal ← false
 ~~~
 
-The [Trees chapter](/DSA-Guide/Trees/) provides the branching structure, while the [Hash Tables chapter](/DSA-Guide/Hash-Tables/) provides a way to associate characters with child nodes.
-
-For a small fixed alphabet, we can also store children in an array indexed by character.
+The [Trees chapter](/DSA-Guide/Trees/) provides the branching structure, while the [Hash Tables chapter](/DSA-Guide/Hash-Tables/) provides a way to associate characters with child nodes. For a small fixed alphabet, we can also store children in an array indexed by character.
 
 ## B. Inserting and searching
 
@@ -118,9 +104,7 @@ Exact membership requires the endpoint to be terminal. Prefix membership require
 
 ## C. Autocomplete
 
-Autocomplete finds stored words extending a given prefix. First, follow the prefix from the root. If the path does not exist, there are no matching words.
-
-Otherwise, perform a depth-first traversal of the subtree rooted at the prefix's endpoint.
+Autocomplete finds stored words extending a given prefix. First, follow the prefix from the root. If the path does not exist, there are no matching words. Otherwise, perform a depth-first traversal of the subtree rooted at the prefix's endpoint.
 
 ~~~tikz The subtree containing all words beginning with ca
 \begin{tikzpicture}
@@ -144,13 +128,7 @@ Otherwise, perform a depth-first traversal of the subtree rooted at the prefix's
 \end{tikzpicture}
 ~~~
 
-Whenever we encounter a terminal node, report the word represented by its path.
-
-For the prefix `ca`, the matching words are `car`, `care` and `cat`.
-
-Visiting children in character order produces alphabetical results.
-
-A real autocomplete system may rank suggestions by popularity instead. The trie helps identify the matching candidates; ranking is a separate operation.
+Whenever we encounter a terminal node, report the word represented by its path. For the prefix `ca`, the matching words are `car`, `care` and `cat`. Visiting children in character order produces alphabetical results. A real autocomplete system may rank suggestions by popularity instead. The trie helps identify the matching candidates; ranking is a separate operation.
 
 ~~~context
 {

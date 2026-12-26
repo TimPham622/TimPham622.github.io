@@ -31,9 +31,7 @@ FUNCTION h(x)
 
 When we call `f(2)`, the function calls `g(2)` before it can complete its calculation. The call to `f` is temporarily suspended while `g` executes. Similarly, when `g(2)` calls `h(2)`, it must wait for the result before continuing.
 
-The program needs to remember the state of each unfinished call. A **stack frame**, also known as a call frame, represents one invocation of a function. It keeps track of information such as the call's parameters, local variables and where execution should resume.
-
-In the usual call stack model, each new function call adds a frame to the top of the stack. When the function returns, its frame is removed and execution resumes in the caller.
+The program needs to remember the state of each unfinished call. A **stack frame**, also known as a call frame, represents one invocation of a function. It keeps track of information such as the call's parameters, local variables and where execution should resume. In the usual call stack model, each new function call adds a frame to the top of the stack. When the function returns, its frame is removed and execution resumes in the caller.
 
 ~~~tikz Active stack frames while h(2) executes, with the newest call at the top
 \begin{tikzpicture}
@@ -64,9 +62,7 @@ FUNCTION factorial(n)
     RETURN n × factorial(n - 1)
 ~~~
 
-When `factorial(3)` calls `factorial(2)`, the original call has not yet finished. It still needs to multiply the returned value by 3.
-
-Although both calls execute the same function, they have separate stack frames. The parameter $n$ in the original call remains 3, while the newer call has its own value of $n=2$. As further recursive calls are made, more frames are added to the call stack until we reach the base case.
+When `factorial(3)` calls `factorial(2)`, the original call has not yet finished. It still needs to multiply the returned value by 3. Although both calls execute the same function, they have separate stack frames. The parameter $n$ in the original call remains 3, while the newer call has its own value of $n=2$. As further recursive calls are made, more frames are added to the call stack until we reach the base case.
 
 ~~~tikz Four active call frames at the base case of factorial(3), with factorial(0) on top
 \begin{tikzpicture}
@@ -86,11 +82,7 @@ At this point, all four calls are active, meaning that they have started but hav
 
 ## B. Unwinding
 
-Once a recursive call returns, its caller can resume execution from where it previously stopped.
-
-In our factorial example, `factorial(0)` reaches the base case and returns 1. Its frame is removed from the call stack, leaving `factorial(1)` at the top. This call can now compute $1 \cdot 1$ and return 1. Then `factorial(2)` resumes and returns 2, and finally `factorial(3)` returns 6.
-
-The process of returning through unfinished function calls and removing their frames from the call stack is known as **unwinding**.
+Once a recursive call returns, its caller can resume execution from where it previously stopped. In our factorial example, `factorial(0)` reaches the base case and returns 1. Its frame is removed from the call stack, leaving `factorial(1)` at the top. This call can now compute $1 \cdot 1$ and return 1. Then `factorial(2)` resumes and returns 2, and finally `factorial(3)` returns 6. The process of returning through unfinished function calls and removing their frames from the call stack is known as **unwinding**.
 
 ~~~tikz Three successive stack states during unwinding, with the returned values one and two shown between them
 \begin{tikzpicture}
@@ -131,9 +123,7 @@ When we call `trace(3)`, the output is:
 3 2 1 1 2 3
 ~~~
 
-The first half of the output is produced as new frames are added to the call stack. The second half is produced as the stack unwinds. The value zero is never printed because the base case returns before either PRINT instruction.
-
-Notice that the values appear in reverse order during unwinding. This follows from the LIFO behaviour of the call stack.
+The first half of the output is produced as new frames are added to the call stack. The second half is produced as the stack unwinds. The value zero is never printed because the base case returns before either PRINT instruction. Notice that the values appear in reverse order during unwinding. This follows from the LIFO behaviour of the call stack.
 
 The position of an instruction relative to a recursive call determines when that instruction executes. We will make use of this behaviour when exploring tree traversal and backtracking in later chapters.
 
@@ -149,9 +139,7 @@ $$
 n,\ n-1,\ n-2,\ \ldots,\ 1,\ 0
 $$
 
-There are therefore $n+1$ active frames at the deepest point of the recursion. Assuming each frame requires a constant amount of memory, the auxiliary space complexity is $\Theta(n)$.
-
-There are also $n+1$ calls in total. Each performs a constant amount of work outside its recursive call, assuming constant-cost arithmetic. The time complexity is therefore $\Theta(n)$.
+There are therefore $n+1$ active frames at the deepest point of the recursion. Assuming each frame requires a constant amount of memory, the auxiliary space complexity is $\Theta(n)$. There are also $n+1$ calls in total. Each performs a constant amount of work outside its recursive call, assuming constant-cost arithmetic. The time complexity is therefore $\Theta(n)$.
 
 ### Total calls and maximum recursion depth
 
@@ -192,9 +180,7 @@ Time complexity depends on the total work performed across all calls. Call stack
 
 In the previous lesson, we established that every chain of recursive calls must eventually reach a stopping condition. However, even a correctly terminating recursive algorithm can require more stack space than the implementation allows.
 
-Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting the available stack space can cause the program to fail.
-
-An algorithm can therefore be mathematically correct but still fail on a sufficiently large input. When choosing between recursion and iteration, we need to consider the resources required by each approach.
+Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting the available stack space can cause the program to fail. An algorithm can therefore be mathematically correct but still fail on a sufficiently large input. When choosing between recursion and iteration, we need to consider the resources required by each approach.
 
 ~~~context
 {
@@ -231,9 +217,7 @@ FUNCTION factorial_iterative(n)
     RETURN result
 ~~~
 
-Rather than keeping unfinished multiplications in separate stack frames, the iterative implementation maintains a single variable containing the product calculated so far.
-
-Both implementations perform a linear number of multiplications, but their auxiliary space requirements differ.
+Rather than keeping unfinished multiplications in separate stack frames, the iterative implementation maintains a single variable containing the product calculated so far. Both implementations perform a linear number of multiplications, but their auxiliary space requirements differ.
 
 | Implementation | Time complexity | Auxiliary space |
 | --- | --- | --- |
@@ -246,11 +230,7 @@ In this example, iteration reduces the auxiliary space because we can represent 
 
 ### Replacing the call stack with an explicit stack
 
-Replacing recursion with iteration does not always eliminate the memory required to store unfinished work.
-
-Recall our `trace` procedure. Each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns.
-
-We can reproduce the same behaviour by explicitly storing those values in a stack.
+Replacing recursion with iteration does not always eliminate the memory required to store unfinished work. Recall our `trace` procedure. Each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns. We can reproduce the same behaviour by explicitly storing those values in a stack.
 
 ~~~pseudocode
 PROCEDURE trace_iterative(n)
@@ -273,17 +253,11 @@ Assuming efficient stack operations, the two implementations have the following 
 
 The recursive implementation relies on the language's call stack, while the iterative implementation manages its own stack.
 
-For this particular example, we could also reproduce the output using two ordinary loops with constant auxiliary space. The purpose of the explicit stack here is to demonstrate how we can reproduce recursive execution ourselves.
-
-In more complex algorithms, such as tree traversal, the information required to resume unfinished work may not be so easily reconstructed. We can use an explicit stack to retain that information without relying on recursive calls.
+For this particular example, we could also reproduce the output using two ordinary loops with constant auxiliary space. The purpose of the explicit stack here is to demonstrate how we can reproduce recursive execution ourselves. In more complex algorithms, such as tree traversal, the information required to resume unfinished work may not be so easily reconstructed. We can use an explicit stack to retain that information without relying on recursive calls.
 
 ## E. Implementations
 
-The following implementations demonstrate the two approaches to replacing recursion with iteration: maintaining an accumulated result and storing unfinished work explicitly.
-
-For the trace functions, we collect the values in an output array rather than printing them so that we can compare the results of both implementations. Our auxiliary space comparisons exclude the memory required to store that output.
-
-We assume that all inputs are nonnegative integers. For C++, we also assume that all intermediate arithmetic results fit within the chosen numeric type.
+The following implementations demonstrate the two approaches to replacing recursion with iteration: maintaining an accumulated result and storing unfinished work explicitly. For the trace functions, we collect the values in an output array rather than printing them so that we can compare the results of both implementations. Our auxiliary space comparisons exclude the memory required to store that output. We assume that all inputs are nonnegative integers. For C++, we also assume that all intermediate arithmetic results fit within the chosen numeric type.
 
 ### C++17
 

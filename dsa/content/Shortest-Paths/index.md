@@ -4,11 +4,7 @@ group: Algorithms
 order: 25
 ---
 
-In [Graphs and graph searching](/DSA-Guide/Graphs/), we used breadth-first search to find paths containing the fewest edges. When edges have different weights, the path containing the fewest edges may no longer be the cheapest.
-
-We must instead compare the total weights of different routes.
-
-In this chapter, we will develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
+In [Graphs and graph searching](/DSA-Guide/Graphs/), we used breadth-first search to find paths containing the fewest edges. When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we will develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
 
 ## A. Weighted distances and relaxation
 
@@ -37,9 +33,7 @@ There are several possible routes from A to D.
 | A → C → D | 2 | 10 |
 | A → C → B → D | 3 | 6 |
 
-The cheapest path contains more edges than either of the other paths.
-
-Breadth-first search cannot distinguish between these routes using edge counts alone.
+The cheapest path contains more edges than either of the other paths. Breadth-first search cannot distinguish between these routes using edge counts alone.
 
 ### Path costs
 
@@ -55,15 +49,11 @@ $$
 w(P)=\sum_{i=0}^{k-1}w(v_i,v_{i+1}).
 $$
 
-A shortest path is a path with the minimum possible total weight.
-
-The term shortest refers to cost rather than necessarily physical distance.
+A shortest path is a path with the minimum possible total weight. The term shortest refers to cost rather than necessarily physical distance.
 
 ### Tentative distances
 
-As in breadth-first search, we maintain a distance array. However, discovering a vertex for the first time does not necessarily establish its shortest distance.
-
-We use `dist[v]` to store the cheapest route to vertex v found so far.
+As in breadth-first search, we maintain a distance array. However, discovering a vertex for the first time does not necessarily establish its shortest distance. We use `dist[v]` to store the cheapest route to vertex v found so far.
 
 Initially,
 
@@ -80,9 +70,7 @@ and every other distance is infinity.
 | C | $\infty$ |
 | D | $\infty$ |
 
-Infinity indicates that no route to the vertex has been discovered.
-
-As the search progresses, these estimates may decrease.
+Infinity indicates that no route to the vertex has been discovered. As the search progresses, these estimates may decrease.
 
 ### Relaxation
 
@@ -153,9 +141,7 @@ As in BFS, the parent array records the preceding vertex on the best route found
 
 ### Choosing an order
 
-Relaxation tells us how to improve a distance estimate. It does not tell us which edges should be relaxed first, or when a distance can be considered final.
-
-These are the questions that distinguish shortest-path algorithms.
+Relaxation tells us how to improve a distance estimate. It does not tell us which edges should be relaxed first, or when a distance can be considered final. These are the questions that distinguish shortest-path algorithms.
 
 | Algorithm | Approach |
 | --- | --- |
@@ -165,19 +151,11 @@ These are the questions that distinguish shortest-path algorithms.
 
 ## B. Dijkstra's algorithm
 
-BFS uses a queue to process vertices in increasing distance from the starting vertex. This works because traversing any edge increases the distance by exactly one.
-
-When edges have different weights, vertices discovered earlier may have greater distances than vertices discovered later.
-
-We therefore need a different rule for selecting the next vertex.
-
-Dijkstra's algorithm repeatedly selects the vertex with the smallest tentative distance.
+BFS uses a queue to process vertices in increasing distance from the starting vertex. This works because traversing any edge increases the distance by exactly one. When edges have different weights, vertices discovered earlier may have greater distances than vertices discovered later. We therefore need a different rule for selecting the next vertex. Dijkstra's algorithm repeatedly selects the vertex with the smallest tentative distance.
 
 ### From a queue to a priority queue
 
-A queue processes vertices in their order of discovery. A minimum-priority queue processes entries according to their priorities.
-
-For Dijkstra's algorithm, the priority of a vertex is its tentative distance.
+A queue processes vertices in their order of discovery. A minimum-priority queue processes entries according to their priorities. For Dijkstra's algorithm, the priority of a vertex is its tentative distance.
 
 | Algorithm | Storage structure | Next vertex |
 | --- | --- | --- |
@@ -188,21 +166,11 @@ We can implement the priority queue using the binary heap developed in [Heaps](/
 
 ### Settling a vertex
 
-When every edge has a nonnegative weight, Dijkstra can permanently finalise a vertex when it is selected with the smallest tentative distance.
-
-We say that the vertex has been settled.
-
-Its distance will not improve during the remainder of the algorithm. This is the greedy choice.
-
-After settling a vertex, relax every outgoing edge to improve the distances of its neighbours.
+When every edge has a nonnegative weight, Dijkstra can permanently finalise a vertex when it is selected with the smallest tentative distance. We say that the vertex has been settled. Its distance will not improve during the remainder of the algorithm. This is the greedy choice. After settling a vertex, relax every outgoing edge to improve the distances of its neighbours.
 
 ### Following the algorithm
 
-Return to the weighted graph from Section A.
-
-Initially, A has distance 0 and every other vertex has distance infinity.
-
-After settling A, we discover B with distance 5 and C with distance 2.
+Return to the weighted graph from Section A. Initially, A has distance 0 and every other vertex has distance infinity. After settling A, we discover B with distance 5 and C with distance 2.
 
 ~~~tikz Tentative distances after processing A
 \begin{tikzpicture}
@@ -224,11 +192,7 @@ After settling A, we discover B with distance 5 and C with distance 2.
 \end{tikzpicture}
 ~~~
 
-Although B was discovered before C, C has the smaller tentative distance.
-
-We settle C next.
-
-Relaxing its outgoing edges improves B's distance to 3 and discovers D with distance 10.
+Although B was discovered before C, C has the smaller tentative distance. We settle C next. Relaxing its outgoing edges improves B's distance to 3 and discovers D with distance 10.
 
 | Vertex settled | A | B | C | D |
 | --- | ---: | ---: | ---: | ---: |
@@ -238,9 +202,7 @@ Relaxing its outgoing edges improves B's distance to 3 and discovers D with dist
 | B | 0 | 3 | 2 | 6 |
 | D | 0 | 3 | 2 | 6 |
 
-The vertices are settled in increasing order of their shortest distances.
-
-The final parent references describe a shortest-path tree.
+The vertices are settled in increasing order of their shortest distances. The final parent references describe a shortest-path tree.
 
 ~~~tikz Shortest-path tree rooted at A
 \begin{tikzpicture}
@@ -330,11 +292,7 @@ The proof relies on nonnegative edge weights. It does not require every edge wei
 
 A vertex's tentative distance may improve while it is waiting in the priority queue.
 
-For example, B is initially inserted with distance 5 and later improves to distance 3.
-
-A binary heap can support changing priorities, but standard library priority queues do not usually provide a direct decrease-key operation.
-
-A simpler approach is to insert the improved entry and leave the old entry in the heap.
+For example, B is initially inserted with distance 5 and later improves to distance 3. A binary heap can support changing priorities, but standard library priority queues do not usually provide a direct decrease-key operation. A simpler approach is to insert the improved entry and leave the old entry in the heap.
 
 ~~~tikz Inserting an improved distance leaves an outdated entry
 \begin{tikzpicture}
@@ -361,9 +319,7 @@ A simpler approach is to insert the improved entry and leave the old entry in th
 \end{tikzpicture}
 ~~~
 
-When an entry is removed, compare its stored distance with the current distance array.
-
-If they differ, the entry is outdated and can be ignored. This is often called lazy deletion.
+When an entry is removed, compare its stored distance with the current distance array. If they differ, the entry is outdated and can be ignored. This is often called lazy deletion.
 
 ### The algorithm
 
@@ -392,11 +348,7 @@ FUNCTION dijkstra(adj,start)
     RETURN (dist,parent)
 ~~~
 
-The distance comparison removes outdated heap entries.
-
-A current entry settles its vertex, after which its outgoing edges are examined.
-
-A separate settled array is unnecessary in this implementation.
+The distance comparison removes outdated heap entries. A current entry settles its vertex, after which its outgoing edges are examined. A separate settled array is unnecessary in this implementation.
 
 ### Why negative weights cause problems
 
@@ -424,27 +376,13 @@ $$
 5-10=-5.
 $$
 
-The cost decreases after passing through C.
-
-The nonnegative-weight assumption used in our proof no longer holds.
-
-The lazy-heap implementation may reopen previously processed vertices on some graphs with negative edges, but its settlement guarantee and running-time analysis no longer apply.
-
-We therefore need a different algorithm when negative edge weights are permitted.
+The cost decreases after passing through C. The nonnegative-weight assumption used in our proof no longer holds. The lazy-heap implementation may reopen previously processed vertices on some graphs with negative edges, but its settlement guarantee and running-time analysis no longer apply. We therefore need a different algorithm when negative edge weights are permitted.
 
 ### Time and space
 
-Initialising the distance and parent arrays takes $\Theta(V)$ time.
+Initialising the distance and parent arrays takes $\Theta(V)$ time. Each settled vertex examines its outgoing adjacency list once.
 
-Each settled vertex examines its outgoing adjacency list once.
-
-Across the entire graph, at most $E$ directed edges are examined.
-
-Each successful relaxation inserts one heap entry.
-
-Including the initial entry, there are at most $E+1$ insertions.
-
-The heap can therefore contain $O(E+1)$ entries, and each heap operation takes $O(\log(E+2))$ time.
+Across the entire graph, at most $E$ directed edges are examined. Each successful relaxation inserts one heap entry. Including the initial entry, there are at most $E+1$ insertions. The heap can therefore contain $O(E+1)$ entries, and each heap operation takes $O(\log(E+2))$ time.
 
 The total running time is
 
@@ -461,20 +399,12 @@ $$
 The distance and parent arrays require $O(V)$ space, while the lazy priority queue may require $O(E+1)$ space. The total auxiliary space is $O(V+E)$.
 
 ::: note
-Dijkstra can also be implemented without a heap by scanning all unsettled vertices to find the next minimum.
-
-This takes $O(V^2)$ time for a simple graph and can be useful for dense graphs.
+Dijkstra can also be implemented without a heap by scanning all unsettled vertices to find the next minimum. This takes $O(V^2)$ time for a simple graph and can be useful for dense graphs.
 :::
 
 ## C. Bellman–Ford
 
-Dijkstra's algorithm relies on being able to finalise a vertex's distance permanently.
-
-Negative edge weights remove that guarantee.
-
-Bellman–Ford instead allows every distance estimate to improve repeatedly.
-
-Rather than selecting the next vertex using a priority queue, it repeatedly examines the entire edge list.
+Dijkstra's algorithm relies on being able to finalise a vertex's distance permanently. Negative edge weights remove that guarantee. Bellman–Ford instead allows every distance estimate to improve repeatedly. Rather than selecting the next vertex using a priority queue, it repeatedly examines the entire edge list.
 
 ### Repeated relaxation
 
@@ -510,9 +440,7 @@ Suppose the edges are examined in reverse order:
 - B → C
 - A → B
 
-During the first pass, only A → B can improve a distance. During the second pass, B → C can improve another distance.
-
-During the third pass, C → D can complete the route.
+During the first pass, only A → B can improve a distance. During the second pass, B → C can improve another distance. During the third pass, C → D can complete the route.
 
 | Pass | A | B | C | D |
 | --- | ---: | ---: | ---: | ---: |
@@ -521,25 +449,13 @@ During the third pass, C → D can complete the route.
 | 2 | 0 | 4 | 2 | $\infty$ |
 | 3 | 0 | 4 | 2 | 5 |
 
-Each pass extends the distance information further through the graph.
-
-If the edges were examined in the opposite order, all three improvements could occur during the first pass.
-
-The order affects how quickly improvements propagate, but not the final result.
+Each pass extends the distance information further through the graph. If the edges were examined in the opposite order, all three improvements could occur during the first pass. The order affects how quickly improvements propagate, but not the final result.
 
 ### How many passes are needed?
 
-After one complete pass, every route containing at most one edge has had an opportunity to improve the distance array. After two passes, every route containing at most two edges has had that opportunity.
+After one complete pass, every route containing at most one edge has had an opportunity to improve the distance array. After two passes, every route containing at most two edges has had that opportunity. More generally, after k passes, the distance estimate for each vertex is no greater than the cost of any route to it containing at most k edges.
 
-More generally, after k passes, the distance estimate for each vertex is no greater than the cost of any route to it containing at most k edges.
-
-In-place updates may also discover longer routes during the same pass.
-
-If no reachable negative cycle exists, a shortest route can always be chosen without repeated vertices.
-
-Any repeated vertex would identify a closed part of the route. Removing that part cannot increase the cost if its total weight is nonnegative.
-
-A path containing no repeated vertices can contain at most V vertices.
+In-place updates may also discover longer routes during the same pass. If no reachable negative cycle exists, a shortest route can always be chosen without repeated vertices. Any repeated vertex would identify a closed part of the route. Removing that part cannot increase the cost if its total weight is nonnegative. A path containing no repeated vertices can contain at most V vertices.
 
 ~~~tikz A simple path through V vertices contains V minus one edges
 \begin{tikzpicture}
@@ -582,9 +498,7 @@ $$
 
 whenever u is reachable.
 
-Repeating the same relaxations cannot produce a different result.
-
-The algorithm can therefore stop early.
+Repeating the same relaxations cannot produce a different result. The algorithm can therefore stop early.
 
 ### Negative cycles
 
@@ -614,11 +528,7 @@ A negative cycle is a directed cycle whose total edge weight is negative.
 \end{tikzpicture}
 ~~~
 
-Each traversal of the cycle reduces the accumulated cost by 2.
-
-Starting from A, we can reach B with cost 2.
-
-After traversing the cycle once, we return to B with cost 0. After traversing it again, the cost becomes -2.
+Each traversal of the cycle reduces the accumulated cost by 2. Starting from A, we can reach B with cost 2. After traversing the cycle once, we return to B with cost 0. After traversing it again, the cost becomes -2.
 
 After k traversals, the cost is
 
@@ -626,21 +536,11 @@ $$
 2-2k.
 $$
 
-There is no smallest finite cost.
-
-We can make the route arbitrarily cheap by repeating the cycle. The same problem affects any vertex reachable from the cycle, including D.
+There is no smallest finite cost. We can make the route arbitrarily cheap by repeating the cycle. The same problem affects any vertex reachable from the cycle, including D.
 
 ### Detecting a negative cycle
 
-Without a reachable negative cycle, V-1 passes are sufficient.
-
-We can therefore perform one additional check.
-
-If any edge from a reachable vertex can still improve a distance, a reachable negative cycle must exist.
-
-The reachability condition matters.
-
-A negative cycle in a disconnected part of the graph cannot affect distances from our starting vertex.
+Without a reachable negative cycle, V-1 passes are sufficient. We can therefore perform one additional check. If any edge from a reachable vertex can still improve a distance, a reachable negative cycle must exist. The reachability condition matters. A negative cycle in a disconnected part of the graph cannot affect distances from our starting vertex.
 
 ### The algorithm
 
@@ -674,17 +574,11 @@ FUNCTION bellman_ford(V,edges,start)
     RETURN (dist,parent)
 ~~~
 
-This implementation reports whether a reachable negative cycle exists. It does not identify every vertex affected by that cycle.
-
-Vertices that cannot be reached from the cycle may still have finite shortest distances.
+This implementation reports whether a reachable negative cycle exists. It does not identify every vertex affected by that cycle. Vertices that cannot be reached from the cycle may still have finite shortest distances.
 
 ### Time and space
 
-Initialising the distance and parent arrays takes $\Theta(V)$ time.
-
-Each pass examines E edges.
-
-There are at most V-1 relaxation passes, followed by one final check.
+Initialising the distance and parent arrays takes $\Theta(V)$ time. Each pass examines E edges. There are at most V-1 relaxation passes, followed by one final check.
 
 The total running time is
 
@@ -692,22 +586,16 @@ $$
 O(V+VE).
 $$
 
-This is commonly written as $O(VE)$ when the graph contains at least one edge.
-
-The distance and parent arrays require $O(V)$ auxiliary space.
+This is commonly written as $O(VE)$ when the graph contains at least one edge. The distance and parent arrays require $O(V)$ auxiliary space.
 
 The algorithm uses an edge list because each pass examines every edge rather than the neighbours of one particular vertex.
 ## D. Choosing a shortest-path algorithm
 
-The most appropriate shortest-path algorithm depends on the properties of the graph.
-
-Different assumptions allow us to process vertices and edges in different orders.
+The most appropriate shortest-path algorithm depends on the properties of the graph. Different assumptions allow us to process vertices and edges in different orders.
 
 ### Shortest paths in a DAG
 
-A directed acyclic graph has a topological ordering.
-
-Every edge points from an earlier vertex in the ordering to a later vertex.
+A directed acyclic graph has a topological ordering. Every edge points from an earlier vertex in the ordering to a later vertex.
 
 ~~~tikz A weighted DAG in topological order
 \begin{tikzpicture}
@@ -725,9 +613,7 @@ Every edge points from an earlier vertex in the ordering to a later vertex.
 \end{tikzpicture}
 ~~~
 
-If we process vertices in topological order, every possible predecessor of a vertex is processed before the vertex itself.
-
-By the time we reach a vertex, all incoming edges from reachable predecessors have already been relaxed. Its shortest distance is therefore known.
+If we process vertices in topological order, every possible predecessor of a vertex is processed before the vertex itself. By the time we reach a vertex, all incoming edges from reachable predecessors have already been relaxed. Its shortest distance is therefore known.
 
 ~~~pseudocode
 FUNCTION dag_shortest_paths(adj,start)
@@ -747,11 +633,7 @@ FUNCTION dag_shortest_paths(adj,start)
     RETURN (dist,parent)
 ~~~
 
-Unlike Dijkstra's algorithm, this approach permits negative edge weights.
-
-A DAG cannot contain a negative cycle because it cannot contain any directed cycle.
-
-Topological sorting takes $O(V+E)$ time. Processing the vertices and relaxing every edge takes another $O(V+E)$ time.
+Unlike Dijkstra's algorithm, this approach permits negative edge weights. A DAG cannot contain a negative cycle because it cannot contain any directed cycle. Topological sorting takes $O(V+E)$ time. Processing the vertices and relaxing every edge takes another $O(V+E)$ time.
 
 The complete algorithm therefore takes
 
@@ -770,9 +652,7 @@ time and $O(V)$ auxiliary space.
 | Dijkstra | Nonnegative edge weights | $O((V+E)\log(V+1))$ |
 | Bellman–Ford | Negative edges permitted | $O(V+VE)$ |
 
-The Dijkstra bound assumes a simple graph and a binary heap.
-
-Bellman–Ford can also detect negative cycles reachable from the starting vertex.
+The Dijkstra bound assumes a simple graph and a binary heap. Bellman–Ford can also detect negative cycles reachable from the starting vertex.
 
 All four algorithms maintain distance information. Their main difference is the order in which they examine vertices and edges.
 
@@ -784,13 +664,7 @@ Try [VisuAlgo single-source shortest paths](https://visualgo.net/en/sssp). Netwo
 
 ## E. Implementations
 
-We use the graph representations introduced in [Representing connections](/DSA-Guide/Representing-Connections/).
-
-Dijkstra uses a weighted adjacency list containing pairs of the form `(neighbour, weight)`. Bellman–Ford uses an edge list containing triples of the form `(source, destination, weight)`.
-
-Both algorithms return a distance array and a parent array.
-
-Bellman–Ford returns no result if a reachable negative cycle exists.
+We use the graph representations introduced in [Representing connections](/DSA-Guide/Representing-Connections/). Dijkstra uses a weighted adjacency list containing pairs of the form `(neighbour, weight)`. Bellman–Ford uses an edge list containing triples of the form `(source, destination, weight)`. Both algorithms return a distance array and a parent array. Bellman–Ford returns no result if a reachable negative cycle exists.
 
 ### C++17
 
@@ -1002,15 +876,9 @@ int main() {
 }
 ~~~
 
-The C++ priority queue stores pairs containing a distance and a vertex. Using `greater<Entry>` makes it a minimum-priority queue.
+The C++ priority queue stores pairs containing a distance and a vertex. Using `greater<Entry>` makes it a minimum-priority queue. Pairs are compared by their first component, with the second component breaking ties. The `optional<Result>` return type allows Bellman–Ford to distinguish between a successful search and a reachable negative cycle.
 
-Pairs are compared by their first component, with the second component breaking ties.
-
-The `optional<Result>` return type allows Bellman–Ford to distinguish between a successful search and a reachable negative cycle.
-
-We use `long long` for edge weights and accumulated distances.
-
-The infinity sentinel assumes that every finite distance is smaller than `INF`, and that all intermediate distance calculations fit within the range of `long long`.
+We use `long long` for edge weights and accumulated distances. The infinity sentinel assumes that every finite distance is smaller than `INF`, and that all intermediate distance calculations fit within the range of `long long`.
 
 ### Python
 
@@ -1169,15 +1037,7 @@ assert dijkstra([[]], 0)[0] == [0]
 assert bellman_ford(1, [], 0)[0] == [0]
 ~~~
 
-Python's `heapq` module implements a minimum heap.
-
-Tuples are compared in lexicographic order, so the distance determines which entry is removed first.
-
-Python integers can grow beyond fixed machine-word sizes, and `float("inf")` provides a convenient representation for an undiscovered distance.
-
-Both implementations assume valid vertex indices and a valid starting vertex.
-
-Dijkstra requires nonnegative edge weights.
+Python's `heapq` module implements a minimum heap. Tuples are compared in lexicographic order, so the distance determines which entry is removed first. Python integers can grow beyond fixed machine-word sizes, and `float("inf")` provides a convenient representation for an undiscovered distance. Both implementations assume valid vertex indices and a valid starting vertex. Dijkstra requires nonnegative edge weights.
 
 ### Complexity
 
@@ -1187,18 +1047,10 @@ Dijkstra requires nonnegative edge weights.
 | Bellman–Ford | $O(V+VE)$ | $O(V)$ |
 | Path reconstruction | $\Theta(k)$ | $O(k)$ |
 
-Here k is the number of vertices in the reconstructed path.
-
-These bounds exclude storage occupied by the graph itself.
+Here k is the number of vertices in the reconstructed path. These bounds exclude storage occupied by the graph itself.
 
 ---
 
-Shortest-path algorithms improve distance estimates through relaxation.
+Shortest-path algorithms improve distance estimates through relaxation. Dijkstra uses a greedy choice to determine when a distance can be finalised. Bellman–Ford repeatedly relaxes edges when such a permanent choice cannot be justified. So far, our graph algorithms have mainly considered how vertices can be reached and the cost of reaching them.
 
-Dijkstra uses a greedy choice to determine when a distance can be finalised. Bellman–Ford repeatedly relaxes edges when such a permanent choice cannot be justified.
-
-So far, our graph algorithms have mainly considered how vertices can be reached and the cost of reaching them.
-
-In the next chapter, [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/), we will develop a data structure that maintains connected groups as new connections are added.
-
-This will later help us construct minimum spanning trees efficiently.
+In the next chapter, [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/), we will develop a data structure that maintains connected groups as new connections are added. This will later help us construct minimum spanning trees efficiently.

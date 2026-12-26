@@ -9,9 +9,7 @@ Due to the nature of arrays, there can be patterns and techniques that can be us
 
 Two pointers track two positions as we scan an array.
 
-Suppose we have a sorted array and a target sum, and we want to find two different positions whose values add to that target. We could examine every pair, but this would take quadratic time in the worst case.
-
-Instead, we start with an index at either end of the array, which we call `left` and `right`. Although these are commonly referred to as pointers, they are simply integer positions in the array, not C++ memory addresses.
+Suppose we have a sorted array and a target sum, and we want to find two different positions whose values add to that target. We could examine every pair, but this would take quadratic time in the worst case. Instead, we start with an index at either end of the array, which we call `left` and `right`. Although these are commonly referred to as pointers, they are simply integer positions in the array, not C++ memory addresses.
 
 In algebra, solving $a+b=T$ means that choosing one value determines what the other must be:
 
@@ -185,9 +183,7 @@ $$
 
 Suppose we travel at a constant speed during each one-second interval. On a speed–time graph, the distance travelled during each second is represented by the area of a rectangle.
 
-If we keep track of the total distance travelled at the end of every second, we can find the distance travelled between any two recorded times by simply subtracting their totals. There is no need to calculate and add the individual areas again.
-
-This is exactly how a prefix sum array works: we calculate and store running totals once so that we can quickly find the sum between two positions later.
+If we keep track of the total distance travelled at the end of every second, we can find the distance travelled between any two recorded times by simply subtracting their totals. There is no need to calculate and add the individual areas again. This is exactly how a prefix sum array works: we calculate and store running totals once so that we can quickly find the sum between two positions later.
 
 ::: why Accumulated distance
 
@@ -403,8 +399,6 @@ assert range_sum(p, 1, 4) == 9
 assert range_sum(p, 2, 2) == 0
 ~~~
 
-The [next lesson](/DSA-Guide/Arrays/Two-Dimensional/) extends indexed access to rows and columns.
-
-The [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/) lesson develops ordering and search boundaries. Sorting first can make two-pointer algorithms easier to apply; include the sorting work in the total complexity.
+The [next lesson](/DSA-Guide/Arrays/Two-Dimensional/) extends indexed access to rows and columns. The [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/) lesson develops ordering and search boundaries. Sorting first can make two-pointer algorithms easier to apply; include the sorting work in the total complexity.
 
 Continue to [Advanced array patterns](/DSA-Guide/Arrays/Advanced-Patterns/) after the two-dimensional arrays lesson for variable windows, read/write pointers, counting subarray sums and difference arrays.

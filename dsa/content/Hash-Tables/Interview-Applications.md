@@ -25,14 +25,10 @@ We will first examine these lookup patterns individually, then combine them with
 
 [LeetCode 217 — Contains Duplicate (Easy)](https://leetcode.com/problems/contains-duplicate/)
 
-Determine whether a sequence of integers contains a repeated value.
-
-We only need to know whether a value has appeared before. We do not need its position or the number of times it has appeared, so a set is sufficient.
+Determine whether a sequence of integers contains a repeated value. We only need to know whether a value has appeared before. We do not need its position or the number of times it has appeared, so a set is sufficient.
 
 ::: solution Solution — Contains Duplicate
-A direct method compares pairs of entries. That can require quadratic work. Instead, keep the values we have already inspected in a set.
-
-The direct approach might compare the first value with every later value, then the second with every later value, and so on. This gives up to $n(n-1)/2$ comparisons, just as in the [time complexity lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/). Instead, after reading a value, record it in a set so that the next value can be checked against everything already seen using one membership operation.
+A direct method compares pairs of entries. That can require quadratic work. Instead, keep the values we have already inspected in a set. The direct approach might compare the first value with every later value, then the second with every later value, and so on. This gives up to $n(n-1)/2$ comparisons, just as in the [time complexity lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/). Instead, after reading a value, record it in a set so that the next value can be checked against everything already seen using one membership operation.
 
 When reading a new value, check whether it is present. If it is present, we have found a duplicate. Otherwise add it and continue.
 
@@ -105,13 +101,9 @@ class Solution:
 
 [LeetCode 242 — Valid Anagram (Easy)](https://leetcode.com/problems/valid-anagram/)
 
-Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order.
+Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order. In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and $b$.
 
-In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and $b$.
-
-Unlike Contains Duplicate, knowing whether a character exists is not enough. Two strings may contain the same distinct characters but have different numbers of occurrences.
-
-We therefore associate each character with a count using a map.
+Unlike Contains Duplicate, knowing whether a character exists is not enough. Two strings may contain the same distinct characters but have different numbers of occurrences. We therefore associate each character with a count using a map.
 
 ::: solution Solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
@@ -214,11 +206,7 @@ $$
 y=T-x.
 $$
 
-This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the complement: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier.
-
-Instead of scanning the previous values to find $y$, store each previous value as a key and its index as the associated value.
-
-Let the input be `[4, 7, 1, 6]` and the target 10.
+This follows by starting with $x+y=T$ and subtracting $x$ from both sides. We call $y$ the complement: the value needed to complete the sum. If the target is 10 and the current value is 6, the complement is 4. The question now becomes whether a 4 has appeared earlier. Instead of scanning the previous values to find $y$, store each previous value as a key and its index as the associated value. Let the input be `[4, 7, 1, 6]` and the target 10.
 
 ~~~tikz Two Sum: values 4 and 6 at indices 0 and 3 add to the target 10.
 \begin{tikzpicture}
@@ -252,9 +240,7 @@ FUNCTION two_sum(nums, target)
     RETURN NOT_FOUND
 ~~~
 
-Lookup occurs before insertion. This ensures that the returned indices are distinct, even when the answer uses two equal values. For example, with `[5,5]` and target 10, the first 5 is stored and the second finds it.
-
-If we inserted before looking up the complement, the first 5 could incorrectly find itself and return the same position twice. Checking first prevents this. We store positions rather than just using a set because the problem asks for the indices, not only whether a pair exists.
+Lookup occurs before insertion. This ensures that the returned indices are distinct, even when the answer uses two equal values. For example, with `[5,5]` and target 10, the first 5 is stored and the second finds it. If we inserted before looking up the complement, the first 5 could incorrectly find itself and return the same position twice. Checking first prevents this. We store positions rather than just using a set because the problem asks for the indices, not only whether a pair exists.
 
 Before each iteration the map records indices of values from the earlier portion of the array. If a valid pair exists, its later index will eventually be examined while the earlier value is present. Returning the stored index and the current index is therefore correct.
 
@@ -312,11 +298,7 @@ Hash tables help when the question is about particular keys. For operations that
 
 In Valid Anagram, we used a frequency map to count occurrences across an entire string. We can also use a frequency map to count occurrences within a changing portion of a sequence.
 
-Recall the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint.
-
-For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead.
-
-The map records how many times each value occurs inside the current window.
+Recall the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint. For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead. The map records how many times each value occurs inside the current window.
 
 ### Longest substring without repeating characters
 
@@ -326,13 +308,7 @@ Find the length of the longest contiguous substring containing no repeated chara
 
 ::: solution Solution — Longest Substring Without Repeating Characters
 
-We maintain a window containing no repeated characters.
-
-When a character enters the window, increase its count. If its count becomes greater than one, move the left endpoint forward, decreasing the counts of the characters that leave the window.
-
-Continue shrinking the window until the repeated character occurs only once.
-
-For the string "abca", consider what happens when the final a enters the window.
+We maintain a window containing no repeated characters. When a character enters the window, increase its count. If its count becomes greater than one, move the left endpoint forward, decreasing the counts of the characters that leave the window. Continue shrinking the window until the repeated character occurs only once. For the string "abca", consider what happens when the final a enters the window.
 
 ~~~tikz The final a creates a duplicate, so we remove the first a from the window.
 \begin{tikzpicture}
@@ -380,11 +356,7 @@ FUNCTION longest_unique(s)
     RETURN best
 ~~~
 
-After shrinking, every character in the window occurs at most once. We can therefore use the current window length as a candidate for the longest valid substring.
-
-Although the algorithm contains a nested loop, both endpoints only move forward. Each character enters the window once and leaves it at most once.
-
-Complexity: Expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the input. In the worst case, $u$ can be as large as $n$.
+After shrinking, every character in the window occurs at most once. We can therefore use the current window length as a candidate for the longest valid substring. Although the algorithm contains a nested loop, both endpoints only move forward. Each character enters the window once and leaves it at most once. Complexity: Expected $O(n)$ time and $O(u)$ auxiliary space, where $u$ is the number of distinct characters in the input. In the worst case, $u$ can be as large as $n$.
 
 C++
 
@@ -441,11 +413,7 @@ class Solution:
 
 ## F. Prefix sums with frequency maps
 
-In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums.
-
-Recall from [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) that the sum of a subarray can be expressed as the difference between two prefix sums.
-
-Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
+In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums. Recall from [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) that the sum of a subarray can be expressed as the difference between two prefix sums. Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
 
 ### Count subarrays with a target sum
 
@@ -473,11 +441,7 @@ $$
 P[l]=P[r]-k.
 $$
 
-For each current prefix sum, we therefore need to know how many earlier prefix sums equal $P[r]-k$.
-
-This resembles Two Sum. However, instead of storing one index for each value, we store the number of times each prefix sum has appeared.
-
-Consider the array `[1, -1, 1]` with target 1.
+For each current prefix sum, we therefore need to know how many earlier prefix sums equal $P[r]-k$. This resembles Two Sum. However, instead of storing one index for each value, we store the number of times each prefix sum has appeared. Consider the array `[1, -1, 1]` with target 1.
 
 ~~~tikz The prefix sums contain two earlier occurrences of zero, giving two subarrays ending at the final element.
 \begin{tikzpicture}
@@ -531,13 +495,9 @@ FUNCTION count_sum(a, k)
     RETURN answer
 ~~~
 
-Notice that we count matching prefixes before inserting the current prefix into the map.
+Notice that we count matching prefixes before inserting the current prefix into the map. This is similar to checking the complement before insertion in Two Sum. If we inserted the current prefix first, a target of zero would cause us to count an empty subarray.
 
-This is similar to checking the complement before insertion in Two Sum. If we inserted the current prefix first, a target of zero would cause us to count an empty subarray.
-
-Before each iteration, the map records the frequencies of all earlier prefix sums. Looking up the required prefix therefore counts every valid subarray ending at the current position.
-
-Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The map may contain a different prefix sum for every position.
+Before each iteration, the map records the frequencies of all earlier prefix sums. Looking up the required prefix therefore counts every valid subarray ending at the current position. Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The map may contain a different prefix sum for every position.
 
 C++
 

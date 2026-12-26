@@ -4,17 +4,11 @@ order: 50
 description: Use ordered collections, range queries and recursive tree algorithms, and choose between search trees and other data structures.
 ---
 
-We have seen how binary search trees maintain order and how balancing guarantees short search paths.
-
-We can now use these properties to solve problems involving sorted keys, neighbouring values and ranges.
+We have seen how binary search trees maintain order and how balancing guarantees short search paths. We can now use these properties to solve problems involving sorted keys, neighbouring values and ranges.
 
 ## A. Ordered collections
 
-Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored.
-
-In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables.
-
-A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
+Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored. In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables. A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
 
 ### When order matters
 
@@ -36,13 +30,7 @@ We might ask several different questions about these marks.
 | What is the largest mark below 60? | Predecessor | 58 |
 | Which marks lie between 50 and 75? | Range query | 51, 58, 64, 72 |
 
-A hash table is particularly useful for answering the membership question.
-
-The remaining questions depend on the relative ordering of keys.
-
-Without an additional ordered structure, a hash table may need to examine every key to answer them.
-
-A binary search tree can instead use its ordering rule to eliminate subtrees that cannot contain the answer.
+A hash table is particularly useful for answering the membership question. The remaining questions depend on the relative ordering of keys. Without an additional ordered structure, a hash table may need to examine every key to answer them. A binary search tree can instead use its ordering rule to eliminate subtrees that cannot contain the answer.
 
 ### Finding a lower bound
 
@@ -69,11 +57,7 @@ Consider finding the lower bound of 60 in the following binary search tree.
 \end{tikzpicture}
 ~~~
 
-At node 64, we have found a qualifying key.
-
-However, there may be a smaller qualifying key in its left subtree.
-
-We remember 64 as our current candidate and continue searching left.
+At node 64, we have found a qualifying key. However, there may be a smaller qualifying key in its left subtree. We remember 64 as our current candidate and continue searching left.
 
 | Current key | Candidate | Next direction |
 | ---: | ---: | --- |
@@ -101,21 +85,13 @@ FUNCTION lower_bound(root, x)
     RETURN candidate
 ~~~
 
-Unlike ordinary search, finding a qualifying key does not necessarily end the search.
+Unlike ordinary search, finding a qualifying key does not necessarily end the search. We remember that key and continue looking for a better candidate.
 
-We remember that key and continue looking for a better candidate.
-
-The algorithm follows a single path, taking $O(h+1)$ time and $O(1)$ auxiliary space.
-
-In a balanced search tree, the time is $O(\log(n+1))$.
-
-An upper-bound search works similarly, but requires the candidate key to be strictly greater than $x$.
+The algorithm follows a single path, taking $O(h+1)$ time and $O(1)$ auxiliary space. In a balanced search tree, the time is $O(\log(n+1))$. An upper-bound search works similarly, but requires the candidate key to be strictly greater than $x$.
 
 ## B. Range queries
 
-A lower-bound search finds one key satisfying a condition.
-
-A range query finds every key between two boundaries.
+A lower-bound search finds one key satisfying a condition. A range query finds every key between two boundaries.
 
 ::: definition Range query
 Given two boundaries $low$ and $high$, an inclusive range query reports every stored key $x$ satisfying
@@ -127,13 +103,7 @@ $$
 
 ### Starting with inorder traversal
 
-Recall that inorder traversal visits the keys of a binary search tree in sorted order.
-
-One way to answer a range query is to perform an inorder traversal and report only the keys within the range.
-
-However, this still examines every node.
-
-The BST ordering rule allows us to avoid some of that work.
+Recall that inorder traversal visits the keys of a binary search tree in sorted order. One way to answer a range query is to perform an inorder traversal and report only the keys within the range. However, this still examines every node. The BST ordering rule allows us to avoid some of that work.
 
 ### Eliminating subtrees
 
@@ -161,13 +131,7 @@ Consider reporting all keys between 4 and 10.
 \end{tikzpicture}
 ~~~
 
-At node 4, every key in its left subtree is smaller than the lower boundary.
-
-There is no reason to visit that subtree.
-
-At node 12, every key in its right subtree is larger than the upper boundary.
-
-We can skip that subtree as well.
+At node 4, every key in its left subtree is smaller than the lower boundary. There is no reason to visit that subtree. At node 12, every key in its right subtree is larger than the upper boundary. We can skip that subtree as well.
 
 The general rules are:
 
@@ -206,13 +170,7 @@ For the previous example, the result is `[4, 6, 8, 10]`.
 
 Let $k$ be the number of keys within the requested range.
 
-The algorithm must visit all $k$ matching nodes because each one contributes to the result.
-
-It may also visit non-matching nodes while locating the boundaries of the range.
-
-These non-matching nodes lie along the search paths towards the lower and upper boundaries.
-
-Each boundary path has length at most $h+1$.
+The algorithm must visit all $k$ matching nodes because each one contributes to the result. It may also visit non-matching nodes while locating the boundaries of the range. These non-matching nodes lie along the search paths towards the lower and upper boundaries. Each boundary path has length at most $h+1$.
 
 The total time is therefore
 
@@ -234,11 +192,7 @@ This is an example of an output-sensitive time complexity: the running time depe
 | A small number of matching keys | $O(\log(n+1)+k)$ |
 | Every key matches | $\Theta(n)$ |
 
-Even a perfectly balanced tree cannot report all $n$ keys in logarithmic time.
-
-Producing the output itself requires linear time.
-
-The recursive calls require $O(h+1)$ auxiliary space. If we collect the reported keys in an array, the output requires another $\Theta(k)$ space.
+Even a perfectly balanced tree cannot report all $n$ keys in logarithmic time. Producing the output itself requires linear time. The recursive calls require $O(h+1)$ auxiliary space. If we collect the reported keys in an array, the output requires another $\Theta(k)$ space.
 
 ~~~context
 {
@@ -271,11 +225,7 @@ The appropriate structure depends on which operations we perform most often.
 | Report a range | $O(n)$ | $O(\log(n+1)+k)$ | $O(\log(n+1)+k)$ |
 | Traverse in sorted order | $O(n\log n)$ | $\Theta(n)$ | $\Theta(n)$ |
 
-The hash table bounds assume suitable hashing and controlled load factors.
-
-The balanced BST and sorted array bounds are worst-case bounds.
-
-For hash tables, reporting a range in sorted order may require additional sorting of the matching keys.
+The hash table bounds assume suitable hashing and controlled load factors. The balanced BST and sorted array bounds are worst-case bounds. For hash tables, reporting a range in sorted order may require additional sorting of the matching keys.
 
 ### C++ ordered collections
 
@@ -286,9 +236,7 @@ C++ provides both hash-based and ordered associative containers.
 | Set | `std::unordered_set` | `std::set` |
 | Map | `std::unordered_map` | `std::map` |
 
-The ordered containers guarantee logarithmic key search and ordinary single-key updates.
-
-They are commonly implemented using red-black trees, although the C++ standard does not require a particular tree implementation.
+The ordered containers guarantee logarithmic key search and ordinary single-key updates. They are commonly implemented using red-black trees, although the C++ standard does not require a particular tree implementation.
 
 ~~~cpp
 #include <bits/stdc++.h>
@@ -312,11 +260,7 @@ int main() {
 }
 ~~~
 
-The function `lower_bound` returns an iterator referring to the first key greater than or equal to the requested key.
-
-If no qualifying key exists, it returns `end()`.
-
-We can also use iterators to report an entire range.
+The function `lower_bound` returns an iterator referring to the first key greater than or equal to the requested key. If no qualifying key exists, it returns `end()`. We can also use iterators to report an entire range.
 
 ~~~cpp
 #include <bits/stdc++.h>
@@ -341,23 +285,13 @@ int main() {
 }
 ~~~
 
-The lower bound locates the beginning of the range.
+The lower bound locates the beginning of the range. The upper bound locates the first key after the range.
 
-The upper bound locates the first key after the range.
-
-Iterating between them reports `51 58 64 72`.
-
-The total time is $O(\log(n+1)+k)$ for $k$ reported keys.
-
-Use the container's member functions `lower_bound` and `upper_bound` rather than applying the generic binary-search algorithms to its iterators.
+Iterating between them reports `51 58 64 72`. The total time is $O(\log(n+1)+k)$ for $k$ reported keys. Use the container's member functions `lower_bound` and `upper_bound` rather than applying the generic binary-search algorithms to its iterators.
 
 ### Python sorted collections
 
-Python's built-in `set` and `dict` are hash-based.
-
-The standard library does not provide a general balanced-tree ordered set or map.
-
-However, we can maintain a sorted list and use the `bisect` module to locate keys and range boundaries.
+Python's built-in `set` and `dict` are hash-based. The standard library does not provide a general balanced-tree ordered set or map. However, we can maintain a sorted list and use the `bisect` module to locate keys and range boundaries.
 
 ~~~python
 from bisect import bisect_left, bisect_right
@@ -381,11 +315,7 @@ assert marks[i] == 64
 assert marks[first:last] == [51, 58, 64, 72]
 ~~~
 
-The functions return integer positions rather than iterators.
-
-Both boundary searches take logarithmic time.
-
-However, inserting or removing an element from the middle of a list may require shifting many other elements.
+The functions return integer positions rather than iterators. Both boundary searches take logarithmic time. However, inserting or removing an element from the middle of a list may require shifting many other elements.
 
 ~~~python
 from bisect import bisect_left
@@ -403,11 +333,7 @@ if i == len(marks) or marks[i] != x:
 assert marks == [32, 45, 51, 58, 60, 64, 72, 85, 93]
 ~~~
 
-Finding the insertion position takes logarithmic time.
-
-Making room for the new element takes linear time in the worst case.
-
-A sorted list is therefore useful when searches are frequent but updates are relatively uncommon.
+Finding the insertion position takes logarithmic time. Making room for the new element takes linear time in the worst case. A sorted list is therefore useful when searches are frequent but updates are relatively uncommon.
 
 ### Further reference
 
@@ -451,13 +377,7 @@ Inorder traversal produces sorted keys only when the tree satisfies the BST orde
 
 ### Replacing recursion with a stack
 
-In the recursive algorithm, a call waits while its left subtree is being traversed.
-
-We can represent these waiting nodes using an explicit stack.
-
-Starting at the root, repeatedly follow left children and push each encountered node onto the stack.
-
-When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.
+In the recursive algorithm, a call waits while its left subtree is being traversed. We can represent these waiting nodes using an explicit stack. Starting at the root, repeatedly follow left children and push each encountered node onto the stack. When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.
 
 ~~~pseudocode
 FUNCTION inorder(root)
@@ -540,9 +460,7 @@ Return the number of nodes on the longest path from the root to a leaf.
 
 ::: solution Solution
 
-Recall that our Tree structure lesson measured height in edges.
-
-This problem instead counts nodes.
+Recall that our Tree structure lesson measured height in edges. This problem instead counts nodes.
 
 | Tree | Edge-based height | Maximum depth in this problem |
 | --- | ---: | ---: |
@@ -552,9 +470,7 @@ This problem instead counts nodes.
 
 ### Computing the answer recursively
 
-The longest path from a node must continue through either its left or its right subtree.
-
-We compute the maximum depth of both subtrees, choose the larger result and add one for the current node.
+The longest path from a node must continue through either its left or its right subtree. We compute the maximum depth of both subtrees, choose the larger result and add one for the current node.
 
 ~~~tikz Computing maximum depth from the leaves upwards
 \begin{tikzpicture}
@@ -642,18 +558,12 @@ class Solution:
 
 ### Complexity
 
-Every node is visited once.
-
-The time is $\Theta(n)$ for a non-empty tree.
-
-The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
+Every node is visited once. The time is $\Theta(n)$ for a non-empty tree. The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
 
 :::
 
 ::: note
-We could also solve this problem using breadth-first traversal by counting the number of levels.
-
-That approach requires $O(w)$ auxiliary space, where $w$ is the maximum width of the tree, and avoids recursive calls.
+We could also solve this problem using breadth-first traversal by counting the number of levels. That approach requires $O(w)$ auxiliary space, where $w$ is the maximum width of the tree, and avoids recursive calls.
 :::
 
 
@@ -673,9 +583,7 @@ $$
 |h(v.left)-h(v.right)|\le 1.
 $$
 
-This problem asks us to check that condition throughout an existing binary tree.
-
-The tree does not need to satisfy the BST ordering rule.
+This problem asks us to check that condition throughout an existing binary tree. The tree does not need to satisfy the BST ordering rule.
 
 ### Checking every node
 
@@ -705,13 +613,7 @@ Node 4 does not, so the entire tree is unbalanced.
 
 ### Avoiding repeated height calculations
 
-We could compute the heights of both child subtrees at every node and then recursively check those subtrees.
-
-However, this would repeatedly calculate heights that we have already computed.
-
-On a long chain, repeatedly calculating subtree heights can take quadratic time.
-
-Instead, we combine height calculation and balance checking into one recursive traversal.
+We could compute the heights of both child subtrees at every node and then recursively check those subtrees. However, this would repeatedly calculate heights that we have already computed. On a long chain, repeatedly calculating subtree heights can take quadratic time. Instead, we combine height calculation and balance checking into one recursive traversal.
 
 ### Returning height or failure
 
@@ -722,13 +624,7 @@ Our recursive function returns one of two kinds of information:
 | A non-negative integer | The subtree is balanced and has this node-count height |
 | -1 | The subtree is unbalanced |
 
-We use node-count height here so that -1 is available to represent failure.
-
-An empty subtree returns 0.
-
-If either child subtree is unbalanced, the current subtree must also be unbalanced.
-
-Otherwise, we compare their heights.
+We use node-count height here so that -1 is available to represent failure. An empty subtree returns 0. If either child subtree is unbalanced, the current subtree must also be unbalanced. Otherwise, we compare their heights.
 
 ~~~pseudocode
 FUNCTION checked_height(node)
@@ -831,24 +727,16 @@ class Solution:
 
 ### Complexity
 
-Each visited node is processed once.
+Each visited node is processed once. The worst-case time is $O(n)$.
 
-The worst-case time is $O(n)$.
-
-The recursive calls require $O(h+1)$ auxiliary space.
-
-The algorithm may terminate earlier if it discovers an unbalanced subtree.
-
-This is a postorder computation: information from both child subtrees is used to determine the result for their parent.
+The recursive calls require $O(h+1)$ auxiliary space. The algorithm may terminate earlier if it discovers an unbalanced subtree. This is a postorder computation: information from both child subtrees is used to determine the result for their parent.
 
 :::
 ## G. Search in a Binary Search Tree
 
 [LeetCode 700 — Easy](https://leetcode.com/problems/search-in-a-binary-search-tree/)
 
-Find the node containing a target value and return the subtree rooted at that node.
-
-If the value is absent, return `NONE`.
+Find the node containing a target value and return the subtree rooted at that node. If the value is absent, return `NONE`.
 
 ::: solution Solution
 
@@ -870,9 +758,7 @@ This is the ordinary search operation from the Binary search trees lesson.
 \end{tikzpicture}
 ~~~
 
-At each node, the BST ordering rule tells us which subtree may contain the target.
-
-We do not need to visit the other subtree.
+At each node, the BST ordering rule tells us which subtree may contain the target. We do not need to visit the other subtree.
 
 ~~~pseudocode
 FUNCTION search(node, target)
@@ -934,13 +820,7 @@ class Solution:
 
 ### Complexity
 
-The search follows a single path.
-
-Time is $O(h+1)$ and auxiliary space is $O(1)$.
-
-A balanced tree guarantees logarithmic search time.
-
-However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is $O(n)$.
+The search follows a single path. Time is $O(h+1)$ and auxiliary space is $O(1)$. A balanced tree guarantees logarithmic search time. However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is $O(n)$.
 
 :::
 
@@ -952,9 +832,7 @@ Return the sum of all node values within an inclusive range.
 
 ::: solution Solution
 
-Recall the range-reporting algorithm from Section B.
-
-We can use the same subtree-pruning rules, but calculate a sum instead of collecting the matching keys.
+Recall the range-reporting algorithm from Section B. We can use the same subtree-pruning rules, but calculate a sum instead of collecting the matching keys.
 
 ~~~tikz Summing the keys between 4 and 10
 \begin{tikzpicture}
@@ -1088,11 +966,7 @@ $$
 O(\log(n+1)+k).
 $$
 
-The worst-case time is $O(n)$ because every key may belong to the range.
-
-The recursive calls require $O(h+1)$ auxiliary space.
-
-Unlike range reporting, we do not need to allocate an array containing the matching keys.
+The worst-case time is $O(n)$ because every key may belong to the range. The recursive calls require $O(h+1)$ auxiliary space. Unlike range reporting, we do not need to allocate an array containing the matching keys.
 
 :::
 

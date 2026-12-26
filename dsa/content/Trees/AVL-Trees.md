@@ -4,9 +4,7 @@ order: 40
 description: Derive balancing, rotations and logarithmic height; implement AVL insertion and deletion.
 ---
 
-An ordinary binary search tree can become tall as keys are inserted and removed.
-
-An AVL tree maintains an additional condition on its shape so that search paths remain short.
+An ordinary binary search tree can become tall as keys are inserted and removed. An AVL tree maintains an additional condition on its shape so that search paths remain short.
 
 ## A. Keeping paths short
 
@@ -114,9 +112,7 @@ $$
 b(30)=1-(-1)=2.
 $$
 
-The AVL rule is violated at this node, even though the nodes below it remain balanced.
-
-We need to change the shape of the tree without changing the ordering of its keys.
+The AVL rule is violated at this node, even though the nodes below it remain balanced. We need to change the shape of the tree without changing the ordering of its keys.
 
 ### Storing heights
 
@@ -152,16 +148,12 @@ PROCEDURE update_height(node)
 Each of these operations takes constant time because it reads only the current node or its immediate children. When a subtree changes, we update the stored heights of its affected ancestors.
 
 ::: note Height rather than node count
-The AVL rule compares subtree heights, not the number of nodes in each subtree.
-
-An AVL tree does not have to be complete or perfect, and its two subtrees do not have to contain equal numbers of nodes.
+The AVL rule compares subtree heights, not the number of nodes in each subtree. An AVL tree does not have to be complete or perfect, and its two subtrees do not have to contain equal numbers of nodes.
 :::
 
 ## B. Rotations
 
-A rotation changes the connections between nodes without changing the sorted order of their keys.
-
-We can use rotations to shorten a heavy branch while preserving the binary search tree rule.
+A rotation changes the connections between nodes without changing the sorted order of their keys. We can use rotations to shorten a heavy branch while preserving the binary search tree rule.
 
 ### Right rotation
 
@@ -194,15 +186,11 @@ $$
 10,\ 20,\ 30.
 $$
 
-The height decreases from 2 to 1, and every node now satisfies the AVL rule.
-
-This operation is called a right rotation.
+The height decreases from 2 to 1, and every node now satisfies the AVL rule. This operation is called a right rotation.
 
 ### Rotating entire subtrees
 
-In a larger tree, the node being promoted may already have a right subtree.
-
-We must preserve that subtree when changing the connections.
+In a larger tree, the node being promoted may already have a right subtree. We must preserve that subtree when changing the connections.
 
 ~~~tikz A right rotation transfers the middle subtree B
 \begin{tikzpicture}
@@ -240,9 +228,7 @@ Before the rotation, the binary search tree rule gives the following restriction
 | $B$ | Greater than $q.key$ but smaller than $p.key$ |
 | $C$ | Greater than $p.key$ |
 
-When $q$ becomes the new root, $p$ becomes its right child.
-
-The middle subtree $B$ contains keys smaller than $p.key$, so it becomes the left subtree of $p$.
+When $q$ becomes the new root, $p$ becomes its right child. The middle subtree $B$ contains keys smaller than $p.key$, so it becomes the left subtree of $p$.
 
 The inorder sequence before and after the rotation is
 
@@ -337,17 +323,9 @@ FUNCTION rotate_left(p)
 
 ### Updating heights after a rotation
 
-In both rotation functions, we update the original root $p$ before updating the promoted node $q$.
+In both rotation functions, we update the original root $p$ before updating the promoted node $q$. After the rotation, $p$ is a child of $q$. The new height of $q$ therefore depends on the updated height of $p$.
 
-After the rotation, $p$ is a child of $q$. The new height of $q$ therefore depends on the updated height of $p$.
-
-Updating them in the opposite order could leave an incorrect stored height.
-
-Each rotation changes a fixed number of child references and recomputes two stored heights.
-
-A rotation therefore takes $\Theta(1)$ time and $\Theta(1)$ auxiliary space, regardless of the sizes of the subtrees involved.
-
-As with ordinary BST insertion and deletion, we must assign the returned subtree root.
+Updating them in the opposite order could leave an incorrect stored height. Each rotation changes a fixed number of child references and recomputes two stored heights. A rotation therefore takes $\Theta(1)$ time and $\Theta(1)$ auxiliary space, regardless of the sizes of the subtrees involved. As with ordinary BST insertion and deletion, we must assign the returned subtree root.
 
 ~~~pseudocode
 root ← rotate_right(root)
@@ -396,19 +374,11 @@ If the heavy branch continues in the same direction, a single rotation is suffic
 \end{tikzpicture}
 ~~~
 
-In the left-left case, the root is left-heavy and its left child is not right-heavy. We perform a right rotation at the root.
-
-In the right-right case, the root is right-heavy and its right child is not left-heavy. We perform a left rotation at the root.
-
-These are the two rotations introduced in the previous section.
+In the left-left case, the root is left-heavy and its left child is not right-heavy. We perform a right rotation at the root. In the right-right case, the root is right-heavy and its right child is not left-heavy. We perform a left rotation at the root. These are the two rotations introduced in the previous section.
 
 ### The left-right case
 
-Suppose we insert 30, 10 and 20 in that order.
-
-The root becomes left-heavy, but its left child is right-heavy.
-
-The heavy branch changes direction.
+Suppose we insert 30, 10 and 20 in that order. The root becomes left-heavy, but its left child is right-heavy. The heavy branch changes direction.
 
 ~~~tikz A single right rotation does not repair a left-right imbalance
 \begin{tikzpicture}
@@ -431,11 +401,7 @@ The heavy branch changes direction.
 \end{tikzpicture}
 ~~~
 
-A right rotation at the root merely moves the imbalance to the other side.
-
-We first need to straighten the heavy branch by performing a left rotation at its left child.
-
-The resulting tree is a left-left case, which we already know how to repair.
+A right rotation at the root merely moves the imbalance to the other side. We first need to straighten the heavy branch by performing a left rotation at its left child. The resulting tree is a left-left case, which we already know how to repair.
 
 ~~~tikz Repairing a left-right imbalance using two rotations
 \begin{tikzpicture}
@@ -469,9 +435,7 @@ The repair consists of a left rotation at the child followed by a right rotation
 
 ### The right-left case
 
-The right-left case is the symmetric situation.
-
-The root is right-heavy, but its right child is left-heavy.
+The right-left case is the symmetric situation. The root is right-heavy, but its right child is left-heavy.
 
 ~~~tikz Repairing a right-left imbalance using two rotations
 \begin{tikzpicture}
@@ -501,9 +465,7 @@ The root is right-heavy, but its right child is left-heavy.
 \end{tikzpicture}
 ~~~
 
-We first rotate the right child to the right. This converts the imbalance into a right-right case.
-
-We then perform a left rotation at the root.
+We first rotate the right child to the right. This converts the imbalance into a right-right case. We then perform a left rotation at the root.
 
 ### Choosing the repair
 
@@ -542,22 +504,12 @@ FUNCTION rebalance(node)
     RETURN node
 ~~~
 
-The function assumes that both child subtrees already satisfy the AVL rule and that the current imbalance arose from an ordinary AVL insertion or deletion.
-
-If the current node is already balanced, we simply return it after updating its height.
-
-Otherwise, we perform the appropriate single or double rotation and return the new subtree root.
-
-Since the function performs at most two rotations, it takes constant time.
+The function assumes that both child subtrees already satisfy the AVL rule and that the current imbalance arose from an ordinary AVL insertion or deletion. If the current node is already balanced, we simply return it after updating its height. Otherwise, we perform the appropriate single or double rotation and return the new subtree root. Since the function performs at most two rotations, it takes constant time.
 
 
 ## D. Insertion and deletion
 
-An AVL tree follows the same ordering rule as an ordinary binary search tree.
-
-We therefore use the same algorithms to locate insertion positions and remove keys.
-
-The additional work happens when the recursive calls return. At each affected ancestor, we update its height and repair any imbalance.
+An AVL tree follows the same ordering rule as an ordinary binary search tree. We therefore use the same algorithms to locate insertion positions and remove keys. The additional work happens when the recursive calls return. At each affected ancestor, we update its height and repair any imbalance.
 
 ### Insertion
 
@@ -576,9 +528,7 @@ Consider the following AVL tree.
 \end{tikzpicture}
 ~~~
 
-We insert 5 using the ordinary BST insertion algorithm.
-
-It becomes the left child of 10.
+We insert 5 using the ordinary BST insertion algorithm. It becomes the left child of 10.
 
 ~~~tikz Inserting 5 increases the heights along the search path
 \begin{tikzpicture}
@@ -627,9 +577,7 @@ A right rotation makes 10 the new root of that subtree.
 \end{tikzpicture}
 ~~~
 
-The recursive call returns the new subtree root, which becomes the left child of 30.
-
-We then check node 30. It remains balanced, so no further rotation is needed.
+The recursive call returns the new subtree root, which becomes the left child of 30. We then check node 30. It remains balanced, so no further rotation is needed.
 
 ### AVL insertion algorithm
 
@@ -650,13 +598,7 @@ FUNCTION insert(node, x)
     RETURN rebalance(node)
 ~~~
 
-A newly created node has height 0.
-
-For an existing node, `rebalance` updates its stored height and performs a rotation if necessary.
-
-After an insertion, repairing the first unbalanced ancestor restores that subtree to its height before the insertion.
-
-The ancestors above it therefore do not need further rotations, although our recursive algorithm still checks them.
+A newly created node has height 0. For an existing node, `rebalance` updates its stored height and performs a rotation if necessary. After an insertion, repairing the first unbalanced ancestor restores that subtree to its height before the insertion. The ancestors above it therefore do not need further rotations, although our recursive algorithm still checks them.
 
 ### Deletion
 
@@ -678,13 +620,7 @@ Consider the following AVL tree.
 \end{tikzpicture}
 ~~~
 
-Removing 40 leaves the right subtree of 30 empty.
-
-The left subtree still has height 1, so the balance factor of 30 becomes 2.
-
-Its left child has balance factor 0.
-
-This is a single right-rotation case.
+Removing 40 leaves the right subtree of 30 empty. The left subtree still has height 1, so the balance factor of 30 becomes 2. Its left child has balance factor 0. This is a single right-rotation case.
 
 ~~~tikz Deletion creates an imbalance which is repaired by a right rotation
 \begin{tikzpicture}
@@ -712,9 +648,7 @@ This is a single right-rotation case.
 \end{tikzpicture}
 ~~~
 
-Notice that the taller child did not need to lean left for the right rotation to work.
-
-This is why the single-rotation conditions include a child balance factor of zero.
+Notice that the taller child did not need to lean left for the right rotation to work. This is why the single-rotation conditions include a child balance factor of zero.
 
 ### AVL deletion algorithm
 
@@ -747,13 +681,7 @@ FUNCTION erase(node, x)
 
 The `minimum` function is unchanged from the ordinary BST implementation.
 
-When removing a node with zero or one child, the returned replacement subtree is already balanced.
-
-The ancestors still need to be checked because their child subtrees may have become shorter.
-
-Unlike insertion, a deletion repair can reduce the height of the repaired subtree. This can create another imbalance at its parent.
-
-Deletion may therefore require rotations at several ancestors.
+When removing a node with zero or one child, the returned replacement subtree is already balanced. The ancestors still need to be checked because their child subtrees may have become shorter. Unlike insertion, a deletion repair can reduce the height of the repaired subtree. This can create another imbalance at its parent. Deletion may therefore require rotations at several ancestors.
 
 ### Comparing insertion and deletion
 
@@ -782,9 +710,7 @@ But why does this guarantee that the height of the entire tree is logarithmic?
 
 ### The smallest AVL trees
 
-Recall that a perfect binary tree contains the maximum possible number of nodes for its height.
-
-To understand AVL trees, we ask the opposite question.
+Recall that a perfect binary tree contains the maximum possible number of nodes for its height. To understand AVL trees, we ask the opposite question.
 
 What is the minimum number of nodes needed to construct an AVL tree of a given height?
 
@@ -823,13 +749,7 @@ What is the minimum number of nodes needed to construct an AVL tree of a given h
 \end{tikzpicture}
 ~~~
 
-A tree of height 0 needs only one node.
-
-A tree of height 1 needs a root and at least one child.
-
-A tree of height 2 cannot consist of a chain of three nodes because its root would have a balance factor of 2.
-
-It needs an additional node in its shorter subtree.
+A tree of height 0 needs only one node. A tree of height 1 needs a root and at least one child. A tree of height 2 cannot consist of a chain of three nodes because its root would have a balance factor of 2. It needs an additional node in its shorter subtree.
 
 ### Deriving a recurrence
 
@@ -847,9 +767,7 @@ $$
 N(0)=1.
 $$
 
-For a tree to have height $h$, its taller child subtree must have height $h-1$.
-
-The AVL rule allows the shorter child subtree to have height $h-2$, but no smaller.
+For a tree to have height $h$, its taller child subtree must have height $h-1$. The AVL rule allows the shorter child subtree to have height $h-2$, but no smaller.
 
 ~~~tikz The smallest AVL tree of height h contains two smaller AVL trees
 \begin{tikzpicture}
@@ -876,9 +794,7 @@ $$
 N(h)=1+N(h-1)+N(h-2).
 $$
 
-This recurrence applies for $h\ge 1$.
-
-It expresses the minimum number of nodes at one height in terms of the minimum numbers at the two preceding heights.
+This recurrence applies for $h\ge 1$. It expresses the minimum number of nodes at one height in terms of the minimum numbers at the two preceding heights.
 
 | Height $h$ | Minimum nodes $N(h)$ |
 | ---: | ---: |
@@ -915,9 +831,7 @@ $$
 N(h)+1\ge 2(N(h-2)+1).
 $$
 
-This tells us that increasing the height by two at least doubles the quantity $N(h)+1$.
-
-We can repeatedly apply this inequality until reaching one of the base cases.
+This tells us that increasing the height by two at least doubles the quantity $N(h)+1$. We can repeatedly apply this inequality until reaching one of the base cases.
 
 For $h\ge 0$,
 
@@ -961,17 +875,11 @@ The minimum number of nodes grows exponentially with height. Consequently, the m
 | Ordinary BST | Can reach $n-1$ |
 | AVL tree | Guaranteed $O(\log(n+1))$ |
 
-An AVL tree does not need the exact shape of a complete binary tree to achieve logarithmic height.
-
-Its local balance rule is sufficient.
+An AVL tree does not need the exact shape of a complete binary tree to achieve logarithmic height. Its local balance rule is sufficient.
 
 ### Operation costs
 
-Search follows a single path through the tree.
-
-Insertion and deletion also follow search paths, with a constant amount of additional work at each affected ancestor to update heights and perform rotations.
-
-Since the height is logarithmic, these operations have the following worst-case costs.
+Search follows a single path through the tree. Insertion and deletion also follow search paths, with a constant amount of additional work at each affected ancestor to update heights and perform rotations. Since the height is logarithmic, these operations have the following worst-case costs.
 
 | Operation | Ordinary BST | AVL tree |
 | --- | --- | --- |
@@ -981,20 +889,12 @@ Since the height is logarithmic, these operations have the following worst-case 
 | Inorder traversal | $\Theta(n)$ | $\Theta(n)$ |
 | Node storage | $\Theta(n)$ | $\Theta(n)$ |
 
-Recursive AVL insertion and deletion require $O(\log(n+1))$ auxiliary space for their call stacks.
-
-Each node stores one additional height value. This increases the storage required per node by a constant amount, so total node storage remains $\Theta(n)$.
-
-The benefit of AVL balancing is a worst-case guarantee on search paths, regardless of the order in which keys are inserted or removed.
+Recursive AVL insertion and deletion require $O(\log(n+1))$ auxiliary space for their call stacks. Each node stores one additional height value. This increases the storage required per node by a constant amount, so total node storage remains $\Theta(n)$. The benefit of AVL balancing is a worst-case guarantee on search paths, regardless of the order in which keys are inserted or removed.
 
 Try inserting 30, 10 and 20 using [VisuAlgo AVL](https://visualgo.net/en/avl) or [David Galles' AVL visualiser](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html).
 ## F. Implementations
 
-An AVL tree extends the ordinary binary search tree implementation.
-
-Each node stores an additional height value, and we introduce functions for checking balance and performing rotations.
-
-The search, minimum and traversal algorithms remain unchanged.
+An AVL tree extends the ordinary binary search tree implementation. Each node stores an additional height value, and we introduce functions for checking balance and performing rotations. The search, minimum and traversal algorithms remain unchanged.
 
 ### C++17
 
@@ -1280,11 +1180,7 @@ int main() {
 }
 ~~~
 
-The insertion and deletion functions are almost identical to those from the ordinary BST lesson.
-
-Instead of returning the original subtree root directly, they return the result of `rebalance`.
-
-As before, C++ requires us to release removed nodes explicitly. Rotations themselves do not allocate or delete nodes; they only change child references and stored heights.
+The insertion and deletion functions are almost identical to those from the ordinary BST lesson. Instead of returning the original subtree root directly, they return the result of `rebalance`. As before, C++ requires us to release removed nodes explicitly. Rotations themselves do not allocate or delete nodes; they only change child references and stored heights.
 
 ### Python
 
@@ -1532,9 +1428,7 @@ assert root is None
 
 ### Checking the AVL rule
 
-An inorder traversal can confirm that the tree contains the expected keys in sorted order.
-
-However, an ordinary unbalanced binary search tree can produce exactly the same result.
+An inorder traversal can confirm that the tree contains the expected keys in sorted order. However, an ordinary unbalanced binary search tree can produce exactly the same result.
 
 We must also check that:
 
@@ -1542,16 +1436,8 @@ We must also check that:
 - Every stored height matches the actual subtree height.
 - Every node satisfies the AVL balance rule.
 
-The `validate` function performs these checks independently of the update algorithms.
-
-It visits every node and therefore takes $\Theta(n)$ time. It is used for testing only and is not part of the normal insertion or deletion process.
+The `validate` function performs these checks independently of the update algorithms. It visits every node and therefore takes $\Theta(n)$ time. It is used for testing only and is not part of the normal insertion or deletion process.
 
 ### From BSTs to AVL trees
 
-The ordinary binary search tree maintains an ordering invariant.
-
-An AVL tree maintains that same ordering invariant together with a height-balance invariant.
-
-Rotations allow us to repair the second invariant without violating the first.
-
-In the [next lesson](/DSA-Guide/Trees/Red-Black-Trees/), we will study red-black trees, which guarantee logarithmic height using colour rules rather than explicit subtree heights.
+The ordinary binary search tree maintains an ordering invariant. An AVL tree maintains that same ordering invariant together with a height-balance invariant. Rotations allow us to repair the second invariant without violating the first. In the [next lesson](/DSA-Guide/Trees/Red-Black-Trees/), we will study red-black trees, which guarantee logarithmic height using colour rules rather than explicit subtree heights.

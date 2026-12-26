@@ -24,11 +24,7 @@ $$
 S_0 = 0
 $$
 
-Together, these equations give us everything we need to describe the problem recursively.
-
-Consider the array `[4, 7, 2]`. To find the sum of all three entries, we need the sum of the first two entries plus `2`. To find the sum of the first two entries, we need the sum of the first entry plus `7`. This continues until we reach the empty prefix, whose sum is `0`.
-
-We can translate this mathematical relationship directly into pseudocode.
+Together, these equations give us everything we need to describe the problem recursively. Consider the array `[4, 7, 2]`. To find the sum of all three entries, we need the sum of the first two entries plus `2`. To find the sum of the first two entries, we need the sum of the first entry plus `7`. This continues until we reach the empty prefix, whose sum is `0`. We can translate this mathematical relationship directly into pseudocode.
 
 ~~~pseudocode
 FUNCTION sum_first(a, n)
@@ -47,9 +43,7 @@ A **base case** solves an instance of the problem directly, without making anoth
 A **recursive case** expresses the solution in terms of one or more smaller instances of the same problem.
 :::
 
-In our example, $n=0$ is the base case because we already know the sum of zero entries. Every other call belongs to the recursive case, where we use the result of `sum_first(a, n - 1)` to calculate the current sum.
-
-Having a base case alone is not enough to guarantee termination. Each recursive call must also make progress towards a stopping condition. Here, every recursive call reduces $n$ by one, so we are guaranteed to eventually reach zero.
+In our example, $n=0$ is the base case because we already know the sum of zero entries. Every other call belongs to the recursive case, where we use the result of `sum_first(a, n - 1)` to calculate the current sum. Having a base case alone is not enough to guarantee termination. Each recursive call must also make progress towards a stopping condition. Here, every recursive call reduces $n$ by one, so we are guaranteed to eventually reach zero.
 
 We have now described how to solve the problem recursively, but we have not yet considered how the computer keeps track of these unfinished calculations. To understand this, we need to return to the call stack introduced in the previous chapter.
 
@@ -75,9 +69,7 @@ Recall our discussion of the call stack in the previous chapter. Each function c
 \end{tikzpicture}
 ~~~
 
-Once we reach the base case, no further recursive calls are needed. The function returns its result to the previous call, which can now resume its execution and complete its own calculation. As each function returns, its stack frame is removed from the call stack. This process is known as **stack unwinding**.
-
-Notice how this follows the LIFO rule from the previous chapter: the most recently added stack frame is the first to be removed.
+Once we reach the base case, no further recursive calls are needed. The function returns its result to the previous call, which can now resume its execution and complete its own calculation. As each function returns, its stack frame is removed from the call stack. This process is known as **stack unwinding**. Notice how this follows the LIFO rule from the previous chapter: the most recently added stack frame is the first to be removed.
 
 | Call | Work after the smaller call returns | Result |
 | --- | --- | --- |
@@ -90,9 +82,7 @@ Notice that each returned value becomes part of the calculation performed by its
 
 ## C. Designing a recursive function
 
-Now that we understand how recursive calls are executed, we can focus on how to design a recursive function ourselves.
-
-When solving a problem recursively, we do not need to mentally trace every recursive call before writing the function. Instead, we can focus on the relationship between the current problem and a smaller instance of it.
+Now that we understand how recursive calls are executed, we can focus on how to design a recursive function ourselves. When solving a problem recursively, we do not need to mentally trace every recursive call before writing the function. Instead, we can focus on the relationship between the current problem and a smaller instance of it.
 
 Before writing a recursive function, consider the following questions:
 

@@ -82,9 +82,7 @@ Repeated values are allowed. The procedure returns the first match or a separate
 
 ## D. Inserting and removing
 
-Insertion and removal may require shifting other entries.
-
-Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
+Insertion and removal may require shifting other entries. Appending adds a new value at the end. Insertion elsewhere needs to make room by moving later values.
 
 ::: example Insertion
 Insert 9 at index 1 in `[4, 7, 2]`.
@@ -119,11 +117,7 @@ Length counts stored entries; capacity counts available slots.
 A dynamic array is an indexed collection that automatically resizes its storage as needed when elements are added or removed.
 :::
 
-Doubling a dynamic array’s capacity when full reduces the frequency of reallocations.
-
-A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ `vector` and Python `list` provide growing-sequence behaviour.
-
-Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.
+Doubling a dynamic array’s capacity when full reduces the frequency of reallocations. A fixed-size array has a fixed number of positions. A dynamic array can change length. C++ `vector` and Python `list` provide growing-sequence behaviour. Length counts the stored entries; capacity counts the room currently allocated for entries. Spare capacity lets most appends avoid a new allocation.
 
 ~~~tikz Three stored entries and two spare positions
 \begin{tikzpicture}

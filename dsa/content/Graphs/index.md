@@ -25,15 +25,11 @@ Unlike trees, graphs may contain several routes to the same vertex. A graph cons
 \end{tikzpicture}
 ~~~
 
-A walk is a sequence of vertices connected by edges. A path is a walk that does not repeat vertices. A cycle returns to its starting vertex without repeating other vertices or edges. For example, $A \to B \to D$ is a path, and $A \to B \to C \to A$ is a cycle.
-
-A vertex is reachable from another vertex if a path connects them in the permitted direction. Starting at $A$, we can reach $B$, $C$ and $D$, but not $E$.
+A walk is a sequence of vertices connected by edges. A path is a walk that does not repeat vertices. A cycle returns to its starting vertex without repeating other vertices or edges. For example, $A \to B \to D$ is a path, and $A \to B \to C \to A$ is a cycle. A vertex is reachable from another vertex if a path connects them in the permitted direction. Starting at $A$, we can reach $B$, $C$ and $D$, but not $E$.
 
 In a tree, we could follow the child references without worrying about returning to an earlier node. In a graph, following the edges without keeping track of where we have been could take us around the same cycle indefinitely.
 
-We therefore need to remember which vertices we have already discovered. This is the main change we will make to our earlier traversal algorithms.
-
-For the pseudocode and implementations, let $V$ be the number of vertices and $E$ the number of edges. We number vertices from $0$ to $V-1$ and use `adj[u]` to refer to the neighbours of vertex `u`. We assume simple graphs, with no self-loops or parallel edges.
+We therefore need to remember which vertices we have already discovered. This is the main change we will make to our earlier traversal algorithms. For the pseudocode and implementations, let $V$ be the number of vertices and $E$ the number of edges. We number vertices from $0$ to $V-1$ and use `adj[u]` to refer to the neighbours of vertex `u`. We assume simple graphs, with no self-loops or parallel edges.
 
 ## B. Breadth-first search (BFS)
 
@@ -88,11 +84,7 @@ The `dist` array also acts as our visited array, so we do not need a separate bo
 
 ### Why BFS finds shortest paths
 
-Every vertex discovered at distance $d$ can discover neighbours at distance $d+1$. Because BFS processes vertices in FIFO order, it processes all vertices at distance $d$ before processing vertices at distance $d+1$.
-
-If a shorter path to a newly discovered vertex existed, BFS would have encountered it through an earlier layer. The first distance assigned to a vertex is therefore the minimum number of edges from the start.
-
-This works for unweighted graphs and graphs in which every edge has the same positive cost. When edges have different weights, the path with the fewest edges might not have the lowest total cost.
+Every vertex discovered at distance $d$ can discover neighbours at distance $d+1$. Because BFS processes vertices in FIFO order, it processes all vertices at distance $d$ before processing vertices at distance $d+1$. If a shorter path to a newly discovered vertex existed, BFS would have encountered it through an earlier layer. The first distance assigned to a vertex is therefore the minimum number of edges from the start. This works for unweighted graphs and graphs in which every edge has the same positive cost. When edges have different weights, the path with the fewest edges might not have the lowest total cost.
 
 ### Reconstructing the path
 
@@ -125,9 +117,7 @@ An empty result indicates that the target is unreachable. If the target is the s
 
 ## C. Depth-first search (DFS)
 
-While BFS explores vertices by distance, depth-first search follows a branch before returning to explore other branches.
-
-In recursive DFS on a tree, we visited a node, recursively explored its children, and returned when that work was complete. For a graph, we follow the same idea, but we only recurse into neighbours that have not already been visited.
+While BFS explores vertices by distance, depth-first search follows a branch before returning to explore other branches. In recursive DFS on a tree, we visited a node, recursively explored its children, and returned when that work was complete. For a graph, we follow the same idea, but we only recurse into neighbours that have not already been visited.
 
 ~~~pseudocode
 PROCEDURE dfs(adj, u, visited, order)
@@ -138,9 +128,7 @@ PROCEDURE dfs(adj, u, visited, order)
             dfs(adj, v, visited, order)
 ~~~
 
-Before the first call, initialise `visited` with $V$ false entries and `order` as an empty array.
-
-Starting at $A$ and considering neighbours in alphabetical order, DFS first follows $A \to B \to C$. All of $C$'s neighbours have already been visited, so its call returns to $B$. We then visit $D$ before returning to $A$.
+Before the first call, initialise `visited` with $V$ false entries and `order` as an empty array. Starting at $A$ and considering neighbours in alphabetical order, DFS first follows $A \to B \to C$. All of $C$'s neighbours have already been visited, so its call returns to $B$. We then visit $D$ before returning to $A$.
 
 ~~~tikz One possible DFS traversal from A
 \begin{tikzpicture}
@@ -160,9 +148,7 @@ Starting at $A$ and considering neighbours in alphabetical order, DFS first foll
 \end{tikzpicture}
 ~~~
 
-The arrows show the edges used to discover new vertices. The dashed edge is present in the graph but does not lead to a new discovery.
-
-DFS finds reachable vertices, but it does not necessarily find shortest paths. In this example, it discovers $C$ through $B$ even though we could have reached $C$ directly from $A$.
+The arrows show the edges used to discover new vertices. The dashed edge is present in the graph but does not lead to a new discovery. DFS finds reachable vertices, but it does not necessarily find shortest paths. In this example, it discovers $C$ through $B$ even though we could have reached $C$ directly from $A$.
 
 ### Using an explicit stack
 
@@ -193,9 +179,7 @@ The recursive version will be particularly useful when we need to distinguish a 
 
 A traversal from a single vertex only explores vertices reachable from that starting point. In our example, starting at $A$ visits four vertices, but $E$ remains unvisited. If we want to explore the entire undirected graph, we need to start another traversal at $E$.
 
-A connected component is a maximal group of vertices in an undirected graph in which every vertex can reach every other vertex. The graph in Section A has two connected components: $\{A,B,C,D\}$ and $\{E\}$. An isolated vertex forms a component of its own.
-
-We can count these components using the DFS function from the previous section. Each time we encounter an unvisited vertex, we have found a new component.
+A connected component is a maximal group of vertices in an undirected graph in which every vertex can reach every other vertex. The graph in Section A has two connected components: $\{A,B,C,D\}$ and $\{E\}$. An isolated vertex forms a component of its own. We can count these components using the DFS function from the previous section. Each time we encounter an unvisited vertex, we have found a new component.
 
 ~~~pseudocode
 FUNCTION components(adj)
@@ -210,9 +194,7 @@ FUNCTION components(adj)
     RETURN count
 ~~~
 
-The important detail is that we keep the same `visited` array between traversals. Once we have explored a component, there is no need to traverse it again. We could also use BFS instead of DFS.
-
-This method counts components in an undirected graph. Directed graphs have different notions of connectivity, which we will not cover here.
+The important detail is that we keep the same `visited` array between traversals. Once we have explored a component, there is no need to traverse it again. We could also use BFS instead of DFS. This method counts components in an undirected graph. Directed graphs have different notions of connectivity, which we will not cover here.
 
 ## E. Detecting cycles
 
@@ -276,9 +258,7 @@ For directed graphs, an edge to a previously visited vertex does not necessarily
 \end{tikzpicture}
 ~~~
 
-DFS might first explore $A \to B \to D$. When it later explores $C$, it encounters the already visited vertex $D$. However, there is no path back to $C$ from $D$, so this does not form a cycle.
-
-We need to distinguish between vertices that are still part of the current recursive path and vertices whose exploration has already finished.
+DFS might first explore $A \to B \to D$. When it later explores $C$, it encounters the already visited vertex $D$. However, there is no path back to $C$ from $D$, so this does not form a cycle. We need to distinguish between vertices that are still part of the current recursive path and vertices whose exploration has already finished.
 
 | State | Meaning |
 | --- | --- |
@@ -286,9 +266,7 @@ We need to distinguish between vertices that are still part of the current recur
 | 1 | Active: the recursive call has not returned |
 | 2 | Finished: all outgoing neighbours have been explored |
 
-When we first enter a vertex, we set its state to 1. Just before returning, we set it to 2.
-
-If we encounter an edge to a vertex with state 1, that vertex is already on the current recursive path. The new edge leads back to an earlier vertex in that path, which forms a directed cycle. An edge to a finished vertex does not by itself indicate a cycle.
+When we first enter a vertex, we set its state to 1. Just before returning, we set it to 2. If we encounter an edge to a vertex with state 1, that vertex is already on the current recursive path. The new edge leads back to an earlier vertex in that path, which forms a directed cycle. An edge to a finished vertex does not by itself indicate a cycle.
 
 ~~~pseudocode
 FUNCTION directed_visit(adj, u, state)
@@ -333,13 +311,9 @@ We want an ordering in which every prerequisite appears before the tasks that de
 
 ### Topological sorting
 
-How do we know which tasks can be completed first? We can count the number of incoming edges to each vertex, known as its indegree.
+How do we know which tasks can be completed first? We can count the number of incoming edges to each vertex, known as its indegree. Compile and Images both have an indegree of zero, so neither needs to wait for another task. Bundle has an indegree of two and must wait for both of them.
 
-Compile and Images both have an indegree of zero, so neither needs to wait for another task. Bundle has an indegree of two and must wait for both of them.
-
-Once we complete a task, we decrease the indegree of every task that depends on it. The updated indegree represents how many prerequisites remain. Whenever it reaches zero, that task is ready to be processed.
-
-We can use a queue to store these ready tasks, as we did in BFS. This technique is known as Kahn's algorithm.
+Once we complete a task, we decrease the indegree of every task that depends on it. The updated indegree represents how many prerequisites remain. Whenever it reaches zero, that task is ready to be processed. We can use a queue to store these ready tasks, as we did in BFS. This technique is known as Kahn's algorithm.
 
 | Task completed | Remaining prerequisites for Bundle | Remaining prerequisites for Publish | Queue |
 | --- | --- | --- | --- |
@@ -380,9 +354,7 @@ FUNCTION topo(adj)
 
 If a directed cycle exists, the tasks within the cycle depend on one another. None of them can become ready, so the queue eventually becomes empty before all vertices have been processed.
 
-Conversely, if unprocessed vertices remain but none has indegree zero, every remaining vertex has an incoming edge from another remaining vertex. Following these edges backwards must eventually revisit a vertex, which means a cycle exists. Every DAG therefore has a valid topological ordering.
-
-Topological sorting tells us an order in which tasks can be completed, rather than their completion times. Calculating completion times would also require information such as task durations.
+Conversely, if unprocessed vertices remain but none has indegree zero, every remaining vertex has an incoming edge from another remaining vertex. Following these edges backwards must eventually revisit a vertex, which means a cycle exists. Every DAG therefore has a valid topological ordering. Topological sorting tells us an order in which tasks can be completed, rather than their completion times. Calculating completion times would also require information such as task durations.
 
 ~~~context
 {"title":"Build dependencies","paragraphs":["Python's graphlib.TopologicalSorter accepts tasks and their predecessors, allowing a program to find tasks ready to run. Tasks can run when their predecessors are complete. A dependency cycle prevents a valid complete ordering."],"reference":{"label":"Python graphlib documentation","url":"https://docs.python.org/3/library/graphlib.html"}}
@@ -390,13 +362,9 @@ Topological sorting tells us an order in which tasks can be completed, rather th
 
 ## G. Analysing graph searches
 
-When traversing a tree, we measured the work in terms of the number of nodes. For a graph, we also need to account for its edges.
+When traversing a tree, we measured the work in terms of the number of nodes. For a graph, we also need to account for its edges. Using an adjacency list, BFS and DFS process each reachable vertex once and examine every entry in its neighbour list once. In a directed graph, the adjacency lists contain $E$ entries. In an undirected graph, each edge appears twice, giving $2E$ entries.
 
-Using an adjacency list, BFS and DFS process each reachable vertex once and examine every entry in its neighbour list once. In a directed graph, the adjacency lists contain $E$ entries. In an undirected graph, each edge appears twice, giving $2E$ entries.
-
-Initialising the visited or distance array takes $O(V)$ time, and examining the adjacency lists takes at most $O(E)$ time. The worst-case time complexity is therefore $O(V+E)$.
-
-The same reasoning applies when we start new searches for disconnected components or detect cycles. Kahn's algorithm also takes $O(V+E)$ time: it counts the incoming edges first, then processes each vertex and its outgoing edges at most once.
+Initialising the visited or distance array takes $O(V)$ time, and examining the adjacency lists takes at most $O(E)$ time. The worst-case time complexity is therefore $O(V+E)$. The same reasoning applies when we start new searches for disconnected components or detect cycles. Kahn's algorithm also takes $O(V+E)$ time: it counts the incoming edges first, then processes each vertex and its outgoing edges at most once.
 
 | Algorithm | Time (worst case) | Auxiliary space (worst case) |
 | --- | --- | --- |

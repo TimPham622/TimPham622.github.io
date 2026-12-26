@@ -43,9 +43,7 @@ A bucket can be implemented using a [linked list](/DSA-Guide/Node-Based-Data-Str
 
 ### Looking up a key
 
-Suppose we want to find key 19 in the table above. Its home index is 5, so we search only the entries in bucket 5.
-
-We compare 12 with 19, then find a match at the second entry and return the associated value, 42. If we reach the end of the bucket without finding a matching key, the key is absent.
+Suppose we want to find key 19 in the table above. Its home index is 5, so we search only the entries in bucket 5. We compare 12 with 19, then find a match at the second entry and return the associated value, 42. If we reach the end of the bucket without finding a matching key, the key is absent.
 
 ~~~pseudocode
 FUNCTION GET(key)
@@ -60,9 +58,7 @@ The work depends on the length of the selected bucket rather than the size of th
 
 ### Inserting a key
 
-To avoid storing a key twice, search its bucket first. If the key is present, update its value. Otherwise, append a new entry.
-
-If the new entry would exceed the load limit, increase the capacity first (Section F).
+To avoid storing a key twice, search its bucket first. If the key is present, update its value. Otherwise, append a new entry. If the new entry would exceed the load limit, increase the capacity first (Section F).
 
 ~~~pseudocode
 FUNCTION PUT(key, value)
@@ -143,11 +139,7 @@ The search depends on bucket length; removing the found entry takes constant wor
 
 ## C. Linear probing
 
-Separate chaining allows several entries to share a bucket. Another approach is to store at most one entry in each slot of the array.
-
-If a key's home index already contains a different key, we check the next slot. We continue until we find an available position, returning to index 0 if we reach the end of the array.
-
-This is called linear probing, a form of open addressing. A dash in the following diagrams represents an EMPTY slot.
+Separate chaining allows several entries to share a bucket. Another approach is to store at most one entry in each slot of the array. If a key's home index already contains a different key, we check the next slot. We continue until we find an available position, returning to index 0 if we reach the end of the array. This is called linear probing, a form of open addressing. A dash in the following diagrams represents an EMPTY slot.
 
 ::: example Linear probing
 
@@ -215,9 +207,7 @@ To find a key, we follow the same probe sequence we use when inserting it.
 - If it contains a different key, continue probing.
 - If it has never contained an entry since the last rebuild, stop: the requested key is absent.
 
-Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only because the two preceding probe positions were occupied. If either had remained empty, key 14 would have been stored earlier.
-
-This stopping rule creates a problem when we remove an entry.
+Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only because the two preceding probe positions were occupied. If either had remained empty, key 14 would have been stored earlier. This stopping rule creates a problem when we remove an entry.
 
 ## D. Deletion and tombstones
 
@@ -270,9 +260,7 @@ A DELETED slot is available for a future insertion, but we cannot immediately st
 
 Suppose we want to update the value of key 14. Our search reaches the tombstone at slot 0 before reaching the existing key at slot 1. Inserting immediately into slot 0 would leave us with two entries for key 14.
 
-Instead, remember the first deleted position we encounter and keep searching.
-
-If we find the key, update the existing entry. If we reach an EMPTY position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
+Instead, remember the first deleted position we encounter and keep searching. If we find the key, update the existing entry. If we reach an EMPTY position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
 
 ### Combining the search rules
 
@@ -347,11 +335,7 @@ If we keep $\alpha$ bounded by a constant, this gives expected $O(1)$ lookup tim
 
 ### Linear probing
 
-Separate chaining can have $\alpha>1$ because each bucket can hold more than one entry.
-
-Linear probing stores at most one live entry per slot. As slots fill, probe sequences may become longer. Tombstones contribute to this problem because searches cannot stop at them.
-
-We therefore track both the live count and the used count (LIVE or DELETED slots).
+Separate chaining can have $\alpha>1$ because each bucket can hold more than one entry. Linear probing stores at most one live entry per slot. As slots fill, probe sequences may become longer. Tombstones contribute to this problem because searches cannot stop at them. We therefore track both the live count and the used count (LIVE or DELETED slots).
 
 ~~~context
 {"title":"Clustering in an array","paragraphs":["Linear probing can form runs of occupied slots. A new key landing anywhere inside such a run must continue to its end, which may make the run longer. This is called primary clustering.","Keeping spare positions and periodically rebuilding the table reduces this effect. The mathematical analysis of how clusters develop belongs to a later hashing topic."]}
@@ -402,9 +386,7 @@ Reinserting the entry at its new position preserves the lookup rule.
 
 ### When to rebuild
 
-For our chaining implementation, we double the capacity when inserting a new key would take the load factor above 1.
-
-For linear probing, our teaching implementation keeps at most half the slots used. If a new insertion would exceed that limit, we rebuild the table. We either increase the capacity when many live entries need to be retained or rebuild at the same capacity when enough of the used slots are tombstones.
+For our chaining implementation, we double the capacity when inserting a new key would take the load factor above 1. For linear probing, our teaching implementation keeps at most half the slots used. If a new insertion would exceed that limit, we rebuild the table. We either increase the capacity when many live entries need to be retained or rebuild at the same capacity when enough of the used slots are tombstones.
 
 ### Removing tombstones
 
@@ -443,13 +425,9 @@ $$
 4+8+16+32=60<2\times32.
 $$
 
-Dividing the finite sum by $M$ gives $1+\frac12+\frac14+\cdots$, truncated at the first capacity. It is less than 2.
+Dividing the finite sum by $M$ gives $1+\frac12+\frac14+\cdots$, truncated at the first capacity. It is less than 2. Under suitable hashing and load assumptions, allocating and reinserting the live entries at each growth step takes expected linear work in that capacity. During a growing sequence of insertions, the expected total rebuilding work is therefore linear in the number of entries inserted.
 
-Under suitable hashing and load assumptions, allocating and reinserting the live entries at each growth step takes expected linear work in that capacity. During a growing sequence of insertions, the expected total rebuilding work is therefore linear in the number of entries inserted.
-
-Spread over the sequence, the expected amortised insertion time is $O(1)$. An individual insertion that triggers rebuilding can still be expensive.
-
-For linear probing, rebuilding at the same capacity also costs work. A suitable policy only performs such a cleanup when sufficiently many tombstones have accumulated since the previous rebuild. Those markers were created by earlier deletions, so the cleanup cost can be spread across those operations as well.
+Spread over the sequence, the expected amortised insertion time is $O(1)$. An individual insertion that triggers rebuilding can still be expensive. For linear probing, rebuilding at the same capacity also costs work. A suitable policy only performs such a cleanup when sufficiently many tombstones have accumulated since the previous rebuild. Those markers were created by earlier deletions, so the cleanup cost can be spread across those operations as well.
 
 ## G. Time and space complexity
 
@@ -479,18 +457,10 @@ The chaining bounds allow amortised constant-time bucket appending and assume re
 
 Here $m$ represents the capacity scale of the old and new tables, which differ by at most a factor of two under our rebuilding policy.
 
-A chaining rebuild can append existing distinct entries directly to their new buckets without searching for duplicate keys. Linear probing, however, must find an available slot for every live entry. When many keys lead to the same home index, reinsertion can take quadratic work.
-
-Consequently, a new-key insertion including rebuilding has expected amortised $O(1)$ time under our assumptions. Its worst case includes the cost of rebuilding, rather than just the cost of locating its insertion position.
+A chaining rebuild can append existing distinct entries directly to their new buckets without searching for duplicate keys. Linear probing, however, must find an available slot for every live entry. When many keys lead to the same home index, reinsertion can take quadratic work. Consequently, a new-key insertion including rebuilding has expected amortised $O(1)$ time under our assumptions. Its worst case includes the cost of rebuilding, rather than just the cost of locating its insertion position.
 
 ### Storage requirements
 
-Separate chaining requires $\Theta(m+n)$ storage when total allocated bucket storage is proportional to $m+n$. Linear probing requires $\Theta(m)$ storage. When the capacity is proportional to the number of live entries, both representations use linear storage in $n$.
+Separate chaining requires $\Theta(m+n)$ storage when total allocated bucket storage is proportional to $m+n$. Linear probing requires $\Theta(m)$ storage. When the capacity is proportional to the number of live entries, both representations use linear storage in $n$. Our teaching tables do not shrink their outer arrays after deletion. A formerly large table may therefore retain much more storage than the current live entry count requires. Resizable buckets that retain unused capacity may also occupy more memory than their current lengths suggest.
 
-Our teaching tables do not shrink their outer arrays after deletion. A formerly large table may therefore retain much more storage than the current live entry count requires. Resizable buckets that retain unused capacity may also occupy more memory than their current lengths suggest.
-
-Expected constant-time operations depend on the implementation and hashing assumptions, rather than being guaranteed by the map or set ADT.
-
-The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements both of these strategies and introduces their practical library equivalents.
-
-The [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) chapter explains how randomised hash families reduce collision risks and how Bloom filters and HyperLogLog trade exactness for storage.
+Expected constant-time operations depend on the implementation and hashing assumptions, rather than being guaranteed by the map or set ADT. The [next lesson](/DSA-Guide/Hash-Tables/Implementation/) implements both of these strategies and introduces their practical library equivalents. The [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/) chapter explains how randomised hash families reduce collision risks and how Bloom filters and HyperLogLog trade exactness for storage.

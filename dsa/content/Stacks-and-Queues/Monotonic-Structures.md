@@ -4,27 +4,17 @@ order: 10
 description: Keep only useful candidates for next-greater and sliding-window queries.
 ---
 
-In the previous section, we explored how stacks and queues restrict the order in which items are added and removed. We can build upon these restrictions by introducing another rule: maintaining the items in increasing or decreasing order.
+In the previous section, we explored how stacks and queues restrict the order in which items are added and removed. We can build upon these restrictions by introducing another rule: maintaining the items in increasing or decreasing order. A sequence is monotonic if its values consistently move in one direction, either increasing or decreasing (with equal values permitted in the non-strict case).
 
-A sequence is monotonic if its values consistently move in one direction, either increasing or decreasing (with equal values permitted in the non-strict case).
-
-A monotonic stack maintains this ordering by removing items from the top whenever adding a new item would violate the ordering rule. A monotonic queue uses a deque to maintain a similar ordering while also allowing older items to be removed from the front.
-
-These techniques are useful when solving problems where certain items are no longer needed once we encounter a new value. By removing these items, we can avoid repeatedly searching through the same elements.
+A monotonic stack maintains this ordering by removing items from the top whenever adding a new item would violate the ordering rule. A monotonic queue uses a deque to maintain a similar ordering while also allowing older items to be removed from the front. These techniques are useful when solving problems where certain items are no longer needed once we encounter a new value. By removing these items, we can avoid repeatedly searching through the same elements.
 
 ## A. Finding the next greater element
 
-Suppose we are given an array and want to find the first strictly greater value to the right of each element. We refer to this as the next greater element problem.
+Suppose we are given an array and want to find the first strictly greater value to the right of each element. We refer to this as the next greater element problem. Consider the array `[2, 1, 4, 3]`. The next greater element of both `2` and `1` is `4`, while `4` and `3` have no greater element to their right.
 
-Consider the array `[2, 1, 4, 3]`. The next greater element of both `2` and `1` is `4`, while `4` and `3` have no greater element to their right.
+One approach is to start at each element and scan towards the right until we find a greater value. However, if the array is in decreasing order, we would need to inspect every remaining element for each position. This gives us a worst-case time complexity of $O(n^2)$. Instead, consider what happens if we scan the array only once, from left to right. We can use a stack to store the indices of elements whose next greater element has not yet been found.
 
-One approach is to start at each element and scan towards the right until we find a greater value. However, if the array is in decreasing order, we would need to inspect every remaining element for each position. This gives us a worst-case time complexity of $O(n^2)$.
-
-Instead, consider what happens if we scan the array only once, from left to right. We can use a stack to store the indices of elements whose next greater element has not yet been found.
-
-Whenever we encounter a value greater than the element represented by the top of the stack, we have found its next greater element. We record the answer and remove that index from the stack. We repeat this until the stack is empty or the value represented by its top is greater than or equal to the current value.
-
-We then push the current index onto the stack, as we have not yet found its next greater element.
+Whenever we encounter a value greater than the element represented by the top of the stack, we have found its next greater element. We record the answer and remove that index from the stack. We repeat this until the stack is empty or the value represented by its top is greater than or equal to the current value. We then push the current index onto the stack, as we have not yet found its next greater element.
 
 By following this process, the values represented by the indices in our stack remain in non-increasing order from bottom to top. This is an example of a monotonic stack.
 
@@ -63,13 +53,9 @@ Every index is pushed onto the stack exactly once. Once an index is removed, it 
 - Exactly $n$ push operations.
 - At most $n$ pop operations.
 
-Although a single iteration may remove several items from the stack, the total number of stack operations is at most $2n$. Assuming amortised constant-time stack operations, this gives us an overall time complexity of $O(n)$.
+Although a single iteration may remove several items from the stack, the total number of stack operations is at most $2n$. Assuming amortised constant-time stack operations, this gives us an overall time complexity of $O(n)$. This is another example of amortised analysis, where we consider the total cost of a sequence of operations rather than the worst-case cost of each operation individually.
 
-This is another example of amortised analysis, where we consider the total cost of a sequence of operations rather than the worst-case cost of each operation individually.
-
-In the worst case, such as when the array is in decreasing order, every index remains in the stack until the scan finishes. Therefore, the auxiliary space complexity is $O(n)$.
-
-The same technique can be adapted to find the next smaller, previous greater or previous smaller element. Depending on the problem, we change the direction of traversal, the comparison condition, or when we record the answer.
+In the worst case, such as when the array is in decreasing order, every index remains in the stack until the scan finishes. Therefore, the auxiliary space complexity is $O(n)$. The same technique can be adapted to find the next smaller, previous greater or previous smaller element. Depending on the problem, we change the direction of traversal, the comparison condition, or when we record the answer.
 
 ## C. Sliding-window maximum
 
@@ -86,11 +72,7 @@ A stack only allows us to remove items from one end. By using a deque, we can ha
 - Remove indices from the front when they are no longer within the current window.
 - Remove indices from the back when their corresponding values are smaller than or equal to the incoming value.
 
-We then add the current index to the back of the deque.
-
-By following this process, the values represented by the indices in our deque remain in strictly decreasing order from front to back. The front therefore always represents the maximum value of the current window.
-
-When two values are equal, we keep the newer index because it will remain in the window for longer.
+We then add the current index to the back of the deque. By following this process, the values represented by the indices in our deque remain in strictly decreasing order from front to back. The front therefore always represents the maximum value of the current window. When two values are equal, we keep the newer index because it will remain in the window for longer.
 
 ~~~tikz A decreasing deque of window candidates for values 5, 3 and 1, with the maximum at the front
 \begin{tikzpicture}
@@ -130,11 +112,7 @@ Every index is inserted once and removed at most once, from either end. Time is 
 
 ### Time and space complexity
 
-Just as with the monotonic stack, every index is added to the deque exactly once and removed at most once. Although we can remove items from either end, the total number of deque operations remains proportional to $n$.
-
-Assuming constant or amortised constant-time deque operations, the overall time complexity is $O(n)$.
-
-Since the deque only stores indices belonging to the current window, it contains at most $k$ indices. Therefore, the auxiliary space complexity is $O(k)$, excluding the output array.
+Just as with the monotonic stack, every index is added to the deque exactly once and removed at most once. Although we can remove items from either end, the total number of deque operations remains proportional to $n$. Assuming constant or amortised constant-time deque operations, the overall time complexity is $O(n)$. Since the deque only stores indices belonging to the current window, it contains at most $k$ indices. Therefore, the auxiliary space complexity is $O(k)$, excluding the output array.
 
 ~~~context
 {

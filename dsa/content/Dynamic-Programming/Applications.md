@@ -171,9 +171,7 @@ Decide whether positive integers can be split into two subsets with equal sums.
 ::: solution Solution
 If the total is odd, equal halves are impossible. Otherwise the target $W$ is half the total. A brute-force search considers taking or skipping each number. The same question (can the remaining items reach a particular sum?) occurs along many decision paths. Memoisation stores an answer for each pair of item index and remaining sum.
 
-For tabulation, let $D[i][c]$ mean that some subset of the first $i$ numbers has sum $c$. Start with $D[0][0]$ true and all other entries false. For a new value $x$, either leave it out (keep the previous row's answer at $c$) or take it (use the previous row's answer at $c-x$, if $c\geq x$).
-
-For [1,5,11,5], the target is 11. Instead of printing every false entry, list the sums that are true in each row.
+For tabulation, let $D[i][c]$ mean that some subset of the first $i$ numbers has sum $c$. Start with $D[0][0]$ true and all other entries false. For a new value $x$, either leave it out (keep the previous row's answer at $c$) or take it (use the previous row's answer at $c-x$, if $c\geq x$). For [1,5,11,5], the target is 11. Instead of printing every false entry, list the sums that are true in each row.
 
 | Items processed | Reachable sums up to 11 |
 | --- | --- |

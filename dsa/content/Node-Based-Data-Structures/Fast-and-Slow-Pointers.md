@@ -148,15 +148,9 @@ Consequently, $a+b$ is a multiple of the cycle length.
 
 ### Using the relationship
 
-Keep one reference at the meeting point and return the other to the head. This time, move both references one connection per iteration.
+Keep one reference at the meeting point and return the other to the head. This time, move both references one connection per iteration. After $a$ steps, the reference starting at the head reaches the cycle entry. The other reference began $b$ connections beyond the entry and has now moved another $a$ connections. Since $a+b$ is a multiple of $L$, it must also be at the cycle entry.
 
-After $a$ steps, the reference starting at the head reaches the cycle entry.
-
-The other reference began $b$ connections beyond the entry and has now moved another $a$ connections. Since $a+b$ is a multiple of $L$, it must also be at the cycle entry.
-
-Before this point, the first reference was outside the cycle and could not meet the second.
-
-We can therefore locate the cycle entry by repeating these equally paced movements until the references identify the same node.
+Before this point, the first reference was outside the cycle and could not meet the second. We can therefore locate the cycle entry by repeating these equally paced movements until the references identify the same node.
 
 ~~~pseudocode
 FUNCTION cycle_entry(head)
@@ -178,9 +172,7 @@ For our example, the references move through the following positions:
 | 1 | B | E |
 | 2 | C | C |
 
-Both references meet at $C$, the cycle entry.
-
-Since detecting the cycle takes linear time and locating its entry requires at most one additional linear traversal, the overall time complexity remains $O(n)$, where $n$ is the number of distinct reachable nodes. The algorithm maintains only a fixed number of references, so its auxiliary space complexity is $\Theta(1)$.
+Both references meet at $C$, the cycle entry. Since detecting the cycle takes linear time and locating its entry requires at most one additional linear traversal, the overall time complexity remains $O(n)$, where $n$ is the number of distinct reachable nodes. The algorithm maintains only a fixed number of references, so its auxiliary space complexity is $\Theta(1)$.
 
 
 ## D. Implementations

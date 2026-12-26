@@ -40,9 +40,7 @@ FUNCTION linear_search(a,x)
     RETURN -1
 ~~~
 
-Returning -1 indicates that the target is absent.
-
-If several entries equal the target, this implementation returns the first matching index.
+Returning -1 indicates that the target is absent. If several entries equal the target, this implementation returns the first matching index.
 
 ### Counting the work
 
@@ -163,9 +161,7 @@ $$
 mid=lo+\left\lfloor\frac{hi-lo}{2}\right\rfloor.
 $$
 
-This is mathematically equivalent to taking the floor of $(lo+hi)/2$.
-
-The difference-based expression avoids unnecessarily adding two potentially large indices in fixed-width integer arithmetic.
+This is mathematically equivalent to taking the floor of $(lo+hi)/2$. The difference-based expression avoids unnecessarily adding two potentially large indices in fixed-width integer arithmetic.
 
 ### Eliminating candidates
 
@@ -278,18 +274,14 @@ $$
 k\ge\log_2 n.
 $$
 
-At most one further comparison is needed.
-
-The worst-case time complexity is therefore $\Theta(\log n)$ for growing positive $n$, and the iterative implementation uses $O(1)$ auxiliary space.
+At most one further comparison is needed. The worst-case time complexity is therefore $\Theta(\log n)$ for growing positive $n$, and the iterative implementation uses $O(1)$ auxiliary space.
 
 | Algorithm | Best-case time | Worst-case time | Auxiliary space |
 | --- | --- | --- | --- |
 | Linear search | $\Theta(1)$ | $\Theta(n)$ | $O(1)$ |
 | Binary search | $\Theta(1)$ | $\Theta(\log n)$ | $O(1)$ |
 
-Binary search requires a sorted array with efficient indexed access.
-
-The recursive implementation studied in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/) uses the same elimination rule, but requires a logarithmic call stack.
+Binary search requires a sorted array with efficient indexed access. The recursive implementation studied in [Recursion](/DSA-Guide/Recursion/Recursive-Algorithms/) uses the same elimination rule, but requires a logarithmic call stack.
 
 ::: note
 Sorting an unsorted array solely to perform one binary search may require more work than a linear search. Binary search is particularly useful when the array is already sorted or when we need to perform many searches.
@@ -305,9 +297,7 @@ Consider the sorted array
 {"values":[1,4,4,4,7]}
 ~~~
 
-We want to determine how many times 4 occurs.
-
-An ordinary binary search may return any of the three matching positions. Instead, we need to identify where the matching values begin and where they end.
+We want to determine how many times 4 occurs. An ordinary binary search may return any of the three matching positions. Instead, we need to identify where the matching values begin and where they end.
 
 ### Lower and upper bounds
 
@@ -418,22 +408,14 @@ We can locate the boundary without evaluating every predicate value.
 
 ### Finding the first true position
 
-Evaluate the predicate at `mid`.
-
-If it is false, the first true position must be strictly after `mid`.
-
-If it is true, the first true position may be `mid` itself or an earlier position.
+Evaluate the predicate at `mid`. If it is false, the first true position must be strictly after `mid`. If it is true, the first true position may be `mid` itself or an earlier position.
 
 | Predicate result | Update |
 | --- | --- |
 | False | `lo ← mid + 1` |
 | True | `hi ← mid` |
 
-Notice the difference from exact binary search.
-
-A true result does not necessarily mean we have found the first true position.
-
-We must continue searching.
+Notice the difference from exact binary search. A true result does not necessarily mean we have found the first true position. We must continue searching.
 
 ### The boundary invariant
 
@@ -506,9 +488,7 @@ For the array `[1,4,4,4,7]`, the search proceeds as follows.
 | 0 | 2 | 1 | 4 | `hi = 1` |
 | 0 | 1 | 0 | 1 | `lo = 1` |
 
-The search terminates when `lo = hi = 1`.
-
-The lower bound is index 1.
+The search terminates when `lo = hi = 1`. The lower bound is index 1.
 :::
 
 ### Implementing upper bound
@@ -572,13 +552,7 @@ Both C++ and Python provide boundary-search operations.
 | Lower bound | `std::lower_bound` | `bisect_left` |
 | Upper bound | `std::upper_bound` | `bisect_right` |
 
-C++ returns an iterator into the searched range.
-
-Python returns an integer index.
-
-For arrays, vectors and Python lists, these searches take logarithmic time.
-
-Finding an insertion position takes logarithmic time, but inserting into the middle of an array-based collection may still require linear time to move existing entries.
+C++ returns an iterator into the searched range. Python returns an integer index. For arrays, vectors and Python lists, these searches take logarithmic time. Finding an insertion position takes logarithmic time, but inserting into the middle of an array-based collection may still require linear time to move existing entries.
 
 The important idea is that binary search can find the boundary of any monotonic predicate, even when the predicate values have not been stored in an array.
 
@@ -623,9 +597,7 @@ An ordinary binary search cannot determine which half to discard using only a co
 
 ### Identifying the sorted half
 
-Assume that all values are distinct.
-
-We maintain the half-open candidate interval $[lo,hi)$ and calculate its middle index.
+Assume that all values are distinct. We maintain the half-open candidate interval $[lo,hi)$ and calculate its middle index.
 
 If
 
@@ -677,9 +649,7 @@ Once we identify a sorted section, we can use its endpoints to determine whether
 
 ### Choosing which half to search
 
-First, check whether the middle value equals the target.
-
-If it does not, determine which section is sorted.
+First, check whether the middle value equals the target. If it does not, determine which section is sorted.
 
 When the left section is sorted, the target can belong to it only if
 
@@ -730,21 +700,13 @@ Consider the array
 {"values":[6,8,9,1,2,4]}
 ~~~
 
-Initially, the candidate interval is $[0,6)$.
-
-The middle index is 3, containing 1. Since $6>1$, the right section must be sorted.
-
-The target 2 lies between 1 and 4, so we search the positions after the middle.
+Initially, the candidate interval is $[0,6)$. The middle index is 3, containing 1. Since $6>1$, the right section must be sorted. The target 2 lies between 1 and 4, so we search the positions after the middle.
 
 ~~~array
 {"values":[6,8,9,1,2,4],"highlight":[4,5],"caption":"The remaining candidate interval is [4,6)."}
 ~~~
 
-The next middle index is 5, containing 4.
-
-The left section is sorted, and the target lies within its value range.
-
-We reduce the interval to $[4,5)$.
+The next middle index is 5, containing 4. The left section is sorted, and the target lies within its value range. We reduce the interval to $[4,5)$.
 
 ~~~array
 {"values":[6,8,9,1,2,4],"highlight":[4],"caption":"The target is found at index 4."}
@@ -753,11 +715,7 @@ We reduce the interval to $[4,5)$.
 
 ### Complexity
 
-Identifying the sorted section requires only a constant number of comparisons.
-
-Every unsuccessful iteration still eliminates approximately half of the remaining candidates.
-
-The worst-case time complexity is $O(\log n)$ for growing positive $n$, and the auxiliary space complexity is $O(1)$.
+Identifying the sorted section requires only a constant number of comparisons. Every unsuccessful iteration still eliminates approximately half of the remaining candidates. The worst-case time complexity is $O(\log n)$ for growing positive $n$, and the auxiliary space complexity is $O(1)$.
 
 ### What changes when duplicates are allowed?
 
@@ -769,21 +727,11 @@ For example, consider
 {"values":[1,1,1,3,1],"highlight":[0,2,4]}
 ~~~
 
-The first, middle and last values are equal, but the array contains a rotation point.
-
-In this situation, endpoint comparisons may not provide enough information to eliminate half of the candidates.
-
-An algorithm can remove ambiguous equal endpoints and continue searching, but its worst-case time complexity may become $O(n)$.
-
-This illustrates an important principle: binary search depends on having enough information to eliminate candidates safely.
+The first, middle and last values are equal, but the array contains a rotation point. In this situation, endpoint comparisons may not provide enough information to eliminate half of the candidates. An algorithm can remove ambiguous equal endpoints and continue searching, but its worst-case time complexity may become $O(n)$. This illustrates an important principle: binary search depends on having enough information to eliminate candidates safely.
 
 ## E. Binary search on the answer
 
-So far, our search spaces have consisted of array indices. However, binary search only requires an ordered search space and enough information to eliminate candidates.
-
-The possible answers do not need to be stored in an array.
-
-Our goal is to find the smallest integer satisfying a condition.
+So far, our search spaces have consisted of array indices. However, binary search only requires an ordered search space and enough information to eliminate candidates. The possible answers do not need to be stored in an array. Our goal is to find the smallest integer satisfying a condition.
 
 If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers. This technique is called binary search on the answer.
 
@@ -795,13 +743,7 @@ Consider a delivery service that must transport packages in a fixed order.
 {"values":[3,2,2,4],"caption":"Package weights in delivery order."}
 ~~~
 
-The vehicle can make at most two trips.
-
-Packages cannot be split or reordered, and each trip must carry a consecutive group of packages.
-
-We want to determine the smallest vehicle capacity that allows every package to be delivered. This is an optimisation problem: we want to minimise the required capacity.
-
-Instead of trying to determine the optimal capacity directly, consider a simpler question.
+The vehicle can make at most two trips. Packages cannot be split or reordered, and each trip must carry a consecutive group of packages. We want to determine the smallest vehicle capacity that allows every package to be delivered. This is an optimisation problem: we want to minimise the required capacity. Instead of trying to determine the optimal capacity directly, consider a simpler question.
 
 Given a particular capacity, can we deliver every package in at most two trips?
 
@@ -809,9 +751,7 @@ This is a feasibility problem.
 
 ### Testing a proposed capacity
 
-Suppose the vehicle has capacity 5.
-
-We load packages in order until adding another package would exceed the capacity.
+Suppose the vehicle has capacity 5. We load packages in order until adding another package would exceed the capacity.
 
 ~~~tikz Delivering packages with capacity 5
 \begin{tikzpicture}
@@ -853,9 +793,7 @@ Now consider capacity 6.
 \end{tikzpicture}
 ~~~
 
-Two trips are sufficient.
-
-Capacity 6 is feasible.
+Two trips are sufficient. Capacity 6 is feasible.
 
 ### Why the predicate is monotonic
 
@@ -865,9 +803,7 @@ $$
 P(c)=\text{capacity }c\text{ permits delivery within the trip limit}.
 $$
 
-If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule. The same groups of packages would still fit.
-
-Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
+If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule. The same groups of packages would still fit. Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
 
 ~~~tikz The boundary between infeasible and feasible capacities
 \begin{tikzpicture}
@@ -886,17 +822,11 @@ Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
 \end{tikzpicture}
 ~~~
 
-This is the same false-to-true pattern encountered in lower-bound searching.
-
-The difference is that evaluating the predicate now requires an algorithm rather than a single array comparison.
+This is the same false-to-true pattern encountered in lower-bound searching. The difference is that evaluating the predicate now requires an algorithm rather than a single array comparison.
 
 ### Choosing the initial bounds
 
-We need an interval guaranteed to contain the optimal capacity.
-
-The capacity must be at least the weight of the heaviest package.
-
-Otherwise, that package could never be transported.
+We need an interval guaranteed to contain the optimal capacity. The capacity must be at least the weight of the heaviest package. Otherwise, that package could never be transported.
 
 $$
 lo=\max(a).
@@ -918,9 +848,7 @@ Both endpoints are possible answer values, so we use an inclusive interval.
 
 ### Implementing the feasibility test
 
-For a given capacity, load as many consecutive packages as possible into each trip.
-
-When the next package would exceed the capacity, begin a new trip.
+For a given capacity, load as many consecutive packages as possible into each trip. When the next package would exceed the capacity, begin a new trip.
 
 ~~~pseudocode
 FUNCTION can_ship(a,trip_limit,capacity)
@@ -940,21 +868,13 @@ FUNCTION can_ship(a,trip_limit,capacity)
     RETURN trips ≤ trip_limit
 ~~~
 
-This strategy minimises the number of trips for a fixed capacity.
-
-The first trip carries the longest possible prefix of the remaining packages. No valid schedule can transport more packages in its first trip.
-
-Applying the same reasoning to subsequent trips shows that this strategy progresses through the package sequence at least as far as any other valid schedule using the same number of trips.
+This strategy minimises the number of trips for a fixed capacity. The first trip carries the longest possible prefix of the remaining packages. No valid schedule can transport more packages in its first trip. Applying the same reasoning to subsequent trips shows that this strategy progresses through the package sequence at least as far as any other valid schedule using the same number of trips.
 
 We will examine this type of reasoning more generally in Greedy algorithms.
 
 ### Finding the minimum feasible answer
 
-The predicate is false for insufficient capacities and true for sufficient capacities.
-
-We want the first true answer.
-
-If the middle capacity works, the optimal capacity is at most `mid`. Otherwise, the optimal capacity must be greater than `mid`.
+The predicate is false for insufficient capacities and true for sufficient capacities. We want the first true answer. If the middle capacity works, the optimal capacity is at most `mid`. Otherwise, the optimal capacity must be greater than `mid`.
 
 ~~~pseudocode
 FUNCTION minimum_capacity(a,trip_limit)
@@ -1003,9 +923,7 @@ $$
 O(n(1+\log R)).
 $$
 
-The auxiliary space complexity is $O(1)$.
-
-If $S$ is the total weight of the packages, then $R\le S$ for positive integer weights.
+The auxiliary space complexity is $O(1)$. If $S$ is the total weight of the packages, then $R\le S$ for positive integer weights.
 
 We can also express the time complexity as
 
@@ -1014,18 +932,12 @@ O(n\log(S+1)).
 $$
 
 ::: note
-The logarithmic factor depends on the range of possible answers, not directly on the number of array entries.
-
-The array contains package weights, while the search space contains possible vehicle capacities.
+The logarithmic factor depends on the range of possible answers, not directly on the number of array entries. The array contains package weights, while the search space contains possible vehicle capacities.
 :::
 
 ## F. Maximum feasible answer
 
-Some optimisation problems ask for the largest feasible value rather than the smallest.
-
-In these problems, the predicate may be true for small values and false for larger values.
-
-We need to find the last true answer.
+Some optimisation problems ask for the largest feasible value rather than the smallest. In these problems, the predicate may be true for small values and false for larger values. We need to find the last true answer.
 
 ### Maximising the minimum distance
 
@@ -1046,9 +958,7 @@ Consider baskets at the following positions.
 \end{tikzpicture}
 ~~~
 
-We want to place three balls into different baskets.
-
-Our objective is to maximise the smallest distance between any two placed balls.
+We want to place three balls into different baskets. Our objective is to maximise the smallest distance between any two placed balls.
 
 For example, placing balls at positions 1, 4 and 8 gives consecutive distances of 3 and 4.
 
@@ -1083,13 +993,7 @@ Can we achieve a larger minimum distance?
 
 ### Testing a proposed distance
 
-Suppose we require every pair of balls to be at least distance $d$ apart.
-
-Place the first ball at the earliest available basket. For each subsequent ball, choose the earliest basket that is at least distance $d$ from the previously placed ball.
-
-Choosing the earliest valid position leaves at least as much space for the remaining balls as choosing any later position.
-
-We can therefore determine feasibility by scanning the sorted positions once.
+Suppose we require every pair of balls to be at least distance $d$ apart. Place the first ball at the earliest available basket. For each subsequent ball, choose the earliest basket that is at least distance $d$ from the previously placed ball. Choosing the earliest valid position leaves at least as much space for the remaining balls as choosing any later position. We can therefore determine feasibility by scanning the sorted positions once.
 
 ~~~pseudocode
 FUNCTION can_place(positions,balls,distance)
@@ -1104,9 +1008,7 @@ FUNCTION can_place(positions,balls,distance)
     RETURN count ≥ balls
 ~~~
 
-If the positions are sorted, checking the distances between consecutive placed balls is sufficient.
-
-Every nonconsecutive pair is separated by at least as much distance as the consecutive gaps between them.
+If the positions are sorted, checking the distances between consecutive placed balls is sufficient. Every nonconsecutive pair is separated by at least as much distance as the consecutive gaps between them.
 
 ### Why the predicate is monotonic
 
@@ -1116,9 +1018,7 @@ $$
 P(d)=\text{at least the required number of balls can be placed}.
 $$
 
-If a placement satisfies a minimum distance of $d$, it also satisfies every smaller minimum distance. The same placement remains valid.
-
-Therefore, feasibility changes from true to false as the required distance increases.
+If a placement satisfies a minimum distance of $d$, it also satisfies every smaller minimum distance. The same placement remains valid. Therefore, feasibility changes from true to false as the required distance increases.
 
 ~~~tikz The last feasible minimum distance
 \begin{tikzpicture}
@@ -1141,9 +1041,7 @@ We want the last true answer.
 
 ### Choosing the initial bounds
 
-A minimum distance of zero is always feasible when there are enough baskets.
-
-No pair of baskets can be separated by more than the distance between the first and last positions.
+A minimum distance of zero is always feasible when there are enough baskets. No pair of baskets can be separated by more than the distance between the first and last positions.
 
 We can therefore begin with
 
@@ -1191,9 +1089,7 @@ $$
 mid=3.
 $$
 
-If 3 is feasible, the update `lo ← mid` leaves the interval unchanged. The next iteration would repeat exactly the same calculation.
-
-To guarantee progress, we instead round the midpoint upwards.
+If 3 is feasible, the update `lo ← mid` leaves the interval unchanged. The next iteration would repeat exactly the same calculation. To guarantee progress, we instead round the midpoint upwards.
 
 $$
 mid=lo+\left\lceil\frac{hi-lo}{2}\right\rceil.
@@ -1255,22 +1151,12 @@ For basket positions `[1,2,4,8,9]` and three balls:
 | 0 | 3 | 2 | Yes | `lo = 2` |
 | 2 | 3 | 3 | Yes | `lo = 3` |
 
-The maximum feasible minimum distance is 3.
-
-A placement at positions 1, 4 and 8 achieves this distance.
-
-A minimum distance of 4 is impossible because the earliest valid placements would be at positions 1 and 8, leaving no valid position for the third ball.
+The maximum feasible minimum distance is 3. A placement at positions 1, 4 and 8 achieves this distance. A minimum distance of 4 is impossible because the earliest valid placements would be at positions 1 and 8, leaving no valid position for the third ball.
 :::
 
 ### Complexity
 
-Let $n$ be the number of baskets and let $D$ be the distance between the first and last basket positions.
-
-Each feasibility test requires $O(n)$ time.
-
-The candidate interval contains $D+1$ possible integer distances.
-
-Binary search therefore requires $O(\log(D+1))$ feasibility tests.
+Let $n$ be the number of baskets and let $D$ be the distance between the first and last basket positions. Each feasibility test requires $O(n)$ time. The candidate interval contains $D+1$ possible integer distances. Binary search therefore requires $O(\log(D+1))$ feasibility tests.
 
 If the positions must first be sorted, the total time complexity is
 
@@ -1278,11 +1164,7 @@ $$
 O(n\log n+n\log(D+1)).
 $$
 
-If the positions are already sorted, the sorting term is unnecessary.
-
-The feasibility test and binary search themselves use $O(1)$ auxiliary space.
-
-Any additional storage required by sorting or copying the positions must be considered separately.
+If the positions are already sorted, the sorting term is unnecessary. The feasibility test and binary search themselves use $O(1)$ auxiliary space. Any additional storage required by sorting or copying the positions must be considered separately.
 
 ### Comparing the two boundary searches
 
@@ -1294,11 +1176,7 @@ Any additional storage required by sorting or copying the positions must be cons
 | True result | `hi ← mid` | `lo ← mid` |
 | False result | `lo ← mid + 1` | `hi ← mid - 1` |
 
-Both algorithms maintain an interval containing the optimal answer.
-
-Both eliminate approximately half of the candidate values at each iteration.
-
-The direction of the predicate determines which endpoint moves.
+Both algorithms maintain an interval containing the optimal answer. Both eliminate approximately half of the candidate values at each iteration. The direction of the predicate determines which endpoint moves.
 
 ::: rule Binary search on the answer
 
@@ -1604,15 +1482,9 @@ int main() {
 }
 ~~~
 
-The answer-search implementations use `long long` for capacities, accumulated weights and distances.
+The answer-search implementations use `long long` for capacities, accumulated weights and distances. These values may exceed the range of an individual `int`.
 
-These values may exceed the range of an individual `int`.
-
-The capacity algorithm assumes a nonempty collection of positive weights and a positive trip limit.
-
-The placement algorithm assumes distinct basket positions and a ball count between two and the number of available baskets.
-
-The `maximum_distance` function receives a copy of the positions so that sorting does not modify the original vector. This copy requires $O(n)$ additional space.
+The capacity algorithm assumes a nonempty collection of positive weights and a positive trip limit. The placement algorithm assumes distinct basket positions and a ball count between two and the number of available baskets. The `maximum_distance` function receives a copy of the positions so that sorting does not modify the original vector. This copy requires $O(n)$ additional space.
 
 ### Python
 
@@ -1847,9 +1719,7 @@ assert maximum_distance(positions, 5) == 1
 assert maximum_distance([9, 1, 8, 4, 2], 3) == 3
 ~~~
 
-Python's integers can grow as required, so the implementations do not need a separate integer type for large capacities or distances.
-
-The `sorted` function constructs a new list, preserving the original positions but requiring additional storage.
+Python's integers can grow as required, so the implementations do not need a separate integer type for large capacities or distances. The `sorted` function constructs a new list, preserving the original positions but requiring additional storage.
 
 ### Using standard library searches
 
@@ -1904,9 +1774,7 @@ assert count == 3
 assert found
 ~~~
 
-The standard library is appropriate when we need an ordinary array boundary.
-
-For more specialised problems, such as searching rotated arrays or finding optimal feasible answers, we must develop the appropriate elimination rules ourselves.
+The standard library is appropriate when we need an ordinary array boundary. For more specialised problems, such as searching rotated arrays or finding optimal feasible answers, we must develop the appropriate elimination rules ourselves.
 
 ### Choosing a searching algorithm
 
@@ -1919,13 +1787,7 @@ For more specialised problems, such as searching rotated arrays or finding optim
 | Minimise a value subject to a monotonic condition | First feasible answer |
 | Maximise a value subject to a monotonic condition | Last feasible answer |
 
-The common idea behind binary search is the elimination of candidates using known properties of the search space.
-
-In a sorted array, ordering provides those properties.
-
-In binary search on the answer, they come from the monotonicity of a feasibility test.
-
-Throughout this chapter, we have assumed that certain collections are already sorted. We have seen how useful that ordering can be.
+The common idea behind binary search is the elimination of candidates using known properties of the search space. In a sorted array, ordering provides those properties. In binary search on the answer, they come from the monotonicity of a feasibility test. Throughout this chapter, we have assumed that certain collections are already sorted. We have seen how useful that ordering can be.
 
 The next chapter examines how to establish such an ordering when the input is initially unsorted.
 

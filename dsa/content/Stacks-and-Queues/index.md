@@ -5,26 +5,20 @@ order: 4
 description: Introduce abstract data types, stacks, queues and deques through practical examples and standard library operations.
 ---
 
-Stacks and queues restrict the order in which we remove items. They are usually introduced early in DSA guides because, like arrays, they provide a linear structure.
-
-Before we go into the first 'new' data structure you will learn, we will first understand why we are introducing ADTs, as this is important for understanding the limitations of underlying data structures and containers.
+Stacks and queues restrict the order in which we remove items. They are usually introduced early in DSA guides because, like arrays, they provide a linear structure. Before we go into the first 'new' data structure you will learn, we will first understand why we are introducing ADTs, as this is important for understanding the limitations of underlying data structures and containers.
 
 Back in the [Arrays chapter](/DSA-Guide/Arrays/), we could read or replace an entry wherever we liked, as well as insert or remove entries. However, for many of the problems we're about to look at, we won't need all these operations. Instead, we want to restrict the operations available to enforce a particular behaviour.
 
 
 ## A. Abstract data types
 
-An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean, independently of how the data is stored.
-
-Think of a mathematical function. It is described by what it accepts and what it returns. We can evaluate it using a formula, a table or another equivalent method. An ADT works similarly: it describes the behaviour of its operations without specifying how they are carried out.
+An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean, independently of how the data is stored. Think of a mathematical function. It is described by what it accepts and what it returns. We can evaluate it using a formula, a table or another equivalent method. An ADT works similarly: it describes the behaviour of its operations without specifying how they are carried out.
 
 ::: definition Abstract data type
 An abstract data type (ADT) describes the values a collection can store, the operations it supports, and what those operations mean. It does not specify how the collection must be stored in memory.
 :::
 
-Suppose we want a collection that always gives us back the last item we added when we remove something. We could use an array and remove its last entry, or use linked nodes. As long as the behaviour remains the same, both implementations represent the same ADT.
-
-The interface, or API, tells us how to interact with the collection, while the implementation determines how those operations are carried out. The ordering rule of an ADT alone does not guarantee the time complexity of its operations.
+Suppose we want a collection that always gives us back the last item we added when we remove something. We could use an array and remove its last entry, or use linked nodes. As long as the behaviour remains the same, both implementations represent the same ADT. The interface, or API, tells us how to interact with the collection, while the implementation determines how those operations are carried out. The ordering rule of an ADT alone does not guarantee the time complexity of its operations.
 
 So why would we want to restrict the operations available to us? Consider an undo function that allows us to remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. Instead, we want to undo the most recent edit first. By restricting the order of removal, we establish a consistent behaviour that the rest of the program can rely on.
 
@@ -62,11 +56,7 @@ The space complexity is $O(n)$, where $n$ is the number of items stored, assumin
 
 Remember that a dynamic array is only one way to implement a stack. We could also use a linked list (which you'll learn about later!). Both implementations follow the same LIFO rule and support the same stack operations, but they differ in how these operations are carried out. This is why the time and space complexities depend on the underlying implementation rather than the ADT itself.
 
-Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice.
-
-In our pseudocode, POP() removes and returns the top item, although some libraries separate reading from removal. Both TOP() and POP() require a nonempty stack, so we should check EMPTY() first whenever the stack might be empty.
-
-Use the visualiser below to experiment with these operations and observe how they affect the stack.
+Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice. In our pseudocode, POP() removes and returns the top item, although some libraries separate reading from removal. Both TOP() and POP() require a nonempty stack, so we should check EMPTY() first whenever the stack might be empty. Use the visualiser below to experiment with these operations and observe how they affect the stack.
 
 ~~~visualiser
 stack
@@ -145,9 +135,7 @@ At each closing bracket, compare it with the stack's top and remove the matching
 
 A queue removes the earliest added item first, following a rule known as first in, first out (FIFO). Unlike a stack, where items are added and removed from the same end, a queue adds items at one end and removes them from the other. We refer to these positions as the rear (or back) and the front of the queue, respectively.
 
-Consider a school canteen with one service counter. People join the back of the queue and are served from the front. The person who has been waiting the longest is served first, regardless of who joins the queue afterwards.
-
-The same behaviour applies to a printer that receives documents A, B and C in that order. Assuming all documents have equal priority, the printer should process A first, followed by B and then C. This is the opposite removal order to a stack.
+Consider a school canteen with one service counter. People join the back of the queue and are served from the front. The person who has been waiting the longest is served first, regardless of who joins the queue afterwards. The same behaviour applies to a printer that receives documents A, B and C in that order. Assuming all documents have equal priority, the printer should process A first, followed by B and then C. This is the opposite removal order to a stack.
 
 The queue ADT restricts the operations we can perform to maintain this ordering, regardless of which underlying data structure we use to implement it.
 
@@ -175,13 +163,9 @@ For a queue implemented using a dynamic array, where items are added at the end 
 | `EMPTY()` | Check whether the queue is empty | $O(1)$ | Check whether the stored size is zero |
 | `SIZE()` | Count stored items | $O(1)$ | Return the stored size |
 
-The space complexity is $O(n)$, where $n$ is the number of items stored, assuming the array's capacity remains proportional to its size.
+The space complexity is $O(n)$, where $n$ is the number of items stored, assuming the array's capacity remains proportional to its size. Unlike our array-based stack implementation, removing an item from the front of a queue requires shifting the remaining items. This makes `DEQUEUE()` less efficient as the queue grows.
 
-Unlike our array-based stack implementation, removing an item from the front of a queue requires shifting the remaining items. This makes `DEQUEUE()` less efficient as the queue grows.
-
-However, this is a limitation of our implementation rather than the queue ADT itself. We can avoid shifting items by using a circular array or a linked list, allowing both insertion and removal to take amortised $O(1)$ time or better.
-
-In our pseudocode, `DEQUEUE()` removes and returns the front item, although some libraries separate reading from removal. Both `FRONT()` and `DEQUEUE()` require a nonempty queue, so we should check `EMPTY()` first whenever the queue might be empty.
+However, this is a limitation of our implementation rather than the queue ADT itself. We can avoid shifting items by using a circular array or a linked list, allowing both insertion and removal to take amortised $O(1)$ time or better. In our pseudocode, `DEQUEUE()` removes and returns the front item, although some libraries separate reading from removal. Both `FRONT()` and `DEQUEUE()` require a nonempty queue, so we should check `EMPTY()` first whenever the queue might be empty.
 
 ~~~visualiser
 queue
@@ -273,11 +257,7 @@ $$
 (n-1)+(n-2)+\cdots+1+0=\frac{n(n-1)}{2}
 $$
 
-This gives us a time complexity of $O(n^2)$ just to empty the queue, even though we only perform $n$ removal operations.
-
-By choosing an implementation that supports efficient removal from the front, we can reduce the total time complexity to $O(n)$ without changing the behaviour of the queue ADT.
-
-Fortunately, standard libraries already provide suitable implementations of the ADTs we have discussed.
+This gives us a time complexity of $O(n^2)$ just to empty the queue, even though we only perform $n$ removal operations. By choosing an implementation that supports efficient removal from the front, we can reduce the total time complexity to $O(n)$ without changing the behaviour of the queue ADT. Fortunately, standard libraries already provide suitable implementations of the ADTs we have discussed.
 
 | ADT | C++ | Python |
 | --- | --- | --- |
@@ -285,11 +265,7 @@ Fortunately, standard libraries already provide suitable implementations of the 
 | Queue | `std::queue` | `collections.deque` |
 | Deque | `std::deque` | `collections.deque` |
 
-These choices allow us to add and remove items in amortised $O(1)$ time at the ends required by each ADT.
-
-In Python, avoid using `list.pop(0)` to implement an efficient queue, as it requires shifting the remaining items. Instead, `collections.deque` provides efficient operations at both ends.
-
-Later, when we introduce linked lists, we will explore how a different way of organising data allows us to implement these same ADTs without shifting entries.
+These choices allow us to add and remove items in amortised $O(1)$ time at the ends required by each ADT. In Python, avoid using `list.pop(0)` to implement an efficient queue, as it requires shifting the remaining items. Instead, `collections.deque` provides efficient operations at both ends. Later, when we introduce linked lists, we will explore how a different way of organising data allows us to implement these same ADTs without shifting entries.
 
 For now, when solving a problem, consider which behaviour the problem requires before choosing an underlying data structure that supports that behaviour efficiently.
 

@@ -4,9 +4,7 @@ group: Advanced topics
 order: 30
 ---
 
-In the [Hash tables chapter](/DSA-Guide/Hash-Tables/), we obtained expected constant-time operations by assuming that keys were distributed sufficiently well and that the load factor remained bounded. Regardless of the number of collisions, our maps and sets retained the original keys and returned exact answers.
-
-We will now examine how randomly choosing a hash function can justify some of those performance assumptions, and how hashing allows us to retain less information when exact answers are unnecessary.
+In the [Hash tables chapter](/DSA-Guide/Hash-Tables/), we obtained expected constant-time operations by assuming that keys were distributed sufficiently well and that the load factor remained bounded. Regardless of the number of collisions, our maps and sets retained the original keys and returned exact answers. We will now examine how randomly choosing a hash function can justify some of those performance assumptions, and how hashing allows us to retain less information when exact answers are unnecessary.
 
 An online service receives a stream of user identifiers.
 
@@ -15,11 +13,7 @@ An online service receives a stream of user identifiers.
 | Has this identifier been seen before? | Store a set of identifiers | Bloom filter |
 | How many distinct identifiers have been seen? | Store a set and read its size | HyperLogLog |
 
-An exact set needs space for every distinct identifier. If we only need to rule out absent identifiers or estimate their number, we may be able to use much less storage.
-
-We will also examine skip lists, where randomness helps maintain efficient ordered search without the explicit balancing rules of AVL trees.
-
-The distinction throughout this chapter is between uncertainty about performance and uncertainty about an answer.
+An exact set needs space for every distinct identifier. If we only need to rule out absent identifiers or estimate their number, we may be able to use much less storage. We will also examine skip lists, where randomness helps maintain efficient ordered search without the explicit balancing rules of AVL trees. The distinction throughout this chapter is between uncertainty about performance and uncertainty about an answer.
 
 ## A. Hashing and randomness
 
@@ -29,9 +23,7 @@ Instead of choosing a single function in advance for every table, we can select 
 
 ### A family of hash functions
 
-Suppose the keys are integers in the range $0\leq x<P$, where $P$ is prime. We have $m$ buckets, with $1\leq m\leq P$.
-
-Choose $a$ uniformly from $\{1,2,\ldots,P-1\}$ and $b$ uniformly and independently from $\{0,1,\ldots,P-1\}$.
+Suppose the keys are integers in the range $0\leq x<P$, where $P$ is prime. We have $m$ buckets, with $1\leq m\leq P$. Choose $a$ uniformly from $\{1,2,\ldots,P-1\}$ and $b$ uniformly and independently from $\{0,1,\ldots,P-1\}$.
 
 The resulting function is
 
@@ -39,9 +31,7 @@ $$
 h_{a,b}(x)=((ax+b)\bmod P)\bmod m.
 $$
 
-The inner remainder produces an integer between 0 and $P-1$. The outer remainder converts it into a valid bucket index.
-
-Consider the small example $P=11$, $m=4$. The keys 1 and 5 collide when we use the ordinary modulo function, since both have remainder 1 modulo 4.
+The inner remainder produces an integer between 0 and $P-1$. The outer remainder converts it into a valid bucket index. Consider the small example $P=11$, $m=4$. The keys 1 and 5 collide when we use the ordinary modulo function, since both have remainder 1 modulo 4.
 
 | Function | Index of key 1 | Index of key 5 |
 | --- | ---: | ---: |
@@ -131,13 +121,9 @@ $$
 \end{aligned}
 $$
 
-This uses linearity of expectation: the expectation of a sum is the sum of the expectations. The collision events do not need to be independent for this calculation.
+This uses linearity of expectation: the expectation of a sum is the sum of the expectations. The collision events do not need to be independent for this calculation. Including the cost of hashing and checking a possible matching key, expected chaining lookup takes $O(1+\alpha)$ time under our earlier fixed-size-key assumptions. When $\alpha$ is kept bounded, the expected time is $O(1)$.
 
-Including the cost of hashing and checking a possible matching key, expected chaining lookup takes $O(1+\alpha)$ time under our earlier fixed-size-key assumptions. When $\alpha$ is kept bounded, the expected time is $O(1)$.
-
-The expectation is over the initial random choice of function, for keys and queries fixed independently of that choice. A particular function can still produce poor buckets.
-
-This argument is specific to separate chaining. A small pairwise collision probability alone does not establish constant expected probing time for linear probing, where clusters of occupied slots also matter.
+The expectation is over the initial random choice of function, for keys and queries fixed independently of that choice. A particular function can still produce poor buckets. This argument is specific to separate chaining. A small pairwise collision probability alone does not establish constant expected probing time for linear probing, where clusters of occupied slots also matter.
 
 ### Randomness and correctness
 
@@ -151,9 +137,7 @@ Bloom filters and HyperLogLog take this second approach. They deliberately disca
 
 A hash set can answer whether a key is present. To answer exactly, it must retain enough information to distinguish keys even when they collide.
 
-If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary.
-
-A Bloom filter answers membership queries using only a bit array. It has m bits, initially zero, and k hash positions for each key.
+If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary. A Bloom filter answers membership queries using only a bit array. It has m bits, initially zero, and k hash positions for each key.
 
 ### Insertion and membership
 
@@ -215,9 +199,7 @@ A database can skip its full lookup when the filter returns false. If the filter
 
 For this analysis, assume that each distinct key produces k independent uniform positions, with replacement, in the m-bit array. Assume that the absent query key's positions are independent of the inserted keys.
 
-Consider a particular bit.
-
-The probability that a single placement misses it is $1-1/m$.
+Consider a particular bit. The probability that a single placement misses it is $1-1/m$.
 
 After inserting n distinct keys, there have been kn independent placements. The probability that the bit is still zero is exactly
 
@@ -233,9 +215,7 @@ $$
 q_0\approx e^{-kn/m}.
 $$
 
-A particular bit is therefore one with probability $1-q_0$.
-
-A false positive occurs when all k queried positions are set. If a realised filter has s set bits, the conditional probability of a false positive for a fresh independent query is exactly $(s/m)^k$. The number s itself varies between filters.
+A particular bit is therefore one with probability $1-q_0$. A false positive occurs when all k queried positions are set. If a realised filter has s set bits, the conditional probability of a false positive for a fresh independent query is exactly $(s/m)^k$. The number s itself varies between filters.
 
 Approximating its fraction of set bits by its expected value gives the usual expression
 
@@ -313,17 +293,11 @@ $$
 \end{tikzpicture}
 ~~~
 
-An unusually long run of zeros is unlikely to appear in a small collection of independent hashes. Observing one suggests that many distinct keys may have been seen.
-
-If the longest observed run contains r zeros, $2^r$ gives a rough scale for the number of samples. It is not a reliable estimate on its own: a small collection could contain an unusually rare hash, and a large collection might not.
-
-Repeated identifiers always produce the same hash, so repeated visits provide no new evidence about the number of distinct identifiers.
+An unusually long run of zeros is unlikely to appear in a small collection of independent hashes. Observing one suggests that many distinct keys may have been seen. If the longest observed run contains r zeros, $2^r$ gives a rough scale for the number of samples. It is not a reliable estimate on its own: a small collection could contain an unusually rare hash, and a large collection might not. Repeated identifiers always produce the same hash, so repeated visits provide no new evidence about the number of distinct identifiers.
 
 ### From one observation to many registers
 
-Instead of keeping a single maximum, HLL divides hash values among m registers, where $m=2^p$.
-
-We use p bits to choose the register. The remaining bits provide the rank, defined as one plus the number of leading zeros. Each register records the largest rank observed for its group.
+Instead of keeping a single maximum, HLL divides hash values among m registers, where $m=2^p$. We use p bits to choose the register. The remaining bits provide the rank, defined as one plus the number of leading zeros. Each register records the largest rank observed for its group.
 
 ~~~tikz The lowest two bits select a register and the remaining bits determine the rank
 \begin{tikzpicture}
@@ -398,9 +372,7 @@ $$
 The teaching estimator below uses this correction when the raw estimate is at most 2.5m and there is at least one empty register.
 
 ::: example Estimating the count from the previous trace
-Our toy register array is [2, 1, 0, 3].
-
-For illustration, applying the approximation $\alpha_m=0.7213/(1+1.079/m)$ at m=4 gives about 0.5681. Four registers are too few for practical HLL estimation; this is just a numerical demonstration of the formula.
+Our toy register array is [2, 1, 0, 3]. For illustration, applying the approximation $\alpha_m=0.7213/(1+1.079/m)$ at m=4 gives about 0.5681. Four registers are too few for practical HLL estimation; this is just a numerical demonstration of the formula.
 
 | Register | Contribution $2^{-R_j}$ |
 | ---: | ---: |
@@ -440,15 +412,11 @@ $$
 
 This describes the typical variability of the estimate across random hashes, not a maximum error. With 1024 registers, it is about 3.25%. Smaller register arrays use less memory, but give more variable estimates.
 
-The number of registers determines the storage requirement, rather than the number of identifiers inserted. With fixed-width hashes, updating needs $O(1)$ time, estimating requires $\Theta(m)$ time, and register storage is $\Theta(m)$ fixed-width entries. A packed implementation needs only enough bits per register to represent the possible ranks. The example programs use ordinary integers for readability.
-
-The finite hash width also limits the useful range of cardinalities. The example uses 64-bit hashes and 1024 registers and omits production large-range and additional bias corrections.
+The number of registers determines the storage requirement, rather than the number of identifiers inserted. With fixed-width hashes, updating needs $O(1)$ time, estimating requires $\Theta(m)$ time, and register storage is $\Theta(m)$ fixed-width entries. A packed implementation needs only enough bits per register to represent the possible ranks. The example programs use ordinary integers for readability. The finite hash width also limits the useful range of cardinalities. The example uses 64-bit hashes and 1024 registers and omits production large-range and additional bias corrections.
 
 ### Merging summaries
 
-Suppose two servers each maintain an HLL of their visitors.
-
-Adding the estimated counts would count users who visit both servers more than once. Instead, each register in the combined summary takes the maximum of the corresponding registers.
+Suppose two servers each maintain an HLL of their visitors. Adding the estimated counts would count users who visit both servers more than once. Instead, each register in the combined summary takes the maximum of the corresponding registers.
 
 ~~~array
 {"values":[2,1,0,3],"caption":"First summary"}
@@ -462,9 +430,7 @@ Adding the estimated counts would count users who visit both servers more than o
 {"values":[2,3,2,3],"caption":"Register-wise maximum"}
 ~~~
 
-The combined registers are exactly those we would obtain by inserting the union of the two input collections into one compatible summary. The estimate of the cardinality remains approximate.
-
-The summaries must use the same hash function, hash configuration, register precision and rank convention. Merging takes $\Theta(m)$ time.
+The combined registers are exactly those we would obtain by inserting the union of the two input collections into one compatible summary. The estimate of the cardinality remains approximate. The summaries must use the same hash function, hash configuration, register precision and rank convention. Merging takes $\Theta(m)$ time.
 
 ~~~context
 {"title":"Counting unique visitors","paragraphs":["Redis HyperLogLog estimates how many distinct elements have been added using PFADD and PFCOUNT. Multiple summaries can be combined with PFMERGE, such as combining daily counts into a count of unique visitors across a week without adding the daily totals.","The result is an estimate of distinct identifiers, not a list of the visitors."],"reference":{"label":"Redis HyperLogLog documentation","url":"https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/"}}
@@ -472,9 +438,7 @@ The summaries must use the same hash function, hash configuration, register prec
 
 ## D. Skip lists
 
-Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We will use randomness to improve search performance rather than to reduce the information stored about the keys.
-
-Searching a sorted linked list can take linear time because we cannot jump directly to an index.
+Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We will use randomness to improve search performance rather than to reduce the information stored about the keys. Searching a sorted linked list can take linear time because we cannot jump directly to an index.
 
 Could we add extra forward links that let us skip entire portions of the list, without introducing the rotations needed by a balanced BST?
 
@@ -504,9 +468,7 @@ A skip list keeps the elements in sorted order at its lowest level. Nodes may al
 \end{tikzpicture}
 ~~~
 
-The header is a sentinel with forward links at every possible level. Nodes shown above one another are the same logical node with multiple forward links, not separate stored copies of the key.
-
-Start at the highest level of the header. Move right while the next key is smaller than the target. If the next key would reach or pass the target, or no next node exists, move down one level. At level 0, the next node is either the target or the first key greater than it (if any).
+The header is a sentinel with forward links at every possible level. Nodes shown above one another are the same logical node with multiple forward links, not separate stored copies of the key. Start at the highest level of the header. Move right while the next key is smaller than the target. If the next key would reach or pass the target, or no next node exists, move down one level. At level 0, the next node is either the target or the first key greater than it (if any).
 
 For target 8, we move from the header to 2 at level 2, drop to level 1 and then level 0 because the next key on level 1 is already 8. At level 0, we move past 5 and find 8 as its successor. This search can record the last node before the target at every level, which is useful for insertion and deletion.
 
@@ -551,9 +513,7 @@ Here height counts the number of forward links. A node with height h appears on 
 
 ### Insertion and deletion
 
-Once we have recorded each predecessor, insertion is a series of linked-list operations.
-
-For each level that the new node occupies, make its forward link point to the old successor and then make the predecessor point to the new node.
+Once we have recorded each predecessor, insertion is a series of linked-list operations. For each level that the new node occupies, make its forward link point to the old successor and then make the predecessor point to the new node.
 
 ~~~tikz Inserting key 5 with two forward links
 \begin{tikzpicture}
@@ -600,9 +560,7 @@ Deleting a node requires bypassing it on every level it occupies. We must not re
 
 At level i, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes. To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
 
-With a height cap chosen around $\log_2 n$ (for a suitable maximum collection size), there are logarithmically many levels and an expected constant amount of horizontal work per level. Search, insertion and deletion therefore take expected $O(\log n)$ time.
-
-The randomness does not guarantee that the list is balanced. If no nodes are promoted, searching reduces to a linear linked-list search. With L possible levels, the worst-case time is $O(n+L)$: the search moves horizontally past at most n nodes in total and drops at most L levels.
+With a height cap chosen around $\log_2 n$ (for a suitable maximum collection size), there are logarithmically many levels and an expected constant amount of horizontal work per level. Search, insertion and deletion therefore take expected $O(\log n)$ time. The randomness does not guarantee that the list is balanced. If no nodes are promoted, searching reduces to a linear linked-list search. With L possible levels, the worst-case time is $O(n+L)$: the search moves horizontally past at most n nodes in total and drops at most L levels.
 
 The expected number of forward links for a node is
 
@@ -625,19 +583,11 @@ The structures in this chapter solve different problems.
 | HyperLogLog | How many distinct keys? | Statistical estimate | $\Theta(m)$ registers |
 | Skip list | Is this key stored in an ordered collection? | Exact | Expected $O(n+L)$ |
 
-Here n counts stored distinct keys, m counts buckets, bits or registers depending on the structure, and L is the skip list level cap. A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers.
-
-A Bloom filter and HyperLogLog maintain summaries rather than the keys themselves. Their storage advantage comes from allowing a restricted form of uncertainty: one-sided membership error or an approximate distinct count.
-
-The appropriate choice depends on what the program actually needs to know.
+Here n counts stored distinct keys, m counts buckets, bits or registers depending on the structure, and L is the skip list level cap. A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers. A Bloom filter and HyperLogLog maintain summaries rather than the keys themselves. Their storage advantage comes from allowing a restricted form of uncertainty: one-sided membership error or an approximate distinct count. The appropriate choice depends on what the program actually needs to know.
 
 ## F. Implementations
 
-Each language block contains all four examples and a self-contained test block.
-
-The universal hash example uses integer keys in the range $0\leq x<P$, with a fixed prime $P=2147483647$ and $1\leq m\leq P$. Its products fit in unsigned 64-bit arithmetic.
-
-Bloom and HLL accept nonnegative integer keys representable in 64 bits. Bloom requires positive m and k. Both use a fixed 64-bit mixing function, built from bit shifts, XOR and multiplication, to spread input bits. Unsigned arithmetic wraps modulo $2^{64}$ in C++; in Python we explicitly apply a 64-bit mask to obtain the same result.
+Each language block contains all four examples and a self-contained test block. The universal hash example uses integer keys in the range $0\leq x<P$, with a fixed prime $P=2147483647$ and $1\leq m\leq P$. Its products fit in unsigned 64-bit arithmetic. Bloom and HLL accept nonnegative integer keys representable in 64 bits. Bloom requires positive m and k. Both use a fixed 64-bit mixing function, built from bit shifts, XOR and multiplication, to spread input bits. Unsigned arithmetic wraps modulo $2^{64}$ in C++; in Python we explicitly apply a 64-bit mask to obtain the same result.
 
 The mixing function uses unsigned wraparound to spread changes across the hash bits. Its particular constants are not part of the mathematical derivations. The code is a practical teaching example, not a cryptographic hash or a proof of independent uniform hashing. Bloom derives several positions by mixing differently salted versions of the same key. These are deterministic, not proven independent random hash functions. HLL uses one consistent hash for all summaries so they can be merged.
 
@@ -1073,8 +1023,6 @@ assert s.erase(-2) and s.erase(5)
 assert not s.contains(5) and not s.contains(-2)
 ~~~
 
-Python uses ordinary object references for skip list nodes. After a deleted node has been bypassed on every level and no references remain, its storage can be reclaimed automatically.
-
-The tests verify the guaranteed behaviour of each structure: stable hash indices, no Bloom false negatives, duplicate-insensitive HLL updates, compatible merging and exact skip list operations. The HLL estimate check is only a smoke test on one fixed input, not a proof of its statistical error.
+Python uses ordinary object references for skip list nodes. After a deleted node has been bypassed on every level and no references remain, its storage can be reclaimed automatically. The tests verify the guaranteed behaviour of each structure: stable hash indices, no Bloom false negatives, duplicate-insensitive HLL updates, compatible merging and exact skip list operations. The HLL estimate check is only a smoke test on one fixed input, not a proof of its statistical error.
 
 The purpose of using probability is different in each case. Randomising a hash function or a skip list's levels changes the expected cost of exact operations. Storing a summary changes the information available to answer a query. The mathematical assumptions determine which guarantees can be made.

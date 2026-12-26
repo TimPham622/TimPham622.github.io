@@ -35,9 +35,7 @@ In an array, elements or references are stored in a regular pattern in memory, a
 
 Both diagrams represent the same sequence: 12, 7, 19, 4. In the first, the order is determined by the positions of the entries. In the second, it is determined by the connections between them. The positions of the nodes in the second diagram do not represent actual memory addresses. They illustrate that the nodes can be stored separately while remaining part of the same logical sequence. This separation between physical storage and logical structure gives us greater flexibility in how we organise data. Changing a connection can change the logical relationship between two nodes without moving either of them in memory.
 
-This distinction affects how we modify a collection. Inserting an entry into an array may require shifting existing entries. With linked storage, we can change the logical order by modifying connections between nodes, provided we already have the necessary references.
-
-So far, we have represented these connections using arrows. But what does a connection actually contain, and how does a program use it to locate another node? To answer this, we need to understand references.
+This distinction affects how we modify a collection. Inserting an entry into an array may require shifting existing entries. With linked storage, we can change the logical order by modifying connections between nodes, provided we already have the necessary references. So far, we have represented these connections using arrows. But what does a connection actually contain, and how does a program use it to locate another node? To answer this, we need to understand references.
 
 ## B. References
 
@@ -90,17 +88,13 @@ a.next ← NONE
 
 the connection between the nodes is removed. The variable `b` still refers to the second node, and its stored value is unchanged.
 
-In C++, a pointer can store the address of a node, and `nullptr` represents a null pointer. In Python, an ordinary variable or attribute can refer to a node object, while `None` can represent the absence of a connection. We use `NONE` in our shared pseudocode.
-
-Two nodes may contain equal values while remaining distinct objects. Comparing their stored values tells us whether their data is equal; comparing their identity tells us whether they are the same node.
+In C++, a pointer can store the address of a node, and `nullptr` represents a null pointer. In Python, an ordinary variable or attribute can refer to a node object, while `None` can represent the absence of a connection. We use `NONE` in our shared pseudocode. Two nodes may contain equal values while remaining distinct objects. Comparing their stored values tells us whether their data is equal; comparing their identity tells us whether they are the same node.
 
 We now have a way to establish connections between nodes. Given a reference to one node, we can use its `next` field to obtain a reference to another. In the following section, we will see how repeatedly following these connections allows us to visit a collection of nodes.
 
 ## C. Following connections
 
-In an array, knowing an entry's index allows us to access it directly. In a linked structure, we instead begin with a reference to a node and follow its connections.
-
-For a sequence of linked nodes, the reference to the first node is called the **head**.
+In an array, knowing an entry's index allows us to access it directly. In a linked structure, we instead begin with a reference to a node and follow its connections. For a sequence of linked nodes, the reference to the first node is called the **head**.
 
 ~~~tikz Reaching the third node requires following two connections from the head
 \begin{tikzpicture}
@@ -120,9 +114,7 @@ For a sequence of linked nodes, the reference to the first node is called the **
 
 To reach the third node, we first follow the connection from the first node to the second, and then from the second to the third. We cannot calculate the location of the third node from its index alone.
 
-The process of systematically visiting the entries of a data structure is called **traversal**.
-
-This gives us an important trade-off. Arrays allow direct access by index, whereas linked structures may require us to follow several connections to locate an entry. Once we have the necessary references, however, we can modify connections without shifting the other entries.
+The process of systematically visiting the entries of a data structure is called **traversal**. This gives us an important trade-off. Arrays allow direct access by index, whereas linked structures may require us to follow several connections to locate an entry. Once we have the necessary references, however, we can modify connections without shifting the other entries.
 
 ~~~context
 {

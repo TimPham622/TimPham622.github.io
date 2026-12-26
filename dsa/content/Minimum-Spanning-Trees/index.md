@@ -4,11 +4,7 @@ group: Algorithms
 order: 27
 ---
 
-In [Shortest paths](/DSA-Guide/Shortest-Paths/), we minimised the cost of reaching vertices from a starting vertex.
-
-Instead, we want to connect a collection of buildings using the smallest possible total length of cable. The cost of the entire network matters more than the distance between any particular pair of buildings. This is a minimum spanning tree problem.
-
-We will develop two greedy algorithms for solving it: Kruskal's algorithm, which uses disjoint-set union, and Prim's algorithm, which uses a priority queue.
+In [Shortest paths](/DSA-Guide/Shortest-Paths/), we minimised the cost of reaching vertices from a starting vertex. Instead, we want to connect a collection of buildings using the smallest possible total length of cable. The cost of the entire network matters more than the distance between any particular pair of buildings. This is a minimum spanning tree problem. We will develop two greedy algorithms for solving it: Kruskal's algorithm, which uses disjoint-set union, and Prim's algorithm, which uses a priority queue.
 
 ## A. Spanning trees
 
@@ -31,17 +27,13 @@ Consider a connected, weighted, undirected graph.
 \end{tikzpicture}
 ~~~
 
-We do not need every edge to keep the graph connected.
-
-An edge belonging to a cycle can be removed without disconnecting the graph, because the remainder of the cycle still connects its endpoints. Repeatedly removing cycle edges eventually leaves a connected graph without cycles.
+We do not need every edge to keep the graph connected. An edge belonging to a cycle can be removed without disconnecting the graph, because the remainder of the cycle still connects its endpoints. Repeatedly removing cycle edges eventually leaves a connected graph without cycles.
 
 ::: definition Spanning tree
 A spanning tree of a connected undirected graph is a subgraph that contains every vertex, is connected and contains no cycles.
 :::
 
-As shown in [Tree structure](/DSA-Guide/Trees/Structure/), a tree containing V vertices has exactly V-1 edges.
-
-Different spanning trees can have different total weights.
+As shown in [Tree structure](/DSA-Guide/Trees/Structure/), a tree containing V vertices has exactly V-1 edges. Different spanning trees can have different total weights.
 
 ~~~tikz Two spanning trees of the same graph with different total costs
 \begin{tikzpicture}
@@ -95,15 +87,11 @@ These are different optimisation problems.
 | Minimises distances from the starting vertex. | Minimises the total weight of selected edges. |
 | Preserves shortest routes from the source. | May contain routes that are longer than the original shortest routes. |
 
-A minimum spanning tree need not preserve the shortest path between any particular pair of vertices.
-
-If the graph is disconnected, no spanning tree exists. We can instead find a minimum spanning forest, containing a minimum spanning tree for each connected component.
+A minimum spanning tree need not preserve the shortest path between any particular pair of vertices. If the graph is disconnected, no spanning tree exists. We can instead find a minimum spanning forest, containing a minimum spanning tree for each connected component.
 
 ## B. The cut property
 
-In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we established that a greedy choice is safe when it can be included in an optimal solution without undoing earlier choices.
-
-For minimum spanning trees, we use the boundaries between groups of vertices to identify safe edges.
+In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we established that a greedy choice is safe when it can be included in an optimal solution without undoing earlier choices. For minimum spanning trees, we use the boundaries between groups of vertices to identify safe edges.
 
 ### Cuts
 
@@ -136,11 +124,7 @@ An edge crosses the cut if its endpoints belong to different sides.
 \end{tikzpicture}
 ~~~
 
-Every spanning tree must contain at least one edge crossing this cut.
-
-Otherwise, vertices on opposite sides would remain disconnected.
-
-The cheapest crossing edge has weight 2.
+Every spanning tree must contain at least one edge crossing this cut. Otherwise, vertices on opposite sides would remain disconnected. The cheapest crossing edge has weight 2.
 
 ### Why the cheapest crossing edge is safe
 
@@ -213,9 +197,7 @@ The algorithms differ in how they choose the cut and locate its cheapest crossin
 
 ## C. Kruskal's algorithm
 
-In [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/), we constructed a spanning forest by accepting edges only when they joined different components. That procedure prevented cycles, but it did not consider edge weights.
-
-Kruskal's algorithm extends it by processing edges in increasing weight order.
+In [Disjoint-set union](/DSA-Guide/Disjoint-Set-Union/), we constructed a spanning forest by accepting edges only when they joined different components. That procedure prevented cycles, but it did not consider edge weights. Kruskal's algorithm extends it by processing edges in increasing weight order.
 
 ### Choosing edges
 
@@ -262,9 +244,7 @@ The edge B–C is rejected because A, B and C already belong to the same compone
 \end{tikzpicture}
 ~~~
 
-After accepting B–D, all vertices belong to one component.
-
-The selected edges form a minimum spanning tree.
+After accepting B–D, all vertices belong to one component. The selected edges form a minimum spanning tree.
 
 ~~~tikz The completed minimum spanning tree
 \begin{tikzpicture}
@@ -327,9 +307,7 @@ FUNCTION kruskal(V,edges)
     RETURN (total,chosen)
 ~~~
 
-The algorithm stops when all vertices belong to one component.
-
-Every successful union reduces the component count by one, so a completed spanning tree contains exactly V-1 accepted edges.
+The algorithm stops when all vertices belong to one component. Every successful union reduces the component count by one, so a completed spanning tree contains exactly V-1 accepted edges.
 
 ### Time and space
 
@@ -353,23 +331,15 @@ $$
 O(E\log V).
 $$
 
-DSU and the selected edges require $O(V)$ storage.
-
-If we create a separate sorted copy of the edge list, that requires another $O(E)$ space.
+DSU and the selected edges require $O(V)$ storage. If we create a separate sorted copy of the edge list, that requires another $O(E)$ space.
 
 ### Disconnected graphs
 
-If the graph is disconnected, Kruskal cannot reduce the number of components to one. However, the accepted edges still form a minimum spanning forest.
-
-Our implementation reports that no spanning tree exists. Returning the forest instead would require removing the final connectivity check.
+If the graph is disconnected, Kruskal cannot reduce the number of components to one. However, the accepted edges still form a minimum spanning forest. Our implementation reports that no spanning tree exists. Returning the forest instead would require removing the final connectivity check.
 
 ## D. Prim's algorithm
 
-Kruskal considers edges throughout the entire graph, gradually merging separate components.
-
-Prim's algorithm instead maintains one growing tree.
-
-Start at any vertex. Repeatedly select the cheapest edge connecting a vertex already in the tree to a vertex outside it.
+Kruskal considers edges throughout the entire graph, gradually merging separate components. Prim's algorithm instead maintains one growing tree. Start at any vertex. Repeatedly select the cheapest edge connecting a vertex already in the tree to a vertex outside it.
 
 ### Growing the tree
 
@@ -406,17 +376,11 @@ Starting at A, the choices are:
 | A, B | A–C | 2 |
 | A, B, C | B–D | 4 |
 
-Every selected edge introduces exactly one new vertex. It therefore cannot create a cycle.
-
-All previously selected edges lie entirely inside S. None crosses its boundary.
-
-The cheapest edge leaving S is consequently safe by the cut property.
+Every selected edge introduces exactly one new vertex. It therefore cannot create a cycle. All previously selected edges lie entirely inside S. None crosses its boundary. The cheapest edge leaving S is consequently safe by the cut property.
 
 ### Maintaining candidate edges
 
-We could search every edge to find the cheapest crossing edge after each addition. Instead, we maintain candidates using a minimum-priority queue.
-
-Whenever a new vertex joins the tree, insert its edges leading to vertices outside the tree.
+We could search every edge to find the cheapest crossing edge after each addition. Instead, we maintain candidates using a minimum-priority queue. Whenever a new vertex joins the tree, insert its edges leading to vertices outside the tree.
 
 Each heap entry stores
 
@@ -426,9 +390,7 @@ $$
 
 An entry may become unnecessary while it waits in the heap.
 
-For example, after accepting A–C, the previously inserted edge B–C no longer leads to a new vertex.
-
-We can leave this entry in the heap and skip it when removed. This resembles the lazy-heap approach used in Dijkstra's algorithm.
+For example, after accepting A–C, the previously inserted edge B–C no longer leads to a new vertex. We can leave this entry in the heap and skip it when removed. This resembles the lazy-heap approach used in Dijkstra's algorithm.
 
 ### The algorithm
 
@@ -464,9 +426,7 @@ FUNCTION prim(adj,start)
     RETURN (total,chosen)
 ~~~
 
-The initial entry has no source because the starting vertex does not require an edge to join the tree.
-
-If the heap becomes empty before every vertex is included, the graph is disconnected.
+The initial entry has no source because the starting vertex does not require an edge to join the tree. If the heap becomes empty before every vertex is included, the graph is disconnected.
 
 ### Prim and Dijkstra
 
@@ -500,11 +460,7 @@ Prim does not need to accumulate a path cost when inserting a candidate. It is c
 
 ### Time and space
 
-Every vertex joins the tree at most once. Each adjacency list is examined when its vertex joins.
-
-Across the graph, this requires $O(V+E)$ work.
-
-There are at most $E+1$ heap insertions, including the initial entry.
+Every vertex joins the tree at most once. Each adjacency list is examined when its vertex joins. Across the graph, this requires $O(V+E)$ work. There are at most $E+1$ heap insertions, including the initial entry.
 
 The total running time is therefore
 
@@ -523,13 +479,7 @@ The visited array and selected edges require $O(V)$ space. The lazy heap may con
 
 ### E. Implementations
 
-Kruskal uses an edge list, because it processes edges in sorted order. Prim uses a weighted adjacency list, because it examines the neighbours of each newly included vertex.
-
-Both functions return the total weight and the selected edges.
-
-If no spanning tree exists, they return no result.
-
-For an empty graph, we return zero cost and an empty edge list by convention.
+Kruskal uses an edge list, because it processes edges in sorted order. Prim uses a weighted adjacency list, because it examines the neighbours of each newly included vertex. Both functions return the total weight and the selected edges. If no spanning tree exists, they return no result. For an empty graph, we return zero cost and an empty edge list by convention.
 
 ### C++17
 
@@ -752,11 +702,7 @@ int main() {
 }
 ~~~
 
-The DSU class is unchanged from the previous chapter.
-
-Kruskal uses its `unite` operation to decide whether an edge can be accepted.
-
-Prim stores tuples containing the edge weight, source and destination. The weight is the first component, so it determines the priority. We use `long long` for the total weight because adding several integer edge weights may exceed the range of `int`.
+The DSU class is unchanged from the previous chapter. Kruskal uses its `unite` operation to decide whether an edge can be accepted. Prim stores tuples containing the edge weight, source and destination. The weight is the first component, so it determines the priority. We use `long long` for the total weight because adding several integer edge weights may exceed the range of `int`.
 
 ### Python
 
@@ -920,19 +866,11 @@ assert kruskal(0, []) == (0, [])
 assert prim([]) == (0, [])
 ~~~
 
-Python's `sorted` function creates a sorted copy of the edge list. The key function selects the weight of each edge.
-
-The `heapq` module compares tuples in lexicographic order, so the first component determines the priority.
-
-The adjacency list stores each undirected edge twice, while the edge list stores it once.
+Python's `sorted` function creates a sorted copy of the edge list. The key function selects the weight of each edge. The `heapq` module compares tuples in lexicographic order, so the first component determines the priority. The adjacency list stores each undirected edge twice, while the edge list stores it once.
 
 ## F. Comparing the algorithms
 
-Kruskal and Prim solve the same optimisation problem using different strategies.
-
-Kruskal begins with a forest of separate vertices and merges its components.
-
-Prim begins with one vertex and expands a single tree.
+Kruskal and Prim solve the same optimisation problem using different strategies. Kruskal begins with a forest of separate vertices and merges its components. Prim begins with one vertex and expands a single tree.
 
 ~~~tikz Kruskal merges components while Prim expands one connected tree
 \begin{tikzpicture}
@@ -977,28 +915,16 @@ Prim begins with one vertex and expands a single tree.
 | Time | $O(V+E\log(E+1))$ | $O(V+(E+1)\log(E+2))$ |
 | Auxiliary space | $O(V+E)$ with copied edges | $O(V+E)$ |
 
-For connected simple graphs, both time bounds can be written as $O(E\log V)$.
-
-Kruskal is convenient when the graph is already represented as an edge list. Prim is convenient when a weighted adjacency list is already available.
-
-Prim can also be implemented by scanning the vertices rather than using a heap. With an adjacency matrix, this gives an $O(V^2)$ algorithm that can be useful for dense graphs.
+For connected simple graphs, both time bounds can be written as $O(E\log V)$. Kruskal is convenient when the graph is already represented as an edge list. Prim is convenient when a weighted adjacency list is already available. Prim can also be implemented by scanning the vertices rather than using a heap. With an adjacency matrix, this gives an $O(V^2)$ algorithm that can be useful for dense graphs.
 
 ### Edge weights and optimality
 
-Both algorithms permit negative and zero edge weights. Their correctness depends on comparing individual edge weights across cuts, rather than assuming that accumulated path costs cannot decrease.
-
-Equal edge weights may lead to several different minimum spanning trees.
-
-The algorithms need not return the same edges, but their total weights must agree.
+Both algorithms permit negative and zero edge weights. Their correctness depends on comparing individual edge weights across cuts, rather than assuming that accumulated path costs cannot decrease. Equal edge weights may lead to several different minimum spanning trees. The algorithms need not return the same edges, but their total weights must agree.
 
 Try [VisuAlgo minimum spanning trees](https://visualgo.net/en/mst).
 
 ---
 
-Minimum spanning tree algorithms combine several techniques developed in earlier chapters.
-
-Kruskal uses sorting and disjoint-set union to process connections in increasing cost order. Prim uses a priority queue to maintain the cheapest available connections.
-
-The cut property explains why their greedy choices preserve optimality.
+Minimum spanning tree algorithms combine several techniques developed in earlier chapters. Kruskal uses sorting and disjoint-set union to process connections in increasing cost order. Prim uses a priority queue to maintain the cheapest available connections. The cut property explains why their greedy choices preserve optimality.
 
 In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we will consider optimisation problems where a permanent local choice cannot always be justified. Instead, we will compare alternatives and reuse the results of smaller problems.

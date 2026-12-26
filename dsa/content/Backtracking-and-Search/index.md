@@ -4,15 +4,9 @@ group: Algorithms
 order: 29
 ---
 
-In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we combined different sequences of decisions into shared states whenever their remaining subproblems were identical.
+In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we combined different sequences of decisions into shared states whenever their remaining subproblems were identical. Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available. Instead of storing answers for every possible state, we can explore possible solutions selectively. Backtracking builds partial solutions and abandons branches that cannot succeed.
 
-Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available. Instead of storing answers for every possible state, we can explore possible solutions selectively.
-
-Backtracking builds partial solutions and abandons branches that cannot succeed.
-
-Heuristic search uses estimates to decide which states are worth exploring first.
-
-Both approaches aim to avoid unnecessary exploration, but they do so in different ways.
+Heuristic search uses estimates to decide which states are worth exploring first. Both approaches aim to avoid unnecessary exploration, but they do so in different ways.
 
 ## A. Backtracking
 
@@ -20,9 +14,7 @@ Backtracking explores a sequence of decisions by building a partial solution, ex
 
 ### Exploring a decision tree
 
-Consider the items A, B and C.
-
-To construct a subset, we make one decision for each item: include it or exclude it.
+Consider the items A, B and C. To construct a subset, we make one decision for each item: include it or exclude it.
 
 ~~~tikz Each level represents a decision about one item
 \begin{tikzpicture}
@@ -47,9 +39,7 @@ To construct a subset, we make one decision for each item: include it or exclude
 \end{tikzpicture}
 ~~~
 
-The tree represents possible sequences of decisions. Unlike the trees stored in earlier data structures, we do not need to construct this tree in memory.
-
-Recursive calls allow us to explore its branches as needed.
+The tree represents possible sequences of decisions. Unlike the trees stored in earlier data structures, we do not need to construct this tree in memory. Recursive calls allow us to explore its branches as needed.
 
 At each call, we maintain:
 
@@ -69,9 +59,7 @@ PROCEDURE subsets(i)
     subsets(i+1)
 ~~~
 
-The first recursive call explores subsets containing the current item.
-
-After it returns, remove that item before exploring subsets that exclude it. This restores the partial solution to its earlier state.
+The first recursive call explores subsets containing the current item. After it returns, remove that item before exploring subsets that exclude it. This restores the partial solution to its earlier state.
 
 ::: definition Backtracking
 Backtracking explores possible extensions of a partial solution and returns to earlier decisions when an extension has been fully explored or cannot succeed.
@@ -79,13 +67,7 @@ Backtracking explores possible extensions of a partial solution and returns to e
 
 ### Pruning the search
 
-We now want only subsets whose elements sum to 5.
-
-The available values are 2, 3 and 4, and all values are positive.
-
-If the current sum exceeds 5, adding more elements cannot produce a valid solution.
-
-There is no need to explore the remaining decisions in that branch.
+We now want only subsets whose elements sum to 5. The available values are 2, 3 and 4, and all values are positive. If the current sum exceeds 5, adding more elements cannot produce a valid solution. There is no need to explore the remaining decisions in that branch.
 
 ~~~tikz A subset search with branches pruned when their sum exceeds five
 \begin{tikzpicture}
@@ -118,9 +100,7 @@ There is no need to explore the remaining decisions in that branch.
 \end{tikzpicture}
 ~~~
 
-Only selected branches of the final level are shown.
-
-The subset containing 2 and 3 reaches the target. The subsets containing 2 and 4 or 3 and 4 exceed it.
+Only selected branches of the final level are shown. The subset containing 2 and 3 reaches the target. The subsets containing 2 and 4 or 3 and 4 exceed it.
 
 ::: definition Pruning
 Pruning discards a branch of the search when we can establish that none of its extensions can produce a required solution.
@@ -149,13 +129,7 @@ The pruning rule relies on all values being strictly positive. If negative value
 
 ### Backtracking and dynamic programming
 
-For the subset sum problem, different sequences of decisions can reach the same index and current sum.
-
-If we only need to determine whether a solution exists, these states can share an answer.
-
-Dynamic programming could store the result for each pair `(i,total)`.
-
-If we need to report every valid subset, however, the selected items themselves matter. Different subsets may reach the same total but still represent different required outputs.
+For the subset sum problem, different sequences of decisions can reach the same index and current sum. If we only need to determine whether a solution exists, these states can share an answer. Dynamic programming could store the result for each pair `(i,total)`. If we need to report every valid subset, however, the selected items themselves matter. Different subsets may reach the same total but still represent different required outputs.
 
 | Approach | What it does |
 | --- | --- |
@@ -167,29 +141,15 @@ Backtracking and dynamic programming can also be combined by memoising the resul
 
 ### Complexity
 
-For n items, the complete binary decision tree contains $2^n$ leaves.
-
-Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage.
-
-The recursive stack and current subset require $O(n)$ auxiliary space.
-
-Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
+For n items, the complete binary decision tree contains $2^n$ leaves. Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage. The recursive stack and current subset require $O(n)$ auxiliary space. Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
 
 ## B. Constraint-based search
 
-In the subset example, we used a numerical constraint to reject branches.
-
-Other problems have constraints involving several different parts of a partial solution.
-
-Sudoku is an example of a constraint satisfaction problem.
-
-We have variables representing empty cells, possible values for each variable and constraints describing which combinations of values are allowed.
+In the subset example, we used a numerical constraint to reject branches. Other problems have constraints involving several different parts of a partial solution. Sudoku is an example of a constraint satisfaction problem. We have variables representing empty cells, possible values for each variable and constraints describing which combinations of values are allowed.
 
 ### Sudoku
 
-A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes.
-
-Every completed row, column and box must contain the digits 1 through 9 without repetition. When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
+A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes. Every completed row, column and box must contain the digits 1 through 9 without repetition. When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
 
 ~~~tikz The constraints affecting a selected Sudoku cell
 \begin{tikzpicture}
@@ -223,19 +183,11 @@ Every completed row, column and box must contain the digits 1 through 9 without 
 \end{tikzpicture}
 ~~~
 
-The highlighted row, column and box determine which digits are currently legal.
-
-A digit may satisfy all immediate constraints but still prevent the board from being completed later.
-
-We therefore need to explore the consequences of each legal choice.
+The highlighted row, column and box determine which digits are currently legal. A digit may satisfy all immediate constraints but still prevent the board from being completed later. We therefore need to explore the consequences of each legal choice.
 
 ### Solving the board
 
-Choose an empty cell and try each legal digit.
-
-If a recursive call succeeds, retain the completed board.
-
-If it fails, restore the cell to empty and try another digit.
+Choose an empty cell and try each legal digit. If a recursive call succeeds, retain the completed board. If it fails, restore the cell to empty and try another digit.
 
 ~~~pseudocode
 FUNCTION solve(board)
@@ -256,9 +208,7 @@ FUNCTION solve(board)
     RETURN false
 ~~~
 
-A failed call restores the board to the state it received.
-
-A successful call leaves the completed solution in place. This is different from subset enumeration, where we continue searching after finding a solution.
+A failed call restores the board to the state it received. A successful call leaves the completed solution in place. This is different from subset enumeration, where we continue searching after finding a solution.
 
 ### Choosing which cell to fill
 
@@ -272,33 +222,15 @@ Suppose three empty cells have the following possible digits.
 | B | 5 |
 | C | 1, 3 |
 
-Choosing A creates three possible branches. Choosing B creates only one.
-
-A useful strategy is to select the empty cell with the fewest legal values. This is called the minimum remaining values heuristic (MRV).
-
-It can reveal contradictions earlier and reduce unnecessary branching.
-
-The heuristic changes the order of exploration. It does not discard any legal solution.
-
-Our implementation uses the first empty cell to keep the algorithm simple.
+Choosing A creates three possible branches. Choosing B creates only one. A useful strategy is to select the empty cell with the fewest legal values. This is called the minimum remaining values heuristic (MRV). It can reveal contradictions earlier and reduce unnecessary branching. The heuristic changes the order of exploration. It does not discard any legal solution. Our implementation uses the first empty cell to keep the algorithm simple.
 
 ### Complexity
 
-If there are e empty cells, each recursive level has at most nine possible choices.
-
-A crude upper bound on the search time is $O(9^e)$.
-
-For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work.
-
-The recursive stack contains at most e+1 calls, giving $O(e)$ auxiliary stack space.
-
-Constraint checking and better choice ordering can reduce the number of explored states considerably.
+If there are e empty cells, each recursive level has at most nine possible choices. A crude upper bound on the search time is $O(9^e)$. For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work. The recursive stack contains at most e+1 calls, giving $O(e)$ auxiliary stack space. Constraint checking and better choice ordering can reduce the number of explored states considerably.
 
 ## C. Best-first search
 
-In graph searching, we maintained a collection of discovered vertices waiting to be explored.
-
-The data structure used for this collection determined the exploration order.
+In graph searching, we maintained a collection of discovered vertices waiting to be explored. The data structure used for this collection determined the exploration order.
 
 | Algorithm | Next vertex selected |
 | --- | --- |
@@ -306,11 +238,7 @@ The data structure used for this collection determined the exploration order.
 | DFS | Most recently added vertex |
 | Dijkstra | Vertex with the smallest known distance from the start |
 
-Best-first search uses a priority to determine which candidate should be explored next.
-
-Dijkstra is one example of this general approach.
-
-When we have a particular destination, we can also use information about how close a vertex appears to be to that destination.
+Best-first search uses a priority to determine which candidate should be explored next. Dijkstra is one example of this general approach. When we have a particular destination, we can also use information about how close a vertex appears to be to that destination.
 
 ### Heuristics
 
@@ -318,9 +246,7 @@ When we have a particular destination, we can also use information about how clo
 A heuristic is a rule or estimate used to guide a search towards promising states.
 :::
 
-For pathfinding, let $h(u)$ estimate the remaining cost from vertex u to the goal.
-
-Greedy best-first search gives priority to the vertex with the smallest heuristic value.
+For pathfinding, let $h(u)$ estimate the remaining cost from vertex u to the goal. Greedy best-first search gives priority to the vertex with the smallest heuristic value.
 
 Consider the following weighted graph.
 
@@ -342,9 +268,7 @@ Consider the following weighted graph.
 \end{tikzpicture}
 ~~~
 
-Vertex A appears closer to the goal because its heuristic value is smaller.
-
-Greedy best-first search therefore explores A before B.
+Vertex A appears closer to the goal because its heuristic value is smaller. Greedy best-first search therefore explores A before B.
 
 It then reaches G and returns the route
 
@@ -362,24 +286,18 @@ $$
 
 has total cost 4.
 
-The heuristic estimates the remaining cost, but greedy best-first search ignores the cost already spent reaching each vertex.
-
-Even an accurate estimate of the remaining distance does not make this selection rule optimal.
+The heuristic estimates the remaining cost, but greedy best-first search ignores the cost already spent reaching each vertex. Even an accurate estimate of the remaining distance does not make this selection rule optimal.
 
 ### Combining known and estimated costs
 
-Let $g(u)$ be the best known cost from the start to vertex u.
-
-We now have two pieces of information.
+Let $g(u)$ be the best known cost from the start to vertex u. We now have two pieces of information.
 
 | Quantity | Meaning |
 | --- | --- |
 | $g(u)$ | Cost already spent reaching u |
 | $h(u)$ | Estimated cost remaining |
 
-Dijkstra prioritises the first quantity. Greedy best-first search prioritises the second.
-
-A* combines both.
+Dijkstra prioritises the first quantity. Greedy best-first search prioritises the second. A* combines both.
 
 ## D. A* search
 
@@ -389,20 +307,14 @@ $$
 f(u)=g(u)+h(u).
 $$
 
-Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through u.
-
-Consider the graph from the previous section.
-
-After expanding S, the two candidate vertices have the following values.
+Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through u. Consider the graph from the previous section. After expanding S, the two candidate vertices have the following values.
 
 | Vertex | Known cost g | Estimated cost h | Priority f |
 | --- | ---: | ---: | ---: |
 | A | 10 | 1 | 11 |
 | B | 1 | 3 | 4 |
 
-A* selects B because its estimated total route cost is smaller. Expanding B discovers the goal with cost 4.
-
-The goal now has priority 4, which is smaller than the remaining priority of A. A* removes the goal and returns the optimal cost.
+A* selects B because its estimated total route cost is smaller. Expanding B discovers the goal with cost 4. The goal now has priority 4, which is smaller than the remaining priority of A. A* removes the goal and returns the optimal cost.
 
 ### Comparing priorities
 
@@ -426,9 +338,7 @@ $$
 h(r,c)=|r-r_g|+|c-c_g|.
 $$
 
-Manhattan distance also appeared in the minimum-cost point connection problem.
-
-Here, we use it as an estimate rather than as the actual edge weight.
+Manhattan distance also appeared in the minimum-cost point connection problem. Here, we use it as an estimate rather than as the actual edge weight.
 
 ~~~tikz Walls can increase the route length without changing the Manhattan distance
 \begin{tikzpicture}
@@ -455,13 +365,7 @@ Here, we use it as an estimate rather than as the actual edge weight.
 \end{tikzpicture}
 ~~~
 
-The start and goal differ by four columns and zero rows.
-
-Their Manhattan distance is 4.
-
-The shortest available route requires a detour around the wall and has cost 10.
-
-The heuristic underestimates the actual remaining cost, but still provides useful information about the direction of the goal.
+The start and goal differ by four columns and zero rows. Their Manhattan distance is 4. The shortest available route requires a detour around the wall and has cost 10. The heuristic underestimates the actual remaining cost, but still provides useful information about the direction of the goal.
 
 ### Admissibility
 
@@ -483,13 +387,7 @@ $$
 h(G)=0.
 $$
 
-Manhattan distance is admissible for the grid above. Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary.
-
-Obstacles can increase the required cost but cannot reduce it.
-
-For a graph whose edge weights represent physical distances, straight-line Euclidean distance can provide a similar lower bound through the triangle inequality.
-
-The correct heuristic depends on the movement rules and edge costs.
+Manhattan distance is admissible for the grid above. Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary. Obstacles can increase the required cost but cannot reduce it. For a graph whose edge weights represent physical distances, straight-line Euclidean distance can provide a similar lower bound through the triangle inequality. The correct heuristic depends on the movement rules and edge costs.
 
 ### Consistency
 
@@ -546,9 +444,7 @@ FUNCTION astar(adj,start,goal,h)
     RETURN NO_PATH
 ~~~
 
-Each queue entry stores the priority, the known cost and the vertex. As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored.
-
-If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again. This is called reopening a vertex.
+Each queue entry stores the priority, the known cost and the vertex. As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored. If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again. This is called reopening a vertex.
 
 ### Why stopping at the goal works
 
@@ -584,20 +480,14 @@ With an admissible but inconsistent heuristic, vertices may need to be reopened.
 
 ### Complexity
 
-For an explicitly represented graph and a consistent heuristic, each vertex is expanded at most once.
-
-Using adjacency lists and a lazy binary heap gives the same worst-case bounds as the corresponding Dijkstra implementation.
+For an explicitly represented graph and a consistent heuristic, each vertex is expanded at most once. Using adjacency lists and a lazy binary heap gives the same worst-case bounds as the corresponding Dijkstra implementation.
 
 | Resource | Complexity |
 | --- | --- |
 | Time | $O(V+E\log(E+1))$ |
 | Auxiliary space | $O(V+E)$ |
 
-A* may explore fewer vertices when the heuristic provides useful information about the goal. However, the heuristic does not guarantee an improvement over Dijkstra on every input.
-
-With an inconsistent heuristic, repeated expansions can increase the running time beyond these bounds.
-
-In implicit search spaces, the number of possible states may itself be exponential.
+A* may explore fewer vertices when the heuristic provides useful information about the goal. However, the heuristic does not guarantee an improvement over Dijkstra on every input. With an inconsistent heuristic, repeated expansions can increase the running time beyond these bounds. In implicit search spaces, the number of possible states may itself be exponential.
 
 ## E. Implementations
 

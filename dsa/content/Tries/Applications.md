@@ -23,9 +23,7 @@ Support inserting words, exact membership and prefix membership.
 
 ::: solution Solution
 
-A trie stores character paths separately from the information about which paths represent complete words.
-
-Consider inserting `apple`.
+A trie stores character paths separately from the information about which paths represent complete words. Consider inserting `apple`.
 
 ~~~tikz Trie after inserting apple
 \begin{tikzpicture}
@@ -67,9 +65,7 @@ The path for `app` exists, but its endpoint is not terminal. Inserting `app` req
 
 ### Implementation
 
-We can reuse the insertion and path-following algorithms from the main lesson.
-
-The problem restricts characters to lowercase English letters, so the C++ implementation can use an array of 26 child positions.
+We can reuse the insertion and path-following algorithms from the main lesson. The problem restricts characters to lowercase English letters, so the C++ implementation can use an array of 26 child positions.
 
 ### C++17
 
@@ -187,9 +183,7 @@ Let $L$ be the length of the word or prefix.
 | Exact membership | $O(L)$ |
 | Prefix membership | $O(L)$ |
 
-The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize.
-
-If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root. With a fixed alphabet, total storage is $O(N+1)$.
+The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize. If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root. With a fixed alphabet, total storage is $O(N+1)$.
 
 :::
 
@@ -201,9 +195,7 @@ Insert words and search for patterns in which a dot (`.`) matches any single let
 
 ::: solution Solution
 
-Insertion works exactly as before.
-
-Searching changes because a pattern may not specify which character to follow.
+Insertion works exactly as before. Searching changes because a pattern may not specify which character to follow.
 
 | Pattern character | Search behaviour |
 | --- | --- |
@@ -231,13 +223,7 @@ The trie contains `bad`, `bat` and `dad`.
 \end{tikzpicture}
 ~~~
 
-Consider searching for `.ad`.
-
-The first character is a wildcard, so both `b` and `d` are possible choices.
-
-After choosing a branch, the remaining characters must match `ad`.
-
-Both `bad` and `dad` satisfy the pattern.
+Consider searching for `.ad`. The first character is a wildcard, so both `b` and `d` are possible choices. After choosing a branch, the remaining characters must match `ad`. Both `bad` and `dad` satisfy the pattern.
 
 ~~~tikz Possible matching paths for the pattern .ad
 \begin{tikzpicture}
@@ -262,9 +248,7 @@ Both `bad` and `dad` satisfy the pattern.
 \end{tikzpicture}
 ~~~
 
-We only need to determine whether a match exists.
-
-As soon as one branch succeeds, we can return true without exploring the remaining branches.
+We only need to determine whether a match exists. As soon as one branch succeeds, we can return true without exploring the remaining branches.
 
 | Pattern | Result |
 | --- | --- |
@@ -304,9 +288,7 @@ FUNCTION match(node, pattern, i)
     RETURN match(node.children[c], pattern, i + 1)
 ~~~
 
-Every recursive call consumes one character.
-
-The search ends when the pattern is exhausted or no matching branch remains.
+Every recursive call consumes one character. The search ends when the pattern is exhausted or no matching branch remains.
 
 ### C++17
 
@@ -425,9 +407,7 @@ class WordDictionary:
 
 ### Complexity
 
-Let $L$ be the pattern length and $d$ be the number of dots.
-
-Without wildcards, the search follows a single path and takes $O(L)$ time. With wildcards, each dot can introduce up to 26 possible branches.
+Let $L$ be the pattern length and $d$ be the number of dots. Without wildcards, the search follows a single path and takes $O(L)$ time. With wildcards, each dot can introduce up to 26 possible branches.
 
 A general upper bound is
 
@@ -435,13 +415,7 @@ $$
 O(L\cdot 26^d).
 $$
 
-However, the algorithm only explores branches that actually exist.
-
-If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet.
-
-The actual cost depends on the stored words, the pattern and whether a match is found early.
-
-The recursive call stack requires $O(L)$ auxiliary space. Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
+However, the algorithm only explores branches that actually exist. If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet. The actual cost depends on the stored words, the pattern and whether a match is found early. The recursive call stack requires $O(L)$ auxiliary space. Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
 
 :::
 
@@ -453,13 +427,7 @@ Replace each word in a sentence with the shortest dictionary root that is its pr
 
 ::: solution Solution
 
-Insert all dictionary roots into a trie.
-
-For each sentence word, follow its character path from the root.
-
-Unlike exact membership, we do not need to consume the entire word.
-
-We stop as soon as we reach a terminal node.
+Insert all dictionary roots into a trie. For each sentence word, follow its character path from the root. Unlike exact membership, we do not need to consume the entire word. We stop as soon as we reach a terminal node.
 
 ### Finding the shortest matching prefix
 
@@ -483,9 +451,7 @@ Suppose the dictionary contains `cat` and `cattle`.
 \end{tikzpicture}
 ~~~
 
-The word `cattle` has two matching dictionary roots. However, we encounter the terminal node for `cat` first.
-
-Every subsequent node on the path represents a longer prefix, so there is no reason to continue searching.
+The word `cattle` has two matching dictionary roots. However, we encounter the terminal node for `cat` first. Every subsequent node on the path represents a longer prefix, so there is no reason to continue searching.
 
 | Dictionary roots | Word | Replacement |
 | --- | --- | --- |
@@ -667,9 +633,7 @@ class Solution:
 
 ### Complexity
 
-Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence.
-
-Constructing the trie takes $O(D)$ time. Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
+Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence. Constructing the trie takes $O(D)$ time. Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
 
 The total time is
 
@@ -677,8 +641,6 @@ $$
 O(D+S).
 $$
 
-The trie requires $O(D+1)$ space for a fixed alphabet. Constructing the result requires up to $O(S)$ additional space.
-
-The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
+The trie requires $O(D+1)$ space for a fixed alphabet. Constructing the result requires up to $O(S)$ additional space. The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
 
 :::

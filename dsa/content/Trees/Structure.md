@@ -23,9 +23,7 @@ Imagine looking through the folders on your computer. Inside a folder we might f
 \end{tikzpicture}
 ~~~
 
-The School folder acts as the starting point of the hierarchy. We call this node the root.
-
-Every other node has exactly one parent, and there is exactly one path from the root to each node. Following the branches from a node allows us to reach its descendants.
+The School folder acts as the starting point of the hierarchy. We call this node the root. Every other node has exactly one parent, and there is exactly one path from the root to each node. Following the branches from a node allows us to reach its descendants.
 
 | Term | Meaning | Example |
 | --- | --- | --- |
@@ -185,9 +183,7 @@ $$
 This relationship suggests a recursive algorithm: find the heights of the two subtrees and use them to determine the height of the current node. We will develop this idea in the next lesson.
 
 ::: note Counting edges or nodes
-Some problems define height using the number of nodes along a path rather than the number of edges. For a nonempty tree, the node-based height is one greater than the edge-based height.
-
-Throughout this chapter, we use the edge-based definition unless stated otherwise.
+Some problems define height using the number of nodes along a path rather than the number of edges. For a nonempty tree, the node-based height is one greater than the edge-based height. Throughout this chapter, we use the edge-based definition unless stated otherwise.
 :::
 
 ## D. Shape matters
@@ -226,9 +222,7 @@ Consider two binary trees containing the same number of nodes. One spreads its n
 \end{tikzpicture}
 ~~~
 
-Both trees contain five nodes, but the first has height 2 while the second has height 4.
-
-An algorithm that follows a single path from the root may therefore take more steps in the second tree, even though both trees contain the same number of nodes. In the extreme case, every non-leaf node has only one child. The resulting tree behaves structurally like a linked list. A binary tree containing $n$ nodes can therefore have height as large as $n-1$.
+Both trees contain five nodes, but the first has height 2 while the second has height 4. An algorithm that follows a single path from the root may therefore take more steps in the second tree, even though both trees contain the same number of nodes. In the extreme case, every non-leaf node has only one child. The resulting tree behaves structurally like a linked list. A binary tree containing $n$ nodes can therefore have height as large as $n-1$.
 
 Binary branching alone does not guarantee efficient searching. The arrangement of the nodes also matters.
 
@@ -292,19 +286,11 @@ We use several terms to describe particular arrangements of binary tree nodes.
 \end{tikzpicture}
 ~~~
 
-These properties describe different aspects of a tree's shape.
-
-A full tree restricts the number of children each node has. A complete tree restricts where nodes may appear. A perfect tree fills every available position. Every perfect binary tree is both full and complete, but a full or complete binary tree need not be perfect.
-
-The [Heaps chapter](/DSA-Guide/Heaps/) will make use of complete binary trees because their shape allows us to represent them directly in an array.
+These properties describe different aspects of a tree's shape. A full tree restricts the number of children each node has. A complete tree restricts where nodes may appear. A perfect tree fills every available position. Every perfect binary tree is both full and complete, but a full or complete binary tree need not be perfect. The [Heaps chapter](/DSA-Guide/Heaps/) will make use of complete binary trees because their shape allows us to represent them directly in an array.
 
 ### How many nodes can a binary tree contain?
 
-Consider a probability experiment in which each stage has two possible outcomes, such as success or failure.
-
-After one stage, there are two possible outcome sequences. After two stages, there are four. After three stages, there are eight.
-
-Each additional stage doubles the number of possible sequences.
+Consider a probability experiment in which each stage has two possible outcomes, such as success or failure. After one stage, there are two possible outcome sequences. After two stages, there are four. After three stages, there are eight. Each additional stage doubles the number of possible sequences.
 
 ~~~tikz A success-failure experiment doubles the number of possible sequences at each stage
 \begin{tikzpicture}
@@ -421,9 +407,7 @@ For a complete binary tree of height $h$, every level before the last must be fi
 \end{tikzpicture}
 ~~~
 
-For a complete binary tree of height 2, the first two levels must contain three nodes altogether. The final level contains between one and four nodes. The tree therefore contains between four and seven nodes.
-
-We can generalise this relationship to any height $h$.
+For a complete binary tree of height 2, the first two levels must contain three nodes altogether. The final level contains between one and four nodes. The tree therefore contains between four and seven nodes. We can generalise this relationship to any height $h$.
 
 The levels before the last contain $2^h-1$ nodes. Since the last level must contain at least one node, the minimum is
 
@@ -461,9 +445,7 @@ $$
 h=\lfloor\log_2 n\rfloor.
 $$
 
-The height of a nonempty complete binary tree therefore grows logarithmically with the number of nodes.
-
-Compare this with a tree that forms a chain.
+The height of a nonempty complete binary tree therefore grows logarithmically with the number of nodes. Compare this with a tree that forms a chain.
 
 | Number of nodes | Complete tree height | Chain height |
 | ---: | ---: | ---: |
@@ -476,15 +458,7 @@ Compare this with a tree that forms a chain.
 Each time we approximately double the number of nodes in a complete binary tree, its height increases by only one. In a chain, the height grows directly with the number of nodes.
 
 ::: note Height and efficiency
-An algorithm that performs a constant amount of work at each node along a single root-to-leaf path has a worst-case cost of $O(h+1)$.
-
-For a complete binary tree, this gives $O(\log n)$ time. For a chain, it gives $O(n)$ time.
-
-This does not mean every operation on a complete binary tree takes logarithmic time. An algorithm that must visit every node still requires $O(n)$ time, regardless of the tree's height.
+An algorithm that performs a constant amount of work at each node along a single root-to-leaf path has a worst-case cost of $O(h+1)$. For a complete binary tree, this gives $O(\log n)$ time. For a chain, it gives $O(n)$ time. This does not mean every operation on a complete binary tree takes logarithmic time. An algorithm that must visit every node still requires $O(n)$ time, regardless of the tree's height.
 :::
 
-This distinction explains why maintaining a short tree will become important when we study binary search trees. AVL trees and red-black trees do not require a complete or perfect shape, but they maintain conditions that guarantee logarithmic height.
-
-A tree is a particular type of graph: a connected graph without cycles. Later, [Representing connections](/DSA-Guide/Representing-Connections/) will introduce structures that allow more general relationships between nodes.
-
-The [next lesson](/DSA-Guide/Trees/Traversal/) develops algorithms for visiting nodes in a chosen order, using recursion, stacks and queues.
+This distinction explains why maintaining a short tree will become important when we study binary search trees. AVL trees and red-black trees do not require a complete or perfect shape, but they maintain conditions that guarantee logarithmic height. A tree is a particular type of graph: a connected graph without cycles. Later, [Representing connections](/DSA-Guide/Representing-Connections/) will introduce structures that allow more general relationships between nodes. The [next lesson](/DSA-Guide/Trees/Traversal/) develops algorithms for visiting nodes in a chosen order, using recursion, stacks and queues.

@@ -80,9 +80,7 @@ For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it 
 
 Sift up moves a newly inserted item towards its correct position.
 
-Imagine adding a new score to the bottom of a hierarchy whose rule is that no child outranks its parent. Only the new score can have broken the rule. If it outranks its parent, exchange them and check the next ancestor. Everywhere off that path remains valid. This is a local repair: there is no reason to revisit an unrelated branch.
-
-If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
+Imagine adding a new score to the bottom of a hierarchy whose rule is that no child outranks its parent. Only the new score can have broken the rule. If it outranks its parent, exchange them and check the next ancestor. Everywhere off that path remains valid. This is a local repair: there is no reason to revisit an unrelated branch. If a new job of priority 12 arrives, where can we put it without breaking completeness? The next vacant position is the end of the array.
 
 ::: example Insert 12
 Start with the heap from Section $B$.
@@ -196,9 +194,7 @@ An array that grows may occasionally need to copy all its values into a larger a
 
 ## F. Standard library priority queues
 
-Standard libraries provide ready-made priority queues.
-
-In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
+Standard libraries provide ready-made priority queues. In most programs we do not need to write sift up or sift down ourselves. The library does this for us.
 
 | Operation | C++ `std::priority_queue` | Python heapq |
 | --- | --- | --- |
@@ -231,9 +227,7 @@ Four jobs arrive in the following order.
 
 Solution
 
-The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first.
-
-We can express the rule without choosing a language: the job with the larger priority wins; if priorities are equal, the job with the smaller arrival number wins. The implementations below translate this ordering into their library's comparison rule.
+The order is User request, Download, Print report, Backup. Download and Print report have equal priority, so their arrival numbers decide which is first. We can express the rule without choosing a language: the job with the larger priority wins; if priorities are equal, the job with the smaller arrival number wins. The implementations below translate this ordering into their library's comparison rule.
 :::
 
 The arrival number is unique, so the name never needs to break a tie. The priority queue selects the next waiting job; it does not by itself decide whether to interrupt a job already running.
@@ -535,9 +529,7 @@ These are three Easy problems in which a heap is a natural fit. Try each problem
 Two heaviest stones are selected repeatedly. Equal stones disappear; otherwise their positive weight difference is returned to the collection. Find the weight left, or zero if none remains.
 
 ::: solution Solution — Last Stone Weight
-Idea. A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive.
-
-Take stones of weights 9, 6, 4 and 3.
+Idea. A max-heap gives us the heaviest stone at its root. Remove the root twice, compute the difference and reinsert it only if positive. Take stones of weights 9, 6, 4 and 3.
 
 ~~~heap
 {"values":[9,6,4,3],"highlight":[0],"caption":"The first maximum is 9. After removing it, the next maximum is 6."}
@@ -706,9 +698,7 @@ class Solution:
         return total
 ~~~
 
-The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root.
-
-Complexity: $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
+The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root. Complexity: $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
 :::
 
 ### 703. Kth Largest Element in a Stream
@@ -813,6 +803,4 @@ class KthLargest:
 Complexity: For $n$ initial scores, construction takes $O(n\log(k+1))$ time. Each add takes $O(\log(k+1))$ time, and the queue stores $O(k)$ scores. We use $\log(k+1)$ to include the constant-time case $k=1$.
 :::
 
-The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters.
-
-Next, [Tries](/DSA-Guide/Tries/) introduces shared prefixes. In the Algorithms group, [Efficient sorting](/DSA-Guide/Efficient-Sorting/#e-heapsort) uses heaps to sort arrays, and [Shortest paths](/DSA-Guide/Shortest-Paths/) uses priority queues to explore weighted networks.
+The first two problems repeatedly select an extreme value and modify the collection. The third uses a heap to remember only the part of a growing collection that matters. Next, [Tries](/DSA-Guide/Tries/) introduces shared prefixes. In the Algorithms group, [Efficient sorting](/DSA-Guide/Efficient-Sorting/#e-heapsort) uses heaps to sort arrays, and [Shortest paths](/DSA-Guide/Shortest-Paths/) uses priority queues to explore weighted networks.

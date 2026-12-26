@@ -5,9 +5,7 @@ order: 3
 description: Use indexed sequences, common operations, two pointers, sliding windows, prefix sums and grids.
 ---
 
-An array stores a sequence of values that we access by index. An index essentially is the n'th position in the sequence.
-
-An array stores values in numbered positions. Knowing a position lets us read or change its value directly. In C++ and Python, we start the index at 0.
+An array stores a sequence of values that we access by index. An index essentially is the n'th position in the sequence. An array stores values in numbered positions. Knowing a position lets us read or change its value directly. In C++ and Python, we start the index at 0.
 
 ~~~array
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The third reading is at index 2."}

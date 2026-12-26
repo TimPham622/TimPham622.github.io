@@ -114,9 +114,7 @@ The first task performs one read, the second performs $n$ additions and the thir
 | 16 | 1 | 16 | 256 |
 | 32 | 1 | 32 | 1024 |
 
-Doubling $n$ leaves the first count unchanged, doubles the second and quadruples the third. We call these constant, linear and quadratic growth.
-
-Real loops have other operations too. Suppose the total work is $T(n)=2n+3$: two units per mark and three fixed setup operations. Doubling the input does not exactly double this count, but it remains proportional to $n$ for sufficiently large inputs. We want a way to describe that growth without recording every small operation.
+Doubling $n$ leaves the first count unchanged, doubles the second and quadruples the third. We call these constant, linear and quadratic growth. Real loops have other operations too. Suppose the total work is $T(n)=2n+3$: two units per mark and three fixed setup operations. Doubling the input does not exactly double this count, but it remains proportional to $n$ for sufficiently large inputs. We want a way to describe that growth without recording every small operation.
 
 ### Big O: an eventual upper bound
 
@@ -215,9 +213,7 @@ Sometimes a program needs just the first mark, rather than every mark. Assuming 
 first ← marks[0]
 ~~~
 
-This reads one item no matter how many marks are stored. It has $\Theta(1)$ time.
-
-When the entire array must be processed, the loop in Section A performs $n$ additions. It has $\Theta(n)$ time.
+This reads one item no matter how many marks are stored. It has $\Theta(1)$ time. When the entire array must be processed, the loop in Section A performs $n$ additions. It has $\Theta(n)$ time.
 
 What if we need two passes, one to compute the total and another to count the marks above a threshold? The two loops run one after the other. For one unit of work per iteration, the count is $n+n=2n$. Both passes together still have $\Theta(n)$ time.
 
@@ -238,9 +234,7 @@ A program reads every item in an array of length $n$, then every item in a secon
 
 Solution
 
-The first loop does $n$ operations. The second does $m$. The total is $n+m$, so the work is $\Theta(n+m)$.
-
-We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $n$. For example, if the second array always has the same length as the first, $m=n$ and the answer becomes $\Theta(2n)=\Theta(n)$. Keeping both variables is more informative when the arrays can have independent lengths.
+The first loop does $n$ operations. The second does $m$. The total is $n+m$, so the work is $\Theta(n+m)$. We cannot simply call the answer $\Theta(n)$ unless we know how $m$ depends on $n$. For example, if the second array always has the same length as the first, $m=n$ and the answer becomes $\Theta(2n)=\Theta(n)$. Keeping both variables is more informative when the arrays can have independent lengths.
 :::
 
 ## D. Quadratic time
@@ -311,9 +305,7 @@ S&=(n-1)+(n-2)+\cdots+1.
 \end{aligned}
 $$
 
-Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, and dividing by two gives the formula above.
-
-For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
+Adding the two rows gives $n$ in each of the $n-1$ positions. Thus $2S=n(n-1)$, and dividing by two gives the formula above. For $n\geq2$, we also have $n-1\geq n/2$. Hence $n^2/4\leq n(n-1)/2\leq n^2/2$. This supplies both a lower and upper bound proportional to $n^2$, rather than just assuming the leading term is enough.
 
 Matrix addition is a simple example of an $O(n^2)$ operation. Suppose we want to add two $n \times n$ matrices. We must add every element in the first matrix to its corresponding element in the second matrix.
 
@@ -340,11 +332,7 @@ Compare the work of two independent loops of length $n$ with two nested loops, e
 
 Solution
 
-Independent loops run $n+n=2n$ iterations in total, giving $\Theta(n)$.
-
-In nested loops, the inner loop runs $n$ times for each of the $n$ outer iterations. The total is $n\times n=n^2$, giving $\Theta(n^2)$.
-
-Nested loops are not automatically quadratic. Their actual iteration counts determine the answer.
+Independent loops run $n+n=2n$ iterations in total, giving $\Theta(n)$. In nested loops, the inner loop runs $n$ times for each of the $n$ outer iterations. The total is $n\times n=n^2$, giving $\Theta(n^2)$. Nested loops are not automatically quadratic. Their actual iteration counts determine the answer.
 :::
 
 ## E. Logarithmic time
@@ -453,9 +441,7 @@ remaining ← FLOOR(remaining / 2)  // 3
 remaining ← FLOOR(remaining / 2)  // 1
 ~~~
 
-There are three steps. Since $2^3=8\leq13<16=2^4$, we have $3\leq\log_2 13<4$. The floor of the logarithm is 3, just as the trace shows.
-
-More generally, after $k$ steps the remaining size is $\lfloor n/2^k\rfloor$. The first time this equals 1 is when $2^k\leq n<2^{k+1}$. Taking logarithms gives $k\leq\log_2 n<k+1$, so $k=\lfloor\log_2 n\rfloor$.
+There are three steps. Since $2^3=8\leq13<16=2^4$, we have $3\leq\log_2 13<4$. The floor of the logarithm is 3, just as the trace shows. More generally, after $k$ steps the remaining size is $\lfloor n/2^k\rfloor$. The first time this equals 1 is when $2^k\leq n<2^{k+1}$. Taking logarithms gives $k\leq\log_2 n<k+1$, so $k=\lfloor\log_2 n\rfloor$.
 :::
 
 ## F. Linearithmic time
@@ -493,9 +479,7 @@ If we instead processed only the remaining half at each round, the total would b
 
 Exponential work multiplies by a fixed factor as input size increases by one.
 
-Suppose a school is considering whether to offer each of $n$ optional activities. For each activity there are two choices: include it or exclude it.
-
-With one activity there are two possible plans. With two there are four, and with three there are eight. Each added activity doubles the number of plans.
+Suppose a school is considering whether to offer each of $n$ optional activities. For each activity there are two choices: include it or exclude it. With one activity there are two possible plans. With two there are four, and with three there are eight. Each added activity doubles the number of plans.
 
 ~~~tikz A branching tree for three yes-or-no choices has eight final plans.
 \begin{tikzpicture}[level distance=1.25cm,
@@ -609,9 +593,7 @@ Although algorithm A has a better growth rate, its large constant factor makes i
 | 100 | 10,000 | 10,000 | Equal | 
 | 1,000 | 100,000 | 1,000,000 | Linear | 
 
-Real-world example: Insertion sort, which has quadratic worst-case time complexity, can outperform merge sort, which has linearithmic time complexity, on small arrays because insertion sort has less overhead.
-
-This is why a better time complexity does not necessarily mean a faster algorithm. Asymptotic complexity describes how performance scales, rather than actual execution speed.
+Real-world example: Insertion sort, which has quadratic worst-case time complexity, can outperform merge sort, which has linearithmic time complexity, on small arrays because insertion sort has less overhead. This is why a better time complexity does not necessarily mean a faster algorithm. Asymptotic complexity describes how performance scales, rather than actual execution speed.
 
 ## I. Best, average and worst cases
 
@@ -662,9 +644,7 @@ Under the equally likely successful-position assumption, find the average number
 
 Solution
 
-The possible counts are 1 through 8, with equal probability. Their sum is 36, so the expected number of comparisons is $36/8=4.5$.
-
-An individual run never performs half a comparison. The value 4.5 is an average over possible inputs.
+The possible counts are 1 through 8, with equal probability. Their sum is 36, so the expected number of comparisons is $36/8=4.5$. An individual run never performs half a comparison. The value 4.5 is an average over possible inputs.
 :::
 
 If the target can be absent, or some positions are more likely than others, the distribution and expected value change. For example, if the probability of an absent target is $p$ and successful positions remain equally likely, the expected comparison count is
@@ -710,11 +690,7 @@ $$
 \frac n2\cdot\frac12\log_2 n=\frac14n\log_2 n.
 $$
 
-This is a fixed positive multiple of $n\log_2 n$, giving $\Omega(n\log n)$.
-
-Combining the bounds, the result is $\Theta(n\log n)$.
+This is a fixed positive multiple of $n\log_2 n$, giving $\Omega(n\log n)$. Combining the bounds, the result is $\Theta(n\log n)$.
 :::
 
-The process is to identify the input size, choose the work to count, derive the number of repetitions and simplify the resulting expression. A bound on execution time tells us nothing by itself about how much memory the program needs. That is the subject of the [next lesson](/DSA-Guide/Algorithm-Analysis/Space-Complexity/).
-
-The [sorting chapters](/DSA-Guide/Sorting-Fundamentals/) apply these growth rates to practical algorithms. [Computational complexity](/DSA-Guide/Computational-Complexity/) later distinguishes polynomial-time solvability from polynomial-time verification and explains NP-completeness.
+The process is to identify the input size, choose the work to count, derive the number of repetitions and simplify the resulting expression. A bound on execution time tells us nothing by itself about how much memory the program needs. That is the subject of the [next lesson](/DSA-Guide/Algorithm-Analysis/Space-Complexity/). The [sorting chapters](/DSA-Guide/Sorting-Fundamentals/) apply these growth rates to practical algorithms. [Computational complexity](/DSA-Guide/Computational-Complexity/) later distinguishes polynomial-time solvability from polynomial-time verification and explains NP-completeness.

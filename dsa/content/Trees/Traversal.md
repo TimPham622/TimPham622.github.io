@@ -31,9 +31,7 @@ There are two broad approaches:
 \end{tikzpicture}
 ~~~
 
-We will use this tree throughout the lesson to compare traversal orders.
-
-Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.
+We will use this tree throughout the lesson to compare traversal orders. Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.
 
 ## B. Recursive depth-first traversal
 
@@ -133,9 +131,7 @@ $$
 2,\ 4,\ 6,\ 8,\ 12,\ 14.
 $$
 
-Notice that the values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson.
-
-Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.
+Notice that the values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson. Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.
 
 ### Postorder traversal
 
@@ -206,9 +202,7 @@ Recursive traversal relies on the call stack to remember unfinished work. We can
 
 ### Iterative preorder traversal
 
-Preorder is the simplest depth-first traversal to implement using a stack. We begin by pushing the root onto the stack. At each iteration, we remove a node, visit it and push its children onto the stack.
-
-A stack follows last-in, first-out order. To visit the left child before the right child, we must push the right child first.
+Preorder is the simplest depth-first traversal to implement using a stack. We begin by pushing the root onto the stack. At each iteration, we remove a node, visit it and push its children onto the stack. A stack follows last-in, first-out order. To visit the left child before the right child, we must push the right child first.
 
 ~~~pseudocode
 PROCEDURE iterative_preorder(root)
@@ -240,19 +234,11 @@ Using the same example tree:
 | 12 | 14 |
 | 14 | Empty |
 
-The right subtree rooted at 12 remains on the stack while we explore the entire left subtree.
-
-This produces the same order as recursive preorder traversal.
+The right subtree rooted at 12 remains on the stack while we explore the entire left subtree. This produces the same order as recursive preorder traversal.
 
 ### Representing unfinished work
 
-Preorder is straightforward because we visit each node as soon as we remove it from the stack.
-
-Inorder and postorder require us to postpone the visit until one or both subtrees have been processed.
-
-Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns.
-
-We can reproduce this behaviour by storing tasks on an explicit stack.
+Preorder is straightforward because we visit each node as soon as we remove it from the stack. Inorder and postorder require us to postpone the visit until one or both subtrees have been processed. Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns. We can reproduce this behaviour by storing tasks on an explicit stack.
 
 Each task contains a node and a boolean indicating what should happen:
 
@@ -261,9 +247,7 @@ Each task contains a node and a boolean indicating what should happen:
 | `(node, false)` | Expand the node into its traversal tasks |
 | `(node, true)` | Visit the node's value |
 
-For example, inorder traversal must process the left subtree, visit the current node and then process the right subtree.
-
-Since a stack processes its most recently pushed task first, we push these tasks in reverse order.
+For example, inorder traversal must process the left subtree, visit the current node and then process the right subtree. Since a stack processes its most recently pushed task first, we push these tasks in reverse order.
 
 ## D. Breadth-first traversal
 
@@ -324,23 +308,13 @@ $$
 8,\ 4,\ 12,\ 2,\ 6,\ 14.
 $$
 
-The queue contains nodes that have been discovered but have not yet been visited.
-
-Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered.
-
-Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.
+The queue contains nodes that have been discovered but have not yet been visited. Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered. Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.
 
 ### Why visiting levels is useful
 
-Suppose we want to find the nearest descendant of the root that satisfies a particular condition.
+Suppose we want to find the nearest descendant of the root that satisfies a particular condition. A depth-first search might discover a matching node deep within one branch before examining a closer node in another branch. Breadth-first search examines nodes in increasing depth. If we stop at the first matching node, we are guaranteed to find a match at the smallest possible depth.
 
-A depth-first search might discover a matching node deep within one branch before examining a closer node in another branch.
-
-Breadth-first search examines nodes in increasing depth. If we stop at the first matching node, we are guaranteed to find a match at the smallest possible depth.
-
-This property will become particularly useful when we study shortest paths in graphs.
-
-The queue contains discovered but not yet visited nodes. Since every node in a tree has only one parent, we do not need a separate visited set here. Graph traversal later will need a way to handle repeated connections.
+This property will become particularly useful when we study shortest paths in graphs. The queue contains discovered but not yet visited nodes. Since every node in a tree has only one parent, we do not need a separate visited set here. Graph traversal later will need a way to handle repeated connections.
 
 ## E. Comparing traversal costs
 
@@ -348,9 +322,7 @@ Let $n$ be the number of nodes, $h$ the height of the tree and $w$ the maximum n
 
 ### Time complexity
 
-Every complete traversal visits all $n$ nodes.
-
-At each node, we perform a constant amount of work and examine at most two child references.
+Every complete traversal visits all $n$ nodes. At each node, we perform a constant amount of work and examine at most two child references.
 
 The total time complexity of each traversal is therefore
 
@@ -358,19 +330,11 @@ $$
 \Theta(n).
 $$
 
-This remains true regardless of the shape of the tree.
-
-A balanced tree may allow a binary search tree lookup to eliminate entire subtrees, but a complete traversal cannot skip nodes.
+This remains true regardless of the shape of the tree. A balanced tree may allow a binary search tree lookup to eliminate entire subtrees, but a complete traversal cannot skip nodes.
 
 ### Space complexity
 
-Although the traversals perform the same amount of work, they remember different information while processing the tree.
-
-Recursive DFS remembers unfinished calls along the current path. Iterative DFS remembers pending nodes or traversal tasks using an explicit stack.
-
-Both require working memory proportional to the height of the tree.
-
-BFS remembers discovered nodes using a queue. Since the queue may contain nodes from two neighbouring levels, its size depends on the width of the tree.
+Although the traversals perform the same amount of work, they remember different information while processing the tree. Recursive DFS remembers unfinished calls along the current path. Iterative DFS remembers pending nodes or traversal tasks using an explicit stack. Both require working memory proportional to the height of the tree. BFS remembers discovered nodes using a queue. Since the queue may contain nodes from two neighbouring levels, its size depends on the width of the tree.
 
 ~~~tikz Depth-first traversal remembers paths while breadth-first traversal remembers a frontier
 \begin{tikzpicture}
@@ -416,11 +380,7 @@ BFS remembers discovered nodes using a queue. Since the queue may contain nodes 
 | Iterative DFS | Explicit stack | $O(h+1)$ |
 | BFS | Queue | $O(w)$ |
 
-For a nonempty tree, the recursive call stack contains at most $h+1$ active nonempty node calls, with an additional constant amount of space for the empty base case.
-
-The explicit DFS implementation stores only a constant number of pending tasks per depth.
-
-The BFS queue may contain nodes from two neighbouring levels. Since each level contains at most $w$ nodes, the queue contains at most $2w$ nodes.
+For a nonempty tree, the recursive call stack contains at most $h+1$ active nonempty node calls, with an additional constant amount of space for the empty base case. The explicit DFS implementation stores only a constant number of pending tasks per depth. The BFS queue may contain nodes from two neighbouring levels. Since each level contains at most $w$ nodes, the queue contains at most $2w$ nodes.
 
 ### How tree shape affects memory
 
@@ -436,18 +396,12 @@ A complete binary tree has a short height but may have a very wide final level. 
 DFS and BFS therefore have different memory requirements depending on the shape of the tree.
 
 ::: note Working memory and output
-If we store every visited value in a result list, that list requires $\Theta(n)$ space.
-
-The auxiliary space bounds above describe the working memory used to perform the traversal, excluding the returned result.
+If we store every visited value in a result list, that list requires $\Theta(n)$ space. The auxiliary space bounds above describe the working memory used to perform the traversal, excluding the returned result.
 :::
 
 ## F. Implementations
 
-We can now translate the traversal algorithms into C++ and Python.
-
-Each recursive depth-first traversal follows the same structure. The difference is where we add the current node's value to the result.
-
-For iterative traversal, we use a stack for depth-first exploration and a queue for breadth-first exploration.
+We can now translate the traversal algorithms into C++ and Python. Each recursive depth-first traversal follows the same structure. The difference is where we add the current node's value to the result. For iterative traversal, we use a stack for depth-first exploration and a queue for breadth-first exploration.
 
 ### C++17
 
@@ -706,9 +660,7 @@ As in the C++ implementation, the recursive functions share a single result coll
 
 ### Comparing the implementations
 
-The three recursive traversals differ only in when they append the current node's value.
-
-The two iterative traversals also share a common pattern: remove a waiting node, visit it and add its children.
+The three recursive traversals differ only in when they append the current node's value. The two iterative traversals also share a common pattern: remove a waiting node, visit it and add its children.
 
 | Operation | Iterative DFS | BFS |
 | --- | --- | --- |

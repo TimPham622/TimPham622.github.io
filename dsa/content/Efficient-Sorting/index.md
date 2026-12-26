@@ -5,9 +5,7 @@ order: 15
 description: Understand partitioning, quicksort, quickselect, merge sort and heapsort.
 ---
 
-In [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/), we examined algorithms that establish an ordering through repeated passes over an array.
-
-Selection, bubble and insertion sort all require quadratic time in the worst case.
+In [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/), we examined algorithms that establish an ordering through repeated passes over an array. Selection, bubble and insertion sort all require quadratic time in the worst case.
 
 We can reduce this work using techniques we have already studied:
 
@@ -49,9 +47,7 @@ One possible partition is
 {"values":[2,2,4,8,5,6],"highlight":[2],"caption":"Smaller values precede the pivot, and larger values follow it."}
 ~~~
 
-The smaller and larger regions do not need to be internally sorted. However, we already know that every value in the smaller region belongs before every value in the larger region.
-
-The equal region is therefore in its final position relative to the range being partitioned.
+The smaller and larger regions do not need to be internally sorted. However, we already know that every value in the smaller region belongs before every value in the larger region. The equal region is therefore in its final position relative to the range being partitioned.
 
 ### Three-way partitioning
 
@@ -113,9 +109,7 @@ At each iteration, examine `a[i]`.
 | `a[i] == pivot` | Advance `i`. |
 | `a[i] > pivot` | Decrease `gt`, then swap with `a[gt]`. |
 
-In the third case, we do not advance `i`.
-
-The value arriving from the end of the unchecked region has not yet been examined.
+In the third case, we do not advance `i`. The value arriving from the end of the unchecked region has not yet been examined.
 
 ::: example Partitioning around 4
 
@@ -131,9 +125,7 @@ Start with `[6,2,8,4,2,5]`.
 | `[2,2,4,8,5,6]` | 2 | 2 | 3 |
 | `[2,2,4,8,5,6]` | 2 | 3 | 3 |
 
-The unchecked region is now empty because `i = gt`.
-
-The equal region is $[2,3)$.
+The unchecked region is now empty because `i = gt`. The equal region is $[2,3)$.
 :::
 
 ### The algorithm
@@ -160,19 +152,11 @@ FUNCTION partition(a,lo,hi,pivot)
     RETURN (lt,gt)
 ~~~
 
-When the algorithm terminates, the equal region is $[lt,gt)$.
-
-Each iteration decreases the length of the unchecked region by exactly one.
-
-For a range of length $m$, partitioning therefore requires $\Theta(m)$ time and $O(1)$ auxiliary space.
-
-Choosing a pivot from the range guarantees that the equal region contains at least one entry. This guarantees progress when we use partitioning recursively.
+When the algorithm terminates, the equal region is $[lt,gt)$. Each iteration decreases the length of the unchecked region by exactly one. For a range of length $m$, partitioning therefore requires $\Theta(m)$ time and $O(1)$ auxiliary space. Choosing a pivot from the range guarantees that the equal region contains at least one entry. This guarantees progress when we use partitioning recursively.
 
 ## B. Quicksort
 
-After partitioning an array, we know that every smaller value belongs before the equal region and every larger value belongs after it. To finish sorting the array, we only need to sort the smaller and larger regions independently.
-
-This is the recursive idea behind quicksort.
+After partitioning an array, we know that every smaller value belongs before the equal region and every larger value belongs after it. To finish sorting the array, we only need to sort the smaller and larger regions independently. This is the recursive idea behind quicksort.
 
 ~~~tikz Quicksort partitions before making recursive calls
 \begin{tikzpicture}
@@ -211,9 +195,7 @@ This is the recursive idea behind quicksort.
 \end{tikzpicture}
 ~~~
 
-The equal region requires no further work.
-
-A range containing zero or one entry is already sorted, giving us the recursive base case.
+The equal region requires no further work. A range containing zero or one entry is already sorted, giving us the recursive base case.
 
 ### The algorithm
 
@@ -238,9 +220,7 @@ To sort the entire array, begin with
 quicksort(a,0,LENGTH(a))
 ~~~
 
-The recursive calls operate on separate regions of the original array.
-
-No merging step is required because partitioning has already established the ordering between those regions.
+The recursive calls operate on separate regions of the original array. No merging step is required because partitioning has already established the ordering between those regions.
 
 ### Balanced and unbalanced partitions
 
@@ -273,11 +253,7 @@ Suppose the pivot divides the remaining entries into two approximately equal gro
 \end{tikzpicture}
 ~~~
 
-Each node represents the size of a recursive problem.
-
-At each level, the total number of entries being partitioned is at most $n$.
-
-With approximately balanced divisions, there are $\Theta(\log n)$ levels.
+Each node represents the size of a recursive problem. At each level, the total number of entries being partitioned is at most $n$. With approximately balanced divisions, there are $\Theta(\log n)$ levels.
 
 The resulting work is
 
@@ -285,9 +261,7 @@ $$
 \Theta(n\log n).
 $$
 
-However, suppose every pivot is the smallest remaining value.
-
-One recursive region is empty, while the other contains all but one of the remaining entries.
+However, suppose every pivot is the smallest remaining value. One recursive region is empty, while the other contains all but one of the remaining entries.
 
 ~~~tikz Remaining partition sizes
 \begin{tikzpicture}
@@ -314,21 +288,11 @@ This gives a worst-case time complexity of $\Theta(n^2)$.
 
 ### Choosing the pivot
 
-Always choosing the first or last entry can produce poor partitions for particular inputs.
-
-Choosing a random entry from the current range makes repeatedly extreme pivots unlikely.
-
-Randomised quicksort has expected time complexity $O(n\log n)$ for any fixed input. Its worst-case time complexity remains $\Theta(n^2)$.
-
-Three-way partitioning also avoids repeatedly processing equal values. If every entry is equal, one partitioning pass completes the sort in $\Theta(n)$ time.
+Always choosing the first or last entry can produce poor partitions for particular inputs. Choosing a random entry from the current range makes repeatedly extreme pivots unlikely. Randomised quicksort has expected time complexity $O(n\log n)$ for any fixed input. Its worst-case time complexity remains $\Theta(n^2)$. Three-way partitioning also avoids repeatedly processing equal values. If every entry is equal, one partitioning pass completes the sort in $\Theta(n)$ time.
 
 ### Space and stability
 
-Partitioning uses constant auxiliary space. However, recursive quicksort also requires a call stack.
-
-The expected stack depth is $O(\log n)$, while the worst-case depth is $O(n)$.
-
-The partitioning swaps can change the relative order of equal records, so this implementation is not stable.
+Partitioning uses constant auxiliary space. However, recursive quicksort also requires a call stack. The expected stack depth is $O(\log n)$, while the worst-case depth is $O(n)$. The partitioning swaps can change the relative order of equal records, so this implementation is not stable.
 
 ~~~context
 {
@@ -368,17 +332,13 @@ Consider the array
 {"values":[6,2,8,4,2,5]}
 ~~~
 
-We want the value that would occupy index 4 after sorting.
-
-Partition around 4.
+We want the value that would occupy index 4 after sorting. Partition around 4.
 
 ~~~array
 {"values":[2,2,4,8,5,6],"highlight":[2],"caption":"The equal region occupies index 2."}
 ~~~
 
-The desired rank lies in the larger region.
-
-We can ignore every position before index 3.
+The desired rank lies in the larger region. We can ignore every position before index 3.
 
 ~~~array
 {"values":[2,2,4,8,5,6],"highlight":[3,4,5],"caption":"Only the larger region can contain the required rank."}
@@ -390,9 +350,7 @@ Partition this remaining region around 6.
 {"values":[2,2,4,5,6,8],"highlight":[4],"caption":"The equal region now contains the required rank."}
 ~~~
 
-The answer is 6.
-
-The algorithm can stop as soon as the desired rank belongs to the equal region. It does not require the remaining regions to be sorted.
+The answer is 6. The algorithm can stop as soon as the desired rank belongs to the equal region. It does not require the remaining regions to be sorted.
 
 ### The algorithm
 
@@ -424,9 +382,7 @@ FUNCTION quickselect(a,k)
             RETURN a[k]
 ~~~
 
-The rank $k$ remains an index relative to the original array.
-
-We do not need to adjust it when narrowing the search range.
+The rank $k$ remains an index relative to the original array. We do not need to adjust it when narrowing the search range.
 
 The algorithm assumes
 
@@ -436,21 +392,13 @@ $$
 
 ### Counting the work
 
-Unlike quicksort, quickselect continues into only one partition.
-
-With balanced divisions, the sizes of the successive problems decrease geometrically.
+Unlike quicksort, quickselect continues into only one partition. With balanced divisions, the sizes of the successive problems decrease geometrically.
 
 $$
 n+\frac n2+\frac n4+\frac n8+\cdots
 $$
 
-This sum is less than $2n$.
-
-The total work is therefore linear when the partitions are balanced.
-
-Random pivot selection gives expected time complexity $\Theta(n)$. Repeatedly unbalanced partitions can still produce $\Theta(n^2)$ worst-case time.
-
-The iterative implementation uses $O(1)$ auxiliary space.
+This sum is less than $2n$. The total work is therefore linear when the partitions are balanced. Random pivot selection gives expected time complexity $\Theta(n)$. Repeatedly unbalanced partitions can still produce $\Theta(n^2)$ worst-case time. The iterative implementation uses $O(1)$ auxiliary space.
 
 | Property | Quicksort | Quickselect |
 | --- | --- | --- |
@@ -467,9 +415,7 @@ For a collection of odd length, the median is the value at zero-based rank $\lfl
 
 ## D. Merge sort
 
-Quicksort partitions an array before recursively sorting its remaining regions.
-
-Merge sort reverses this process. It divides the array into halves, recursively sorts each half, and then combines the sorted results.
+Quicksort partitions an array before recursively sorting its remaining regions. Merge sort reverses this process. It divides the array into halves, recursively sorts each half, and then combines the sorted results.
 
 ### Merging two sorted arrays
 
@@ -483,9 +429,7 @@ Start with two sorted arrays.
 {"values":[1,4,5],"highlight":[0],"caption":"Right array."}
 ~~~
 
-The smallest remaining value must be at the beginning of one of these arrays.
-
-Compare their first unused entries, append the smaller one to the output, and advance the corresponding index.
+The smallest remaining value must be at the beginning of one of these arrays. Compare their first unused entries, append the smaller one to the output, and advance the corresponding index.
 
 | Left remaining | Right remaining | Output |
 | --- | --- | --- |
@@ -518,15 +462,11 @@ FUNCTION merge(left,right)
     RETURN out
 ~~~
 
-Choosing the left entry when the keys are equal preserves their original relative order. This makes the merge stable.
-
-For two arrays containing $m$ entries in total, merging requires $\Theta(m)$ time and $O(m)$ output space.
+Choosing the left entry when the keys are equal preserves their original relative order. This makes the merge stable. For two arrays containing $m$ entries in total, merging requires $\Theta(m)$ time and $O(m)$ output space.
 
 ### Sorting recursively
 
-An array containing zero or one entry is already sorted. We can therefore repeatedly divide an array until every resulting part contains a single entry.
-
-The recursive calls then merge these parts into increasingly large sorted arrays.
+An array containing zero or one entry is already sorted. We can therefore repeatedly divide an array until every resulting part contains a single entry. The recursive calls then merge these parts into increasingly large sorted arrays.
 
 ~~~tikz Dividing and merging an array
 \begin{tikzpicture}
@@ -580,9 +520,7 @@ FUNCTION merge_sort(a)
 
 ### Counting the work
 
-Unlike quicksort, merge sort always divides the array into halves of approximately equal length.
-
-For simplicity, suppose $n$ is a power of two.
+Unlike quicksort, merge sort always divides the array into halves of approximately equal length. For simplicity, suppose $n$ is a power of two.
 
 The recurrence is
 
@@ -611,13 +549,7 @@ This bound holds even when the original array is reverse sorted or already sorte
 
 ### Space and stability
 
-The array-based implementation constructs temporary arrays during merging.
-
-Although allocations occur at multiple recursive levels, the peak amount of simultaneously stored temporary data is $O(n)$.
-
-The recursion stack requires another $O(\log n)$ space. The total auxiliary space complexity is therefore $O(n)$.
-
-Merge sort is stable when the merge operation chooses the left entry on equal keys.
+The array-based implementation constructs temporary arrays during merging. Although allocations occur at multiple recursive levels, the peak amount of simultaneously stored temporary data is $O(n)$. The recursion stack requires another $O(\log n)$ space. The total auxiliary space complexity is therefore $O(n)$. Merge sort is stable when the merge operation chooses the left entry on equal keys.
 
 | Property | Merge sort |
 | --- | --- |
@@ -628,13 +560,7 @@ Merge sort is stable when the merge operation chooses the left entry on equal ke
 
 ## E. Heapsort
 
-Selection sort repeatedly scans the remaining array to find its smallest value.
-
-We can reduce the cost of repeatedly selecting an extreme value using a heap.
-
-A max-heap stores its largest value at the root, as shown in [Heaps](/DSA-Guide/Heaps/).
-
-Heapsort uses this property to move the largest remaining entry into its final position.
+Selection sort repeatedly scans the remaining array to find its smallest value. We can reduce the cost of repeatedly selecting an extreme value using a heap. A max-heap stores its largest value at the root, as shown in [Heaps](/DSA-Guide/Heaps/). Heapsort uses this property to move the largest remaining entry into its final position.
 
 ### Building the heap
 
@@ -710,19 +636,11 @@ PROCEDURE heap_sort(a)
         sift_down(a,0,end)
 ~~~
 
-The first loop constructs the max-heap.
-
-The second loop repeatedly moves the maximum into its final position.
-
-The final parameter of `sift_down` is the exclusive endpoint of the heap. This prevents sift-down from disturbing the sorted suffix.
+The first loop constructs the max-heap. The second loop repeatedly moves the maximum into its final position. The final parameter of `sift_down` is the exclusive endpoint of the heap. This prevents sift-down from disturbing the sorted suffix.
 
 ### Counting the work
 
-As established in the heap construction lesson, bottom-up heap construction takes $\Theta(n)$ time.
-
-Each subsequent extraction requires at most $O(\log n)$ work to restore the heap property.
-
-There are $n-1$ extractions.
+As established in the heap construction lesson, bottom-up heap construction takes $\Theta(n)$ time. Each subsequent extraction requires at most $O(\log n)$ work to restore the heap property. There are $n-1$ extractions.
 
 The worst-case time complexity is therefore
 
@@ -730,9 +648,7 @@ $$
 \Theta(n\log n).
 $$
 
-Because the heap occupies the original array and sift-down is iterative, heapsort uses $O(1)$ auxiliary space.
-
-Swapping distant entries can change the relative order of equal records, so heapsort is not stable.
+Because the heap occupies the original array and sift-down is iterative, heapsort uses $O(1)$ auxiliary space. Swapping distant entries can change the relative order of equal records, so heapsort is not stable.
 
 | Property | Heapsort |
 | --- | --- |
@@ -965,11 +881,7 @@ int main() {
 }
 ~~~
 
-The random number generator uses a fixed seed so that the examples and tests are reproducible.
-
-C++17 structured bindings allow us to assign the two returned partition boundaries directly to `lt` and `gt`.
-
-The quickselect function assumes that the supplied rank is valid.
+The random number generator uses a fixed seed so that the examples and tests are reproducible. C++17 structured bindings allow us to assign the two returned partition boundaries directly to `lt` and `gt`. The quickselect function assumes that the supplied rank is valid.
 
 ### Python
 
@@ -1141,11 +1053,7 @@ for values in cases:
         assert quickselect(a, k) == expected[k]
 ~~~
 
-Quicksort, quickselect and heapsort modify their input lists. Merge sort constructs new lists and leaves its input unchanged.
-
-Python list slicing creates copies, so merge sort requires additional storage for its recursive subproblems.
-
-The tests compare each sorting algorithm against the standard library and check quickselect against every valid rank.
+Quicksort, quickselect and heapsort modify their input lists. Merge sort constructs new lists and leaves its input unchanged. Python list slicing creates copies, so merge sort requires additional storage for its recursive subproblems. The tests compare each sorting algorithm against the standard library and check quickselect against every valid rank.
 
 ## G. Comparing the methods
 
@@ -1168,11 +1076,7 @@ The algorithms in this chapter reduce work in different ways.
 | Merge sort | $\Theta(n\log n)$ | $\Theta(n\log n)$ | $O(n)$ | Yes |
 | Heapsort | $O(n\log n)$ | $\Theta(n\log n)$ | $O(1)$ | No |
 
-For insertion sort, the expected time assumes a uniformly random initial ordering of distinct values.
-
-For randomised quicksort, the expectation is over the random pivot choices.
-
-Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank. Its expected running time is linear.
+For insertion sort, the expected time assumes a uniformly random initial ordering of distinct values. For randomised quicksort, the expectation is over the random pivot choices. Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank. Its expected running time is linear.
 
 ### Can comparison sorting become faster?
 
@@ -1188,9 +1092,7 @@ $$
 
 possible initial orderings.
 
-A comparison between two distinct entries has two possible outcomes.
-
-We can represent a sequence of comparisons using a binary decision tree.
+A comparison between two distinct entries has two possible outcomes. We can represent a sequence of comparisons using a binary decision tree.
 
 ~~~tikz Comparisons as binary decisions
 \begin{tikzpicture}
@@ -1224,9 +1126,7 @@ We can represent a sequence of comparisons using a binary decision tree.
 \end{tikzpicture}
 ~~~
 
-Each completed path must identify the correct ordering of the entries.
-
-The decision tree therefore needs at least $n!$ leaves. A binary tree of height $h$ has at most $2^h$ leaves.
+Each completed path must identify the correct ordering of the entries. The decision tree therefore needs at least $n!$ leaves. A binary tree of height $h$ has at most $2^h$ leaves.
 
 Consequently,
 
@@ -1275,8 +1175,6 @@ Try [VisuAlgo sorting](https://visualgo.net/en/sorting) to compare the operation
 
 
 
-Comparison sorting uses comparisons to discover the ordering of entries. However, comparisons are not the only source of information available to an algorithm.
-
-If the keys have a known structure, we may be able to establish their ordering without comparing every pair of candidates.
+Comparison sorting uses comparisons to discover the ordering of entries. However, comparisons are not the only source of information available to an algorithm. If the keys have a known structure, we may be able to establish their ordering without comparing every pair of candidates.
 
 Continue to [Non-comparison sorting](/DSA-Guide/Non-Comparison-Sorting/).

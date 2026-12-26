@@ -6,9 +6,7 @@ order: 26
 
 In [Graphs and graph searching](/DSA-Guide/Graphs/), we used BFS and DFS to identify connected components.
 
-Consider a graph whose edges are added one at a time. After each addition, we want to know whether two vertices belong to the same connected component. Running another graph search after every addition would repeat much of our previous work.
-
-Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.
+Consider a graph whose edges are added one at a time. After each addition, we want to know whether two vertices belong to the same connected component. Running another graph search after every addition would repeat much of our previous work. Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.
 
 ## A. Groups and representatives
 
@@ -22,9 +20,7 @@ Consider six vertices, initially with no edges between them.
 \end{tikzpicture}
 ~~~
 
-Each vertex initially belongs to its own connected component.
-
-Adding edges between vertices merges their components.
+Each vertex initially belongs to its own connected component. Adding edges between vertices merges their components.
 
 ~~~tikz Adding edges produces three connected components
 \begin{tikzpicture}
@@ -69,11 +65,7 @@ $$
 
 ### Representing groups using trees
 
-We could assign a group identifier to every element. However, merging two groups would then require updating the identifiers of every element in at least one group.
-
-Instead, we represent each group using a rooted tree.
-
-Each element stores a parent reference. The root acts as the representative of the entire group and points to itself.
+We could assign a group identifier to every element. However, merging two groups would then require updating the identifiers of every element in at least one group. Instead, we represent each group using a rooted tree. Each element stores a parent reference. The root acts as the representative of the entire group and points to itself.
 
 ~~~tikz Parent trees representing three disjoint sets
 \begin{tikzpicture}
@@ -112,9 +104,7 @@ FOR x ← 0 TO n-1
 ~~~
 
 ::: note
-The parent trees are internal to the DSU structure.
-
-Their parent links do not necessarily correspond to edges in the original graph. They represent group membership rather than routes between vertices.
+The parent trees are internal to the DSU structure. Their parent links do not necessarily correspond to edges in the original graph. They represent group membership rather than routes between vertices.
 :::
 
 ### Finding a representative
@@ -145,11 +135,7 @@ The two elements belong to different groups.
 
 ### Merging groups
 
-We want to merge the groups containing 2 and 4.
-
-First find their representatives, 0 and 3.
-
-We can merge the entire groups by making one representative a child of the other.
+We want to merge the groups containing 2 and 4. First find their representatives, 0 and 3. We can merge the entire groups by making one representative a child of the other.
 
 ~~~tikz Joining two groups by linking their representatives
 \begin{tikzpicture}
@@ -173,9 +159,7 @@ The updated parent array is
 {"values":[0,0,0,0,3,5],"highlight":[3]}
 ~~~
 
-Only one parent reference needed to change.
-
-Every element in the merged group now reaches representative 0.
+Only one parent reference needed to change. Every element in the merged group now reaches representative 0.
 
 ~~~pseudocode
 FUNCTION union(a,b)
@@ -190,17 +174,11 @@ FUNCTION union(a,b)
     RETURN true
 ~~~
 
-We must join the representatives rather than the original elements.
-
-Changing the parent of an arbitrary non-root element could move only part of its group.
-
-If both representatives are already equal, the elements belong to the same group and no merge is needed.
+We must join the representatives rather than the original elements. Changing the parent of an arbitrary non-root element could move only part of its group. If both representatives are already equal, the elements belong to the same group and no merge is needed.
 
 ## B. Union by size
 
-The cost of finding a representative depends on how many parent references we must follow.
-
-If we merge groups without considering their shapes, the parent trees can become long chains.
+The cost of finding a representative depends on how many parent references we must follow. If we merge groups without considering their shapes, the parent trees can become long chains.
 
 ~~~tikz Two representative trees containing the same five elements
 \begin{tikzpicture}
@@ -228,15 +206,11 @@ If we merge groups without considering their shapes, the parent trees can become
 \end{tikzpicture}
 ~~~
 
-Both trees represent the same group. However, finding a representative in the second tree may require following every parent reference.
-
-With n elements, an unbalanced representative tree can have height n-1, giving a worst-case search time of $O(n)$.
+Both trees represent the same group. However, finding a representative in the second tree may require following every parent reference. With n elements, an unbalanced representative tree can have height n-1, giving a worst-case search time of $O(n)$.
 
 ### Attaching the smaller group
 
-When merging two groups, we can choose which representative becomes the parent.
-
-Union by size always attaches the root of the smaller group to the root of the larger group.
+When merging two groups, we can choose which representative becomes the parent. Union by size always attaches the root of the smaller group to the root of the larger group.
 
 ~~~tikz Attaching the smaller group to the larger group
 \begin{tikzpicture}
@@ -259,9 +233,7 @@ Union by size always attaches the root of the smaller group to the root of the l
 \end{tikzpicture}
 ~~~
 
-The merged group has size 5. We maintain a size array alongside the parent array.
-
-Initially, every group contains one element.
+The merged group has size 5. We maintain a size array alongside the parent array. Initially, every group contains one element.
 
 ~~~pseudocode
 FOR x ← 0 TO n-1
@@ -369,11 +341,7 @@ We use union by size throughout this chapter.
 
 ## C. Path compression
 
-When finding a representative, we follow parent references until reaching a root.
-
-Every element encountered along that path belongs to the same group.
-
-We can use this information to shorten future searches.
+When finding a representative, we follow parent references until reaching a root. Every element encountered along that path belongs to the same group. We can use this information to shorten future searches.
 
 Consider the following parent tree.
 
@@ -397,9 +365,7 @@ $$
 3\to2\to0.
 $$
 
-Once we reach representative 0, there is no reason for element 3 to continue pointing to element 2.
-
-We can make it point directly to the root.
+Once we reach representative 0, there is no reason for element 3 to continue pointing to element 2. We can make it point directly to the root.
 
 ~~~tikz The same group after path compression
 \begin{tikzpicture}
@@ -416,15 +382,11 @@ We can make it point directly to the root.
 \end{tikzpicture}
 ~~~
 
-The group membership has not changed.
-
-Only the internal representation has changed. This optimisation is called path compression.
+The group membership has not changed. Only the internal representation has changed. This optimisation is called path compression.
 
 ### Compressing paths recursively
 
-Recursion provides a convenient way to perform path compression.
-
-The recursive call finds the representative of the parent. When that call returns, we update the current element's parent to point directly to the representative.
+Recursion provides a convenient way to perform path compression. The recursive call finds the representative of the parent. When that call returns, we update the current element's parent to point directly to the representative.
 
 ~~~pseudocode
 FUNCTION find(x)
@@ -474,11 +436,7 @@ The next search for element 3 reaches the representative directly.
 
 ### Combining both optimisations
 
-Union by size limits how much the parent trees can grow.
-
-Path compression shortens existing paths whenever they are traversed.
-
-The two techniques work together without changing the meaning of the groups.
+Union by size limits how much the parent trees can grow. Path compression shortens existing paths whenever they are traversed. The two techniques work together without changing the meaning of the groups.
 
 | Optimisation | Applied during | Effect |
 | --- | --- | --- |
@@ -487,9 +445,7 @@ The two techniques work together without changing the meaning of the groups.
 
 ### Amortised complexity
 
-As explained in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/), amortised analysis considers the total cost of a sequence of operations.
-
-A particular search may still need to follow several parent references. However, that search compresses its path, reducing the work needed by later searches.
+As explained in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/), amortised analysis considers the total cost of a sequence of operations. A particular search may still need to follow several parent references. However, that search compresses its path, reducing the work needed by later searches.
 
 When union by size and path compression are combined, a sequence of m operations on n elements takes
 
@@ -499,11 +455,7 @@ $$
 
 time, including initialisation.
 
-Here $\alpha(n)$ is the inverse Ackermann function. It grows extremely slowly and remains a very small number for any practical input size.
-
-The proof of this bound requires more mathematics than we need here.
-
-We can therefore treat DSU operations as nearly constant time in practice, while remembering that this is an amortised bound rather than a guarantee for every individual operation.
+Here $\alpha(n)$ is the inverse Ackermann function. It grows extremely slowly and remains a very small number for any practical input size. The proof of this bound requires more mathematics than we need here. We can therefore treat DSU operations as nearly constant time in practice, while remembering that this is an amortised bound rather than a guarantee for every individual operation.
 
 | Implementation | Worst-case time per operation | Amortised time per operation |
 | --- | --- | --- |
@@ -511,21 +463,13 @@ We can therefore treat DSU operations as nearly constant time in practice, while
 | Union by size | $O(\log n)$ | $O(\log n)$ |
 | Size and path compression | $O(\log n)$ | $O(\alpha(n))$ |
 
-The parent and size arrays require $\Theta(n)$ storage.
-
-The recursive find operation uses at most $O(\log n)$ additional stack space when union by size is also used.
+The parent and size arrays require $\Theta(n)$ storage. The recursive find operation uses at most $O(\log n)$ additional stack space when union by size is also used.
 
 Try [VisuAlgo union-find](https://visualgo.net/en/ufds).
 
 ## D. Maintaining connectivity
 
-Start with an undirected graph containing six vertices and no edges.
-
-We add edges one at a time.
-
-Whenever an edge connects vertices in different components, those components merge. Whenever an edge connects vertices already in the same component, the component partition remains unchanged.
-
-We can represent each edge addition using a union operation.
+Start with an undirected graph containing six vertices and no edges. We add edges one at a time. Whenever an edge connects vertices in different components, those components merge. Whenever an edge connects vertices already in the same component, the component partition remains unchanged. We can represent each edge addition using a union operation.
 
 ~~~pseudocode
 groups ← V
@@ -574,11 +518,7 @@ $$
 0\to1\to2\to4\to3.
 $$
 
-Adding the edge between 0 and 3 creates a cycle.
-
-We do not need to search for the existing path.
-
-DSU tells us that the two vertices already belong to the same component.
+Adding the edge between 0 and 3 creates a cycle. We do not need to search for the existing path. DSU tells us that the two vertices already belong to the same component.
 
 For a new edge between distinct vertices in an undirected graph:
 
@@ -599,9 +539,7 @@ FUNCTION build_forest(V,edges)
     RETURN chosen
 ~~~
 
-Every accepted edge joins two previously disconnected components. The resulting graph cannot contain a cycle.
-
-This is the operation we will use in Kruskal's algorithm in the next chapter.
+Every accepted edge joins two previously disconnected components. The resulting graph cannot contain a cycle. This is the operation we will use in Kruskal's algorithm in the next chapter.
 
 ### Graph searching or DSU?
 
@@ -616,9 +554,7 @@ Both graph searching and DSU can determine connected components, but they are us
 | Find shortest unweighted distances | BFS | No |
 | Maintain components after arbitrary edge deletions | Can search again | Not directly |
 
-Finding the connected components of a fixed graph using BFS or DFS takes $\Theta(V+E)$ time.
-
-DSU is particularly useful when edge additions and connectivity queries are interleaved. It maintains the partition without needing to store the original graph's adjacency lists.
+Finding the connected components of a fixed graph using BFS or DFS takes $\Theta(V+E)$ time. DSU is particularly useful when edge additions and connectivity queries are interleaved. It maintains the partition without needing to store the original graph's adjacency lists.
 
 ## E. Implementations
 
@@ -729,11 +665,7 @@ assert(compression.groups == 1);
 }
 ~~~
 
-The constructor creates n independent groups.
-
-The `unite` function first finds the representatives. If they differ, it attaches the smaller group to the larger group and decreases the group count.
-
-The name `unite` is used because `union` is a reserved keyword in C++.
+The constructor creates n independent groups. The `unite` function first finds the representatives. If they differ, it attaches the smaller group to the larger group and decreases the group count. The name `unite` is used because `union` is a reserved keyword in C++.
 
 ### Python
 
@@ -814,9 +746,7 @@ assert compression.parent[3] == 0
 assert compression.groups == 1
 ~~~
 
-Both implementations use integer identifiers from 0 to n-1.
-
-The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.
+Both implementations use integer identifiers from 0 to n-1. The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.
 
 ### Complexity
 
@@ -833,8 +763,6 @@ The structure requires $\Theta(n)$ storage.
 
 ---
 
-Disjoint-set union maintains connected components as groups merge.
-
-Union by size prevents long parent chains, while path compression reduces the lengths of existing paths. We can now process graph edges and determine whether each edge connects two separate components or creates a cycle.
+Disjoint-set union maintains connected components as groups merge. Union by size prevents long parent chains, while path compression reduces the lengths of existing paths. We can now process graph edges and determine whether each edge connects two separate components or creates a cycle.
 
 In [Minimum spanning trees](/DSA-Guide/Minimum-Spanning-Trees/), we will combine this operation with the greedy reasoning developed earlier to connect vertices at minimum total cost.

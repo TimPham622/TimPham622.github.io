@@ -5,19 +5,11 @@ order: 16
 description: Understand how counting sort, radix sort and bucket sort use information about keys to reduce sorting work.
 ---
 
-In [Efficient sorting and selection](/DSA-Guide/Efficient-Sorting/), we established that comparison-based sorting requires $\Omega(n\log n)$ comparisons in the worst case. However, that lower bound assumes that comparisons are our only way of determining the relative order of keys.
-
-If we already know that every key is an integer between 0 and 100, we could use those integers directly as array indices, rather than repeatedly comparing them.
-
-Counting sort and radix sort use this idea. Bucket sort uses information about the range and distribution of values to reduce the number of comparisons needed.
+In [Efficient sorting and selection](/DSA-Guide/Efficient-Sorting/), we established that comparison-based sorting requires $\Omega(n\log n)$ comparisons in the worst case. However, that lower bound assumes that comparisons are our only way of determining the relative order of keys. If we already know that every key is an integer between 0 and 100, we could use those integers directly as array indices, rather than repeatedly comparing them. Counting sort and radix sort use this idea. Bucket sort uses information about the range and distribution of values to reduce the number of comparisons needed.
 
 ## A. Counting sort
 
-Direct addressing uses keys as array indices, as shown in [Hash tables](/DSA-Guide/Hash-Tables/).
-
-Counting sort applies the same idea to sorting.
-
-Instead of comparing entries to determine their relative order, we count how many times each possible key occurs.
+Direct addressing uses keys as array indices, as shown in [Hash tables](/DSA-Guide/Hash-Tables/). Counting sort applies the same idea to sorting. Instead of comparing entries to determine their relative order, we count how many times each possible key occurs.
 
 ### Counting frequencies
 
@@ -70,9 +62,7 @@ FUNCTION counting_sort_values(a,k)
     RETURN out
 ~~~
 
-Here $k$ is the number of possible keys, while $n$ is the number of entries being sorted.
-
-This version is sufficient when sorting integer values alone. However, it does not preserve the original records when the integers are only their sorting keys.
+Here $k$ is the number of possible keys, while $n$ is the number of entries being sorted. This version is sufficient when sorting integer values alone. However, it does not preserve the original records when the integers are only their sorting keys.
 
 ### Sorting records
 
@@ -94,9 +84,7 @@ The frequency array is
 {"values":[1,2,2],"caption":"Frequencies for keys 0, 1 and 2."}
 ~~~
 
-These frequencies tell us how many positions each group needs, but not directly where those positions are.
-
-We can determine the positions using prefix sums.
+These frequencies tell us how many positions each group needs, but not directly where those positions are. We can determine the positions using prefix sums.
 
 ### Cumulative frequencies
 
@@ -201,16 +189,12 @@ The resulting records are
 \end{tikzpicture}
 ~~~
 
-B remains before E, and A remains before C.
-
-The relative order of records with equal keys has been preserved.
+B remains before E, and A remains before C. The relative order of records with equal keys has been preserved.
 :::
 
 Why do we read backwards?
 
-The last occurrence of a key must occupy the last position in its group. Earlier occurrences then fill the preceding positions.
-
-Scanning forwards while filling positions backwards would reverse the order of equal keys.
+The last occurrence of a key must occupy the last position in its group. Earlier occurrences then fill the preceding positions. Scanning forwards while filling positions backwards would reverse the order of equal keys.
 
 ### The stable algorithm
 
@@ -235,9 +219,7 @@ FUNCTION counting_sort(a,k,key)
     RETURN out
 ~~~
 
-The function `key(record)` determines the integer used to order each record. This separates the record being moved from the key used to determine its position.
-
-We will reuse this distinction in radix sort.
+The function `key(record)` determines the integer used to order each record. This separates the record being moved from the key used to determine its position. We will reuse this distinction in radix sort.
 
 ### Counting the work
 
@@ -301,9 +283,7 @@ Counting sort becomes unsuitable when this range is very large relative to the i
 
 ## B. Radix sort
 
-Counting sort becomes expensive when integer keys can have many possible values. However, an individual decimal digit has only ten possible values.
-
-Radix sort uses this smaller range by sorting keys one digit at a time.
+Counting sort becomes expensive when integer keys can have many possible values. However, an individual decimal digit has only ten possible values. Radix sort uses this smaller range by sorting keys one digit at a time.
 
 ### Place value
 
@@ -347,9 +327,7 @@ $$
 | 10 | $37\bmod10$ | 7 |
 | 100 | $3\bmod10$ | 3 |
 
-Every extracted digit belongs to the range $[0,9]$.
-
-We can therefore use counting sort with just ten counters for each digit.
+Every extracted digit belongs to the range $[0,9]$. We can therefore use counting sort with just ten counters for each digit.
 
 ### Sorting from the least significant digit
 
@@ -404,15 +382,7 @@ The entire array is now sorted. This is called least significant digit radix sor
 
 ### Why stability matters
 
-Consider 170 and 75.
-
-Their tens digits are both 7, but their units digits differ.
-
-After the units pass, 170 appears before 75 because its units digit is smaller.
-
-When sorting by tens, these entries have equal digit keys.
-
-A stable sorting pass preserves their existing relative order.
+Consider 170 and 75. Their tens digits are both 7, but their units digits differ. After the units pass, 170 appears before 75 because its units digit is smaller. When sorting by tens, these entries have equal digit keys. A stable sorting pass preserves their existing relative order.
 
 ~~~tikz Stability preserves the ordering of previously processed digits
 \begin{tikzpicture}
@@ -443,11 +413,7 @@ A stable sorting pass preserves their existing relative order.
 \end{tikzpicture}
 ~~~
 
-The entries are now ordered by their lowest two digits. More generally, after processing $j$ digits, the entries are ordered by their lowest $j$ digits.
-
-The next stable pass orders them by the next digit while preserving the ordering already established among equal digits.
-
-By induction, after processing every digit, the complete keys are sorted.
+The entries are now ordered by their lowest two digits. More generally, after processing $j$ digits, the entries are ordered by their lowest $j$ digits. The next stable pass orders them by the next digit while preserving the ordering already established among equal digits. By induction, after processing every digit, the complete keys are sorted.
 
 ### The algorithm
 
@@ -471,11 +437,7 @@ FUNCTION radix_sort(a)
     RETURN a
 ~~~
 
-Each pass uses the stable counting sort developed in Section A.
-
-Only the key function changes.
-
-Instead of using the complete integer as the counter index, we use one of its digits.
+Each pass uses the stable counting sort developed in Section A. Only the key function changes. Instead of using the complete integer as the counter index, we use one of its digits.
 
 ### Counting the work
 
@@ -503,25 +465,15 @@ $$
 \Theta(d(n+b)).
 $$
 
-The intermediate arrays can be discarded after each pass, so the peak additional storage is $O(n+b)$. For decimal digits, $b=10$.
-
-When the number of digits is bounded by a constant, the running time is linear in $n$.
+The intermediate arrays can be discarded after each pass, so the peak additional storage is $O(n+b)$. For decimal digits, $b=10$. When the number of digits is bounded by a constant, the running time is linear in $n$.
 
 ::: note
-Radix sort does not have linear running time independently of the key representation.
-
-If the number of digits grows, the number of passes grows with it.
-
-The implementation in this chapter assumes nonnegative integer keys.
+Radix sort does not have linear running time independently of the key representation. If the number of digits grows, the number of passes grows with it. The implementation in this chapter assumes nonnegative integer keys.
 :::
 
 ## C. Bucket sort
 
-Counting sort assigns each possible integer key its own counter.
-
-Bucket sort instead divides a range of values into smaller intervals.
-
-Each interval contains a collection of entries that can be sorted independently.
+Counting sort assigns each possible integer key its own counter. Bucket sort instead divides a range of values into smaller intervals. Each interval contains a collection of entries that can be sorted independently.
 
 ### Dividing the range
 
@@ -592,9 +544,7 @@ We create five buckets.
 \end{tikzpicture}
 ~~~
 
-Every value in an earlier bucket is smaller than every value in a later bucket.
-
-We therefore only need to establish the ordering within each bucket.
+Every value in an earlier bucket is smaller than every value in a later bucket. We therefore only need to establish the ordering within each bucket.
 
 ### Sorting the buckets
 
@@ -665,11 +615,7 @@ $$
 O\left(\sum_{j=0}^{n-1}m_j^2\right).
 $$
 
-The distribution of the input determines the sizes of these buckets.
-
-If the entries are spread evenly, most buckets contain few values.
-
-If all entries fall into the same bucket, we effectively perform insertion sort on the entire input.
+The distribution of the input determines the sizes of these buckets. If the entries are spread evenly, most buckets contain few values. If all entries fall into the same bucket, we effectively perform insertion sort on the entire input.
 
 ~~~tikz Comparing different bucket distributions
 \begin{tikzpicture}
@@ -700,11 +646,7 @@ If all entries fall into the same bucket, we effectively perform insertion sort 
 
 ### Expected time
 
-Suppose the values are independently and uniformly distributed over $[0,1)$.
-
-Each value has probability $1/n$ of belonging to a particular bucket.
-
-For two distinct entries, the probability that they belong to the same bucket is also $1/n$. There are $n(n-1)$ ordered pairs of distinct entries.
+Suppose the values are independently and uniformly distributed over $[0,1)$. Each value has probability $1/n$ of belonging to a particular bucket. For two distinct entries, the probability that they belong to the same bucket is also $1/n$. There are $n(n-1)$ ordered pairs of distinct entries.
 
 The expected number of ordered pairs sharing a bucket is therefore
 
@@ -759,9 +701,7 @@ The algorithms in this chapter use different kinds of information about their in
 | Radix sort | The digit representation of integer keys. |
 | Bucket sort | The range and distribution of values. |
 
-The comparison-sorting lower bound applies when an algorithm must determine ordering through comparisons alone.
-
-Counting and radix sort use keys as indices. Bucket sort uses arithmetic to establish the ordering between groups of values. These operations provide information beyond individual comparisons.
+The comparison-sorting lower bound applies when an algorithm must determine ordering through comparisons alone. Counting and radix sort use keys as indices. Bucket sort uses arithmetic to establish the ordering between groups of values. These operations provide information beyond individual comparisons.
 
 ### Time and space
 
@@ -792,21 +732,13 @@ Bucket sort's expected bound assumes independent, uniformly distributed input. I
 | General comparable records | Merge sort or a library sort | No assumptions about numeric key ranges. |
 | General keys with limited auxiliary memory | Heapsort | Constant auxiliary space. |
 
-Non-comparison sorting is not automatically faster than comparison sorting.
-
-The extra storage, number of passes and distribution of values all affect whether the method is worthwhile.
+Non-comparison sorting is not automatically faster than comparison sorting. The extra storage, number of passes and distribution of values all affect whether the method is worthwhile.
 
 Try [VisuAlgo sorting](https://visualgo.net/en/sorting) to compare counting and radix sort with the comparison sorts from the previous chapters.
 
 ## E. Implementations
 
-The counting sort and radix sort implementations share a stable counting pass.
-
-The pass accepts a key function that determines which counter belongs to each entry.
-
-For ordinary counting sort, the key is the integer itself. For radix sort, the key is the digit at the current place value.
-
-Bucket sort reuses insertion sort from [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).
+The counting sort and radix sort implementations share a stable counting pass. The pass accepts a key function that determines which counter belongs to each entry. For ordinary counting sort, the key is the integer itself. For radix sort, the key is the digit at the current place value. Bucket sort reuses insertion sort from [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).
 
 | Function | Input requirement |
 | --- | --- |
@@ -1001,11 +933,7 @@ The expression
 
 is a lambda function that returns the original integer key.
 
-The radix sort lambda instead extracts the digit at the current place value.
-
-The place variable uses `long long` so that multiplying it by ten does not overflow when sorting nonnegative 32-bit integers.
-
-The bucket index is capped at `n - 1` to protect against floating-point rounding near the upper endpoint.
+The radix sort lambda instead extracts the digit at the current place value. The place variable uses `long long` so that multiplying it by ten does not overflow when sorting nonnegative 32-bit integers. The bucket index is capped at `n - 1` to protect against floating-point rounding near the upper endpoint.
 
 ### Python
 
@@ -1168,16 +1096,8 @@ buckets = [[] for _ in range(n)]
 
 creates a separate empty list for each bucket.
 
-Using `[[]] * n` instead would create multiple references to the same list.
-
-The tests check the sorted results against the standard library. They also use records with repeated keys to verify stability directly.
+Using `[[]] * n` instead would create multiple references to the same list. The tests check the sorted results against the standard library. They also use records with repeated keys to verify stability directly.
 
 ---
 
-Across the sorting chapters, we have seen how different information can reduce the work required to establish an ordering.
-
-Elementary sorting algorithms maintain sorted regions through repeated comparisons and movements.
-
-Efficient comparison sorts use partitioning, recursion, merging or heaps to reduce the worst-case work. Non-comparison sorts use information about key ranges, digit representations and distributions to reduce the work further under suitable assumptions.
-
-The choice of algorithm depends on what we know about the input and what properties the output must satisfy.
+Across the sorting chapters, we have seen how different information can reduce the work required to establish an ordering. Elementary sorting algorithms maintain sorted regions through repeated comparisons and movements. Efficient comparison sorts use partitioning, recursion, merging or heaps to reduce the worst-case work. Non-comparison sorts use information about key ranges, digit representations and distributions to reduce the work further under suitable assumptions. The choice of algorithm depends on what we know about the input and what properties the output must satisfy.

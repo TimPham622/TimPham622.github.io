@@ -4,9 +4,7 @@ order: 10
 description: Derive linked-list traversal, insertion, deletion, reversal and implementations.
 ---
 
-In the previous lesson, we saw how references allow separately stored nodes to form a logical sequence. We will now use these connections to implement a list and examine how its representation affects the cost of its operations.
-
-A singly linked list connects each node to its successor. Unlike an array, its structure can be modified by changing references between nodes.
+In the previous lesson, we saw how references allow separately stored nodes to form a logical sequence. We will now use these connections to implement a list and examine how its representation affects the cost of its operations. A singly linked list connects each node to its successor. Unlike an array, its structure can be modified by changing references between nodes.
 
 ## A. Representing a singly linked list
 
@@ -15,9 +13,7 @@ Recall that a node can store both a value and a reference to another node. In a 
 - `value`, which stores the data belonging to the node;
 - `next`, which refers to the following node, or contains `NONE` if there is no following node.
 
-Although these connections establish the order of the entries, we still need somewhere to begin. We therefore maintain a reference to the first node, called `head`.
-
-We can also maintain a reference to the last node, called `tail`, and a count of the number of nodes, $n$.
+Although these connections establish the order of the entries, we still need somewhere to begin. We therefore maintain a reference to the first node, called `head`. We can also maintain a reference to the last node, called `tail`, and a count of the number of nodes, $n$.
 
 ~~~tikz A singly linked list with references to its first and last nodes
 \begin{tikzpicture}
@@ -36,9 +32,7 @@ We can also maintain a reference to the last node, called `tail`, and a count of
 \end{tikzpicture}
 ~~~
 
-Why do we maintain these additional fields? The `head` gives us a starting point from which we can reach every node. The `tail` allows us to locate the last node without traversing the entire list, while $n$ allows us to obtain the length without counting the nodes individually.
-
-Only `head` is necessary for this representation. We maintain `tail` and $n$ to make certain operations more efficient.
+Why do we maintain these additional fields? The `head` gives us a starting point from which we can reach every node. The `tail` allows us to locate the last node without traversing the entire list, while $n$ allows us to obtain the length without counting the nodes individually. Only `head` is necessary for this representation. We maintain `tail` and $n$ to make certain operations more efficient.
 
 ### Representation invariants
 
@@ -54,9 +48,7 @@ These properties are called **representation invariants**. They describe the con
 
 Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that we can access an array entry directly when we know its index. In a linked list, an index describes a node's position in the sequence, but does not tell us where that node is stored.
 
-Instead, we begin at `head` and follow successive `next` references until we reach the node we need. Visiting nodes by following their connections is called **traversal**.
-
-We use a separate reference, `current`, to keep track of the node we are visiting. Initially, both `current` and `head` refer to the same node. Assigning `current ← current.next` changes which node `current` refers to; it does not modify either node or change `head`.
+Instead, we begin at `head` and follow successive `next` references until we reach the node we need. Visiting nodes by following their connections is called **traversal**. We use a separate reference, `current`, to keep track of the node we are visiting. Initially, both `current` and `head` refer to the same node. Assigning `current ← current.next` changes which node `current` refers to; it does not modify either node or change `head`.
 
 ### Accessing a position
 
@@ -114,13 +106,7 @@ FUNCTION find(value)
 The variable `index` records the position of the current node. If several nodes contain the requested value, the function returns the position of the first occurrence.
 
 ::: example Finding 2
-Consider the list `[4, 7, 2]`.
-
-Accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2.
-
-Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`.
-
-Neither operation modifies the list.
+Consider the list `[4, 7, 2]`. Accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2. Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`. Neither operation modifies the list.
 :::
 
 ### Cost of traversal
@@ -134,17 +120,11 @@ Searching may finish at the first node, but if the value is absent, every node m
 | Access by index | $\Theta(1)$ | $\Theta(n)$ |
 | Search by value | $\Theta(1)$ | $\Theta(n)$ |
 
-Both operations use $\Theta(1)$ auxiliary space because they maintain only a fixed number of variables, regardless of the number of nodes visited.
-
-This explains an important difference between arrays and linked lists. Both represent ordered sequences, but the underlying representation determines the cost of reaching an entry.
+Both operations use $\Theta(1)$ auxiliary space because they maintain only a fixed number of variables, regardless of the number of nodes visited. This explains an important difference between arrays and linked lists. Both represent ordered sequences, but the underlying representation determines the cost of reaching an entry.
 
 ### Recursive traversal
 
-In the Recursion chapter, we expressed the sum of an array in terms of a smaller part of that array. We can describe a linked list in a similar way.
-
-A sequence of nodes beginning at `p` consists of the current node and the remaining sequence beginning at `p.next`. If `p` is `NONE`, the remaining sequence is empty.
-
-Let `count(p)` return the number of nodes reachable from `p` by following `next` references.
+In the Recursion chapter, we expressed the sum of an array in terms of a smaller part of that array. We can describe a linked list in a similar way. A sequence of nodes beginning at `p` consists of the current node and the remaining sequence beginning at `p.next`. If `p` is `NONE`, the remaining sequence is empty. Let `count(p)` return the number of nodes reachable from `p` by following `next` references.
 
 - If `p` is `NONE`, there are no remaining nodes.
 - Otherwise, there is one current node, together with however many nodes follow it.
@@ -158,17 +138,13 @@ FUNCTION count(p)
 
 Each recursive call moves one node closer to the end of the list. Unlike our earlier array examples, we do not need to decrease an integer parameter explicitly. Following `next` reduces the number of remaining nodes.
 
-The representation invariants guarantee that this process eventually reaches `NONE`, which is our base case.
-
-For the list `[4, 7, 2]`, the calls follow the references towards `NONE`. During unwinding, each call adds one to the result returned by the smaller call.
+The representation invariants guarantee that this process eventually reaches `NONE`, which is our base case. For the list `[4, 7, 2]`, the calls follow the references towards `NONE`. During unwinding, each call adds one to the result returned by the smaller call.
 
 The recursive algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space for its call frames. An iterative traversal can count the same nodes using $\Theta(1)$ auxiliary space. In our list representation, however, we already maintain the count $n$. We can therefore obtain the length directly in $\Theta(1)$ time without performing either traversal. We have only followed existing references. To insert or remove nodes, we will need to change those references while preserving the representation invariants established earlier.
 
 ## C. Insertion
 
-In the previous section, we followed existing references to reach a node without modifying the list. We will now change those references to introduce a new node into the sequence.
-
-Inserting an entry near the beginning of an array may require shifting the entries that follow it. A linked list determines its order through references rather than neighbouring memory positions. We can therefore insert a node by changing a small number of references, without moving the existing nodes.
+In the previous section, we followed existing references to reach a node without modifying the list. We will now change those references to introduce a new node into the sequence. Inserting an entry near the beginning of an array may require shifting the entries that follow it. A linked list determines its order through references rather than neighbouring memory positions. We can therefore insert a node by changing a small number of references, without moving the existing nodes.
 
 However, changing a reference can make part of the list unreachable. Before replacing a connection, we must ensure that we retain access to the nodes that follow it. Throughout these operations, assume that `NEW NODE(x)` creates a node with value `x` and an initial `next` reference of `NONE`.
 
@@ -370,9 +346,7 @@ We can restore the original sequence of `[4, 9, 7, 2]` by removing the node cont
 \end{tikzpicture}
 ~~~
 
-First, `old ← p.next` keeps a reference to the node containing 9. Then, `p.next ← old.next` connects the node containing 4 directly to the node containing 7.
-
-Following the references from `head` now gives `[4, 7, 2]`. The node containing 9 is no longer part of the list, and the remaining nodes retain their original order.
+First, `old ← p.next` keeps a reference to the node containing 9. Then, `p.next ← old.next` connects the node containing 4 directly to the node containing 7. Following the references from `head` now gives `[4, 7, 2]`. The node containing 9 is no longer part of the list, and the remaining nodes retain their original order.
 :::
 
 ~~~pseudocode
@@ -542,13 +516,7 @@ Consider the list `[4, 7, 2]`.
 \end{tikzpicture}
 ~~~
 
-After the first iteration, 4 points to `NONE`, and `current` refers to 7.
-
-After the second iteration, 7 points back to 4, and `current` refers to 2.
-
-After the final iteration, 2 points back to 7, and `current` becomes `NONE`.
-
-All connections have now been reversed. Setting `head` to `previous` gives the sequence `[2, 7, 4]`.
+After the first iteration, 4 points to `NONE`, and `current` refers to 7. After the second iteration, 7 points back to 4, and `current` refers to 2. After the final iteration, 2 points back to 7, and `current` becomes `NONE`. All connections have now been reversed. Setting `head` to `previous` gives the sequence `[2, 7, 4]`.
 
 :::
 
@@ -807,6 +775,4 @@ assert a.n == 0 and a.insert(0, 2)
 assert a.get(0) == 2
 ~~~
 
-In the [next lesson](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), we add a previous connection to each node and use linked storage to implement stacks and queues.
-
-The [Fast and slow pointers lesson](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) examines the middle of a list and what happens when a next connection leads back to an earlier node.
+In the [next lesson](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), we add a previous connection to each node and use linked storage to implement stacks and queues. The [Fast and slow pointers lesson](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) examines the middle of a list and what happens when a next connection leads back to an earlier node.

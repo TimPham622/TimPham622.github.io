@@ -4,13 +4,7 @@ group: Algorithms
 order: 24
 ---
 
-A greedy algorithm constructs a solution by making local choices without reconsidering earlier decisions.
-
-We have already encountered this idea in [Searching algorithms](/DSA-Guide/Searching/), where placing an object at the earliest available position helped us determine whether a minimum separation was possible.
-
-Greedy algorithms use similar reasoning to solve optimisation problems directly.
-
-The difficulty is determining which choices can be made permanently without excluding a better solution.
+A greedy algorithm constructs a solution by making local choices without reconsidering earlier decisions. We have already encountered this idea in [Searching algorithms](/DSA-Guide/Searching/), where placing an object at the earliest available position helped us determine whether a minimum separation was possible. Greedy algorithms use similar reasoning to solve optimisation problems directly. The difficulty is determining which choices can be made permanently without excluding a better solution.
 
 ## A. When local choices work
 
@@ -26,9 +20,7 @@ A solution that satisfies the problem's constraints is called a feasible solutio
 
 ### Making a local choice
 
-A greedy algorithm constructs its solution incrementally.
-
-At each step, it chooses an option according to a particular rule and commits to that choice.
+A greedy algorithm constructs its solution incrementally. At each step, it chooses an option according to a particular rule and commits to that choice.
 
 ~~~pseudocode
 solution ← empty solution
@@ -41,9 +33,7 @@ WHILE more choices can be made
 RETURN solution
 ~~~
 
-This is a general pattern rather than a complete algorithm.
-
-The meaning of "best" depends on the problem. Choosing the smallest cost, earliest finish or greatest value may be useful in one problem but incorrect in another.
+This is a general pattern rather than a complete algorithm. The meaning of "best" depends on the problem. Choosing the smallest cost, earliest finish or greatest value may be useful in one problem but incorrect in another.
 
 ### When is a choice safe?
 
@@ -51,9 +41,7 @@ The meaning of "best" depends on the problem. Choosing the smallest cost, earlie
 A problem has the greedy-choice property for a particular rule if an optimal solution can be constructed by making that greedy choice and then optimally solving the remaining problem.
 :::
 
-The greedy choice does not need to appear in every optimal solution. It is sufficient that at least one optimal solution contains it.
-
-Once we establish that a choice is safe, we can commit to it and apply the same reasoning to the remaining problem.
+The greedy choice does not need to appear in every optimal solution. It is sufficient that at least one optimal solution contains it. Once we establish that a choice is safe, we can commit to it and apply the same reasoning to the remaining problem.
 
 ### Exchange arguments
 
@@ -87,17 +75,11 @@ The modification must preserve feasibility and must not make the objective value
 \end{tikzpicture}
 ~~~
 
-If the modified solution is still optimal, we have shown that committing to the greedy choice does not prevent us from obtaining an optimal answer. This method is called an exchange argument.
-
-We will use it to justify two different greedy algorithms.
+If the modified solution is still optimal, we have shown that committing to the greedy choice does not prevent us from obtaining an optimal answer. This method is called an exchange argument. We will use it to justify two different greedy algorithms.
 
 ## B. Interval scheduling
 
-Several people want to book the same meeting room.
-
-Each request specifies a starting time and a finishing time. Only one booking can use the room at a time.
-
-Our objective is to accept as many requests as possible.
+Several people want to book the same meeting room. Each request specifies a starting time and a finishing time. Only one booking can use the room at a time. Our objective is to accept as many requests as possible.
 
 ~~~tikz Four requests for the same meeting room
 \begin{tikzpicture}
@@ -126,9 +108,7 @@ Our objective is to accept as many requests as possible.
 \end{tikzpicture}
 ~~~
 
-We represent each request as a half-open interval $[s,f)$, where $s<f$.
-
-Two intervals may share an endpoint without overlapping. For example, $[1,3)$ and $[3,5)$ are compatible.
+We represent each request as a half-open interval $[s,f)$, where $s<f$. Two intervals may share an endpoint without overlapping. For example, $[1,3)$ and $[3,5)$ are compatible.
 
 ### Choosing a greedy rule
 
@@ -159,9 +139,7 @@ Another possibility is to accept the request with the shortest duration. This al
 \end{tikzpicture}
 ~~~
 
-Accepting B prevents us from accepting either A or C. Accepting A and C instead gives two bookings.
-
-Rather than choosing the earliest starting or shortest request, we choose the compatible request that finishes earliest. This leaves the remaining room availability as large as possible.
+Accepting B prevents us from accepting either A or C. Accepting A and C instead gives two bookings. Rather than choosing the earliest starting or shortest request, we choose the compatible request that finishes earliest. This leaves the remaining room availability as large as possible.
 
 ### The algorithm
 
@@ -280,25 +258,15 @@ Applying the same exchange argument repeatedly proves that the greedy algorithm 
 | Examine sorted requests | $\Theta(n)$ |
 | Complete algorithm | $O(n\log n)$ |
 
-If the requests are already sorted by finishing time, only the linear scan is needed.
-
-The scan uses $O(1)$ auxiliary space apart from the selected intervals. Returning the selected intervals requires up to $O(n)$ output space.
+If the requests are already sorted by finishing time, only the linear scan is needed. The scan uses $O(1)$ auxiliary space apart from the selected intervals. Returning the selected intervals requires up to $O(n)$ output space.
 
 ::: note
-This algorithm maximises the number of accepted requests.
-
-If different requests have different values and we want to maximise their total value, earliest finish is not necessarily optimal.
+This algorithm maximises the number of accepted requests. If different requests have different values and we want to maximise their total value, earliest finish is not necessarily optimal.
 :::
 
 ## C. Fractional knapsack
 
-Suppose a container can carry at most $W$ units of weight.
-
-Several items are available, each with a weight and a value.
-
-Our objective is to maximise the total value carried without exceeding the capacity.
-
-In fractional knapsack, we may take any fraction of an item and receive the corresponding fraction of its value.
+Suppose a container can carry at most $W$ units of weight. Several items are available, each with a weight and a value. Our objective is to maximise the total value carried without exceeding the capacity. In fractional knapsack, we may take any fraction of an item and receive the corresponding fraction of its value.
 
 Consider a container with capacity 50.
 
@@ -320,9 +288,7 @@ r_i=\frac{v_i}{w_i}.
 $$
 :::
 
-Item A provides the greatest value per unit of weight.
-
-We take all of A, followed by all of B, and then use the remaining capacity for part of C.
+Item A provides the greatest value per unit of weight. We take all of A, followed by all of B, and then use the remaining capacity for part of C.
 
 ~~~tikz Filling the knapsack in decreasing value density
 \begin{tikzpicture}
@@ -366,9 +332,7 @@ $$
 
 ### The algorithm
 
-Sort items by decreasing value density.
-
-For each item, take as much as the remaining capacity allows.
+Sort items by decreasing value density. For each item, take as much as the remaining capacity allows.
 
 ~~~pseudocode
 FUNCTION fractional_knapsack(items,capacity)
@@ -464,23 +428,15 @@ An optimal allocation must use available higher-density material before lower-de
 
 ### Time and space
 
-Sorting takes $O(n\log n)$ time. Examining the sorted items takes $O(n)$ time.
-
-The scan requires only the remaining capacity and accumulated value, so it uses $O(1)$ auxiliary space apart from sorting.
-
-We assume positive item weights, nonnegative values and nonnegative capacity.
+Sorting takes $O(n\log n)$ time. Examining the sorted items takes $O(n)$ time. The scan requires only the remaining capacity and accumulated value, so it uses $O(1)$ auxiliary space apart from sorting. We assume positive item weights, nonnegative values and nonnegative capacity.
 
 ## D. When greedy fails
 
-The correctness of a greedy algorithm depends on the choices permitted by the problem.
-
-A rule that works under one set of constraints may fail when those constraints change.
+The correctness of a greedy algorithm depends on the choices permitted by the problem. A rule that works under one set of constraints may fail when those constraints change.
 
 ### 0/1 knapsack
 
-In fractional knapsack, we can take part of an item. In 0/1 knapsack, each item must either be taken completely or left behind.
-
-Consider the same items and capacity of 50.
+In fractional knapsack, we can take part of an item. In 0/1 knapsack, each item must either be taken completely or left behind. Consider the same items and capacity of 50.
 
 | Item | Weight | Value | Value density |
 | --- | ---: | ---: | ---: |
@@ -542,19 +498,11 @@ The optimal solution excludes A, even though A has the greatest value density.
 
 Why does the previous exchange argument fail?
 
-We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible.
-
-Choosing A permanently removes the possibility of selecting both B and C.
-
-We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
+We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing A permanently removes the possibility of selecting both B and C. We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
 
 ### Another counterexample: coin change
 
-Consider an unlimited supply of coins with denominations 1, 3 and 4.
-
-We want to make a total of 6 using as few coins as possible.
-
-A greedy rule might repeatedly choose the largest coin that does not exceed the remaining amount.
+Consider an unlimited supply of coins with denominations 1, 3 and 4. We want to make a total of 6 using as few coins as possible. A greedy rule might repeatedly choose the largest coin that does not exceed the remaining amount.
 
 ~~~tikz Greedy and optimal coin selections
 \begin{tikzpicture}
@@ -579,9 +527,7 @@ A greedy rule might repeatedly choose the largest coin that does not exceed the 
 \end{tikzpicture}
 ~~~
 
-The largest available coin is not always a safe choice.
-
-A greedy rule may work for one currency system but fail for another.
+The largest available coin is not always a safe choice. A greedy rule may work for one currency system but fail for another.
 
 ### Recognising a valid greedy algorithm
 
@@ -720,9 +666,7 @@ int main() {
 }
 ~~~
 
-The interval comparator orders requests by their finishing times.
-
-The knapsack comparator uses cross-products to compare value densities.
+The interval comparator orders requests by their finishing times. The knapsack comparator uses cross-products to compare value densities.
 
 For positive weights,
 
@@ -736,9 +680,7 @@ $$
 v_aw_b>v_bw_a.
 $$
 
-Using `1LL` promotes the multiplication to a 64-bit integer. This is sufficient for the products of the 32-bit integer weights and values used here.
-
-The final fractional value is still calculated using floating-point arithmetic.
+Using `1LL` promotes the multiplication to a 64-bit integer. This is sufficient for the products of the 32-bit integer weights and values used here. The final fractional value is still calculated using floating-point arithmetic.
 
 ### Python
 
@@ -827,9 +769,7 @@ assert fractional_knapsack([], 10) == 0
 assert fractional_knapsack(items, 0) == 0
 ~~~
 
-Python's `sorted` function accepts a key function that determines the value used for sorting.
-
-Setting `reverse=True` sorts the items in decreasing value density. This implementation uses floating-point densities for simplicity. If exact ordering of very close ratios is required, Python's `fractions.Fraction` can represent the ratios exactly.
+Python's `sorted` function accepts a key function that determines the value used for sorting. Setting `reverse=True` sorts the items in decreasing value density. This implementation uses floating-point densities for simplicity. If exact ordering of very close ratios is required, Python's `fractions.Fraction` can represent the ratios exactly.
 
 ### Complexity
 
@@ -838,16 +778,10 @@ Setting `reverse=True` sorts the items in decreasing value density. This impleme
 | Interval scheduling | $O(n\log n)$ | $O(n)$ |
 | Fractional knapsack | $O(n\log n)$ | $O(n)$ |
 
-Both implementations create sorted copies of their inputs.
-
-The greedy scans themselves require only constant auxiliary space, excluding the selected intervals returned by interval scheduling.
+Both implementations create sorted copies of their inputs. The greedy scans themselves require only constant auxiliary space, excluding the selected intervals returned by interval scheduling.
 
 ---
 
-A greedy algorithm is justified by showing that its local choices preserve the possibility of reaching an optimal solution.
-
-For interval scheduling, we can exchange the first request in an optimal schedule with the earliest finishing request.
-
-For fractional knapsack, we can exchange equal weights of items to favour greater value density. These arguments depend on the constraints of their respective problems.
+A greedy algorithm is justified by showing that its local choices preserve the possibility of reaching an optimal solution. For interval scheduling, we can exchange the first request in an optimal schedule with the earliest finishing request. For fractional knapsack, we can exchange equal weights of items to favour greater value density. These arguments depend on the constraints of their respective problems.
 
 In [Shortest paths](/DSA-Guide/Shortest-Paths/), we will examine how Dijkstra's algorithm permanently selects vertices whose shortest distances have been determined. Later, [Minimum spanning trees](/DSA-Guide/Minimum-Spanning-Trees/) will develop greedy algorithms that select edges to connect a graph at minimum total cost.

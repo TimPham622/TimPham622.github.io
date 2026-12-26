@@ -40,11 +40,7 @@ Total space measures the peak amount of storage in use, including the input and 
 Auxiliary space measures the peak additional working storage needed by the algorithm, excluding the input and required output.
 :::
 
-Some references count newly allocated output as auxiliary space. In this chapter we separate required output from working storage and state its size explicitly. When a problem uses a different convention, follow that convention.
-
-Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space. The summation program has $\Theta(n)$ total space and $\Theta(1)$ auxiliary space. Its scalar result also occupies $\Theta(1)$ space.
-
-The word scalar means a single value, such as a number, rather than an array of values.
+Some references count newly allocated output as auxiliary space. In this chapter we separate required output from working storage and state its size explicitly. When a problem uses a different convention, follow that convention. Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space. The summation program has $\Theta(n)$ total space and $\Theta(1)$ auxiliary space. Its scalar result also occupies $\Theta(1)$ space. The word scalar means a single value, such as a number, rather than an array of values.
 
 ::: example Input, working and output space
 Suppose the input contains 100 marks and the program keeps a running total. For illustration, count one storage cell per mark and one for the total, ignoring a few fixed-size loop variables.
@@ -66,9 +62,7 @@ Peak storage is the greatest amount of memory needed at one time.
 
 Suppose you are solving a long problem on a calculator and have one sheet of working paper. You can erase and reuse the space once a calculation is finished. The amount of paper required depends on the greatest amount of working that must be visible at one time, not the total number of symbols you wrote throughout the afternoon.
 
-A program can reuse memory in the same way. A time-series graph can record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused.
-
-A variable declared inside a loop may be created many times during execution, but if only one instance exists at any moment, its peak space is constant.
+A program can reuse memory in the same way. A time-series graph can record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused. A variable declared inside a loop may be created many times during execution, but if only one instance exists at any moment, its peak space is constant.
 
 ~~~pseudocode
 FOR EACH mark IN marks
@@ -101,9 +95,7 @@ END FOR
 \end{tikzpicture}
 ~~~
 
-The newly allocated array grows to $n$ elements. If the array is the required output, it needs $\Theta(n)$ output space and the algorithm uses $\Theta(1)$ auxiliary space (excluding that output). If it is merely a temporary array used to compute a scalar answer, it requires $\Theta(n)$ auxiliary space.
-
-The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
+The newly allocated array grows to $n$ elements. If the array is the required output, it needs $\Theta(n)$ output space and the algorithm uses $\Theta(1)$ auxiliary space (excluding that output). If it is merely a temporary array used to compute a scalar answer, it requires $\Theta(n)$ auxiliary space. The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
 
 An append adds an item at the end of an array that can grow. Occasionally the array needs a larger allocation and the old values must be copied. When capacity grows by a fixed factor, these occasional costs spread over many appends, giving constant average cost per append over the sequence. We call this amortised constant time. It is different from averaging over random inputs. The hash table lesson will explain this idea using a concrete doubling example.
 
@@ -198,9 +190,7 @@ FOR i ← 0 TO LENGTH(marks) - 1
 END FOR
 ~~~
 
-The assignment by index replaces each element in the existing array rather than creating a separate copy.
-
-The original array is updated in place. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. This solution is not appropriate if the caller needs the original marks unchanged.
+The assignment by index replaces each element in the existing array rather than creating a separate copy. The original array is updated in place. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. This solution is not appropriate if the caller needs the original marks unchanged.
 
 Temporary storage can also be reused. If we create a temporary array, finish using it, discard it, and then create another of the same size, their peak combined requirement is not the sum of both allocations, provided the first is no longer live. Actual runtimes may retain released memory internally; the model counts live storage.
 
@@ -220,17 +210,11 @@ Temporary storage can also be reused. If we create a temporary array, finish usi
 
 ## E. Function calls and the call stack
 
-Active function calls occupy space on the call stack.
+Active function calls occupy space on the call stack. We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
 
-We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
+A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a stack frame. A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
 
-A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a stack frame.
-
-A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
-
-Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack.
-
-Consider counting down recursively. The function returns the number of positive integers from $n$ down to 1.
+Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack. Consider counting down recursively. The function returns the number of positive integers from $n$ down to 1.
 
 ~~~pseudocode
 FUNCTION count_down(n)
@@ -295,9 +279,7 @@ FUNCTION levels(n)
 END FUNCTION
 ~~~
 
-For $n=16$, the arguments are 16, 8, 4, 2 and 1. There are five active frames at the deepest point.
-
-In general, for $n\geq1$ the peak number of frames is $\lfloor\log_2 n\rfloor+1$. Both the time and auxiliary space therefore grow as $\Theta(\log n)$ for large $n$.
+For $n=16$, the arguments are 16, 8, 4, 2 and 1. There are five active frames at the deepest point. In general, for $n\geq1$ the peak number of frames is $\lfloor\log_2 n\rfloor+1$. Both the time and auxiliary space therefore grow as $\Theta(\log n)$ for large $n$.
 
 Now return to the two-branch counting function from the time lesson.
 
@@ -333,9 +315,7 @@ It makes $2^{n+1}-1$ calls, but it does not keep all these calls active at the s
 
 There are at most $n+1$ active calls on any path. Under the fixed-size arithmetic and sequential execution model, the auxiliary space is $\Theta(n)$ even though the time is $\Theta(2^n)$.
 
-For $n=3$, the call tree contains $1+2+4+8=15$ calls. At the deepest moment, only 4 calls are waiting or running. When the left branch finishes, those calls are removed before the right branch begins. This is the difference between counting all visits in a tree and counting the longest chain of unfinished calls.
-
-The deepest chain has $n$ edges and $n+1$ nodes. Each node represents a call with fixed-size information in our model, so the maximum memory grows with $n$, not with the total number of branches.
+For $n=3$, the call tree contains $1+2+4+8=15$ calls. At the deepest moment, only 4 calls are waiting or running. When the left branch finishes, those calls are removed before the right branch begins. This is the difference between counting all visits in a tree and counting the longest chain of unfinished calls. The deepest chain has $n$ edges and $n+1$ nodes. Each node represents a call with fixed-size information in our model, so the maximum memory grows with $n$, not with the total number of branches.
 
 If the program instead stored all $2^n$ plans, it would have exponential output space. Storing each plan explicitly as a length-$n$ sequence of choices would require $\Theta(n2^n)$ output cells.
 
@@ -368,15 +348,7 @@ Suppose a program builds a temporary array of $n$ values for each of $n$ passes,
 
 Solution
 
-Both programs construct $n$ arrays of length $n$, so the construction work is $\Theta(n^2)$.
-
-In the first program, only one temporary array is retained at a time. Peak extra storage is $\Theta(n)$.
-
-In the second, all $n$ arrays remain in memory. Peak extra storage becomes $\Theta(n^2)$.
-
-The same number of allocations over the whole run does not imply the same space complexity.
+Both programs construct $n$ arrays of length $n$, so the construction work is $\Theta(n^2)$. In the first program, only one temporary array is retained at a time. Peak extra storage is $\Theta(n)$. In the second, all $n$ arrays remain in memory. Peak extra storage becomes $\Theta(n^2)$. The same number of allocations over the whole run does not imply the same space complexity.
 :::
 
-When analysing a new program, first decide what $n$ measures and what operations you are counting. Derive the time bound from their repetitions. Then identify what remains in memory at the same moment, including temporary storage and call frames. State whether the bound is total or auxiliary space, and whether it includes the output.
-
-These ideas will let us compare implementations of data structures and algorithms. The [Arrays chapter](/DSA-Guide/Arrays/) begins with indexed sequences and uses these costs to compare practical operations.
+When analysing a new program, first decide what $n$ measures and what operations you are counting. Derive the time bound from their repetitions. Then identify what remains in memory at the same moment, including temporary storage and call frames. State whether the bound is total or auxiliary space, and whether it includes the output. These ideas will let us compare implementations of data structures and algorithms. The [Arrays chapter](/DSA-Guide/Arrays/) begins with indexed sequences and uses these costs to compare practical operations.

@@ -48,9 +48,7 @@ Consider a collection of student marks.
 | Ben | 70 |
 | Chen | 80 |
 
-We can sort these records by name or by mark.
-
-The field used to determine the ordering is called the sorting key.
+We can sort these records by name or by mark. The field used to determine the ordering is called the sorting key.
 
 ### Stability
 
@@ -82,17 +80,11 @@ A sorting algorithm is stable if records with equal keys retain their original r
 \end{tikzpicture}
 ~~~
 
-Both results are correctly sorted by mark. However, only the stable result preserves the original relative order of Ada and Chen.
-
-Stability is useful when sorting records by multiple fields.
+Both results are correctly sorted by mark. However, only the stable result preserves the original relative order of Ada and Chen. Stability is useful when sorting records by multiple fields.
 
 ### In-place sorting
 
-An in-place sorting algorithm rearranges entries within the original collection without constructing another full-sized array.
-
-The three algorithms in this chapter use $O(1)$ auxiliary space.
-
-Later sorting algorithms may require temporary arrays or recursive call stacks, which must also be included when analysing their memory requirements.
+An in-place sorting algorithm rearranges entries within the original collection without constructing another full-sized array. The three algorithms in this chapter use $O(1)$ auxiliary space. Later sorting algorithms may require temporary arrays or recursive call stacks, which must also be included when analysing their memory requirements.
 
 ~~~context
 {
@@ -211,17 +203,11 @@ Therefore, selection sort performs $\Theta(n^2)$ comparisons regardless of the i
 | Auxiliary space | $O(1)$ |
 | Stable | No |
 
-Swapping distant entries can reverse the relative order of equal keys.
-
-Selection sort is useful for illustrating how repeated minimum selection establishes an ordering.
+Swapping distant entries can reverse the relative order of equal keys. Selection sort is useful for illustrating how repeated minimum selection establishes an ordering.
 
 ## C. Bubble sort
 
-Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order.
-
-Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array.
-
-Consider the same starting array.
+Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order. Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array. Consider the same starting array.
 
 ~~~array
 {"values":[5,2,4,1],"highlight":[0,1],"caption":"Compare the first neighbouring pair."}
@@ -245,9 +231,7 @@ Swap 5 and 1.
 {"values":[2,4,1,5],"highlight":[3],"caption":"The largest value has reached its final position."}
 ~~~
 
-After a complete left-to-right pass, the largest remaining value must be at the end of the examined portion.
-
-We can exclude that position from subsequent passes.
+After a complete left-to-right pass, the largest remaining value must be at the end of the examined portion. We can exclude that position from subsequent passes.
 
 | Completed pass | Array |
 | --- | --- |
@@ -278,9 +262,7 @@ FUNCTION bubble_sort(a)
 
 ### Stopping early
 
-If a complete pass makes no swaps, every neighbouring pair in the examined portion is already in order. The remaining suffix is also in its final positions, so the entire array is sorted.
-
-There is no need to perform another pass.
+If a complete pass makes no swaps, every neighbouring pair in the examined portion is already in order. The remaining suffix is also in its final positions, so the entire array is sorted. There is no need to perform another pass.
 
 ### Counting the work
 
@@ -292,9 +274,7 @@ $$
 C(n)=\frac{n(n-1)}{2}.
 $$
 
-Unlike selection sort, bubble sort may perform a swap for nearly every comparison.
-
-For an already sorted array, the early-stop version performs one pass containing $n-1$ comparisons.
+Unlike selection sort, bubble sort may perform a swap for nearly every comparison. For an already sorted array, the early-stop version performs one pass containing $n-1$ comparisons.
 
 | Property | Bubble sort |
 | --- | --- |
@@ -325,15 +305,11 @@ Insert 4 into the sorted prefix.
 {"values":[2,4,5,1],"highlight":[0,1,2],"caption":"The first three entries are now sorted."}
 ~~~
 
-The final entry is 1.
-
-To insert it, we must make room before every larger value.
+The final entry is 1. To insert it, we must make room before every larger value.
 
 ### Shifting entries
 
-First, save the value being inserted in a separate variable called `key`.
-
-Then shift larger entries one position to the right.
+First, save the value being inserted in a separate variable called `key`. Then shift larger entries one position to the right.
 
 ~~~tikz Inserting 1 into the sorted prefix
 \begin{tikzpicture}
@@ -376,9 +352,7 @@ Then shift larger entries one position to the right.
 \end{tikzpicture}
 ~~~
 
-The empty cells represent the available insertion position. In the actual array, shifting copies a value into the next position. We treat the previous position as available because its value has already been preserved elsewhere.
-
-Saving the key is necessary because the first shift overwrites its original position.
+The empty cells represent the available insertion position. In the actual array, shifting copies a value into the next position. We treat the previous position as available because its value has already been preserved elsewhere. Saving the key is necessary because the first shift overwrites its original position.
 
 ### The algorithm
 
@@ -407,11 +381,7 @@ Unlike selection sort, the entries in this prefix are not necessarily in their f
 
 ### Counting the work
 
-If the array is already sorted, each key is at its correct position within the prefix.
-
-No shifts are required.
-
-If the array is in reverse order, every new key must move to the beginning of the prefix.
+If the array is already sorted, each key is at its correct position within the prefix. No shifts are required. If the array is in reverse order, every new key must move to the beginning of the prefix.
 
 The number of shifts is then
 
@@ -427,9 +397,7 @@ $$
 | Auxiliary space | $O(1)$ |
 | Stable | Yes |
 
-Insertion sort is stable because it shifts only entries whose keys are strictly greater than the inserted key.
-
-It is particularly useful for small or nearly sorted collections.
+Insertion sort is stable because it shifts only entries whose keys are strictly greater than the inserted key. It is particularly useful for small or nearly sorted collections.
 
 ## E. Comparing the methods
 
@@ -486,9 +454,7 @@ All three algorithms establish a sorted ordering, but they maintain different pr
 | Bubble with early stop | $\Theta(n)$ | $\Theta(n^2)$ | $O(1)$ | Yes |
 | Insertion | $\Theta(n)$ | $\Theta(n^2)$ | $O(1)$ | Yes |
 
-Selection sort performs relatively few swaps but does not benefit from an already sorted input. Bubble sort can recognise sorted input, but may perform many adjacent swaps.
-
-Insertion sort benefits from existing ordering because entries that are near their correct positions require few shifts.
+Selection sort performs relatively few swaps but does not benefit from an already sorted input. Bubble sort can recognise sorted input, but may perform many adjacent swaps. Insertion sort benefits from existing ordering because entries that are near their correct positions require few shifts.
 
 ### How the work grows
 
@@ -501,17 +467,13 @@ The worst-case number of comparisons for these elementary algorithms follows a q
 | 1,000 | 499,500 |
 | 10,000 | 49,995,000 |
 
-Increasing the input size by a factor of ten increases the quadratic work by approximately a factor of one hundred.
-
-For larger collections, we need algorithms that establish an ordering with fewer comparisons.
+Increasing the input size by a factor of ten increases the quadratic work by approximately a factor of one hundred. For larger collections, we need algorithms that establish an ordering with fewer comparisons.
 
 Try [VisuAlgo sorting](https://visualgo.net/en/sorting) to compare the movements performed by these algorithms.
 
 ## F. Implementations
 
-Each implementation modifies the original array.
-
-The functions correspond directly to the pseudocode developed in the preceding sections.
+Each implementation modifies the original array. The functions correspond directly to the pseudocode developed in the preceding sections.
 
 ### C++17
 
@@ -676,9 +638,7 @@ for values in cases:
         assert a == expected
 ~~~
 
-The functions modify the original list rather than returning a new one.
-
-The tests compare each result with a standard library sort. This checks both the ordering and preservation of the original integer values.
+The functions modify the original list rather than returning a new one. The tests compare each result with a standard library sort. This checks both the ordering and preservation of the original integer values.
 
 ### Standard library sorting
 
@@ -694,9 +654,7 @@ The elementary algorithms remain useful for understanding comparisons, swaps, sh
 
 ---
 
-Selection, bubble and insertion sort establish an ordering through repeated passes over an array.
-
-Their worst-case running times are quadratic.
+Selection, bubble and insertion sort establish an ordering through repeated passes over an array. Their worst-case running times are quadratic.
 
 In the next chapter, we will examine how dividing a collection into smaller problems, partitioning values and using heaps can reduce the amount of work required.
 

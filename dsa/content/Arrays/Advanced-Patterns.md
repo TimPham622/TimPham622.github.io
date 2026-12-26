@@ -13,9 +13,7 @@ In the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/), we used two pointer
 
 Read and write pointers let us update a sequence in place.
 
-In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself.
-
-I'll use read for the next entry we're inspecting and write for the next position in the result. Everything before write already belongs to the answer. When we encounter a new value, copy it into that position and advance write. If it's a repeat, just move read.
+In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself. I'll use read for the next entry we're inspecting and write for the next position in the result. Everything before write already belongs to the answer. When we encounter a new value, copy it into that position and advance write. If it's a repeat, just move read.
 
 ~~~array
 {"values":[1,1,2,2,4],"highlight":[1],"caption":"The second 1 is a duplicate. Read moves; write stays."}
@@ -190,9 +188,7 @@ The two markers cost constant work per update. With $q$ updates, the complete op
 
 ## F. Two-dimensional prefix sums
 
-Two-dimensional prefix sums let us calculate rectangular totals.
-
-Think of the familiar area problem where a large region is trimmed by removing strips. If the strips overlap, the overlap is removed twice. Adding it back once corrects the result. In a pixel grid, a rectangular sum uses the same inclusion-exclusion idea, with discrete cells rather than continuous area. This reasoning explains the signs in the formula before we implement it.
+Two-dimensional prefix sums let us calculate rectangular totals. Think of the familiar area problem where a large region is trimmed by removing strips. If the strips overlap, the overlap is removed twice. Adding it back once corrects the result. In a pixel grid, a rectangular sum uses the same inclusion-exclusion idea, with discrete cells rather than continuous area. This reasoning explains the signs in the formula before we implement it.
 
 An image is a grid of pixel values. To compute the sum of a rectangle repeatedly, we can extend the running-total idea to rows and columns. Let `P[r][c]` be the sum of the first $r$ rows and first $c$ columns. Allocate an extra row and column of zeros, so the formula also works at the boundary.
 
