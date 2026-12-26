@@ -47,13 +47,7 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
 31
 32
 33
-34
-35
-36
-37</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-comment">// Relax shorter paths in increasing distance order.</span>
+34</pre><pre><code><span class="hljs-comment">// Relax shorter paths in increasing distance order.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">networkDelayTime</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; times, <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> k)</span> </span>{
@@ -109,13 +103,7 @@ RETURN maximum distance</code></pre></div></details><p><span class="katex"><span
 20
 21
 22
-23
-24
-25
-26</pre><pre><code><span class="hljs-keyword">import</span> heapq
-
-
-<span class="hljs-comment"># Relax shorter paths in increasing distance order.</span>
+23</pre><pre><code><span class="hljs-comment"># Relax shorter paths in increasing distance order.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">networkDelayTime</span>(<span class="hljs-params">self, times, n, k</span>):
         g = []
@@ -175,13 +163,7 @@ RETURN d[target] or -1</code></pre></div></details><p><span class="katex"><span 
 19
 20
 21
-22
-23
-24
-25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-comment">// Use separate distance layers to enforce the flight limit.</span>
+22</pre><pre><code><span class="hljs-comment">// Use separate distance layers to enforce the flight limit.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findCheapestPrice</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; f, <span class="hljs-type">int</span> s, <span class="hljs-type">int</span> t, <span class="hljs-type">int</span> k)</span> </span>{
@@ -288,13 +270,7 @@ WHILE pq not empty
 34
 35
 36
-37
-38
-39
-40</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-comment">// Minimise the largest edge effort along the path.</span>
+37</pre><pre><code><span class="hljs-comment">// Minimise the largest edge effort along the path.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
 <span class="hljs-keyword">public</span>:
     <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minimumEffortPath</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; h)</span> </span>{
@@ -351,13 +327,7 @@ WHILE pq not empty
 18
 19
 20
-21
-22
-23
-24</pre><pre><code><span class="hljs-keyword">import</span> heapq
-
-
-<span class="hljs-comment"># Minimise the largest edge effort along the path.</span>
+21</pre><pre><code><span class="hljs-comment"># Minimise the largest edge effort along the path.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">minimumEffortPath</span>(<span class="hljs-params">self, h</span>):
         R, C = <span class="hljs-built_in">len</span>(h), <span class="hljs-built_in">len</span>(h[<span class="hljs-number">0</span>])

@@ -41,13 +41,7 @@
 19
 20
 21
-22
-23
-24
-25</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+22</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Explore both choices for each element.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, <span class="hljs-type">int</span> index, vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen, vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
         <span class="hljs-keyword">if</span> (index == a.<span class="hljs-built_in">size</span>()) {
@@ -149,13 +143,7 @@
 27
 28
 29
-30
-31
-32
-33</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+30</pre><pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Choose unused elements and undo each choice.</span>
     <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">visit</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a, vector&lt;<span class="hljs-type">bool</span>&gt;&amp; used, vector&lt;<span class="hljs-type">int</span>&gt;&amp; chosen,
                vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; result)</span> </span>{
@@ -285,13 +273,7 @@
 35
 36
 37
-38
-39
-40
-41</pre><pre><code><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
-<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
-
-<span class="hljs-comment">// Try valid digits, undoing choices that fail.</span>
+38</pre><pre><code><span class="hljs-comment">// Try valid digits, undoing choices that fail.</span>
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
     <span class="hljs-comment">// Reject conflicts in the row, column or box.</span>
     <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">allowed</span><span class="hljs-params">(vector&lt;vector&lt;<span class="hljs-type">char</span>&gt;&gt;&amp; b, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> c, <span class="hljs-type">char</span> x)</span> </span>{
