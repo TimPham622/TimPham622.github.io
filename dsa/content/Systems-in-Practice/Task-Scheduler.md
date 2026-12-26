@@ -242,8 +242,6 @@ Python's `heapq` is a min-heap. We can store each task as a pair `(-priority, id
 
 ## F. Implementations
 
-## F. Implementations
-
 The implementations follow the same process as our modified version of Kahn's algorithm. We first construct the dependency graph, initialise the remaining in-degrees and add all initially ready tasks to the priority queue.
 
 In C++, we define a comparison function to establish the priority and ID ordering. In Python, we achieve the same ordering using tuples of the form `(-priority, id)`.
