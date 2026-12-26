@@ -9,10 +9,8 @@
 <p>In this lesson, we store distinct keys. Inserting a key that already exists leaves the tree unchanged.</p>
 </div></section><figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/cf1816d8411dae063b121ef3.svg" width="413" alt="The root separates smaller keys from larger keys" loading="lazy"><figcaption>The root separates smaller keys from larger keys</figcaption></figure><p>The ordering rule applies to entire subtrees, not just immediate children.</p>
 <p>Consider the following tree.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4116e35858c6cf584db28edc.svg" width="173" alt="The local comparisons are correct but 9 violates the ordering rule of 8" loading="lazy"><figcaption>The local comparisons are correct but 9 violates the ordering rule of 8</figcaption></figure><p>Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8.</p>
-<p>This is therefore not a valid binary search tree.</p>
-<h3 id="searching-for-a-key">Searching for a key</h3><p>Suppose we want to find the key 6 in the original tree.</p>
-<p>At each node, the ordering rule tells us which subtree could contain the required key.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/4116e35858c6cf584db28edc.svg" width="173" alt="The local comparisons are correct but 9 violates the ordering rule of 8" loading="lazy"><figcaption>The local comparisons are correct but 9 violates the ordering rule of 8</figcaption></figure><p>Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8. This is therefore not a valid binary search tree.</p>
+<h3 id="searching-for-a-key">Searching for a key</h3><p>Suppose we want to find the key 6 in the original tree. At each node, the ordering rule tells us which subtree could contain the required key.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/2d701636593b3247786bbe98.svg" width="413" alt="Search for 6 by following the path from 8 to 4 to 6" loading="lazy"><figcaption>Search for 6 by following the path from 8 to 4 to 6</figcaption></figure><table>
 <thead>
 <tr>
@@ -58,10 +56,8 @@
         ELSE
             node ← node.right
 
-    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array. Each comparison allows us to eliminate part of the remaining collection.</p>
-<p>However, unlike binary search on an array, the two remaining subtrees are not necessarily equal in size. The efficiency of the search depends on the height of the tree.</p>
-<h3 id="retrieving-keys-in-sorted-order">Retrieving keys in sorted order</h3><p>Recall that inorder traversal processes the left subtree, the current node and then the right subtree.</p>
-<p>Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.</p>
+    RETURN NONE</code></pre></div></details><p>This resembles binary search on a sorted array. Each comparison allows us to eliminate part of the remaining collection. However, unlike binary search on an array, the two remaining subtrees are not necessarily equal in size. The efficiency of the search depends on the height of the tree.</p>
+<h3 id="retrieving-keys-in-sorted-order">Retrieving keys in sorted order</h3><p>Recall that inorder traversal processes the left subtree, the current node and then the right subtree. Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.</p>
 <p>For our example tree, the result is</p>
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>4</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mn>8</mn><mo separator="true">,</mo><mtext> </mtext><mn>10</mn><mo separator="true">,</mo><mtext> </mtext><mn>12</mn><mo separator="true">,</mo><mtext> </mtext><mn>14.</mn></mrow><annotation encoding="application/x-tex">2,\ 4,\ 6,\ 8,\ 10,\ 12,\ 14.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">8</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">10</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">14.</span></span></span></span></span><p>This is a property of binary search trees rather than binary trees in general.</p>
 <h2 id="b-insertion" class="section-heading"><span class="letter">B</span><span>Insertion</span></h2><p>To insert a new key, we first need to find a position where it satisfies the binary search tree rule. We begin in the same way as searching for a key. If the key does not already exist, the search eventually reaches a missing child. We can insert a new leaf at that position.</p>
@@ -113,10 +109,8 @@
 
     RETURN node</code></pre></div></details><p>Each call returns the root of the subtree after insertion. Consider the call that inserts 5 into the missing left subtree of 6.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>node.left ← insert(node.left, 5)</code></pre></div></details><p>The recursive call receives <code>NONE</code>, creates a new node containing 5 and returns its reference. Assigning that reference to <code>node.left</code> connects the new node to the tree. The remaining recursive calls return their existing subtree roots. We use the same idea when inserting into the entire tree.</p>
-<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>root ← insert(root, x)</code></pre></div></details><p>If the tree was empty, the returned node becomes its root.</p>
-<p>If the key already exists, neither recursive branch is taken, and the existing tree remains unchanged.</p>
-<h2 id="c-deletion" class="section-heading"><span class="letter">C</span><span>Deletion</span></h2><p>Deleting a key is more complicated than inserting one because the node we remove may have descendants that must remain in the tree.</p>
-<p>We first search for the required key using the binary search tree rule. Once we find it, the number of children determines how we reconnect the remaining nodes.</p>
+<details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>root ← insert(root, x)</code></pre></div></details><p>If the tree was empty, the returned node becomes its root. If the key already exists, neither recursive branch is taken, and the existing tree remains unchanged.</p>
+<h2 id="c-deletion" class="section-heading"><span class="letter">C</span><span>Deletion</span></h2><p>Deleting a key is more complicated than inserting one because the node we remove may have descendants that must remain in the tree. We first search for the required key using the binary search tree rule. Once we find it, the number of children determines how we reconnect the remaining nodes.</p>
 <h3 id="case-1-removing-a-leaf">Case 1: Removing a leaf</h3><p>A leaf has no children. We can remove it by replacing its parent&#39;s reference with <code>NONE</code>.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/430bb5aedb92a461e5e0e974.svg" width="441" alt="Removing the leaf containing 2" loading="lazy"><figcaption>Removing the leaf containing 2</figcaption></figure><p>No other nodes need to move, so the ordering of the remaining keys is unchanged.</p>
 <h3 id="case-2-removing-a-node-with-one-child">Case 2: Removing a node with one child</h3><p>If a node has one child, we replace the node with its child. The child&#39;s entire subtree remains connected.</p>
@@ -212,8 +206,7 @@
 
     RETURN node</code></pre></div></details><p>As with insertion, each recursive call returns the root of the subtree after the operation. The returned root may be the original node, a replacement child or <code>NONE</code>. We must therefore assign the returned reference when deleting from the entire tree.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1</pre><pre><code>root ← erase(root, x)</code></pre></div></details><p>If the key does not exist, the search reaches a missing child and the tree remains unchanged.</p>
-<section class="callout note"><header>Note — Alternative replacement</header><div class="inside"><p>We could also use the inorder predecessor, which is the largest key in the left subtree.</p>
-<p>Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.</p>
+<section class="callout note"><header>Note — Alternative replacement</header><div class="inside"><p>We could also use the inorder predecessor, which is the largest key in the left subtree. Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.</p>
 </div></section><h2 id="d-efficiency" class="section-heading"><span class="letter">D</span><span>Efficiency</span></h2><h3 id="the-effect-of-tree-height">The effect of tree height</h3><p>A binary search tree&#39;s shape depends on the order in which its keys are inserted.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/deb2944f05a4c2d4a832970d.svg" width="413" alt="Different insertion orders produce different tree heights" loading="lazy"><figcaption>Different insertion orders produce different tree heights</figcaption></figure><p>Inserting the keys in the order <code>2, 4, 6, 8</code> produces the tree on the left. Each new key is larger than every existing key, so each insertion extends the rightmost branch.</p>
 <p>Inserting the same keys in the order <code>6, 4, 8, 2</code> produces the shorter tree on the right. Both trees satisfy the binary search tree rule. However, they have different heights and therefore different search costs.</p>
@@ -301,9 +294,7 @@
 <h3 id="maintaining-a-short-tree">Maintaining a short tree</h3><p>The ordering rule tells us where keys belong, but it does not prevent the tree from becoming tall. Even a tree that begins with logarithmic height may become unbalanced after a sequence of insertions and deletions.</p>
 <p>In the next lesson, we will study AVL trees, which introduce an additional condition that maintains logarithmic height as the tree changes.</p>
 <p>Try different insertion and deletion sequences using <a href="https://visualgo.net/en/bst">VisuAlgo</a> or <a href="https://www.cs.usfca.edu/~galles/visualization/BST.html">David Galles&#39; BST visualiser</a>.</p>
-<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>We represent a binary search tree using the same node structure introduced in the Tree structure lesson.</p>
-<p>The root reference gives us access to the entire tree. An empty tree is represented by a missing root.</p>
-<p>Our insertion and deletion functions return the root of the modified subtree. We assign this reference back to the appropriate child or to the root of the entire tree.</p>
+<h2 id="e-implementations" class="section-heading"><span class="letter">E</span><span>Implementations</span></h2><p>We represent a binary search tree using the same node structure introduced in the Tree structure lesson. The root reference gives us access to the entire tree. An empty tree is represented by a missing root. Our insertion and deletion functions return the root of the modified subtree. We assign this reference back to the appropriate child or to the root of the entire tree.</p>
 <h3 id="c-17">C++17</h3><details class="code-block" data-code-default="closed"><summary class="code-label">C++</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -498,8 +489,7 @@
     <span class="hljs-built_in">clear</span>(node-&gt;left);
     <span class="hljs-built_in">clear</span>(node-&gt;right);
     <span class="hljs-keyword">delete</span> node;
-}</code></pre></div></details><p>The functions follow the same structure as the pseudocode.</p>
-<p>Since C++ requires us to release dynamically allocated nodes, deletion saves the replacement child before releasing the removed node.</p>
+}</code></pre></div></details><p>The functions follow the same structure as the pseudocode. Since C++ requires us to release dynamically allocated nodes, deletion saves the replacement child before releasing the removed node.</p>
 <p>For example,</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
@@ -652,7 +642,6 @@ RETURN child</code></pre></div></details><p>Saving the reference first allows us
 <h3 id="updating-the-root-reference">Updating the root reference</h3><p>Both implementations use the same pattern when modifying a tree.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2</pre><pre><code>root ← insert(root, x)
-root ← erase(root, x)</code></pre></div></details><p>The returned reference represents the root after the operation.</p>
-<p>This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.</p>
+root ← erase(root, x)</code></pre></div></details><p>The returned reference represents the root after the operation. This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.</p>
 <p>In the next lesson, we will use the same pattern when performing rotations, which can change the root of a subtree even when none of its nodes are removed.</p>
 <nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Trees/Traversal/">« Tree traversal</a></span><span><a rel="next" href="/DSA-Guide/Trees/AVL-Trees/">AVL trees »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Trees/Binary-Search-Trees.md">View Markdown source</a></footer></article></main></div></body></html>

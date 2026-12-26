@@ -53,8 +53,7 @@ ASSERT table.GET(20) = 17
 ASSERT table.REMOVE(4) = false
 ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>The keys 4, 12 and 20 collide under the initial capacities used by our implementations. Updating key 12 must leave the size unchanged. Removing key 4 must not prevent us from finding key 20. <code>ASSERT</code> checks that a condition is true. If the condition is false, the test fails.</p>
 <h2 id="b-standard-library-api-at-a-glance" class="section-heading"><span class="letter">B</span><span>Standard library API at a glance</span></h2><p>Although we will implement our own hash maps to understand how they work, we would normally use the containers provided by the language&#39;s standard library.</p>
-<p>C++ provides <code>unordered_map</code> and <code>unordered_set</code>, while Python provides <code>dict</code> and <code>set</code>. These containers already handle collisions, resizing and the underlying storage for us.</p>
-<p>The following tables show how to perform common map and set operations in both languages.</p>
+<p>C++ provides <code>unordered_map</code> and <code>unordered_set</code>, while Python provides <code>dict</code> and <code>set</code>. These containers already handle collisions, resizing and the underlying storage for us. The following tables show how to perform common map and set operations in both languages.</p>
 <table>
 <thead>
 <tr>
@@ -145,8 +144,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>The keys 4, 12 a
 </tbody></table>
 <section class="callout note"><header>Note — Ordering</header><div class="inside"><p>C++ <code>unordered_map</code> and <code>unordered_set</code> have no guaranteed sorted or insertion iteration order. Python <code>dict</code> preserves insertion order, while set does not promise an iteration order. <code>None</code> of these hash containers automatically sorts keys.</p>
 </div></section><p>Python keys must be hashable; for example, integers, strings and tuples of hashable elements are allowed, while ordinary lists are not. In C++, the selected key hash and equality functions must agree on equal keys. C++ <code>std::map</code> is a different, ordered associative container, and is entirely differnet to <code>std::unordered_map</code>. </p>
-<p>For example, a C++ <code>map</code> may list numeric keys in increasing order. An <code>unordered_map</code> does not promise that order. A Python <code>dict</code> remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant.</p>
-<p>Reference: <a href="https://en.cppreference.com/w/cpp/container/unordered_map">C++ unordered_map</a>, <a href="https://en.cppreference.com/w/cpp/container/unordered_set">C++ unordered_set</a>, <a href="https://docs.python.org/3/library/stdtypes.html">Python dictionary and set documentation</a>.</p>
+<p>For example, a C++ <code>map</code> may list numeric keys in increasing order. An <code>unordered_map</code> does not promise that order. A Python <code>dict</code> remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant. Reference: <a href="https://en.cppreference.com/w/cpp/container/unordered_map">C++ unordered_map</a>, <a href="https://en.cppreference.com/w/cpp/container/unordered_set">C++ unordered_set</a>, <a href="https://docs.python.org/3/library/stdtypes.html">Python dictionary and set documentation</a>.</p>
 <h2 id="c-c-implementations" class="section-heading"><span class="letter">C</span><span>C++ implementations</span></h2><h3 id="separate-chaining">Separate chaining</h3><p>Recall that separate chaining stores entries with the same home index in a shared bucket. We can represent each bucket using a <code>vector</code> of key-value pairs, and the table itself using a <code>vector</code> of these buckets.</p>
 <table>
 <thead>
@@ -323,8 +321,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>The keys 4, 12 a
         }
         <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
-};</code></pre></div></details><h3 id="linear-probing">Linear probing</h3><p>Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is <code>EMPTY</code>, <code>LIVE</code> or <code>DELETED</code>.</p>
-<p>Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.</p>
+};</code></pre></div></details><h3 id="linear-probing">Linear probing</h3><p>Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is <code>EMPTY</code>, <code>LIVE</code> or <code>DELETED</code>. Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.</p>
 <table>
 <thead>
 <tr>
@@ -685,9 +682,7 @@ ASSERT table.CONTAINS(4) = false</code></pre></div></details><p>The keys 4, 12 a
 <td>Doubles the capacity and redistributes existing entries</td>
 </tr>
 </tbody></table>
-<p>Unlike C++, Python&#39;s modulo operation produces a nonnegative remainder when the divisor is positive. We can therefore calculate the home index directly using <code>%</code>, even for negative keys.</p>
-<p>When creating the table, each bucket must be an independent list. The list comprehension <code>[[] for _ in range(4)]</code> creates four separate lists.</p>
-<p>Using <code>[[]] * 4</code> instead would create four references to the same list. Adding an entry to one bucket would then affect every bucket.</p>
+<p>Unlike C++, Python&#39;s modulo operation produces a nonnegative remainder when the divisor is positive. We can therefore calculate the home index directly using <code>%</code>, even for negative keys. When creating the table, each bucket must be an independent list. The list comprehension <code>[[] for _ in range(4)]</code> creates four separate lists. Using <code>[[]] * 4</code> instead would create four references to the same list. Adding an entry to one bucket would then affect every bucket.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -844,8 +839,7 @@ m.put(-<span class="hljs-number">1</span>, <span class="hljs-number">50</span>)
 old_capacity = <span class="hljs-built_in">len</span>(m.buckets)
 
 <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">100</span>, <span class="hljs-number">200</span>):
-    m.put(i, i)</code></pre></div></details><p>Notice that <code>put</code> calculates the home index again before appending a new entry. If <code>_grow</code> has changed the capacity, the key may belong to a different bucket.</p>
-<p>During <code>_grow</code>, we append existing entries directly to their new buckets rather than calling <code>put</code>. These keys are already distinct, and redistributing them does not change the number of stored entries.</p>
+    m.put(i, i)</code></pre></div></details><p>Notice that <code>put</code> calculates the home index again before appending a new entry. If <code>_grow</code> has changed the capacity, the key may belong to a different bucket. During <code>_grow</code>, we append existing entries directly to their new buckets rather than calling <code>put</code>. These keys are already distinct, and redistributing them does not change the number of stored entries.</p>
 <p>The tests check that collisions do not prevent us from retrieving individual keys, updating an existing value does not increase the size, and entries remain accessible after deletion and resizing.</p>
 <h3 id="linear-probing-2">Linear probing</h3><p>Two unique objects distinguish the empty and deleted states from a live tuple. Python&#39;s modulo with a positive divisor already returns a nonnegative remainder.</p>
 <details class="code-block" data-code-default="closed"><summary class="code-label">Python</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
