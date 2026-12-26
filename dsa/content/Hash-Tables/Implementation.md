@@ -4,7 +4,7 @@ order: 30
 description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
 ---
 
-Separate chaining and linear probing are two ways of resolving collisions in a hash map. Both implementations provide the same operations, despite organising their entries differently. We will also look at the standard library maps and sets that we normally use when solving problems.
+Separate chaining and linear probing are two ways of resolving collisions in a hash map. Both implementations provide the same operations, despite organising their entries differently. The lesson also covers the standard library maps and sets that we normally use when solving problems.
 ## A. What our map must do
 
 Both implementations store integer keys and integer values and provide the same operations.
@@ -76,7 +76,7 @@ For example, a C++ `map` may list numeric keys in increasing order. An `unordere
 
 ### Separate chaining
 
-Recall that separate chaining stores entries with the same home index in a shared bucket. We can represent each bucket using a `vector` of key-value pairs, and the table itself using a `vector` of these buckets.
+Separate chaining stores entries with the same home index in a shared bucket. We can represent each bucket using a `vector` of key-value pairs, and the table itself using a `vector` of these buckets.
 | Field or method | Purpose |
 | --- | --- |
 | `Entry` | Represents a key-value pair |
@@ -167,7 +167,7 @@ public:
 
 ### Linear probing
 
-Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`. Recall from the previous lesson that we distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
+Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`. We distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
 
 | Field or method | Purpose |
 | --- | --- |
@@ -531,7 +531,7 @@ assert m.get(20) == 17
 assert m.get(4) is None
 ~~~
 
-Notice that `put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket. During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
+`put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket. During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
 
 The tests check that collisions do not prevent us from retrieving individual keys, updating an existing value does not increase the size, and entries remain accessible after deletion and resizing.
 ### Linear probing
@@ -675,4 +675,4 @@ assert not seen
 
 We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
 
-When solving problems, we will normally use the standard library implementations. In the [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/), we will focus on recognising when a map or set is useful and deciding what information to store in it.
+When solving problems, we normally use the standard library implementations. In the [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/), we will focus on recognising when a map or set is useful and deciding what information to store in it.

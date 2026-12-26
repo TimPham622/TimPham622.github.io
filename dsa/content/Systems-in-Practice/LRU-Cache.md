@@ -8,14 +8,14 @@ A cache stores previously obtained information so that it can be retrieved witho
 
 For example, a program might cache the result of a database query rather than execute the query again whenever the same information is requested. However, a cache has limited storage. When it becomes full, we must decide which entry to remove.
 
-Consider a cache with room for two entries. We store $A$, then $B$, and subsequently read $A$ again. We now want to store $C$.
+The cache holds two entries. We store $A$, then $B$, and subsequently read $A$ again. We now want to store $C$.
 
-Although $A$ was inserted first, $B$ is the entry that has gone longest without being used. Removing $B$ follows the least recently used (LRU) eviction policy. We will implement a cache that stores integer keys and values, with a fixed capacity measured in entries. Our objective is to support both key-based lookup and recency-based eviction without searching through the stored entries.
+Although $A$ was inserted first, $B$ is the entry that has gone longest without being used. Removing $B$ follows the least recently used (LRU) eviction policy. We implement a cache that stores integer keys and values, with a fixed capacity measured in entries. Our objective is to support both key-based lookup and recency-based eviction without searching through the stored entries.
 
 
 ## A. Defining the cache
 
-Our cache associates keys with values, much like the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/). However, it also maintains an ordering based on when each entry was last used. We will support two operations.
+Our cache associates keys with values, much like the map introduced in [Hash tables](/DSA-Guide/Hash-Tables/). However, it also maintains an ordering based on when each entry was last used. The cache supports two operations.
 
 | Operation | Behaviour |
 | --- | --- |
@@ -41,7 +41,7 @@ Reading key 1 changes its position without changing its value. When key 3 is ins
 
 :::
 
-The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every `GET` returns `MISSING`. We will represent a missing value using `std::nullopt` in C++ and `None` in Python.
+The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every `GET` returns `MISSING`. We represent a missing value using `std::nullopt` in C++ and `None` in Python.
 
 
 ## B. Choosing data structures
@@ -79,7 +79,7 @@ Each real node in the linked list contains four fields.
 | prev | Refers to the preceding node |
 | next | Refers to the following node |
 
-The hash map associates each key with its corresponding node. Notice that the key is also stored inside the node. When evicting an entry, we obtain the least recently used node directly from the list. Its key tells us which map entry to remove.
+The hash map associates each key with its corresponding node. The key is also stored inside the node. When evicting an entry, we obtain the least recently used node directly from the list. Its key tells us which map entry to remove.
 
 ~~~tikz The hash map refers to the same nodes that form the recency list
 \begin{tikzpicture}
@@ -112,7 +112,7 @@ The hash map associates each key with its corresponding node. Notice that the ke
 
 ### Sentinel nodes and consistency
 
-We will place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map. When the cache is empty, head and tail refer directly to one another.
+We place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map. When the cache is empty, head and tail refer directly to one another.
 
 ~~~tikz An empty cache contains only the two sentinel nodes
 \begin{tikzpicture}
@@ -143,7 +143,7 @@ These conditions describe a valid cache state. An operation may temporarily viol
 
 ## D. Implementing cache operations
 
-We will first define the operations that modify the linked list. These are the same pointer operations introduced in the doubly linked list chapter.
+First define the operations that modify the linked list. These are the same pointer operations introduced in the doubly linked list chapter.
 
 <!-- dsa-anchor: removing-a-node-from-the-list -->
 
@@ -618,4 +618,4 @@ The `move_to_end` operation replaces our TOUCH helper. Calling `popitem(last=Fal
 
 The underlying design remains the same, even though we no longer maintain the links ourselves. The LRU cache illustrates how a system can maintain different representations of the same information. The hash map provides efficient access by key, while the linked list maintains the order required for eviction. Neither structure needs to perform every operation. Instead, each operation updates the relevant structures while preserving the cache invariant.
 
-In the next lesson, we will apply a similar approach to a matching engine, where orders must be organised according to both price and arrival order.
+In the next lesson, we apply a similar approach to a matching engine, where orders must be organised according to both price and arrival order.

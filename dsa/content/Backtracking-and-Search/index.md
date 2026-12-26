@@ -16,7 +16,7 @@ Backtracking explores a sequence of decisions by building a partial solution, ex
 
 ### Exploring and pruning the decision tree
 
-Consider the items $A$, $B$ and $C$. To construct a subset, we make one decision for each item: include it or exclude it.
+The available items are $A$, $B$ and $C$. To construct a subset, we make one decision for each item: include it or exclude it.
 
 ~~~tikz Each level represents a decision about one item
 \begin{tikzpicture}
@@ -313,7 +313,7 @@ $$
 f(u)=g(u)+h(u).
 $$
 
-Here, $g(u)$ is the best known cost of reaching $u$, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through $u$. Consider the graph from the previous section. After expanding $S$, the two candidate vertices have the following values.
+Here, $g(u)$ is the best known cost of reaching $u$, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through $u$. Return to the graph from the previous section. After expanding $S$, the two candidate vertices have the following values.
 
 | Vertex | Known cost $g$ | Estimated cost $h$ | Priority $f$ |
 | --- | ---: | ---: | ---: |
@@ -338,7 +338,7 @@ Setting every heuristic value to zero reduces A* to Dijkstra's algorithm.
 
 A useful heuristic should provide information about the remaining cost without overestimating it.
 
-Consider a grid where movement is restricted to horizontal and vertical steps, each costing one.
+On this grid, movement is restricted to horizontal and vertical steps, each costing one.
 
 For a position $(r,c)$ and a goal $(r_g,c_g)$, the Manhattan distance is
 

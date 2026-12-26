@@ -6,7 +6,7 @@ description: Find the middle, detect cycles and locate their entry without stori
 
 A linked-list traversal usually maintains a single reference to the current node. Multiple references can move through the same structure independently.
 
-By moving these references at different speeds, we can determine relationships between nodes without needing direct access by index or additional collections of nodes. This technique is known as **fast and slow pointers**, and is a variation of the two-pointer technique. We will begin by using it to find the middle of a linked list before applying it to cycle detection.
+By moving these references at different speeds, we can determine relationships between nodes without needing direct access by index or additional collections of nodes. This technique is known as **fast and slow pointers**, and is a variation of the two-pointer technique. We first use it to find the middle of a linked list before applying it to cycle detection.
 
 ## A. The middle node
 

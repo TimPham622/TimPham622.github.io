@@ -25,7 +25,7 @@ A binary search tree arranges keys according to their relative order. Smaller ke
 
 Suppose we want to find the key 10 in the tree above. Since 10 is greater than 8, we follow the right branch. Since 10 is smaller than 12, we then follow the left branch and find the required key. This resembles binary search on a sorted array. Each comparison allows us to rule out part of the remaining collection. Unlike a sorted array, however, a binary search tree can insert and remove keys by changing links between nodes.
 
-The efficiency of these operations depends on the height of the tree. A poorly arranged tree can behave much like a linked list, while a balanced search tree supports efficient searching, insertion and deletion. We will first examine how trees are structured and traversed, then develop binary search trees and explore how AVL and red-black trees maintain balance.
+The efficiency of these operations depends on the height of the tree. A poorly arranged tree can behave much like a linked list, while a balanced search tree supports efficient searching, insertion and deletion. We first examine how trees are structured and traversed, then develop binary search trees and explore how AVL and red-black trees maintain balance.
 
 | Data structure | How information is organised | Main advantage |
 | --- | --- | --- |

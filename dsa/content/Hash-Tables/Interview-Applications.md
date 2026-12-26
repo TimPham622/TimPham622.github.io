@@ -19,7 +19,7 @@ When processing a sequence, we often need information about the values we have a
 
 The question determines what we store. If we only need to check membership, a set is sufficient. If we need additional information about each key, we use a map.
 
-We will first examine these lookup patterns individually, then combine them with the sliding-window and prefix-sum techniques from the [Arrays chapter](/DSA-Guide/Arrays/).
+First examine these lookup patterns individually, then combine them with the sliding-window and prefix-sum techniques from the [Arrays chapter](/DSA-Guide/Arrays/).
 
 ## B. Membership: Contains Duplicate
 
@@ -298,7 +298,7 @@ Hash tables help when the question is about particular keys. For operations that
 
 In Valid Anagram, we used a frequency map to count occurrences across an entire string. We can also use a frequency map to count occurrences within a changing portion of a sequence.
 
-Recall the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint. For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead. The map records how many times each value occurs inside the current window.
+This example uses the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint. For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead. The map records how many times each value occurs inside the current window.
 
 <!-- dsa-anchor: longest-substring-without-repeating-characters -->
 
@@ -413,7 +413,7 @@ class Solution:
 
 ## F. Prefix sums with frequency maps
 
-In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums. Recall from [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) that the sum of a subarray can be expressed as the difference between two prefix sums. Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
+In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums. As shown in [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints), the sum of a subarray can be expressed as the difference between two prefix sums. Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
 
 <!-- dsa-anchor: count-subarrays-with-a-target-sum -->
 
@@ -441,7 +441,7 @@ $$
 P[l]=P[r]-k.
 $$
 
-For each current prefix sum, we therefore need to know how many earlier prefix sums equal $P[r]-k$. This resembles Two Sum. However, instead of storing one index for each value, we store the number of times each prefix sum has appeared. Consider the array `[1, -1, 1]` with target 1.
+For each current prefix sum, we therefore need to know how many earlier prefix sums equal $P[r]-k$. This resembles Two Sum. However, instead of storing one index for each value, we store the number of times each prefix sum has appeared. Use the array `[1, -1, 1]` with target 1.
 
 ~~~tikz The prefix sums contain two earlier occurrences of zero, giving two subarrays ending at the final element.
 \begin{tikzpicture}

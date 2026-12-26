@@ -75,7 +75,7 @@ The modification must preserve feasibility and must not make the objective value
 \end{tikzpicture}
 ~~~
 
-If the modified solution is still optimal, we have shown that committing to the greedy choice does not prevent us from obtaining an optimal answer. This method is called an exchange argument. We will use it to justify two different greedy algorithms.
+If the modified solution is still optimal, we have shown that committing to the greedy choice does not prevent us from obtaining an optimal answer. This method is called an exchange argument. We use it to justify two different greedy algorithms.
 
 ## B. Interval scheduling
 
@@ -272,7 +272,7 @@ This algorithm maximises the number of accepted requests. If different requests 
 
 Suppose a container can carry at most $W$ units of weight. Several items are available, each with a weight and a value. Our objective is to maximise the total value carried without exceeding the capacity. In fractional knapsack, we may take any fraction of an item and receive the corresponding fraction of its value.
 
-Consider a container with capacity 50.
+The container has a capacity of 50.
 
 | Item | Weight | Value | Value per unit weight |
 | --- | ---: | ---: | ---: |
@@ -444,7 +444,7 @@ The correctness of a greedy algorithm depends on the choices permitted by the pr
 
 ### 0/1 knapsack
 
-In fractional knapsack, we can take part of an item. In 0/1 knapsack, each item must either be taken completely or left behind. Consider the same items and capacity of 50.
+In fractional knapsack, we can take part of an item. In 0/1 knapsack, each item must either be taken completely or left behind. Keep the same items and capacity of 50.
 
 | Item | Weight | Value | Value density |
 | --- | ---: | ---: | ---: |
@@ -506,13 +506,13 @@ The optimal solution excludes $A$, even though $A$ has the greatest value densit
 
 Why does the previous exchange argument fail?
 
-We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing $A$ permanently removes the possibility of selecting both $B$ and $C$. We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
+We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing $A$ permanently removes the possibility of selecting both $B$ and $C$. We solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
 
 <!-- dsa-anchor: another-counterexample-coin-change -->
 
 ### Coin change and when greedy is valid
 
-Consider an unlimited supply of coins with denominations 1, 3 and 4. We want to make a total of 6 using as few coins as possible. A greedy rule might repeatedly choose the largest coin that does not exceed the remaining amount.
+Coins of denominations 1, 3 and 4 are available in unlimited quantities. We want to make a total of 6 using as few coins as possible. A greedy rule might repeatedly choose the largest coin that does not exceed the remaining amount.
 
 ~~~tikz Greedy and optimal coin selections
 \begin{tikzpicture}

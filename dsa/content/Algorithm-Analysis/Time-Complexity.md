@@ -298,7 +298,7 @@ $$
 
 The leading term is quadratic, so the number of comparisons is $\Theta(n^2)$. The condition inside the loop changes the number of increments, but all pairs must still be examined.
 
-Notice that the inner loop becomes shorter each time the outer loop moves forward. To see why the arithmetic series formula applies, write the counts forwards and backwards:
+The inner loop becomes shorter each time the outer loop moves forward. To see why the arithmetic series formula applies, write the counts forwards and backwards:
 
 $$
 \begin{aligned}

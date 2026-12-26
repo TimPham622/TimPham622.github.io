@@ -13,7 +13,7 @@ An online service receives a stream of user identifiers.
 | Has this identifier been seen before? | Store a set of identifiers | Bloom filter |
 | How many distinct identifiers have been seen? | Store a set and read its size | HyperLogLog |
 
-An exact set needs space for every distinct identifier. If we only need to rule out absent identifiers or estimate their number, we may be able to use much less storage. We will also examine skip lists, where randomness helps maintain efficient ordered search without the explicit balancing rules of AVL trees. The distinction throughout this chapter is between uncertainty about performance and uncertainty about an answer.
+An exact set needs space for every distinct identifier. If we only need to rule out absent identifiers or estimate their number, we may be able to use much less storage. This chapter also covers skip lists, where randomness helps maintain efficient ordered search without the explicit balancing rules of AVL trees. The distinction throughout this chapter is between uncertainty about performance and uncertainty about an answer.
 
 ## A. Hashing and randomness
 
@@ -203,7 +203,7 @@ A database can skip its full lookup when the filter returns false. If the filter
 
 For this analysis, assume that each distinct key produces $k$ independent uniform positions, with replacement, in the $m$-bit array. Assume that the absent query key's positions are independent of the inserted keys.
 
-Consider a particular bit. The probability that a single placement misses it is $1-1/m$.
+Focus on a particular bit. The probability that a single placement misses it is $1-1/m$.
 
 After inserting $n$ distinct keys, there have been kn independent placements. The probability that the bit is still zero is exactly
 
@@ -323,7 +323,7 @@ Instead of keeping a single maximum, HLL divides hash values among $m$ registers
 
 Register numbering uses the binary value of the selected bits. Counting leading zeros must respect the fixed width of the remaining bits, including their initial zeros. An all-zero remaining part of width $b$ has rank $b+1$.
 
-Consider six-bit hashes and four registers. The two lowest bits select the register, leaving four bits for the rank.
+This example uses six-bit hashes and four registers. The two lowest bits select the register, leaving four bits for the rank.
 
 | Hash (rank bits / register bits) | Register | Rank | Registers after update |
 | --- | ---: | ---: | --- |
@@ -446,7 +446,7 @@ The combined registers are exactly those we would obtain by inserting the union 
 
 ## D. Skip lists
 
-Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We will use randomness to improve search performance rather than to reduce the information stored about the keys. Searching a sorted linked list can take linear time because we cannot jump directly to an index.
+Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We use randomness to improve search performance rather than to reduce the information stored about the keys. Searching a sorted linked list can take linear time because we cannot jump directly to an index.
 
 Skip lists add extra forward links to skip entire portions of the list without requiring the rotations used by a balanced BST.
 

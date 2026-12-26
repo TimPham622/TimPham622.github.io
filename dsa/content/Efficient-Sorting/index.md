@@ -35,7 +35,7 @@ Partitioning rearranges values according to their relationship with a chosen val
 \end{tikzpicture}
 ~~~
 
-Consider the following array with pivot 4.
+The pivot in the following array is 4.
 
 ~~~array
 {"values":[6,2,8,4,2,5],"highlight":[3],"caption":"Choose 4 as the pivot."}
@@ -324,7 +324,7 @@ For example, finding the median requires locating the middle value or values in 
 The $k$th order statistic is the $k$th smallest value in a collection, counting repeated values separately.
 :::
 
-We will use zero-based ranks in our implementations.
+We use zero-based ranks in our implementations.
 
 For example, rank 0 corresponds to the smallest value.
 

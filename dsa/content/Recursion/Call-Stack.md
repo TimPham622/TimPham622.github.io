@@ -53,7 +53,7 @@ Notice how the frames follow the LIFO rule. The most recently called function co
 
 <!-- dsa-anchor: stack-frames-in-recursion -->
 
-The same behaviour occurs when a function calls itself. Recall our recursive implementation of factorial:
+The same behaviour occurs when a function calls itself. Here is our recursive implementation of factorial:
 
 ~~~pseudocode
 FUNCTION factorial(n)
@@ -123,9 +123,9 @@ When we call `trace(3)`, the output is:
 3 2 1 1 2 3
 ~~~
 
-The first half of the output is produced as new frames are added to the call stack. The second half is produced as the stack unwinds. The value zero is never printed because the base case returns before either PRINT instruction. Notice that the values appear in reverse order during unwinding. This follows from the LIFO behaviour of the call stack.
+The first half of the output is produced as new frames are added to the call stack. The second half is produced as the stack unwinds. The value zero is never printed because the base case returns before either PRINT instruction. The values appear in reverse order during unwinding. This follows from the LIFO behaviour of the call stack.
 
-The position of an instruction relative to a recursive call determines when that instruction executes. We will make use of this behaviour when exploring tree traversal and backtracking in later chapters.
+The position of an instruction relative to a recursive call determines when that instruction executes. We use this behaviour when exploring tree traversal and backtracking in later chapters.
 
 ## C. Recursion depth and space
 
@@ -133,7 +133,7 @@ Recursive functions can require additional memory even when we do not explicitly
 
 We refer to the maximum number of simultaneously active calls during an execution as the **maximum recursion depth**. Here, we count the initial call and the base-case call as frames.
 
-Consider our factorial function. Starting with a nonnegative integer $n$, each recursive call reduces the input by one until it reaches zero. Immediately before the base case returns, the call stack contains the frames for
+Return to our factorial function. Starting with a nonnegative integer $n$, each recursive call reduces the input by one until it reaches zero. Immediately before the base case returns, the call stack contains the frames for
 
 $$
 n,\ n-1,\ n-2,\ \ldots,\ 1,\ 0
@@ -230,7 +230,7 @@ In this example, iteration reduces the auxiliary space because we can represent 
 
 <!-- dsa-anchor: replacing-the-call-stack-with-an-explicit-stack -->
 
-Replacing recursion with iteration does not always eliminate the memory required to store unfinished work. Recall our `trace` procedure. Each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns. We can reproduce the same behaviour by explicitly storing those values in a stack.
+Replacing recursion with iteration does not always eliminate the memory required to store unfinished work. In our `trace` procedure, each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns. We can reproduce the same behaviour by explicitly storing those values in a stack.
 
 ~~~pseudocode
 PROCEDURE trace_iterative(n)

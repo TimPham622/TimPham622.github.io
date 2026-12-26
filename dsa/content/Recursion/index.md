@@ -13,7 +13,7 @@ $$
 
 To calculate the balance after three months, we first need the balance after two months. To calculate that, we need the balance after one month. Eventually, we reach the initial balance $B_0$, which is already known.
 
-This is an example of a recurrence relation, where we define a value in terms of earlier values. Notice that at each step, we are solving a smaller instance of the same problem until we reach one whose answer we already know. We can apply this same idea to programming through a technique called **recursion**.
+This is an example of a recurrence relation, where we define a value in terms of earlier values. At each step, we are solving a smaller instance of the same problem until we reach one whose answer we already know. We can apply this same idea to programming through a technique called **recursion**.
 
 Recursion is a technique in which a function calls itself to solve smaller instances of the same problem. Instead of solving the entire problem directly, we express its solution in terms of smaller problems. However, just as our savings account example eventually reaches the known initial balance, a recursive function needs a condition under which it stops calling itself. We refer to this as the **base case**.
 

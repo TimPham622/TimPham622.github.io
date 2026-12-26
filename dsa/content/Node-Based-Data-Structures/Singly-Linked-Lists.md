@@ -8,7 +8,7 @@ References allow separately stored nodes to form a logical sequence, and this re
 
 ## A. Representing a singly linked list
 
-Recall that a node can store both a value and a reference to another node. In a singly linked list, each node contains two fields:
+In a singly linked list, each node contains two fields:
 
 - `value`, which stores the data belonging to the node;
 - `next`, which refers to the following node, or contains `NONE` if there is no following node.
@@ -43,10 +43,10 @@ As we insert and remove nodes, certain properties must remain true:
 - The last node's `next` reference contains `NONE`.
 - Following `next` references from `head` visits exactly $n$ distinct nodes before reaching `NONE`.
 
-These properties are called **representation invariants**. They describe the conditions that must hold for our representation to describe a valid singly linked list. When we implement an operation, we must ensure that these properties still hold after the operation finishes. Before examining how to modify a list, we will first consider how to read its entries using the connections between nodes.
+These properties are called **representation invariants**. They describe the conditions that must hold for our representation to describe a valid singly linked list. When we implement an operation, we must ensure that these properties still hold after the operation finishes. Before examining how to modify a list, we first look at how to read its entries using the connections between nodes.
 ## B. Reading and searching
 
-Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that we can access an array entry directly when we know its index. In a linked list, an index describes a node's position in the sequence, but does not tell us where that node is stored.
+As shown in the [Arrays chapter](/DSA-Guide/Arrays/), we can access an array entry directly when we know its index. In a linked list, an index describes a node's position in the sequence, but does not tell us where that node is stored.
 
 Instead, we begin at `head` and follow successive `next` references until we reach the node we need. Visiting nodes by following their connections is called **traversal**. We use a separate reference, `current`, to keep track of the node we are visiting. Initially, both `current` and `head` refer to the same node. Assigning `current ← current.next` changes which node `current` refers to; it does not modify either node or change `head`.
 
@@ -108,7 +108,7 @@ FUNCTION find(value)
 The variable `index` records the position of the current node. If several nodes contain the requested value, the function returns the position of the first occurrence.
 
 ::: example Finding 2
-Consider the list `[4, 7, 2]`. Accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2. Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`. Neither operation modifies the list.
+In the list `[4, 7, 2]`, accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2. Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`. Neither operation modifies the list.
 :::
 
 <!-- dsa-anchor: cost-of-traversal -->
@@ -142,7 +142,7 @@ Each recursive call moves one node closer to the end of the list. Unlike our ear
 
 The representation invariants guarantee that this process eventually reaches `NONE`, which is our base case. For the list `[4, 7, 2]`, the calls follow the references towards `NONE`. During unwinding, each call adds one to the result returned by the smaller call.
 
-The recursive algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space for its call frames. An iterative traversal can count the same nodes using $\Theta(1)$ auxiliary space. In our list representation, however, we already maintain the count $n$. We can therefore obtain the length directly in $\Theta(1)$ time without performing either traversal. We have only followed existing references. To insert or remove nodes, we will need to change those references while preserving the representation invariants established earlier.
+The recursive algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space for its call frames. An iterative traversal can count the same nodes using $\Theta(1)$ auxiliary space. In our list representation, however, we already maintain the count $n$. We can therefore obtain the length directly in $\Theta(1)$ time without performing either traversal. We have only followed existing references. To insert or remove nodes, we need to change those references while preserving the representation invariants established earlier.
 
 ## C. Insertion
 
@@ -234,7 +234,7 @@ Suppose we already have a reference `p` to a node in the list. We want to insert
 
 ::: example Insert 9
 
-Consider inserting 9 after the first node of the list `[4, 7, 2]`.
+Insert 9 after the first node of the list `[4, 7, 2]`.
 
 ~~~tikz Insert a node containing 9 between nodes containing 4 and 7
 \begin{tikzpicture}
@@ -292,7 +292,7 @@ Insertion introduces a node by redirecting existing connections. Deletion uses t
 
 ## D. Deletion
 
-Insertion redirects references so the sequence passes through a new node. Removal redirects a reference so the sequence bypasses an existing node. Recall that deleting an entry from an array may require shifting the entries that follow it. In a linked list, the remaining nodes can stay where they are in memory. We only need to change the connections that determine their order.
+Insertion redirects references so the sequence passes through a new node. Removal redirects a reference so the sequence bypasses an existing node. Deleting an entry from an array may require shifting the entries that follow it. In a linked list, the remaining nodes can stay where they are in memory. We only need to change the connections that determine their order.
 
 As with insertion, the cost of finding the relevant node is separate from the cost of changing its connections.
 

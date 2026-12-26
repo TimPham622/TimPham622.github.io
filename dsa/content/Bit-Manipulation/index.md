@@ -14,7 +14,7 @@ One property we have not yet considered is how individual values are represented
 
 ### Binary place values and counting
 
-Consider how we interpret the decimal number 507. Each digit contributes a value according to its position.
+Examine how we interpret the decimal number 507. Each digit contributes a value according to its position.
 
 $$
 507=5\times10^2+0\times10^1+7\times10^0.
@@ -101,7 +101,7 @@ The number of available bits depends on the integer representation.
 | C++ `uint64_t` | 64 |
 | Python `int` | Grows as required |
 
-Throughout this lesson, we will primarily work with nonnegative integers. In C++, we will use unsigned integers when manipulating fixed-width bit patterns. Python integers are not restricted to a fixed width. When we need to model a fixed-width representation, we will explicitly select the bits belonging to that width.
+Throughout this lesson, we primarily work with nonnegative integers. In C++, we use unsigned integers when manipulating fixed-width bit patterns. Python integers are not restricted to a fixed width. When we need to model a fixed-width representation, we explicitly select the bits belonging to that width.
 
 ::: note
 Leading zeroes do not change the numerical value of an integer.
@@ -222,7 +222,7 @@ For example, the bitwise AND of `0100` and `0010` is zero because they have no s
 Python's `and` and `or` operators return one of their operands rather than necessarily returning a Boolean value. They should not be used as replacements for bitwise operations.
 :::
 
-We will now use these operations to select and modify individual bits.
+These operations let us select and modify individual bits.
 ## C. Shifts and masks
 
 <!-- dsa-anchor: left-shifts -->
@@ -295,7 +295,7 @@ $$
 | `11 >> 1` | `0101` | 5 |
 | `11 >> 2` | `0010` | 2 |
 
-For fixed-width unsigned integers, bits shifted beyond the available width are discarded. In C++, shift counts must be nonnegative and smaller than the width of the promoted left operand. We will use unsigned operands and valid shift counts throughout this lesson.
+For fixed-width unsigned integers, bits shifted beyond the available width are discarded. In C++, shift counts must be nonnegative and smaller than the width of the promoted left operand. We use unsigned operands and valid shift counts throughout this lesson.
 
 <!-- dsa-anchor: creating-a-mask -->
 
@@ -305,7 +305,7 @@ For fixed-width unsigned integers, bits shifted beyond the available width are d
 A bit mask is a bit pattern used to select or modify particular positions in another bit pattern.
 :::
 
-We will work with bit 2 of an integer. We need a pattern containing a one at bit 2 and zeroes everywhere else.
+We work with bit 2 of an integer. We need a pattern containing a one at bit 2 and zeroes everywhere else.
 
 ~~~tikz Creating a mask for bit 2
 \begin{tikzpicture}
@@ -639,7 +639,7 @@ The algorithm performs at most $w$ iterations for a $w$-bit integer. However, we
 
 <!-- dsa-anchor: subtracting-one -->
 
-Consider the binary number `101100`. Its lowest set bit is followed by two zeroes. When we subtract one, binary borrowing changes that lowest set bit to zero and changes the trailing zeroes to ones.
+In the binary number `101100`, the lowest set bit is followed by two zeroes. When we subtract one, binary borrowing changes that lowest set bit to zero and changes the trailing zeroes to ones.
 
 ~~~tikz How subtracting one changes the lowest set bit
 \begin{tikzpicture}
@@ -747,7 +747,7 @@ For a $w$-bit integer, both algorithms perform at most $w$ iterations. The secon
 
 ### Recognising powers of two
 
-Consider the binary representations of positive powers of two.
+Compare the binary representations of positive powers of two.
 
 | Decimal | Binary |
 | ---: | --- |

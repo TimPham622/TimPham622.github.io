@@ -4,11 +4,11 @@ group: Algorithms
 order: 25
 ---
 
-Breadth-first search finds paths containing the fewest edges, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/). When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we will develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
+Breadth-first search finds paths containing the fewest edges, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/). When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
 
 ## A. Weighted distances and relaxation
 
-Consider the following weighted directed graph.
+The following directed graph has weighted edges.
 
 ~~~tikz A weighted directed graph with several routes from A to D
 \begin{tikzpicture}
@@ -416,7 +416,7 @@ Dijkstra's algorithm relies on being able to finalise a vertex's distance perman
 
 ### Repeated relaxation
 
-Recall that relaxing an edge from $u$ to $v$ attempts the update
+Relaxing an edge from $u$ to $v$ attempts the update
 
 $$
 \operatorname{dist}[v]
@@ -427,7 +427,7 @@ $$
 
 A single relaxation can extend a known route by one edge.
 
-Consider the following graph.
+Use the following graph.
 
 ~~~tikz A path containing a negative edge
 \begin{tikzpicture}

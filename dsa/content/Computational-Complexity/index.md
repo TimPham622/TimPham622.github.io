@@ -75,7 +75,7 @@ $$
 
 for some fixed constant $c$.
 
-Examples include linear, quadratic and cubic running times. Polynomial time does not guarantee that an algorithm will be practical for every input. It describes how the running time grows as the input becomes larger. We will use polynomial time as the mathematical distinction between different classes of computational problems.
+Examples include linear, quadratic and cubic running times. Polynomial time does not guarantee that an algorithm will be practical for every input. It describes how the running time grows as the input becomes larger. We use polynomial time as the mathematical distinction between different classes of computational problems.
 
 
 ## B. P and NP
@@ -180,7 +180,7 @@ For example, we can use a shortest-path algorithm to determine whether a route e
 
 ### Reductions
 
-Consider two decision problems.
+Compare two decision problems.
 
 - Problem $A$: Does an undirected graph contain a path from $s$ to $t$?
 - Problem $B$: Does a weighted graph contain a route from $s$ to $t$ costing at most $B$?
@@ -287,7 +287,7 @@ The value of $z$ no longer matters. We have therefore found a satisfying assignm
 Given a Boolean formula, determine whether there exists an assignment of truth values that makes the formula true.
 :::
 
-We will represent SAT instances using CNF formulas.
+We represent SAT instances using CNF formulas.
 
 <!-- dsa-anchor: solving-sat -->
 
@@ -345,7 +345,7 @@ The proof is beyond the scope of this guide. This result provides a starting poi
 
 A clique is a set of vertices in an undirected graph in which every pair of distinct vertices is connected by an edge. The clique decision problem asks whether a graph contains a clique of at least $k$ vertices.
 
-For example, a triangle is a clique of size three. We will transform a SAT instance into a clique instance.
+For example, a triangle is a clique of size three. We transform a SAT instance into a clique instance.
 
 Consider the formula
 

@@ -68,7 +68,7 @@ Here $k$ is the number of possible keys, while $n$ is the number of entries bein
 
 <!-- dsa-anchor: sorting-records -->
 
-Consider entries that contain both an identifier and an integer key.
+Start with entries that contain both an identifier and an integer key.
 
 | Record | Key |
 | --- | ---: |
@@ -221,7 +221,7 @@ FUNCTION counting_sort(a,k,key)
     RETURN out
 ~~~
 
-The function `key(record)` determines the integer used to order each record. This separates the record being moved from the key used to determine its position. We will reuse this distinction in radix sort.
+The function `key(record)` determines the integer used to order each record. This separates the record being moved from the key used to determine its position. Radix sort uses the same distinction.
 
 <!-- dsa-anchor: counting-the-work -->
 
@@ -388,7 +388,7 @@ The entire array is now sorted. This is called least significant digit radix sor
 
 <!-- dsa-anchor: why-stability-matters -->
 
-Consider 170 and 75. Their tens digits are both 7, but their units digits differ. After the units pass, 170 appears before 75 because its units digit is smaller. When sorting by tens, these entries have equal digit keys. A stable sorting pass preserves their existing relative order.
+Compare 170 and 75. Their tens digits are both 7, but their units digits differ. After the units pass, 170 appears before 75 because its units digit is smaller. When sorting by tens, these entries have equal digit keys. A stable sorting pass preserves their existing relative order.
 
 ~~~tikz Stability preserves the ordering of previously processed digits
 \begin{tikzpicture}

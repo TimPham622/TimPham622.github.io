@@ -10,7 +10,7 @@ We now want to understand how the time and space requirements of a recursive alg
 
 ## A. Counting recursive work
 
-Recall `sum_first(a, n)` from our earlier lesson on recursion. The function calculates the sum of the first $n$ entries of an array by recursively finding the sum of the first $n-1$ entries and adding the final entry.
+The recursive function `sum_first(a, n)` calculates the sum of the first $n$ entries of an array by recursively finding the sum of the first $n-1$ entries and adding the final entry.
 
 We previously used the recurrence relation
 
@@ -49,7 +49,7 @@ It is important to distinguish between the total number of calls made throughout
 
 ## B. Reducing the problem by half
 
-In this example, we compare the target with 12, then 5, and finally 9. Notice that we are encountering the same pattern we studied in the [logarithmic time section](/DSA-Guide/Algorithm-Analysis/Time-Complexity/): the remaining problem size decreases by a constant factor rather than by a constant amount.
+In this example, we compare the target with 12, then 5, and finally 9. We are encountering the same pattern we studied in the [logarithmic time section](/DSA-Guide/Algorithm-Analysis/Time-Complexity/): the remaining problem size decreases by a constant factor rather than by a constant amount.
 
 Previously, we modelled this process using a loop that repeatedly divided a number by two. Here, the number represents the size of our remaining search range, and each halving corresponds to a recursive call.
 
@@ -68,7 +68,7 @@ T_{\text{search}}(n)&=1+T_{\text{search}}(\lfloor n/2 \rfloor).
 \end{aligned}
 $$
 
-Both functions make at most one recursive call per invocation. However, their problem sizes decrease at different rates. Recall that after $k$ successive halvings, the remaining size is at most $n/2^k$. As we established when studying logarithmic time, the number of halvings required to reduce the problem to a constant size grows logarithmically with $n$.
+Both functions make at most one recursive call per invocation. However, their problem sizes decrease at different rates. After $k$ successive halvings, the remaining size is at most $n/2^k$. As we established when studying logarithmic time, the number of halvings required to reduce the problem to a constant size grows logarithmically with $n$.
 
 Since each call performs constant work outside its recursive call, binary search has a worst-case time complexity of $\Theta(\log n)$. If the target happens to be the first middle entry we examine, the search finishes immediately, giving a best-case time complexity of $\Theta(1)$.
 
@@ -144,7 +144,7 @@ edge from parent/.style={dsa edge}]
 
 This diagram is called a recursion tree. Each node represents a function call, and its children represent the recursive calls it makes. A node with no children is called a leaf and, in this example, represents a base case.
 
-Notice that two quantities change as we move down the tree. The number of calls doubles at each level, while the size of each subproblem halves.
+Two quantities change as we move down the tree. The number of calls doubles at each level, while the size of each subproblem halves.
 
 | Depth | Number of calls | Entries per call | Total entries represented |
 | ---: | ---: | ---: | ---: |
@@ -157,7 +157,7 @@ Although the number of calls grows, the ranges at each level do not overlap. Tog
 
 <!-- dsa-anchor: counting-the-recursive-work -->
 
-Recall the recurrences we established for `sum_first` and binary search. Let $T(n)$ count the number of calls, including the original call.
+Compare the recurrences we established for `sum_first` and binary search. Let $T(n)$ count the number of calls, including the original call.
 
 For inputs whose sizes are powers of two, we can compare the recursive cases of all three algorithms as follows:
 
@@ -265,7 +265,7 @@ $$
 \Theta(n\log n).
 $$
 
-This is the pattern we will encounter in [merge sort](/DSA-Guide/Efficient-Sorting/#d-merge-sort). Like `split_sum`, merge sort divides an array into smaller ranges. Unlike `split_sum`, combining the smaller results requires processing the entries in those ranges.
+This is the pattern used in [merge sort](/DSA-Guide/Efficient-Sorting/#d-merge-sort). Like `split_sum`, merge sort divides an array into smaller ranges. Unlike `split_sum`, combining the smaller results requires processing the entries in those ranges.
 
 When analysing a recursive algorithm, we therefore need to consider both the recursive calls it makes and the work it performs outside those calls.
 
@@ -277,7 +277,7 @@ The function `split_sum` divides an array into two non-overlapping ranges. Altho
 
 When two branches need the answer to the same smaller problem, they may repeat the same calculation.
 
-Consider the Fibonacci sequence, which begins with $F(0)=0$ and $F(1)=1$. Each subsequent term is the sum of the previous two:
+The Fibonacci sequence begins with $F(0)=0$ and $F(1)=1$. Each subsequent term is the sum of the previous two:
 
 $$
 F(n)=F(n-1)+F(n-2),\qquad n\geq 2.
@@ -309,7 +309,7 @@ As with `split_sum`, each non-base-case call makes two recursive calls. However,
 \end{tikzpicture}
 ~~~
 
-Notice that calculating `fib(3)` requires the result of `fib(2)`. Once `fib(3)` returns, the original call to `fib(4)` requests `fib(2)` again. Both calls have the same argument and must return the same result. However, the second call repeats the calculation because the function has no record of the answer obtained by the first. This repetition becomes more pronounced as $n$ increases. Entire branches of the recursion tree may represent calculations that have already been performed elsewhere.
+Calculating `fib(3)` requires the result of `fib(2)`. Once `fib(3)` returns, the original call to `fib(4)` requests `fib(2)` again. Both calls have the same argument and must return the same result. However, the second call repeats the calculation because the function has no record of the answer obtained by the first. This repetition becomes more pronounced as $n$ increases. Entire branches of the recursion tree may represent calculations that have already been performed elsewhere.
 
 ::: definition Overlapping subproblems
 A problem has overlapping subproblems when the same smaller problem occurs more than once during its recursive decomposition.
@@ -331,7 +331,7 @@ $$
 C(n)=1+C(n-1)+C(n-2),\qquad n\geq 2.
 $$
 
-Recall that `split_sum` also makes two recursive calls, but halves the problem size at each step. Its recursion tree therefore has logarithmic depth.
+`split_sum` also makes two recursive calls, but halves the problem size at each step. Its recursion tree therefore has logarithmic depth.
 
 Here, the arguments decrease by one or two rather than by a constant factor. The longest path follows calls whose arguments decrease by one, so the maximum recursion depth is linear in $n$. Since each call produces at most two children and the depth is $O(n)$, we obtain an upper bound of $O(2^n)$ calls. The growth is exponential, although $O(2^n)$ is not a tight description of its growth rate.
 
@@ -365,7 +365,7 @@ FUNCTION fib_memo(n, memo)
     RETURN memo[n]
 ~~~
 
-Before the initial call, we create a memo array containing $n+1$ unknown entries. Every recursive call receives the same array, so results calculated in one branch remain available to other branches. Consider what happens when we calculate `fib_memo(4,memo)`. The call that calculates $F(3)$ also calculates and stores $F(2)$. When the original call later requests $F(2)$, its answer is already available in the memo array. No further recursive calls are needed for that subproblem.
+Before the initial call, we create a memo array containing $n+1$ unknown entries. Every recursive call receives the same array, so results calculated in one branch remain available to other branches. In `fib_memo(4,memo)`, the call that calculates $F(3)$ also calculates and stores $F(2)$. When the original call later requests $F(2)$, its answer is already available in the memo array. No further recursive calls are needed for that subproblem.
 
 The recurrence defining the Fibonacci sequence has not changed. We have changed how its results are calculated and retained.
 
@@ -402,7 +402,7 @@ Memoisation introduces additional storage for previously calculated results, but
 
 The distinction between `split_sum` and `fib` is important. Both express their answers in terms of smaller problems, but only the Fibonacci example repeatedly encounters the same subproblems. For `split_sum`, each smaller problem is solved once naturally. For `fib`, we need to retain previously calculated answers to avoid solving the same problems again.
 
-Memoisation is one way of doing this. Another possibility is to calculate the smaller results first, in an order that ensures each required result is already available. These two approaches form the basis of the methods we will study in the Dynamic Programming chapter. There, we will investigate how to identify overlapping subproblems, represent them and determine an appropriate order in which to solve them.
+Memoisation is one way of doing this. Another possibility is to calculate the smaller results first, in an order that ensures each required result is already available. These two approaches form the basis of the methods covered in the Dynamic Programming chapter. There, we will investigate how to identify overlapping subproblems, represent them and determine an appropriate order in which to solve them.
 
 ## E. Comparing recursive patterns
 

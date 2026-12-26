@@ -18,13 +18,13 @@ $$
 S_n = S_{n-1} + a_{n-1}, \qquad n > 0
 $$
 
-Notice that we have expressed the original problem in terms of a smaller instance of itself. However, we still need to determine when to stop. The smallest instance of this problem is an empty collection of entries, whose sum is already known:
+We have expressed the original problem in terms of a smaller instance of itself. However, we still need to determine when to stop. The smallest instance of this problem is an empty collection of entries, whose sum is already known:
 
 $$
 S_0 = 0
 $$
 
-Together, these equations give us everything we need to describe the problem recursively. Consider the array `[4, 7, 2]`. To find the sum of all three entries, we need the sum of the first two entries plus `2`. To find the sum of the first two entries, we need the sum of the first entry plus `7`. This continues until we reach the empty prefix, whose sum is `0`. We can translate this mathematical relationship directly into pseudocode.
+Together, these equations give us everything we need to describe the problem recursively. Start with the array `[4, 7, 2]`. To find the sum of all three entries, we need the sum of the first two entries plus `2`. To find the sum of the first two entries, we need the sum of the first entry plus `7`. This continues until we reach the empty prefix, whose sum is `0`. We can translate this mathematical relationship directly into pseudocode.
 
 ~~~pseudocode
 FUNCTION sum_first(a, n)
@@ -35,7 +35,7 @@ FUNCTION sum_first(a, n)
     RETURN a[n - 1] + smaller
 ~~~
 
-We assume $0 \leq n \leq \operatorname{length}(a)$. Notice that we pass the same array into each recursive call. We only reduce the value of $n$ to describe a smaller instance of the problem, so there is no need to copy the array.
+We assume $0 \leq n \leq \operatorname{length}(a)$. We pass the same array into each recursive call. We only reduce the value of $n$ to describe a smaller instance of the problem, so there is no need to copy the array.
 
 ::: definition Base and recursive cases
 A **base case** solves an instance of the problem directly, without making another recursive call.
@@ -51,7 +51,7 @@ A recursive solution can have unfinished calculations. The call stack keeps trac
 
 When a function calls itself, the current call does not restart or disappear. Instead, its execution is suspended while the new call is carried out. Each call has its own parameters and local variables, even though they are executing the same function.
 
-Recall our discussion of the call stack in the previous chapter. Each function call creates an entry on the call stack, known as a **stack frame**, which keeps track of the information needed for that particular call. Consider what happens when we call `sum_first(a, 3)`. The function needs the result of `sum_first(a, 2)` before it can complete its own calculation. This continues until we reach the base case, while each unfinished call remains on the call stack.
+Each function call creates an entry on the call stack, known as a **stack frame**, which keeps track of the information needed for that particular call. The call `sum_first(a, 3)` needs the result of `sum_first(a, 2)` before it can complete its own calculation. This continues until we reach the base case, while each unfinished call remains on the call stack.
 
 ~~~tikz Calls descend from n=3 to n=0; return values ascend from zero to thirteen
 \begin{tikzpicture}
@@ -78,7 +78,7 @@ Once we reach the base case, no further recursive calls are needed. The function
 | `sum_first(a,2)` | $7 + 4$ | 11 |
 | `sum_first(a,3)` | $2 + 11$ | 13 |
 
-Notice that each returned value becomes part of the calculation performed by its caller. In our pseudocode, the variable `smaller` receives the result of the recursive call, which we then use to calculate the current sum. Returning a value allows the calling function to use that value in another calculation. Printing a value only displays it and does not pass it back to the caller. The original call finishes only after all the recursive calls it depends on have returned.
+Each returned value becomes part of the calculation performed by its caller. In our pseudocode, the variable `smaller` receives the result of the recursive call, which we then use to calculate the current sum. Returning a value allows the calling function to use that value in another calculation. Printing a value only displays it and does not pass it back to the caller. The original call finishes only after all the recursive calls it depends on have returned.
 
 ## C. Designing a recursive function
 
@@ -109,7 +109,7 @@ We can now apply the questions introduced above to design our recursive function
 | What is the smaller problem? | Calculate the factorial of $n-1$. |
 | How do we use the smaller result? | Multiply the returned value by $n$. |
 
-Notice that we do not need to know how `factorial(n - 1)` calculates its result when designing the current call. We only need to know what it promises to return.
+We do not need to know how `factorial(n - 1)` calculates its result when designing the current call. We only need to know what it promises to return.
 
 We can now translate these answers directly into pseudocode.
 ~~~pseudocode
@@ -177,7 +177,7 @@ $$
 S_n=a_0+a_1+\cdots+a_{n-2}+a_{n-1}
 $$
 
-This is precisely the sum of the first $n$ entries. Therefore, if the smaller call returns the correct result, the current call also returns the correct result. Since the base case is correct, induction establishes correctness for every valid value of $n$. Notice that we did not need to trace every recursive call or test every possible input. We only needed to establish that the base case is correct and that correctness carries from the smaller problem to the larger one. This is why, when designing a recursive function, we can focus on the relationship between the current problem and its smaller instances rather than mentally expanding every recursive call.
+This is precisely the sum of the first $n$ entries. Therefore, if the smaller call returns the correct result, the current call also returns the correct result. Since the base case is correct, induction establishes correctness for every valid value of $n$. We did not need to trace every recursive call or test every possible input. We only needed to establish that the base case is correct and that correctness carries from the smaller problem to the larger one. This is why, when designing a recursive function, we can focus on the relationship between the current problem and its smaller instances rather than mentally expanding every recursive call.
 ## E. Implementations
 
 These examples accept valid inputs. The C++ factorial uses a fixed-size signed integer, so we restrict the demonstration to $n$ at most 20. Python integers can grow larger, although very large factorials need more arithmetic work and storage than the fixed-size model assumes.

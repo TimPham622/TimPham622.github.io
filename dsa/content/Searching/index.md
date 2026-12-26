@@ -5,7 +5,7 @@ order: 13
 description: Use ordering and monotonic conditions to search for values, boundaries and optimal feasible answers.
 ---
 
-We will now consider how properties of entire collections can reduce the amount of work an algorithm performs. A search problem asks us to locate information. This may involve finding a value in an array, identifying a boundary between two groups of values, or determining the smallest or largest number satisfying a condition. The efficiency of a search depends on what we know about its possible answers.
+Properties of entire collections can reduce the work an algorithm performs. A search problem asks us to locate information. This may involve finding a value in an array, identifying a boundary between two groups of values, or determining the smallest or largest number satisfying a condition. The efficiency of a search depends on what we know about its possible answers.
 
 ## A. Linear search
 
@@ -295,7 +295,7 @@ Sorting an unsorted array solely to perform one binary search may require more w
 
 Finding any occurrence of a value is not always sufficient.
 
-Consider the sorted array
+Start with the sorted array
 
 ~~~array
 {"values":[1,4,4,4,7]}
@@ -751,7 +751,7 @@ If we can test whether a proposed answer works, and the test is monotonic, we ca
 
 ### Feasibility and monotonicity
 
-Consider a delivery service that must transport packages in a fixed order.
+A delivery service must transport packages in a fixed order.
 
 ~~~array
 {"values":[3,2,2,4],"caption":"Package weights in delivery order."}
@@ -789,7 +789,7 @@ Suppose the vehicle has capacity 5. We load packages in order until adding anoth
 
 Three trips are required, so capacity 5 is insufficient.
 
-Now consider capacity 6.
+Now test capacity 6.
 
 ~~~tikz Delivering packages with capacity 6
 \begin{tikzpicture}
@@ -959,7 +959,7 @@ Some optimisation problems ask for the largest feasible value rather than the sm
 
 ### Distance feasibility and monotonicity
 
-Consider baskets at the following positions.
+The baskets are at the following positions.
 
 ~~~tikz Available basket positions
 \begin{tikzpicture}

@@ -8,7 +8,7 @@ An LRU cache combines a hash map and a doubly linked list to maintain recency or
 
 Several people want to buy or sell the same item. One person offers to sell five units at a price of 101 per unit. Another is willing to buy seven units at a maximum price of 103 per unit. Their prices are compatible, so they can trade five units. However, there may be several buyers and sellers waiting at different prices. We need a rule for determining which orders should trade first.
 
-An order book stores the buy and sell orders that have not yet been completely filled. A matching engine processes incoming orders and determines which existing orders they can trade against. We will organise orders by price and arrival order, using ordered collections and FIFO queues. Our implementation will process one order at a time, use integer prices and quantities, and support only limit orders. We will leave cancellation, amendments and other order types outside the scope of this lesson.
+An order book stores the buy and sell orders that have not yet been completely filled. A matching engine processes incoming orders and determines which existing orders they can trade against. The engine organises orders by price and arrival order, using ordered collections and FIFO queues. Our implementation will process one order at a time, use integer prices and quantities, and support only limit orders. The lesson leaves cancellation, amendments and other order types outside the scope of this lesson.
 
 ## A. Defining orders and matching rules
 
@@ -29,7 +29,7 @@ Each submitted order contains four fields.
 | Price | The limit price per unit |
 | Quantity | The number of units requested |
 
-We will represent prices using integer ticks rather than floating-point numbers. A tick is the smallest price increment permitted by the system.
+We represent prices using integer ticks rather than floating-point numbers. A tick is the smallest price increment permitted by the system.
 
 For example, if one tick represents one cent, a price of 101 represents $1.01.
 
@@ -103,7 +103,7 @@ Each trade records:
 - The execution price.
 - The quantity traded.
 
-If the incoming order cannot be completely filled, its remaining quantity is added to the order book. Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell. We will retain previously accepted IDs, even after their orders have been completely filled.
+If the incoming order cannot be completely filled, its remaining quantity is added to the order book. Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell. The engine retains previously accepted IDs, even after their orders have been completely filled.
 
 ## B. Representing the order book
 
@@ -182,7 +182,7 @@ The order book uses price ordering to select a queue and FIFO ordering to select
 
 ::: note Could we use a priority queue?
 
-A priority queue could also maintain the best available price. However, we must also find an existing price level when inserting an order. An ordered map supports both ordered price selection and lookup by price. A heap-based representation is possible, but it would require additional information to associate prices with their queues. We will use ordered price levels because they make the relationship between price priority and time priority explicit.
+A priority queue could also maintain the best available price. However, we must also find an existing price level when inserting an order. An ordered map supports both ordered price selection and lookup by price. A heap-based representation is possible, but it would require additional information to associate prices with their queues. We use ordered price levels because they make the relationship between price priority and time priority explicit.
 
 :::
 
@@ -198,7 +198,7 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
         RETURN incoming_price <= resting_price
 ~~~
 
-Consider an incoming buy with a limit price of 100. If the lowest resting ask is 101, no sell order can match it. Every other ask has a price greater than or equal to 101. Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid. We therefore never need to search past an incompatible best price.
+An incoming buy has a limit price of 100. If the lowest resting ask is 101, no sell order can match it. Every other ask has a price greater than or equal to 101. Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid. We therefore never need to search past an incompatible best price.
 
 <!-- dsa-anchor: matching-one-resting-order -->
 
@@ -277,7 +277,7 @@ The matching loop resembles the greedy algorithms studied earlier because it rep
 
 ## D. Maintaining the order book
 
-Consider the following sequence of submissions. Each submission is processed completely before the next one arrives.
+In the following sequence, each submission is processed completely before the next one arrives.
 
 | ID | Side | Limit price | Quantity |
 | ---: | --- | ---: | ---: |
@@ -412,7 +412,7 @@ Checking and recording an order ID adds expected amortised constant time.
 
 ### Python dictionaries and sorted lists
 
-Python's standard library does not provide an equivalent balanced ordered-map container. Instead, we will use a dictionary from price keys to FIFO deques, together with a sorted list of those keys. For both sides, the best price key is stored at the end of the sorted list. Buy prices use their original values. Sell prices use their negated values. This allows us to remove the best price using `pop()` without shifting other entries.
+Python's standard library does not provide an equivalent balanced ordered-map container. Instead, we use a dictionary from price keys to FIFO deques, together with a sorted list of those keys. For both sides, the best price key is stored at the end of the sorted list. Buy prices use their original values. Sell prices use their negated values. This allows us to remove the best price using `pop()` without shifting other entries.
 
 | Operation | Time |
 | --- | --- |
@@ -844,8 +844,8 @@ Our engine can remove completely filled orders from the front of a queue. We als
 
 In the LRU cache, a hash map associated each key with its corresponding linked-list node. We could use the same approach here. A hash map could associate each active order ID with its price level and its corresponding node in a doubly linked list. This would allow us to locate and unlink a particular order without searching through the queue. We would also need to remove the price level if cancellation leaves it empty.
 
-This illustrates how adding a new system operation can change which data structures are appropriate. We will leave cancellation outside our implementation.
+This illustrates how adding a new system operation can change which data structures are appropriate. The implementation excludes cancellation.
 
 The matching engine illustrates how a system can maintain several forms of ordering simultaneously. Ordered price levels determine which orders have price priority. FIFO queues determine which orders have time priority. The matching loop updates quantities and removes completed orders while preserving the order-book invariants. The choice of data structures follows directly from the operations required by the matching policy.
 
-In the next lesson, we will build a task scheduler. Instead of selecting an order according to price and arrival time, we will select tasks according to priority and whether their dependencies have been satisfied.
+In the next lesson, we build a task scheduler. Instead of selecting an order according to price and arrival time, we select tasks according to priority and whether their dependencies have been satisfied.

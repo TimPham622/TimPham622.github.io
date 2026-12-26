@@ -79,7 +79,7 @@ This shape gives us two useful properties:
 - Every root-to-leaf path has logarithmic length.
 - The tree can be stored in an array without gaps.
 
-We will use both properties when developing heap algorithms.
+We use both properties when developing heap algorithms.
 
 <!-- dsa-anchor: the-ordering-requirement -->
 
@@ -97,7 +97,7 @@ The ordering requirement applies to every parent-child connection. It does not r
 
 ### Why the root matters
 
-Consider the path from the root to the node containing 3.
+Trace the path from the root to the node containing 3.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[0,2,5],"caption":"Every step away from the root preserves or decreases the value."}
@@ -128,7 +128,7 @@ Therefore, the root's value is at least as large as the value of every other nod
 <!-- dsa-anchor: a-maximum-root-is-not-sufficient -->
 
 ::: example Heap check
-Consider these two complete binary trees.
+Compare these two complete binary trees.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"caption":"Tree A."}
@@ -157,7 +157,7 @@ A binary min-heap is a complete binary tree in which every parent is less than o
 {"values":[1,4,2,10,5,8,3],"highlight":[0],"caption":"A min-heap stores a minimum at the root."}
 ~~~
 
-The same path argument shows that the root of a min-heap contains a minimum. We will develop our construction algorithms using max-heaps. Reversing the comparisons produces the corresponding min-heap algorithms. Duplicate values are allowed in both types of heap.
+The same path argument shows that the root of a min-heap contains a minimum. We develop our construction algorithms using max-heaps. Reversing the comparisons produces the corresponding min-heap algorithms. Duplicate values are allowed in both types of heap.
 
 <!-- dsa-anchor: heaps-and-binary-search-trees -->
 
@@ -179,7 +179,7 @@ In the Trees chapter, we represented binary trees using nodes containing left an
 {"values":[10,5,8,4,1,3,2],"highlight":[1,3,4],"caption":"Level-order numbering gives the array representation of a complete binary tree."}
 ~~~
 
-The array is the tree's representation. We do not need to allocate a separate tree alongside it. Because the shape is fixed by the number of elements, the position of a node determines the positions of its children. Consider the nodes at index 1 and index 2. Their children occupy positions 3 and 4, then positions 5 and 6. Each new parent accounts for two more child positions.
+The array is the tree's representation. We do not need to allocate a separate tree alongside it. Because the shape is fixed by the number of elements, the position of a node determines the positions of its children. Examine the nodes at index 1 and index 2. Their children occupy positions 3 and 4, then positions 5 and 6. Each new parent accounts for two more child positions.
 
 Write the child positions in a table:
 
@@ -421,7 +421,7 @@ $$
 \left\lfloor\frac{7}{2}\right\rfloor-1=2.
 $$
 
-We will sift down indices 2, 1 and 0, in that order.
+Sift down indices 2, 1 and 0, in that order.
 
 **Step 1: Repair the subtree rooted at index 2.**
 
@@ -469,7 +469,7 @@ The final array is
 {"values":[10,5,8,4,1,3,2],"highlight":[0],"caption":"The completed max-heap."}
 ~~~
 
-Notice that the array is not sorted. It satisfies the parent-child ordering rule, which is sufficient to guarantee that the maximum is at the root.
+The array is not sorted. It satisfies the parent-child ordering rule, which is sufficient to guarantee that the maximum is at the root.
 :::
 
 <!-- dsa-anchor: the-construction-algorithm -->
@@ -559,7 +559,7 @@ We should count the possible downward moves across all nodes rather than charge 
 
 <!-- dsa-anchor: counting-possible-downward-moves -->
 
-Consider the seven-node tree from our worked example.
+Examine the seven-node tree from our worked example.
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[0,1,2],"caption":"Three nodes have sufficient height for at least one downward move."}
@@ -863,7 +863,7 @@ The array itself occupies $\Theta(n)$ space, but this is the storage for the inp
 
 <!-- dsa-anchor: comparing-construction-methods -->
 
-Another way to construct a heap is to begin with an empty heap and insert the elements individually. Each insertion may require moving the new value towards the root, a distance of at most logarithmic length. Over $n$ insertions, the worst-case running time is $\Theta(n\log n)$. We will develop this insertion operation in the next lesson.
+Another way to construct a heap is to begin with an empty heap and insert the elements individually. Each insertion may require moving the new value towards the root, a distance of at most logarithmic length. Over $n$ insertions, the worst-case running time is $\Theta(n\log n)$. The next lesson covers insertion.
 
 | Construction method | Worst-case time |
 | --- | --- |
@@ -1088,6 +1088,6 @@ For further reference, see [C++ make_heap](https://en.cppreference.com/w/cpp/alg
 
 We can now convert an arbitrary array into a valid binary heap in linear time. However, rebuilding the entire heap whenever a value arrives or leaves would require linear work after every update. The complete tree shape and the heap property allow us to do better.
 
-In the next lesson, we will use sift down and a complementary operation called sift up to maintain an existing heap in logarithmic time. These operations allow a heap to implement a priority queue.
+In the next lesson, we use sift down and a complementary operation called sift up to maintain an existing heap in logarithmic time. These operations allow a heap to implement a priority queue.
 
 Continue to [Priority queues](/DSA-Guide/Heaps/Priority-Queues/).

@@ -212,9 +212,9 @@ Temporary storage can also be reused. If we create a temporary array, finish usi
 
 Active function calls occupy space on the call stack. We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
 
-A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We will represent this information as a stack frame. A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
+A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We represent this information as a stack frame. A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
 
-Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack. Consider counting down recursively. The function returns the number of positive integers from $n$ down to 1.
+Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack. Trace a recursive countdown. The function returns the number of positive integers from $n$ down to 1.
 
 ~~~pseudocode
 FUNCTION count_down(n)

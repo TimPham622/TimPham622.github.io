@@ -207,7 +207,7 @@ Swapping distant entries can reverse the relative order of equal keys. Selection
 
 ## C. Bubble sort
 
-Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order. Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array. Consider the same starting array.
+Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order. Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array. Start with the same starting array.
 
 ~~~array
 {"values":[5,2,4,1],"highlight":[0,1],"caption":"Compare the first neighbouring pair."}

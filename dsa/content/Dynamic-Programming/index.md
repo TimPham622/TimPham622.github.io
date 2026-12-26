@@ -75,7 +75,7 @@ FUNCTION ways(n)
 
 ### Repeated subproblems
 
-Consider the calls required to calculate `ways(4)`.
+Trace the calls required to calculate `ways(4)`.
 
 ~~~tikz Repeated calls to ways(2) perform identical computations
 \begin{tikzpicture}
@@ -140,7 +140,7 @@ FUNCTION ways(k)
 
 ### Following and analysing the computation
 
-Consider the call `ways(4)`. The recursive calls first calculate `ways(2)`.
+Trace the call `ways(4)`. The recursive calls first calculate `ways(2)`.
 
 ~~~tikz The first computation stores the answer for state two
 \begin{tikzpicture}
@@ -361,7 +361,7 @@ A state must retain every piece of information that can affect the answer to its
 
 ### Coin change: state and recurrence
 
-Consider the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). We have coins of denominations 1, 3 and 4, with an unlimited supply of each. We want to make an amount of 6 using as few coins as possible.
+Return to the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). We have coins of denominations 1, 3 and 4, with an unlimited supply of each. We want to make an amount of 6 using as few coins as possible.
 
 Choosing the largest available coin first gives
 
@@ -601,7 +601,7 @@ The capacity is 5. Each row introduces one additional available item.
 | $A$, $B$ | 0 | 0 | 3 | 4 | 4 | 7 |
 | $A$, $B$, $C$ | 0 | 0 | 3 | 4 | 5 | 7 |
 
-Consider the state `dp[2][5]`. Skipping item $B$ preserves the best answer from the previous row.
+Examine the state `dp[2][5]`. Skipping item $B$ preserves the best answer from the previous row.
 
 $$
 \text{skip}=dp[1][5]=3.
@@ -692,7 +692,7 @@ The difficulty is ensuring that `dp[c-w]` still represents the previous set of i
 
 <!-- dsa-anchor: why-the-iteration-direction-matters -->
 
-Consider a single item with weight 2 and value 3. The capacity is 4. Initially, every entry is zero.
+A single item has weight 2 and value 3. The capacity is 4. Initially, every entry is zero.
 
 ~~~array
 {"values":[0,0,0,0,0]}

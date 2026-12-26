@@ -23,7 +23,7 @@ Support inserting words, exact membership and prefix membership.
 
 ::: solution Solution
 
-A trie stores character paths separately from the information about which paths represent complete words. Consider inserting `apple`.
+A trie stores character paths separately from the information about which paths represent complete words. Insert `apple`.
 
 ~~~tikz Trie after inserting apple
 \begin{tikzpicture}
@@ -225,7 +225,7 @@ The trie contains `bad`, `bat` and `dad`.
 \end{tikzpicture}
 ~~~
 
-Consider searching for `.ad`. The first character is a wildcard, so both `b` and `d` are possible choices. After choosing a branch, the remaining characters must match `ad`. Both `bad` and `dad` satisfy the pattern.
+Search for `.ad`. The first character is a wildcard, so both `b` and `d` are possible choices. After choosing a branch, the remaining characters must match `ad`. Both `bad` and `dad` satisfy the pattern.
 
 ~~~tikz Possible matching paths for the pattern .ad
 \begin{tikzpicture}

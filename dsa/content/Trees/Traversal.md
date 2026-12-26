@@ -31,7 +31,7 @@ There are two broad approaches:
 \end{tikzpicture}
 ~~~
 
-We will use this tree throughout the lesson to compare traversal orders. Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.
+We use this tree throughout the lesson to compare traversal orders. Both approaches visit the same collection of nodes. The difference is the order in which their values become available, which can determine how useful a traversal is for a particular problem.
 
 ## B. Recursive depth-first traversal
 
@@ -131,7 +131,7 @@ $$
 2,\ 4,\ 6,\ 8,\ 12,\ 14.
 $$
 
-Notice that the values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson. Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.
+The values appear in sorted order. This is a consequence of the binary search tree ordering rule, which we will examine in the next lesson. Inorder traversal does not necessarily produce sorted values for an arbitrary binary tree.
 
 ### Postorder traversal
 
@@ -176,7 +176,7 @@ $$
 
 Postorder is useful when processing a node requires information from its children.
 
-Recall the recursive height relationship from the previous lesson:
+Use the recursive height relationship from the previous lesson:
 
 $$
 h(v)=1+\max(h(v.left),h(v.right)).
@@ -238,7 +238,7 @@ The right subtree rooted at 12 remains on the stack while we explore the entire 
 
 <!-- dsa-anchor: representing-unfinished-work -->
 
-Preorder is straightforward because we visit each node as soon as we remove it from the stack. Inorder and postorder require us to postpone the visit until one or both subtrees have been processed. Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns. We can reproduce this behaviour by storing tasks on an explicit stack.
+Preorder is straightforward because we visit each node as soon as we remove it from the stack. Inorder and postorder require us to postpone the visit until one or both subtrees have been processed. A recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns. We can reproduce this behaviour by storing tasks on an explicit stack.
 
 Each task contains a node and a boolean indicating what should happen:
 
@@ -308,7 +308,7 @@ $$
 8,\ 4,\ 12,\ 2,\ 6,\ 14.
 $$
 
-The queue contains nodes that have been discovered but have not yet been visited. Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered. Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.
+The queue contains nodes that have been discovered but have not yet been visited. Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered. Later, when we apply BFS to graphs, a node may be reachable through several different paths. We need additional information to prevent repeated visits.
 
 <!-- dsa-anchor: why-visiting-levels-is-useful -->
 
@@ -675,6 +675,6 @@ Very deep trees can exceed the available call stack. An iterative implementation
 
 Try the inorder operation in [VisuAlgo](https://visualgo.net/en/bst) to see the visits on a different tree.
 
-In the next lesson, we will introduce an ordering rule that allows us to search for a particular key without visiting every node.
+In the next lesson, we introduce an ordering rule that allows us to search for a particular key without visiting every node.
 
-Later, [Graphs and graph searching](/DSA-Guide/Graphs/) will extend DFS and BFS to networks with cycles and multiple paths. We will use the same stack and queue patterns, with additional information to remember which nodes have already been discovered.
+Later, [Graphs and graph searching](/DSA-Guide/Graphs/) will extend DFS and BFS to networks with cycles and multiple paths. We use the same stack and queue patterns, with additional information to remember which nodes have already been discovered.

@@ -109,7 +109,7 @@ This resembles binary search on a sorted array. Each comparison allows us to eli
 
 ### Retrieving keys in sorted order
 
-Recall that inorder traversal processes the left subtree, the current node and then the right subtree. Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.
+Inorder traversal processes the left subtree, the current node and then the right subtree. Since every key in the left subtree is smaller than the current key and every key in the right subtree is larger, inorder traversal of a binary search tree produces its keys in sorted order.
 
 For our example tree, the result is
 
@@ -173,7 +173,7 @@ FUNCTION insert(node, x)
     RETURN node
 ~~~
 
-Each call returns the root of the subtree after insertion. Consider the call that inserts 5 into the missing left subtree of 6.
+Each call returns the root of the subtree after insertion. Trace the call that inserts 5 into the missing left subtree of 6.
 
 ~~~pseudocode
 node.left ← insert(node.left, 5)
@@ -247,7 +247,7 @@ When a node has two children, we cannot replace it with just one child without l
 
 Inorder traversal of a binary search tree produces its keys in sorted order.
 
-Consider the following keys:
+The keys are:
 
 $$
 4,\ 8,\ 10,\ 12,\ 14.
@@ -313,7 +313,7 @@ We must remove the original occurrence of 10 to avoid storing a duplicate. The s
 | One | Return the only child |
 | Two | Copy the inorder successor and remove its original occurrence |
 
-Notice that the first two cases can be combined.
+The first two cases can be combined.
 
 If the left child is missing, return the right child. This also handles a leaf because its right child is `NONE`. Similarly, if the right child is missing, return the left child.
 
@@ -351,7 +351,7 @@ root ← erase(root, x)
 If the key does not exist, the search reaches a missing child and the tree remains unchanged.
 
 ::: note Alternative replacement
-We could also use the inorder predecessor, which is the largest key in the left subtree. Both choices preserve the binary search tree rule. We will consistently use the inorder successor in our implementations.
+We could also use the inorder predecessor, which is the largest key in the left subtree. Both choices preserve the binary search tree rule. We consistently use the inorder successor in our implementations.
 :::
 
 ## D. Efficiency
@@ -433,7 +433,7 @@ These bounds exclude the stored nodes and any result collection returned by a tr
 
 The ordering rule tells us where keys belong, but it does not prevent the tree from becoming tall. Even a tree that begins with logarithmic height may become unbalanced after a sequence of insertions and deletions.
 
-In the next lesson, we will study AVL trees, which introduce an additional condition that maintains logarithmic height as the tree changes.
+In the next lesson, we study AVL trees, which introduce an additional condition that maintains logarithmic height as the tree changes.
 
 Try different insertion and deletion sequences using [VisuAlgo](https://visualgo.net/en/bst) or [David Galles' BST visualiser](https://www.cs.usfca.edu/~galles/visualization/BST.html).
 
@@ -770,7 +770,7 @@ root = insert(root, 3)
 assert root.key == 3
 ~~~
 
-Notice that the C++ and Python implementations have almost identical control flow.
+The C++ and Python implementations have almost identical control flow.
 
 The main difference is how the languages manage memory. In Python, a removed node can be reclaimed automatically when it is no longer referenced.
 
@@ -785,4 +785,4 @@ root ← erase(root, x)
 
 The returned reference represents the root after the operation. This is particularly important when inserting into an empty tree or deleting a root that has fewer than two children.
 
-In the next lesson, we will use the same pattern when performing rotations, which can change the root of a subtree even when none of its nodes are removed.
+In the next lesson, we use the same pattern when performing rotations, which can change the root of a subtree even when none of its nodes are removed.

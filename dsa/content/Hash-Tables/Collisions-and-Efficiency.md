@@ -8,11 +8,11 @@ Distinct keys can have the same home index. Collision resolution determines how 
 
 ## A. Why collisions matter
 
-Recall the student IDs 12, 19 and 26 from the previous lesson. With a table capacity of 7, all three have home index 5.
+With a table capacity of 7, the student IDs 12, 19 and 26 from the previous lesson all have home index 5.
 
 Suppose we have already stored key 12 at that index. If we write key 19 into the same position, we overwrite the existing entry and lose its associated value.
 
-We need a way to store both entries. There are two approaches we will consider:
+We need a way to store both entries. There are two approaches to compare:
 
 - **Separate chaining:** allow each array position to hold a collection of entries.
 - **Open addressing:** find another position in the array for the new entry.
@@ -23,7 +23,7 @@ Both approaches use the home index to determine where to begin looking. We still
 
 In separate chaining, each array position contains a collection of entries called a bucket. Keys that have the same home index are stored in the same bucket.
 
-A bucket can be implemented using a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a resizable array. We will use resizable arrays in our implementation.
+A bucket can be implemented using a [linked list](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) or a resizable array. We use resizable arrays in our implementation.
 
 ~~~tikz Separate chaining stores keys 12, 19 and 26 in bucket 5 without overwriting any record.
 \begin{tikzpicture}
@@ -84,7 +84,7 @@ After finding the entry in its bucket, we could shift the following entries as i
 
 ::: example Removing key 12
 
-Consider bucket 5 from our earlier example. We want to remove the entry with key 12.
+Return to bucket 5 from our earlier example. We want to remove the entry with key 12.
 
 ~~~tikz Deleting an entry from an unordered bucket by replacing it with the final entry
 \begin{tikzpicture}
@@ -182,7 +182,7 @@ Here, positions are determined by the probe sequence, not the numerical order of
 
 Each attempt to examine an array slot is called a probe.
 
-Recall the modulo calculation from the previous lesson. We can use it again to advance through the array and wrap around when necessary.
+The modulo calculation from the previous lesson lets us advance through the array and wrap around when necessary.
 
 Let $h_m(k)$ be the home index of key $k$. After advancing $t$ slots, the next index to examine is
 
@@ -353,7 +353,7 @@ Separate chaining can have $\alpha>1$ because each bucket can hold more than one
 
 To prevent a table from becoming too crowded, we can increase its capacity.
 
-Recall the home index calculation from the previous lesson:
+The following formula gives the home index calculation from the previous lesson:
 
 $$
 h_m(k)=H(k)\bmod m.
@@ -396,7 +396,7 @@ For our chaining implementation, we double the capacity when inserting a new key
 
 <!-- dsa-anchor: removing-tombstones -->
 
-Deleting a key decreases the live count but leaves the used count unchanged. Consider a table with capacity 8, two live entries and two deleted slots.
+Deleting a key decreases the live count but leaves the used count unchanged. A table has capacity 8, two live entries and two deleted slots.
 
 ~~~tikz A rebuild at the same capacity retains live keys and removes tombstones
 \begin{tikzpicture}

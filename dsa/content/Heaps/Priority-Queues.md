@@ -20,7 +20,7 @@ Imagine three jobs waiting to run on a computer. A backup arrives first, a file 
 | File download | 2 | 5 |
 | User request | 3 | 9 |
 
-An ordinary [queue](/DSA-Guide/Stacks-and-Queues/) follows first in, first out (FIFO). A priority queue instead chooses an item according to its priority. Here we will treat a larger number as a more urgent priority.
+An ordinary [queue](/DSA-Guide/Stacks-and-Queues/) follows first in, first out (FIFO). A priority queue instead chooses an item according to its priority. Here a larger number means a more urgent priority.
 
 Think of the ordinary queue as a line at a checkout. A person joins the back of the line and waits for everyone ahead. A priority queue uses a different rule: a more urgent item can move ahead of earlier arrivals. For our three jobs, an ordinary queue selects Backup first, whereas the max-priority queue selects User request first. The first job does not need to have the largest number merely because it arrived first.
 
@@ -60,7 +60,7 @@ In the [previous lesson](/DSA-Guide/Heaps/Construction/), we constructed the max
 {"values":[10,5,8,4,1,3,2],"highlight":[0],"caption":"Inspecting the most urgent value means reading array index 0."}
 ~~~
 
-We will use the array representation and its zero-based indexing rules:
+We use the array representation and its zero-based indexing rules:
 
 $$
 \begin{aligned}

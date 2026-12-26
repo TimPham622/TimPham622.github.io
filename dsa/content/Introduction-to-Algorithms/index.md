@@ -5,7 +5,7 @@ order: 12
 description: Understand why the steps we choose matter when solving a problem.
 ---
 
-An algorithm is a precise procedure for solving a problem or completing a task. In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. We will now focus on how to use these structures to solve problems. The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
+An algorithm is a precise procedure for solving a problem or completing a task. In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. The focus here is on solving problems with these structures. The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
 
 ## A. Why the steps matter
 
@@ -23,7 +23,7 @@ One approach is to examine the values from left to right until we find the targe
 {"values":[3,8,12,17,24],"highlight":[0,1,2,3]}
 ~~~
 
-This approach does not require the array to be sorted. However, if we know that the values are sorted, we can use that information. Consider examining the middle value first.
+This approach does not require the array to be sorted. However, if we know that the values are sorted, we can use that information. Examine the middle value first.
 
 ~~~array
 {"values":[3,8,12,17,24],"highlight":[2]}
@@ -78,7 +78,7 @@ Throughout this section, we will examine the reasoning behind algorithms as well
 
 Once we have a correct algorithm, we can consider how much work it performs and how much additional memory it requires.
 
-Recall the tools developed in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/):
+Use the tools developed in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/):
 
 - Time and space complexity.
 - Best-case, average-case and worst-case analysis.

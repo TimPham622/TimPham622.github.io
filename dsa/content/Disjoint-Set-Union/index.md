@@ -6,11 +6,11 @@ order: 26
 
 BFS and DFS identify connected components, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/).
 
-Consider a graph whose edges are added one at a time. After each addition, we want to know whether two vertices belong to the same connected component. Running another graph search after every addition would repeat much of our previous work. Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.
+Edges are added to a graph one at a time. After each addition, we want to know whether two vertices belong to the same connected component. Running another graph search after every addition would repeat much of our previous work. Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.
 
 ## A. Groups and representatives
 
-Consider six vertices, initially with no edges between them.
+Initially, six vertices have no edges between them.
 
 ~~~tikz Six vertices belonging to six separate components
 \begin{tikzpicture}
@@ -345,7 +345,7 @@ We use union by size throughout this chapter.
 
 When finding a representative, we follow parent references until reaching a root. Every element encountered along that path belongs to the same group. We can use this information to shorten future searches.
 
-Consider the following parent tree.
+Start with the following parent tree.
 
 ~~~tikz Finding the representative of element three
 \begin{tikzpicture}
@@ -543,7 +543,7 @@ FUNCTION build_forest(V,edges)
     RETURN chosen
 ~~~
 
-Every accepted edge joins two previously disconnected components. The resulting graph cannot contain a cycle. This is the operation we will use in Kruskal's algorithm in the next chapter.
+Every accepted edge joins two previously disconnected components. The resulting graph cannot contain a cycle. This is the operation used in Kruskal's algorithm in the next chapter.
 
 <!-- dsa-anchor: graph-searching-or-dsu -->
 
@@ -769,4 +769,4 @@ The structure requires $\Theta(n)$ storage.
 
 Disjoint-set union maintains connected components as groups merge. Union by size prevents long parent chains, while path compression reduces the lengths of existing paths. We can now process graph edges and determine whether each edge connects two separate components or creates a cycle.
 
-In [Minimum spanning trees](/DSA-Guide/Minimum-Spanning-Trees/), we will combine this operation with the greedy reasoning developed earlier to connect vertices at minimum total cost.
+In [Minimum spanning trees](/DSA-Guide/Minimum-Spanning-Trees/), we combine this operation with the greedy reasoning developed earlier to connect vertices at minimum total cost.

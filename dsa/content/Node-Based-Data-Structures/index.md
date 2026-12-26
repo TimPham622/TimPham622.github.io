@@ -11,7 +11,7 @@ A node is a record that stores data and one or more references to other nodes. B
 
 ## A. Contiguous and linked storage
 
-Contiguous storage determines the order of entries through their positions, whereas linked storage establishes their order through references. Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that a C++ `vector` stores its elements in contiguous memory, while a CPython `list` stores a contiguous array of references to objects. Although their underlying representations differ, both allow us to access an entry directly using its index.
+Contiguous storage determines the order of entries through their positions, whereas linked storage establishes their order through references. As shown in the [Arrays chapter](/DSA-Guide/Arrays/), a C++ `vector` stores its elements in contiguous memory, while a CPython `list` stores a contiguous array of references to objects. Although their underlying representations differ, both allow us to access an entry directly using its index.
 
 ~~~array
 {"values":[12,7,19,4],"highlight":[2],"caption":"An indexed sequence. Index 2 identifies the value 19 directly."}
@@ -41,7 +41,7 @@ This distinction affects how we modify a collection. Inserting an entry into an 
 
 A reference identifies a particular object. We used arrows to represent connections between separately stored nodes. To establish such a connection, a node needs some way of identifying another node without containing a copy of it. We can do this using a reference.
 
-Consider two students who receive exactly the same mark. Although their marks are equal, they are still two different students. A student ID identifies a particular student rather than the mark they received. Similarly, a reference identifies a particular node, regardless of the value stored inside it.
+Two students receive exactly the same mark. Although their marks are equal, they are still two different students. A student ID identifies a particular student rather than the mark they received. Similarly, a reference identifies a particular node, regardless of the value stored inside it.
 
 For now, consider a node with two fields:
 
@@ -72,7 +72,7 @@ The first two instructions create separate nodes. The variables `a` and `b` refe
 \end{tikzpicture}
 ~~~
 
-Notice that `a.next` and `b` now refer to the same node. Assigning a reference does not create another node or copy its stored value Suppose we subsequently write
+`a.next` and `b` now refer to the same node. Assigning a reference does not create another node or copy its stored value Suppose we subsequently write
 
 ~~~pseudocode
 a.next.value ← 9
@@ -90,7 +90,7 @@ the connection between the nodes is removed. The variable `b` still refers to th
 
 In C++, a pointer can store the address of a node, and `nullptr` represents a null pointer. In Python, an ordinary variable or attribute can refer to a node object, while `None` can represent the absence of a connection. We use `NONE` in our shared pseudocode. Two nodes may contain equal values while remaining distinct objects. Comparing their stored values tells us whether their data is equal; comparing their identity tells us whether they are the same node.
 
-We now have a way to establish connections between nodes. Given a reference to one node, we can use its `next` field to obtain a reference to another. In the following section, we will see how repeatedly following these connections allows us to visit a collection of nodes.
+We now have a way to establish connections between nodes. Given a reference to one node, we can use its `next` field to obtain a reference to another. In the following section, we see how repeatedly following these connections allows us to visit a collection of nodes.
 
 ## C. Following connections
 
@@ -130,7 +130,7 @@ The process of systematically visiting the entries of a data structure is called
 }
 ~~~
 
-Recall from the [Stacks, queues and ADTs chapter](/DSA-Guide/Stacks-and-Queues/) that an abstract data type describes behaviour independently of implementation. Linked storage gives us another way to implement these familiar structures.
+As shown in the [Stacks, queues and ADTs chapter](/DSA-Guide/Stacks-and-Queues/), an abstract data type describes behaviour independently of implementation. Linked storage gives us another way to implement these familiar structures.
 
 | Lesson | Purpose |
 |---|---|

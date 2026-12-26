@@ -119,7 +119,7 @@ root.left.right ← NEW NODE(6)
 \end{tikzpicture}
 ~~~
 
-The root reference gives us access to the entire tree. From the root, we can follow child references to reach any other node. The definition of a binary tree places restrictions on the positions of its children, not on their stored values. A binary search tree introduces an additional ordering rule, which we will examine in a later lesson.
+The root reference gives us access to the entire tree. From the root, we can follow child references to reach any other node. The definition of a binary tree places restrictions on the positions of its children, not on their stored values. A binary search tree introduces an additional ordering rule, which we examine in a later lesson.
 
 ## C. Depth and height
 
@@ -180,7 +180,7 @@ $$
 h(v)=1+\max(-1,-1)=0.
 $$
 
-This relationship suggests a recursive algorithm: find the heights of the two subtrees and use them to determine the height of the current node. We will develop this idea in the next lesson.
+This relationship suggests a recursive algorithm: find the heights of the two subtrees and use them to determine the height of the current node. The next lesson develops this idea.
 
 ::: note Counting edges or nodes
 Some problems define height using the number of nodes along a path rather than the number of edges. For a nonempty tree, the node-based height is one greater than the edge-based height. Throughout this chapter, we use the edge-based definition unless stated otherwise.

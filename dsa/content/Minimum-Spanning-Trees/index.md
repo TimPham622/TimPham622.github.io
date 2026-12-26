@@ -4,7 +4,7 @@ group: Algorithms
 order: 27
 ---
 
-The algorithms in [Shortest paths](/DSA-Guide/Shortest-Paths/) minimise the cost of reaching vertices from a starting vertex. The objective here is different: connect a collection of buildings using the smallest possible total length of cable. The cost of the entire network matters more than the distance between any particular pair of buildings. This is a minimum spanning tree problem. We will develop two greedy algorithms for solving it: Kruskal's algorithm, which uses disjoint-set union, and Prim's algorithm, which uses a priority queue.
+The algorithms in [Shortest paths](/DSA-Guide/Shortest-Paths/) minimise the cost of reaching vertices from a starting vertex. The objective here is different: connect a collection of buildings using the smallest possible total length of cable. The cost of the entire network matters more than the distance between any particular pair of buildings. This is a minimum spanning tree problem. We develop two greedy algorithms for solving it: Kruskal's algorithm, which uses disjoint-set union, and Prim's algorithm, which uses a priority queue.
 
 ## A. Spanning trees
 
@@ -933,4 +933,4 @@ Try [VisuAlgo minimum spanning trees](https://visualgo.net/en/mst).
 
 Minimum spanning tree algorithms combine several techniques developed in earlier chapters. Kruskal uses sorting and disjoint-set union to process connections in increasing cost order. Prim uses a priority queue to maintain the cheapest available connections. The cut property explains why their greedy choices preserve optimality.
 
-In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we will consider optimisation problems where a permanent local choice cannot always be justified. Instead, we will compare alternatives and reuse the results of smaller problems.
+In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we examine optimisation problems where a permanent local choice cannot always be justified. Instead, we compare alternatives and reuse the results of smaller problems.

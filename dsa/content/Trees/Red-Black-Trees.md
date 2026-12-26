@@ -25,7 +25,7 @@ A red-black tree is a binary search tree in which each node is either red or bla
 \end{tikzpicture}
 ~~~
 
-Consider the paths from the root to the nodes containing 2 and 12. The first visits 8, 4 and 2, while the second visits only 8 and 12. Both contain two black nodes. The red node allows one path to be longer without changing its black-node count.
+Trace the paths from the root to the nodes containing 2 and 12. The first visits 8, 4 and 2, while the second visits only 8 and 12. Both contain two black nodes. The red node allows one path to be longer without changing its black-node count.
 
 Equal black counts alone would not be enough to keep the tree balanced. We could make a long chain of red nodes below a black root and still have one black actual node on each path. To prevent this, red nodes cannot have red children.
 
@@ -347,7 +347,7 @@ In a left-leaning red-black tree, think of a black node with no red children as 
 
 ### Combining and borrowing
 
-Consider the tree from the end of the insertion example: black 8 with black children 4 and 12. We want to delete 4.
+Examine the tree from the end of the insertion example: black 8 with black children 4 and 12. We want to delete 4.
 
 ~~~tikz Temporarily recolouring the root red lowers the black count on every path equally
 \begin{tikzpicture}

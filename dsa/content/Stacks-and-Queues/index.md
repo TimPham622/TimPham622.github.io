@@ -115,7 +115,7 @@ This example permits only appending characters and undoing those additions. A re
 
 ### Matching brackets
 
-Consider the expression ([$x$]). The closing square bracket must match the most recent opening bracket, not the earliest one. Keeping unmatched opening brackets in a stack makes that rule easy to follow.
+In the expression ([$x$]), the closing square bracket must match the most recent opening bracket, not the earliest one. Keeping unmatched opening brackets in a stack makes that rule easy to follow.
 
 | Character | Stack after processing |
 | --- | --- |
@@ -249,7 +249,7 @@ deque
 
 Throughout this chapter, we have seen how stacks, queues and deques restrict the operations we can perform on a collection. However, choosing an ADT does not necessarily determine how efficiently these operations are carried out.
 
-Recall that we can efficiently implement a stack using a dynamic array because adding and removing the last item does not require shifting the remaining entries. The same approach is less efficient for a queue if we remove items from the beginning of the array.
+We can efficiently implement a stack using a dynamic array because adding and removing the last item does not require shifting the remaining entries. The same approach is less efficient for a queue if we remove items from the beginning of the array.
 
 Suppose we have a queue containing $n$ items. Removing the first item requires shifting the remaining $n-1$ items. If we repeat this until the queue is empty, the total number of shifts is
 

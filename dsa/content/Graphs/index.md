@@ -8,11 +8,11 @@ order: 23
 
 Graph algorithms can identify the vertices reachable from a starting vertex, find a shortest route to a destination or order tasks according to their dependencies.
 
-We will begin with two familiar techniques from [Tree traversal](/DSA-Guide/Trees/Traversal/): breadth-first search (BFS) and depth-first search (DFS). We will then adapt them to solve problems that arise when a graph contains cycles or disconnected vertices.
+Start with two familiar techniques from [Tree traversal](/DSA-Guide/Trees/Traversal/): breadth-first search (BFS) and depth-first search (DFS). We adapt them to solve problems that arise when a graph contains cycles or disconnected vertices.
 
 ## A. Moving through a graph
 
-Unlike trees, graphs may contain several routes to the same vertex. A graph consists of vertices (nodes) and edges (connections). An edge may be undirected or directed, and it may have an associated weight. We will use adjacency lists throughout this chapter.
+Unlike trees, graphs may contain several routes to the same vertex. A graph consists of vertices (nodes) and edges (connections). An edge may be undirected or directed, and it may have an associated weight. We use adjacency lists throughout this chapter.
 
 ~~~tikz An undirected graph containing a cycle and an isolated vertex
 \begin{tikzpicture}
@@ -29,7 +29,7 @@ A walk is a sequence of vertices connected by edges. A path is a walk that does 
 
 In a tree, we could follow the child references without worrying about returning to an earlier node. In a graph, following the edges without keeping track of where we have been could take us around the same cycle indefinitely.
 
-We therefore need to remember which vertices we have already discovered. This is the main change we will make to our earlier traversal algorithms. For the pseudocode and implementations, let $V$ be the number of vertices and $E$ the number of edges. We number vertices from $0$ to $V-1$ and use `adj[u]` to refer to the neighbours of vertex `u`. We assume simple graphs, with no self-loops or parallel edges.
+We therefore need to remember which vertices we have already discovered. This is the main change we make to our earlier traversal algorithms. For the pseudocode and implementations, let $V$ be the number of vertices and $E$ the number of edges. We number vertices from $0$ to $V-1$ and use `adj[u]` to refer to the neighbours of vertex `u`. We assume simple graphs, with no self-loops or parallel edges.
 
 ## B. Breadth-first search (BFS)
 
@@ -52,7 +52,7 @@ Breadth-first traversal of a tree visits nodes one level at a time. In a graph, 
 
 Starting at $A$, we first discover $B$ and $C$, then discover $D$ through $B$. As with tree traversal, a queue gives us the FIFO ordering needed to process vertices in the order they were discovered.
 
-We will use an array called `dist` to store the distance to each vertex. Initially, every distance is $-1$, meaning that the vertex has not been discovered. As soon as we add a vertex to the queue, we assign its distance. This prevents another vertex from adding it to the queue again.
+We use an array called `dist` to store the distance to each vertex. Initially, every distance is $-1$, meaning that the vertex has not been discovered. As soon as we add a vertex to the queue, we assign its distance. This prevents another vertex from adding it to the queue again.
 
 | Removed from queue | New discoveries | Queue after processing |
 | --- | --- | --- |
@@ -196,7 +196,7 @@ FUNCTION components(adj)
     RETURN count
 ~~~
 
-The important detail is that we keep the same `visited` array between traversals. Once we have explored a component, there is no need to traverse it again. We could also use BFS instead of DFS. This method counts components in an undirected graph. Directed graphs have different notions of connectivity, which we will not cover here.
+The important detail is that we keep the same `visited` array between traversals. Once we have explored a component, there is no need to traverse it again. We could also use BFS instead of DFS. This method counts components in an undirected graph. Directed graphs have different notions of connectivity, which we omit here.
 
 ## E. Detecting cycles
 
@@ -381,7 +381,7 @@ The space bounds exclude the graph itself. Each algorithm uses arrays of length 
 
 An adjacency matrix requires us to scan an entire row to find a vertex's neighbours. If we visit every vertex, this takes $O(V^2)$ time rather than $O(V+E)$.
 
-Try [VisuAlgo graph traversal](https://visualgo.net/en/dfsbfs) to compare BFS and DFS on different graphs. In [Shortest paths](/DSA-Guide/Shortest-Paths/), we will consider graphs with different edge weights, where BFS is no longer sufficient.
+Try [VisuAlgo graph traversal](https://visualgo.net/en/dfsbfs) to compare BFS and DFS on different graphs. In [Shortest paths](/DSA-Guide/Shortest-Paths/), we examine graphs with different edge weights, where BFS is no longer sufficient.
 
 ## H. Implementations
 

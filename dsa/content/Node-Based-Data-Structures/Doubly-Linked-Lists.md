@@ -208,7 +208,7 @@ The doubly linked list also supports removing the tail in constant time, so it c
 
 ## E. Comparing costs
 
-We have now seen how the same sequence can be represented using a dynamic array, a singly linked list or a doubly linked list. Each representation supports similar operations, but the work required to perform them differs. Recall that arrays provide direct access by index, whereas linked lists require us to follow references. Once the required nodes are known, however, a linked list can change its connections without shifting the remaining entries.
+We have now seen how the same sequence can be represented using a dynamic array, a singly linked list or a doubly linked list. Each representation supports similar operations, but the work required to perform them differs. Arrays provide direct access by index, whereas linked lists require us to follow references. Once the required nodes are known, however, a linked list can change its connections without shifting the remaining entries.
 
 The additional `prev` reference in a doubly linked list also allows us to access a node's predecessor directly.
 

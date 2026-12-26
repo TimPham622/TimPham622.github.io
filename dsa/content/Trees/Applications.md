@@ -8,7 +8,7 @@ Binary search trees maintain order, and balancing guarantees short search paths.
 
 ## A. Ordered collections
 
-Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored. In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables. A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
+Sets and maps describe the operations available on a collection, rather than how the collection is stored. In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables. A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
 
 <!-- dsa-anchor: when-order-matters -->
 
@@ -38,7 +38,7 @@ A hash table is particularly useful for answering the membership question. The r
 The lower bound of a key $x$ is the smallest stored key greater than or equal to $x$, if such a key exists.
 :::
 
-Consider finding the lower bound of 60 in the following binary search tree.
+Find the lower bound of 60 in the following binary search tree.
 
 ~~~tikz Finding the smallest key greater than or equal to 60
 \begin{tikzpicture}
@@ -105,11 +105,11 @@ $$
 
 ### Finding and reporting the range
 
-Recall that inorder traversal visits the keys of a binary search tree in sorted order. One way to answer a range query is to perform an inorder traversal and report only the keys within the range. However, this still examines every node. The BST ordering rule allows us to avoid some of that work.
+Inorder traversal visits the keys of a binary search tree in sorted order. One way to answer a range query is to perform an inorder traversal and report only the keys within the range. However, this still examines every node. The BST ordering rule allows us to avoid some of that work.
 
 <!-- dsa-anchor: eliminating-subtrees -->
 
-Consider reporting all keys between 4 and 10.
+Report all keys between 4 and 10.
 
 ~~~tikz Reporting the keys in the inclusive range from 4 to 10
 \begin{tikzpicture}
@@ -351,7 +351,7 @@ Return the node values in inorder.
 
 ::: solution Solution
 
-Recall the three stages of inorder traversal:
+Inorder traversal has three stages:
 
 1. Traverse the left subtree.
 2. Visit the current node.
@@ -462,7 +462,7 @@ Return the number of nodes on the longest path from the root to a leaf.
 
 ::: solution Solution
 
-Recall that our Tree structure lesson measured height in edges. This problem instead counts nodes.
+The Tree structure lesson measured height in edges. This problem instead counts nodes.
 
 | Tree | Edge-based height | Maximum depth in this problem |
 | --- | ---: | ---: |
@@ -836,7 +836,7 @@ Return the sum of all node values within an inclusive range.
 
 ::: solution Solution
 
-Recall the range-reporting algorithm from Section B. We can use the same subtree-pruning rules, but calculate a sum instead of collecting the matching keys.
+We can reuse the subtree-pruning rules from the range-reporting algorithm in Section B, but calculate a sum instead of collecting the matching keys.
 
 ~~~tikz Summing the keys between 4 and 10
 \begin{tikzpicture}

@@ -88,7 +88,7 @@ The heights of the two child subtrees may differ by at most one.
 
 <!-- dsa-anchor: detecting-an-imbalance -->
 
-Consider inserting 30, 20 and 10 into an ordinary binary search tree.
+Insert 30, 20 and 10 into an ordinary binary search tree.
 
 ~~~tikz The root becomes unbalanced after inserting 10
 \begin{tikzpicture}
@@ -157,7 +157,7 @@ A rotation changes the connections between nodes without changing the sorted ord
 
 ### Right rotation
 
-Consider the unbalanced tree containing 30, 20 and 10 from the previous section.
+Return to the unbalanced tree containing 30, 20 and 10 from the previous section.
 
 The root is left-heavy. We can shorten its left branch by making 20 the new root.
 
@@ -585,7 +585,7 @@ The recursive call returns the new subtree root, which becomes the left child of
 
 <!-- dsa-anchor: avl-insertion-algorithm -->
 
-Recall the ordinary BST insertion algorithm.
+Start with the ordinary BST insertion algorithm.
 
 The only additional operation is the call to `rebalance` before returning the subtree root.
 
@@ -608,7 +608,7 @@ A newly created node has height 0. For an existing node, `rebalance` updates its
 
 Deletion follows the same principle, but removing a node can shorten a subtree.
 
-Consider the following AVL tree.
+Start with the following AVL tree.
 
 ~~~tikz An AVL tree before deleting 40
 \begin{tikzpicture}
@@ -652,7 +652,7 @@ Removing 40 leaves the right subtree of 30 empty. The left subtree still has hei
 \end{tikzpicture}
 ~~~
 
-Notice that the taller child did not need to lean left for the right rotation to work. This is why the single-rotation conditions include a child balance factor of zero.
+The taller child did not need to lean left for the right rotation to work. This is why the single-rotation conditions include a child balance factor of zero.
 
 <!-- dsa-anchor: avl-deletion-algorithm -->
 

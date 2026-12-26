@@ -4,7 +4,7 @@ order: 3
 description: Combine a dependency graph and a priority queue to choose the next runnable task.
 ---
 
-In the previous systems, we combined data structures to support operations that would be inefficient using a single structure. Here, we will combine a graph with a priority queue to determine the order in which tasks should be completed.
+In the previous systems, we combined data structures to support operations that would be inefficient using a single structure. Here, we combine a graph with a priority queue to determine the order in which tasks should be completed.
 
 A computer needs to prepare some data, send a report and clean up old files. Sending the report may be the most urgent task, but it cannot be completed until the data has been prepared. Cleaning up the files is independent of both tasks.
 
@@ -56,7 +56,7 @@ At every step, we select the highest-priority task that is available to us, rath
 
 :::
 
-For this implementation, we will assume tasks are completed one at a time. We only calculate their execution order; we do not execute them, measure their duration or run them in parallel.
+For this implementation, we assume tasks are completed one at a time. We only calculate their execution order; we do not execute them, measure their duration or run them in parallel.
 
 ## B. Managing dependencies
 
@@ -74,7 +74,7 @@ As shown in [Graphs and graph searching](/DSA-Guide/Graphs/), we can use topolog
 \end{tikzpicture}
 ~~~
 
-Recall how Kahn's algorithm works:
+Kahn's algorithm works as follows:
 
 1. Calculate the in-degree of every vertex.
 2. Add vertices with an in-degree of zero to a queue.
@@ -179,7 +179,7 @@ As shown in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), choosing the bes
 
 Our scheduler makes a greedy choice by selecting the highest-priority ready task. However, we have defined this behaviour as a scheduling rule rather than an optimisation problem.
 
-Consider the original example. Task 1 has a lower priority than task 3, but completing task 1 would allow the urgent report to be sent sooner.
+Return to the original example. Task 1 has a lower priority than task 3, but completing task 1 would allow the urgent report to be sent sooner.
 
 Our scheduler does not account for this. It only compares the priorities of tasks that are currently ready.
 

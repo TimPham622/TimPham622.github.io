@@ -9,7 +9,7 @@ In the preceding chapters, we studied algorithms that search, rearrange and proc
 
 ## A. Storing connections
 
-Consider a network of five computers with direct connections between some of them.
+Five computers form a network. Some pairs are directly connected.
 
 ~~~tikz A network of five computers
 \begin{tikzpicture}
@@ -52,7 +52,7 @@ $$
 \mathcal{E}=\{AB,AC,BC,BD\}.
 $$
 
-Throughout the following chapters, we will use
+Throughout the following chapters, we use
 
 $$
 V=|\mathcal{V}|,
@@ -112,7 +112,7 @@ Unlike a tree, a general graph may contain cycles, disconnected groups of vertic
 
 A graph diagram is useful for understanding connections visually. A program, however, needs a data structure that stores those connections.
 
-We will examine three representations:
+Three representations are common:
 
 | Representation | Information stored |
 | --- | --- |
@@ -332,7 +332,7 @@ An adjacency matrix gives direct access to any possible connection. However, it 
 
 ::: why Counting walks with matrix powers
 
-An adjacency matrix can also be interpreted as a mathematical matrix. Consider the entry in row $u$, column $v$ of its square.
+An adjacency matrix can also be interpreted as a mathematical matrix. Examine the entry in row $u$, column $v$ of its square.
 
 $$
 (M^2)_{uv}
@@ -368,7 +368,7 @@ $$
 (M^2)_{AD}=1.
 $$
 
-More generally, the entries of $M^k$ count walks containing exactly $k$ edges. A walk may revisit vertices or edges. We will study more direct methods of exploring graphs in the following chapter.
+More generally, the entries of $M^k$ count walks containing exactly $k$ edges. A walk may revisit vertices or edges. The following chapter covers more direct methods of exploring graphs.
 :::
 
 ## D. Adjacency lists
@@ -904,7 +904,7 @@ For sparse graphs, adjacency lists can require substantially less storage. For d
 
 ::: example Storage counts
 
-Consider an undirected graph containing 1000 vertices and 1500 edges.
+An undirected graph contains 1000 vertices and 1500 edges.
 
 | Representation | Stored entries |
 | --- | --- |

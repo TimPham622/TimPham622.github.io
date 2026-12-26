@@ -10,9 +10,9 @@ A monotonic stack maintains this ordering by removing items from the top wheneve
 
 ## A. Finding the next greater element
 
-Suppose we are given an array and want to find the first strictly greater value to the right of each element. We refer to this as the next greater element problem. Consider the array `[2, 1, 4, 3]`. The next greater element of both `2` and `1` is `4`, while `4` and `3` have no greater element to their right.
+Suppose we are given an array and want to find the first strictly greater value to the right of each element. We refer to this as the next greater element problem. In the array `[2, 1, 4, 3]`, the next greater element of both `2` and `1` is `4`, while `4` and `3` have no greater element to their right.
 
-One approach is to start at each element and scan towards the right until we find a greater value. However, if the array is in decreasing order, we would need to inspect every remaining element for each position. This gives us a worst-case time complexity of $O(n^2)$. Instead, consider what happens if we scan the array only once, from left to right. We can use a stack to store the indices of elements whose next greater element has not yet been found.
+One approach is to start at each element and scan towards the right until we find a greater value. However, if the array is in decreasing order, we would need to inspect every remaining element for each position. This gives us a worst-case time complexity of $O(n^2)$. Instead, try scanning the array only once, from left to right. We can use a stack to store the indices of elements whose next greater element has not yet been found.
 
 Whenever we encounter a value greater than the element represented by the top of the stack, we have found its next greater element. We record the answer and remove that index from the stack. We repeat this until the stack is empty or the value represented by its top is greater than or equal to the current value. We then push the current index onto the stack, as we have not yet found its next greater element.
 
