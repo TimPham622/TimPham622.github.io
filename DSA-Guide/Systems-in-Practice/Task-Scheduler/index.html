@@ -3,7 +3,7 @@
 <p>A computer needs to prepare some data, send a report and clean up old files. Sending the report may be the most urgent task, but it cannot be completed until the data has been prepared. Cleaning up the files is independent of both tasks.</p>
 <p>Sorting the tasks by priority alone would ignore their dependencies. A topological ordering would respect their dependencies, but would not necessarily prioritise the most urgent tasks.</p>
 <p>We want a scheduler that accounts for both.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-defining-the-scheduling-rule">A. Defining the scheduling rule</a></li><li><a href="#b-managing-dependencies">B. Managing dependencies</a></li><li><a href="#c-choosing-the-next-task">C. Choosing the next task</a><ol><li><a href="#detecting-dependency-cycles">Detecting dependency cycles</a></li></ol></li><li><a href="#d-what-does-the-scheduler-optimise">D. What does the scheduler optimise?</a></li><li><a href="#e-time-and-space-complexity">E. Time and space complexity</a><ol><li><a href="#standard-library-containers">Standard library containers</a></li></ol></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-defining-the-scheduling-rule" class="section-heading"><span class="letter">A</span><span>Defining the scheduling rule</span></h2><p>A task is ready when all of its prerequisites have been completed. Our scheduler will always select the highest-priority task among those that are currently ready.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-defining-the-scheduling-rule">A. Defining the scheduling rule</a></li><li><a href="#b-managing-dependencies">B. Managing dependencies</a></li><li><a href="#c-choosing-the-next-task">C. Choosing the next task</a><ol><li><a href="#detecting-dependency-cycles">Detecting dependency cycles</a></li></ol></li><li><a href="#d-what-does-the-scheduler-optimise">D. What does the scheduler optimise?</a></li><li><a href="#e-time-and-space-complexity">E. Time and space complexity</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li></ol></nav></details><h2 id="a-defining-the-scheduling-rule" class="section-heading"><span class="letter">A</span><span>Defining the scheduling rule</span></h2><p>A task is ready when all of its prerequisites have been completed. Our scheduler will always select the highest-priority task among those that are currently ready.</p>
 <p>Each task has:</p>
 <ul>
 <li>A unique integer ID.</li>
@@ -287,7 +287,8 @@
 </tr>
 </tbody></table>
 <p>The additional heap operations cost more, but they allow us to satisfy a stronger scheduling requirement.</p>
-<h3 id="standard-library-containers">Standard library containers</h3><p>We can implement the scheduler using containers already provided by C++ and Python.</p>
+<div id="standard-library-containers" aria-hidden="true"></div>
+<p>We can implement the scheduler using containers already provided by C++ and Python.</p>
 <table>
 <thead>
 <tr>

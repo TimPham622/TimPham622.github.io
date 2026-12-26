@@ -3,7 +3,7 @@
 <p>For example, a program might cache the result of a database query rather than execute the query again whenever the same information is requested. However, a cache has limited storage. When it becomes full, we must decide which entry to remove.</p>
 <p>Consider a cache with room for two entries. We store A, then B, and subsequently read A again. We now want to store C.</p>
 <p>Although A was inserted first, B is the entry that has gone longest without being used. Removing B follows the least recently used (LRU) eviction policy. We will implement a cache that stores integer keys and values, with a fixed capacity measured in entries. Our objective is to support both key-based lookup and recency-based eviction without searching through the stored entries.</p>
-<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-defining-the-cache">A. Defining the cache</a></li><li><a href="#b-choosing-data-structures">B. Choosing data structures</a><ol><li><a href="#using-a-hash-map">Using a hash map</a></li><li><a href="#using-a-doubly-linked-list">Using a doubly linked list</a></li><li><a href="#combining-the-structures">Combining the structures</a></li></ol></li><li><a href="#c-representing-the-cache">C. Representing the cache</a><ol><li><a href="#sentinel-nodes">Sentinel nodes</a></li><li><a href="#maintaining-consistency">Maintaining consistency</a></li></ol></li><li><a href="#d-implementing-cache-operations">D. Implementing cache operations</a><ol><li><a href="#removing-a-node-from-the-list">Removing a node from the list</a></li><li><a href="#appending-a-node">Appending a node</a></li><li><a href="#updating-recency">Updating recency</a></li><li><a href="#reading-an-entry">Reading an entry</a></li><li><a href="#evicting-an-entry">Evicting an entry</a></li><li><a href="#writing-an-entry">Writing an entry</a></li></ol></li><li><a href="#e-analysing-the-cache">E. Analysing the cache</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li><li><a href="#g-using-standard-library-structures">G. Using standard library structures</a></li></ol></nav></details><h2 id="a-defining-the-cache" class="section-heading"><span class="letter">A</span><span>Defining the cache</span></h2><p>Our cache associates keys with values, much like the map introduced in <a href="/DSA-Guide/Hash-Tables/">Hash tables</a>. However, it also maintains an ordering based on when each entry was last used. We will support two operations.</p>
+<details class="toc" open><summary>Contents <span class="toc-hide">[hide]</span><span class="toc-show">[show]</span></summary><nav aria-label="On this page"><ol><li><a href="#a-defining-the-cache">A. Defining the cache</a></li><li><a href="#b-choosing-data-structures">B. Choosing data structures</a></li><li><a href="#c-representing-the-cache">C. Representing the cache</a><ol><li><a href="#sentinel-nodes-and-consistency">Sentinel nodes and consistency</a></li></ol></li><li><a href="#d-implementing-cache-operations">D. Implementing cache operations</a><ol><li><a href="#maintaining-recency">Maintaining recency</a></li><li><a href="#reading-eviction-and-writing">Reading, eviction and writing</a></li></ol></li><li><a href="#e-analysing-the-cache">E. Analysing the cache</a></li><li><a href="#f-implementations">F. Implementations</a><ol><li><a href="#c-17">C++17</a></li><li><a href="#python">Python</a></li></ol></li><li><a href="#g-using-standard-library-structures">G. Using standard library structures</a></li></ol></nav></details><h2 id="a-defining-the-cache" class="section-heading"><span class="letter">A</span><span>Defining the cache</span></h2><p>Our cache associates keys with values, much like the map introduced in <a href="/DSA-Guide/Hash-Tables/">Hash tables</a>. However, it also maintains an ordering based on when each entry was last used. We will support two operations.</p>
 <table>
 <thead>
 <tr>
@@ -92,9 +92,12 @@
 <td>Expected <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
 </tr>
 </tbody></table>
-<h3 id="using-a-hash-map">Using a hash map</h3><p>A hash map allows us to find an entry by key in expected constant time. We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry. Eviction would therefore take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time for n stored entries.</p>
-<h3 id="using-a-doubly-linked-list">Using a doubly linked list</h3><p>Instead, suppose we maintain the entries in a doubly linked list ordered by recency. The first entry is the least recently used, and the last entry is the most recently used. As shown in <a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a>, removing a known node and inserting it at either end require only a fixed number of pointer changes. This gives us efficient recency updates and eviction. However, finding a node by its key would still require a traversal of the list.</p>
-<h3 id="combining-the-structures">Combining the structures</h3><p>We can use a hash map to find nodes and a doubly linked list to maintain their recency order. The hash map associates each key with a reference to its corresponding list node. The list node stores the key, value and links to its neighbours. Because the map refers directly to the node, we can move that node without searching the list or changing its map entry. Each structure provides the operation that the other lacks.</p>
+<div id="using-a-hash-map" aria-hidden="true"></div>
+<p>A hash map allows us to find an entry by key in expected constant time. We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry. Eviction would therefore take <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> time for n stored entries.</p>
+<div id="using-a-doubly-linked-list" aria-hidden="true"></div>
+<p>Instead, suppose we maintain the entries in a doubly linked list ordered by recency. The first entry is the least recently used, and the last entry is the most recently used. As shown in <a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a>, removing a known node and inserting it at either end require only a fixed number of pointer changes. This gives us efficient recency updates and eviction. However, finding a node by its key would still require a traversal of the list.</p>
+<div id="combining-the-structures" aria-hidden="true"></div>
+<p>We can use a hash map to find nodes and a doubly linked list to maintain their recency order. The hash map associates each key with a reference to its corresponding list node. The list node stores the key, value and links to its neighbours. Because the map refers directly to the node, we can move that node without searching the list or changing its map entry. Each structure provides the operation that the other lacks.</p>
 <h2 id="c-representing-the-cache" class="section-heading"><span class="letter">C</span><span>Representing the cache</span></h2><p>Each real node in the linked list contains four fields.</p>
 <table>
 <thead>
@@ -121,9 +124,11 @@
 </tr>
 </tbody></table>
 <p>The hash map associates each key with its corresponding node. Notice that the key is also stored inside the node. When evicting an entry, we obtain the least recently used node directly from the list. Its key tells us which map entry to remove.</p>
-<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/d0cbe344a3be46a84e41a9ae.svg" width="456" alt="The hash map refers to the same nodes that form the recency list" loading="lazy"><figcaption>The hash map refers to the same nodes that form the recency list</figcaption></figure><h3 id="sentinel-nodes">Sentinel nodes</h3><p>We will place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map. When the cache is empty, head and tail refer directly to one another.</p>
+<figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/d0cbe344a3be46a84e41a9ae.svg" width="456" alt="The hash map refers to the same nodes that form the recency list" loading="lazy"><figcaption>The hash map refers to the same nodes that form the recency list</figcaption></figure><div id="sentinel-nodes" aria-hidden="true"></div>
+<h3 id="sentinel-nodes-and-consistency">Sentinel nodes and consistency</h3><p>We will place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map. When the cache is empty, head and tail refer directly to one another.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/049eebe94c432f595dd63e72.svg" width="201" alt="An empty cache contains only the two sentinel nodes" loading="lazy"><figcaption>An empty cache contains only the two sentinel nodes</figcaption></figure><p>Every real node therefore has both a predecessor and a successor. This allows us to use the same pointer operations when removing the first, last or an intermediate node.</p>
-<h3 id="maintaining-consistency">Maintaining consistency</h3><p>Our representation must satisfy several conditions after every public operation.</p>
+<div id="maintaining-consistency" aria-hidden="true"></div>
+<p>Our representation must satisfy several conditions after every public operation.</p>
 <section class="callout definition"><header>Definition — Cache invariant</header><div class="inside"><ul>
 <li>Every cached key appears exactly once in the map and once in the list.</li>
 <li>Each map entry refers to the list node containing that key.</li>
@@ -132,13 +137,15 @@
 </ul>
 </div></section><p>These conditions describe a valid cache state. An operation may temporarily violate a condition while modifying the structures, but it must restore every condition before returning.</p>
 <h2 id="d-implementing-cache-operations" class="section-heading"><span class="letter">D</span><span>Implementing cache operations</span></h2><p>We will first define the operations that modify the linked list. These are the same pointer operations introduced in the doubly linked list chapter.</p>
-<h3 id="removing-a-node-from-the-list">Removing a node from the list</h3><p>To unlink a known node, connect its predecessor directly to its successor.</p>
+<div id="removing-a-node-from-the-list" aria-hidden="true"></div>
+<h3 id="maintaining-recency">Maintaining recency</h3><p>To unlink a known node, connect its predecessor directly to its successor.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3</pre><pre><code>PROCEDURE UNLINK(x)
     x.prev.next ← x.next
     x.next.prev ← x.prev</code></pre></div></details><p>Unlinking a node does not destroy it or remove its map entry.</p>
-<h3 id="appending-a-node">Appending a node</h3><p>To make a node the most recently used entry, insert it immediately before tail.</p>
+<div id="appending-a-node" aria-hidden="true"></div>
+<p>To make a node the most recently used entry, insert it immediately before tail.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -147,13 +154,15 @@
     x.prev ← tail.prev
     x.next ← tail
     tail.prev.next ← x
-    tail.prev ← x</code></pre></div></details><h3 id="updating-recency">Updating recency</h3><p>A successful read or an update to an existing entry must move that entry to the most-recent position.</p>
+    tail.prev ← x</code></pre></div></details><div id="updating-recency" aria-hidden="true"></div>
+<p>A successful read or an update to an existing entry must move that entry to the most-recent position.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3</pre><pre><code>PROCEDURE TOUCH(x)
     UNLINK(x)
     APPEND(x)</code></pre></div></details><p>Because the node itself does not change, its map reference remains valid.</p>
-<h3 id="reading-an-entry">Reading an entry</h3><p>Use the map to find the requested node. If the key is absent, return MISSING without modifying the list. Otherwise, update the node&#39;s recency and return its value.</p>
+<div id="reading-an-entry" aria-hidden="true"></div>
+<h3 id="reading-eviction-and-writing">Reading, eviction and writing</h3><p>Use the map to find the requested node. If the key is absent, return MISSING without modifying the list. Otherwise, update the node&#39;s recency and return its value.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -168,7 +177,8 @@
     x ← nodes[key]
     TOUCH(x)
 
-    RETURN x.value</code></pre></div></details><h3 id="evicting-an-entry">Evicting an entry</h3><p>The least recently used node is the first real node after head. To evict it, remove it from both structures.</p>
+    RETURN x.value</code></pre></div></details><div id="evicting-an-entry" aria-hidden="true"></div>
+<p>The least recently used node is the first real node after head. To evict it, remove it from both structures.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
@@ -180,7 +190,8 @@
     UNLINK(x)
     REMOVE nodes[x.key]
     DESTROY x</code></pre></div></details><p>This operation assumes that the cache contains at least one real node. DESTROY represents releasing the node&#39;s storage where necessary.</p>
-<h3 id="writing-an-entry">Writing an entry</h3><p>If the key already exists, update its value and recency. Otherwise, create a new node, append it to the list and store its reference in the map. If the number of entries now exceeds the capacity, evict the least recently used entry.</p>
+<div id="writing-an-entry" aria-hidden="true"></div>
+<p>If the key already exists, update its value and recency. Otherwise, create a new node, append it to the list and store its reference in the map. If the number of entries now exceeds the capacity, evict the least recently used entry.</p>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
 2
 3
