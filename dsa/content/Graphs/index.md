@@ -4,9 +4,9 @@ group: Algorithms
 order: 23
 ---
 
-In [Representing connections](/DSA-Guide/Representing-Connections/), we looked at how graphs represent relationships between objects. Now that we know how to store these relationships, we can begin to explore them.
+[Representing connections](/DSA-Guide/Representing-Connections/) explains how graphs store relationships between objects. Graph algorithms explore those relationships.
 
-Given a starting vertex, which other vertices can we reach? What is the shortest route to a particular vertex? Can we complete a set of tasks in an order that respects their dependencies?
+Graph algorithms can identify the vertices reachable from a starting vertex, find a shortest route to a destination or order tasks according to their dependencies.
 
 We will begin with two familiar techniques from [Tree traversal](/DSA-Guide/Trees/Traversal/): breadth-first search (BFS) and depth-first search (DFS). We will then adapt them to solve problems that arise when a graph contains cycles or disconnected vertices.
 
@@ -200,7 +200,7 @@ The important detail is that we keep the same `visited` array between traversals
 
 ## E. Detecting cycles
 
-We have already used a visited array to avoid following cycles indefinitely. Can we also use DFS to determine whether a graph actually contains a cycle?
+A visited array prevents DFS from following cycles indefinitely. DFS can also detect whether a cycle exists.
 
 ### Undirected graphs
 
@@ -313,7 +313,7 @@ We want an ordering in which every prerequisite appears before the tasks that de
 
 ### Topological sorting
 
-How do we know which tasks can be completed first? We can count the number of incoming edges to each vertex, known as its indegree. Compile and Images both have an indegree of zero, so neither needs to wait for another task. Bundle has an indegree of two and must wait for both of them.
+To identify tasks that can be completed first, count the number of incoming edges to each vertex, known as its indegree. Compile and Images both have an indegree of zero, so neither needs to wait for another task. Bundle has an indegree of two and must wait for both of them.
 
 Once we complete a task, we decrease the indegree of every task that depends on it. The updated indegree represents how many prerequisites remain. Whenever it reaches zero, that task is ready to be processed. We can use a queue to store these ready tasks, as we did in BFS. This technique is known as Kahn's algorithm.
 

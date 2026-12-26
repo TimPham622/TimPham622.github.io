@@ -10,7 +10,7 @@ A doubly linked list extends the singly linked list by storing a reference to th
 
 Singly linked lists allows us to append a node in constant time. However, removing the last node still requires finding its predecessor. Even though we already have a reference to the last node, we may need to traverse the entire list from `head`. This limitation comes from the direction of the connections. Each node tells us where to go next, but contains no information about the node before it.
 
-What if we stored that information as part of each node?
+Storing a reference to each node's predecessor removes this limitation.
 
 A doubly linked list stores a value and two references:
 

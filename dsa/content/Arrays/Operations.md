@@ -132,9 +132,7 @@ Doubling a dynamic array’s capacity when full reduces the frequency of realloc
 \end{tikzpicture}
 ~~~
 
-So what happens when space runs out? 
-
-Well the answer is that you simply add more space so a larger allocation. Remember that means that we would need to move the existing entries.  Moving the existing entries makes a single append potentially cost $\Theta(n)$, but increasing capacity geometrically (essentially doubling) spreads this cost across many appends.
+When the array runs out of space, it needs a larger allocation. This requires moving the existing entries. Moving the existing entries makes a single append potentially cost $\Theta(n)$, but increasing capacity geometrically (essentially doubling) spreads this cost across many appends.
 
 This introduces the concept of amortisation, which simply means spreading the cost of occasional expensive operations across many cheaper operations. This would mean an amortised $O(1)$ append time: a constant cost per operation over a long sequence, rather than a guarantee for each append.
 

@@ -76,14 +76,14 @@ We can also apply what we learned about the call stack. Each recursive call crea
 
 Notice, however, that once we make the recursive call, there is no further calculation for the caller to perform. It simply returns the result of that call. We could therefore replace the recursion with a loop that updates the search boundaries, retaining the same time complexity while reducing auxiliary space to $\Theta(1)$.
 
-So far, we have considered recursive functions that make at most one recursive call per invocation. What happens to the total work when a function makes more than one?
+Several recursive calls per invocation can produce a branching recursion tree and change the total work.
 ## C. Branching recursion and divide and conquer
 
 A recursive function may need to solve more than one smaller problem before it can return its answer.
 
-In the previous section, binary search divided its search range into two parts but continued searching only one of them. The sorted order allowed us to determine which part could contain the target and discard the other.
+Binary search divides its search range into two parts but continues searching only one of them. The sorted order allowed us to determine which part could contain the target and discard the other.
 
-Consider our earlier problem of summing an array. Could we reduce the problem size by half here as well? Unlike binary search, we cannot discard either half, because every entry contributes to the final sum. Instead, we could calculate the sum of each half separately and then add their results. This gives us a different way of expressing the same problem we solved with `sum_first`. Rather than removing one entry at a time, we divide the array into two smaller ranges.
+We can also divide an array into two halves when calculating its sum. Unlike binary search, we cannot discard either half, because every entry contributes to the final sum. Instead, we could calculate the sum of each half separately and then add their results. This gives us a different way of expressing the same problem we solved with `sum_first`. Rather than removing one entry at a time, we divide the array into two smaller ranges.
 
 Using the half-open interval $[lo,hi)$ from binary search, we can express the sum as
 
@@ -273,9 +273,9 @@ When analysing a recursive algorithm, we therefore need to consider both the rec
 
 Recursive calls may solve distinct problems or repeat problems that have already been solved.
 
-In the previous section, `split_sum` divided an array into two non-overlapping ranges. Although each recursive call produced two smaller calls, neither branch repeated the work performed by the other. Every range in the recursion tree represented a different subproblem.
+The function `split_sum` divides an array into two non-overlapping ranges. Although each recursive call produced two smaller calls, neither branch repeated the work performed by the other. Every range in the recursion tree represented a different subproblem.
 
-But what happens when two branches need the answer to the same smaller problem?
+When two branches need the answer to the same smaller problem, they may repeat the same calculation.
 
 Consider the Fibonacci sequence, which begins with $F(0)=0$ and $F(1)=1$. Each subsequent term is the sum of the previous two:
 
@@ -347,7 +347,7 @@ $$
 
 There are only $n+1$ distinct subproblems. The large recursion tree arises because the same subproblems are evaluated repeatedly.
 
-Could we avoid this repeated work by remembering the answer to each subproblem?
+Storing the answer to each subproblem avoids repeated calculations.
 
 When a call finishes, we can store its result in an array indexed by its argument. If another call later requests the same result, we can retrieve the saved answer instead of performing the recursive calculation again. This technique is called memoisation.
 

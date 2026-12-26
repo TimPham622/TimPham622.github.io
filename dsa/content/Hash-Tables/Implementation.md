@@ -4,7 +4,7 @@ order: 30
 description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
 ---
 
-In the previous lesson, we developed two ways of resolving collisions: separate chaining and linear probing. We can now turn those algorithms into working hash maps. Both implementations provide the same operations, despite organising their entries differently. We will also look at the standard library maps and sets that we normally use when solving problems.
+Separate chaining and linear probing are two ways of resolving collisions in a hash map. Both implementations provide the same operations, despite organising their entries differently. We will also look at the standard library maps and sets that we normally use when solving problems.
 ## A. What our map must do
 
 Both implementations store integer keys and integer values and provide the same operations.
@@ -310,7 +310,7 @@ public:
 
 ### Using the standard library
 
-Now that we have seen how a hash map can be implemented, we can use the standard library containers without managing buckets, probe sequences or resizing ourselves.
+Standard library containers let us use hash maps without managing buckets, probe sequences or resizing ourselves.
 
 The following example demonstrates the common operations available in `unordered_map` and `unordered_set`.
 

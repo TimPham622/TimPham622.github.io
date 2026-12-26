@@ -4,7 +4,7 @@ order: 10
 description: Keep only useful candidates for next-greater and sliding-window queries.
 ---
 
-In the previous section, we explored how stacks and queues restrict the order in which items are added and removed. We can build upon these restrictions by introducing another rule: maintaining the items in increasing or decreasing order. A sequence is monotonic if its values consistently move in one direction, either increasing or decreasing (with equal values permitted in the non-strict case).
+Stacks and queues restrict the order in which items are added and removed. Monotonic structures add a rule: maintaining the items in increasing or decreasing order. A sequence is monotonic if its values consistently move in one direction, either increasing or decreasing (with equal values permitted in the non-strict case).
 
 A monotonic stack maintains this ordering by removing items from the top whenever adding a new item would violate the ordering rule. A monotonic queue uses a deque to maintain a similar ordering while also allowing older items to be removed from the front. These techniques are useful when solving problems where certain items are no longer needed once we encounter a new value. By removing these items, we can avoid repeatedly searching through the same elements.
 
@@ -59,7 +59,7 @@ In the worst case, such as when the array is in decreasing order, every index re
 
 ## C. Sliding-window maximum
 
-So far, we have used a monotonic stack to remove items that are no longer needed. We can apply a similar technique using a deque, which allows us to remove items from both ends. Recall from the fixed-size window lesson that we can maintain the sum of a window by subtracting the outgoing value and adding the incoming value. However, what happens if we want to maintain the maximum instead of the sum?
+A monotonic deque applies the same removal principle as a monotonic stack, but allows removal from both ends. A fixed-size window sum can be maintained by subtracting the outgoing value and adding the incoming value. Maintaining the maximum requires a different approach.
 
 Suppose we are given an array and want to find the maximum value in every contiguous window of size $k$. One approach is to scan all $k$ elements whenever the window moves. This requires $O(k)$ time per window, giving us a worst-case time complexity of $O(nk)$.
 

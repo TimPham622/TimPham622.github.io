@@ -5,11 +5,9 @@ order: 14
 description: Understand sorting, stability and the elementary selection, bubble and insertion sort algorithms.
 ---
 
-In [Searching algorithms](/DSA-Guide/Searching/), we saw how sorted data allows us to eliminate candidates and locate boundaries efficiently.
+Sorted data allows us to eliminate candidates and locate boundaries efficiently, as shown in [Searching algorithms](/DSA-Guide/Searching/).
 
-But what if the data is initially unsorted?
-
-Sorting establishes an ordering within a collection. This chapter examines three elementary sorting algorithms and compares how they move values into their correct positions.
+Sorting establishes an ordering within a collection when the input is not already ordered. This chapter examines three elementary sorting algorithms and compares how they move values into their correct positions.
 
 ## A. What does sorted mean?
 

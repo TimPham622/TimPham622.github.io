@@ -4,7 +4,7 @@ order: 2
 description: Combine ordered price levels and FIFO queues to match buy and sell orders.
 ---
 
-In the previous lesson, we combined a hash map and a doubly linked list to maintain a cache ordered by recency. We will now build a system in which records must be ordered according to two different criteria.
+An LRU cache combines a hash map and a doubly linked list to maintain recency order. A matching engine needs to order records according to two different criteria.
 
 Several people want to buy or sell the same item. One person offers to sell five units at a price of 101 per unit. Another is willing to buy seven units at a maximum price of 103 per unit. Their prices are compatible, so they can trade five units. However, there may be several buyers and sellers waiting at different prices. We need a rule for determining which orders should trade first.
 

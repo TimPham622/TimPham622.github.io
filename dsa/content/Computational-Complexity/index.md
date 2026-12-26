@@ -6,9 +6,7 @@ order: 31
 
 Throughout this guide, we have analysed algorithms by examining how their running time and memory requirements grow with the input size. We have also seen how different algorithms can solve the same problem with different amounts of work. Binary search improves upon linear search when the input is sorted. Dynamic programming can avoid the repeated calculations of a recursive search.
 
-But are there problems for which no polynomial-time algorithm exists?
-
-Computational complexity studies the resources required to solve computational problems. In this chapter, we will distinguish between finding a solution and verifying a proposed solution, and examine how the difficulty of one problem can be related to that of another.
+Computational complexity studies the resources required to solve problems, including whether they admit polynomial-time algorithms. In this chapter, we will distinguish between finding a solution and verifying a proposed solution, and examine how the difficulty of one problem can be related to that of another.
 
 ## A. Decision problems
 

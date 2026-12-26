@@ -4,7 +4,7 @@ group: Algorithms
 order: 26
 ---
 
-In [Graphs and graph searching](/DSA-Guide/Graphs/), we used BFS and DFS to identify connected components.
+BFS and DFS identify connected components, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/).
 
 Consider a graph whose edges are added one at a time. After each addition, we want to know whether two vertices belong to the same connected component. Running another graph search after every addition would repeat much of our previous work. Disjoint-set union maintains connected groups as they merge, without needing to traverse the original graph again.
 

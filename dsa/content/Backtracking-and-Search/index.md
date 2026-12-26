@@ -4,7 +4,7 @@ group: Algorithms
 order: 29
 ---
 
-In [Dynamic programming](/DSA-Guide/Dynamic-Programming/), we combined different sequences of decisions into shared states whenever their remaining subproblems were identical. Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available. Instead of storing answers for every possible state, we can explore possible solutions selectively. Backtracking builds partial solutions and abandons branches that cannot succeed.
+[Dynamic programming](/DSA-Guide/Dynamic-Programming/) combines different sequences of decisions into shared states when their remaining subproblems are identical. Sometimes the information needed to describe a state is much larger. Different partial solutions may impose different constraints on the choices that remain available. Instead of storing answers for every possible state, we can explore possible solutions selectively. Backtracking builds partial solutions and abandons branches that cannot succeed.
 
 Heuristic search uses estimates to decide which states are worth exploring first. Both approaches aim to avoid unnecessary exploration, but they do so in different ways.
 

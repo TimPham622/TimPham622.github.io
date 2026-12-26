@@ -5,7 +5,7 @@ order: 40
 description: Combine data structures to implement systems with multiple operations and shared invariants.
 ---
 
-Throughout this guide, we have studied data structures according to the operations they support. Hash tables allow us to find entries by key. Linked lists allow us to move known entries without shifting other elements. Heaps allow us to select an item according to its priority. A system may need several of these operations at once.
+Hash tables allow us to find entries by key. Linked lists allow us to move known entries without shifting other elements. Heaps allow us to select an item according to its priority. A system may need several of these operations at once.
 
 Consider a cache that stores a limited number of entries. We need to find entries by key, but we also need to determine which entry to remove when the cache becomes full.
 

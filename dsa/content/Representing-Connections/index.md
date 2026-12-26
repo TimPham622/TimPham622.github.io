@@ -205,7 +205,7 @@ If vertex labels must also be stored, the total storage becomes $\Theta(V+E)$. A
 
 ## C. Adjacency matrices
 
-Can we determine whether two vertices are connected without searching through the edge list?
+An adjacency matrix can determine whether two vertices are connected without searching through an edge list.
 
 Since each vertex has an integer index, we can use those indices to access a two-dimensional array directly.
 
@@ -583,7 +583,7 @@ Hash sets require additional storage and depend on the usual hashing assumptions
 
 ## E. Direction and cost
 
-So far, every edge has represented a connection that works in both directions. Graphs can also represent connections that have a direction, a numerical weight, or both.
+An undirected edge represents a connection that works in both directions. Graphs can also represent connections with a direction, a numerical weight, or both.
 
 <!-- dsa-anchor: directed-graphs -->
 

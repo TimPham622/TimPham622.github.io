@@ -92,7 +92,7 @@ A node with only a left child is structurally different from a node with only a 
 
 <!-- dsa-anchor: representing-a-binary-tree -->
 
-Recall that a singly linked list node stores a value and a reference to the next node. A binary tree node extends this idea by storing two references instead of one.
+A singly linked list node stores a value and a reference to the next node. A binary tree node extends this idea by storing two references instead of one.
 
 If a child does not exist, its reference is `NONE`.
 
@@ -372,7 +372,7 @@ $$
 
 <!-- dsa-anchor: relating-height-to-the-number-of-nodes -->
 
-So far, we have considered how many nodes a binary tree can contain for a given height. We can also ask the reverse question: how tall must a tree be to contain a given number of nodes?
+We can also relate the height of a binary tree to a given number of nodes, rather than determining the number of nodes from its height.
 
 For a complete binary tree of height $h$, every level before the last must be filled. The last level contains at least one node.
 

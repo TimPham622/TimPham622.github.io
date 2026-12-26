@@ -4,7 +4,7 @@ group: Algorithms
 order: 25
 ---
 
-In [Graphs and graph searching](/DSA-Guide/Graphs/), we used breadth-first search to find paths containing the fewest edges. When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we will develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
+Breadth-first search finds paths containing the fewest edges, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/). When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we will develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
 
 ## A. Weighted distances and relaxation
 

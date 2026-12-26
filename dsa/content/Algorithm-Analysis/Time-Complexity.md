@@ -217,7 +217,7 @@ first ← marks[0]
 
 This reads one item no matter how many marks are stored. It has $\Theta(1)$ time. When the entire array must be processed, the loop in Section A performs $n$ additions. It has $\Theta(n)$ time.
 
-What if we need two passes, one to compute the total and another to count the marks above a threshold? The two loops run one after the other. For one unit of work per iteration, the count is $n+n=2n$. Both passes together still have $\Theta(n)$ time.
+Suppose one pass computes the total and another counts the marks above a threshold. The two loops run one after the other. For one unit of work per iteration, the count is $n+n=2n$. Both passes together still have $\Theta(n)$ time.
 
 ::: rule Consecutive operations
 Add the costs of consecutive operations. For a fixed number of terms, the fastest-growing term determines the overall growth.
@@ -450,7 +450,7 @@ There are three steps. Since $2^3=8\leq13<16=2^4$, we have $3\leq\log_2 13<4$. T
 
 Linearithmic work combines linear processing with logarithmically many levels.
 
-What happens if we need to process every one of $n$ records at each level of a repeated halving process? We can model this with an outer loop that counts levels and an inner loop that visits all records.
+Consider a repeated halving process that visits all $n$ records at each level. We can model this with an outer loop that counts levels and an inner loop that visits all records.
 
 Linearithmic time can very much be boiled down to either 'doing a logarithmic operation when a passthrough requires linear time' or 'doing a linear time operation when a passthrough is in logarithmic time'
 

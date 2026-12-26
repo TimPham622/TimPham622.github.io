@@ -4,7 +4,7 @@ group: Algorithms
 order: 28
 ---
 
-In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we made permanent choices when we could prove that they preserved an optimal solution. Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer. Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
+[Greedy algorithms](/DSA-Guide/Greedy-Algorithms/) make permanent choices when those choices can be proved to preserve an optimal solution. Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer. Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
 
 Dynamic programming (DP) solves these subproblems and stores their answers for reuse. Instead of repeatedly exploring every possible sequence of decisions, we identify the distinct questions that need to be answered.
 

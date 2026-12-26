@@ -4,9 +4,9 @@ order: 20
 description: Follow call frames, suspended work, returning values and iterative alternatives.
 ---
 
-In the previous lesson, we learnt how to design recursive functions by expressing a problem in terms of smaller instances of itself. When reasoning about correctness, we assumed that the smaller recursive call would return the correct result and focused on how to use that result.
+Recursive functions express a problem in terms of smaller instances of itself. When reasoning about correctness, we assume that a smaller recursive call returns the correct result and focus on how to use that result.
 
-When the program executes, however, each of these calls has to take place. If a function calls itself before it has finished executing, how does the computer remember what the earlier call was doing? How does it know which values belong to each call and where execution should resume when a call returns?
+Each recursive call must preserve its own values and the point at which execution should resume. When a function calls itself before finishing, the earlier call remains unfinished.
 
 Recall the [stack ADT](/DSA-Guide/Stacks-and-Queues/) from the Stacks and Queues chapter. Its last-in, first-out (LIFO) ordering makes it useful for managing unfinished function calls. Understanding how the call stack works will help us understand the memory requirements and practical limitations of recursive algorithms.
 
@@ -102,7 +102,7 @@ Once a recursive call returns, its caller can resume execution from where it pre
 
 <!-- dsa-anchor: work-before-and-after-a-recursive-call -->
 
-So far, our factorial function has performed its multiplication after the recursive call returns. However, we can also perform work before making a recursive call.
+Our factorial function multiplies after the recursive call returns. Work can also be performed before a recursive call.
 
 Consider the following procedure:
 
@@ -178,7 +178,7 @@ Time complexity depends on the total work performed across all calls. Call stack
 
 <!-- dsa-anchor: practical-limitations-of-recursion -->
 
-In the previous lesson, we established that every chain of recursive calls must eventually reach a stopping condition. However, even a correctly terminating recursive algorithm can require more stack space than the implementation allows.
+Every chain of recursive calls must eventually reach a stopping condition, but even a correctly terminating recursive algorithm can require more stack space than the implementation allows.
 
 Python enforces a recursion limit and normally raises `RecursionError` when it is exceeded. C++ has no portable fixed recursion limit; exhausting the available stack space can cause the program to fail. An algorithm can therefore be mathematically correct but still fail on a sufficiently large input. When choosing between recursion and iteration, we need to consider the resources required by each approach.
 

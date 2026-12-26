@@ -5,7 +5,7 @@ order: 15
 description: Understand partitioning, quicksort, quickselect, merge sort and heapsort.
 ---
 
-In [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/), we examined algorithms that establish an ordering through repeated passes over an array. Selection, bubble and insertion sort all require quadratic time in the worst case.
+The algorithms in [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/) establish an ordering through repeated passes over an array. Selection, bubble and insertion sort all require quadratic time in the worst case.
 
 We can reduce this work using techniques we have already studied:
 

@@ -109,7 +109,7 @@ We count storage cells rather than exact bytes. An implementation may store a nu
 
 Storage can remain fixed, grow linearly or grow quadratically.
 
-We have seen constant extra storage for a running total and linear storage for a copy of the input. What would cause quadratic storage?
+A running total uses constant extra storage, and a copy of the input uses linear storage. Storing information about every pair can require quadratic storage.
 
 Suppose we want to record whether every pair of students has matching marks. Instead of returning one count as in the time lesson, we retain a square table in which row $i$ and column $j$ refer to students $i$ and $j$.
 
@@ -267,7 +267,7 @@ Some implementations may eliminate or change function calls through optimisation
 
 Recursive space depends on the maximum number of simultaneously active calls.
 
-What if a function divides its argument by two on each call?
+Consider a recursive function that halves its argument on each call.
 
 ~~~pseudocode
 FUNCTION levels(n)

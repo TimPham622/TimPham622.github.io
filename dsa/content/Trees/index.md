@@ -5,7 +5,7 @@ order: 8
 description: Learn tree structure, traversal, binary search trees and AVL balancing.
 ---
 
-In the previous chapter, we used hash tables to retrieve information associated with particular keys. However, hash tables do not generally maintain keys in sorted order. Operations such as finding the smallest key, finding the next larger key or retrieving keys within a range require a different approach.
+Hash tables retrieve information associated with particular keys, but do not generally maintain keys in sorted order. Operations such as finding the smallest key, finding the next larger key or retrieving keys within a range require a different approach.
 
 Additionally, a linked list connects nodes in a sequence. Instead of having each node lead to the next one, we can allow a node to lead to several other nodes, forming a branching structure called a tree. A tree is a connected structure without cycles. In this chapter, we focus on rooted trees, where one node acts as the starting point and the remaining nodes are organised into branches below it.
 

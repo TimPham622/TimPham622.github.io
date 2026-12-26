@@ -10,7 +10,7 @@ A tree describes how nodes are connected, but it does not prescribe the order in
 
 Traversing a linked list involves following its next references until we reach `NONE`. Since each node has at most one successor, there is a natural order in which to visit the nodes.
 
-A tree introduces a choice. When we reach a node with two children, which branch should we explore first? Should we process the current node before or after its descendants?
+A tree introduces a choice of traversal order. We must decide which branch to explore first and whether to process the current node before or after its descendants.
 
 A traversal is a procedure that visits every node in a chosen order. By visiting a node, we mean performing some desired action, such as displaying its value or adding it to a result.
 

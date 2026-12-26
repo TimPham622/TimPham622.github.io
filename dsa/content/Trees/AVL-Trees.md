@@ -710,15 +710,15 @@ A rotation can change the root even when the original root node is not removed.
 
 The AVL rule prevents the two child subtrees of any node from having very different heights.
 
-But why does this guarantee that the height of the entire tree is logarithmic?
+The height bound follows from the minimum number of nodes an AVL tree needs at each height.
 
 <!-- dsa-anchor: the-smallest-avl-trees -->
 
 ### Deriving the height bound
 
-Recall that a perfect binary tree contains the maximum possible number of nodes for its height. To understand AVL trees, we ask the opposite question.
+A perfect binary tree contains the maximum possible number of nodes for its height.
 
-What is the minimum number of nodes needed to construct an AVL tree of a given height?
+To bound the height of an AVL tree, determine the minimum number of nodes needed for a given height.
 
 ~~~tikz Minimum-sized AVL trees of heights 0, 1 and 2
 \begin{tikzpicture}

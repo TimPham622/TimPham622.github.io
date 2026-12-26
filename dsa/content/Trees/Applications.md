@@ -4,7 +4,7 @@ order: 50
 description: Use ordered collections, range queries and recursive tree algorithms, and choose between search trees and other data structures.
 ---
 
-We have seen how binary search trees maintain order and how balancing guarantees short search paths. We can now use these properties to solve problems involving sorted keys, neighbouring values and ranges.
+Binary search trees maintain order, and balancing guarantees short search paths. These properties help solve problems involving sorted keys, neighbouring values and ranges.
 
 ## A. Ordered collections
 

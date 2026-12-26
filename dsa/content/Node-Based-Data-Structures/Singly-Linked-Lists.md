@@ -4,7 +4,7 @@ order: 10
 description: Derive linked-list traversal, insertion, deletion, reversal and implementations.
 ---
 
-In the previous lesson, we saw how references allow separately stored nodes to form a logical sequence. We will now use these connections to implement a list and examine how its representation affects the cost of its operations. A singly linked list connects each node to its successor. Unlike an array, its structure can be modified by changing references between nodes.
+References allow separately stored nodes to form a logical sequence, and this representation affects the cost of list operations. A singly linked list connects each node to its successor. Unlike an array, its structure can be modified by changing references between nodes.
 
 ## A. Representing a singly linked list
 
@@ -146,7 +146,7 @@ The recursive algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary sp
 
 ## C. Insertion
 
-In the previous section, we followed existing references to reach a node without modifying the list. We will now change those references to introduce a new node into the sequence. Inserting an entry near the beginning of an array may require shifting the entries that follow it. A linked list determines its order through references rather than neighbouring memory positions. We can therefore insert a node by changing a small number of references, without moving the existing nodes.
+Traversing a linked list leaves its references unchanged. Insertion changes them to introduce a new node. Inserting an entry near the beginning of an array may require shifting the entries that follow it. A linked list determines its order through references rather than neighbouring memory positions. We can therefore insert a node by changing a small number of references, without moving the existing nodes.
 
 However, changing a reference can make part of the list unreachable. Before replacing a connection, we must ensure that we retain access to the nodes that follow it. Throughout these operations, assume that `NEW NODE(x)` creates a node with value `x` and an initial `next` reference of `NONE`.
 
@@ -292,7 +292,7 @@ Insertion introduces a node by redirecting existing connections. Deletion uses t
 
 ## D. Deletion
 
-In the previous section, we inserted a node by redirecting references so that the existing sequence passed through it. To remove a node, we do the reverse: redirect a reference so that the sequence bypasses it. Recall that deleting an entry from an array may require shifting the entries that follow it. In a linked list, the remaining nodes can stay where they are in memory. We only need to change the connections that determine their order.
+Insertion redirects references so the sequence passes through a new node. Removal redirects a reference so the sequence bypasses an existing node. Recall that deleting an entry from an array may require shifting the entries that follow it. In a linked list, the remaining nodes can stay where they are in memory. We only need to change the connections that determine their order.
 
 As with insertion, the cost of finding the relevant node is separate from the cost of changing its connections.
 
@@ -375,7 +375,7 @@ Here, `p` must refer to an existing node in this list. If the removed node was t
 
 ### Removing the last node and deletion costs
 
-When we introduced `push_back`, storing `tail` allowed us to append a node without traversing the list. Does storing `tail` also allow us to remove the last node in constant time?
+The `push_back` operation uses `tail` to append a node without traversing the list. Storing `tail` does not make removal of the last node constant-time.
 
 A singly linked list only stores references in the forward direction. Although `tail` identifies the last node, it does not identify its predecessor.
 

@@ -7,9 +7,9 @@ description: Use maps and sets to find information quickly, understand collision
 
 A hash table uses a hash function to locate stored keys.
 
-With an array, we can access an entry directly if we know its index. With a linked list, we can follow references from one node to the next. But what if we know the value that identifies a record rather than its position?
+Arrays provide direct access by index, while linked lists provide sequential access. Looking up a record by an arbitrary key requires a different approach.
 
-Suppose we have a school register and want to find a student's locker number using their student ID. We could search through the records one at a time. Instead, can we use the ID itself to work out where to look?
+Consider a school register that stores students' locker numbers. Searching one record at a time works, but the student ID can also be used to determine where to look.
 
 A hash table uses a hash function to determine where to look for a key in an array. We can use this to associate keys with values in a map, or to keep track of which keys are present in a set.
 

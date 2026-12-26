@@ -743,7 +743,7 @@ The first, middle and last values are equal, but the array contains a rotation p
 
 ## E. Binary search on the answer
 
-So far, our search spaces have consisted of array indices. However, binary search only requires an ordered search space and enough information to eliminate candidates. The possible answers do not need to be stored in an array. Our goal is to find the smallest integer satisfying a condition.
+Binary search is not limited to array indices. It requires only an ordered search space and enough information to eliminate candidates. The possible answers do not need to be stored in an array. Our goal is to find the smallest integer satisfying a condition.
 
 If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers. This technique is called binary search on the answer.
 

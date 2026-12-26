@@ -7,7 +7,7 @@ description: Introduce abstract data types, stacks, queues and deques through pr
 
 Stacks and queues restrict the order in which we remove items. They are usually introduced early in DSA guides because, like arrays, they provide a linear structure. Before we go into the first 'new' data structure you will learn, we will first understand why we are introducing ADTs, as this is important for understanding the limitations of underlying data structures and containers.
 
-Back in the [Arrays chapter](/DSA-Guide/Arrays/), we could read or replace an entry wherever we liked, as well as insert or remove entries. However, for many of the problems we're about to look at, we won't need all these operations. Instead, we want to restrict the operations available to enforce a particular behaviour.
+The [Arrays chapter](/DSA-Guide/Arrays/) covered reading, replacing, inserting and removing entries at arbitrary positions. Restricting these operations can enforce a particular behaviour.
 
 
 ## A. Abstract data types
@@ -20,7 +20,7 @@ An abstract data type (ADT) describes the values a collection can store, the ope
 
 Suppose we want a collection that always gives us back the last item we added when we remove something. We could use an array and remove its last entry, or use linked nodes. As long as the behaviour remains the same, both implementations represent the same ADT. The interface, or API, tells us how to interact with the collection, while the implementation determines how those operations are carried out. The ordering rule of an ADT alone does not guarantee the time complexity of its operations.
 
-So why would we want to restrict the operations available to us? Consider an undo function that allows us to remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. Instead, we want to undo the most recent edit first. By restricting the order of removal, we establish a consistent behaviour that the rest of the program can rely on.
+Restricted operations can enforce a predictable order. Consider an undo function that allows us to remove an edit from anywhere in its history. Later edits might refer to text that no longer exists. Instead, we want to undo the most recent edit first. By restricting the order of removal, we establish a consistent behaviour that the rest of the program can rely on.
 
 This is the behaviour that a stack provides.
 ## B. Stacks
@@ -56,7 +56,7 @@ The space complexity is $O(n)$, where $n$ is the number of items stored, assumin
 
 Remember that a dynamic array is only one way to implement a stack. We could also use a linked list (which you'll learn about later!). Both implementations follow the same LIFO rule and support the same stack operations, but they differ in how these operations are carried out. This is why the time and space complexities depend on the underlying implementation rather than the ADT itself.
 
-Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice. In our pseudocode, `POP()` removes and returns the top item, although some libraries separate reading from removal. Both `TOP()` and `POP()` require a nonempty stack, so we should check `EMPTY()` first whenever the stack might be empty. Use the visualiser below to experiment with these operations and observe how they affect the stack.
+In our pseudocode, `POP()` removes and returns the top item, although some libraries separate reading from removal. Both `TOP()` and `POP()` require a nonempty stack, so we should check `EMPTY()` first whenever the stack might be empty. Use the visualiser below to experiment with these operations and observe how they affect the stack.
 
 ~~~visualiser
 stack

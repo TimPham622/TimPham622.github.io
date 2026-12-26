@@ -8,7 +8,7 @@ The [AVL lesson](/DSA-Guide/Trees/AVL-Trees/) showed how we can maintain a binar
 
 ## A. Why colours help
 
-Recall that the cost of searching a binary search tree depends on its height. Even when the keys are in the correct order, an ordinary BST can develop a long chain of nodes.
+The cost of searching a binary search tree depends on its height. Even when the keys are in the correct order, an ordinary BST can develop a long chain of nodes.
 
 A red-black tree is a binary search tree in which each node is either red or black. We use the colours to control how many nodes can appear along different paths.
 

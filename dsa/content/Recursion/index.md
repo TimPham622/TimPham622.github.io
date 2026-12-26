@@ -5,7 +5,7 @@ order: 5
 description: Solve smaller versions of a problem, understand call frames and analyse recursive algorithms.
 ---
 
-In the previous chapter, we explored how stacks are used to manage function calls. We will now look at what happens when a function calls itself, and how we can use this behaviour to solve problems. Consider a savings account with an initial balance $B_0$. Each month, the account earns interest at rate $r$ and receives a deposit $d$. We can express the balance of the following month as
+The call stack tracks unfinished function calls, including recursive calls. Recursion solves problems by having a function call itself. Consider a savings account with an initial balance $B_0$. Each month, the account earns interest at rate $r$ and receives a deposit $d$. We can express the balance of the following month as
 
 $$
 B_{n+1}=(1+r)B_n+d

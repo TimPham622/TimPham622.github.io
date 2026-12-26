@@ -7,7 +7,7 @@ description: Extend two pointers, variable windows and prefix sums to practical 
 These techniques extend array scans to changing ranges and repeated updates.
 
 
-In the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/), we used two pointers, fixed-length windows and running totals. I'd like to build on those ideas here by looking at what we can carry forward from the part of the array we've already processed. That way, we don't have to redo the whole calculation at each position.
+Two pointers, fixed-length windows and running totals from the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/) can carry information forward from the processed part of the array. This avoids redoing the whole calculation at each position.
 
 ## A. Two pointers moving in the same direction
 

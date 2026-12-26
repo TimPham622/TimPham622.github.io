@@ -4,7 +4,7 @@ order: 20
 description: Understand separate chaining, linear probing, deletion, load factors and the cost of resizing.
 ---
 
-In the previous lesson, we saw that distinct keys can have the same home index. We will now examine how a hash table handles these collisions and what this means for its efficiency.
+Distinct keys can have the same home index. Collision resolution determines how a hash table handles these keys and affects the cost of its operations.
 
 ## A. Why collisions matter
 

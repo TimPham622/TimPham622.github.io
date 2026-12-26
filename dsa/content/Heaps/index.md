@@ -4,9 +4,9 @@ group: Data structures
 order: 10
 ---
 
-In the [Trees chapter](/DSA-Guide/Trees/), we used binary search trees to maintain ordered collections of keys.
+Binary search trees from the [Trees chapter](/DSA-Guide/Trees/) maintain ordered collections of keys.
 
-But what if we only need to retrieve the smallest or largest value repeatedly?
+Repeatedly retrieving the smallest or largest value does not require maintaining the entire collection in sorted order.
 
 Imagine a computer with several tasks waiting to run. Each task has a priority, and new tasks can arrive at any time. The computer needs to select the task with the highest priority, remove it and then select the next highest-priority task. Maintaining a completely sorted collection would provide more information than we need. A heap maintains just enough ordering to make an extreme value immediately accessible.
 

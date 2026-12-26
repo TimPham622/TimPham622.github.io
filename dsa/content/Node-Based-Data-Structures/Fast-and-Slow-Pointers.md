@@ -4,17 +4,17 @@ order: 30
 description: Find the middle, detect cycles and locate their entry without storing visited nodes.
 ---
 
-In the previous lessons, we used references to traverse and modify linked lists. So far, our traversal algorithms have generally maintained a single reference to keep track of the node we are visiting. However, we can also maintain multiple references that move through the same structure independently.
+A linked-list traversal usually maintains a single reference to the current node. Multiple references can move through the same structure independently.
 
 By moving these references at different speeds, we can determine relationships between nodes without needing direct access by index or additional collections of nodes. This technique is known as **fast and slow pointers**, and is a variation of the two-pointer technique. We will begin by using it to find the middle of a linked list before applying it to cycle detection.
 
 ## A. The middle node
 
-Recall that an array allows us to access its middle entry directly using an index. A linked list does not provide this same form of access.
+An array allows direct access to its middle entry by index. A linked list does not provide this same form of access.
 
 Suppose we are given only a reference to the first node, without knowing how many nodes the list contains. One approach is to traverse the list to determine its length and then perform another traversal to reach the middle.
 
-Can we determine the middle without knowing the length beforehand?
+Two pointers can find the middle in a single traversal without knowing the length beforehand.
 
 Consider two references, `slow` and `fast`, both initially referring to the first node. During each iteration, `slow` follows one connection while `fast` follows two. Since `fast` moves twice as far as `slow`, when `fast` reaches the end of the sequence, `slow` will be at its middle.
 
@@ -40,7 +40,7 @@ FUNCTION middle(head)
     RETURN slow
 ~~~
 
-For a list containing an odd number of nodes, `slow` stops at the unique middle node. For an even number of nodes, this implementation returns the second of the two middle nodes. If the list is empty, the function returns `NONE`. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. Although this does not improve the asymptotic complexity of counting the nodes first, it allows us to find the middle during a single traversal without knowing the length beforehand. This algorithm relies on the assumption that following `next` references eventually leads to `NONE`. But what happens if a node instead points back to an earlier node?
+For a list containing an odd number of nodes, `slow` stops at the unique middle node. For an even number of nodes, this implementation returns the second of the two middle nodes. If the list is empty, the function returns `NONE`. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. Although this does not improve the asymptotic complexity of counting the nodes first, it allows us to find the middle during a single traversal without knowing the length beforehand. This algorithm relies on the assumption that following `next` references eventually leads to `NONE`. A reference back to an earlier node can create a cycle instead.
 
 ## B. Detecting a cycle
 
@@ -48,7 +48,7 @@ Successive `next` references should eventually lead to `NONE`, but that means a 
 
 We call this a **cycle**.
 
-One approach to detecting a cycle is to maintain a set of previously visited nodes. If we encounter the same node twice, we know that a cycle exists. However, storing these references requires $O(n)$ additional space. Can we detect a cycle without remembering every node we have visited?
+One approach to detecting a cycle is to maintain a set of previously visited nodes. If we encounter the same node twice, we know that a cycle exists. However, storing these references requires $O(n)$ additional space. Fast and slow pointers can detect a cycle without storing every visited node.
 
 The relationship between our fast and slow pointers provides another solution.
 

@@ -5,9 +5,9 @@ order: 6
 description: Understand linked storage, references and singly and doubly linked lists.
 ---
 
-Node-based data structures organise their entries through connections between separately stored records. So far, we have mainly worked with arrays, where the position of an entry determines its place in a sequence. However, the order in which we want to organise data does not necessarily have to match the order in which it is stored in memory.
+Node-based data structures organise their entries through connections between separately stored records. In an array, an entry's position determines its place in the sequence. Logical order need not match the order of storage in memory.
 
-Could we instead store entries separately and record how they are connected? A node is a record that stores data and one or more references to other nodes. By choosing how these nodes are connected, we can represent sequences, branching structures and more general relationships. We will begin by examining how nodes are stored, how references establish connections and how those connections allow us to access data.
+A node is a record that stores data and one or more references to other nodes. By choosing how these nodes are connected, we can represent sequences, branching structures and more general relationships. We will begin by examining how nodes are stored, how references establish connections and how those connections allow us to access data.
 
 ## A. Contiguous and linked storage
 
@@ -35,7 +35,7 @@ In an array, elements or references are stored in a regular pattern in memory, a
 
 Both diagrams represent the same sequence: 12, 7, 19, 4. In the first, the order is determined by the positions of the entries. In the second, it is determined by the connections between them. The positions of the nodes in the second diagram do not represent actual memory addresses. They illustrate that the nodes can be stored separately while remaining part of the same logical sequence. This separation between physical storage and logical structure gives us greater flexibility in how we organise data. Changing a connection can change the logical relationship between two nodes without moving either of them in memory.
 
-This distinction affects how we modify a collection. Inserting an entry into an array may require shifting existing entries. With linked storage, we can change the logical order by modifying connections between nodes, provided we already have the necessary references. So far, we have represented these connections using arrows. But what does a connection actually contain, and how does a program use it to locate another node? To answer this, we need to understand references.
+This distinction affects how we modify a collection. Inserting an entry into an array may require shifting existing entries. With linked storage, we can change the logical order by modifying connections between nodes, provided we already have the necessary references. The arrows in the diagrams represent references, which a program uses to locate other nodes.
 
 ## B. References
 

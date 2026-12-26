@@ -4,7 +4,7 @@ order: 90
 description: Apply tries to exact membership, wildcard matching and shortest-prefix searches.
 ---
 
-We have seen how a trie represents strings as character paths. Different problems require different ways of following these paths.
+A trie represents strings as character paths. Different problems require different ways of following these paths.
 
 | Query | Search behaviour |
 | --- | --- |

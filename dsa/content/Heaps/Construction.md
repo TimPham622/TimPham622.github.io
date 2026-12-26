@@ -4,7 +4,7 @@ order: 10
 description: Represent binary heaps in arrays, repair the heap property using sift down and derive linear-time bottom-up construction.
 ---
 
-We have seen that a heap maintains an extreme value without keeping every element sorted. We will now develop an array representation that supports this behaviour and an algorithm that converts an arbitrary array into a heap.
+A heap maintains an extreme value without keeping every element sorted. An array can represent this structure, and an arbitrary array can be converted into a heap.
 
 ## A. Comparing representations
 

@@ -10,7 +10,7 @@ A recursive function needs a smaller subproblem and a stopping case.
 
 When approaching a problem recursively, we want to ask ourselves: if we already knew the answer to a smaller version of this problem, how could we use it to solve the current one?
 
-Consider finding the sum of an array. Previously, we would have approached this problem by iterating through the array and adding each entry to a running total. However, we can express the same problem recursively. Suppose we already know the sum of the first $n-1$ entries. To find the sum of the first $n$ entries, we only need to add the final entry.
+We can sum an array by iterating over its entries and adding each to a running total. The same calculation can be expressed recursively. Suppose we already know the sum of the first $n-1$ entries. To find the sum of the first $n$ entries, we only need to add the final entry.
 
 Let $S_n$ represent the sum of the first $n$ entries of a zero-indexed array $a$. We can express this relationship as
 
@@ -45,11 +45,11 @@ A **recursive case** expresses the solution in terms of one or more smaller inst
 
 In our example, $n=0$ is the base case because we already know the sum of zero entries. Every other call belongs to the recursive case, where we use the result of `sum_first(a, n - 1)` to calculate the current sum. Having a base case alone is not enough to guarantee termination. Each recursive call must also make progress towards a stopping condition. Here, every recursive call reduces $n$ by one, so we are guaranteed to eventually reach zero.
 
-We have now described how to solve the problem recursively, but we have not yet considered how the computer keeps track of these unfinished calculations. To understand this, we need to return to the call stack introduced in the previous chapter.
+A recursive solution can have unfinished calculations. The call stack keeps track of this work.
 
 ## B. Calls and returns
 
-Now that we know how to express a problem recursively, we need to understand how the computer executes these recursive calls. When a function calls itself, the current call does not restart or disappear. Instead, its execution is suspended while the new call is carried out. Each call has its own parameters and local variables, even though they are executing the same function.
+When a function calls itself, the current call does not restart or disappear. Instead, its execution is suspended while the new call is carried out. Each call has its own parameters and local variables, even though they are executing the same function.
 
 Recall our discussion of the call stack in the previous chapter. Each function call creates an entry on the call stack, known as a **stack frame**, which keeps track of the information needed for that particular call. Consider what happens when we call `sum_first(a, 3)`. The function needs the result of `sum_first(a, 2)` before it can complete its own calculation. This continues until we reach the base case, while each unfinished call remains on the call stack.
 
@@ -82,7 +82,7 @@ Notice that each returned value becomes part of the calculation performed by its
 
 ## C. Designing a recursive function
 
-Now that we understand how recursive calls are executed, we can focus on how to design a recursive function ourselves. When solving a problem recursively, we do not need to mentally trace every recursive call before writing the function. Instead, we can focus on the relationship between the current problem and a smaller instance of it.
+When solving a problem recursively, we do not need to mentally trace every recursive call before writing the function. Instead, we can focus on the relationship between the current problem and a smaller instance of it.
 
 Before writing a recursive function, consider the following questions:
 
@@ -124,7 +124,7 @@ For $n=3$ the answer is 3 times the result for 2, which is 2 times the result fo
 
 This approach allows us to reason about a recursive function without having to follow every individual call. We focus on solving the current instance of the problem, assuming that the smaller instance is solved correctly.
 
-However, this assumption raises two important questions: how do we know that the recursive calls will eventually stop, and how do we know that they will return the correct result? We will explore these questions in the following section.
+The assumption must be justified: the recursive calls must eventually stop and return the correct result.
 
 ## D. Termination and correctness
 

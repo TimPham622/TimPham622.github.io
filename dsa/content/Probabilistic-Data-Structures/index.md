@@ -448,7 +448,7 @@ The combined registers are exactly those we would obtain by inserting the union 
 
 Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and support exact membership. We will use randomness to improve search performance rather than to reduce the information stored about the keys. Searching a sorted linked list can take linear time because we cannot jump directly to an index.
 
-Could we add extra forward links that let us skip entire portions of the list, without introducing the rotations needed by a balanced BST?
+Skip lists add extra forward links to skip entire portions of the list without requiring the rotations used by a balanced BST.
 
 <!-- dsa-anchor: levels-of-forward-links -->
 
