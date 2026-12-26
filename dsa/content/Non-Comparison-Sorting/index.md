@@ -72,11 +72,11 @@ Consider entries that contain both an identifier and an integer key.
 
 | Record | Key |
 | --- | ---: |
-| A | 2 |
-| B | 1 |
-| C | 2 |
-| D | 0 |
-| E | 1 |
+| $A$ | 2 |
+| $B$ | 1 |
+| $C$ | 2 |
+| $D$ | 0 |
+| $E$ | 1 |
 
 We want to rearrange the records by their keys.
 
@@ -173,11 +173,11 @@ The cumulative frequency array initially contains `[1,3,5]`.
 
 | Record read | Output index | Updated positions | Output |
 | --- | ---: | --- | --- |
-| E:1 | 2 | `[1,2,5]` | `[-,-,E,-,-]` |
-| D:0 | 0 | `[0,2,5]` | `[D,-,E,-,-]` |
-| C:2 | 4 | `[0,2,4]` | `[D,-,E,-,C]` |
-| B:1 | 1 | `[0,1,4]` | `[D,B,E,-,C]` |
-| A:2 | 3 | `[0,1,3]` | `[D,B,E,A,C]` |
+| `E:1` | 2 | `[1,2,5]` | `[-,-,E,-,-]` |
+| `D:0` | 0 | `[0,2,5]` | `[D,-,E,-,-]` |
+| `C:2` | 4 | `[0,2,4]` | `[D,-,E,-,C]` |
+| `B:1` | 1 | `[0,1,4]` | `[D,B,E,-,C]` |
+| `A:2` | 3 | `[0,1,3]` | `[D,B,E,A,C]` |
 
 The resulting records are
 
@@ -191,7 +191,7 @@ The resulting records are
 \end{tikzpicture}
 ~~~
 
-B remains before E, and A remains before C. The relative order of records with equal keys has been preserved.
+$B$ remains before $E$, and $A$ remains before $C$. The relative order of records with equal keys has been preserved.
 :::
 
 Why do we read backwards?

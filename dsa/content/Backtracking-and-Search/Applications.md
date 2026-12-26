@@ -89,7 +89,7 @@ class Solution:
 Return every possible ordering of distinct input values.
 
 ::: solution Solution
-For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a used array so no item is chosen twice. For `[1,2,3]`, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.
+For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a `used` array so no item is chosen twice. For `[1,2,3]`, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.
 
 ~~~pseudocode
 FUNCTION walk()

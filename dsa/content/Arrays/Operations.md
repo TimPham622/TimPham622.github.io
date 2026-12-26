@@ -10,7 +10,7 @@ Array operations read, search or change an indexed sequence.
 
 An index identifies a position; the value is what we store there.
 
-An example to use can be to store five daily temperatures in an array called A. Let's just start with $0$ being 'Monday' and so on.
+An example to use can be to store five daily temperatures in an array called `A`. Let's just start with $0$ being 'Monday' and so on.
 
 ~~~array
 {"values":[18,21,19,24,22],"highlight":[2],"caption":"The highlighted value is 19 at index 2."}
@@ -30,7 +30,7 @@ This means that `A[2]` would produce 19.
 If we replace that entry with 20 in the last instruction, the length would not change, and we haven't had to visit any of the entries before it.
 
 ::: note Valid indices
-An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A)` - 1. Python also permits negative indices such as -1 for the last item; our shared pseudocode uses nonnegative indices.
+An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A) - 1`. Python also permits negative indices such as `-1` for the last item; our shared pseudocode uses nonnegative indices.
 :::
 
 ## B. Reading every value

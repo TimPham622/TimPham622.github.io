@@ -40,7 +40,7 @@ FUNCTION linear_search(a,x)
     RETURN -1
 ~~~
 
-Returning -1 indicates that the target is absent. If several entries equal the target, this implementation returns the first matching index.
+Returning `-1` indicates that the target is absent. If several entries equal the target, this implementation returns the first matching index.
 
 <!-- dsa-anchor: counting-the-work -->
 
@@ -1228,7 +1228,7 @@ The following implementations correspond to the algorithms developed throughout 
 | `minimum_capacity` | Find the first feasible capacity |
 | `maximum_distance` | Find the last feasible distance |
 
-The ordinary array searches return -1 when an exact target is absent. Boundary searches return the length of the array when no qualifying entry exists.
+The ordinary array searches return `-1` when an exact target is absent. Boundary searches return the length of the array when no qualifying entry exists.
 
 ### C++17
 

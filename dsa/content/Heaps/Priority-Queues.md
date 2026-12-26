@@ -140,16 +140,16 @@ The two operations repair the tree in opposite directions. Inserting a value sta
 
 ## E. Putting the operations together
 
-We now know how to read, insert and remove the largest value. To build a priority queue, keep an array A that obeys the max-heap rule. The operations below describe what the queue does. The language-specific code comes after the application example.
+We now know how to read, insert and remove the largest value. To build a priority queue, keep an array `A` that obeys the max-heap rule. The operations below describe what the queue does. The language-specific code comes after the application example.
 
 | Operation | Meaning |
 | --- | --- |
-| EMPTY() | Return true if no values are stored |
-| TOP() | Return the highest-priority value without removing it |
-| PUSH(value) | Add a value, then restore the heap rule |
-| POP() | Remove and return the highest-priority value |
+| `EMPTY()` | Return `true` if no values are stored |
+| `TOP()` | Return the highest-priority value without removing it |
+| `PUSH(value)` | Add a value, then restore the heap rule |
+| `POP()` | Remove and return the highest-priority value |
 
-TOP and POP require a nonempty queue. If the queue is empty, there is no value at position 0, so the implementation reports an error instead of reading an invalid position.
+`TOP` and `POP` require a nonempty queue. If the queue is empty, there is no value at position 0, so the implementation reports an error instead of reading an invalid position.
 
 ~~~pseudocode
 FUNCTION TOP()
@@ -176,7 +176,7 @@ FUNCTION POP()
     RETURN result
 ~~~
 
-In PUSH, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In POP, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.
+In `PUSH`, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In `POP`, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.
 
 <!-- dsa-anchor: how-much-work-does-a-priority-queue-perform -->
 
@@ -743,7 +743,7 @@ FUNCTION ADD(value)
     RETURN q.TOP()
 ~~~
 
-Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the kth largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
+Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the $k$th largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
 
 ~~~cpp
 #include <bits/stdc++.h>

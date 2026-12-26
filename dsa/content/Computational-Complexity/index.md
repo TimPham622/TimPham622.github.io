@@ -28,10 +28,10 @@ A decision problem is a computational problem whose answer is either yes or no.
 
 | Problem | Optimisation version | Decision version |
 | --- | --- | --- |
-| Shortest path | Find the minimum-cost route from s to t | Is there a route costing at most B? |
-| Minimum spanning tree | Find the cheapest spanning tree | Is there a spanning tree costing at most B? |
-| 0/1 knapsack | Maximise the value within capacity W | Can we obtain value at least K within capacity W? |
-| Travelling salesperson | Find the cheapest tour visiting every vertex | Is there such a tour costing at most B? |
+| Shortest path | Find the minimum-cost route from $s$ to $t$ | Is there a route costing at most $B$? |
+| Minimum spanning tree | Find the cheapest spanning tree | Is there a spanning tree costing at most $B$? |
+| 0/1 knapsack | Maximise the value within capacity $W$ | Can we obtain value at least $K$ within capacity $W$? |
+| Travelling salesperson | Find the cheapest tour visiting every vertex | Is there such a tour costing at most $B$? |
 
 If we can solve the optimisation problem, we can answer its decision version by comparing the optimal value with the required bound. Decision problems allow us to study computational difficulty without needing to specify how a complete solution should be returned.
 
@@ -45,17 +45,17 @@ For example, the connectivity problem asks whether two vertices in an undirected
 
 <!-- dsa-anchor: measuring-input-size -->
 
-In earlier chapters, we often measured input size using quantities such as the number of array elements, vertices or edges. In computational complexity, input length refers to the amount of information needed to represent an instance, usually measured in bits. This distinction matters when the input contains large integers. Consider the capacity-based algorithm for 0/1 knapsack from [Dynamic programming](/DSA-Guide/Dynamic-Programming/). Its running time is $O(nW)$, where n is the number of items and W is the capacity.
+In earlier chapters, we often measured input size using quantities such as the number of array elements, vertices or edges. In computational complexity, input length refers to the amount of information needed to represent an instance, usually measured in bits. This distinction matters when the input contains large integers. Consider the capacity-based algorithm for 0/1 knapsack from [Dynamic programming](/DSA-Guide/Dynamic-Programming/). Its running time is $O(nW)$, where $n$ is the number of items and $W$ is the capacity.
 
-However, representing W in binary requires only
+However, representing $W$ in binary requires only
 
 $$
 \lfloor\log_2 W\rfloor+1
 $$
 
-bits for positive W.
+bits for positive $W$.
 
-| Capacity W | Bits required |
+| Capacity $W$ | Bits required |
 | ---: | ---: |
 | 8 | 4 |
 | 16 | 5 |
@@ -63,11 +63,11 @@ bits for positive W.
 | 64 | 7 |
 | 128 | 8 |
 
-Adding one bit can approximately double the numerical capacity and therefore double the number of capacity states. The algorithm is polynomial in the numerical value of W, but not necessarily in the length of its binary representation. This is called pseudo-polynomial time.
+Adding one bit can approximately double the numerical capacity and therefore double the number of capacity states. The algorithm is polynomial in the numerical value of $W$, but not necessarily in the length of its binary representation. This is called pseudo-polynomial time.
 
 <!-- dsa-anchor: polynomial-time -->
 
-Let N denote the length of an encoded input.
+Let $N$ denote the length of an encoded input.
 
 An algorithm runs in polynomial time if its worst-case running time is bounded by
 
@@ -75,7 +75,7 @@ $$
 O(N^c)
 $$
 
-for some fixed constant c.
+for some fixed constant $c$.
 
 Examples include linear, quadratic and cubic running times. Polynomial time does not guarantee that an algorithm will be practical for every input. It describes how the running time grows as the input becomes larger. We will use polynomial time as the mathematical distinction between different classes of computational problems.
 
@@ -184,15 +184,15 @@ For example, we can use a shortest-path algorithm to determine whether a route e
 
 Consider two decision problems.
 
-- Problem A: Does an undirected graph contain a path from s to t?
-- Problem B: Does a weighted graph contain a route from s to t costing at most B?
+- Problem $A$: Does an undirected graph contain a path from $s$ to $t$?
+- Problem $B$: Does a weighted graph contain a route from $s$ to $t$ costing at most $B$?
 
-We can transform an instance of the first problem into an instance of the second. Assign weight 1 to every edge and set the cost limit to V-1.
+We can transform an instance of the first problem into an instance of the second. Assign weight 1 to every edge and set the cost limit to $V-1$.
 
-If a path exists, there is a simple path containing at most V-1 edges. If no path exists, assigning weights to the edges cannot create one. Therefore, the transformed instance has the same yes or no answer as the original instance. We have reduced graph connectivity to a shortest-path decision problem.
+If a path exists, there is a simple path containing at most $V-1$ edges. If no path exists, assigning weights to the edges cannot create one. Therefore, the transformed instance has the same yes or no answer as the original instance. We have reduced graph connectivity to a shortest-path decision problem.
 
 ::: definition Polynomial-time reduction
-A polynomial-time reduction from decision problem A to decision problem B transforms every instance of A into an instance of B in polynomial time, preserving its yes or no answer.
+A polynomial-time reduction from decision problem $A$ to decision problem $B$ transforms every instance of $A$ into an instance of $B$ in polynomial time, preserving its yes or no answer.
 :::
 
 We write
@@ -201,7 +201,7 @@ $$
 A\leq_p B.
 $$
 
-This means that A is no harder than B under polynomial-time reductions.
+This means that $A$ is no harder than $B$ under polynomial-time reductions.
 
 ~~~tikz A solver for B can be used to solve A
 \begin{tikzpicture}
@@ -215,14 +215,14 @@ This means that A is no harder than B under polynomial-time reductions.
 \end{tikzpicture}
 ~~~
 
-If B has a polynomial-time algorithm, the reduction gives us a polynomial-time algorithm for A. The transformation must itself take polynomial time. Otherwise, it could perform the difficult computation before the solver for B is even used.
+If $B$ has a polynomial-time algorithm, the reduction gives us a polynomial-time algorithm for $A$. The transformation must itself take polynomial time. Otherwise, it could perform the difficult computation before the solver for $B$ is even used.
 
 <!-- dsa-anchor: using-reductions-to-establish-difficulty -->
 
-Suppose we already know that A is a difficult problem. If we can reduce A to B, then an efficient algorithm for B would also give us an efficient algorithm for A. This allows us to transfer a known hardness result from one problem to another.
+Suppose we already know that $A$ is a difficult problem. If we can reduce $A$ to $B$, then an efficient algorithm for $B$ would also give us an efficient algorithm for $A$. This allows us to transfer a known hardness result from one problem to another.
 
 ::: note Direction of a reduction
-To establish that a new problem B is hard, reduce a known hard problem A to B. Reducing B to A does not establish that B is hard.
+To establish that a new problem $B$ is hard, reduce a known hard problem $A$ to $B$. Reducing $B$ to $A$ does not establish that $B$ is hard.
 :::
 
 <!-- dsa-anchor: np-hard-problems -->
@@ -241,12 +241,12 @@ An NP-hard problem is therefore at least as hard as every problem in NP. It does
 A decision problem is NP-complete if it belongs to NP and is NP-hard.
 :::
 
-To establish that a decision problem B is NP-complete, we must show two things.
+To establish that a decision problem $B$ is NP-complete, we must show two things.
 
-1. B belongs to NP.
-2. A known NP-complete problem A reduces to B in polynomial time.
+1. $B$ belongs to NP.
+2. A known NP-complete problem $A$ reduces to $B$ in polynomial time.
 
-The second condition is sufficient to establish NP-hardness because reductions can be composed. Every problem in NP reduces to A, and A reduces to B. Therefore, every problem in NP also reduces to B.
+The second condition is sufficient to establish NP-hardness because reductions can be composed. Every problem in NP reduces to $A$, and $A$ reduces to $B$. Therefore, every problem in NP also reduces to $B$.
 
 <!-- dsa-anchor: why-np-completeness-matters -->
 
@@ -266,10 +266,10 @@ The Boolean satisfiability problem, usually called SAT, asks whether a Boolean f
 
 | Expression | Meaning |
 | --- | --- |
-| $x$ | x is true |
-| $\neg x$ | x is false |
-| $x\lor y$ | At least one of x and y is true |
-| $x\land y$ | Both x and y are true |
+| $x$ | $x$ is true |
+| $\neg x$ | $x$ is false |
+| $x\lor y$ | At least one of $x$ and $y$ is true |
+| $x\land y$ | Both $x$ and $y$ are true |
 
 A clause is a disjunction (OR) of literals.
 
@@ -281,9 +281,9 @@ $$
 
 It contains two clauses. For the complete formula to be true, both clauses must be true.
 
-Choose x to be false and y to be true. The first clause becomes true because y is true. The second clause becomes true because the negation of x is true.
+Choose $x$ to be false and $y$ to be true. The first clause becomes true because $y$ is true. The second clause becomes true because the negation of $x$ is true.
 
-The value of z no longer matters. We have therefore found a satisfying assignment. A formula expressed as an AND of OR clauses is in conjunctive normal form, abbreviated CNF.
+The value of $z$ no longer matters. We have therefore found a satisfying assignment. A formula expressed as an AND of OR clauses is in conjunctive normal form, abbreviated CNF.
 
 ::: definition SAT
 Given a Boolean formula, determine whether there exists an assignment of truth values that makes the formula true.
@@ -295,7 +295,7 @@ We will represent SAT instances using CNF formulas.
 
 ### Solving SAT and its complexity
 
-For n Boolean variables, there are $2^n$ possible complete assignments. We could enumerate every assignment and evaluate the formula. However, we can use backtracking to reject partial assignments before assigning every variable. Each clause can be in one of three states.
+For $n$ Boolean variables, there are $2^n$ possible complete assignments. We could enumerate every assignment and evaluate the formula. However, we can use backtracking to reject partial assignments before assigning every variable. Each clause can be in one of three states.
 
 | State | Meaning |
 | --- | --- |
@@ -327,7 +327,7 @@ FUNCTION sat(clauses,assignment)
     RETURN false
 ~~~
 
-This follows the same choose, explore and undo pattern used in our Sudoku solver. Let L be the total number of literal occurrences in the formula. Checking all clauses requires $O(L+1)$ time.
+This follows the same choose, explore and undo pattern used in our Sudoku solver. Let $L$ be the total number of literal occurrences in the formula. Checking all clauses requires $O(L+1)$ time.
 
 The search tree can contain $O(2^n)$ nodes, so repeated clause checking and variable selection give a worst-case upper bound of
 
@@ -345,7 +345,7 @@ The proof is beyond the scope of this guide. This result provides a starting poi
 
 ### Reducing SAT to clique
 
-A clique is a set of vertices in an undirected graph in which every pair of distinct vertices is connected by an edge. The clique decision problem asks whether a graph contains a clique of at least k vertices.
+A clique is a set of vertices in an undirected graph in which every pair of distinct vertices is connected by an edge. The clique decision problem asks whether a graph contains a clique of at least $k$ vertices.
 
 For example, a triangle is a clique of size three. We will transform a SAT instance into a clique instance.
 
@@ -362,19 +362,19 @@ Connect two vertices when:
 - They belong to different clauses.
 - Their literals do not contradict one another.
 
-For example, x and its negation cannot be connected. They cannot both be true in the same assignment. We now ask whether the graph contains a clique of size three.
+For example, $x$ and its negation cannot be connected. They cannot both be true in the same assignment. We now ask whether the graph contains a clique of size three.
 
 <!-- dsa-anchor: why-the-reduction-works -->
 
-Suppose the formula has m clauses.
+Suppose the formula has $m$ clauses.
 
 If the formula is satisfiable, choose one true literal from every clause.
 
 No two selected literals can contradict one another because they are all true under the same assignment.
 
-Their corresponding vertices are therefore pairwise connected and form a clique of size m.
+Their corresponding vertices are therefore pairwise connected and form a clique of size $m$.
 
-Conversely, suppose the constructed graph contains a clique of size m.
+Conversely, suppose the constructed graph contains a clique of size $m$.
 
 Vertices from the same clause are never connected.
 
@@ -414,7 +414,7 @@ The travelling salesperson problem, abbreviated TSP, imposes an additional order
 
 ### Exact algorithms for TSP
 
-Suppose the graph contains n vertices. Fix one vertex as the starting point. There are n-1 choices for the next vertex, n-2 choices for the following vertex, and so on.
+Suppose the graph contains $n$ vertices. Fix one vertex as the starting point. There are $n-1$ choices for the next vertex, $n-2$ choices for the following vertex, and so on.
 
 The number of possible orders is
 
@@ -462,9 +462,9 @@ $$
 dp[S][v]
 $$
 
-as the minimum cost of starting at vertex 0, visiting exactly the vertices in S and ending at v.
+as the minimum cost of starting at vertex 0, visiting exactly the vertices in $S$ and ending at $v$.
 
-For states containing both 0 and v, with v different from 0, the recurrence is
+For states containing both 0 and $v$, with $v$ different from 0, the recurrence is
 
 $$
 dp[S][v]
@@ -481,7 +481,7 @@ $$
 
 Other states that cannot represent a valid partial tour have infinite cost. Once every vertex has been visited, add the cost of returning to vertex 0 and select the cheapest result. This algorithm is known as the Held–Karp algorithm.
 
-There are at most $n2^n$ states, and each state considers at most n preceding vertices. Its running time is $O(n^2 2^n)$, with $O(n2^n)$ storage. This improves upon factorial enumeration, but the running time remains exponential. Dynamic programming can reduce the amount of repeated work without necessarily producing a polynomial-time algorithm.
+There are at most $n2^n$ states, and each state considers at most $n$ preceding vertices. Its running time is $O(n^2 2^n)$, with $O(n2^n)$ storage. This improves upon factorial enumeration, but the running time remains exponential. Dynamic programming can reduce the amount of repeated work without necessarily producing a polynomial-time algorithm.
 
 <!-- dsa-anchor: hamiltonian-cycles -->
 
@@ -491,9 +491,9 @@ A Hamiltonian cycle is a cycle that visits every vertex exactly once before retu
 
 <!-- dsa-anchor: reducing-hamiltonian-cycle-to-tsp -->
 
-Given an undirected graph G containing n vertices, construct a complete weighted graph on the same vertices.
+Given an undirected graph $G$ containing $n$ vertices, construct a complete weighted graph on the same vertices.
 
-For distinct vertices u and v, assign the edge weight
+For distinct vertices $u$ and $v$, assign the edge weight
 
 $$
 w(u,v)=
@@ -503,7 +503,7 @@ w(u,v)=
 \end{cases}
 $$
 
-Set the TSP decision threshold to n. Every tour contains exactly n edges, and every edge costs at least one. Therefore, a tour costs at most n if and only if every selected edge costs exactly one. These are precisely the edges that existed in the original graph. Consequently, the original graph contains a Hamiltonian cycle if and only if the constructed graph contains a tour costing at most n. Constructing the complete weight matrix requires $O(n^2)$ time and space.
+Set the TSP decision threshold to $n$. Every tour contains exactly $n$ edges, and every edge costs at least one. Therefore, a tour costs at most $n$ if and only if every selected edge costs exactly one. These are precisely the edges that existed in the original graph. Consequently, the original graph contains a Hamiltonian cycle if and only if the constructed graph contains a tour costing at most $n$. Constructing the complete weight matrix requires $O(n^2)$ time and space.
 
 We have established the polynomial-time reduction
 
@@ -531,7 +531,7 @@ For example, general Boolean satisfiability is NP-complete, but 2-SAT, where eac
 
 An approximation algorithm returns a feasible solution with a mathematical guarantee relating its quality to the optimal solution.
 
-For a minimisation problem, an approximation ratio of r means that
+For a minimisation problem, an approximation ratio of $r$ means that
 
 $$
 OPT\leq ALG\leq r\cdot OPT.

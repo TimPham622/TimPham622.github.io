@@ -65,7 +65,7 @@ Some functions still cause collisions. The purpose of choosing randomly is to co
 ~~~
 
 ::: definition Universal hashing
-A family of hash functions mapping keys to m buckets is universal if, for every fixed pair of distinct keys x and y, selecting a function uniformly at random from that family gives
+A family of hash functions mapping keys to $m$ buckets is universal if, for every fixed pair of distinct keys $x$ and $y$, selecting a function uniformly at random from that family gives
 
 $$
 \Pr[h(x)=h(y)]\leq\frac{1}{m}.
@@ -75,7 +75,7 @@ $$
 The family above has this property.
 
 ::: why Why the prime matters
-For distinct keys x and y, the values
+For distinct keys $x$ and $y$, the values
 
 $$
 r=(ax+b)\bmod P,\qquad s=(ay+b)\bmod P
@@ -83,9 +83,9 @@ $$
 
 cannot be equal: equality would imply $a(x-y)\equiv0\pmod P$, which is impossible when $P$ is prime and neither factor is zero modulo $P$.
 
-For every ordered pair of distinct residues r and s, there is exactly one choice of a and b producing those residues. We can subtract the two equations to solve for a, since the nonzero difference $x-y$ has a multiplicative inverse modulo P, then determine b.
+For every ordered pair of distinct residues $r$ and $s$, there is exactly one choice of $a$ and $b$ producing those residues. We can subtract the two equations to solve for $a$, since the nonzero difference $x-y$ has a multiplicative inverse modulo $P$, then determine $b$.
 
-The pair of residues is therefore uniform over all ordered pairs of distinct residues. Once the first residue is known, the second has P-1 possible values, of which at most $\lceil P/m\rceil-1$ map to the same bucket. Hence
+The pair of residues is therefore uniform over all ordered pairs of distinct residues. Once the first residue is known, the second has $P-1$ possible values, of which at most $\lceil P/m\rceil-1$ map to the same bucket. Hence
 
 $$
 \Pr[h(x)=h(y)]
@@ -100,7 +100,7 @@ We do not need modular inverses in the implementation; they explain why the rand
 
 In the analysis of [separate chaining and load factor](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/), we said that the expected number of other keys in the bucket of a queried key was at most $\alpha=n/m$. We can now see why a universal hash family is sufficient for this result.
 
-Suppose we store n distinct keys and query a key x. For each stored key $y\ne x$, define an indicator variable
+Suppose we store $n$ distinct keys and query a key $x$. For each stored key $y\ne x$, define an indicator variable
 
 $$
 I_y=
@@ -139,13 +139,13 @@ Bloom filters and HyperLogLog take this second approach. They deliberately disca
 
 A hash set can answer whether a key is present. To answer exactly, it must retain enough information to distinguish keys even when they collide.
 
-If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary. A Bloom filter answers membership queries using only a bit array. It has m bits, initially zero, and k hash positions for each key.
+If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary. A Bloom filter answers membership queries using only a bit array. It has $m$ bits, initially zero, and $k$ hash positions for each key.
 
 <!-- dsa-anchor: insertion-and-membership -->
 
 ### Insertion, membership and false positives
 
-To insert a key, calculate its k hash positions and set all the corresponding bits to 1.
+To insert a key, calculate its $k$ hash positions and set all the corresponding bits to 1.
 
 ~~~tikz Inserting a key whose hash positions are 1, 4 and 6
 \begin{tikzpicture}
@@ -201,11 +201,11 @@ A database can skip its full lookup when the filter returns false. If the filter
 
 <!-- dsa-anchor: deriving-the-false-positive-probability -->
 
-For this analysis, assume that each distinct key produces k independent uniform positions, with replacement, in the m-bit array. Assume that the absent query key's positions are independent of the inserted keys.
+For this analysis, assume that each distinct key produces $k$ independent uniform positions, with replacement, in the $m$-bit array. Assume that the absent query key's positions are independent of the inserted keys.
 
 Consider a particular bit. The probability that a single placement misses it is $1-1/m$.
 
-After inserting n distinct keys, there have been kn independent placements. The probability that the bit is still zero is exactly
+After inserting $n$ distinct keys, there have been kn independent placements. The probability that the bit is still zero is exactly
 
 $$
 q_0=\left(1-\frac1m\right)^{kn}
@@ -213,13 +213,13 @@ $$
 
 under this ideal model. Repeated insertions of the same key do not count as additional independent placements.
 
-For large m we can use the exponential approximation
+For large $m$ we can use the exponential approximation
 
 $$
 q_0\approx e^{-kn/m}.
 $$
 
-A particular bit is therefore one with probability $1-q_0$. A false positive occurs when all k queried positions are set. If a realised filter has s set bits, the conditional probability of a false positive for a fresh independent query is exactly $(s/m)^k$. The number s itself varies between filters.
+A particular bit is therefore one with probability $1-q_0$. A false positive occurs when all $k$ queried positions are set. If a realised filter has $s$ set bits, the conditional probability of a false positive for a fresh independent query is exactly $(s/m)^k$. The number $s$ itself varies between filters.
 
 Approximating its fraction of set bits by its expected value gives the usual expression
 
@@ -227,19 +227,19 @@ $$
 \boxed{p_{\mathrm{fp}}\approx(1-e^{-kn/m})^k}.
 $$
 
-This is an approximation, not an exact guarantee for every realised filter. It becomes useful in a suitable large-filter hashing model. The k-bit events are not generally independent after averaging over the random filter.
+This is an approximation, not an exact guarantee for every realised filter. It becomes useful in a suitable large-filter hashing model. The $k$-bit events are not generally independent after averaging over the random filter.
 
 <!-- dsa-anchor: choosing-the-size-and-number-of-hashes -->
 
-Both m and k affect the probability of a false positive. Increasing m gives the same insertions more space. Increasing k means that an absent query must match more positions, but also means that each insertion sets more bits.
+Both $m$ and $k$ affect the probability of a false positive. Increasing $m$ gives the same insertions more space. Increasing $k$ means that an absent query must match more positions, but also means that each insertion sets more bits.
 
-For a fixed positive number n of distinct keys and a fixed number m of bits, the usual approximation is minimised near
+For a fixed positive number $n$ of distinct keys and a fixed number $m$ of bits, the usual approximation is minimised near
 
 $$
 k=\frac{m}{n}\ln2.
 $$
 
-At this setting, roughly half the bits remain zero and half are one. The integer value of k is chosen near this optimum.
+At this setting, roughly half the bits remain zero and half are one. The integer value of $k$ is chosen near this optimum.
 
 ::: example Designing a Bloom filter
 For example, we expect 1000 distinct keys and allocate 10000 bits.
@@ -250,7 +250,7 @@ $$
 k=\frac{10000}{1000}\ln2\approx6.93.
 $$
 
-Choose k=7. The approximate false-positive probability is
+Choose $k=7$. The approximate false-positive probability is
 
 $$
 (1-e^{-7\cdot1000/10000})^7
@@ -262,7 +262,7 @@ This is about 0.82% for an absent query under the model. It does not mean exactl
 
 If more distinct keys are inserted than planned, the set-bit fraction increases and the error rate rises. In the extreme, every bit becomes one and every query returns possibly present.
 
-Each operation needs at most k hash computations, giving $O(k)$ time for constant-cost hashing of fixed-size keys. A packed implementation uses m bits plus its hashing parameters. Our C++ example uses `vector<bool>`; the Python example uses one byte per position for simplicity.
+Each operation needs at most $k$ hash computations, giving $O(k)$ time for constant-cost hashing of fixed-size keys. A packed implementation uses $m$ bits plus its hashing parameters. Our C++ example uses `vector<bool>`; the Python example uses one byte per position for simplicity.
 
 ~~~context
 {"title":"Fast membership checks","paragraphs":["A database or caching service can use a Bloom filter to avoid looking for records that are definitely absent. Possible matches still require checking the actual record.","Redis provides Bloom filter operations such as BF.ADD and BF.EXISTS. The filter can be configured for an expected number of entries and a target error rate."],"reference":{"label":"Redis Bloom filter documentation","url":"https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/"},"image":"servers","caption":"Computer servers mounted in racks, CSIRO ScienceImage."}
@@ -280,7 +280,7 @@ HyperLogLog (HLL) is a probabilistic structure for estimating cardinality, the n
 
 Under an ideal uniform hash model, each bit of a fixed-width hash behaves like an independent fair coin toss.
 
-A hash begins with at least r zero bits only when its first r bits are all zero (provided r does not exceed the hash width). Hence
+A hash begins with at least $r$ zero bits only when its first $r$ bits are all zero (provided $r$ does not exceed the hash width). Hence
 
 $$
 \Pr[\text{at least }r\text{ leading zeros}]
@@ -299,11 +299,11 @@ $$
 \end{tikzpicture}
 ~~~
 
-An unusually long run of zeros is unlikely to appear in a small collection of independent hashes. Observing one suggests that many distinct keys may have been seen. If the longest observed run contains r zeros, $2^r$ gives a rough scale for the number of samples. It is not a reliable estimate on its own: a small collection could contain an unusually rare hash, and a large collection might not. Repeated identifiers always produce the same hash, so repeated visits provide no new evidence about the number of distinct identifiers.
+An unusually long run of zeros is unlikely to appear in a small collection of independent hashes. Observing one suggests that many distinct keys may have been seen. If the longest observed run contains $r$ zeros, $2^r$ gives a rough scale for the number of samples. It is not a reliable estimate on its own: a small collection could contain an unusually rare hash, and a large collection might not. Repeated identifiers always produce the same hash, so repeated visits provide no new evidence about the number of distinct identifiers.
 
 <!-- dsa-anchor: from-one-observation-to-many-registers -->
 
-Instead of keeping a single maximum, HLL divides hash values among m registers, where $m=2^p$. We use p bits to choose the register. The remaining bits provide the rank, defined as one plus the number of leading zeros. Each register records the largest rank observed for its group.
+Instead of keeping a single maximum, HLL divides hash values among $m$ registers, where $m=2^p$. We use $p$ bits to choose the register. The remaining bits provide the rank, defined as one plus the number of leading zeros. Each register records the largest rank observed for its group.
 
 ~~~tikz The lowest two bits select a register and the remaining bits determine the rank
 \begin{tikzpicture}
@@ -321,18 +321,18 @@ Instead of keeping a single maximum, HLL divides hash values among m registers, 
 \end{tikzpicture}
 ~~~
 
-Register numbering uses the binary value of the selected bits. Counting leading zeros must respect the fixed width of the remaining bits, including their initial zeros. An all-zero remaining part of width b has rank b+1.
+Register numbering uses the binary value of the selected bits. Counting leading zeros must respect the fixed width of the remaining bits, including their initial zeros. An all-zero remaining part of width $b$ has rank $b+1$.
 
 Consider six-bit hashes and four registers. The two lowest bits select the register, leaving four bits for the rank.
 
 | Hash (rank bits / register bits) | Register | Rank | Registers after update |
 | --- | ---: | ---: | --- |
-| 0100 / 00 | 0 | 2 | [2, 0, 0, 0] |
-| 1010 / 01 | 1 | 1 | [2, 1, 0, 0] |
-| 0010 / 11 | 3 | 3 | [2, 1, 0, 3] |
-| 1100 / 00 | 0 | 1 | [2, 1, 0, 3] |
-| 0110 / 11 | 3 | 2 | [2, 1, 0, 3] |
-| 0100 / 00 (repeat) | 0 | 2 | [2, 1, 0, 3] |
+| `0100 / 00` | 0 | 2 | [2, 0, 0, 0] |
+| `1010 / 01` | 1 | 1 | [2, 1, 0, 0] |
+| `0010 / 11` | 3 | 3 | [2, 1, 0, 3] |
+| `1100 / 00` | 0 | 1 | [2, 1, 0, 3] |
+| `0110 / 11` | 3 | 2 | [2, 1, 0, 3] |
+| `0100 / 00` (repeat) | 0 | 2 | [2, 1, 0, 3] |
 
 There are five distinct hashes in this trace, but the registers cannot recover that exact count. Two different hashes may contribute the same register and rank, and a lower rank does not replace a higher one.
 
@@ -353,7 +353,7 @@ $$
 \widehat N=\alpha_m\frac{m^2}{\sum_{j=0}^{m-1}2^{-R_j}}.
 $$
 
-Here $R_j$ is the value of register j and $\alpha_m$ is a calibration constant (unrelated to the hash table load factor). The derivation of this estimator and the calibration constant is beyond the scope of this chapter.
+Here $R_j$ is the value of register $j$ and $\alpha_m$ is a calibration constant (unrelated to the hash table load factor). The derivation of this estimator and the calibration constant is beyond the scope of this chapter.
 
 For small cardinalities, the raw estimator can overestimate. Many registers have not been used, and these empty registers provide useful information of their own.
 
@@ -361,7 +361,7 @@ For small cardinalities, the raw estimator can overestimate. Many registers have
 
 The occupancy calculation is similar to the one we used for Bloom filters.
 
-A particular register remains empty if none of N distinct independent hash values chooses it. Let $Z$ denote the number of empty registers. Its expected value is therefore
+A particular register remains empty if none of $N$ distinct independent hash values chooses it. Let $Z$ denote the number of empty registers. Its expected value is therefore
 
 $$
 \mathbb E[Z]=m\left(1-\frac1m\right)^N
@@ -378,7 +378,7 @@ $$
 The teaching estimator below uses this correction when the raw estimate is at most 2.5m and there is at least one empty register.
 
 ::: example Estimating the count from the previous trace
-Our toy register array is [2, 1, 0, 3]. For illustration, applying the approximation $\alpha_m=0.7213/(1+1.079/m)$ at m=4 gives about 0.5681. Four registers are too few for practical HLL estimation; this is just a numerical demonstration of the formula.
+Our toy register array is [2, 1, 0, 3]. For illustration, applying the approximation $\alpha_m=0.7213/(1+1.079/m)$ at $m=4$ gives about 0.5681. Four registers are too few for practical HLL estimation; this is just a numerical demonstration of the formula.
 
 | Register | Contribution $2^{-R_j}$ |
 | ---: | ---: |
@@ -504,10 +504,10 @@ Every new node has at least one forward link, at level 0. Flip a fair coin to de
 
 | Level (index) | Probability that a node reaches it | Expected number of nodes |
 | ---: | ---: | ---: |
-| 0 | 1 | n |
-| 1 | 1/2 | n/2 |
-| 2 | 1/4 | n/4 |
-| 3 | 1/8 | n/8 |
+| 0 | 1 | $n$ |
+| 1 | $1/2$ | $n/2$ |
+| 2 | $1/4$ | $n/4$ |
+| 3 | $1/8$ | $n/8$ |
 
 This uses the same geometric probability idea as HLL, but the random outcome determines the structure's shape instead of an estimate.
 
@@ -519,7 +519,7 @@ FUNCTION random_level()
     RETURN height
 ~~~
 
-Here height counts the number of forward links. A node with height h appears on levels 0 through h-1.
+Here height counts the number of forward links. A node with height $h$ appears on levels 0 through $h-1$.
 
 <!-- dsa-anchor: insertion-and-deletion -->
 
@@ -570,9 +570,9 @@ Deleting a node requires bypassing it on every level it occupies. We must not re
 
 <!-- dsa-anchor: why-searching-is-efficient-in-expectation -->
 
-At level i, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes. To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
+At level $i$, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes. To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
 
-With a height cap chosen around $\log_2 n$ (for a suitable maximum collection size), there are logarithmically many levels and an expected constant amount of horizontal work per level. Search, insertion and deletion therefore take expected $O(\log n)$ time. The randomness does not guarantee that the list is balanced. If no nodes are promoted, searching reduces to a linear linked-list search. With L possible levels, the worst-case time is $O(n+L)$: the search moves horizontally past at most n nodes in total and drops at most L levels.
+With a height cap chosen around $\log_2 n$ (for a suitable maximum collection size), there are logarithmically many levels and an expected constant amount of horizontal work per level. Search, insertion and deletion therefore take expected $O(\log n)$ time. The randomness does not guarantee that the list is balanced. If no nodes are promoted, searching reduces to a linear linked-list search. With $L$ possible levels, the worst-case time is $O(n+L)$: the search moves horizontally past at most $n$ nodes in total and drops at most $L$ levels.
 
 The expected number of forward links for a node is
 
@@ -580,9 +580,9 @@ $$
 1+\frac12+\frac14+\cdots=2
 $$
 
-without a cap, and less than two with a finite cap. Thus expected storage is $O(n+L)$ for a maximum of L levels, including the header. In the worst case, it is $O(nL+L)$.
+without a cap, and less than two with a finite cap. Thus expected storage is $O(n+L)$ for a maximum of $L$ levels, including the header. In the worst case, it is $O(nL+L)$.
 
-The examples use a cap of 32 levels, which is sufficient for practical teaching-sized collections. Since the implementation examines every level, its search cost includes the cap. If n grows arbitrarily large with a fixed cap, the expected logarithmic bound cannot hold indefinitely. Expected performance also assumes that the operations do not adapt adversarially to the random promotion outcomes.
+The examples use a cap of 32 levels, which is sufficient for practical teaching-sized collections. Since the implementation examines every level, its search cost includes the cap. If $n$ grows arbitrarily large with a fixed cap, the expected logarithmic bound cannot hold indefinitely. Expected performance also assumes that the operations do not adapt adversarially to the random promotion outcomes.
 
 ## E. Comparing probabilistic choices
 
@@ -591,15 +591,15 @@ The structures in this chapter solve different problems.
 | Structure | Question | Result | Storage |
 | --- | --- | --- | --- |
 | Randomised hash table (chaining) | Is this key stored? | Exact | $O(n+m)$ |
-| Bloom filter | Can we rule out this key? | Definitely absent or possibly present | m bits and hash parameters, packed |
+| Bloom filter | Can we rule out this key? | Definitely absent or possibly present | $m$ bits and hash parameters, packed |
 | HyperLogLog | How many distinct keys? | Statistical estimate | $\Theta(m)$ registers |
 | Skip list | Is this key stored in an ordered collection? | Exact | Expected $O(n+L)$ |
 
-Here n counts stored distinct keys, m counts buckets, bits or registers depending on the structure, and L is the skip list level cap. A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers. A Bloom filter and HyperLogLog maintain summaries rather than the keys themselves. Their storage advantage comes from allowing a restricted form of uncertainty: one-sided membership error or an approximate distinct count. The appropriate choice depends on what the program actually needs to know.
+Here $n$ counts stored distinct keys, $m$ counts buckets, bits or registers depending on the structure, and $L$ is the skip list level cap. A randomised hash table and a skip list maintain the original keys. Randomness affects their performance, not the correctness of their membership answers. A Bloom filter and HyperLogLog maintain summaries rather than the keys themselves. Their storage advantage comes from allowing a restricted form of uncertainty: one-sided membership error or an approximate distinct count. The appropriate choice depends on what the program actually needs to know.
 
 ## F. Implementations
 
-Each language block contains all four examples and a self-contained test block. The universal hash example uses integer keys in the range $0\leq x<P$, with a fixed prime $P=2147483647$ and $1\leq m\leq P$. Its products fit in unsigned 64-bit arithmetic. Bloom and HLL accept nonnegative integer keys representable in 64 bits. Bloom requires positive m and k. Both use a fixed 64-bit mixing function, built from bit shifts, XOR and multiplication, to spread input bits. Unsigned arithmetic wraps modulo $2^{64}$ in C++; in Python we explicitly apply a 64-bit mask to obtain the same result.
+Each language block contains all four examples and a self-contained test block. The universal hash example uses integer keys in the range $0\leq x<P$, with a fixed prime $P=2147483647$ and $1\leq m\leq P$. Its products fit in unsigned 64-bit arithmetic. Bloom and HLL accept nonnegative integer keys representable in 64 bits. Bloom requires positive $m$ and $k$. Both use a fixed 64-bit mixing function, built from bit shifts, XOR and multiplication, to spread input bits. Unsigned arithmetic wraps modulo $2^{64}$ in C++; in Python we explicitly apply a 64-bit mask to obtain the same result.
 
 The mixing function uses unsigned wraparound to spread changes across the hash bits. Its particular constants are not part of the mathematical derivations. The code is a practical teaching example, not a cryptographic hash or a proof of independent uniform hashing. Bloom derives several positions by mixing differently salted versions of the same key. These are deterministic, not proven independent random hash functions. HLL uses one consistent hash for all summaries so they can be merged.
 

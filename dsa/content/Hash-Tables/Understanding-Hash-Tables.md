@@ -66,26 +66,26 @@ The school register is an example of a map: each student ID has an associated lo
 
 Here is the interface we will use throughout the chapter. The notation is independent of any language.
 
-An API is a list of operations that a program makes available to other code. Here, PUT means "store this value under this key", and GET means "give me the value for this key". These names are pseudocode; the real library names are introduced in the implementation lesson.
+An API is a list of operations that a program makes available to other code. Here, `PUT` means "store this value under this key", and `GET` means "give me the value for this key". These names are pseudocode; the real library names are introduced in the implementation lesson.
 
 | Map operation | Meaning |
 | --- | --- |
-| CREATE() | Make an empty map |
-| PUT(key, value) | Insert a new key or replace its value |
-| GET(key) | Retrieve the associated value, or `NOT_FOUND` |
-| CONTAINS(key) | Test whether the key exists |
-| REMOVE(key) | Remove the entry; return whether it was present |
-| SIZE() | Return the number of distinct keys |
-| ITERATE() | Visit each key-value association once |
+| `CREATE()` | Make an empty map |
+| `PUT(key, value)` | Insert a new key or replace its value |
+| `GET(key)` | Retrieve the associated value, or `NOT_FOUND` |
+| `CONTAINS(key)` | Test whether the key exists |
+| `REMOVE(key)` | Remove the entry; return whether it was present |
+| `SIZE()` | Return the number of distinct keys |
+| `ITERATE()` | Visit each key-value association once |
 
 | Set operation | Meaning |
 | --- | --- |
-| CREATE() | Make an empty set |
-| ADD(key) | Store the key if absent |
-| CONTAINS(key) | Test membership |
-| REMOVE(key) | Remove the key if present |
-| SIZE() | Count distinct keys |
-| ITERATE() | Visit the keys |
+| `CREATE()` | Make an empty set |
+| `ADD(key)` | Store the key if absent |
+| `CONTAINS(key)` | Test membership |
+| `REMOVE(key)` | Remove the key if present |
+| `SIZE()` | Count distinct keys |
+| `ITERATE()` | Visit the keys |
 
 We use `NOT_FOUND` as a special result distinct from any valid value. An implementation may use an optional value, a missing-key error or a caller-supplied default instead. Do not confuse an absent entry with an entry containing zero.
 
@@ -106,12 +106,12 @@ Solution
 
 | Operation | Resulting associations or returned value |
 | --- | --- |
-| PUT(12, 31) | 12 maps to 31 |
-| PUT(19, 42) | 12 maps to 31; 19 maps to 42 |
-| PUT(12, 50) | 12 maps to 50; 19 maps to 42 |
-| GET(12) | 50 |
-| CONTAINS(26) | false |
-| REMOVE(19) | true; only 12 maps to 50 |
+| `PUT(12, 31)` | 12 maps to 31 |
+| `PUT(19, 42)` | 12 maps to 31; 19 maps to 42 |
+| `PUT(12, 50)` | 12 maps to 50; 19 maps to 42 |
+| `GET(12)` | 50 |
+| `CONTAINS(26)` | `false` |
+| `REMOVE(19)` | `true`; only 12 maps to 50 |
 
 The final size is 1. Updating key 12 did not create a second entry.
 :::

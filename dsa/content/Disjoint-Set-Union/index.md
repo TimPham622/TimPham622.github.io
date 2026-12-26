@@ -54,8 +54,8 @@ A disjoint-set union structure (DSU), also called union-find, maintains a partit
 
 | Operation | Purpose |
 | --- | --- |
-| `find(x)` | Return the representative of the group containing x. |
-| `union(a,b)` | Merge the groups containing a and b. |
+| `find(x)` | Return the representative of the group containing $x$. |
+| `union(a,b)` | Merge the groups containing $a$ and $b$. |
 
 Two elements belong to the same group precisely when
 
@@ -92,7 +92,7 @@ The corresponding parent array is
 {"values":[0,0,0,3,3,5]}
 ~~~
 
-An element x is a root when
+An element $x$ is a root when
 
 $$
 \operatorname{parent}[x]=x.
@@ -208,7 +208,7 @@ The cost of finding a representative depends on how many parent references we mu
 \end{tikzpicture}
 ~~~
 
-Both trees represent the same group. However, finding a representative in the second tree may require following every parent reference. With n elements, an unbalanced representative tree can have height n-1, giving a worst-case search time of $O(n)$.
+Both trees represent the same group. However, finding a representative in the second tree may require following every parent reference. With $n$ elements, an unbalanced representative tree can have height $n-1$, giving a worst-case search time of $O(n)$.
 
 ### Attaching the smaller group
 
@@ -264,7 +264,7 @@ FUNCTION union(a,b)
 
 Only the sizes stored at representatives need to be correct.
 
-To obtain the size of the group containing x, use
+To obtain the size of the group containing $x$, use
 
 ~~~pseudocode
 RETURN size[find(x)]
@@ -272,13 +272,13 @@ RETURN size[find(x)]
 
 ### Why the depth stays logarithmic
 
-Consider an arbitrary element x.
+Consider an arbitrary element $x$.
 
 Its depth increases only when the root of its group is attached beneath another root.
 
-Suppose its group contains s elements immediately before such a merge.
+Suppose its group contains $s$ elements immediately before such a merge.
 
-Under union by size, the other group contains at least s elements.
+Under union by size, the other group contains at least $s$ elements.
 
 The combined group therefore contains at least
 
@@ -288,7 +288,7 @@ $$
 
 elements.
 
-Every time the depth of x increases, the size of its group at least doubles.
+Every time the depth of $x$ increases, the size of its group at least doubles.
 
 ~~~tikz Minimum group size after successive increases in depth
 \begin{tikzpicture}
@@ -305,7 +305,7 @@ Every time the depth of x increases, the size of its group at least doubles.
 \end{tikzpicture}
 ~~~
 
-After k increases in depth, the group must contain at least
+After $k$ increases in depth, the group must contain at least
 
 $$
 2^k
@@ -313,7 +313,7 @@ $$
 
 elements.
 
-Since there are only n elements in the entire collection,
+Since there are only $n$ elements in the entire collection,
 
 $$
 2^k\leq n.
@@ -451,7 +451,7 @@ Union by size limits how much the parent trees can grow. Path compression shorte
 
 As explained in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/), amortised analysis considers the total cost of a sequence of operations. A particular search may still need to follow several parent references. However, that search compresses its path, reducing the work needed by later searches.
 
-When union by size and path compression are combined, a sequence of m operations on n elements takes
+When union by size and path compression are combined, a sequence of $m$ operations on $n$ elements takes
 
 $$
 O(n+m\alpha(n))
@@ -483,7 +483,7 @@ FOR EACH (u,v) IN edges
         groups ← groups - 1
 ~~~
 
-Initially, every vertex belongs to its own component, so there are V groups. Every successful union reduces the number of groups by exactly one.
+Initially, every vertex belongs to its own component, so there are $V$ groups. Every successful union reduces the number of groups by exactly one.
 
 | Edge added | Groups after addition | Number of groups |
 | --- | --- | ---: |
@@ -669,7 +669,7 @@ assert(compression.groups == 1);
 }
 ~~~
 
-The constructor creates n independent groups. The `unite` function first finds the representatives. If they differ, it attaches the smaller group to the larger group and decreases the group count. The name `unite` is used because `union` is a reserved keyword in C++.
+The constructor creates $n$ independent groups. The `unite` function first finds the representatives. If they differ, it attaches the smaller group to the larger group and decreases the group count. The name `unite` is used because `union` is a reserved keyword in C++.
 
 ### Python
 
@@ -750,7 +750,7 @@ assert compression.parent[3] == 0
 assert compression.groups == 1
 ~~~
 
-Both implementations use integer identifiers from 0 to n-1. The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.
+Both implementations use integer identifiers from 0 to $n-1$. The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.
 
 <!-- dsa-anchor: complexity -->
 

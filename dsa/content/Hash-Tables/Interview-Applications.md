@@ -39,7 +39,7 @@ For the input `[6, 2, 8, 2]`:
 | 6 | Empty | Add 6 |
 | 2 | 6 | Add 2 |
 | 8 | 2, 6 | Add 8 |
-| 2 | 2, 6, 8 | Already present; return true |
+| 2 | 2, 6, 8 | Already present; return `true` |
 
 The displayed order of the set is only for readability.
 
@@ -101,26 +101,26 @@ class Solution:
 
 [LeetCode 242 — Valid Anagram (Easy)](https://leetcode.com/problems/valid-anagram/)
 
-Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order. In other words, every character must occur the same number of times in both strings. The strings "aab" and "aba" qualify; "aab" and "abb" do not, even though both contain the letters a and $b$.
+Determine whether two strings consist of the same characters with the same multiplicities, possibly in a different order. In other words, every character must occur the same number of times in both strings. The strings `"aab"` and `"aba"` qualify; `"aab"` and `"abb"` do not, even though both contain the letters $a$ and $b$.
 
 Unlike Contains Duplicate, knowing whether a character exists is not enough. Two strings may contain the same distinct characters but have different numbers of occurrences. We therefore associate each character with a count using a map.
 
 ::: solution Solution — Valid Anagram
 If two strings have different lengths, they cannot be anagrams. Otherwise, count how many times each character occurs in the first string. Decrease the corresponding count for each character in the second string.
 
-For the strings "baba" and "abba":
+For the strings `"baba"` and `"abba"`:
 
-| Step | Count of a | Count of $b$ |
+| Step | Count of $a$ | Count of $b$ |
 | --- | --- | --- |
-| After counting baba | 2 | 2 |
-| Read a | 1 | 2 |
+| After counting `baba` | 2 | 2 |
+| Read $a$ | 1 | 2 |
 | Read $b$ | 1 | 1 |
 | Read $b$ | 1 | 0 |
-| Read a | 0 | 0 |
+| Read $a$ | 0 | 0 |
 
 If a requested character is absent or its count is already zero, the second string contains too many copies of it. With equal lengths, successfully subtracting every character leaves every count at zero.
 
-For example, if we compare "aab" with "abb", the first string produces counts a: 2 and $b$: 1. The second string uses one a and one $b$. When we encounter its second $b$, the count for $b$ is already zero. We can return false immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.
+For example, if we compare `"aab"` with `"abb"`, the first string produces counts $a$: 2 and $b$: 1. The second string uses one $a$ and one $b$. When we encounter its second $b$, the count for $b$ is already zero. We can return `false` immediately. A set alone cannot distinguish these two strings because both have the same distinct characters.
 
 ~~~pseudocode
 FUNCTION is_anagram(s, t)
@@ -330,10 +330,10 @@ We maintain a window containing no repeated characters. When a character enters 
 
 | Character added | Window after shrinking | Frequency map | Length |
 | --- | --- | --- | --- |
-| a | a | a: 1 | 1 |
-| b | ab | a: 1, b: 1 | 2 |
-| c | abc | a: 1, b: 1, c: 1 | 3 |
-| a | bca | a: 1, b: 1, c: 1 | 3 |
+| `a` | `a` | `a: 1` | 1 |
+| `b` | `ab` | `a: 1, b: 1` | 2 |
+| `c` | `abc` | `a: 1, b: 1, c: 1` | 3 |
+| `a` | `bca` | `a: 1, b: 1, c: 1` | 3 |
 
 The longest valid window has length 3.
 

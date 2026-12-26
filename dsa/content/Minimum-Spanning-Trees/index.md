@@ -33,7 +33,7 @@ We do not need every edge to keep the graph connected. An edge belonging to a cy
 A spanning tree of a connected undirected graph is a subgraph that contains every vertex, is connected and contains no cycles.
 :::
 
-As shown in [Tree structure](/DSA-Guide/Trees/Structure/), a tree containing V vertices has exactly V-1 edges. Different spanning trees can have different total weights.
+As shown in [Tree structure](/DSA-Guide/Trees/Structure/), a tree containing $V$ vertices has exactly $V-1$ edges. Different spanning trees can have different total weights.
 
 ~~~tikz Two spanning trees of the same graph with different total costs
 \begin{tikzpicture}
@@ -69,7 +69,7 @@ As shown in [Tree structure](/DSA-Guide/Trees/Structure/), a tree containing V v
 A minimum spanning tree (MST) is a spanning tree whose total edge weight is as small as possible.
 :::
 
-For a spanning tree T, its total weight is
+For a spanning tree $T$, its total weight is
 
 $$
 w(T)=\sum_{e\in T}w(e).
@@ -96,7 +96,7 @@ In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we established that a gre
 ### Cuts
 
 ::: definition Cut
-A cut divides the vertices of a graph into two nonempty, disjoint sets S and V \ S.
+A cut divides the vertices of a graph into two nonempty, disjoint sets $S$ and $V\setminus S$.
 
 An edge crosses the cut if its endpoints belong to different sides.
 :::
@@ -132,13 +132,13 @@ Suppose we have already selected some edges that belong to a minimum spanning tr
 
 Choose a cut that none of these selected edges crosses.
 
-Let e be a minimum-weight edge crossing that cut.
+Let $e$ be a minimum-weight edge crossing that cut.
 
-We want to show that e can be added without excluding every optimal solution.
+We want to show that $e$ can be added without excluding every optimal solution.
 
-Take a minimum spanning tree T containing all previously selected edges.
+Take a minimum spanning tree $T$ containing all previously selected edges.
 
-If T already contains e, the choice is safe. Otherwise, adding e to T creates exactly one cycle.
+If $T$ already contains $e$, the choice is safe. Otherwise, adding $e$ to $T$ creates exactly one cycle.
 
 ~~~tikz Adding the cheaper crossing edge creates a cycle
 \begin{tikzpicture}
@@ -160,7 +160,7 @@ If T already contains e, the choice is safe. Otherwise, adding e to T creates ex
 \end{tikzpicture}
 ~~~
 
-Because e crosses the cut, the cycle must contain another crossing edge f that returns to the original side. Remove f.
+Because $e$ crosses the cut, the cycle must contain another crossing edge $f$ that returns to the original side. Remove $f$.
 
 The graph remains connected and no longer contains the cycle, so it is again a spanning tree.
 
@@ -170,7 +170,7 @@ $$
 w(T')=w(T)+w(e)-w(f).
 $$
 
-Since e was a cheapest crossing edge,
+Since $e$ was a cheapest crossing edge,
 
 $$
 w(e)\leq w(f).
@@ -184,7 +184,7 @@ $$
 
 The original tree was already optimal, so the replacement tree must also be optimal.
 
-Furthermore, removing f does not undo an earlier choice, because none of the previously selected edges crosses this cut.
+Furthermore, removing $f$ does not undo an earlier choice, because none of the previously selected edges crosses this cut.
 
 ::: definition Cut property
 If a cut is not crossed by any previously selected edge, a minimum-weight edge crossing that cut is safe to add, provided the previously selected edges belong to some minimum spanning tree.
@@ -215,12 +215,12 @@ Return to the graph from Section A.
 | Edge | Weight | Decision | Number of components |
 | --- | ---: | --- | ---: |
 | Initial state | — | — | 4 |
-| A–B | 1 | Accept | 3 |
-| A–C | 2 | Accept | 2 |
-| B–C | 3 | Reject | 2 |
-| B–D | 4 | Accept | 1 |
+| $A\text{–}B$ | 1 | Accept | 3 |
+| $A\text{–}C$ | 2 | Accept | 2 |
+| $B\text{–}C$ | 3 | Reject | 2 |
+| $B\text{–}D$ | 4 | Accept | 1 |
 
-The edge B–C is rejected because A, B and C already belong to the same component.
+The edge $B\text{–}C$ is rejected because $A$, $B$ and $C$ already belong to the same component.
 
 ~~~tikz The third edge would create a cycle and is rejected
 \begin{tikzpicture}
@@ -246,7 +246,7 @@ The edge B–C is rejected because A, B and C already belong to the same compone
 \end{tikzpicture}
 ~~~
 
-After accepting B–D, all vertices belong to one component. The selected edges form a minimum spanning tree.
+After accepting $B\text{–}D$, all vertices belong to one component. The selected edges form a minimum spanning tree.
 
 ~~~tikz The completed minimum spanning tree
 \begin{tikzpicture}
@@ -271,17 +271,17 @@ After accepting B–D, all vertices belong to one component. The selected edges 
 
 <!-- dsa-anchor: why-the-choice-is-safe -->
 
-Suppose Kruskal is considering an edge e joining two different components.
+Suppose Kruskal is considering an edge $e$ joining two different components.
 
-Let S contain all vertices in the component of one endpoint.
+Let $S$ contain all vertices in the component of one endpoint.
 
-No previously accepted edge crosses the boundary of S. Otherwise, that edge would already have merged S with another component. The current edge e crosses this cut.
+No previously accepted edge crosses the boundary of $S$. Otherwise, that edge would already have merged $S$ with another component. The current edge $e$ crosses this cut.
 
 There cannot be a strictly cheaper crossing edge that was skipped earlier. Any earlier edge crossing the current cut would also have joined different components when it was examined, because components only merge and never split.
 
-It would therefore have been accepted. Consequently, e is a minimum-weight edge crossing this cut.
+It would therefore have been accepted. Consequently, $e$ is a minimum-weight edge crossing this cut.
 
-The cut property establishes that accepting e is safe.
+The cut property establishes that accepting $e$ is safe.
 
 <!-- dsa-anchor: the-algorithm -->
 
@@ -309,15 +309,15 @@ FUNCTION kruskal(V,edges)
     RETURN (total,chosen)
 ~~~
 
-The algorithm stops when all vertices belong to one component. Every successful union reduces the component count by one, so a completed spanning tree contains exactly V-1 accepted edges.
+The algorithm stops when all vertices belong to one component. Every successful union reduces the component count by one, so a completed spanning tree contains exactly $V-1$ accepted edges.
 
 <!-- dsa-anchor: time-and-space -->
 
 ### Complexity and disconnected graphs
 
-Initialising DSU takes $\Theta(V)$ time. Sorting E edges takes $O(E\log(E+1))$ time.
+Initialising DSU takes $\Theta(V)$ time. Sorting $E$ edges takes $O(E\log(E+1))$ time.
 
-Processing the edges requires at most E union operations, with a total amortised cost of
+Processing the edges requires at most $E$ union operations, with a total amortised cost of
 
 $$
 O(E\alpha(V)).
@@ -347,7 +347,7 @@ Kruskal considers edges throughout the entire graph, gradually merging separate 
 
 ### Growing the tree
 
-Let S be the set of vertices already included. Every candidate edge crosses the cut between S and the remaining vertices.
+Let $S$ be the set of vertices already included. Every candidate edge crosses the cut between $S$ and the remaining vertices.
 
 ~~~tikz Prim selects the cheapest edge leaving the included vertices
 \begin{tikzpicture}
@@ -372,15 +372,15 @@ Let S be the set of vertices already included. Every candidate edge crosses the 
 \end{tikzpicture}
 ~~~
 
-Starting at A, the choices are:
+Starting at $A$, the choices are:
 
 | Included vertices | Selected edge | Weight |
 | --- | --- | ---: |
-| A | A–B | 1 |
-| A, B | A–C | 2 |
-| A, B, C | B–D | 4 |
+| $A$ | $A\text{–}B$ | 1 |
+| $A$, $B$ | $A\text{–}C$ | 2 |
+| $A$, $B$, $C$ | $B\text{–}D$ | 4 |
 
-Every selected edge introduces exactly one new vertex. It therefore cannot create a cycle. All previously selected edges lie entirely inside S. None crosses its boundary. The cheapest edge leaving S is consequently safe by the cut property.
+Every selected edge introduces exactly one new vertex. It therefore cannot create a cycle. All previously selected edges lie entirely inside $S$. None crosses its boundary. The cheapest edge leaving $S$ is consequently safe by the cut property.
 
 <!-- dsa-anchor: maintaining-candidate-edges -->
 
@@ -394,7 +394,7 @@ $$
 
 An entry may become unnecessary while it waits in the heap.
 
-For example, after accepting A–C, the previously inserted edge B–C no longer leads to a new vertex. We can leave this entry in the heap and skip it when removed. This resembles the lazy-heap approach used in Dijkstra's algorithm.
+For example, after accepting $A\text{–}C$, the previously inserted edge $B\text{–}C$ no longer leads to a new vertex. We can leave this entry in the heap and skip it when removed. This resembles the lazy-heap approach used in Dijkstra's algorithm.
 
 <!-- dsa-anchor: the-algorithm-2 -->
 

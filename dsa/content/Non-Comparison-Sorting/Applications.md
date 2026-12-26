@@ -75,10 +75,10 @@ class Solution:
 
 [LeetCode 215 — Medium](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
-Find the kth largest value, counting equal occurrences separately.
+Find the $k$th largest value, counting equal occurrences separately.
 
 ::: solution Solution
-The kth largest is the element at zero-based position $n-k$ in ascending order. Partition around a pivot and discard the region that cannot contain that position. For `[4,1,4,7,2]` and $k=2$ the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See [Quickselect](/DSA-Guide/Efficient-Sorting/#c-quickselect).
+The $k$th largest is the element at zero-based position $n-k$ in ascending order. Partition around a pivot and discard the region that cannot contain that position. For `[4,1,4,7,2]` and $k=2$ the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See [Quickselect](/DSA-Guide/Efficient-Sorting/#c-quickselect).
 
 ~~~pseudocode
 target ← LENGTH(a)-k

@@ -13,7 +13,7 @@ In the [Array patterns lesson](/DSA-Guide/Arrays/Patterns/), we used two pointer
 
 Read and write pointers let us update a sequence in place.
 
-In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself. I'll use read for the next entry we're inspecting and write for the next position in the result. Everything before write already belongs to the answer. When we encounter a new value, copy it into that position and advance write. If it's a repeat, just move read.
+In the pair-sum example we moved the two indices towards one another, but there's no reason they have to move in opposite directions. Take the sorted array `[1,1,2,2,4]`. We want to remove the repeated values in the array itself. I'll use `read` for the next entry we're inspecting and `write` for the next position in the result. Everything before `write` already belongs to the answer. When we encounter a new value, copy it into that position and advance `write`. If it's a repeat, just move `read`.
 
 ~~~array
 {"values":[1,1,2,2,4],"highlight":[1],"caption":"The second 1 is a duplicate. Read moves; write stays."}
@@ -41,24 +41,24 @@ FUNCTION unique_prefix(a)
     RETURN write
 ~~~
 
-The returned length tells us how much of the array is meaningful; the remaining entries are not part of the answer. We never overwrite a value that has not been read, because write is at most read. Time is linear and extra space is constant. The same read/write idea can filter out unwanted values or move zeroes to the end while preserving other values.
+The returned length tells us how much of the array is meaningful; the remaining entries are not part of the answer. We never overwrite a value that has not been read, because `write` is at most `read`. Time is linear and extra space is constant. The same read/write idea can filter out unwanted values or move zeroes to the end while preserving other values.
 
 ## B. Variable-size sliding windows
 
 A variable-size window expands or shrinks to satisfy a condition.
 
-Find the longest substring without repeated characters. Start with lowercase English letters, so an array of 26 counters can record how many times each letter occurs. Counter zero belongs to a, counter one to b, and so on. No hash table is needed.
+Find the longest substring without repeated characters. Start with lowercase English letters, so an array of 26 counters can record how many times each letter occurs. Counter zero belongs to `a`, counter one to `b`, and so on. No hash table is needed.
 
 A straightforward method starts at each character, then extends to the right until a character repeats. There can be up to $n$ extensions for each of $n$ starting positions, giving $O(n^2)$ time if the alphabet is allowed to grow with the input. Much of the work is repeated between neighbouring starting positions.
 
-Instead, keep the current valid window. For "abca", add a, b and c. Adding the last a gives two occurrences of a, so remove characters from the left until the duplicate is gone. The window "bca" is now the longest valid window ending at that position.
+Instead, keep the current valid window. For `"abca"`, add `a`, `b` and `c`. Adding the last `a` gives two occurrences of `a`, so remove characters from the left until the duplicate is gone. The window `"bca"` is now the longest valid window ending at that position.
 
-| Right index | Added | Counts of a, b, c before repair | Removed | Window after repair | Best length |
+| Right index | Added | Counts of `a`, `b`, `c` before repair | Removed | Window after repair | Best length |
 | ---: | --- | --- | --- | --- | ---: |
-| 0 | a | 1, 0, 0 | None | a | 1 |
-| 1 | b | 1, 1, 0 | None | ab | 2 |
-| 2 | c | 1, 1, 1 | None | abc | 3 |
-| 3 | a | 2, 1, 1 | a | bca | 3 |
+| 0 | `a` | 1, 0, 0 | None | `a` | 1 |
+| 1 | `b` | 1, 1, 0 | None | `ab` | 2 |
+| 2 | `c` | 1, 1, 1 | None | `abc` | 3 |
+| 3 | `a` | 2, 1, 1 | `a` | `bca` | 3 |
 
 ~~~pseudocode
 FUNCTION longest_unique(s)
@@ -200,7 +200,7 @@ FUNCTION rectangle(r1,c1,r2,c2)
     RETURN P[r2][c2]-P[r1][c2]-P[r2][c1]+P[r1][c1]
 ~~~
 
-Adding the totals above and to the left counts the upper-left overlap twice, so subtract it once. For a query, begin with the large prefix ending at (r2,c2), remove the rows above and columns to the left, then add back the corner removed twice. Both endpoints use the same half-open convention as one-dimensional prefix sums.
+Adding the totals above and to the left counts the upper-left overlap twice, so subtract it once. For a query, begin with the large prefix ending at `(r2,c2)`, remove the rows above and columns to the left, then add back the corner removed twice. Both endpoints use the same half-open convention as one-dimensional prefix sums.
 
 ~~~tikz A rectangle query is the large prefix minus its top and left strips plus their overlap
 \begin{tikzpicture}

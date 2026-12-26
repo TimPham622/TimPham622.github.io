@@ -66,11 +66,11 @@ to denote the number of vertices and edges.
 
 | Term | Meaning | Example |
 | --- | --- | --- |
-| Vertex (node) | An individual object in the graph. | B |
+| Vertex (node) | An individual object in the graph. | $B$ |
 | Edge | A connection between two vertices. | AB |
-| Neighbours | Vertices joined directly by an edge. | A and B |
-| Degree | The number of edges incident to a vertex. | B has degree 3. |
-| Isolated vertex | A vertex with no incident edges. | E |
+| Neighbours | Vertices joined directly by an edge. | $A$ and $B$ |
+| Degree | The number of edges incident to a vertex. | $B$ has degree 3. |
+| Isolated vertex | A vertex with no incident edges. | $E$ |
 
 For now, assume that every connection works in both directions, no vertex connects to itself, and there is at most one edge between each pair of vertices. This is called a simple undirected graph.
 
@@ -147,15 +147,15 @@ For an undirected graph, the pairs $(A,B)$ and $(B,A)$ represent the same edge. 
 
 <!-- dsa-anchor: representing-vertices -->
 
-An edge list alone does not necessarily identify every vertex. In our example, E does not appear in any edge. We must therefore store the vertex information separately. When vertices have consecutive integer indices, the vertex count is sufficient.
+An edge list alone does not necessarily identify every vertex. In our example, $E$ does not appear in any edge. We must therefore store the vertex information separately. When vertices have consecutive integer indices, the vertex count is sufficient.
 
 | Label | Index |
 | --- | ---: |
-| A | 0 |
-| B | 1 |
-| C | 2 |
-| D | 3 |
-| E | 4 |
+| $A$ | 0 |
+| $B$ | 1 |
+| $C$ | 2 |
+| $D$ | 3 |
+| $E$ | 4 |
 
 The graph can then be represented as
 
@@ -168,14 +168,14 @@ Even though index 4 does not appear in the edge list, the vertex count tells us 
 
 <!-- dsa-anchor: finding-neighbours -->
 
-We want to find every neighbour of B. We must examine each edge and determine whether B is one of its endpoints.
+We want to find every neighbour of $B$. We must examine each edge and determine whether $B$ is one of its endpoints.
 
 | Edge examined | Neighbour found |
 | --- | --- |
-| AB | A |
-| AC | None |
-| BC | C |
-| BD | D |
+| $AB$ | $A$ |
+| $AC$ | None |
+| $BC$ | $C$ |
+| $BD$ | $D$ |
 
 ~~~pseudocode
 FUNCTION neighbours(edges,u)
@@ -248,9 +248,9 @@ A row represents a starting vertex. A column represents a destination vertex.
 
 For example:
 
-- `M[0][2] = 1` means A is connected to C.
-- `M[2][3] = 0` means C is not connected to D.
-- Every entry in row 4 is zero because E is isolated.
+- `M[0][2] = 1` means $A$ is connected to $C$.
+- `M[2][3] = 0` means $C$ is not connected to $D$.
+- Every entry in row 4 is zero because $E$ is isolated.
 
 <!-- dsa-anchor: properties-of-the-matrix -->
 
@@ -278,7 +278,7 @@ $$
 \deg(u)=\sum_{v=0}^{V-1}M[u][v].
 $$
 
-For example, row B contains three ones, so B has degree 3.
+For example, row $B$ contains three ones, so $B$ has degree 3.
 
 <!-- dsa-anchor: constructing-the-matrix -->
 
@@ -356,7 +356,7 @@ Each product equals 1 precisely when both edges $u\to k$ and $k\to v$ exist. The
 \end{tikzpicture}
 ~~~
 
-There is exactly one two-edge walk from A to D:
+There is exactly one two-edge walk from $A$ to $D$:
 
 $$
 A\to B\to D.
@@ -465,11 +465,11 @@ For our example graph,
 
 | Vertex | Degree |
 | --- | ---: |
-| A | 2 |
-| B | 3 |
-| C | 2 |
-| D | 1 |
-| E | 0 |
+| $A$ | 2 |
+| $B$ | 3 |
+| $C$ | 2 |
+| $D$ | 1 |
+| $E$ | 0 |
 | Total | 8 |
 
 The graph contains four edges but eight neighbour entries.
@@ -686,9 +686,9 @@ The outdegree is the number of edges leaving it.
 
 | Vertex | Indegree | Outdegree |
 | --- | ---: | ---: |
-| A | 0 | 2 |
-| B | 1 | 1 |
-| C | 2 | 0 |
+| $A$ | 0 | 2 |
+| $B$ | 1 | 1 |
+| $C$ | 2 | 0 |
 
 Every directed edge contributes one to an outdegree and one to an indegree.
 
@@ -728,7 +728,7 @@ A weighted graph associates a numerical value, called a weight, with each edge.
 
 The weight becomes part of the stored edge information.
 
-| Representation | Edge from A to B with weight 5 |
+| Representation | Edge from $A$ to $B$ with weight 5 |
 | --- | --- |
 | Edge list | `(A,B,5)` |
 | Adjacency list | `adj[A]` contains `(B,5)` |
@@ -768,7 +768,7 @@ In an unweighted adjacency matrix, zero represents a missing edge. This conventi
 \end{tikzpicture}
 ~~~
 
-Here a dash represents a missing edge. The zero in row B, column C represents an existing edge with weight zero. Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
+Here a dash represents a missing edge. The zero in row $B$, column $C$ represents an existing edge with weight zero. Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
 
 <!-- dsa-anchor: direction-and-weight-are-independent -->
 

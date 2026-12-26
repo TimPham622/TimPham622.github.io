@@ -544,7 +544,7 @@ As with reading and searching, we visit each node once. Each iteration performs 
 
 ## G. Implementations
 
-The methods below use zero-based indices. Read, insert and erase report invalid indices without changing the list. Search returns the first matching index or -1. Both implementations keep head, tail and a size count. C++ uses optional integers for missing reads and removals; Python uses `None`. The C++ `list` owns its nodes, deletes them on removal and destruction, and disables copying to avoid sharing ownership accidentally.
+The methods below use zero-based indices. Read, insert and erase report invalid indices without changing the list. Search returns the first matching index or `-1`. Both implementations keep head, tail and a size count. C++ uses optional integers for missing reads and removals; Python uses `None`. The C++ `list` owns its nodes, deletes them on removal and destruction, and disables copying to avoid sharing ownership accidentally.
 
 ### C++17
 

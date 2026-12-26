@@ -380,10 +380,10 @@ The final condition means that no compatible pair of resting orders remains in t
 
 Let:
 
-- N be the number of resting orders.
-- P be the number of distinct resting price levels across both sides.
-- T be the number of trades produced by one submission.
-- U be the total number of previously accepted order IDs.
+- $N$ be the number of resting orders.
+- $P$ be the number of distinct resting price levels across both sides.
+- $T$ be the number of trades produced by one submission.
+- $U$ be the total number of previously accepted order IDs.
 
 The cost of processing an order depends on how many resting orders it matches and how we maintain the price levels.
 
@@ -434,7 +434,7 @@ in the worst case over price-level insertion positions.
 
 <!-- dsa-anchor: storage -->
 
-The book stores N resting orders and P price levels. The ID set stores U previously accepted identifiers.
+The book stores $N$ resting orders and $P$ price levels. The ID set stores $U$ previously accepted identifiers.
 
 The total retained storage is
 

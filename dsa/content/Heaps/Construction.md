@@ -142,7 +142,7 @@ Are both trees valid max-heaps?
 
 Solution
 
-Tree A is a valid max-heap. Tree B is not. Although its root contains the largest value, the parent 5 is smaller than its child 9. The heap property must hold throughout the entire tree.
+Tree $A$ is a valid max-heap. Tree $B$ is not. Although its root contains the largest value, the parent 5 is smaller than its child 9. The heap property must hold throughout the entire tree.
 :::
 
 <!-- dsa-anchor: min-heaps -->
@@ -1013,7 +1013,7 @@ assert is_max_heap(negative)
 assert negative[0] == -1
 ~~~
 
-Python's `range(start, stop, step)` excludes the stopping value. Using a stopping value of -1 and a step of -1 allows the loop to process index 0 before terminating. The list is mutable, so both functions modify the original list.
+Python's `range(start, stop, step)` excludes the stopping value. Using a stopping value of `-1` and a step of `-1` allows the loop to process index 0 before terminating. The list is mutable, so both functions modify the original list.
 
 ### Standard library construction
 

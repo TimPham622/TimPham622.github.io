@@ -16,7 +16,7 @@ Backtracking explores a sequence of decisions by building a partial solution, ex
 
 ### Exploring and pruning the decision tree
 
-Consider the items A, B and C. To construct a subset, we make one decision for each item: include it or exclude it.
+Consider the items $A$, $B$ and $C$. To construct a subset, we make one decision for each item: include it or exclude it.
 
 ~~~tikz Each level represents a decision about one item
 \begin{tikzpicture}
@@ -145,7 +145,7 @@ Backtracking and dynamic programming can also be combined by memoising the resul
 
 <!-- dsa-anchor: complexity -->
 
-For n items, the complete binary decision tree contains $2^n$ leaves. Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage. The recursive stack and current subset require $O(n)$ auxiliary space. Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
+For $n$ items, the complete binary decision tree contains $2^n$ leaves. Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage. The recursive stack and current subset require $O(n)$ auxiliary space. Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
 
 ## B. Constraint-based search
 
@@ -224,15 +224,15 @@ Suppose three empty cells have the following possible digits.
 
 | Cell | Legal digits |
 | --- | --- |
-| A | 2, 4, 7 |
-| B | 5 |
-| C | 1, 3 |
+| $A$ | 2, 4, 7 |
+| $B$ | 5 |
+| $C$ | 1, 3 |
 
-Choosing A creates three possible branches. Choosing B creates only one. A useful strategy is to select the empty cell with the fewest legal values. This is called the minimum remaining values heuristic (MRV). It can reveal contradictions earlier and reduce unnecessary branching. The heuristic changes the order of exploration. It does not discard any legal solution. Our implementation uses the first empty cell to keep the algorithm simple.
+Choosing $A$ creates three possible branches. Choosing $B$ creates only one. A useful strategy is to select the empty cell with the fewest legal values. This is called the minimum remaining values heuristic (MRV). It can reveal contradictions earlier and reduce unnecessary branching. The heuristic changes the order of exploration. It does not discard any legal solution. Our implementation uses the first empty cell to keep the algorithm simple.
 
 ### Complexity
 
-If there are e empty cells, each recursive level has at most nine possible choices. A crude upper bound on the search time is $O(9^e)$. For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work. The recursive stack contains at most e+1 calls, giving $O(e)$ auxiliary stack space. Constraint checking and better choice ordering can reduce the number of explored states considerably.
+If there are $e$ empty cells, each recursive level has at most nine possible choices. A crude upper bound on the search time is $O(9^e)$. For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work. The recursive stack contains at most $e+1$ calls, giving $O(e)$ auxiliary stack space. Constraint checking and better choice ordering can reduce the number of explored states considerably.
 
 ## C. Best-first search
 
@@ -252,7 +252,7 @@ Best-first search uses a priority to determine which candidate should be explore
 A heuristic is a rule or estimate used to guide a search towards promising states.
 :::
 
-For pathfinding, let $h(u)$ estimate the remaining cost from vertex u to the goal. Greedy best-first search gives priority to the vertex with the smallest heuristic value.
+For pathfinding, let $h(u)$ estimate the remaining cost from vertex $u$ to the goal. Greedy best-first search gives priority to the vertex with the smallest heuristic value.
 
 Consider the following weighted graph.
 
@@ -274,9 +274,9 @@ Consider the following weighted graph.
 \end{tikzpicture}
 ~~~
 
-Vertex A appears closer to the goal because its heuristic value is smaller. Greedy best-first search therefore explores A before B.
+Vertex $A$ appears closer to the goal because its heuristic value is smaller. Greedy best-first search therefore explores $A$ before $B$.
 
-It then reaches G and returns the route
+It then reaches $G$ and returns the route
 
 $$
 S\to A\to G.
@@ -296,11 +296,11 @@ The heuristic estimates the remaining cost, but greedy best-first search ignores
 
 <!-- dsa-anchor: combining-known-and-estimated-costs -->
 
-Let $g(u)$ be the best known cost from the start to vertex u. We now have two pieces of information.
+Let $g(u)$ be the best known cost from the start to vertex $u$. We now have two pieces of information.
 
 | Quantity | Meaning |
 | --- | --- |
-| $g(u)$ | Cost already spent reaching u |
+| $g(u)$ | Cost already spent reaching $u$ |
 | $h(u)$ | Estimated cost remaining |
 
 Dijkstra prioritises the first quantity. Greedy best-first search prioritises the second. A* combines both.
@@ -313,14 +313,14 @@ $$
 f(u)=g(u)+h(u).
 $$
 
-Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through u. Consider the graph from the previous section. After expanding S, the two candidate vertices have the following values.
+Here, $g(u)$ is the best known cost of reaching $u$, and $h(u)$ estimates the remaining cost. Their sum estimates the total cost of a route that passes through $u$. Consider the graph from the previous section. After expanding $S$, the two candidate vertices have the following values.
 
-| Vertex | Known cost g | Estimated cost h | Priority f |
+| Vertex | Known cost $g$ | Estimated cost $h$ | Priority $f$ |
 | --- | ---: | ---: | ---: |
-| A | 10 | 1 | 11 |
-| B | 1 | 3 | 4 |
+| $A$ | 10 | 1 | 11 |
+| $B$ | 1 | 3 | 4 |
 
-A* selects B because its estimated total route cost is smaller. Expanding B discovers the goal with cost 4. The goal now has priority 4, which is smaller than the remaining priority of A. A* removes the goal and returns the optimal cost.
+A* selects $B$ because its estimated total route cost is smaller. Expanding $B$ discovers the goal with cost 4. The goal now has priority 4, which is smaller than the remaining priority of $A$. A* removes the goal and returns the optimal cost.
 
 <!-- dsa-anchor: comparing-priorities -->
 
@@ -377,7 +377,7 @@ The start and goal differ by four columns and zero rows. Their Manhattan distanc
 
 <!-- dsa-anchor: admissibility -->
 
-Let $d^*(u,G)$ denote the true minimum cost from u to the goal G.
+Let $d^*(u,G)$ denote the true minimum cost from $u$ to the goal $G$.
 
 ::: definition Admissible heuristic
 A heuristic is admissible if it never overestimates the true minimum remaining cost.
@@ -401,13 +401,13 @@ Manhattan distance is admissible for the grid above. Every horizontal or vertica
 
 A stronger condition is consistency.
 
-For every edge from u to v with weight $w(u,v)$, a consistent heuristic satisfies
+For every edge from $u$ to $v$ with weight $w(u,v)$, a consistent heuristic satisfies
 
 $$
 h(u)\leq w(u,v)+h(v).
 $$
 
-Reaching the goal through v should not make the estimated remaining cost decrease by more than the cost of travelling from u to v.
+Reaching the goal through $v$ should not make the estimated remaining cost decrease by more than the cost of travelling from $u$ to $v$.
 
 Rearranging gives
 
@@ -424,7 +424,7 @@ Manhattan distance is consistent for four-direction movement with unit edge cost
 
 A* uses the same relaxation operation as Dijkstra.
 
-If travelling through u provides a cheaper route to v, update the best known cost of v and insert a new priority queue entry. The difference is that the queue is ordered by $g(v)+h(v)$.
+If travelling through $u$ provides a cheaper route to $v$, update the best known cost of $v$ and insert a new priority queue entry. The difference is that the queue is ordered by $g(v)+h(v)$.
 
 ~~~pseudocode
 FUNCTION astar(adj,start,goal,h)
@@ -460,11 +460,11 @@ Each queue entry stores the priority, the known cost and the vertex. As with the
 
 Assume nonnegative edge costs and an admissible heuristic.
 
-Suppose A* removes the goal from the priority queue with cost C.
+Suppose A* removes the goal from the priority queue with cost $C$.
 
-Since the heuristic at the goal is zero, its priority is also C.
+Since the heuristic at the goal is zero, its priority is also $C$.
 
-Now suppose a cheaper route to the goal exists, with total cost $C^*<C$. Some vertex u along that cheaper route must still be waiting to be explored with an optimal prefix cost.
+Now suppose a cheaper route to the goal exists, with total cost $C^*<C$. Some vertex $u$ along that cheaper route must still be waiting to be explored with an optimal prefix cost.
 
 Because the heuristic is admissible,
 
@@ -478,7 +478,7 @@ $$
 g(u)+h(u)\leq C^*.
 $$
 
-Its priority would be smaller than C.
+Its priority would be smaller than $C$.
 
 The priority queue would have selected that vertex before the goal. This contradicts the assumption that the goal was removed first.
 

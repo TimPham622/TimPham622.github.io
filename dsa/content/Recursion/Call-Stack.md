@@ -145,7 +145,7 @@ There are therefore $n+1$ active frames at the deepest point of the recursion. A
 
 In the factorial example, the total number of function calls and the maximum recursion depth are equal. However, when a function makes multiple recursive calls, the first recursive call can finish before the next one begins.
 
-Consider a function that makes two recursive calls, one after the other, at each non-base case. The diagram below represents seven calls made during the entire execution. When the call labelled D is executing, only A, B and D are active.
+Consider a function that makes two recursive calls, one after the other, at each non-base case. The diagram below represents seven calls made during the entire execution. When the call labelled $D$ is executing, only $A$, $B$ and $D$ are active.
 
 ~~~tikz Seven calls are made in total, but only the three highlighted calls are active when D executes
 \begin{tikzpicture}

@@ -583,10 +583,10 @@ The order need not describe small inputs. A linear program with a large constant
 This can lead to some changes in expectations regarding algorithm analysis.
 \\
 Suppose we have two algorithms that solve the same problem:
-* Algorithm A: $T(n) = 100n$
+* Algorithm $A$: $T(n) = 100n$
 * Algorithm $B$: $T(n) = n^2$
 
-Although algorithm A has a better growth rate, its large constant factor makes it slower for smaller input
+Although algorithm $A$ has a better growth rate, its large constant factor makes it slower for smaller input
 
 | Input size $n$ | Linear $100n$ | Quadratic $n^2$ | Faster Algorithm | 
 | --- | --- | --- | --- |

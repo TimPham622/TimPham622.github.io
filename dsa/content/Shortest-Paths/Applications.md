@@ -11,7 +11,7 @@ Each problem changes what a route's cost means. In an ordinary network it is the
 
 [LeetCode 743 — Medium](https://leetcode.com/problems/network-delay-time/)
 
-Find how long a signal takes to reach every node in a directed network, or return -1 if any node cannot be reached.
+Find how long a signal takes to reach every node in a directed network, or return `-1` if any node cannot be reached.
 
 ::: solution Solution
 Each edge has a nonnegative delay. Find the earliest arrival time at every vertex using Dijkstra, then take the maximum of these times. The maximum matters because the last receiver determines when everyone has received the signal. If a vertex still has infinite distance, it is unreachable. With links $1\to 2$ cost 2, $2\to 3$ cost 1, and $1\to 3$ cost 5, node 3 receives the signal after 3 rather than 5.

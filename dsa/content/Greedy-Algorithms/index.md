@@ -114,7 +114,7 @@ We represent each request as a half-open interval $[s,f)$, where $s<f$. Two inte
 
 ### The greedy algorithm
 
-One possibility is to accept the request that starts earliest. However, accepting A would prevent us from accepting any other request.
+One possibility is to accept the request that starts earliest. However, accepting $A$ would prevent us from accepting any other request.
 
 Another possibility is to accept the request with the shortest duration. This also fails in some cases.
 
@@ -141,7 +141,7 @@ Another possibility is to accept the request with the shortest duration. This al
 \end{tikzpicture}
 ~~~
 
-Accepting B prevents us from accepting either A or C. Accepting A and C instead gives two bookings. Rather than choosing the earliest starting or shortest request, we choose the compatible request that finishes earliest. This leaves the remaining room availability as large as possible.
+Accepting $B$ prevents us from accepting either $A$ or $C$. Accepting $A$ and $C$ instead gives two bookings. Rather than choosing the earliest starting or shortest request, we choose the compatible request that finishes earliest. This leaves the remaining room availability as large as possible.
 
 <!-- dsa-anchor: the-algorithm -->
 
@@ -168,14 +168,14 @@ FUNCTION interval_scheduling(intervals)
     RETURN chosen
 ~~~
 
-For the original example, one possible sorted order is B, C, A, D.
+For the original example, one possible sorted order is $B$, $C$, $A$, $D$.
 
 | Request | Interval | Decision | Last finish |
 | --- | --- | --- | ---: |
-| B | $[1,3)$ | Accept | 3 |
-| C | $[3,5)$ | Accept | 5 |
-| A | $[0,7)$ | Reject | 5 |
-| D | $[5,7)$ | Accept | 7 |
+| $B$ | $[1,3)$ | Accept | 3 |
+| $C$ | $[3,5)$ | Accept | 5 |
+| $A$ | $[0,7)$ | Reject | 5 |
+| $D$ | $[5,7)$ | Accept | 7 |
 
 The resulting schedule contains three requests.
 
@@ -276,9 +276,9 @@ Consider a container with capacity 50.
 
 | Item | Weight | Value | Value per unit weight |
 | --- | ---: | ---: | ---: |
-| A | 10 | 60 | 6 |
-| B | 20 | 100 | 5 |
-| C | 30 | 120 | 4 |
+| $A$ | 10 | 60 | 6 |
+| $B$ | 20 | 100 | 5 |
+| $C$ | 30 | 120 | 4 |
 
 <!-- dsa-anchor: choosing-by-value-density -->
 
@@ -294,7 +294,7 @@ r_i=\frac{v_i}{w_i}.
 $$
 :::
 
-Item A provides the greatest value per unit of weight. We take all of A, followed by all of B, and then use the remaining capacity for part of C.
+Item $A$ provides the greatest value per unit of weight. We take all of $A$, followed by all of $B$, and then use the remaining capacity for part of $C$.
 
 ~~~tikz Filling the knapsack in decreasing value density
 \begin{tikzpicture}
@@ -326,9 +326,9 @@ Item A provides the greatest value per unit of weight. We take all of A, followe
 
 | Item | Weight taken | Value gained | Remaining capacity |
 | --- | ---: | ---: | ---: |
-| A | 10 | 60 | 40 |
-| B | 20 | 100 | 20 |
-| C | 20 | 80 | 0 |
+| $A$ | 10 | 60 | 40 |
+| $B$ | 20 | 100 | 20 |
+| $C$ | 20 | 80 | 0 |
 
 The total value is
 
@@ -448,11 +448,11 @@ In fractional knapsack, we can take part of an item. In 0/1 knapsack, each item 
 
 | Item | Weight | Value | Value density |
 | --- | ---: | ---: | ---: |
-| A | 10 | 60 | 6 |
-| B | 20 | 100 | 5 |
-| C | 30 | 120 | 4 |
+| $A$ | 10 | 60 | 6 |
+| $B$ | 20 | 100 | 5 |
+| $C$ | 30 | 120 | 4 |
 
-Applying the same greedy rule selects A and B. The remaining capacity is 20, which is insufficient for C.
+Applying the same greedy rule selects $A$ and $B$. The remaining capacity is 20, which is insufficient for $C$.
 
 ~~~tikz Greedy and optimal whole-item allocations
 \begin{tikzpicture}
@@ -498,15 +498,15 @@ Applying the same greedy rule selects A and B. The remaining capacity is 20, whi
 
 | Selection | Total weight | Total value |
 | --- | ---: | ---: |
-| A and B | 30 | 160 |
-| A and C | 40 | 180 |
-| B and C | 50 | 220 |
+| $A$ and $B$ | 30 | 160 |
+| $A$ and $C$ | 40 | 180 |
+| $B$ and $C$ | 50 | 220 |
 
-The optimal solution excludes A, even though A has the greatest value density.
+The optimal solution excludes $A$, even though $A$ has the greatest value density.
 
 Why does the previous exchange argument fail?
 
-We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing A permanently removes the possibility of selecting both B and C. We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
+We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing $A$ permanently removes the possibility of selecting both $B$ and $C$. We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
 
 <!-- dsa-anchor: another-counterexample-coin-change -->
 

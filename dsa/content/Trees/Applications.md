@@ -628,7 +628,7 @@ Our recursive function returns one of two kinds of information:
 | A non-negative integer | The subtree is balanced and has this node-count height |
 | -1 | The subtree is unbalanced |
 
-We use node-count height here so that -1 is available to represent failure. An empty subtree returns 0. If either child subtree is unbalanced, the current subtree must also be unbalanced. Otherwise, we compare their heights.
+We use node-count height here so that `-1` is available to represent failure. An empty subtree returns 0. If either child subtree is unbalanced, the current subtree must also be unbalanced. Otherwise, we compare their heights.
 
 ~~~pseudocode
 FUNCTION checked_height(node)
@@ -651,7 +651,7 @@ FUNCTION checked_height(node)
     RETURN 1 + MAX(left_height, right_height)
 ~~~
 
-The complete tree is balanced exactly when the function returns a value other than -1.
+The complete tree is balanced exactly when the function returns a value other than `-1`.
 
 ~~~pseudocode
 FUNCTION is_balanced(root)

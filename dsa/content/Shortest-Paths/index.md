@@ -25,13 +25,13 @@ Consider the following weighted directed graph.
 \end{tikzpicture}
 ~~~
 
-There are several possible routes from A to D.
+There are several possible routes from $A$ to $D$.
 
 | Path | Number of edges | Total weight |
 | --- | ---: | ---: |
-| A → B → D | 2 | 8 |
-| A → C → D | 2 | 10 |
-| A → C → B → D | 3 | 6 |
+| $A \to B \to D$ | 2 | 8 |
+| $A \to C \to D$ | 2 | 10 |
+| $A \to C \to B \to D$ | 3 | 6 |
 
 The cheapest path contains more edges than either of the other paths. Breadth-first search cannot distinguish between these routes using edge counts alone.
 
@@ -55,7 +55,7 @@ A shortest path is a path with the minimum possible total weight. The term short
 
 <!-- dsa-anchor: tentative-distances -->
 
-As in breadth-first search, we maintain a distance array. However, discovering a vertex for the first time does not necessarily establish its shortest distance. We use `dist[v]` to store the cheapest route to vertex v found so far.
+As in breadth-first search, we maintain a distance array. However, discovering a vertex for the first time does not necessarily establish its shortest distance. We use `dist[v]` to store the cheapest route to vertex $v$ found so far.
 
 Initially,
 
@@ -67,24 +67,24 @@ and every other distance is infinity.
 
 | Vertex | Initial distance |
 | --- | ---: |
-| A | 0 |
-| B | $\infty$ |
-| C | $\infty$ |
-| D | $\infty$ |
+| $A$ | 0 |
+| $B$ | $\infty$ |
+| $C$ | $\infty$ |
+| $D$ | $\infty$ |
 
 Infinity indicates that no route to the vertex has been discovered. As the search progresses, these estimates may decrease.
 
 ### Relaxation
 
-Consider a known route to vertex u and an outgoing edge from u to v.
+Consider a known route to vertex $u$ and an outgoing edge from $u$ to $v$.
 
-Travelling through u gives us a candidate distance
+Travelling through $u$ gives us a candidate distance
 
 $$
 \operatorname{dist}[u]+w(u,v).
 $$
 
-If this is smaller than the current estimate for v, we replace that estimate.
+If this is smaller than the current estimate for $v$, we replace that estimate.
 
 ~~~tikz Improving the distance to B through C
 \begin{tikzpicture}
@@ -108,9 +108,9 @@ If this is smaller than the current estimate for v, we replace that estimate.
 \end{tikzpicture}
 ~~~
 
-The direct route from A to B costs 5.
+The direct route from $A$ to $B$ costs 5.
 
-After discovering a route to C with cost 2, we can improve the distance to B:
+After discovering a route to $C$ with cost 2, we can improve the distance to $B$:
 
 $$
 \operatorname{dist}[B]
@@ -174,7 +174,7 @@ When every edge has a nonnegative weight, Dijkstra can permanently finalise a ve
 
 <!-- dsa-anchor: following-the-algorithm -->
 
-Return to the weighted graph from Section A. Initially, A has distance 0 and every other vertex has distance infinity. After settling A, we discover B with distance 5 and C with distance 2.
+Return to the weighted graph from Section A. Initially, $A$ has distance 0 and every other vertex has distance infinity. After settling $A$, we discover $B$ with distance 5 and $C$ with distance 2.
 
 ~~~tikz Tentative distances after processing A
 \begin{tikzpicture}
@@ -196,15 +196,15 @@ Return to the weighted graph from Section A. Initially, A has distance 0 and eve
 \end{tikzpicture}
 ~~~
 
-Although B was discovered before C, C has the smaller tentative distance. We settle C next. Relaxing its outgoing edges improves B's distance to 3 and discovers D with distance 10.
+Although $B$ was discovered before $C$, $C$ has the smaller tentative distance. We settle $C$ next. Relaxing its outgoing edges improves $B$'s distance to 3 and discovers $D$ with distance 10.
 
-| Vertex settled | A | B | C | D |
+| Vertex settled | $A$ | $B$ | $C$ | $D$ |
 | --- | ---: | ---: | ---: | ---: |
 | Initial state | 0 | $\infty$ | $\infty$ | $\infty$ |
-| A | 0 | 5 | 2 | $\infty$ |
-| C | 0 | 3 | 2 | 10 |
-| B | 0 | 3 | 2 | 6 |
-| D | 0 | 3 | 2 | 6 |
+| $A$ | 0 | 5 | 2 | $\infty$ |
+| $C$ | 0 | 3 | 2 | 10 |
+| $B$ | 0 | 3 | 2 | 6 |
+| $D$ | 0 | 3 | 2 | 6 |
 
 The vertices are settled in increasing order of their shortest distances. The final parent references describe a shortest-path tree.
 
@@ -230,19 +230,19 @@ As in BFS, we can reconstruct a path by following parent references backwards an
 
 ### Why the greedy choice is safe
 
-Let S be the set of settled vertices.
+Let $S$ be the set of settled vertices.
 
-Assume that every vertex in S already has its correct shortest distance.
+Assume that every vertex in $S$ already has its correct shortest distance.
 
-Let u be the unsettled vertex with the smallest tentative distance.
+Let $u$ be the unsettled vertex with the smallest tentative distance.
 
-We want to show that settling u is safe.
+We want to show that settling $u$ is safe.
 
-Suppose there is a path to u whose total weight is smaller than its current tentative distance.
+Suppose there is a path to $u$ whose total weight is smaller than its current tentative distance.
 
-Follow this path from the starting vertex until it first leaves S.
+Follow this path from the starting vertex until it first leaves $S$.
 
-Let x be the last settled vertex before leaving S, and let y be the first unsettled vertex.
+Let $x$ be the last settled vertex before leaving $S$, and let $y$ be the first unsettled vertex.
 
 ~~~tikz A hypothetical cheaper path must leave the settled set
 \begin{tikzpicture}
@@ -266,15 +266,15 @@ Let x be the last settled vertex before leaving S, and let y be the first unsett
 \end{tikzpicture}
 ~~~
 
-Since x is settled, its shortest distance is already known.
+Since $x$ is settled, its shortest distance is already known.
 
-The edge from x to y was relaxed when x was processed. Consequently, the tentative distance to y cannot exceed the cost of the hypothetical path's prefix ending at y.
+The edge from $x$ to $y$ was relaxed when $x$ was processed. Consequently, the tentative distance to $y$ cannot exceed the cost of the hypothetical path's prefix ending at $y$.
 
 Every remaining edge has a nonnegative weight.
 
-The cost of that prefix therefore cannot exceed the cost of the complete path to u.
+The cost of that prefix therefore cannot exceed the cost of the complete path to $u$.
 
-If the complete path were cheaper than the current distance to u, we would have
+If the complete path were cheaper than the current distance to $u$, we would have
 
 $$
 \operatorname{dist}[y]
@@ -282,9 +282,9 @@ $$
 \operatorname{dist}[u].
 $$
 
-But u was chosen because it had the smallest tentative distance among all unsettled vertices. This is a contradiction.
+But $u$ was chosen because it had the smallest tentative distance among all unsettled vertices. This is a contradiction.
 
-Therefore, no cheaper path to u exists, and its distance can be finalised.
+Therefore, no cheaper path to $u$ exists, and its distance can be finalised.
 
 The starting vertex has shortest distance zero. Repeating this argument establishes the correctness of every subsequent settlement.
 
@@ -298,7 +298,7 @@ The proof relies on nonnegative edge weights. It does not require every edge wei
 
 A vertex's tentative distance may improve while it is waiting in the priority queue.
 
-For example, B is initially inserted with distance 5 and later improves to distance 3. A binary heap can support changing priorities, but standard library priority queues do not usually provide a direct decrease-key operation. A simpler approach is to insert the improved entry and leave the old entry in the heap.
+For example, $B$ is initially inserted with distance 5 and later improves to distance 3. A binary heap can support changing priorities, but standard library priority queues do not usually provide a direct decrease-key operation. A simpler approach is to insert the improved entry and leave the old entry in the heap.
 
 ~~~tikz Inserting an improved distance leaves an outdated entry
 \begin{tikzpicture}
@@ -376,15 +376,15 @@ Consider the following graph.
 \end{tikzpicture}
 ~~~
 
-Dijkstra's greedy rule would settle B with distance 2 before processing C.
+Dijkstra's greedy rule would settle $B$ with distance 2 before processing $C$.
 
-However, travelling through C gives a cheaper route:
+However, travelling through $C$ gives a cheaper route:
 
 $$
 5-10=-5.
 $$
 
-The cost decreases after passing through C. The nonnegative-weight assumption used in our proof no longer holds. The lazy-heap implementation may reopen previously processed vertices on some graphs with negative edges, but its settlement guarantee and running-time analysis no longer apply. We therefore need a different algorithm when negative edge weights are permitted.
+The cost decreases after passing through $C$. The nonnegative-weight assumption used in our proof no longer holds. The lazy-heap implementation may reopen previously processed vertices on some graphs with negative edges, but its settlement guarantee and running-time analysis no longer apply. We therefore need a different algorithm when negative edge weights are permitted.
 
 <!-- dsa-anchor: time-and-space -->
 
@@ -416,7 +416,7 @@ Dijkstra's algorithm relies on being able to finalise a vertex's distance perman
 
 ### Repeated relaxation
 
-Recall that relaxing an edge from u to v attempts the update
+Recall that relaxing an edge from $u$ to $v$ attempts the update
 
 $$
 \operatorname{dist}[v]
@@ -444,13 +444,13 @@ Consider the following graph.
 
 Suppose the edges are examined in reverse order:
 
-- C → D
-- B → C
-- A → B
+- $C \to D$
+- $B \to C$
+- $A \to B$
 
-During the first pass, only A → B can improve a distance. During the second pass, B → C can improve another distance. During the third pass, C → D can complete the route.
+During the first pass, only $A \to B$ can improve a distance. During the second pass, $B \to C$ can improve another distance. During the third pass, $C \to D$ can complete the route.
 
-| Pass | A | B | C | D |
+| Pass | $A$ | $B$ | $C$ | $D$ |
 | --- | ---: | ---: | ---: | ---: |
 | Initial state | 0 | $\infty$ | $\infty$ | $\infty$ |
 | 1 | 0 | 4 | $\infty$ | $\infty$ |
@@ -461,9 +461,9 @@ Each pass extends the distance information further through the graph. If the edg
 
 <!-- dsa-anchor: how-many-passes-are-needed -->
 
-After one complete pass, every route containing at most one edge has had an opportunity to improve the distance array. After two passes, every route containing at most two edges has had that opportunity. More generally, after k passes, the distance estimate for each vertex is no greater than the cost of any route to it containing at most k edges.
+After one complete pass, every route containing at most one edge has had an opportunity to improve the distance array. After two passes, every route containing at most two edges has had that opportunity. More generally, after $k$ passes, the distance estimate for each vertex is no greater than the cost of any route to it containing at most $k$ edges.
 
-In-place updates may also discover longer routes during the same pass. If no reachable negative cycle exists, a shortest route can always be chosen without repeated vertices. Any repeated vertex would identify a closed part of the route. Removing that part cannot increase the cost if its total weight is nonnegative. A path containing no repeated vertices can contain at most V vertices.
+In-place updates may also discover longer routes during the same pass. If no reachable negative cycle exists, a shortest route can always be chosen without repeated vertices. Any repeated vertex would identify a closed part of the route. Removing that part cannot increase the cost if its total weight is nonnegative. A path containing no repeated vertices can contain at most $V$ vertices.
 
 ~~~tikz A simple path through V vertices contains V minus one edges
 \begin{tikzpicture}
@@ -490,7 +490,7 @@ $$
 
 edges.
 
-After V-1 complete passes, every finite shortest distance must have been discovered, provided no reachable negative cycle exists.
+After $V-1$ complete passes, every finite shortest distance must have been discovered, provided no reachable negative cycle exists.
 
 <!-- dsa-anchor: stopping-early -->
 
@@ -504,7 +504,7 @@ $$
 \operatorname{dist}[u]+w(u,v)
 $$
 
-whenever u is reachable.
+whenever $u$ is reachable.
 
 Repeating the same relaxations cannot produce a different result. The algorithm can therefore stop early.
 
@@ -538,19 +538,19 @@ A negative cycle is a directed cycle whose total edge weight is negative.
 \end{tikzpicture}
 ~~~
 
-Each traversal of the cycle reduces the accumulated cost by 2. Starting from A, we can reach B with cost 2. After traversing the cycle once, we return to B with cost 0. After traversing it again, the cost becomes -2.
+Each traversal of the cycle reduces the accumulated cost by 2. Starting from $A$, we can reach $B$ with cost 2. After traversing the cycle once, we return to $B$ with cost 0. After traversing it again, the cost becomes $-2$.
 
-After k traversals, the cost is
+After $k$ traversals, the cost is
 
 $$
 2-2k.
 $$
 
-There is no smallest finite cost. We can make the route arbitrarily cheap by repeating the cycle. The same problem affects any vertex reachable from the cycle, including D.
+There is no smallest finite cost. We can make the route arbitrarily cheap by repeating the cycle. The same problem affects any vertex reachable from the cycle, including $D$.
 
 <!-- dsa-anchor: detecting-a-negative-cycle -->
 
-Without a reachable negative cycle, V-1 passes are sufficient. We can therefore perform one additional check. If any edge from a reachable vertex can still improve a distance, a reachable negative cycle must exist. The reachability condition matters. A negative cycle in a disconnected part of the graph cannot affect distances from our starting vertex.
+Without a reachable negative cycle, $V-1$ passes are sufficient. We can therefore perform one additional check. If any edge from a reachable vertex can still improve a distance, a reachable negative cycle must exist. The reachability condition matters. A negative cycle in a disconnected part of the graph cannot affect distances from our starting vertex.
 
 <!-- dsa-anchor: the-algorithm-2 -->
 
@@ -588,7 +588,7 @@ This implementation reports whether a reachable negative cycle exists. It does n
 
 ### Time and space
 
-Initialising the distance and parent arrays takes $\Theta(V)$ time. Each pass examines E edges. There are at most V-1 relaxation passes, followed by one final check.
+Initialising the distance and parent arrays takes $\Theta(V)$ time. Each pass examines $E$ edges. There are at most $V-1$ relaxation passes, followed by one final check.
 
 The total running time is
 
@@ -1057,7 +1057,7 @@ Python's `heapq` module implements a minimum heap. Tuples are compared in lexico
 | Bellman–Ford | $O(V+VE)$ | $O(V)$ |
 | Path reconstruction | $\Theta(k)$ | $O(k)$ |
 
-Here k is the number of vertices in the reconstructed path. These bounds exclude storage occupied by the graph itself.
+Here $k$ is the number of vertices in the reconstructed path. These bounds exclude storage occupied by the graph itself.
 
 ---
 

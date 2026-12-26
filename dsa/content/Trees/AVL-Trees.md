@@ -14,7 +14,7 @@ An AVL tree is a binary search tree that checks the heights of its subtrees and 
 
 We use the same height convention as in the Tree structure lesson:
 
-- An empty subtree has height -1.
+- An empty subtree has height $-1$.
 - A leaf has height 0.
 - Every other node has height one greater than its taller child subtree.
 
@@ -70,9 +70,9 @@ A positive balance factor means the left subtree is taller. A negative balance f
 
 | Left height | Right height | Balance factor |
 | ---: | ---: | ---: |
-| 0 | -1 | 1 |
+| 0 | $-1$ | 1 |
 | 0 | 0 | 0 |
-| -1 | 0 | -1 |
+| $-1$ | 0 | $-1$ |
 
 All three arrangements are permitted in an AVL tree.
 
@@ -104,7 +104,7 @@ Consider inserting 30, 20 and 10 into an ordinary binary search tree.
 \end{tikzpicture}
 ~~~
 
-At node 30, the left subtree has height 1 and the right subtree has height -1.
+At node 30, the left subtree has height 1 and the right subtree has height $-1$.
 
 Its balance factor is
 
@@ -804,7 +804,7 @@ This recurrence applies for $h\ge 1$. It expresses the minimum number of nodes a
 
 | Height $h$ | Minimum nodes $N(h)$ |
 | ---: | ---: |
-| -1 | 0 |
+| $-1$ | 0 |
 | 0 | 1 |
 | 1 | 2 |
 | 2 | 4 |

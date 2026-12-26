@@ -170,11 +170,11 @@ Linked nodes can implement stacks, queues and deques. The [container lesson](/DS
 | ADT operation | Linked-list operation |
 | --- | --- |
 | Stack `PUSH(x)` | Insert at head |
-| Stack POP() | Remove head |
-| Stack TOP() | Read head |
+| Stack `POP()` | Remove head |
+| Stack `TOP()` | Read head |
 | Queue `ENQUEUE(x)` | Append at tail |
-| Queue DEQUEUE() | Remove head |
-| Queue FRONT() | Read head |
+| Queue `DEQUEUE()` | Remove head |
+| Queue `FRONT()` | Read head |
 
 For example, a queue containing $4 \to  7 \to  2$ can remove 4 by changing head to the node containing 7. It does not shift 7 or 2. Enqueueing 9 connects the old tail to 9 and updates tail.
 

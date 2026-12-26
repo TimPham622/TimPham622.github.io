@@ -56,11 +56,11 @@ We will use an array called `dist` to store the distance to each vertex. Initial
 
 | Removed from queue | New discoveries | Queue after processing |
 | --- | --- | --- |
-| — | A | A |
-| A | B, C | B, C |
-| B | D | C, D |
-| C | None | D |
-| D | None | empty |
+| — | $A$ | $A$ |
+| $A$ | $B$, $C$ | $B$, $C$ |
+| $B$ | $D$ | $C$, $D$ |
+| $C$ | None | $D$ |
+| $D$ | None | empty |
 
 ~~~pseudocode
 FUNCTION bfs(adj, start)
@@ -92,13 +92,13 @@ Every vertex discovered at distance $d$ can discover neighbours at distance $d+1
 
 Knowing the distance to a vertex is useful, but sometimes we also want the path itself. When we first discover a vertex `v` from `u`, we store `parent[v] = u`.
 
-| Vertex | Distance from A | Parent |
+| Vertex | Distance from $A$ | Parent |
 | --- | --- | --- |
-| A | 0 | — |
-| B | 1 | A |
-| C | 1 | A |
-| D | 2 | B |
-| E | -1 | — |
+| $A$ | 0 | — |
+| $B$ | 1 | $A$ |
+| $C$ | 1 | $A$ |
+| $D$ | 2 | $B$ |
+| $E$ | `-1` | — |
 
 To reconstruct the path from $A$ to $D$, follow the parent references backwards, $D \to B \to A$, then reverse the sequence.
 

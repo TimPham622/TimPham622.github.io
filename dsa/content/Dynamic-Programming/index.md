@@ -10,7 +10,7 @@ Dynamic programming (DP) solves these subproblems and stores their answers for r
 
 ## A. The problem with repeated recursion
 
-Suppose a staircase contains n steps. We can move either one or two steps at a time.
+Suppose a staircase contains $n$ steps. We can move either one or two steps at a time.
 
 How many different sequences of moves reach the top exactly?
 
@@ -38,12 +38,12 @@ For a staircase of four steps, the possible sequences are
 \end{tikzpicture}
 ~~~
 
-Let $f(n)$ denote the number of ways to climb n remaining steps.
+Let $f(n)$ denote the number of ways to climb $n$ remaining steps.
 
 Every valid sequence begins with one of two moves:
 
-- Move one step, leaving n-1 steps.
-- Move two steps, leaving n-2 steps.
+- Move one step, leaving $n-1$ steps.
+- Move two steps, leaving $n-2$ steps.
 
 These two groups of sequences do not overlap.
 
@@ -108,7 +108,7 @@ A state contains the information needed to identify a subproblem and determine i
 
 For the staircase problem, the state is simply the number of remaining steps.
 
-Although the recursive call tree grows exponentially, there are only n+1 distinct states:
+Although the recursive call tree grows exponentially, there are only $n+1$ distinct states:
 
 $$
 0,1,2,\ldots,n.
@@ -194,7 +194,7 @@ The base cases return directly, so they do not need to be stored in this impleme
 
 <!-- dsa-anchor: counting-the-work -->
 
-There are at most n+1 distinct states. Each non-base state is computed at most once. Its computation requires a constant amount of work and at most two recursive calls.
+There are at most $n+1$ distinct states. Each non-base state is computed at most once. Its computation requires a constant amount of work and at most two recursive calls.
 
 Therefore, under fixed-size arithmetic:
 
@@ -379,11 +379,11 @@ Instead of permanently choosing a coin, we compare the possible choices.
 
 <!-- dsa-anchor: defining-the-state -->
 
-Let `dp[x]` represent the minimum number of coins required to make exactly amount x. The state only needs to contain the amount. Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
+Let `dp[x]` represent the minimum number of coins required to make exactly amount $x$. The state only needs to contain the amount. Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
 
 <!-- dsa-anchor: deriving-the-transition -->
 
-Suppose the final coin used has value c. Before adding that coin, we must have formed amount x-c.
+Suppose the final coin used has value $c$. Before adding that coin, we must have formed amount $x-c$.
 
 If the best solution for that smaller amount uses `dp[x-c]` coins, adding the final coin gives
 
@@ -421,7 +421,7 @@ We do not know in advance which final coin produces the best answer.
 
 Try every denomination that fits and take the minimum.
 
-If C is the set of denominations, the recurrence is
+If $C$ is the set of denominations, the recurrence is
 
 $$
 \operatorname{dp}[x]
@@ -483,7 +483,7 @@ FUNCTION min_coins(coins,W)
 
 <!-- dsa-anchor: why-smaller-optimal-answers-are-sufficient -->
 
-Suppose an optimal solution for amount x ends with coin c. The remaining coins must form an optimal solution for amount x-c. If a better solution for x-c existed, replacing the remaining coins with that solution would improve the original answer.
+Suppose an optimal solution for amount $x$ ends with coin $c$. The remaining coins must form an optimal solution for amount $x-c$. If a better solution for $x-c$ existed, replacing the remaining coins with that solution would improve the original answer.
 
 ::: definition Optimal substructure
 An optimisation problem has optimal substructure when an optimal solution can be constructed from optimal solutions to its subproblems.
@@ -493,7 +493,7 @@ This property justifies using only the best stored answer for each amount. We do
 
 <!-- dsa-anchor: complexity -->
 
-Let W be the target amount and m the number of denominations. There are W+1 states, and each non-base state examines m possible coins. Time is $O(Wm)$ and auxiliary space is $\Theta(W)$. The running time depends on the numerical value of W rather than the number of digits needed to represent it.
+Let $W$ be the target amount and $m$ the number of denominations. There are $W+1$ states, and each non-base state examines $m$ possible coins. Time is $O(Wm)$ and auxiliary space is $\Theta(W)$. The running time depends on the numerical value of $W$ rather than the number of digits needed to represent it.
 
 ## E. The 0/1 knapsack problem
 
@@ -501,26 +501,26 @@ In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), fractional knapsack allow
 
 | Item | Weight | Value |
 | --- | ---: | ---: |
-| A | 10 | 60 |
-| B | 20 | 100 |
-| C | 30 | 120 |
+| $A$ | 10 | 60 |
+| $B$ | 20 | 100 |
+| $C$ | 30 | 120 |
 
-With capacity 50, choosing A and B gives value 160. Choosing B and C instead gives value 220. We need to compare the consequences of taking or leaving each item.
+With capacity 50, choosing $A$ and $B$ gives value 160. Choosing $B$ and $C$ instead gives value 220. We need to compare the consequences of taking or leaving each item.
 
 <!-- dsa-anchor: defining-a-two-dimensional-state -->
 
 ### Defining the state and recurrence
 
-In coin change, the remaining amount was sufficient to describe a subproblem because every coin remained available. In 0/1 knapsack, each item may be selected at most once. The remaining capacity alone is therefore insufficient. We must also know which items are available. Define `dp[i][c]` as the maximum value obtainable using only the first i items, with total weight at most c.
+In coin change, the remaining amount was sufficient to describe a subproblem because every coin remained available. In 0/1 knapsack, each item may be selected at most once. The remaining capacity alone is therefore insufficient. We must also know which items are available. Define `dp[i][c]` as the maximum value obtainable using only the first $i$ items, with total weight at most $c$.
 
 The state has two dimensions:
 
-- i identifies the available items.
-- c identifies the capacity limit.
+- $i$ identifies the available items.
+- $c$ identifies the capacity limit.
 
 <!-- dsa-anchor: deriving-the-transition-2 -->
 
-Consider item i, with weight $w_i$ and value $v_i$. Every feasible solution either contains this item or does not contain it.
+Consider item $i$, with weight $w_i$ and value $v_i$. Every feasible solution either contains this item or does not contain it.
 
 ~~~tikz Taking and skipping an item lead to different smaller subproblems
 \begin{tikzpicture}
@@ -553,7 +553,7 @@ $$
 \text{take}=v_i+dp[i-1][c-w_i].
 $$
 
-Taking the item is possible only when its weight does not exceed c.
+Taking the item is possible only when its weight does not exceed $c$.
 
 The recurrence is therefore
 
@@ -566,7 +566,7 @@ dp[i-1][c], & w_i>c,\\
 \end{cases}
 $$
 
-Both alternatives refer to the previous row. This ensures that item i cannot be selected more than once.
+Both alternatives refer to the previous row. This ensures that item $i$ cannot be selected more than once.
 
 <!-- dsa-anchor: base-cases -->
 
@@ -588,26 +588,26 @@ Consider a smaller example.
 
 | Item | Weight | Value |
 | --- | ---: | ---: |
-| A | 2 | 3 |
-| B | 3 | 4 |
-| C | 4 | 5 |
+| $A$ | 2 | 3 |
+| $B$ | 3 | 4 |
+| $C$ | 4 | 5 |
 
 The capacity is 5. Each row introduces one additional available item.
 
 | Available items | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | None | 0 | 0 | 0 | 0 | 0 | 0 |
-| A | 0 | 0 | 3 | 3 | 3 | 3 |
-| A, B | 0 | 0 | 3 | 4 | 4 | 7 |
-| A, B, C | 0 | 0 | 3 | 4 | 5 | 7 |
+| $A$ | 0 | 0 | 3 | 3 | 3 | 3 |
+| $A$, $B$ | 0 | 0 | 3 | 4 | 4 | 7 |
+| $A$, $B$, $C$ | 0 | 0 | 3 | 4 | 5 | 7 |
 
-Consider the state `dp[2][5]`. Skipping item B preserves the best answer from the previous row.
+Consider the state `dp[2][5]`. Skipping item $B$ preserves the best answer from the previous row.
 
 $$
 \text{skip}=dp[1][5]=3.
 $$
 
-Taking B leaves capacity 2.
+Taking $B$ leaves capacity 2.
 
 $$
 \text{take}=4+dp[1][2]=7.
@@ -649,7 +649,7 @@ $$
 \end{tikzpicture}
 ~~~
 
-The larger answer is 7. When item C becomes available, taking it gives value 5 with one unit of capacity remaining. Skipping it preserves value 7. The optimal answer remains 7.
+The larger answer is 7. When item $C$ becomes available, taking it gives value 5 with one unit of capacity remaining. Skipping it preserves value 7. The optimal answer remains 7.
 
 <!-- dsa-anchor: tabulation-2 -->
 
@@ -674,15 +674,15 @@ FUNCTION knapsack(weights,values,W)
     RETURN dp[n][W]
 ~~~
 
-The table contains $(n+1)(W+1)$ entries. Each entry requires a constant amount of work. Time and auxiliary space are both $\Theta((n+1)(W+1))$, commonly written as $\Theta(nW)$ for positive n and W.
+The table contains $(n+1)(W+1)$ entries. Each entry requires a constant amount of work. Time and auxiliary space are both $\Theta((n+1)(W+1))$, commonly written as $\Theta(nW)$ for positive $n$ and $W$.
 
 <!-- dsa-anchor: reducing-the-table-to-one-row -->
 
 ### Space optimisation
 
-Each row depends only on the previous row. We could therefore keep two rows instead of the entire table. However, it is also possible to reuse a single row. Let `dp[c]` store the best value obtainable with capacity c using the items processed so far.
+Each row depends only on the previous row. We could therefore keep two rows instead of the entire table. However, it is also possible to reuse a single row. Let `dp[c]` store the best value obtainable with capacity $c$ using the items processed so far.
 
-For an item of weight w and value v, the update becomes
+For an item of weight $w$ and value $v$, the update becomes
 
 $$
 dp[c]\gets\max(dp[c],v+dp[c-w]).
@@ -746,7 +746,7 @@ FUNCTION knapsack_compact(weights,values,W)
     RETURN dp[W]
 ~~~
 
-Time remains $O(nW)$ for positive n and W. Auxiliary space decreases to $\Theta(W+1)$.
+Time remains $O(nW)$ for positive $n$ and $W$. Auxiliary space decreases to $\Theta(W+1)$.
 
 ::: note
 The direction of iteration is determined by the meaning of the state. In 0/1 knapsack, decreasing capacity order prevents an item from being used again. In problems where items may be reused, increasing capacity order can be appropriate.
@@ -760,14 +760,14 @@ The compact implementation returns the optimal value. If we also need to identif
 
 At state `dp[i][c]`:
 
-- If its value equals `dp[i-1][c]`, we can skip item i.
-- Otherwise, item i was taken. Record it and reduce the capacity by its weight.
+- If its value equals `dp[i-1][c]`, we can skip item $i$.
+- Otherwise, item $i$ was taken. Record it and reduce the capacity by its weight.
 
 Continue until no items remain.
 
 <!-- dsa-anchor: pseudo-polynomial-complexity -->
 
-The running time depends on the numerical capacity W. However, an integer W requires only $\Theta(\log(W+1))$ bits to represent. A capacity can therefore be large even when its representation is short. An algorithm whose running time is polynomial in the numerical values of its inputs, rather than necessarily in their representation lengths, is called pseudo-polynomial. Both the coin change and knapsack algorithms have this property.
+The running time depends on the numerical capacity $W$. However, an integer $W$ requires only $\Theta(\log(W+1))$ bits to represent. A capacity can therefore be large even when its representation is short. An algorithm whose running time is polynomial in the numerical values of its inputs, rather than necessarily in their representation lengths, is called pseudo-polynomial. Both the coin change and knapsack algorithms have this property.
 
 ## F. Implementations
 
@@ -1125,7 +1125,7 @@ The table is only a way to store the answers. The main work is determining what 
 
 A useful way to analyse a dynamic programming algorithm is to count its states and the work required to evaluate each state.
 
-If there are S states and each requires at most T work, the total evaluation time is
+If there are $S$ states and each requires at most $T$ work, the total evaluation time is
 
 $$
 O(ST).

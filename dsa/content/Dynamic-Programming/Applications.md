@@ -102,11 +102,11 @@ For tabulation, work with prefixes instead. Let $D[i]$ be the greatest amount ob
 
 | House value | Skip (previous best) | Take (best two positions back + value) | Best |
 | ---: | ---: | ---: | ---: |
-| 2 | 0 | 0 + 2 = 2 | 2 |
-| 7 | 2 | 0 + 7 = 7 | 7 |
-| 9 | 7 | 2 + 9 = 11 | 11 |
-| 3 | 11 | 7 + 3 = 10 | 11 |
-| 1 | 11 | 11 + 1 = 12 | 12 |
+| 2 | 0 | $0 + 2 = 2$ | 2 |
+| 7 | 2 | $0 + 7 = 7$ | 7 |
+| 9 | 7 | $2 + 9 = 11$ | 11 |
+| 3 | 11 | $7 + 3 = 10$ | 11 |
+| 1 | 11 | $11 + 1 = 12$ | 12 |
 
 The best total is 12, from choosing 2, 9 and 1. The table took linear time and storage. As with stairs, the next row depends only on two preceding answers. Keep those answers instead of the entire table.
 

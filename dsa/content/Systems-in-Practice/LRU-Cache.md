@@ -8,9 +8,9 @@ A cache stores previously obtained information so that it can be retrieved witho
 
 For example, a program might cache the result of a database query rather than execute the query again whenever the same information is requested. However, a cache has limited storage. When it becomes full, we must decide which entry to remove.
 
-Consider a cache with room for two entries. We store A, then B, and subsequently read A again. We now want to store C.
+Consider a cache with room for two entries. We store $A$, then $B$, and subsequently read $A$ again. We now want to store $C$.
 
-Although A was inserted first, B is the entry that has gone longest without being used. Removing B follows the least recently used (LRU) eviction policy. We will implement a cache that stores integer keys and values, with a fixed capacity measured in entries. Our objective is to support both key-based lookup and recency-based eviction without searching through the stored entries.
+Although $A$ was inserted first, $B$ is the entry that has gone longest without being used. Removing $B$ follows the least recently used (LRU) eviction policy. We will implement a cache that stores integer keys and values, with a fixed capacity measured in entries. Our objective is to support both key-based lookup and recency-based eviction without searching through the stored entries.
 
 
 ## A. Defining the cache
@@ -19,10 +19,10 @@ Our cache associates keys with values, much like the map introduced in [Hash tab
 
 | Operation | Behaviour |
 | --- | --- |
-| GET(key) | Return the stored value if the key exists |
-| PUT(key, value) | Insert a new entry or update an existing entry |
+| `GET(key)` | Return the stored value if the key exists |
+| `PUT(key, value)` | Insert a new entry or update an existing entry |
 
-A successful GET is called a cache hit. An unsuccessful GET is called a cache miss. Both a successful GET and a PUT make the corresponding entry the most recently used entry. A cache miss does not change the recency order. When inserting a new entry would exceed the capacity, remove the least recently used entry. This is called eviction.
+A successful `GET` is called a cache hit. An unsuccessful `GET` is called a cache miss. Both a successful `GET` and a `PUT` make the corresponding entry the most recently used entry. A cache miss does not change the recency order. When inserting a new entry would exceed the capacity, remove the least recently used entry. This is called eviction.
 
 ::: example A cache with capacity two
 
@@ -30,18 +30,18 @@ The following table shows the contents of a cache after each operation. Entries 
 
 | Operation | Returned value | Cache order (LRU to MRU) |
 | --- | --- | --- |
-| PUT(1, 10) | — | (1, 10) |
-| PUT(2, 20) | — | (1, 10), (2, 20) |
-| GET(1) | 10 | (2, 20), (1, 10) |
-| PUT(3, 30) | — | (1, 10), (3, 30) |
-| GET(2) | MISSING | (1, 10), (3, 30) |
-| PUT(1, 11) | — | (3, 30), (1, 11) |
+| PUT`(1, 10)` | — | `(1, 10)` |
+| PUT`(2, 20)` | — | `(1, 10)`, `(2, 20)` |
+| `GET(1)` | 10 | `(2, 20)`, `(1, 10)` |
+| PUT`(3, 30)` | — | `(1, 10)`, `(3, 30)` |
+| `GET(2)` | `MISSING` | `(1, 10)`, `(3, 30)` |
+| PUT`(1, 11)` | — | `(3, 30)`, `(1, 11)` |
 
 Reading key 1 changes its position without changing its value. When key 3 is inserted, key 2 is evicted because it was the least recently used entry. Updating key 1 changes its value and recency without creating another entry.
 
 :::
 
-The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every GET returns MISSING. We will represent a missing value using `std::nullopt` in C++ and `None` in Python.
+The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every `GET` returns `MISSING`. We will represent a missing value using `std::nullopt` in C++ and `None` in Python.
 
 
 ## B. Choosing data structures
@@ -58,7 +58,7 @@ To implement the behaviour described above, we need to perform several internal 
 
 <!-- dsa-anchor: using-a-hash-map -->
 
-A hash map allows us to find an entry by key in expected constant time. We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry. Eviction would therefore take $O(n)$ time for n stored entries.
+A hash map allows us to find an entry by key in expected constant time. We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry. Eviction would therefore take $O(n)$ time for $n$ stored entries.
 
 <!-- dsa-anchor: using-a-doubly-linked-list -->
 
@@ -187,7 +187,7 @@ Because the node itself does not change, its map reference remains valid.
 
 ### Reading, eviction and writing
 
-Use the map to find the requested node. If the key is absent, return MISSING without modifying the list. Otherwise, update the node's recency and return its value.
+Use the map to find the requested node. If the key is absent, return `MISSING` without modifying the list. Otherwise, update the node's recency and return its value.
 
 ~~~pseudocode
 FUNCTION GET(key)
@@ -243,7 +243,7 @@ An existing key is updated in place, so no duplicate node is created. A new key 
 
 ## E. Analysing the cache
 
-Let n be the number of stored entries and k be the cache capacity. The linked list operations modify a fixed number of references, regardless of the number of stored entries. The hash map operations have the same complexity guarantees discussed in the hash tables chapter.
+Let $n$ be the number of stored entries and $k$ be the cache capacity. The linked list operations modify a fixed number of references, regardless of the number of stored entries. The hash map operations have the same complexity guarantees discussed in the hash tables chapter.
 
 | Operation | Time complexity |
 | --- | --- |
@@ -252,12 +252,12 @@ Let n be the number of stored entries and k be the cache capacity. The linked li
 | Update recency | $O(1)$ |
 | Find an entry by key | Expected $O(1)$ |
 | Evict an entry | Expected $O(1)$ |
-| GET | Expected $O(1)$ |
-| PUT | Expected amortised $O(1)$ |
+| `GET` | Expected $O(1)$ |
+| `PUT` | Expected amortised $O(1)$ |
 
-PUT may insert a new entry into the hash map, which can occasionally require resizing. The cost of resizing is amortised across insertions.
+`PUT` may insert a new entry into the hash map, which can occasionally require resizing. The cost of resizing is amortised across insertions.
 
-Poor hash distributions can still cause individual map operations to take longer. The list contains one real node per stored entry and two permanent sentinel nodes. The map contains one association per stored entry. Since the cache stores at most k entries after each operation, its storage requirement is $O(k+1)$. Combining the structures increases the amount of information stored per entry, but allows us to support both key lookup and recency updates efficiently.
+Poor hash distributions can still cause individual map operations to take longer. The list contains one real node per stored entry and two permanent sentinel nodes. The map contains one association per stored entry. Since the cache stores at most $k$ entries after each operation, its storage requirement is $O(k+1)$. Combining the structures increases the amount of information stored per entry, but allows us to support both key lookup and recency updates efficiently.
 
 ## F. Implementations
 

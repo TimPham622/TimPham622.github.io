@@ -81,7 +81,7 @@ If fast and slow both enter a cycle, fast gains one step on slow every iteration
 
 | Iteration | Slow | Fast |
 | --- | --- | --- |
-| 0 | A | A |
+| 0 | $A$ | $A$ |
 | 1 | $B$ | $C$ |
 | 2 | $C$ | $E$ |
 | 3 | $D$ | $D$ |
@@ -168,9 +168,9 @@ For our example, the references move through the following positions:
 
 | Step | Reference from head | Reference from meeting point |
 | --- | --- | --- |
-| 0 | A | D |
-| 1 | B | E |
-| 2 | C | C |
+| 0 | $A$ | $D$ |
+| 1 | $B$ | $E$ |
+| 2 | $C$ | $C$ |
 
 Both references meet at $C$, the cycle entry. Since detecting the cycle takes linear time and locating its entry requires at most one additional linear traversal, the overall time complexity remains $O(n)$, where $n$ is the number of distinct reachable nodes. The algorithm maintains only a fixed number of references, so its auxiliary space complexity is $\Theta(1)$.
 

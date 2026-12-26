@@ -659,10 +659,10 @@ class Solution:
 
 [LeetCode 509 — Easy](https://leetcode.com/problems/fibonacci-number/)
 
-Return the nth Fibonacci number, with F(0)=0 and F(1)=1.
+Return the $n$th Fibonacci number, with $F(0)=0$ and $F(1)=1$.
 
 ::: solution Solution
-The recurrence in section $D$ already describes the answer. The direct recursive function repeats subproblems, so keep a memo array containing one entry for each argument from zero to $n$. The missing marker -1 cannot be a Fibonacci result.
+The recurrence in section $D$ already describes the answer. The direct recursive function repeats subproblems, so keep a memo array containing one entry for each argument from zero to $n$. The missing marker `-1` cannot be a Fibonacci result.
 
 ~~~pseudocode
 FUNCTION fib(n)

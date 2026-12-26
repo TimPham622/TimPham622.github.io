@@ -56,7 +56,7 @@ The space complexity is $O(n)$, where $n$ is the number of items stored, assumin
 
 Remember that a dynamic array is only one way to implement a stack. We could also use a linked list (which you'll learn about later!). Both implementations follow the same LIFO rule and support the same stack operations, but they differ in how these operations are carried out. This is why the time and space complexities depend on the underlying implementation rather than the ADT itself.
 
-Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice. In our pseudocode, POP() removes and returns the top item, although some libraries separate reading from removal. Both TOP() and POP() require a nonempty stack, so we should check EMPTY() first whenever the stack might be empty. Use the visualiser below to experiment with these operations and observe how they affect the stack.
+Now that we understand how a stack works and the cost of its operations, we can explore how these operations behave in practice. In our pseudocode, `POP()` removes and returns the top item, although some libraries separate reading from removal. Both `TOP()` and `POP()` require a nonempty stack, so we should check `EMPTY()` first whenever the stack might be empty. Use the visualiser below to experiment with these operations and observe how they affect the stack.
 
 ~~~visualiser
 stack
@@ -67,12 +67,12 @@ Start with an empty stack, push 4, then 7, then 2. Read the top, remove one item
 
 | Operation | Stack, bottom to top | Result |
 | --- | --- | --- |
-| PUSH(4) | 4 | |
-| PUSH(7) | 4, 7 | |
-| PUSH(2) | 4, 7, 2 | |
-| TOP() | 4, 7, 2 | 2 |
-| POP() | 4, 7 | 2 |
-| TOP() | 4, 7 | 7 |
+| `PUSH(4)` | 4 | |
+| `PUSH(7)` | 4, 7 | |
+| `PUSH(2)` | 4, 7, 2 | |
+| `TOP()` | 4, 7, 2 | 2 |
+| `POP()` | 4, 7 | 2 |
+| `TOP()` | 4, 7 | 7 |
 
 Reading the top did not change the stack.
 :::
@@ -135,7 +135,7 @@ At each closing bracket, compare it with the stack's top and remove the matching
 
 A queue removes the earliest added item first, following a rule known as first in, first out (FIFO). Unlike a stack, where items are added and removed from the same end, a queue adds items at one end and removes them from the other. We refer to these positions as the rear (or back) and the front of the queue, respectively.
 
-Consider a school canteen with one service counter. People join the back of the queue and are served from the front. The person who has been waiting the longest is served first, regardless of who joins the queue afterwards. The same behaviour applies to a printer that receives documents A, B and C in that order. Assuming all documents have equal priority, the printer should process A first, followed by B and then C. This is the opposite removal order to a stack.
+Consider a school canteen with one service counter. People join the back of the queue and are served from the front. The person who has been waiting the longest is served first, regardless of who joins the queue afterwards. The same behaviour applies to a printer that receives documents $A$, $B$ and $C$ in that order. Assuming all documents have equal priority, the printer should process $A$ first, followed by $B$ and then $C$. This is the opposite removal order to a stack.
 
 The queue ADT restricts the operations we can perform to maintain this ordering, regardless of which underlying data structure we use to implement it.
 
@@ -172,12 +172,12 @@ queue
 ~~~
 
 ::: example Print jobs
-Documents arrive in the order A, $B$, $C$. The printer finishes A while document $D$ arrives.
+Documents arrive in the order $A$, $B$, $C$. The printer finishes $A$ while document $D$ arrives.
 
 | Event | Waiting queue, front to back |
 | --- | --- |
-| A, $B$ and $C$ arrive | A, $B$, $C$ |
-| Printer takes A | $B$, $C$ |
+| $A$, $B$ and $C$ arrive | $A$, $B$, $C$ |
+| Printer takes $A$ | $B$, $C$ |
 | $D$ arrives | $B$, $C$, $D$ |
 | Printer takes $B$ | $C$, $D$ |
 
@@ -597,8 +597,8 @@ Because timestamps arrive in increasing order, the oldest timestamp is at the fr
 
 | New timestamp | Earliest allowed | Remaining timestamps | Count |
 | --- | --- | --- | --- |
-| 100 | -2900 | 100 | 1 |
-| 200 | -2800 | 100, 200 | 2 |
+| 100 | $-2900$ | 100 | 1 |
+| 200 | $-2800$ | 100, 200 | 2 |
 | 3100 | 100 | 100, 200, 3100 | 3 |
 | 3201 | 201 | 3100, 3201 | 2 |
 

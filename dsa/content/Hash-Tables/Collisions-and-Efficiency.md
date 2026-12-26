@@ -141,7 +141,7 @@ The search depends on bucket length; removing the found entry takes constant wor
 
 ## C. Linear probing
 
-Separate chaining allows several entries to share a bucket. Another approach is to store at most one entry in each slot of the array. If a key's home index already contains a different key, we check the next slot. We continue until we find an available position, returning to index 0 if we reach the end of the array. This is called linear probing, a form of open addressing. A dash in the following diagrams represents an EMPTY slot.
+Separate chaining allows several entries to share a bucket. Another approach is to store at most one entry in each slot of the array. If a key's home index already contains a different key, we check the next slot. We continue until we find an available position, returning to index 0 if we reach the end of the array. This is called linear probing, a form of open addressing. A dash in the following diagrams represents an `EMPTY` slot.
 
 ::: example Linear probing
 
@@ -209,7 +209,7 @@ To find a key, we follow the same probe sequence we use when inserting it.
 - If it contains a different key, continue probing.
 - If it has never contained an entry since the last rebuild, stop: the requested key is absent.
 
-Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only because the two preceding probe positions were occupied. If either had remained empty, key 14 would have been stored earlier. This stopping rule creates a problem when we remove an entry.
+Why can we stop at `EMPTY`? When key 14 was inserted, it reached slot 1 only because the two preceding probe positions were occupied. If either had remained empty, key 14 would have been stored earlier. This stopping rule creates a problem when we remove an entry.
 
 ## D. Deletion and tombstones
 
@@ -219,7 +219,7 @@ Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only becau
 
 Unlike separate chaining, removing an entry in linear probing can interrupt another key's probe sequence.
 
-Suppose we remove key 9 from slot 0 and mark that slot EMPTY. A search for key 14 starts at slot 4 and stops at slot 0, even though key 14 is still stored at slot 1.
+Suppose we remove key 9 from slot 0 and mark that slot `EMPTY`. A search for key 14 starts at slot 4 and stops at slot 0, even though key 14 is still stored at slot 1.
 
 <!-- dsa-anchor: tombstones -->
 
@@ -229,9 +229,9 @@ A marker that identifies a deleted position is called a tombstone (DEL in the di
 
 | State | Meaning | Lookup action |
 | --- | --- | --- |
-| EMPTY | Never occupied since the last rebuild | Stop |
-| LIVE | Contains an entry | Compare the key; continue if different |
-| DELETED | Previously contained an entry | Continue probing |
+| `EMPTY` | Never occupied since the last rebuild | Stop |
+| `LIVE` | Contains an entry | Compare the key; continue if different |
+| `DELETED` | Previously contained an entry | Continue probing |
 
 ~~~tikz Searching for key 14 fails if slot 0 is marked EMPTY but succeeds if it contains a tombstone
 \begin{tikzpicture}
@@ -260,18 +260,18 @@ The tombstone preserves the search route to key 14 without retaining key 9.
 
 ### Reusing deleted slots
 
-A DELETED slot is available for a future insertion, but we cannot immediately store a key there.
+A `DELETED` slot is available for a future insertion, but we cannot immediately store a key there.
 
 Suppose we want to update the value of key 14. Our search reaches the tombstone at slot 0 before reaching the existing key at slot 1. Inserting immediately into slot 0 would leave us with two entries for key 14.
 
-Instead, remember the first deleted position we encounter and keep searching. If we find the key, update the existing entry. If we reach an EMPTY position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
+Instead, remember the first deleted position we encounter and keep searching. If we find the key, update the existing entry. If we reach an `EMPTY` position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
 
 <!-- dsa-anchor: combining-the-search-rules -->
 
-The helper function LOCATE combines these search rules. It returns two pieces of information:
+The helper function `LOCATE` combines these search rules. It returns two pieces of information:
 
 - FOUND or ABSENT, indicating whether the key is already present.
-- The index of the existing entry or an available position for insertion. If there is no available position, this index is NONE.
+- The index of the existing entry or an available position for insertion. If there is no available position, this index is `NONE`.
 
 ~~~pseudocode
 FUNCTION LOCATE(key)
@@ -290,9 +290,9 @@ FUNCTION LOCATE(key)
     RETURN (ABSENT, first_deleted)
 ~~~
 
-Calculate the home index once to avoid repeatedly hashing the key. The loop checks at most capacity slots, so it cannot circle indefinitely. Our implementation normally has spare EMPTY slots.
+Calculate the home index once to avoid repeatedly hashing the key. The loop checks at most `capacity` slots, so it cannot circle indefinitely. Our implementation normally has spare `EMPTY` slots.
 
-GET uses the found index to retrieve a value; PUT updates or inserts; REMOVE marks a found slot DELETED. If PUT rebuilds the table, it must call LOCATE again to find the new position. The implementation lesson develops these operations in full.
+`GET` uses the found index to retrieve a value; `PUT` updates or inserts; `REMOVE` marks a found slot `DELETED`. If `PUT` rebuilds the table, it must call `LOCATE` again to find the new position. The implementation lesson develops these operations in full.
 
 ## E. Load factor
 
@@ -339,7 +339,7 @@ If we keep $\alpha$ bounded by a constant, this gives expected $O(1)$ lookup tim
 
 ### Linear probing
 
-Separate chaining can have $\alpha>1$ because each bucket can hold more than one entry. Linear probing stores at most one live entry per slot. As slots fill, probe sequences may become longer. Tombstones contribute to this problem because searches cannot stop at them. We therefore track both the live count and the used count (LIVE or DELETED slots).
+Separate chaining can have $\alpha>1$ because each bucket can hold more than one entry. Linear probing stores at most one live entry per slot. As slots fill, probe sequences may become longer. Tombstones contribute to this problem because searches cannot stop at them. We therefore track both the live count and the used count (`LIVE` or `DELETED` slots).
 
 ~~~context
 {"title":"Clustering in an array","paragraphs":["Linear probing can form runs of occupied slots. A new key landing anywhere inside such a run must continue to its end, which may make the run longer. This is called primary clustering.","Keeping spare positions and periodically rebuilding the table reduces this effect. The mathematical analysis of how clusters develop belongs to a later hashing topic."]}

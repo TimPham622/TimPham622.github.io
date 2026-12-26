@@ -105,7 +105,7 @@ FUNCTION pair_sum(A, target)
     RETURN NOT_FOUND
 ~~~
 
-Each unsuccessful comparison reduces the distance between the indices by one. Neither moves back outward. Time is $O(n)$ and auxiliary space is $O(1)$. The condition left < right prevents using the same position twice and handles empty arrays.
+Each unsuccessful comparison reduces the distance between the indices by one. Neither moves back outward. Time is $O(n)$ and auxiliary space is $O(1)$. The condition `left < right` prevents using the same position twice and handles empty arrays.
 
 ::: note Sorted input
 This reasoning requires sorted values. Sorting an unsorted array adds its own time cost and changes positions unless original indices are kept. Hash tables offer another approach for unsorted input.
@@ -208,7 +208,7 @@ The distance between time 1 and time 3 is $30-5=25$ metres. The 5 metres travell
 
 Suppose we need to answer many questions about the sum of different ranges in the same array. We can build an extra array $P$ of running totals.
 
-Let $P[i]$ be the sum of the first $i$ entries of A. Set $P[0]=0$, then
+Let $P[i]$ be the sum of the first $i$ entries of $A$. Set $P[0]=0$, then
 
 $$
 P[i+1]=P[i]+A[i].
@@ -239,7 +239,7 @@ FUNCTION range_sum(P, l, r)
     RETURN P[r] - P[l]
 ~~~
 
-Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building $P$ takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If A changes, $P$ may need rebuilding.
+Valid ranges satisfy $0\leq l\leq r\leq n$. Equal endpoints give an empty range with sum zero. Building $P$ takes $\Theta(n)$ time and storage, but each query takes $\Theta(1)$ time. If $A$ changes, $P$ may need rebuilding.
 
 ~~~context
 {

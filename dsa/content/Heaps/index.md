@@ -27,8 +27,8 @@ There are two common types of binary heap.
 
 | Type | Parent-child rule | Root contains |
 | --- | --- | --- |
-| Max-heap | Parent ≥ child | Largest value |
-| Min-heap | Parent ≤ child | Smallest value |
+| Max-heap | $\text{Parent}\ge\text{child}$ | Largest value |
+| Min-heap | $\text{Parent}\le\text{child}$ | Smallest value |
 
 Unlike a binary search tree, a heap does not separate smaller and larger keys into different subtrees. The pictured max-heap contains 7 in its right subtree and 9 in its left subtree. This is allowed because the heap property does not require siblings or separate subtrees to be ordered relative to one another. This weaker ordering is sufficient when we only need to access an extreme value.
 
