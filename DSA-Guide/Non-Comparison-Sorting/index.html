@@ -64,7 +64,7 @@
 
     RETURN out</code></pre></div></details><p>Here <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> is the number of possible keys, while <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> is the number of entries being sorted. This version is sufficient when sorting integer values alone. However, it does not preserve the original records when the integers are only their sorting keys.</p>
 <div id="sorting-records" aria-hidden="true"></div>
-<p>Consider entries that contain both an identifier and an integer key.</p>
+<p>Start with entries that contain both an identifier and an integer key.</p>
 <table>
 <thead>
 <tr>
@@ -218,7 +218,7 @@
         count[j] ← count[j] - 1
         out[count[j]] ← a[i]
 
-    RETURN out</code></pre></div></details><p>The function <code>key(record)</code> determines the integer used to order each record. This separates the record being moved from the key used to determine its position. We will reuse this distinction in radix sort.</p>
+    RETURN out</code></pre></div></details><p>The function <code>key(record)</code> determines the integer used to order each record. This separates the record being moved from the key used to determine its position. Radix sort uses the same distinction.</p>
 <div id="counting-the-work" aria-hidden="true"></div>
 <h3 id="complexity-and-key-range">Complexity and key range</h3><table>
 <thead>
@@ -317,7 +317,7 @@
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/aef38b11bcf37538770a6c5e.svg" width="412" alt="Array: 2, 802, 45, 170, 75, 90" loading="lazy"><figcaption>After sorting by tens.</figcaption></figure><p>Finally, sort stably according to the hundreds digit.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/e2282a5f5fe07a2b8fe6cf08.svg" width="412" alt="Array: 2, 45, 75, 90, 170, 802" loading="lazy"><figcaption>After sorting by hundreds.</figcaption></figure><p>The entire array is now sorted. This is called least significant digit radix sort, or LSD radix sort.</p>
 <div id="why-stability-matters" aria-hidden="true"></div>
-<p>Consider 170 and 75. Their tens digits are both 7, but their units digits differ. After the units pass, 170 appears before 75 because its units digit is smaller. When sorting by tens, these entries have equal digit keys. A stable sorting pass preserves their existing relative order.</p>
+<p>Compare 170 and 75. Their tens digits are both 7, but their units digits differ. After the units pass, 170 appears before 75 because its units digit is smaller. When sorting by tens, these entries have equal digit keys. A stable sorting pass preserves their existing relative order.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/128e56091f62cf57c2792411.svg" width="438" alt="Stability preserves the ordering of previously processed digits" loading="lazy"><figcaption>Stability preserves the ordering of previously processed digits</figcaption></figure><p>The entries are now ordered by their lowest two digits. More generally, after processing <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> digits, the entries are ordered by their lowest <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span> digits. The next stable pass orders them by the next digit while preserving the ordering already established among equal digits. By induction, after processing every digit, the complete keys are sorted.</p>
 <div id="the-algorithm" aria-hidden="true"></div>
 <details class="code-block" data-code-default="open" open><summary class="code-label">Pseudocode</summary><div class="code-scroll" tabindex="0"><pre class="line-numbers" aria-hidden="true">1
