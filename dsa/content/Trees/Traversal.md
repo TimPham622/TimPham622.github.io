@@ -184,7 +184,7 @@ $$
 
 We must determine the heights of both subtrees before calculating the height of the current node. This follows the same children-before-parent pattern as postorder traversal.
 
-### Comparing depth-first orders
+<!-- dsa-anchor: comparing-depth-first-orders -->
 
 All three traversals use the same recursive structure. The only difference is when we visit the current node.
 
@@ -200,7 +200,7 @@ The names pre, in and post describe the position of the current node's visit rel
 
 Recursive traversal relies on the call stack to remember unfinished work. We can also manage that work ourselves using an explicit stack, as introduced in the Stacks and Queues chapter.
 
-### Iterative preorder traversal
+<!-- dsa-anchor: iterative-preorder-traversal -->
 
 Preorder is the simplest depth-first traversal to implement using a stack. We begin by pushing the root onto the stack. At each iteration, we remove a node, visit it and push its children onto the stack. A stack follows last-in, first-out order. To visit the left child before the right child, we must push the right child first.
 
@@ -236,7 +236,7 @@ Using the same example tree:
 
 The right subtree rooted at 12 remains on the stack while we explore the entire left subtree. This produces the same order as recursive preorder traversal.
 
-### Representing unfinished work
+<!-- dsa-anchor: representing-unfinished-work -->
 
 Preorder is straightforward because we visit each node as soon as we remove it from the stack. Inorder and postorder require us to postpone the visit until one or both subtrees have been processed. Recall that a recursive function can pause while another function executes. Its unfinished work remains on the call stack until the recursive call returns. We can reproduce this behaviour by storing tasks on an explicit stack.
 
@@ -310,7 +310,7 @@ $$
 
 The queue contains nodes that have been discovered but have not yet been visited. Since we only follow child references in a rooted tree, each node can be discovered through exactly one parent. We do not need to remember which nodes have already been discovered. Later, when we apply BFS to graphs, a node may be reachable through several different paths. We will need additional information to prevent repeated visits.
 
-### Why visiting levels is useful
+<!-- dsa-anchor: why-visiting-levels-is-useful -->
 
 Suppose we want to find the nearest descendant of the root that satisfies a particular condition. A depth-first search might discover a matching node deep within one branch before examining a closer node in another branch. Breadth-first search examines nodes in increasing depth. If we stop at the first matching node, we are guaranteed to find a match at the smallest possible depth.
 
@@ -320,7 +320,9 @@ This property will become particularly useful when we study shortest paths in gr
 
 Let $n$ be the number of nodes, $h$ the height of the tree and $w$ the maximum number of nodes at any single depth.
 
-### Time complexity
+<!-- dsa-anchor: time-complexity -->
+
+### Time, space and tree shape
 
 Every complete traversal visits all $n$ nodes. At each node, we perform a constant amount of work and examine at most two child references.
 
@@ -332,7 +334,7 @@ $$
 
 This remains true regardless of the shape of the tree. A balanced tree may allow a binary search tree lookup to eliminate entire subtrees, but a complete traversal cannot skip nodes.
 
-### Space complexity
+<!-- dsa-anchor: space-complexity -->
 
 Although the traversals perform the same amount of work, they remember different information while processing the tree. Recursive DFS remembers unfinished calls along the current path. Iterative DFS remembers pending nodes or traversal tasks using an explicit stack. Both require working memory proportional to the height of the tree. BFS remembers discovered nodes using a queue. Since the queue may contain nodes from two neighbouring levels, its size depends on the width of the tree.
 
@@ -382,7 +384,7 @@ Although the traversals perform the same amount of work, they remember different
 
 For a nonempty tree, the recursive call stack contains at most $h+1$ active nonempty node calls, with an additional constant amount of space for the empty base case. The explicit DFS implementation stores only a constant number of pending tasks per depth. The BFS queue may contain nodes from two neighbouring levels. Since each level contains at most $w$ nodes, the queue contains at most $2w$ nodes.
 
-### How tree shape affects memory
+<!-- dsa-anchor: how-tree-shape-affects-memory -->
 
 Recall the comparison between complete binary trees and chains from the previous lesson.
 
@@ -658,7 +660,7 @@ assert bfs(None) == []
 
 As in the C++ implementation, the recursive functions share a single result collection. Python lists are mutable, so changes made through `result.append` remain visible to the other recursive calls.
 
-### Comparing the implementations
+<!-- dsa-anchor: comparing-the-implementations -->
 
 The three recursive traversals differ only in when they append the current node's value. The two iterative traversals also share a common pattern: remove a waiting node, visit it and add its children.
 

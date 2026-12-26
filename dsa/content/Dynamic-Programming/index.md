@@ -136,7 +136,9 @@ FUNCTION ways(k)
     RETURN memo[k]
 ~~~
 
-### Following the computation
+<!-- dsa-anchor: following-the-computation -->
+
+### Following and analysing the computation
 
 Consider the call `ways(4)`. The recursive calls first calculate `ways(2)`.
 
@@ -190,7 +192,7 @@ When `ways(4)` requests `ways(2)` again, the answer is already available. No fur
 
 The base cases return directly, so they do not need to be stored in this implementation.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work -->
 
 There are at most n+1 distinct states. Each non-base state is computed at most once. Its computation requires a constant amount of work and at most two recursive calls.
 
@@ -228,7 +230,9 @@ The staircase recurrence tells us exactly which states are needed to calculate a
 
 An edge points from a required state to a state that uses its answer. We can use topological ordering from [Graphs and graph searching](/DSA-Guide/Graphs/). A state can be evaluated once all its dependencies have been evaluated. For this problem, increasing numerical order already provides a valid dependency order. We can therefore calculate the states directly, without recursion.
 
-### Tabulation
+<!-- dsa-anchor: tabulation -->
+
+### Tabulation and space optimisation
 
 Start by storing the base cases.
 
@@ -289,7 +293,7 @@ FUNCTION ways(n)
 
 The algorithm takes $\Theta(n)$ time and uses $\Theta(n)$ auxiliary space. Unlike memoisation, it does not require a recursive call stack.
 
-### Reducing storage
+<!-- dsa-anchor: reducing-storage -->
 
 Before calculating `dp[i]`, only two earlier values are needed.
 
@@ -328,7 +332,7 @@ FUNCTION ways_compact(n)
 
 Time remains $\Theta(n)$, but auxiliary storage becomes $\Theta(1)$ under fixed-size arithmetic. This is an example of space optimisation: discard states once they can no longer affect future computations.
 
-### Comparing the approaches
+<!-- dsa-anchor: comparing-the-approaches -->
 
 | Approach | Time | Auxiliary space |
 | --- | --- | --- |
@@ -353,7 +357,9 @@ In the staircase problem, the recurrence was relatively easy to identify. For ot
 
 A state must retain every piece of information that can affect the answer to its subproblem. It does not need to retain the entire history of decisions that produced it.
 
-### Minimum coin change
+<!-- dsa-anchor: minimum-coin-change -->
+
+### Coin change: state and recurrence
 
 Consider the coin change counterexample from [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). We have coins of denominations 1, 3 and 4, with an unlimited supply of each. We want to make an amount of 6 using as few coins as possible.
 
@@ -371,11 +377,11 @@ $$
 
 Instead of permanently choosing a coin, we compare the possible choices.
 
-### Defining the state
+<!-- dsa-anchor: defining-the-state -->
 
 Let `dp[x]` represent the minimum number of coins required to make exactly amount x. The state only needs to contain the amount. Because every denomination can be used repeatedly, the coins used to reach an amount do not restrict which coins can be used afterwards.
 
-### Deriving the transition
+<!-- dsa-anchor: deriving-the-transition -->
 
 Suppose the final coin used has value c. Before adding that coin, we must have formed amount x-c.
 
@@ -424,7 +430,7 @@ $$
 \left(1+\operatorname{dp}[x-c]\right).
 $$
 
-### Base cases and impossible states
+<!-- dsa-anchor: base-cases-and-impossible-states -->
 
 Making amount zero requires no coins.
 
@@ -434,7 +440,9 @@ $$
 
 An amount that cannot be formed has value infinity. This prevents an impossible subproblem from being selected as the minimum. All coin denominations must be positive, so every transition refers to a strictly smaller amount. We can therefore evaluate the states in increasing amount order.
 
-### Filling the table
+<!-- dsa-anchor: filling-the-table -->
+
+### Filling the table and analysing the solution
 
 | Amount | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -473,7 +481,7 @@ FUNCTION min_coins(coins,W)
     RETURN dp[W]
 ~~~
 
-### Why smaller optimal answers are sufficient
+<!-- dsa-anchor: why-smaller-optimal-answers-are-sufficient -->
 
 Suppose an optimal solution for amount x ends with coin c. The remaining coins must form an optimal solution for amount x-c. If a better solution for x-c existed, replacing the remaining coins with that solution would improve the original answer.
 
@@ -483,7 +491,7 @@ An optimisation problem has optimal substructure when an optimal solution can be
 
 This property justifies using only the best stored answer for each amount. We do not need to retain every possible sequence of coins.
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
 Let W be the target amount and m the number of denominations. There are W+1 states, and each non-base state examines m possible coins. Time is $O(Wm)$ and auxiliary space is $\Theta(W)$. The running time depends on the numerical value of W rather than the number of digits needed to represent it.
 
@@ -499,7 +507,9 @@ In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), fractional knapsack allow
 
 With capacity 50, choosing A and B gives value 160. Choosing B and C instead gives value 220. We need to compare the consequences of taking or leaving each item.
 
-### Defining a two-dimensional state
+<!-- dsa-anchor: defining-a-two-dimensional-state -->
+
+### Defining the state and recurrence
 
 In coin change, the remaining amount was sufficient to describe a subproblem because every coin remained available. In 0/1 knapsack, each item may be selected at most once. The remaining capacity alone is therefore insufficient. We must also know which items are available. Define `dp[i][c]` as the maximum value obtainable using only the first i items, with total weight at most c.
 
@@ -508,7 +518,7 @@ The state has two dimensions:
 - i identifies the available items.
 - c identifies the capacity limit.
 
-### Deriving the transition
+<!-- dsa-anchor: deriving-the-transition-2 -->
 
 Consider item i, with weight $w_i$ and value $v_i$. Every feasible solution either contains this item or does not contain it.
 
@@ -558,7 +568,7 @@ $$
 
 Both alternatives refer to the previous row. This ensures that item i cannot be selected more than once.
 
-### Base cases
+<!-- dsa-anchor: base-cases -->
 
 With no available items, the maximum value is zero regardless of capacity.
 
@@ -641,7 +651,7 @@ $$
 
 The larger answer is 7. When item C becomes available, taking it gives value 5 with one unit of capacity remaining. Skipping it preserves value 7. The optimal answer remains 7.
 
-### Tabulation
+<!-- dsa-anchor: tabulation-2 -->
 
 ~~~pseudocode
 FUNCTION knapsack(weights,values,W)
@@ -666,7 +676,9 @@ FUNCTION knapsack(weights,values,W)
 
 The table contains $(n+1)(W+1)$ entries. Each entry requires a constant amount of work. Time and auxiliary space are both $\Theta((n+1)(W+1))$, commonly written as $\Theta(nW)$ for positive n and W.
 
-### Reducing the table to one row
+<!-- dsa-anchor: reducing-the-table-to-one-row -->
+
+### Space optimisation
 
 Each row depends only on the previous row. We could therefore keep two rows instead of the entire table. However, it is also possible to reuse a single row. Let `dp[c]` store the best value obtainable with capacity c using the items processed so far.
 
@@ -678,7 +690,7 @@ $$
 
 The difficulty is ensuring that `dp[c-w]` still represents the previous set of items.
 
-### Why the iteration direction matters
+<!-- dsa-anchor: why-the-iteration-direction-matters -->
 
 Consider a single item with weight 2 and value 3. The capacity is 4. Initially, every entry is zero.
 
@@ -740,7 +752,9 @@ Time remains $O(nW)$ for positive n and W. Auxiliary space decreases to $\Theta(
 The direction of iteration is determined by the meaning of the state. In 0/1 knapsack, decreasing capacity order prevents an item from being used again. In problems where items may be reused, increasing capacity order can be appropriate.
 :::
 
-### Recovering the selected items
+<!-- dsa-anchor: recovering-the-selected-items -->
+
+### Recovering items and analysing complexity
 
 The compact implementation returns the optimal value. If we also need to identify which items were selected, we can retain the full table and trace the decisions backwards.
 
@@ -751,7 +765,7 @@ At state `dp[i][c]`:
 
 Continue until no items remain.
 
-### Pseudo-polynomial complexity
+<!-- dsa-anchor: pseudo-polynomial-complexity -->
 
 The running time depends on the numerical capacity W. However, an integer W requires only $\Theta(\log(W+1))$ bits to represent. A capacity can therefore be large even when its representation is short. An algorithm whose running time is polynomial in the numerical values of its inputs, rather than necessarily in their representation lengths, is called pseudo-polynomial. Both the coin change and knapsack algorithms have this property.
 
@@ -1107,7 +1121,7 @@ Dynamic programming is useful when a problem can be expressed using smaller stat
 
 The table is only a way to store the answers. The main work is determining what those answers represent and how they depend on one another.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work-2 -->
 
 A useful way to analyse a dynamic programming algorithm is to count its states and the work required to evaluate each state.
 
@@ -1127,7 +1141,7 @@ For the problems in this chapter:
 
 These bounds assume positive problem sizes and constant-cost arithmetic.
 
-### Comparing algorithmic approaches
+<!-- dsa-anchor: comparing-algorithmic-approaches -->
 
 | Technique | Main idea |
 | --- | --- |

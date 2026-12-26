@@ -99,7 +99,7 @@ $$
 
 Every entry belongs to the unchecked region.
 
-### Examining the next value
+<!-- dsa-anchor: examining-the-next-value -->
 
 At each iteration, examine `a[i]`.
 
@@ -128,7 +128,7 @@ Start with `[6,2,8,4,2,5]`.
 The unchecked region is now empty because `i = gt`. The equal region is $[2,3)$.
 :::
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 ~~~pseudocode
 FUNCTION partition(a,lo,hi,pivot)
@@ -197,7 +197,9 @@ After partitioning an array, we know that every smaller value belongs before the
 
 The equal region requires no further work. A range containing zero or one entry is already sorted, giving us the recursive base case.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-2 -->
+
+### Quicksort and its partitions
 
 ~~~pseudocode
 PROCEDURE quicksort(a,lo,hi)
@@ -222,7 +224,7 @@ quicksort(a,0,LENGTH(a))
 
 The recursive calls operate on separate regions of the original array. No merging step is required because partitioning has already established the ordering between those regions.
 
-### Balanced and unbalanced partitions
+<!-- dsa-anchor: balanced-and-unbalanced-partitions -->
 
 The efficiency of quicksort depends on the sizes of the resulting partitions.
 
@@ -286,11 +288,13 @@ $$
 
 This gives a worst-case time complexity of $\Theta(n^2)$.
 
-### Choosing the pivot
+<!-- dsa-anchor: choosing-the-pivot -->
+
+### Pivot selection, space and stability
 
 Always choosing the first or last entry can produce poor partitions for particular inputs. Choosing a random entry from the current range makes repeatedly extreme pivots unlikely. Randomised quicksort has expected time complexity $O(n\log n)$ for any fixed input. Its worst-case time complexity remains $\Theta(n^2)$. Three-way partitioning also avoids repeatedly processing equal values. If every entry is equal, one partitioning pass completes the sort in $\Theta(n)$ time.
 
-### Space and stability
+<!-- dsa-anchor: space-and-stability -->
 
 Partitioning uses constant auxiliary space. However, recursive quicksort also requires a call stack. The expected stack depth is $O(\log n)$, while the worst-case depth is $O(n)$. The partitioning swaps can change the relative order of equal records, so this implementation is not stable.
 
@@ -324,7 +328,9 @@ We will use zero-based ranks in our implementations.
 
 For example, rank 0 corresponds to the smallest value.
 
-### Selecting a partition
+<!-- dsa-anchor: selecting-a-partition -->
+
+### The quickselect algorithm
 
 Consider the array
 
@@ -352,7 +358,7 @@ Partition this remaining region around 6.
 
 The answer is 6. The algorithm can stop as soon as the desired rank belongs to the equal region. It does not require the remaining regions to be sorted.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-3 -->
 
 After partitioning, there are three possibilities.
 
@@ -417,7 +423,9 @@ For a collection of odd length, the median is the value at zero-based rank $\lfl
 
 Quicksort partitions an array before recursively sorting its remaining regions. Merge sort reverses this process. It divides the array into halves, recursively sorts each half, and then combines the sorted results.
 
-### Merging two sorted arrays
+<!-- dsa-anchor: merging-two-sorted-arrays -->
+
+### Merging and recursive sorting
 
 Start with two sorted arrays.
 
@@ -464,7 +472,7 @@ FUNCTION merge(left,right)
 
 Choosing the left entry when the keys are equal preserves their original relative order. This makes the merge stable. For two arrays containing $m$ entries in total, merging requires $\Theta(m)$ time and $O(m)$ output space.
 
-### Sorting recursively
+<!-- dsa-anchor: sorting-recursively -->
 
 An array containing zero or one entry is already sorted. We can therefore repeatedly divide an array until every resulting part contains a single entry. The recursive calls then merge these parts into increasingly large sorted arrays.
 
@@ -518,7 +526,9 @@ FUNCTION merge_sort(a)
     RETURN merge(left,right)
 ~~~
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work-2 -->
+
+### Merge sort costs and stability
 
 Unlike quicksort, merge sort always divides the array into halves of approximately equal length. For simplicity, suppose $n$ is a power of two.
 
@@ -547,7 +557,7 @@ $$
 
 This bound holds even when the original array is reverse sorted or already sorted.
 
-### Space and stability
+<!-- dsa-anchor: space-and-stability-2 -->
 
 The array-based implementation constructs temporary arrays during merging. Although allocations occur at multiple recursive levels, the peak amount of simultaneously stored temporary data is $O(n)$. The recursion stack requires another $O(\log n)$ space. The total auxiliary space complexity is therefore $O(n)$. Merge sort is stable when the merge operation chooses the left entry on equal keys.
 
@@ -562,7 +572,9 @@ The array-based implementation constructs temporary arrays during merging. Altho
 
 Selection sort repeatedly scans the remaining array to find its smallest value. We can reduce the cost of repeatedly selecting an extreme value using a heap. A max-heap stores its largest value at the root, as shown in [Heaps](/DSA-Guide/Heaps/). Heapsort uses this property to move the largest remaining entry into its final position.
 
-### Building the heap
+<!-- dsa-anchor: building-the-heap -->
+
+### Heapsort's algorithm
 
 First, construct a max-heap within the original array using bottom-up heap construction.
 
@@ -576,7 +588,7 @@ The heap is stored in array form.
 {"values":[9,6,7,2,4],"highlight":[0]}
 ~~~
 
-### Moving the maximum into place
+<!-- dsa-anchor: moving-the-maximum-into-place -->
 
 Swap the root with the last entry in the heap.
 
@@ -622,7 +634,7 @@ The heap shrinks while the sorted suffix grows.
 
 Every entry in the sorted suffix is already in its final position.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-4 -->
 
 ~~~pseudocode
 PROCEDURE heap_sort(a)
@@ -1066,7 +1078,9 @@ The algorithms in this chapter reduce work in different ways.
 | Heapsort | Maintain a heap and repeatedly extract its maximum. |
 | Quickselect | Partition values and continue only towards the required rank. |
 
-### Time and space
+<!-- dsa-anchor: time-and-space -->
+
+### Complexity and lower bounds
 
 | Algorithm | Expected time | Worst-case time | Worst-case auxiliary space | Stable? |
 | --- | --- | --- | --- | --- |
@@ -1078,7 +1092,7 @@ The algorithms in this chapter reduce work in different ways.
 
 For insertion sort, the expected time assumes a uniformly random initial ordering of distinct values. For randomised quicksort, the expectation is over the random pivot choices. Quickselect is not included as a sorting algorithm because it only guarantees the value of a requested rank. Its expected running time is linear.
 
-### Can comparison sorting become faster?
+<!-- dsa-anchor: can-comparison-sorting-become-faster -->
 
 Every sorting algorithm studied so far determines the ordering of entries by comparing their values. These are called comparison sorts.
 

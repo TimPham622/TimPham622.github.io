@@ -10,7 +10,7 @@ We have seen how binary search trees maintain order and how balancing guarantees
 
 Recall that sets and maps describe the operations available on a collection, rather than how the collection is stored. In the [Hash Tables chapter](/DSA-Guide/Hash-Tables/), we implemented these collections using hash tables. A balanced binary search tree provides another implementation, with an additional property: its keys remain ordered as elements are inserted and removed.
 
-### When order matters
+<!-- dsa-anchor: when-order-matters -->
 
 Suppose we maintain a collection of examination marks.
 
@@ -101,11 +101,13 @@ low\le x\le high.
 $$
 :::
 
-### Starting with inorder traversal
+<!-- dsa-anchor: starting-with-inorder-traversal -->
+
+### Finding and reporting the range
 
 Recall that inorder traversal visits the keys of a binary search tree in sorted order. One way to answer a range query is to perform an inorder traversal and report only the keys within the range. However, this still examines every node. The BST ordering rule allows us to avoid some of that work.
 
-### Eliminating subtrees
+<!-- dsa-anchor: eliminating-subtrees -->
 
 Consider reporting all keys between 4 and 10.
 
@@ -143,7 +145,7 @@ The general rules are:
 
 These rules assume distinct keys, as in our BST implementations.
 
-### Range-reporting algorithm
+<!-- dsa-anchor: range-reporting-algorithm -->
 
 We modify inorder traversal so that each recursive call is made only when its subtree might contain a qualifying key.
 
@@ -335,7 +337,7 @@ assert marks == [32, 45, 51, 58, 60, 64, 72, 85, 93]
 
 Finding the insertion position takes logarithmic time. Making room for the new element takes linear time in the worst case. A sorted list is therefore useful when searches are frequent but updates are relatively uncommon.
 
-### Further reference
+<!-- dsa-anchor: further-reference -->
 
 - [C++ ordered sets](https://en.cppreference.com/w/cpp/container/set)
 - [C++ ordered maps](https://en.cppreference.com/w/cpp/container/map)
@@ -375,7 +377,7 @@ The result is `[9, 5, 2]`.
 
 Inorder traversal produces sorted keys only when the tree satisfies the BST ordering rule.
 
-### Replacing recursion with a stack
+<!-- dsa-anchor: replacing-recursion-with-a-stack -->
 
 In the recursive algorithm, a call waits while its left subtree is being traversed. We can represent these waiting nodes using an explicit stack. Starting at the root, repeatedly follow left children and push each encountered node onto the stack. When there are no more left children, pop the most recent waiting node, visit it and continue with its right subtree.
 
@@ -468,7 +470,7 @@ Recall that our Tree structure lesson measured height in edges. This problem ins
 | Single node | 0 | 1 |
 | Root with a leaf child | 1 | 2 |
 
-### Computing the answer recursively
+<!-- dsa-anchor: computing-the-answer-recursively -->
 
 The longest path from a node must continue through either its left or its right subtree. We compute the maximum depth of both subtrees, choose the larger result and add one for the current node.
 
@@ -585,7 +587,9 @@ $$
 
 This problem asks us to check that condition throughout an existing binary tree. The tree does not need to satisfy the BST ordering rule.
 
-### Checking every node
+<!-- dsa-anchor: checking-every-node -->
+
+### Checking balance recursively
 
 Checking only the root is insufficient.
 
@@ -611,11 +615,11 @@ The root satisfies the balance condition.
 
 Node 4 does not, so the entire tree is unbalanced.
 
-### Avoiding repeated height calculations
+<!-- dsa-anchor: avoiding-repeated-height-calculations -->
 
 We could compute the heights of both child subtrees at every node and then recursively check those subtrees. However, this would repeatedly calculate heights that we have already computed. On a long chain, repeatedly calculating subtree heights can take quadratic time. Instead, we combine height calculation and balance checking into one recursive traversal.
 
-### Returning height or failure
+<!-- dsa-anchor: returning-height-or-failure -->
 
 Our recursive function returns one of two kinds of information:
 
@@ -859,7 +863,7 @@ $$
 4+6+8+10=28.
 $$
 
-### Computing a subtree's contribution
+<!-- dsa-anchor: computing-a-subtree-s-contribution -->
 
 There are three possibilities at each node.
 

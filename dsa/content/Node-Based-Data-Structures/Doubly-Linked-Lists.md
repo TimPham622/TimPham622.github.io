@@ -151,7 +151,7 @@ This procedure assumes that `q` is an existing node in the list. If `q` has no p
 
 As with singly linked lists, the pseudocode describes the changes to the list's structure. The implementation must also handle the lifetime of the removed node appropriately.
 
-### Cost of changing connections
+<!-- dsa-anchor: cost-of-changing-connections -->
 
 Both insertion and deletion change only a fixed number of references once the required nodes are known. Recall the problem that motivated doubly linked lists: removing the last node. Since its predecessor is now available through `tail.prev`, we can remove it directly using `remove(tail)` without traversing the list, provided the list is non-empty. We will compare the costs of these operations with those of singly linked lists and dynamic arrays in Section E.
 

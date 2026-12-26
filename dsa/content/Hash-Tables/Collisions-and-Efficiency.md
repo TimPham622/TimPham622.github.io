@@ -41,7 +41,9 @@ A bucket can be implemented using a [linked list](/DSA-Guide/Node-Based-Data-Str
 \end{tikzpicture}
 ~~~
 
-### Looking up a key
+<!-- dsa-anchor: looking-up-a-key -->
+
+### Lookup and insertion
 
 Suppose we want to find key 19 in the table above. Its home index is 5, so we search only the entries in bucket 5. We compare 12 with 19, then find a match at the second entry and return the associated value, 42. If we reach the end of the bucket without finding a matching key, the key is absent.
 
@@ -56,7 +58,7 @@ FUNCTION GET(key)
 
 The work depends on the length of the selected bucket rather than the size of the entire table.
 
-### Inserting a key
+<!-- dsa-anchor: inserting-a-key -->
 
 To avoid storing a key twice, search its bucket first. If the key is present, update its value. Otherwise, append a new entry. If the new entry would exceed the load limit, increase the capacity first (Section F).
 
@@ -176,7 +178,7 @@ Use capacity 5 and the keys 4, 9 and 14, all of which have home index 4. Ignore 
 Here, positions are determined by the probe sequence, not the numerical order of the keys.
 :::
 
-### The probe sequence
+<!-- dsa-anchor: the-probe-sequence -->
 
 Each attempt to examine an array slot is called a probe.
 
@@ -199,7 +201,7 @@ For key 14 in our example:
 | Second | $(4+1)\bmod5$ | 0 |
 | Third | $(4+2)\bmod5$ | 1 |
 
-### Looking up a key
+<!-- dsa-anchor: looking-up-a-key-2 -->
 
 To find a key, we follow the same probe sequence we use when inserting it.
 
@@ -211,13 +213,15 @@ Why can we stop at EMPTY? When key 14 was inserted, it reached slot 1 only becau
 
 ## D. Deletion and tombstones
 
-### Why ordinary deletion fails
+<!-- dsa-anchor: why-ordinary-deletion-fails -->
+
+### Why tombstones are needed
 
 Unlike separate chaining, removing an entry in linear probing can interrupt another key's probe sequence.
 
 Suppose we remove key 9 from slot 0 and mark that slot EMPTY. A search for key 14 starts at slot 4 and stops at slot 0, even though key 14 is still stored at slot 1.
 
-### Tombstones
+<!-- dsa-anchor: tombstones -->
 
 We need to distinguish a slot that has never held an entry since the last rebuild from one whose entry has been removed.
 
@@ -262,7 +266,7 @@ Suppose we want to update the value of key 14. Our search reaches the tombstone 
 
 Instead, remember the first deleted position we encounter and keep searching. If we find the key, update the existing entry. If we reach an EMPTY position without finding the key, we know it is absent. We can now insert into the first deleted position we remembered, or the empty slot if no deleted position was visited.
 
-### Combining the search rules
+<!-- dsa-anchor: combining-the-search-rules -->
 
 The helper function LOCATE combines these search rules. It returns two pieces of information:
 
@@ -343,7 +347,9 @@ Separate chaining can have $\alpha>1$ because each bucket can hold more than one
 
 ## F. Resizing and rehashing
 
-### Rehashing
+<!-- dsa-anchor: rehashing -->
+
+### Rehashing and rebuilding
 
 To prevent a table from becoming too crowded, we can increase its capacity.
 
@@ -384,11 +390,11 @@ $$
 Reinserting the entry at its new position preserves the lookup rule.
 :::
 
-### When to rebuild
+<!-- dsa-anchor: when-to-rebuild -->
 
 For our chaining implementation, we double the capacity when inserting a new key would take the load factor above 1. For linear probing, our teaching implementation keeps at most half the slots used. If a new insertion would exceed that limit, we rebuild the table. We either increase the capacity when many live entries need to be retained or rebuild at the same capacity when enough of the used slots are tombstones.
 
-### Removing tombstones
+<!-- dsa-anchor: removing-tombstones -->
 
 Deleting a key decreases the live count but leaves the used count unchanged. Consider a table with capacity 8, two live entries and two deleted slots.
 
@@ -433,7 +439,7 @@ Spread over the sequence, the expected amortised insertion time is $O(1)$. An in
 
 The following bounds assume fixed-size keys, constant-cost hashing and equality, a suitable hash distribution for the expected bounds, and the load limits and rebuilding policies described above. Let $m$ be the capacity and $n$ the number of live entries.
 
-### Ordinary operations
+<!-- dsa-anchor: ordinary-operations -->
 
 The following table excludes rebuilding of the entire hash table.
 
@@ -448,7 +454,7 @@ The following table excludes rebuilding of the entire hash table.
 
 The chaining bounds allow amortised constant-time bucket appending and assume removing the last entry does not trigger a costly bucket resize. If a bucket reallocates when growing, that individual append can take linear time in the bucket length.
 
-### Rebuilding
+<!-- dsa-anchor: rebuilding -->
 
 | Strategy | Expected rebuilding time | Worst-case rebuilding time |
 | --- | --- | --- |
@@ -459,7 +465,7 @@ Here $m$ represents the capacity scale of the old and new tables, which differ b
 
 A chaining rebuild can append existing distinct entries directly to their new buckets without searching for duplicate keys. Linear probing, however, must find an available slot for every live entry. When many keys lead to the same home index, reinsertion can take quadratic work. Consequently, a new-key insertion including rebuilding has expected amortised $O(1)$ time under our assumptions. Its worst case includes the cost of rebuilding, rather than just the cost of locating its insertion position.
 
-### Storage requirements
+<!-- dsa-anchor: storage-requirements -->
 
 Separate chaining requires $\Theta(m+n)$ storage when total allocated bucket storage is proportional to $m+n$. Linear probing requires $\Theta(m)$ storage. When the capacity is proportional to the number of live entries, both representations use linear storage in $n$. Our teaching tables do not shrink their outer arrays after deletion. A formerly large table may therefore retain much more storage than the current live entry count requires. Resizable buckets that retain unused capacity may also occupy more memory than their current lengths suggest.
 

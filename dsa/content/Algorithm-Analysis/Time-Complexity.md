@@ -116,15 +116,17 @@ The first task performs one read, the second performs $n$ additions and the thir
 
 Doubling $n$ leaves the first count unchanged, doubles the second and quadruples the third. We call these constant, linear and quadratic growth. Real loops have other operations too. Suppose the total work is $T(n)=2n+3$: two units per mark and three fixed setup operations. Doubling the input does not exactly double this count, but it remains proportional to $n$ for sufficiently large inputs. We want a way to describe that growth without recording every small operation.
 
-### Big O: an eventual upper bound
+<!-- dsa-anchor: big-o-an-eventual-upper-bound -->
+
+### Big O, Omega and Theta
 
 Big O describes an upper bound on growth, not a time limit in seconds. For $T(n)=2n+3$, four units per mark are enough to cover the total work whenever $n\geq2$. Thus $T(n)=O(n)$.
 
-### Big Omega: an eventual lower bound
+<!-- dsa-anchor: big-omega-an-eventual-lower-bound -->
 
 Big Omega describes a lower bound on growth. The same loop performs at least one unit of work per mark, so $T(n)\geq n$ for $n\geq1$. Thus $T(n)=\Omega(n)$.
 
-### Big Theta: a tight growth bound
+<!-- dsa-anchor: big-theta-a-tight-growth-bound -->
 
 Big Theta means that both bounds use the same growth function. For $n\geq2$, our work lies between $n$ and $4n$.
 

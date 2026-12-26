@@ -14,11 +14,11 @@ Return to the task scheduler from the chapter introduction. The seven tasks have
 {"values":[4,10,3,5,1,8,2],"arrayOnly":true,"highlight":[1],"caption":"Seven tasks stored in an unordered array."}
 ~~~
 
-### An unordered array
+<!-- dsa-anchor: an-unordered-array -->
 
 We can append a new priority without maintaining any ordering. However, finding the largest priority requires examining the entire array. Once we find it, we can replace it with the last element and shorten the array. Since the array is unordered, we do not need to shift the remaining elements. The expensive part is finding the largest value.
 
-### A sorted array
+<!-- dsa-anchor: a-sorted-array -->
 
 Alternatively, we could keep the priorities sorted in ascending order.
 
@@ -36,7 +36,7 @@ For example, inserting 6 requires making room between 5 and 8.
 
 Binary search can locate the insertion position in logarithmic time, but it does not eliminate the cost of shifting elements.
 
-### A binary heap
+<!-- dsa-anchor: a-binary-heap -->
 
 A heap uses a weaker ordering rule that avoids maintaining a fully sorted sequence.
 
@@ -58,7 +58,9 @@ The sorted array is arranged in ascending order. Heap insertion and array remova
 
 A binary heap has two independent requirements: a shape requirement and an ordering requirement.
 
-### The shape requirement
+<!-- dsa-anchor: the-shape-requirement -->
+
+### Shape and ordering requirements
 
 A binary heap must be a complete binary tree. Every level of a complete binary tree is full except possibly the last, which fills from left to right.
 
@@ -79,7 +81,7 @@ This shape gives us two useful properties:
 
 We will use both properties when developing heap algorithms.
 
-### The ordering requirement
+<!-- dsa-anchor: the-ordering-requirement -->
 
 ::: definition Binary max-heap
 A binary max-heap is a complete binary tree in which every parent is greater than or equal to each of its children.
@@ -91,7 +93,9 @@ A binary max-heap is a complete binary tree in which every parent is greater tha
 
 The ordering requirement applies to every parent-child connection. It does not require the left child to be smaller than the right child, or the keys in one subtree to be smaller than those in another.
 
-### Why the root is a maximum
+<!-- dsa-anchor: why-the-root-is-a-maximum -->
+
+### Why the root matters
 
 Consider the path from the root to the node containing 3.
 
@@ -121,7 +125,7 @@ $$
 
 Therefore, the root's value is at least as large as the value of every other node. The maximum is available without performing a search.
 
-### A maximum root is not sufficient
+<!-- dsa-anchor: a-maximum-root-is-not-sufficient -->
 
 ::: example Heap check
 Consider these two complete binary trees.
@@ -141,7 +145,9 @@ Solution
 Tree A is a valid max-heap. Tree B is not. Although its root contains the largest value, the parent 5 is smaller than its child 9. The heap property must hold throughout the entire tree.
 :::
 
-### Min-heaps
+<!-- dsa-anchor: min-heaps -->
+
+### Min-heaps and binary search trees
 
 ::: definition Binary min-heap
 A binary min-heap is a complete binary tree in which every parent is less than or equal to each of its children.
@@ -153,7 +159,7 @@ A binary min-heap is a complete binary tree in which every parent is less than o
 
 The same path argument shows that the root of a min-heap contains a minimum. We will develop our construction algorithms using max-heaps. Reversing the comparisons produces the corresponding min-heap algorithms. Duplicate values are allowed in both types of heap.
 
-### Heaps and binary search trees
+<!-- dsa-anchor: heaps-and-binary-search-trees -->
 
 | Property | Binary search tree | Binary heap |
 | --- | --- | --- |
@@ -230,7 +236,7 @@ $$
 
 There is no need to store the tree separately. The array positions tell us where to find the children.
 
-### Changing the size of the tree
+<!-- dsa-anchor: changing-the-size-of-the-tree -->
 
 Appending a value to the array creates the next available position in the complete binary tree.
 
@@ -244,7 +250,7 @@ Appending a value to the array creates the next available position in the comple
 
 Similarly, removing the last array element removes the rightmost node on the deepest level. Both operations preserve completeness. However, appending a value does not necessarily preserve the heap ordering rule. This distinction will be important when we implement priority queue operations.
 
-### Expressing the heap property in an array
+<!-- dsa-anchor: expressing-the-heap-property-in-an-array -->
 
 Every non-root node has a parent at index
 
@@ -263,7 +269,9 @@ A min-heap reverses this inequality. Checking the heap property requires only th
 
 ## D. Repairing a heap: sift down
 
-### The problem
+<!-- dsa-anchor: the-problem -->
+
+### Sift down
 
 Suppose both child subtrees of a node are valid max-heaps, but the node itself violates the heap property.
 
@@ -291,7 +299,7 @@ Compare the current node with its existing children. If neither child is larger,
 The child subtrees must already be heaps before the operation begins.
 :::
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 At each step, identify the larger existing child. If the current value is at least as large as that child, the heap property is satisfied and the repair is complete. Otherwise, swap the two values and continue from the child's position.
 
@@ -315,7 +323,9 @@ PROCEDURE sift_down(A, i)
 
 The loop condition guarantees that a left child exists. A right child may not exist, so we check its index before reading its value.
 
-### Why sift down works
+<!-- dsa-anchor: why-sift-down-works -->
+
+### Correctness and complexity
 
 Before each iteration, both child subtrees of the current node are valid heaps.
 
@@ -332,7 +342,7 @@ The displaced value may violate the heap property at its new position, but the r
 Sift down does not repair an arbitrary unordered subtree. It assumes that both child subtrees already satisfy the heap property.
 :::
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work -->
 
 Each iteration performs a constant number of comparisons and at most one swap. After a swap, the current position moves one level deeper into the tree. If the subtree has height $t$, sift down requires at most $t$ downward moves. Its running time is therefore $O(t+1)$.
 
@@ -348,11 +358,13 @@ The iterative algorithm uses $O(1)$ auxiliary space.
 
 Sift down can repair a subtree when both of its child subtrees are already heaps. An arbitrary array does not necessarily satisfy this requirement. Calling sift down on the root alone is therefore insufficient.
 
-### Starting with the smallest subtrees
+<!-- dsa-anchor: starting-with-the-smallest-subtrees -->
+
+### Starting at the last parent
 
 Every leaf is already a valid heap because it has no children. This gives us a starting point. We can repair the internal nodes from the bottom upwards, ensuring that both child subtrees are heaps before repairing their parent. This is similar to computing subtree heights using postorder traversal. However, the array representation lets us process the nodes in reverse index order without using recursion.
 
-### Finding the last parent
+<!-- dsa-anchor: finding-the-last-parent -->
 
 A node at index $i$ has a left child at index
 
@@ -390,7 +402,9 @@ All positions from $\lfloor n/2\rfloor$ onwards are leaves.
 
 We can therefore begin at the last parent and work backwards through the array.
 
-### Constructing a heap step by step
+<!-- dsa-anchor: constructing-a-heap-step-by-step -->
+
+### Constructing a heap
 
 ::: example Bottom-up construction
 Build a max-heap from the original task priorities:
@@ -458,7 +472,7 @@ The final array is
 Notice that the array is not sorted. It satisfies the parent-child ordering rule, which is sufficient to guarantee that the maximum is at the root.
 :::
 
-### The construction algorithm
+<!-- dsa-anchor: the-construction-algorithm -->
 
 ~~~pseudocode
 PROCEDURE build_max_heap(A)
@@ -506,7 +520,9 @@ $$
 
 However, this overestimates the work. Most nodes cannot move all the way down the height of the tree.
 
-### Different nodes have different repair costs
+<!-- dsa-anchor: different-nodes-have-different-repair-costs -->
+
+### Repair costs and downward moves
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[3,4,5,6],"caption":"Leaves have height zero and require no downward moves."}
@@ -541,7 +557,7 @@ Consider a perfect binary tree. Approximately half its nodes are leaves, a quart
 
 We should count the possible downward moves across all nodes rather than charge every node for the full tree height.
 
-### Counting possible downward moves
+<!-- dsa-anchor: counting-possible-downward-moves -->
 
 Consider the seven-node tree from our worked example.
 
@@ -602,7 +618,9 @@ These are two ways of counting the same possible work.
 
 Each square represents one possible downward move. Counting across the rows gives the maximum repair cost of each node. Counting down the columns gives the number of nodes that can perform each additional move. A particular sift-down operation may stop earlier, so this is an upper bound rather than an exact count of the swaps performed. Counting by distance will give us a simpler expression for a tree of arbitrary size.
 
-### Generalising the count
+<!-- dsa-anchor: generalising-the-count -->
+
+### Generalising and summing the work
 
 Consider a node at array index $i$.
 
@@ -717,7 +735,7 @@ $$
 This bound depends on the shape of the tree, not the initial arrangement of its values.
 :::
 
-### Summing the work
+<!-- dsa-anchor: summing-the-work -->
 
 Let $W$ be the total number of downward moves performed during construction.
 
@@ -779,7 +797,7 @@ $$
 
 The total number of downward moves across the entire construction is at most linear in the number of elements.
 
-### Counting the remaining work
+<!-- dsa-anchor: counting-the-remaining-work -->
 
 Counting swaps alone is not sufficient to determine the running time. A sift-down call also performs comparisons, even if the current value is already in a valid position.
 
@@ -829,7 +847,9 @@ time.
 
 This is a tight bound for the algorithm, regardless of whether the initial array is already a heap.
 
-### Auxiliary space
+<!-- dsa-anchor: auxiliary-space -->
+
+### Space and construction costs
 
 The construction algorithm rearranges the original array. Sift down uses a fixed number of variables and does not allocate additional nodes or arrays. The outer construction loop also requires only a fixed number of variables.
 
@@ -841,7 +861,7 @@ $$
 
 The array itself occupies $\Theta(n)$ space, but this is the storage for the input rather than additional working memory.
 
-### Comparing construction methods
+<!-- dsa-anchor: comparing-construction-methods -->
 
 Another way to construct a heap is to begin with an empty heap and insert the elements individually. Each insertion may require moving the new value towards the root, a distance of at most logarithmic length. Over $n$ insertions, the worst-case running time is $\Theta(n\log n)$. We will develop this insertion operation in the next lesson.
 

@@ -45,7 +45,7 @@ Many of the algorithms in this section will use properties of their inputs to re
 
 Before designing an algorithm, we need to understand the problem it must solve.
 
-### Defining the problem
+<!-- dsa-anchor: defining-the-problem -->
 
 Consider the following questions.
 
@@ -56,7 +56,7 @@ Consider the following questions.
 
 For example, an algorithm that searches a sorted array may rely on its ordering. If the input is not guaranteed to be sorted, the same approach may produce an incorrect result. The assumptions are part of the problem definition.
 
-### Designing the steps
+<!-- dsa-anchor: designing-the-steps -->
 
 Once we understand the problem, we can decide how to process the available information. Sometimes the simplest approach is to examine every possible candidate. This can provide a useful starting point, even when a more efficient solution exists. We can then look for ways to reduce the work.
 
@@ -64,7 +64,7 @@ Can we eliminate candidates without examining them individually? Can we reuse a 
 
 Different algorithmic techniques provide different answers to these questions.
 
-### Correctness and termination
+<!-- dsa-anchor: correctness-and-termination -->
 
 An algorithm must produce the required result for every allowed input. It must also finish after a finite number of steps.
 
@@ -74,7 +74,7 @@ We should also understand why the steps produce the correct result and why the a
 
 Throughout this section, we will examine the reasoning behind algorithms as well as their implementations.
 
-### Efficiency
+<!-- dsa-anchor: efficiency -->
 
 Once we have a correct algorithm, we can consider how much work it performs and how much additional memory it requires.
 

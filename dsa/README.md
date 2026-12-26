@@ -9,7 +9,8 @@ Install a TeX distribution with TikZ and standalone, plus Poppler (pdftocairo), 
 - Use an existing chapter directory or make a new one. Each directory needs its own index.md.
 - Each page starts with simple front matter: title (required), order (optional integer), group (optional sidebar group on chapters).
 - Use Markdown headings, tables, links, fenced cpp/python code, inline $...$ and display $$...$$ (on separate lines). Code is highlighted at build time. Raw HTML is escaped.
-- Use lettered level-two headings, e.g. ## A. Introduction, and level-three subheadings.
+- Use lettered level-two headings, e.g. ## A. Introduction, and level-three subheadings. Keep subheadings for substantial distinct topics; consolidate adjacent explanations that fit under one heading. Keep separate C++17 and Python implementation headings.
+- When merging or removing an existing subheading, keep its original fragment at the same location using a standalone `<!-- dsa-anchor: old-heading-id -->` comment on its own line, surrounded by blank lines. This renders an invisible link target, not a heading or contents entry. Use the original generated ID (including any numeric suffix); duplicate IDs fail the build.
 - Callouts begin with ::: example Title, ::: definition Title, ::: rule Title, ::: note Title or ::: why Title and end with ::: on its own line. Examples are numbered automatically.
 - Static tree and array diagrams compile through TikZ. Use a fenced heap block containing JSON: {"values":[9,5,7],"highlight":[0],"caption":"A max-heap."}. Optional arrayOnly: true draws only the array. Highlight indices refer to zero-based array positions. Values must be finite numbers; diagrams support 1–15 nodes.
 - Only actual Markdown pages appear in navigation. Chapter and guide contents lists are generated automatically. No placeholder or broken links.

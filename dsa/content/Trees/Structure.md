@@ -39,7 +39,7 @@ The School folder acts as the starting point of the hierarchy. We call this node
 
 A subtree is itself a tree. This property will become particularly useful when we apply recursion to trees.
 
-### Counting edges
+<!-- dsa-anchor: counting-edges -->
 
 Every node except the root has exactly one parent. We can therefore associate each non-root node with the edge connecting it to its parent. For a tree containing $n$ nodes, there are $n-1$ non-root nodes. Hence,
 
@@ -90,7 +90,7 @@ A general rooted tree allows a node to have any number of children. A binary tre
 
 A node with only a left child is structurally different from a node with only a right child. The positions of the children are part of the tree's structure.
 
-### Representing a binary tree
+<!-- dsa-anchor: representing-a-binary-tree -->
 
 Recall that a singly linked list node stores a value and a reference to the next node. A binary tree node extends this idea by storing two references instead of one.
 
@@ -162,7 +162,7 @@ Depth measures how far a node is from the root, while height measures how far th
 
 The root always has depth 0, and every leaf has height 0. The height of the entire tree is the height of its root.
 
-### Height and subtrees
+<!-- dsa-anchor: height-and-subtrees -->
 
 We define an empty subtree to have height $-1$. This gives us a consistent way to express the height of a binary tree using the heights of its two subtrees.
 
@@ -188,7 +188,9 @@ Some problems define height using the number of nodes along a path rather than t
 
 ## D. Shape matters
 
-### Comparing tree shapes
+<!-- dsa-anchor: comparing-tree-shapes -->
+
+### Tree shapes
 
 Knowing the number of nodes in a tree does not tell us how those nodes are arranged.
 
@@ -226,7 +228,7 @@ Both trees contain five nodes, but the first has height 2 while the second has h
 
 Binary branching alone does not guarantee efficient searching. The arrangement of the nodes also matters.
 
-### Full, complete and perfect binary trees
+<!-- dsa-anchor: full-complete-and-perfect-binary-trees -->
 
 We use several terms to describe particular arrangements of binary tree nodes.
 
@@ -288,7 +290,9 @@ We use several terms to describe particular arrangements of binary tree nodes.
 
 These properties describe different aspects of a tree's shape. A full tree restricts the number of children each node has. A complete tree restricts where nodes may appear. A perfect tree fills every available position. Every perfect binary tree is both full and complete, but a full or complete binary tree need not be perfect. The [Heaps chapter](/DSA-Guide/Heaps/) will make use of complete binary trees because their shape allows us to represent them directly in an array.
 
-### How many nodes can a binary tree contain?
+<!-- dsa-anchor: how-many-nodes-can-a-binary-tree-contain -->
+
+### Node counts and height
 
 Consider a probability experiment in which each stage has two possible outcomes, such as success or failure. After one stage, there are two possible outcome sequences. After two stages, there are four. After three stages, there are eight. Each additional stage doubles the number of possible sequences.
 
@@ -366,7 +370,7 @@ $$
 n\le 2^{h+1}-1.
 $$
 
-### Relating height to the number of nodes
+<!-- dsa-anchor: relating-height-to-the-number-of-nodes -->
 
 So far, we have considered how many nodes a binary tree can contain for a given height. We can also ask the reverse question: how tall must a tree be to contain a given number of nodes?
 

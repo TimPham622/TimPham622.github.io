@@ -12,7 +12,9 @@ Heuristic search uses estimates to decide which states are worth exploring first
 
 Backtracking explores a sequence of decisions by building a partial solution, exploring its possible extensions and undoing decisions when returning to an earlier state.
 
-### Exploring a decision tree
+<!-- dsa-anchor: exploring-a-decision-tree -->
+
+### Exploring and pruning the decision tree
 
 Consider the items A, B and C. To construct a subset, we make one decision for each item: include it or exclude it.
 
@@ -65,7 +67,7 @@ The first recursive call explores subsets containing the current item. After it 
 Backtracking explores possible extensions of a partial solution and returns to earlier decisions when an extension has been fully explored or cannot succeed.
 :::
 
-### Pruning the search
+<!-- dsa-anchor: pruning-the-search -->
 
 We now want only subsets whose elements sum to 5. The available values are 2, 3 and 4, and all values are positive. If the current sum exceeds 5, adding more elements cannot produce a valid solution. There is no need to explore the remaining decisions in that branch.
 
@@ -127,7 +129,9 @@ PROCEDURE subset_sum(i,total)
 
 The pruning rule relies on all values being strictly positive. If negative values were allowed, a later choice could reduce the total again.
 
-### Backtracking and dynamic programming
+<!-- dsa-anchor: backtracking-and-dynamic-programming -->
+
+### Repeated states and complexity
 
 For the subset sum problem, different sequences of decisions can reach the same index and current sum. If we only need to determine whether a solution exists, these states can share an answer. Dynamic programming could store the result for each pair `(i,total)`. If we need to report every valid subset, however, the selected items themselves matter. Different subsets may reach the same total but still represent different required outputs.
 
@@ -139,7 +143,7 @@ For the subset sum problem, different sequences of decisions can reach the same 
 
 Backtracking and dynamic programming can also be combined by memoising the results of repeated search states.
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
 For n items, the complete binary decision tree contains $2^n$ leaves. Exploring the tree without copying the output takes $\Theta(2^n)$ time. Explicitly storing every subset requires $\Theta(n2^n)$ time and output storage. The recursive stack and current subset require $O(n)$ auxiliary space. Pruning can substantially reduce the number of explored states, but the worst-case running time can remain exponential.
 
@@ -147,7 +151,9 @@ For n items, the complete binary decision tree contains $2^n$ leaves. Exploring 
 
 In the subset example, we used a numerical constraint to reject branches. Other problems have constraints involving several different parts of a partial solution. Sudoku is an example of a constraint satisfaction problem. We have variables representing empty cells, possible values for each variable and constraints describing which combinations of values are allowed.
 
-### Sudoku
+<!-- dsa-anchor: sudoku -->
+
+### Solving Sudoku
 
 A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes. Every completed row, column and box must contain the digits 1 through 9 without repetition. When filling an empty cell, we can immediately exclude digits that already appear in its row, column or box.
 
@@ -185,7 +191,7 @@ A Sudoku board contains nine rows, nine columns and nine $3\times3$ boxes. Every
 
 The highlighted row, column and box determine which digits are currently legal. A digit may satisfy all immediate constraints but still prevent the board from being completed later. We therefore need to explore the consequences of each legal choice.
 
-### Solving the board
+<!-- dsa-anchor: solving-the-board -->
 
 Choose an empty cell and try each legal digit. If a recursive call succeeds, retain the completed board. If it fails, restore the cell to empty and try another digit.
 
@@ -210,7 +216,7 @@ FUNCTION solve(board)
 
 A failed call restores the board to the state it received. A successful call leaves the completed solution in place. This is different from subset enumeration, where we continue searching after finding a solution.
 
-### Choosing which cell to fill
+<!-- dsa-anchor: choosing-which-cell-to-fill -->
 
 The order in which we explore choices can affect the size of the search tree.
 
@@ -240,7 +246,7 @@ In graph searching, we maintained a collection of discovered vertices waiting to
 
 Best-first search uses a priority to determine which candidate should be explored next. Dijkstra is one example of this general approach. When we have a particular destination, we can also use information about how close a vertex appears to be to that destination.
 
-### Heuristics
+<!-- dsa-anchor: heuristics -->
 
 ::: definition Heuristic
 A heuristic is a rule or estimate used to guide a search towards promising states.
@@ -288,7 +294,7 @@ has total cost 4.
 
 The heuristic estimates the remaining cost, but greedy best-first search ignores the cost already spent reaching each vertex. Even an accurate estimate of the remaining distance does not make this selection rule optimal.
 
-### Combining known and estimated costs
+<!-- dsa-anchor: combining-known-and-estimated-costs -->
 
 Let $g(u)$ be the best known cost from the start to vertex u. We now have two pieces of information.
 
@@ -316,7 +322,9 @@ Here, $g(u)$ is the best known cost of reaching u, and $h(u)$ estimates the rema
 
 A* selects B because its estimated total route cost is smaller. Expanding B discovers the goal with cost 4. The goal now has priority 4, which is smaller than the remaining priority of A. A* removes the goal and returns the optimal cost.
 
-### Comparing priorities
+<!-- dsa-anchor: comparing-priorities -->
+
+### Heuristics and priorities
 
 | Algorithm | Priority |
 | --- | --- |
@@ -326,7 +334,7 @@ A* selects B because its estimated total route cost is smaller. Expanding B disc
 
 Setting every heuristic value to zero reduces A* to Dijkstra's algorithm.
 
-### Choosing a heuristic
+<!-- dsa-anchor: choosing-a-heuristic -->
 
 A useful heuristic should provide information about the remaining cost without overestimating it.
 
@@ -367,7 +375,7 @@ Manhattan distance also appeared in the minimum-cost point connection problem. H
 
 The start and goal differ by four columns and zero rows. Their Manhattan distance is 4. The shortest available route requires a detour around the wall and has cost 10. The heuristic underestimates the actual remaining cost, but still provides useful information about the direction of the goal.
 
-### Admissibility
+<!-- dsa-anchor: admissibility -->
 
 Let $d^*(u,G)$ denote the true minimum cost from u to the goal G.
 
@@ -389,7 +397,7 @@ $$
 
 Manhattan distance is admissible for the grid above. Every horizontal or vertical move can reduce the Manhattan distance by at most one. At least that many moves are therefore necessary. Obstacles can increase the required cost but cannot reduce it. For a graph whose edge weights represent physical distances, straight-line Euclidean distance can provide a similar lower bound through the triangle inequality. The correct heuristic depends on the movement rules and edge costs.
 
-### Consistency
+<!-- dsa-anchor: consistency -->
 
 A stronger condition is consistency.
 
@@ -410,7 +418,9 @@ $$
 This means that the adjusted edge costs remain nonnegative. Consequently, with a consistent heuristic, A* has a similar finalisation property to Dijkstra: when a vertex is removed with its current best cost, that cost is optimal.
 
 Manhattan distance is consistent for four-direction movement with unit edge costs.
-### The A* algorithm
+<!-- dsa-anchor: the-a-algorithm -->
+
+### The A* algorithm and correctness
 
 A* uses the same relaxation operation as Dijkstra.
 
@@ -446,7 +456,7 @@ FUNCTION astar(adj,start,goal,h)
 
 Each queue entry stores the priority, the known cost and the vertex. As with the lazy priority queue implementation of Dijkstra, outdated entries are ignored. If a cheaper route to an already explored vertex is discovered, that vertex can be inserted again. This is called reopening a vertex.
 
-### Why stopping at the goal works
+<!-- dsa-anchor: why-stopping-at-the-goal-works -->
 
 Assume nonnegative edge costs and an admissible heuristic.
 

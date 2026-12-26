@@ -56,15 +56,15 @@ To implement the behaviour described above, we need to perform several internal 
 | Find the least recently used entry | $O(1)$ |
 | Remove the least recently used entry | Expected $O(1)$ |
 
-### Using a hash map
+<!-- dsa-anchor: using-a-hash-map -->
 
 A hash map allows us to find an entry by key in expected constant time. We could also store a timestamp alongside each value to record when it was last used. However, finding the entry with the oldest timestamp would require examining every stored entry. Eviction would therefore take $O(n)$ time for n stored entries.
 
-### Using a doubly linked list
+<!-- dsa-anchor: using-a-doubly-linked-list -->
 
 Instead, suppose we maintain the entries in a doubly linked list ordered by recency. The first entry is the least recently used, and the last entry is the most recently used. As shown in [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/), removing a known node and inserting it at either end require only a fixed number of pointer changes. This gives us efficient recency updates and eviction. However, finding a node by its key would still require a traversal of the list.
 
-### Combining the structures
+<!-- dsa-anchor: combining-the-structures -->
 
 We can use a hash map to find nodes and a doubly linked list to maintain their recency order. The hash map associates each key with a reference to its corresponding list node. The list node stores the key, value and links to its neighbours. Because the map refers directly to the node, we can move that node without searching the list or changing its map entry. Each structure provides the operation that the other lacks.
 
@@ -108,7 +108,9 @@ The hash map associates each key with its corresponding node. Notice that the ke
 \end{tikzpicture}
 ~~~
 
-### Sentinel nodes
+<!-- dsa-anchor: sentinel-nodes -->
+
+### Sentinel nodes and consistency
 
 We will place two permanent sentinel nodes at the ends of the list. These nodes are called head and tail. They do not represent cached entries and are never stored in the hash map. When the cache is empty, head and tail refer directly to one another.
 
@@ -124,7 +126,7 @@ We will place two permanent sentinel nodes at the ends of the list. These nodes 
 
 Every real node therefore has both a predecessor and a successor. This allows us to use the same pointer operations when removing the first, last or an intermediate node.
 
-### Maintaining consistency
+<!-- dsa-anchor: maintaining-consistency -->
 
 Our representation must satisfy several conditions after every public operation.
 
@@ -143,7 +145,9 @@ These conditions describe a valid cache state. An operation may temporarily viol
 
 We will first define the operations that modify the linked list. These are the same pointer operations introduced in the doubly linked list chapter.
 
-### Removing a node from the list
+<!-- dsa-anchor: removing-a-node-from-the-list -->
+
+### Maintaining recency
 
 To unlink a known node, connect its predecessor directly to its successor.
 
@@ -155,7 +159,7 @@ PROCEDURE UNLINK(x)
 
 Unlinking a node does not destroy it or remove its map entry.
 
-### Appending a node
+<!-- dsa-anchor: appending-a-node -->
 
 To make a node the most recently used entry, insert it immediately before tail.
 
@@ -167,7 +171,7 @@ PROCEDURE APPEND(x)
     tail.prev ← x
 ~~~
 
-### Updating recency
+<!-- dsa-anchor: updating-recency -->
 
 A successful read or an update to an existing entry must move that entry to the most-recent position.
 
@@ -179,7 +183,9 @@ PROCEDURE TOUCH(x)
 
 Because the node itself does not change, its map reference remains valid.
 
-### Reading an entry
+<!-- dsa-anchor: reading-an-entry -->
+
+### Reading, eviction and writing
 
 Use the map to find the requested node. If the key is absent, return MISSING without modifying the list. Otherwise, update the node's recency and return its value.
 
@@ -194,7 +200,7 @@ FUNCTION GET(key)
     RETURN x.value
 ~~~
 
-### Evicting an entry
+<!-- dsa-anchor: evicting-an-entry -->
 
 The least recently used node is the first real node after head. To evict it, remove it from both structures.
 
@@ -209,7 +215,7 @@ PROCEDURE EVICT()
 
 This operation assumes that the cache contains at least one real node. DESTROY represents releasing the node's storage where necessary.
 
-### Writing an entry
+<!-- dsa-anchor: writing-an-entry -->
 
 If the key already exists, update its value and recency. Otherwise, create a new node, append it to the list and store its reference in the map. If the number of entries now exceeds the capacity, evict the least recently used entry.
 

@@ -34,7 +34,7 @@ For example, the prefixes of `cat` are `""`, `c`, `ca` and `cat`. The words `cat
 
 Each node represents the prefix formed by following the path from the root to that node. The root represents the empty prefix, denoted by $\epsilon$.
 
-### Paths and complete words
+<!-- dsa-anchor: paths-and-complete-words -->
 
 The existence of a path does not necessarily mean that its corresponding string is a stored word.
 
@@ -49,7 +49,7 @@ We therefore store a terminal flag at each node. A terminal node marks the end o
 
 For example, the node representing `car` is terminal even though it has a child representing `care`.
 
-### Representing a trie node
+<!-- dsa-anchor: representing-a-trie-node -->
 
 Unlike a binary tree, a trie node may have many children. Each child is identified by the next character in the string.
 
@@ -87,7 +87,7 @@ To test exact membership, follow the entire word and check terminal. To test whe
 
 To delete a word, clear terminal at its endpoint. Walk back towards the root, deleting any child that has no children and is not terminal. Stop when a node is still needed by another word. Deleting car must leave care intact.
 
-### Exact membership and prefix membership
+<!-- dsa-anchor: exact-membership-and-prefix-membership -->
 
 Both operations begin by following a character path. They differ in what they require at the endpoint.
 

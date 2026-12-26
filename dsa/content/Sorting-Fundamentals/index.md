@@ -36,7 +36,9 @@ A correct sorting algorithm must satisfy two conditions:
 
 In mathematical terms, the sorted array must be an ordered permutation of the original array.
 
-### Sorting by a key
+<!-- dsa-anchor: sorting-by-a-key -->
+
+### Keys, stability and in-place sorting
 
 When sorting records, we may compare only one field rather than the entire record.
 
@@ -50,7 +52,7 @@ Consider a collection of student marks.
 
 We can sort these records by name or by mark. The field used to determine the ordering is called the sorting key.
 
-### Stability
+<!-- dsa-anchor: stability -->
 
 When two records have equal sorting keys, their relative order may matter.
 
@@ -82,7 +84,7 @@ A sorting algorithm is stable if records with equal keys retain their original r
 
 Both results are correctly sorted by mark. However, only the stable result preserves the original relative order of Ada and Chen. Stability is useful when sorting records by multiple fields.
 
-### In-place sorting
+<!-- dsa-anchor: in-place-sorting -->
 
 An in-place sorting algorithm rearranges entries within the original collection without constructing another full-sized array. The three algorithms in this chapter use $O(1)$ auxiliary space. Later sorting algorithms may require temporary arrays or recursive call stacks, which must also be included when analysing their memory requirements.
 
@@ -153,7 +155,7 @@ At each stage, the array consists of a sorted prefix and a remaining unsorted po
 
 The sorted prefix grows by one position after each pass.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 ~~~pseudocode
 FUNCTION selection_sort(a)
@@ -172,13 +174,13 @@ FUNCTION selection_sort(a)
 
 We remember the index of the smallest value during the scan and perform the swap only after the scan finishes.
 
-### Why it works
+<!-- dsa-anchor: why-it-works -->
 
 Before each pass, the sorted prefix contains the smallest values in their final positions. Selecting the smallest remaining value extends this prefix by one entry.
 
 When only one entry remains, it must already be in its correct position.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work -->
 
 The first pass requires $n-1$ comparisons. The next requires $n-2$, followed by $n-3$, and so on.
 
@@ -242,7 +244,7 @@ After a complete left-to-right pass, the largest remaining value must be at the 
 
 The sorted suffix grows from right to left.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-2 -->
 
 ~~~pseudocode
 FUNCTION bubble_sort(a)
@@ -260,11 +262,11 @@ FUNCTION bubble_sort(a)
             BREAK
 ~~~
 
-### Stopping early
+<!-- dsa-anchor: stopping-early -->
 
 If a complete pass makes no swaps, every neighbouring pair in the examined portion is already in order. The remaining suffix is also in its final positions, so the entire array is sorted. There is no need to perform another pass.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work-2 -->
 
 In the worst case, the algorithm performs every pass.
 
@@ -307,7 +309,9 @@ Insert 4 into the sorted prefix.
 
 The final entry is 1. To insert it, we must make room before every larger value.
 
-### Shifting entries
+<!-- dsa-anchor: shifting-entries -->
+
+### The insertion sort algorithm
 
 First, save the value being inserted in a separate variable called `key`. Then shift larger entries one position to the right.
 
@@ -354,7 +358,7 @@ First, save the value being inserted in a separate variable called `key`. Then s
 
 The empty cells represent the available insertion position. In the actual array, shifting copies a value into the next position. We treat the previous position as available because its value has already been preserved elsewhere. Saving the key is necessary because the first shift overwrites its original position.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-3 -->
 
 ~~~pseudocode
 FUNCTION insertion_sort(a)
@@ -371,7 +375,9 @@ FUNCTION insertion_sort(a)
         a[j] ← key
 ~~~
 
-### Why it works
+<!-- dsa-anchor: why-it-works-2 -->
+
+### Correctness and complexity
 
 Before each iteration, the prefix $[0,i)$ is sorted and contains exactly the values originally belonging to that prefix.
 
@@ -379,7 +385,7 @@ Shifting larger entries creates room for the next key without changing their rel
 
 Unlike selection sort, the entries in this prefix are not necessarily in their final positions. Later keys may still need to be inserted before them.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work-3 -->
 
 If the array is already sorted, each key is at its correct position within the prefix. No shifts are required. If the array is in reverse order, every new key must move to the beginning of the prefix.
 
@@ -446,7 +452,7 @@ All three algorithms establish a sorted ordering, but they maintain different pr
 \end{tikzpicture}
 ~~~
 
-### Time and space
+<!-- dsa-anchor: time-and-space -->
 
 | Algorithm | Best time | Worst time | Auxiliary space | Stable? |
 | --- | --- | --- | --- | --- |
@@ -456,7 +462,7 @@ All three algorithms establish a sorted ordering, but they maintain different pr
 
 Selection sort performs relatively few swaps but does not benefit from an already sorted input. Bubble sort can recognise sorted input, but may perform many adjacent swaps. Insertion sort benefits from existing ordering because entries that are near their correct positions require few shifts.
 
-### How the work grows
+<!-- dsa-anchor: how-the-work-grows -->
 
 The worst-case number of comparisons for these elementary algorithms follows a quadratic pattern.
 

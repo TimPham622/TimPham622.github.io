@@ -132,7 +132,7 @@ In the previous section, we designed a recursive function by assuming that the s
 
 For a recursive algorithm to be correct, it must eventually terminate and produce the expected result for every valid input.
 
-### Termination
+<!-- dsa-anchor: termination -->
 
 Having a base case does not necessarily mean that a recursive function will terminate. We also need to ensure that every chain of recursive calls eventually reaches a stopping condition.
 
@@ -150,7 +150,7 @@ In each of these cases, some inputs cause the function to continue making recurs
 
 When designing a recursive function, we should identify a measure of the remaining problem, such as the number of entries left to process, and ensure that this measure decreases towards a stopping condition with every recursive call.
 
-### Correctness
+<!-- dsa-anchor: correctness -->
 
 Knowing that a recursive function terminates does not tell us whether it returns the correct result. To establish this, we can use a mathematical technique known as **induction**. Recall how we designed our recursive functions in the previous section: we assumed that the smaller recursive call returned the correct result and focused on how to use that result to solve the current problem.
 

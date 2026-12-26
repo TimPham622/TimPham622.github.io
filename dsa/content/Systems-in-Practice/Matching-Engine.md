@@ -33,7 +33,9 @@ We will represent prices using integer ticks rather than floating-point numbers.
 
 For example, if one tick represents one cent, a price of 101 represents $1.01.
 
-### Bids and asks
+<!-- dsa-anchor: bids-and-asks -->
+
+### Order and matching rules
 
 Buy orders are called bids. Sell orders are called asks. An order that is already waiting in the book is called a resting order. A newly submitted order is called an incoming order. A trade is possible when the buyer's limit price is at least the seller's limit price.
 
@@ -51,7 +53,7 @@ When this condition holds, we say that the prices cross.
 
 If the prices do not cross, the two orders cannot trade.
 
-### Price–time priority
+<!-- dsa-anchor: price-time-priority -->
 
 There may be several compatible resting orders. Our matching engine selects between them using two rules.
 
@@ -60,7 +62,7 @@ There may be several compatible resting orders. Our matching engine selects betw
 
 Together, these rules are called price–time priority. Time priority is simply the FIFO ordering introduced in the queues chapter. We do not need to store timestamps because our system processes submissions sequentially.
 
-### Executing a trade
+<!-- dsa-anchor: executing-a-trade -->
 
 Suppose an incoming order has remaining quantity $q_i$ and a compatible resting order has remaining quantity $q_r$.
 
@@ -117,7 +119,9 @@ Before choosing data structures, consider the operations our matching engine nee
 | Remove an empty price | Maintain the available price levels |
 | Check an order ID | Reject duplicate submissions |
 
-### Price levels
+<!-- dsa-anchor: price-levels -->
+
+### Price levels and ordering
 
 We could store every buy order in one collection and every sell order in another. However, finding the best available order could require searching through the entire collection. Instead, group orders according to their limit prices.
 
@@ -155,15 +159,17 @@ Each price level contains a FIFO queue. New orders join the back of the queue. C
 
 The price level determines the price of every order in its queue. Therefore, a resting order only needs to store its ID and remaining quantity. Its side and price are already represented by its position in the order book.
 
-### Ordering the prices
+<!-- dsa-anchor: ordering-the-prices -->
 
 Balanced binary search trees maintain keys in sorted order. We can represent the buy and sell sides using two ordered maps. Each map associates a price with a queue of orders. The buy side is ordered from highest to lowest price. The sell side is ordered from lowest to highest price. The first level on either side is therefore its best available price.
 
-### Tracking order IDs
+<!-- dsa-anchor: tracking-order-ids -->
+
+### Tracking IDs and combining data structures
 
 We also need to reject an order if its ID has already been accepted. A hash set provides expected constant-time membership checking. We do not need to associate an ID with the location of its order because our system does not support cancellation.
 
-### Combining the structures
+<!-- dsa-anchor: combining-the-structures -->
 
 | Data structure | Responsibility |
 | --- | --- |
@@ -194,7 +200,9 @@ FUNCTION CROSSES(side, incoming_price, resting_price)
 
 Consider an incoming buy with a limit price of 100. If the lowest resting ask is 101, no sell order can match it. Every other ask has a price greater than or equal to 101. Similarly, if an incoming sell cannot match the highest resting bid, it cannot match any other bid. We therefore never need to search past an incompatible best price.
 
-### Matching one resting order
+<!-- dsa-anchor: matching-one-resting-order -->
+
+### Matching and submitting orders
 
 Once we have selected a compatible price level, take the first order from its queue. Calculate the traded quantity and reduce both remaining quantities.
 
@@ -215,7 +223,7 @@ At least one of the two remaining quantities becomes zero. There are three possi
 
 Whenever a price level becomes empty, remove it from the ordered collection.
 
-### Submitting an order
+<!-- dsa-anchor: submitting-an-order -->
 
 ~~~pseudocode
 FUNCTION SUBMIT(id, side, price, quantity)
@@ -280,7 +288,9 @@ Consider the following sequence of submissions. Each submission is processed com
 | 5 | Sell | 100 | 2 |
 | 6 | Buy | 101 | 2 |
 
-### Orders at the same price
+<!-- dsa-anchor: orders-at-the-same-price -->
+
+### Tracing the order book
 
 The first two orders are both sells. There are no resting buyers, so both orders join the sell side at price 101.
 
@@ -307,7 +317,7 @@ Order 3 is willing to buy seven units at a maximum price of 103. It first trades
 
 Order 3 is now completely filled. Order 2 remains at the front of the queue with two units.
 
-### Prices that do not cross
+<!-- dsa-anchor: prices-that-do-not-cross -->
 
 Order 4 is a buy with a limit price of 100. The lowest ask is 101, so no match is possible. Order 4 becomes a resting bid at 100.
 
@@ -318,7 +328,7 @@ The book now contains:
 | Buy | 100 | ID 4: 1 |
 | Sell | 101 | ID 2: 2 |
 
-### Resting an unfilled remainder
+<!-- dsa-anchor: resting-an-unfilled-remainder -->
 
 Order 5 offers to sell two units at 100. It trades one unit against order 4 at the resting price of 100. Order 4 is removed. Order 5 still has one unit remaining, so it creates a new sell level at 100.
 
@@ -337,7 +347,7 @@ Order 5 offers to sell two units at 100. It trades one unit against order 4 at t
 \end{tikzpicture}
 ~~~
 
-### Matching across price levels
+<!-- dsa-anchor: matching-across-price-levels -->
 
 Order 6 requests two units at a maximum price of 101. The engine first selects the cheapest ask at 100. After filling order 5, that price level becomes empty and is removed. The engine then selects the next best ask at 101.
 
@@ -422,7 +432,7 @@ $$
 
 in the worst case over price-level insertion positions.
 
-### Storage
+<!-- dsa-anchor: storage -->
 
 The book stores N resting orders and P price levels. The ID set stores U previously accepted identifiers.
 

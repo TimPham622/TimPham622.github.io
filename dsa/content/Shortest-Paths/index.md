@@ -35,7 +35,9 @@ There are several possible routes from A to D.
 
 The cheapest path contains more edges than either of the other paths. Breadth-first search cannot distinguish between these routes using edge counts alone.
 
-### Path costs
+<!-- dsa-anchor: path-costs -->
+
+### Path costs and tentative distances
 
 For a path
 
@@ -51,7 +53,7 @@ $$
 
 A shortest path is a path with the minimum possible total weight. The term shortest refers to cost rather than necessarily physical distance.
 
-### Tentative distances
+<!-- dsa-anchor: tentative-distances -->
 
 As in breadth-first search, we maintain a distance array. However, discovering a vertex for the first time does not necessarily establish its shortest distance. We use `dist[v]` to store the cheapest route to vertex v found so far.
 
@@ -139,7 +141,7 @@ FUNCTION relax(u,v,weight,dist,parent)
 
 As in BFS, the parent array records the preceding vertex on the best route found so far. Unlike BFS, a vertex's parent may change when a cheaper route is discovered.
 
-### Choosing an order
+<!-- dsa-anchor: choosing-an-order -->
 
 Relaxation tells us how to improve a distance estimate. It does not tell us which edges should be relaxed first, or when a distance can be considered final. These are the questions that distinguish shortest-path algorithms.
 
@@ -153,7 +155,9 @@ Relaxation tells us how to improve a distance estimate. It does not tell us whic
 
 BFS uses a queue to process vertices in increasing distance from the starting vertex. This works because traversing any edge increases the distance by exactly one. When edges have different weights, vertices discovered earlier may have greater distances than vertices discovered later. We therefore need a different rule for selecting the next vertex. Dijkstra's algorithm repeatedly selects the vertex with the smallest tentative distance.
 
-### From a queue to a priority queue
+<!-- dsa-anchor: from-a-queue-to-a-priority-queue -->
+
+### How Dijkstra works
 
 A queue processes vertices in their order of discovery. A minimum-priority queue processes entries according to their priorities. For Dijkstra's algorithm, the priority of a vertex is its tentative distance.
 
@@ -164,11 +168,11 @@ A queue processes vertices in their order of discovery. A minimum-priority queue
 
 We can implement the priority queue using the binary heap developed in [Heaps](/DSA-Guide/Heaps/).
 
-### Settling a vertex
+<!-- dsa-anchor: settling-a-vertex -->
 
 When every edge has a nonnegative weight, Dijkstra can permanently finalise a vertex when it is selected with the smallest tentative distance. We say that the vertex has been settled. Its distance will not improve during the remainder of the algorithm. This is the greedy choice. After settling a vertex, relax every outgoing edge to improve the distances of its neighbours.
 
-### Following the algorithm
+<!-- dsa-anchor: following-the-algorithm -->
 
 Return to the weighted graph from Section A. Initially, A has distance 0 and every other vertex has distance infinity. After settling A, we discover B with distance 5 and C with distance 2.
 
@@ -288,7 +292,9 @@ The starting vertex has shortest distance zero. Repeating this argument establis
 The proof relies on nonnegative edge weights. It does not require every edge weight to be strictly positive. Edges with weight zero are allowed.
 :::
 
-### Updating priorities
+<!-- dsa-anchor: updating-priorities -->
+
+### Priority updates and the algorithm
 
 A vertex's tentative distance may improve while it is waiting in the priority queue.
 
@@ -321,7 +327,7 @@ For example, B is initially inserted with distance 5 and later improves to dista
 
 When an entry is removed, compare its stored distance with the current distance array. If they differ, the entry is outdated and can be ignored. This is often called lazy deletion.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 ~~~pseudocode
 FUNCTION dijkstra(adj,start)
@@ -350,7 +356,9 @@ FUNCTION dijkstra(adj,start)
 
 The distance comparison removes outdated heap entries. A current entry settles its vertex, after which its outgoing edges are examined. A separate settled array is unnecessary in this implementation.
 
-### Why negative weights cause problems
+<!-- dsa-anchor: why-negative-weights-cause-problems -->
+
+### Limitations and complexity
 
 Consider the following graph.
 
@@ -378,7 +386,7 @@ $$
 
 The cost decreases after passing through C. The nonnegative-weight assumption used in our proof no longer holds. The lazy-heap implementation may reopen previously processed vertices on some graphs with negative edges, but its settlement guarantee and running-time analysis no longer apply. We therefore need a different algorithm when negative edge weights are permitted.
 
-### Time and space
+<!-- dsa-anchor: time-and-space -->
 
 Initialising the distance and parent arrays takes $\Theta(V)$ time. Each settled vertex examines its outgoing adjacency list once.
 
@@ -451,7 +459,7 @@ During the first pass, only A → B can improve a distance. During the second pa
 
 Each pass extends the distance information further through the graph. If the edges were examined in the opposite order, all three improvements could occur during the first pass. The order affects how quickly improvements propagate, but not the final result.
 
-### How many passes are needed?
+<!-- dsa-anchor: how-many-passes-are-needed -->
 
 After one complete pass, every route containing at most one edge has had an opportunity to improve the distance array. After two passes, every route containing at most two edges has had that opportunity. More generally, after k passes, the distance estimate for each vertex is no greater than the cost of any route to it containing at most k edges.
 
@@ -484,7 +492,7 @@ edges.
 
 After V-1 complete passes, every finite shortest distance must have been discovered, provided no reachable negative cycle exists.
 
-### Stopping early
+<!-- dsa-anchor: stopping-early -->
 
 Suppose an entire pass finishes without improving any distance.
 
@@ -500,7 +508,9 @@ whenever u is reachable.
 
 Repeating the same relaxations cannot produce a different result. The algorithm can therefore stop early.
 
-### Negative cycles
+<!-- dsa-anchor: negative-cycles -->
+
+### Negative cycles and the algorithm
 
 ::: definition Negative cycle
 A negative cycle is a directed cycle whose total edge weight is negative.
@@ -538,11 +548,11 @@ $$
 
 There is no smallest finite cost. We can make the route arbitrarily cheap by repeating the cycle. The same problem affects any vertex reachable from the cycle, including D.
 
-### Detecting a negative cycle
+<!-- dsa-anchor: detecting-a-negative-cycle -->
 
 Without a reachable negative cycle, V-1 passes are sufficient. We can therefore perform one additional check. If any edge from a reachable vertex can still improve a distance, a reachable negative cycle must exist. The reachability condition matters. A negative cycle in a disconnected part of the graph cannot affect distances from our starting vertex.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-2 -->
 
 ~~~pseudocode
 FUNCTION bellman_ford(V,edges,start)
@@ -643,7 +653,7 @@ $$
 
 time and $O(V)$ auxiliary space.
 
-### Comparing the algorithms
+<!-- dsa-anchor: comparing-the-algorithms -->
 
 | Algorithm | Graph requirement | Time |
 | --- | --- | --- |
@@ -1039,7 +1049,7 @@ assert bellman_ford(1, [], 0)[0] == [0]
 
 Python's `heapq` module implements a minimum heap. Tuples are compared in lexicographic order, so the distance determines which entry is removed first. Python integers can grow beyond fixed machine-word sizes, and `float("inf")` provides a convenient representation for an undiscovered distance. Both implementations assume valid vertex indices and a valid starting vertex. Dijkstra requires nonnegative edge weights.
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
 | Algorithm | Time | Auxiliary space |
 | --- | --- | --- |

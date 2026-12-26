@@ -63,7 +63,9 @@ $$
 \operatorname{find}(a)=\operatorname{find}(b).
 $$
 
-### Representing groups using trees
+<!-- dsa-anchor: representing-groups-using-trees -->
+
+### Representing groups and performing operations
 
 We could assign a group identifier to every element. However, merging two groups would then require updating the identifiers of every element in at least one group. Instead, we represent each group using a rooted tree. Each element stores a parent reference. The root acts as the representative of the entire group and points to itself.
 
@@ -107,7 +109,7 @@ FOR x ← 0 TO n-1
 The parent trees are internal to the DSU structure. Their parent links do not necessarily correspond to edges in the original graph. They represent group membership rather than routes between vertices.
 :::
 
-### Finding a representative
+<!-- dsa-anchor: finding-a-representative -->
 
 To find the representative of an element, follow its parent references until reaching a root.
 
@@ -133,7 +135,7 @@ $$
 
 The two elements belong to different groups.
 
-### Merging groups
+<!-- dsa-anchor: merging-groups -->
 
 We want to merge the groups containing 2 and 4. First find their representatives, 0 and 3. We can merge the entire groups by making one representative a child of the other.
 
@@ -384,7 +386,9 @@ Once we reach representative 0, there is no reason for element 3 to continue poi
 
 The group membership has not changed. Only the internal representation has changed. This optimisation is called path compression.
 
-### Compressing paths recursively
+<!-- dsa-anchor: compressing-paths-recursively -->
+
+### Path compression and amortised complexity
 
 Recursion provides a convenient way to perform path compression. The recursive call finds the representative of the parent. When that call returns, we update the current element's parent to point directly to the representative.
 
@@ -434,7 +438,7 @@ As the recursive calls return, the parent references are updated.
 
 The next search for element 3 reaches the representative directly.
 
-### Combining both optimisations
+<!-- dsa-anchor: combining-both-optimisations -->
 
 Union by size limits how much the parent trees can grow. Path compression shortens existing paths whenever they are traversed. The two techniques work together without changing the meaning of the groups.
 
@@ -443,7 +447,7 @@ Union by size limits how much the parent trees can grow. Path compression shorte
 | Union by size | Union | Limits increases in depth. |
 | Path compression | Find | Reduces existing depths. |
 
-### Amortised complexity
+<!-- dsa-anchor: amortised-complexity -->
 
 As explained in [Algorithm analysis](/DSA-Guide/Algorithm-Analysis/), amortised analysis considers the total cost of a sequence of operations. A particular search may still need to follow several parent references. However, that search compresses its path, reducing the work needed by later searches.
 
@@ -492,7 +496,7 @@ Initially, every vertex belongs to its own component, so there are V groups. Eve
 
 The final edge does not merge any groups.
 
-### Detecting cycles
+<!-- dsa-anchor: detecting-cycles -->
 
 Consider the graph immediately before adding the final edge.
 
@@ -541,7 +545,7 @@ FUNCTION build_forest(V,edges)
 
 Every accepted edge joins two previously disconnected components. The resulting graph cannot contain a cycle. This is the operation we will use in Kruskal's algorithm in the next chapter.
 
-### Graph searching or DSU?
+<!-- dsa-anchor: graph-searching-or-dsu -->
 
 Both graph searching and DSU can determine connected components, but they are useful in different situations.
 
@@ -748,7 +752,7 @@ assert compression.groups == 1
 
 Both implementations use integer identifiers from 0 to n-1. The representative of a group may change after a union operation. Its identity is an implementation detail; only the group membership matters.
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
 | Operation | Time |
 | --- | --- |

@@ -54,6 +54,44 @@ test('renders mathematics, headings, numbered callouts, safe HTML and highlighte
   assert.equal(headings[0].id, 'a-heap');
 });
 
+test('retired heading anchors retain deep links without headings or raw HTML', () => {
+  const source = [
+    '## A. Topic',
+    '',
+    '### Repeated',
+    '',
+    'First explanation.',
+    '',
+    '<!-- dsa-anchor: repeated-2 -->',
+    '',
+    'Second explanation.',
+    '',
+    '### Repeated',
+    '',
+    'Third explanation.',
+    '',
+    'Text <!-- dsa-anchor: inline -->',
+    '',
+    '<!-- dsa-anchor: bad" onclick="alert(1) -->',
+    '',
+    '~~~text',
+    '<!-- dsa-anchor: code-only -->',
+    '~~~',
+  ].join('\n');
+  const { html, headings } = renderMarkdown(source);
+  assert.deepEqual(
+    headings.map(({ id }) => id),
+    ['a-topic', 'repeated', 'repeated-3'],
+  );
+  assert.match(html, /<div id="repeated-2" aria-hidden="true"><\/div>/);
+  assert.ok(html.indexOf('id="repeated-2"') < html.indexOf('Second explanation.'));
+  assert.doesNotMatch(html, /id="(?:inline|code-only)"|onclick="alert/);
+  assert.throws(
+    () => renderMarkdown('### Topic\n\n<!-- dsa-anchor: topic -->'),
+    /Duplicate DSA anchor: topic/,
+  );
+});
+
 test('structured and raw diagrams produce TikZ sources, not handwritten SVG', () => {
   const diagram = heapTikz({ values: [4, 2, 1], highlight: [0], caption: 'Example' });
   assert.match(diagram.source, /\\begin\{tikzpicture\}/);
@@ -97,7 +135,7 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     );
     await writeFile(
       path.join(source, 'Heaps/Construction.md'),
-      '---\ntitle: Construction\norder: 1\n---\nA short introduction.\n\n## A. Build\n\n$O(n)$\n',
+      '---\ntitle: Construction\norder: 1\n---\nA short introduction.\n\n## A. Build\n\n<!-- dsa-anchor: old-step -->\n\n$O(n)$\n',
     );
     await writeFile(
       path.join(source, 'Heaps/Insertion.md'),
@@ -113,6 +151,8 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     const page = await readFile(path.join(site, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     const chapter = await readFile(path.join(site, 'DSA-Guide/Heaps/index.html'), 'utf8');
     assert.match(page, /id="a-build"/);
+    assert.match(page, /id="old-step"/);
+    assert.doesNotMatch(page, /href="#old-step"/);
     assert.match(page, /<details class="toc" open><summary>Contents /);
     assert.match(page, /<nav aria-label="On this page"><ol><li><a href="#a-build">A. Build<\/a>/);
     assert.ok(page.indexOf('A short introduction.') < page.indexOf('<details class="toc"'));

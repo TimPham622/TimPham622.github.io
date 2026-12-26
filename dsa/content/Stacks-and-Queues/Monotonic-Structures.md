@@ -110,7 +110,7 @@ FUNCTION window_max(a,k)
 
 Every index is inserted once and removed at most once, from either end. Time is $O(n)$ and working space is $O(k)$, excluding the output. A heap with lazy removal of expired entries can also answer the question but may retain $O(n)$ entries and take $O(n \log n)$ time. For fixed-width moving extrema a monotonic deque is usually a simpler fit.
 
-### Time and space complexity
+<!-- dsa-anchor: time-and-space-complexity -->
 
 Just as with the monotonic stack, every index is added to the deque exactly once and removed at most once. Although we can remove items from either end, the total number of deque operations remains proportional to $n$. Assuming constant or amortised constant-time deque operations, the overall time complexity is $O(n)$. Since the deque only stores indices belonging to the current window, it contains at most $k$ indices. Therefore, the auxiliary space complexity is $O(k)$, excluding the output array.
 

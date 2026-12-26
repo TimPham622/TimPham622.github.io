@@ -225,7 +225,16 @@ export function renderMarkdown(source) {
           );
         return '<h' + depth + ' id="' + id + '">' + content + '</h' + depth + '>';
       },
-      html({ text }) {
+      html({ text, block }) {
+        // A retired heading keeps its deep link without adding a TOC entry.
+        // Accept only a standalone comment containing a normal slug.
+        const anchor = block && /^<!-- dsa-anchor: ([a-z0-9]+(?:-[a-z0-9]+)*) -->\s*$/.exec(text);
+        if (anchor) {
+          const id = anchor[1];
+          if (used.has(id)) throw new Error('Duplicate DSA anchor: ' + id);
+          used.add(id);
+          return '<div id="' + id + '" aria-hidden="true"></div>\n';
+        }
         if (/<\s*(svg|img)\b/i.test(text))
           throw new Error('DSA diagrams must use TikZ fences, not raw SVG or image tags');
         return escape(text);

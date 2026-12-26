@@ -119,7 +119,9 @@ Divide and conquer is an algorithm design technique in which a problem is divide
 
 In `split_sum`, the dividing step determines the middle index, the recursive calls calculate the two smaller sums, and the combining step adds their results.
 
-### Visualising the recursive calls
+<!-- dsa-anchor: visualising-the-recursive-calls -->
+
+### The recursion tree and work
 
 Until now, our recursive examples have formed a single chain of calls. Each invocation of `split_sum`, however, may produce two further calls. We can represent these relationships using a branching diagram.
 
@@ -153,7 +155,7 @@ Notice that two quantities change as we move down the tree. The number of calls 
 
 Although the number of calls grows, the ranges at each level do not overlap. Together, they still represent the original eight entries.
 
-### Counting the recursive work
+<!-- dsa-anchor: counting-the-recursive-work -->
 
 Recall the recurrences we established for `sum_first` and binary search. Let $T(n)$ count the number of calls, including the original call.
 
@@ -219,7 +221,9 @@ $$
 
 Thus the linear time complexity holds for every positive input size, not just powers of two.
 
-### The recursion tree and the call stack
+<!-- dsa-anchor: the-recursion-tree-and-the-call-stack -->
+
+### Call stack and combining costs
 
 Looking at the recursion tree, we might initially think that all of its calls must be stored in memory. Recall, however, what we learned about the call stack.
 
@@ -237,7 +241,7 @@ All three approaches perform linear work. Dividing the problem into halves reduc
 
 For array summation, a simple loop remains the more space-efficient approach.
 
-### What happens when combining results requires more work?
+<!-- dsa-anchor: what-happens-when-combining-results-requires-more-work -->
 
 In `split_sum`, combining the results of the two recursive calls requires only one addition. This is why each call contributes a constant amount of additional work.
 
@@ -311,7 +315,9 @@ Notice that calculating `fib(3)` requires the result of `fib(2)`. Once `fib(3)` 
 A problem has overlapping subproblems when the same smaller problem occurs more than once during its recursive decomposition.
 :::
 
-### Counting the repeated work
+<!-- dsa-anchor: counting-the-repeated-work -->
+
+### Repeated work and memoisation
 
 Let $C(n)$ denote the total number of calls made by `fib(n)`, including the original call. Following the same method we used for `sum_first` and `split_sum`, we obtain
 
@@ -331,7 +337,7 @@ Here, the arguments decrease by one or two rather than by a constant factor. The
 
 Assuming constant work outside the recursive calls, the running time is also $O(2^n)$. As we established in the call stack lesson, only the calls along the current execution path need to remain active. The auxiliary space is therefore $\Theta(n)$ under the fixed-size arithmetic model.
 
-### Remembering previous results
+<!-- dsa-anchor: remembering-previous-results -->
 
 Although the recursion tree grows exponentially, consider the different arguments that can occur when calculating `fib(n)`:
 
@@ -363,7 +369,9 @@ Before the initial call, we create a memo array containing $n+1$ unknown entries
 
 The recurrence defining the Fibonacci sequence has not changed. We have changed how its results are calculated and retained.
 
-### Analysing the memoised version
+<!-- dsa-anchor: analysing-the-memoised-version -->
+
+### Complexity and dynamic programming
 
 Previously, we counted every node in the recursion tree because each call could generate further calls. With memoisation, each distinct non-base-case subproblem is fully evaluated only once. Subsequent requests for that subproblem return immediately from the memo array. There are $O(n)$ distinct subproblems. Each newly evaluated subproblem performs constant work outside its recursive calls and requests at most two smaller results. The total number of calls, including those that retrieve stored answers, is therefore $O(n)$.
 
@@ -390,7 +398,7 @@ Memoisation introduces additional storage for previously calculated results, but
 }
 ~~~
 
-### From recursion to dynamic programming
+<!-- dsa-anchor: from-recursion-to-dynamic-programming -->
 
 The distinction between `split_sum` and `fib` is important. Both express their answers in terms of smaller problems, but only the Fibonacci example repeatedly encounters the same subproblems. For `split_sum`, each smaller problem is solved once naturally. For `fib`, we need to retain previously calculated answers to avoid solving the same problems again.
 

@@ -72,7 +72,7 @@ $$
 
 There are two conditions to preserve after every operation: the tree must remain complete, and every parent must satisfy the heap ordering rule. We can repair these conditions locally instead of sorting the array.
 
-### Inspecting the root
+<!-- dsa-anchor: inspecting-the-root -->
 
 For a nonempty max-heap, the highest-priority value is simply $A_0$. Reading it does not change the heap. In the example above, reading the top returns 10. If we read the top again without making any changes, it returns 10 again. This operation is different from removing the top value, which changes what the next call returns.
 
@@ -178,7 +178,7 @@ FUNCTION POP()
 
 In PUSH, appending preserves the complete shape of the tree. Moving upward restores the ordering rule along the path that may have changed. In POP, we save the original top value before overwriting its position. Removing the last cell preserves the shape; sift down repairs the rule from the root. An empty queue after removal requires no repair.
 
-### How much work does a priority queue perform?
+<!-- dsa-anchor: how-much-work-does-a-priority-queue-perform -->
 
 A complete binary tree containing $n$ elements has height $\lfloor\log_2 n\rfloor$ for $n\geq 1$. A sift moves at most one level per iteration.
 

@@ -300,7 +300,7 @@ In Valid Anagram, we used a frequency map to count occurrences across an entire 
 
 Recall the [variable-size sliding window](/DSA-Guide/Arrays/Advanced-Patterns/#b-variable-size-sliding-windows) from the Arrays chapter. We maintained a window by adding values at its right endpoint and removing values from its left endpoint. For lowercase English letters, an array of 26 counters was sufficient. If the possible values come from a much larger collection, we can use a frequency map instead. The map records how many times each value occurs inside the current window.
 
-### Longest substring without repeating characters
+<!-- dsa-anchor: longest-substring-without-repeating-characters -->
 
 [LeetCode 3 — Longest Substring Without Repeating Characters (Medium)](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
@@ -415,7 +415,7 @@ class Solution:
 
 In Two Sum, we used subtraction to determine which earlier value would complete a required sum. We can apply a similar idea to prefix sums. Recall from [prefix sums and unknown endpoints](/DSA-Guide/Arrays/Advanced-Patterns/#d-prefix-sums-and-unknown-endpoints) that the sum of a subarray can be expressed as the difference between two prefix sums. Instead of examining every possible earlier endpoint, we can use a hash map to remember the prefix sums we have already encountered.
 
-### Count subarrays with a target sum
+<!-- dsa-anchor: count-subarrays-with-a-target-sum -->
 
 [LeetCode 560 — Subarray Sum Equals K (Medium)](https://leetcode.com/problems/subarray-sum-equals-k/)
 

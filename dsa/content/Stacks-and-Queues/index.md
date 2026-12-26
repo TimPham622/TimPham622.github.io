@@ -40,7 +40,7 @@ A stack removes the most recently added item first, where it follows this rule: 
 ~~~
 Since a stack only allows us to add and remove items from the top, we can implement one using an array by treating its last entry as the top. This means we do not need to shift other entries when adding or removing an item. Although the underlying array allows us to access an item at any index, the stack ADT restricts which operations we can perform through its interface. This would be the best example of its distinction between a data structure, which determines how the items are organised, and an ADT, which defines how we are allowed to interact with them.
 
-### Time and space complexity
+<!-- dsa-anchor: time-and-space-complexity -->
 For a stack implemented using a dynamic array, the operations have the following time complexities:
 
 | Operation | Meaning | Time complexity | Reason |
@@ -151,7 +151,7 @@ The queue ADT restricts the operations we can perform to maintain this ordering,
 \end{tikzpicture}
 ~~~
 
-### Time and space complexity
+<!-- dsa-anchor: time-and-space-complexity-2 -->
 For a queue implemented using a dynamic array, where items are added at the end and removed from the beginning, the operations have the following time complexities:
 
 | Operation | Meaning | Time complexity | Reason |

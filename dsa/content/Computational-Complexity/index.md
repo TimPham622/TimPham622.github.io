@@ -35,13 +35,15 @@ A decision problem is a computational problem whose answer is either yes or no.
 
 If we can solve the optimisation problem, we can answer its decision version by comparing the optimal value with the required bound. Decision problems allow us to study computational difficulty without needing to specify how a complete solution should be returned.
 
-### Problems and instances
+<!-- dsa-anchor: problems-and-instances -->
+
+### Input size and polynomial time
 
 A computational problem describes a general question. An instance supplies the particular input for that question.
 
 For example, the connectivity problem asks whether two vertices in an undirected graph are connected. A particular graph and a particular pair of vertices form an instance of that problem. An algorithm must work for every valid instance, not just a particular example.
 
-### Measuring input size
+<!-- dsa-anchor: measuring-input-size -->
 
 In earlier chapters, we often measured input size using quantities such as the number of array elements, vertices or edges. In computational complexity, input length refers to the amount of information needed to represent an instance, usually measured in bits. This distinction matters when the input contains large integers. Consider the capacity-based algorithm for 0/1 knapsack from [Dynamic programming](/DSA-Guide/Dynamic-Programming/). Its running time is $O(nW)$, where n is the number of items and W is the capacity.
 
@@ -63,7 +65,7 @@ bits for positive W.
 
 Adding one bit can approximately double the numerical capacity and therefore double the number of capacity states. The algorithm is polynomial in the numerical value of W, but not necessarily in the length of its binary representation. This is called pseudo-polynomial time.
 
-### Polynomial time
+<!-- dsa-anchor: polynomial-time -->
 
 Let N denote the length of an encoded input.
 
@@ -91,7 +93,9 @@ We only need to verify that:
 
 We do not need to repeat the search that produced the board.
 
-### Certificates and verification
+<!-- dsa-anchor: certificates-and-verification -->
+
+### Verification and the classes P and NP
 
 ::: definition Certificate
 A certificate is additional information that provides evidence that the answer to a decision problem is yes.
@@ -124,7 +128,7 @@ A verifier receives both the original instance and a proposed certificate.
 
 An accepted certificate establishes that the instance has a yes answer. Rejecting one certificate does not establish that the answer is no. A different certificate might still be valid.
 
-### The class P
+<!-- dsa-anchor: the-class-p -->
 
 ::: definition P
 P is the class of decision problems that can be solved by a deterministic algorithm in polynomial time.
@@ -132,7 +136,7 @@ P is the class of decision problems that can be solved by a deterministic algori
 
 For example, deciding whether two vertices are connected belongs to P. We can use BFS to determine whether the second vertex is reachable from the first in $O(V+E)$ time. The algorithm finds the answer directly. It does not need someone to provide a proposed path.
 
-### The class NP
+<!-- dsa-anchor: the-class-np -->
 
 ::: definition NP
 NP is the class of decision problems for which yes instances have certificates of polynomial length that can be verified in polynomial time.
@@ -146,7 +150,7 @@ For a problem to belong to NP:
 
 Generalised Sudoku belongs to NP because a completed board can be checked in polynomial time. We consider generalised Sudoku because complexity classes describe families of inputs that can grow in size, rather than a single fixed-size puzzle. NP stands for nondeterministic polynomial time. It does not mean "not polynomial".
 
-### The relationship between P and NP
+<!-- dsa-anchor: the-relationship-between-p-and-np -->
 
 Every problem in P also belongs to NP. If we already have a polynomial-time algorithm that solves a decision problem, a verifier can simply run that algorithm and ignore the supplied certificate.
 
@@ -174,7 +178,9 @@ Throughout this guide, we have reused existing algorithms by expressing new prob
 
 For example, we can use a shortest-path algorithm to determine whether a route exists within a particular cost limit. A reduction formalises this relationship between computational problems.
 
-### Transforming problems
+<!-- dsa-anchor: transforming-problems -->
+
+### Reductions
 
 Consider two decision problems.
 
@@ -211,7 +217,7 @@ This means that A is no harder than B under polynomial-time reductions.
 
 If B has a polynomial-time algorithm, the reduction gives us a polynomial-time algorithm for A. The transformation must itself take polynomial time. Otherwise, it could perform the difficult computation before the solver for B is even used.
 
-### Using reductions to establish difficulty
+<!-- dsa-anchor: using-reductions-to-establish-difficulty -->
 
 Suppose we already know that A is a difficult problem. If we can reduce A to B, then an efficient algorithm for B would also give us an efficient algorithm for A. This allows us to transfer a known hardness result from one problem to another.
 
@@ -219,7 +225,9 @@ Suppose we already know that A is a difficult problem. If we can reduce A to B, 
 To establish that a new problem B is hard, reduce a known hard problem A to B. Reducing B to A does not establish that B is hard.
 :::
 
-### NP-hard problems
+<!-- dsa-anchor: np-hard-problems -->
+
+### NP-hardness and NP-completeness
 
 ::: definition NP-hard
 A problem is NP-hard if every decision problem in NP can be reduced to it in polynomial time.
@@ -227,7 +235,7 @@ A problem is NP-hard if every decision problem in NP can be reduced to it in pol
 
 An NP-hard problem is therefore at least as hard as every problem in NP. It does not necessarily belong to NP and need not itself be a decision problem.
 
-### NP-complete problems
+<!-- dsa-anchor: np-complete-problems -->
 
 ::: definition NP-complete
 A decision problem is NP-complete if it belongs to NP and is NP-hard.
@@ -240,7 +248,7 @@ To establish that a decision problem B is NP-complete, we must show two things.
 
 The second condition is sufficient to establish NP-hardness because reductions can be composed. Every problem in NP reduces to A, and A reduces to B. Therefore, every problem in NP also reduces to B.
 
-### Why NP-completeness matters
+<!-- dsa-anchor: why-np-completeness-matters -->
 
 Suppose we discover a polynomial-time algorithm for any NP-complete problem. Every other problem in NP could then be solved by transforming its input and running that algorithm.
 
@@ -283,7 +291,9 @@ Given a Boolean formula, determine whether there exists an assignment of truth v
 
 We will represent SAT instances using CNF formulas.
 
-### Solving SAT
+<!-- dsa-anchor: solving-sat -->
+
+### Solving SAT and its complexity
 
 For n Boolean variables, there are $2^n$ possible complete assignments. We could enumerate every assignment and evaluate the formula. However, we can use backtracking to reject partial assignments before assigning every variable. Each clause can be in one of three states.
 
@@ -327,7 +337,7 @@ $$
 
 The assignment array and recursive stack require $O(n)$ auxiliary space. Pruning can reduce the number of explored states, but this algorithm still has exponential worst-case running time.
 
-### SAT and NP-completeness
+<!-- dsa-anchor: sat-and-np-completeness -->
 
 SAT belongs to NP. A certificate is a truth assignment for the variables. We can check whether it satisfies the formula in polynomial time. However, SAT has another important property. The Cook–Levin theorem establishes that every decision problem in NP can be reduced to SAT in polynomial time. Therefore, SAT is NP-complete.
 
@@ -354,7 +364,7 @@ Connect two vertices when:
 
 For example, x and its negation cannot be connected. They cannot both be true in the same assignment. We now ask whether the graph contains a clique of size three.
 
-### Why the reduction works
+<!-- dsa-anchor: why-the-reduction-works -->
 
 Suppose the formula has m clauses.
 
@@ -400,7 +410,9 @@ In earlier chapters, we considered several ways of connecting vertices in weight
 
 The travelling salesperson problem, abbreviated TSP, imposes an additional ordering requirement. We must visit every vertex in a single closed tour. A minimum spanning tree does not satisfy this requirement. It may branch, and it contains no cycles. Similarly, a shortest path between two vertices does not need to visit every other vertex.
 
-### Enumerating tours
+<!-- dsa-anchor: enumerating-tours -->
+
+### Exact algorithms for TSP
 
 Suppose the graph contains n vertices. Fix one vertex as the starting point. There are n-1 choices for the next vertex, n-2 choices for the following vertex, and so on.
 
@@ -433,7 +445,7 @@ $$
 
 Generating one permutation at a time requires only $O(n)$ auxiliary space. For symmetric edge costs, a tour and its reverse have the same cost. Avoiding this duplication reduces the work by a constant factor, but does not change the factorial growth.
 
-### Reusing subproblems
+<!-- dsa-anchor: reusing-subproblems -->
 
 Dynamic programming allows different sequences of decisions to share answers when they lead to equivalent states.
 
@@ -471,11 +483,13 @@ Other states that cannot represent a valid partial tour have infinite cost. Once
 
 There are at most $n2^n$ states, and each state considers at most n preceding vertices. Its running time is $O(n^2 2^n)$, with $O(n2^n)$ storage. This improves upon factorial enumeration, but the running time remains exponential. Dynamic programming can reduce the amount of repeated work without necessarily producing a polynomial-time algorithm.
 
-### Hamiltonian cycles
+<!-- dsa-anchor: hamiltonian-cycles -->
+
+### Hamiltonian cycles and TSP
 
 A Hamiltonian cycle is a cycle that visits every vertex exactly once before returning to its starting vertex. The Hamiltonian cycle decision problem asks whether a given graph contains such a cycle. This problem is known to be NP-complete. Unlike TSP, it does not assign costs to edges. It only asks whether a suitable cycle exists.
 
-### Reducing Hamiltonian cycle to TSP
+<!-- dsa-anchor: reducing-hamiltonian-cycle-to-tsp -->
 
 Given an undirected graph G containing n vertices, construct a complete weighted graph on the same vertices.
 
@@ -503,17 +517,17 @@ The decision version of TSP is therefore NP-hard. It also belongs to NP because 
 
 Establishing that a problem is NP-complete does not tell us exactly how long every instance will take to solve. It establishes a relationship between that problem and every other problem in NP. Unless P equals NP, no deterministic polynomial-time algorithm can solve every instance of an NP-complete problem exactly. However, several approaches remain useful.
 
-### Exact algorithms
+<!-- dsa-anchor: exact-algorithms -->
 
 Backtracking can reject partial solutions that cannot succeed. Dynamic programming can combine equivalent subproblems. Both approaches can make difficult problems practical for smaller inputs, even when their worst-case running times remain exponential.
 
-### Restricted instances
+<!-- dsa-anchor: restricted-instances -->
 
 A general problem may be NP-complete while particular versions admit polynomial-time algorithms.
 
 For example, general Boolean satisfiability is NP-complete, but 2-SAT, where each clause contains at most two literals, can be solved in polynomial time. The structure of an instance can therefore matter as much as its size.
 
-### Approximation algorithms
+<!-- dsa-anchor: approximation-algorithms -->
 
 An approximation algorithm returns a feasible solution with a mathematical guarantee relating its quality to the optimal solution.
 
@@ -525,15 +539,15 @@ $$
 
 For example, a 2-approximation returns a solution whose cost is at most twice the optimal cost. The solution may not be optimal, but its quality has a proved bound.
 
-### Heuristics
+<!-- dsa-anchor: heuristics -->
 
 A heuristic attempts to find useful solutions without necessarily providing a general guarantee on their quality. For TSP, one possible heuristic is to repeatedly visit the nearest unvisited vertex. This may produce a short tour, but it does not always produce an optimal tour. Heuristics can also guide exact algorithms, as we saw with A* search. Whether an algorithm guarantees an optimal answer depends on how the heuristic is used.
 
-### Randomised algorithms
+<!-- dsa-anchor: randomised-algorithms -->
 
 In [Probabilistic data structures](/DSA-Guide/Probabilistic-Data-Structures/), we distinguished between randomness affecting performance and randomness affecting accuracy. The same distinction applies to algorithms. Randomised choices may improve expected running time or provide probabilistic guarantees. However, randomisation alone does not establish that an NP-complete problem can be solved in polynomial time.
 
-### Choosing an approach
+<!-- dsa-anchor: choosing-an-approach -->
 
 | Approach | Main guarantee |
 | --- | --- |

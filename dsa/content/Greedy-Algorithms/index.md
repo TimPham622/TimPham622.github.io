@@ -18,7 +18,7 @@ For example, we might want to:
 
 A solution that satisfies the problem's constraints is called a feasible solution. A feasible solution that achieves the best possible objective value is called an optimal solution.
 
-### Making a local choice
+<!-- dsa-anchor: making-a-local-choice -->
 
 A greedy algorithm constructs its solution incrementally. At each step, it chooses an option according to a particular rule and commits to that choice.
 
@@ -35,7 +35,7 @@ RETURN solution
 
 This is a general pattern rather than a complete algorithm. The meaning of "best" depends on the problem. Choosing the smallest cost, earliest finish or greatest value may be useful in one problem but incorrect in another.
 
-### When is a choice safe?
+<!-- dsa-anchor: when-is-a-choice-safe -->
 
 ::: definition Greedy-choice property
 A problem has the greedy-choice property for a particular rule if an optimal solution can be constructed by making that greedy choice and then optimally solving the remaining problem.
@@ -43,7 +43,7 @@ A problem has the greedy-choice property for a particular rule if an optimal sol
 
 The greedy choice does not need to appear in every optimal solution. It is sufficient that at least one optimal solution contains it. Once we establish that a choice is safe, we can commit to it and apply the same reasoning to the remaining problem.
 
-### Exchange arguments
+<!-- dsa-anchor: exchange-arguments -->
 
 One way to prove that a greedy choice is safe is to begin with an optimal solution. If that solution does not contain our greedy choice, we attempt to modify it so that it does.
 
@@ -110,7 +110,9 @@ Several people want to book the same meeting room. Each request specifies a star
 
 We represent each request as a half-open interval $[s,f)$, where $s<f$. Two intervals may share an endpoint without overlapping. For example, $[1,3)$ and $[3,5)$ are compatible.
 
-### Choosing a greedy rule
+<!-- dsa-anchor: choosing-a-greedy-rule -->
+
+### The greedy algorithm
 
 One possibility is to accept the request that starts earliest. However, accepting A would prevent us from accepting any other request.
 
@@ -141,7 +143,7 @@ Another possibility is to accept the request with the shortest duration. This al
 
 Accepting B prevents us from accepting either A or C. Accepting A and C instead gives two bookings. Rather than choosing the earliest starting or shortest request, we choose the compatible request that finishes earliest. This leaves the remaining room availability as large as possible.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 Sort the requests by increasing finishing time. Maintain the finishing time of the most recently accepted request.
 
@@ -194,7 +196,9 @@ The resulting schedule contains three requests.
 \end{tikzpicture}
 ~~~
 
-### Why earliest finish works
+<!-- dsa-anchor: why-earliest-finish-works -->
+
+### Correctness and complexity
 
 Let $g$ be the request with the earliest finishing time.
 
@@ -250,7 +254,7 @@ After accepting $g$, the remaining problem is another interval scheduling proble
 
 Applying the same exchange argument repeatedly proves that the greedy algorithm produces an optimal schedule.
 
-### Time and space
+<!-- dsa-anchor: time-and-space -->
 
 | Operation | Time |
 | --- | --- |
@@ -276,7 +280,9 @@ Consider a container with capacity 50.
 | B | 20 | 100 | 5 |
 | C | 30 | 120 | 4 |
 
-### Choosing by value density
+<!-- dsa-anchor: choosing-by-value-density -->
+
+### Choosing items by value density
 
 Taking the item with the greatest total value does not necessarily make the best use of the available capacity. Instead, compare how much value each item provides per unit of weight.
 
@@ -330,7 +336,7 @@ $$
 60+100+80=240.
 $$
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm-2 -->
 
 Sort items by decreasing value density. For each item, take as much as the remaining capacity allows.
 
@@ -352,7 +358,9 @@ FUNCTION fractional_knapsack(items,capacity)
     RETURN total
 ~~~
 
-### Why greatest density works
+<!-- dsa-anchor: why-greatest-density-works -->
+
+### Correctness and cost of fractional knapsack
 
 Let $x_i$ denote the weight taken from item $i$.
 
@@ -426,7 +434,7 @@ The original allocation therefore cannot have been optimal.
 
 An optimal allocation must use available higher-density material before lower-density material. This justifies filling the knapsack in decreasing value density.
 
-### Time and space
+<!-- dsa-anchor: time-and-space-2 -->
 
 Sorting takes $O(n\log n)$ time. Examining the sorted items takes $O(n)$ time. The scan requires only the remaining capacity and accumulated value, so it uses $O(1)$ auxiliary space apart from sorting. We assume positive item weights, nonnegative values and nonnegative capacity.
 
@@ -500,7 +508,9 @@ Why does the previous exchange argument fail?
 
 We can no longer exchange arbitrary equal amounts of weight. Each item is indivisible. Choosing A permanently removes the possibility of selecting both B and C. We will solve this version in [Dynamic programming](/DSA-Guide/Dynamic-Programming/), where we retain the results of alternative choices rather than committing to a single local decision.
 
-### Another counterexample: coin change
+<!-- dsa-anchor: another-counterexample-coin-change -->
+
+### Coin change and when greedy is valid
 
 Consider an unlimited supply of coins with denominations 1, 3 and 4. We want to make a total of 6 using as few coins as possible. A greedy rule might repeatedly choose the largest coin that does not exceed the remaining amount.
 
@@ -529,7 +539,7 @@ Consider an unlimited supply of coins with denominations 1, 3 and 4. We want to 
 
 The largest available coin is not always a safe choice. A greedy rule may work for one currency system but fail for another.
 
-### Recognising a valid greedy algorithm
+<!-- dsa-anchor: recognising-a-valid-greedy-algorithm -->
 
 Before relying on a greedy rule, ask:
 
@@ -771,7 +781,7 @@ assert fractional_knapsack(items, 0) == 0
 
 Python's `sorted` function accepts a key function that determines the value used for sorting. Setting `reverse=True` sorts the items in decreasing value density. This implementation uses floating-point densities for simplicity. If exact ordering of very close ratios is required, Python's `fractions.Fraction` can represent the ratios exactly.
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
 | Algorithm | Time | Auxiliary space in these implementations |
 | --- | --- | --- |

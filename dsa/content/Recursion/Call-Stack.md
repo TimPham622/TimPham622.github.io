@@ -51,7 +51,7 @@ The program needs to remember the state of each unfinished call. A **stack frame
 
 Notice how the frames follow the LIFO rule. The most recently called function completes first, and the earlier calls resume in reverse order. Unlike the stacks we maintained in the previous chapter, the call stack is managed automatically by the language implementation.
 
-### Stack frames in recursion
+<!-- dsa-anchor: stack-frames-in-recursion -->
 
 The same behaviour occurs when a function calls itself. Recall our recursive implementation of factorial:
 
@@ -100,7 +100,7 @@ Once a recursive call returns, its caller can resume execution from where it pre
 \end{tikzpicture}
 ~~~
 
-### Work before and after a recursive call
+<!-- dsa-anchor: work-before-and-after-a-recursive-call -->
 
 So far, our factorial function has performed its multiplication after the recursive call returns. However, we can also perform work before making a recursive call.
 
@@ -141,7 +141,7 @@ $$
 
 There are therefore $n+1$ active frames at the deepest point of the recursion. Assuming each frame requires a constant amount of memory, the auxiliary space complexity is $\Theta(n)$. There are also $n+1$ calls in total. Each performs a constant amount of work outside its recursive call, assuming constant-cost arithmetic. The time complexity is therefore $\Theta(n)$.
 
-### Total calls and maximum recursion depth
+<!-- dsa-anchor: total-calls-and-maximum-recursion-depth -->
 
 In the factorial example, the total number of function calls and the maximum recursion depth are equal. However, when a function makes multiple recursive calls, the first recursive call can finish before the next one begins.
 
@@ -176,7 +176,7 @@ The total number of calls can be much larger than the number of calls active at 
 
 Time complexity depends on the total work performed across all calls. Call stack space depends on the maximum memory occupied by simultaneously active frames. When the frames are constant in size, the call stack space is proportional to the maximum recursion depth. The [next lesson](/DSA-Guide/Recursion/Recursive-Algorithms/) analyses recursive algorithms that make multiple recursive calls.
 
-### Practical limitations of recursion
+<!-- dsa-anchor: practical-limitations-of-recursion -->
 
 In the previous lesson, we established that every chain of recursive calls must eventually reach a stopping condition. However, even a correctly terminating recursive algorithm can require more stack space than the implementation allows.
 
@@ -203,7 +203,7 @@ Python enforces a recursion limit and normally raises `RecursionError` when it i
 
 Now that we understand why recursive calls require additional memory, we can consider whether we need to store all that information.
 
-### Maintaining an accumulated result
+<!-- dsa-anchor: maintaining-an-accumulated-result -->
 
 Consider factorial again. The recursive implementation begins with $n$ and works towards zero before performing its multiplications as the call stack unwinds.
 
@@ -228,7 +228,7 @@ These complexities assume constant-cost arithmetic, fixed-size stored values and
 
 In this example, iteration reduces the auxiliary space because we can represent the necessary intermediate information using a constant number of variables.
 
-### Replacing the call stack with an explicit stack
+<!-- dsa-anchor: replacing-the-call-stack-with-an-explicit-stack -->
 
 Replacing recursion with iteration does not always eliminate the memory required to store unfinished work. Recall our `trace` procedure. Each recursive call remembers its own value of $n$ so that it can print that value again after the smaller call returns. We can reproduce the same behaviour by explicitly storing those values in a stack.
 

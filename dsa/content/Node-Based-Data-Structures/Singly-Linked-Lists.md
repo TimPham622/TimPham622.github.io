@@ -50,7 +50,9 @@ Recall from the [Arrays chapter](/DSA-Guide/Arrays/) that we can access an array
 
 Instead, we begin at `head` and follow successive `next` references until we reach the node we need. Visiting nodes by following their connections is called **traversal**. We use a separate reference, `current`, to keep track of the node we are visiting. Initially, both `current` and `head` refer to the same node. Assigning `current ← current.next` changes which node `current` refers to; it does not modify either node or change `head`.
 
-### Accessing a position
+<!-- dsa-anchor: accessing-a-position -->
+
+### Traversal, searching and cost
 
 Since indexing begins at zero, reaching index $i$ requires following $i$ connections from `head`. Before doing so, we can use the stored count $n$ to check whether the requested index is valid.
 
@@ -87,7 +89,7 @@ From our representation invariants, we know that following `next` from `head` vi
 
 The function returns a reference to that node. If we only need its stored value, we can read its `value` field.
 
-### Searching for a value
+<!-- dsa-anchor: searching-for-a-value -->
 
 When searching, we do not know the position of the required value in advance. We therefore examine each node's value and continue until we find a match or reach the end of the list. This is the same idea as linear search in an array. The difference is how we reach the next entry: an array advances an index, whereas a linked list follows a reference.
 
@@ -109,7 +111,7 @@ The variable `index` records the position of the current node. If several nodes 
 Consider the list `[4, 7, 2]`. Accessing index 2 follows two `next` references to reach the node containing 2. Searching for the value 2 examines the values of all three nodes before returning index 2. Searching for 9 examines every node before `current` becomes `NONE`, at which point the function returns `NOT_FOUND`. Neither operation modifies the list.
 :::
 
-### Cost of traversal
+<!-- dsa-anchor: cost-of-traversal -->
 
 Accessing a valid index $i$ requires following $i$ references, together with a constant amount of additional work. The time complexity is therefore $\Theta(i+1)$.
 
@@ -122,7 +124,7 @@ Searching may finish at the first node, but if the value is absent, every node m
 
 Both operations use $\Theta(1)$ auxiliary space because they maintain only a fixed number of variables, regardless of the number of nodes visited. This explains an important difference between arrays and linked lists. Both represent ordered sequences, but the underlying representation determines the cost of reaching an entry.
 
-### Recursive traversal
+<!-- dsa-anchor: recursive-traversal -->
 
 In the Recursion chapter, we expressed the sum of an array in terms of a smaller part of that array. We can describe a linked list in a similar way. A sequence of nodes beginning at `p` consists of the current node and the remaining sequence beginning at `p.next`. If `p` is `NONE`, the remaining sequence is empty. Let `count(p)` return the number of nodes reachable from `p` by following `next` references.
 
@@ -148,7 +150,9 @@ In the previous section, we followed existing references to reach a node without
 
 However, changing a reference can make part of the list unreachable. Before replacing a connection, we must ensure that we retain access to the nodes that follow it. Throughout these operations, assume that `NEW NODE(x)` creates a node with value `x` and an initial `next` reference of `NONE`.
 
-### Inserting at the front
+<!-- dsa-anchor: inserting-at-the-front -->
+
+### Inserting at either end
 
 The `head` reference identifies the first node. To insert a new first node, we connect it to the existing head before changing `head` itself.
 
@@ -183,7 +187,7 @@ PROCEDURE push_front(x)
 
 The order of the first two reference assignments matters. By setting `new.next ← head` first, we preserve the connection to the existing sequence. We can then safely replace `head` with `new`. If the list was empty, the new node is both the first and last node, so `head` and `tail` must refer to the same node. Otherwise, the last node remains unchanged. Finally, we increase $n$ to preserve the stored count.
 
-### Inserting at the back
+<!-- dsa-anchor: inserting-at-the-back -->
 
 To append a node, we need to change the `next` reference of the current last node. Reaching an arbitrary node required traversal from `head`. Without a stored `tail` reference, we would also need to traverse the list to find its last node. Maintaining `tail` allows us to reach that node directly.
 
@@ -219,7 +223,9 @@ PROCEDURE push_back(x)
 
 If the list is empty, there is no existing last node to modify. We instead set `head` to the new node. In both cases, the new node becomes the last node and its `next` reference remains `NONE`. This is an example of maintaining additional information to reduce the cost of an operation. The `tail` reference requires constant additional storage, but reduces the time needed to append from $\Theta(n)$ to $\Theta(1)$.
 
-### Inserting after a known node
+<!-- dsa-anchor: inserting-after-a-known-node -->
+
+### Inserting after a known node and cost
 
 Suppose we already have a reference `p` to a node in the list. We want to insert a new node immediately after it. The nodes that originally followed `p` must now follow the new node instead. We can achieve this with two reference assignments:
 
@@ -259,7 +265,7 @@ PROCEDURE insert_after(p, x)
 
 Here, `p` must refer to an existing node in this list. If `p` is the last node, inserting after it is equivalent to appending. We must therefore update `tail` as well. Otherwise, neither `head` nor `tail` needs to change.
 
-### Cost of insertion
+<!-- dsa-anchor: cost-of-insertion -->
 
 Each of these procedures creates one node and performs a fixed number of reference assignments. Assuming constant-time node creation, their running time does not depend on the length of the list. However, inserting at a known position and inserting after a known node are different operations. To insert at index $i$, where $0 < i < n$, we must first locate the preceding node using `node_at(i-1)`. Only then can we call `insert_after`.
 
@@ -290,7 +296,9 @@ In the previous section, we inserted a node by redirecting references so that th
 
 As with insertion, the cost of finding the relevant node is separate from the cost of changing its connections.
 
-### Removing the first node
+<!-- dsa-anchor: removing-the-first-node -->
+
+### Removing a node
 
 Since `head` identifies the first node, we can remove that node by moving `head` to its successor. We keep a reference to the original head so that we can still access its value after changing the list.
 
@@ -325,7 +333,7 @@ FUNCTION pop_front()
 
 If the list originally contained one node, moving `head` to `old.next` makes it `NONE`. We must also clear `tail`, since an empty list has neither a first nor a last node. Finally, we decrease $n$ to preserve the stored count. Since we already have direct access to the first node through `head`, no traversal is necessary.
 
-### Removing after a known node
+<!-- dsa-anchor: removing-after-a-known-node -->
 
 Suppose we want to remove a node somewhere within the list. Changing the node's own `next` reference is not enough, because the preceding node would still point to it. We need access to its predecessor: the node immediately before it in the sequence. If `p` refers to the predecessor, then `p.next` identifies the node to remove, and `p.next.next` identifies the node that should follow `p` afterwards.
 
@@ -363,7 +371,9 @@ FUNCTION remove_after(p)
 
 Here, `p` must refer to an existing node in this list. If the removed node was the last node, its predecessor becomes the new tail. Otherwise, neither `head` nor `tail` needs to change.
 
-### Removing the last node
+<!-- dsa-anchor: removing-the-last-node -->
+
+### Removing the last node and deletion costs
 
 When we introduced `push_back`, storing `tail` allowed us to append a node without traversing the list. Does storing `tail` also allow us to remove the last node in constant time?
 
@@ -388,7 +398,7 @@ A singly linked list only stores references in the forward direction. Although `
 
 To remove the last node of a list containing at least two nodes, we must first find the node whose `next` reference points to `tail`. We can then use `remove_after` on that node. Finding the predecessor requires traversal from `head`, which takes linear time. This explains why insertion and deletion at the back of a singly linked list have different time complexities, even though both operations modify only a small number of references.
 
-### Cost of deletion
+<!-- dsa-anchor: cost-of-deletion -->
 
 As with insertion, we distinguish between locating the relevant node and modifying the list.
 
@@ -401,7 +411,7 @@ As with insertion, we distinguish between locating the relevant node and modifyi
 
 Each operation uses constant auxiliary space. Once we have access to the predecessor, removing a node requires only a constant number of reference assignments.
 
-### Releasing removed nodes
+<!-- dsa-anchor: releasing-removed-nodes -->
 
 Removing a node from the sequence and releasing its memory are separate operations. Redirecting a reference changes which nodes belong to the list, but does not necessarily destroy the removed node.
 
@@ -520,13 +530,15 @@ After the first iteration, 4 points to `NONE`, and `current` refers to 7. After 
 
 :::
 
-### Why the algorithm works
+<!-- dsa-anchor: why-the-algorithm-works -->
+
+### Correctness and complexity
 
 At the beginning of each iteration, the nodes already visited form a reversed list beginning at `previous`. The nodes still to be visited form the remaining original list beginning at `current`. Each iteration moves one node from the remaining part to the front of the reversed part. Saving `following` ensures that the remaining nodes are still accessible after the connection changes. When `current` becomes `NONE`, no unprocessed nodes remain. The entire reversed list begins at `previous`.
 
 The same algorithm also handles empty lists and lists containing a single node without requiring separate cases.
 
-### Time and space complexity
+<!-- dsa-anchor: time-and-space-complexity -->
 
 As with reading and searching, we visit each node once. Each iteration performs a constant amount of work, so reversing a list of $n$ nodes takes $\Theta(n)$ time for growing $n$. The algorithm only keeps a fixed number of additional references, regardless of the length of the list. Its auxiliary space is therefore $\Theta(1)$.
 

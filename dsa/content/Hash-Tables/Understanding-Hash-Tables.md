@@ -62,7 +62,7 @@ A set stores distinct keys and supports membership testing. As with mathematical
 
 The school register is an example of a map: each student ID has an associated locker number. If we only wanted to record which students had submitted a form, a set of student IDs would be sufficient. A hash table is one possible implementation of either ADT.
 
-### A simple API
+<!-- dsa-anchor: a-simple-api -->
 
 Here is the interface we will use throughout the chapter. The notation is independent of any language.
 
@@ -168,7 +168,7 @@ This can be thought about with a twelve-hour clock, where adding twelve hours re
 
 For example, $10=7(1)+3$, so $10\bmod7=3$. The possible remainders are exactly the valid indices of an array of length 7. We use the nonnegative mathematical remainder, even for negative keys. Since $-1=7(-1)+6$, we have $-1\bmod7=6$. The implementation lesson explains how to obtain this remainder in both languages.
 
-### Hash codes and home indices
+<!-- dsa-anchor: hash-codes-and-home-indices -->
 
 A hash function transforms a key into a numeric hash code. The table then reduces that code to a valid array index. We can express these as two separate calculations:
 

@@ -62,7 +62,7 @@ $$
 
 to denote the number of vertices and edges.
 
-### Graph terminology
+<!-- dsa-anchor: graph-terminology -->
 
 | Term | Meaning | Example |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ to denote the number of vertices and edges.
 
 For now, assume that every connection works in both directions, no vertex connects to itself, and there is at most one edge between each pair of vertices. This is called a simple undirected graph.
 
-### From trees to graphs
+<!-- dsa-anchor: from-trees-to-graphs -->
 
 We have already studied one particular type of graph in [Tree structure](/DSA-Guide/Trees/Structure/). A tree is a connected, undirected graph with no cycles. General graphs do not have these restrictions.
 
@@ -108,7 +108,7 @@ We have already studied one particular type of graph in [Tree structure](/DSA-Gu
 
 Unlike a tree, a general graph may contain cycles, disconnected groups of vertices and isolated vertices. There is also no inherent root or parent-child relationship.
 
-### Choosing a representation
+<!-- dsa-anchor: choosing-a-representation -->
 
 A graph diagram is useful for understanding connections visually. A program, however, needs a data structure that stores those connections.
 
@@ -145,7 +145,7 @@ An edge list stores each edge as a pair of vertices.
 
 For an undirected graph, the pairs $(A,B)$ and $(B,A)$ represent the same edge. We only need to store one of them.
 
-### Representing vertices
+<!-- dsa-anchor: representing-vertices -->
 
 An edge list alone does not necessarily identify every vertex. In our example, E does not appear in any edge. We must therefore store the vertex information separately. When vertices have consecutive integer indices, the vertex count is sufficient.
 
@@ -166,7 +166,7 @@ edges ← [(0,1), (0,2), (1,2), (1,3)]
 
 Even though index 4 does not appear in the edge list, the vertex count tells us that it exists.
 
-### Finding neighbours
+<!-- dsa-anchor: finding-neighbours -->
 
 We want to find every neighbour of B. We must examine each edge and determine whether B is one of its endpoints.
 
@@ -192,7 +192,7 @@ FUNCTION neighbours(edges,u)
 
 Even when a vertex has very few neighbours, the entire edge list must be examined.
 
-### Time and space
+<!-- dsa-anchor: time-and-space -->
 
 | Operation | Complexity |
 | --- | --- |
@@ -252,7 +252,9 @@ For example:
 - `M[2][3] = 0` means C is not connected to D.
 - Every entry in row 4 is zero because E is isolated.
 
-### Properties of the matrix
+<!-- dsa-anchor: properties-of-the-matrix -->
+
+### Representation, operations and complexity
 
 Since the graph is undirected, every connection appears in both directions.
 
@@ -278,7 +280,7 @@ $$
 
 For example, row B contains three ones, so B has degree 3.
 
-### Constructing the matrix
+<!-- dsa-anchor: constructing-the-matrix -->
 
 Begin with a matrix containing only zeros. For each undirected edge, set both corresponding entries to 1.
 
@@ -297,7 +299,7 @@ The rows must be independent arrays.
 
 See [Two-dimensional arrays](/DSA-Guide/Arrays/Two-Dimensional/) for the distinction between independent rows and repeated references to the same row.
 
-### Finding neighbours
+<!-- dsa-anchor: finding-neighbours-2 -->
 
 To find every neighbour of a vertex, examine its row.
 
@@ -314,7 +316,7 @@ FUNCTION neighbours(M,u)
 
 Even if the vertex has no neighbours, we must still examine every column.
 
-### Time and space
+<!-- dsa-anchor: time-and-space-2 -->
 
 | Operation | Complexity |
 | --- | --- |
@@ -417,7 +419,9 @@ adj ← [
 
 The outer array contains one position for each vertex. Each inner array contains the indices of its neighbours. An adjacency list does not need to use linked lists. Resizable arrays, such as C++ vectors and Python lists, are usually sufficient.
 
-### Constructing the adjacency list
+<!-- dsa-anchor: constructing-the-adjacency-list -->
+
+### Adjacency list operations and storage
 
 Begin with an independent empty list for each vertex. For every undirected edge $(u,v)$, append $v$ to the neighbours of $u$ and append $u$ to the neighbours of $v$.
 
@@ -434,7 +438,7 @@ FUNCTION to_adj(V,edges)
 
 Every edge appears in two neighbour lists.
 
-### Finding neighbours
+<!-- dsa-anchor: finding-neighbours-3 -->
 
 Unlike an adjacency matrix, an adjacency list already contains exactly the neighbours we want to examine.
 
@@ -455,7 +459,7 @@ time, including the initial access to the list.
 
 There is no need to examine vertices that are not neighbours of $u$.
 
-### Counting the stored entries
+<!-- dsa-anchor: counting-the-stored-entries -->
 
 For our example graph,
 
@@ -524,7 +528,7 @@ $$
 
 This result will be important when analysing graph traversal algorithms.
 
-### Time and space
+<!-- dsa-anchor: time-and-space-3 -->
 
 | Operation | Complexity |
 | --- | --- |
@@ -534,7 +538,9 @@ This result will be important when analysing graph traversal algorithms.
 | Construct from an edge list | $\Theta(V+E)$ amortised |
 | Storage | $\Theta(V+E)$ |
 
-### Labels and indices
+<!-- dsa-anchor: labels-and-indices -->
+
+### Labels, indices and neighbour sets
 
 Vertices do not always have consecutive integer labels. They may represent names, addresses or other identifiers. A map can associate each original label with an integer index.
 
@@ -550,7 +556,7 @@ adj[E] ← []
 
 Remember to create entries for isolated vertices.
 
-### Neighbour sets
+<!-- dsa-anchor: neighbour-sets -->
 
 If a program frequently checks whether two vertices are connected, we can replace each neighbour list with a hash set.
 
@@ -579,7 +585,9 @@ Hash sets require additional storage and depend on the usual hashing assumptions
 
 So far, every edge has represented a connection that works in both directions. Graphs can also represent connections that have a direction, a numerical weight, or both.
 
-### Directed graphs
+<!-- dsa-anchor: directed-graphs -->
+
+### Directed graphs and degree
 
 In a directed graph, each edge has a starting vertex and a destination vertex. An edge from $u$ to $v$ does not imply that an edge from $v$ to $u$ exists.
 
@@ -666,7 +674,7 @@ FOR EACH (u,v) IN edges
 
 Do not automatically create the reverse connection.
 
-### Incoming and outgoing degree
+<!-- dsa-anchor: incoming-and-outgoing-degree -->
 
 For directed graphs, distinguish between two kinds of degree.
 
@@ -736,7 +744,7 @@ adj[C] ← []
 
 Each neighbour entry contains both a destination and a weight.
 
-### Missing edges and zero weights
+<!-- dsa-anchor: missing-edges-and-zero-weights -->
 
 In an unweighted adjacency matrix, zero represents a missing edge. This convention is insufficient for weighted graphs because an existing edge may have weight zero. Use a separate missing-edge marker such as `NONE`.
 
@@ -762,7 +770,7 @@ In an unweighted adjacency matrix, zero represents a missing edge. This conventi
 
 Here a dash represents a missing edge. The zero in row B, column C represents an existing edge with weight zero. Negative weights can also be represented. Whether a particular algorithm supports them is a separate question.
 
-### Direction and weight are independent
+<!-- dsa-anchor: direction-and-weight-are-independent -->
 
 A graph may be directed or undirected, regardless of whether its edges have weights.
 
@@ -818,7 +826,9 @@ An edge list or adjacency list can store repeated edges directly. A single adjac
 
 All three representations describe the same graph. Their differences arise from which information they store directly.
 
-### Sparse and dense graphs
+<!-- dsa-anchor: sparse-and-dense-graphs -->
+
+### Graph density and storage
 
 How many edges can a graph contain?
 
@@ -881,7 +891,7 @@ A graph containing every possible edge is called a complete graph.
 
 A sparse graph contains relatively few edges compared with the maximum possible number. A dense graph contains many edges. In algorithm analysis, we often encounter sparse graphs where $E=O(V)$ and dense graphs where $E=\Theta(V^2)$.
 
-### How storage grows
+<!-- dsa-anchor: how-storage-grows -->
 
 An adjacency matrix always stores $V^2$ entries. An undirected adjacency list stores $V$ lists and $2E$ neighbour entries. Consequently, the relative storage requirements depend on how $E$ grows with $V$.
 
@@ -905,7 +915,9 @@ Consider an undirected graph containing 1000 vertices and 1500 edges.
 These are counts of stored entries rather than exact byte measurements. The actual memory requirements depend on the language and data types used.
 :::
 
-### Comparing operations
+<!-- dsa-anchor: comparing-operations -->
+
+### Operation costs and choosing a representation
 
 | Operation | Edge list | Adjacency matrix | Adjacency list |
 | --- | --- | --- | --- |
@@ -917,7 +929,7 @@ These are counts of stored entries rather than exact byte measurements. The actu
 
 The table assumes ordinary array-based neighbour lists and valid integer vertex indices. For directed graphs, $\deg(u)$ in the table refers to the outdegree of $u$.
 
-### Choosing a representation
+<!-- dsa-anchor: choosing-a-representation-2 -->
 
 The representation should match the operations performed by the algorithm.
 

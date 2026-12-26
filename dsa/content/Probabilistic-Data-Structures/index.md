@@ -21,7 +21,9 @@ Our hash tables computed a home index from a key and resolved collisions by comp
 
 Instead of choosing a single function in advance for every table, we can select one randomly from a family of hash functions. The function is selected when the table is created. Once selected, the same function must be used for every insertion and lookup. Equal keys still produce equal hash codes, and the table still resolves collisions exactly as before.
 
-### A family of hash functions
+<!-- dsa-anchor: a-family-of-hash-functions -->
+
+### Hash functions and expected lookup
 
 Suppose the keys are integers in the range $0\leq x<P$, where $P$ is prime. We have $m$ buckets, with $1\leq m\leq P$. Choose $a$ uniformly from $\{1,2,\ldots,P-1\}$ and $b$ uniformly and independently from $\{0,1,\ldots,P-1\}$.
 
@@ -94,7 +96,7 @@ $$
 We do not need modular inverses in the implementation; they explain why the randomly chosen parameters give the claimed bound.
 :::
 
-### Returning to expected lookup time
+<!-- dsa-anchor: returning-to-expected-lookup-time -->
 
 In the analysis of [separate chaining and load factor](/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/), we said that the expected number of other keys in the bucket of a queried key was at most $\alpha=n/m$. We can now see why a universal hash family is sufficient for this result.
 
@@ -139,7 +141,9 @@ A hash set can answer whether a key is present. To answer exactly, it must retai
 
 If the actual records are stored in a database or on disk, where checking a record is relatively expensive, we can maintain a smaller structure that tells us when a lookup is guaranteed to be unnecessary. A Bloom filter answers membership queries using only a bit array. It has m bits, initially zero, and k hash positions for each key.
 
-### Insertion and membership
+<!-- dsa-anchor: insertion-and-membership -->
+
+### Insertion, membership and false positives
 
 To insert a key, calculate its k hash positions and set all the corresponding bits to 1.
 
@@ -195,7 +199,7 @@ FUNCTION possibly_contains(x)
 
 A database can skip its full lookup when the filter returns false. If the filter returns true, the actual record must still be checked.
 
-### Deriving the false-positive probability
+<!-- dsa-anchor: deriving-the-false-positive-probability -->
 
 For this analysis, assume that each distinct key produces k independent uniform positions, with replacement, in the m-bit array. Assume that the absent query key's positions are independent of the inserted keys.
 
@@ -225,7 +229,7 @@ $$
 
 This is an approximation, not an exact guarantee for every realised filter. It becomes useful in a suitable large-filter hashing model. The k-bit events are not generally independent after averaging over the random filter.
 
-### Choosing the size and number of hashes
+<!-- dsa-anchor: choosing-the-size-and-number-of-hashes -->
 
 Both m and k affect the probability of a false positive. Increasing m gives the same insertions more space. Increasing k means that an absent query must match more positions, but also means that each insertion sets more bits.
 
@@ -270,7 +274,9 @@ A Bloom filter can rule out membership but cannot tell us exactly how many keys 
 
 HyperLogLog (HLL) is a probabilistic structure for estimating cardinality, the number of distinct elements in a collection. It stores neither the keys nor a bit position for every key.
 
-### Rare events in hash values
+<!-- dsa-anchor: rare-events-in-hash-values -->
+
+### Registers and cardinality estimation
 
 Under an ideal uniform hash model, each bit of a fixed-width hash behaves like an independent fair coin toss.
 
@@ -295,7 +301,7 @@ $$
 
 An unusually long run of zeros is unlikely to appear in a small collection of independent hashes. Observing one suggests that many distinct keys may have been seen. If the longest observed run contains r zeros, $2^r$ gives a rough scale for the number of samples. It is not a reliable estimate on its own: a small collection could contain an unusually rare hash, and a large collection might not. Repeated identifiers always produce the same hash, so repeated visits provide no new evidence about the number of distinct identifiers.
 
-### From one observation to many registers
+<!-- dsa-anchor: from-one-observation-to-many-registers -->
 
 Instead of keeping a single maximum, HLL divides hash values among m registers, where $m=2^p$. We use p bits to choose the register. The remaining bits provide the rank, defined as one plus the number of leading zeros. Each register records the largest rank observed for its group.
 
@@ -339,7 +345,7 @@ PROCEDURE add(x)
     R[j] ← MAX(R[j],rank)
 ~~~
 
-### Estimating the cardinality
+<!-- dsa-anchor: estimating-the-cardinality -->
 
 The registers store information about the scale of the number of distinct hashes assigned to each group. To combine these observations, the standard raw HLL estimator uses a harmonic-style average of the quantities $2^{R_j}$. Instead of allowing a single large rank to dominate an arithmetic average, the estimator uses the sum of the reciprocals.
 
@@ -402,7 +408,9 @@ FUNCTION estimate()
     RETURN raw
 ~~~
 
-### Accuracy and storage
+<!-- dsa-anchor: accuracy-and-storage -->
+
+### Accuracy, storage and merging
 
 For standard HLL in its usual estimation range and ideal hashing model, the relative standard error is approximately
 
@@ -414,7 +422,7 @@ This describes the typical variability of the estimate across random hashes, not
 
 The number of registers determines the storage requirement, rather than the number of identifiers inserted. With fixed-width hashes, updating needs $O(1)$ time, estimating requires $\Theta(m)$ time, and register storage is $\Theta(m)$ fixed-width entries. A packed implementation needs only enough bits per register to represent the possible ranks. The example programs use ordinary integers for readability. The finite hash width also limits the useful range of cardinalities. The example uses 64-bit hashes and 1024 registers and omits production large-range and additional bias corrections.
 
-### Merging summaries
+<!-- dsa-anchor: merging-summaries -->
 
 Suppose two servers each maintain an HLL of their visitors. Adding the estimated counts would count users who visit both servers more than once. Instead, each register in the combined summary takes the maximum of the corresponding registers.
 
@@ -442,7 +450,9 @@ Unlike Bloom filters and HyperLogLog, skip lists retain the original keys and su
 
 Could we add extra forward links that let us skip entire portions of the list, without introducing the rotations needed by a balanced BST?
 
-### Levels of forward links
+<!-- dsa-anchor: levels-of-forward-links -->
+
+### Structure and random levels
 
 A skip list keeps the elements in sorted order at its lowest level. Nodes may also appear at higher levels, which act as shortcuts.
 
@@ -488,7 +498,7 @@ FUNCTION contains(x)
     RETURN candidate exists AND candidate.key = x
 ~~~
 
-### Randomly choosing levels
+<!-- dsa-anchor: randomly-choosing-levels -->
 
 Every new node has at least one forward link, at level 0. Flip a fair coin to decide whether it also gets a link at level 1. If promoted, repeat for the next level, stopping at the first failed promotion or at a chosen cap.
 
@@ -511,7 +521,9 @@ FUNCTION random_level()
 
 Here height counts the number of forward links. A node with height h appears on levels 0 through h-1.
 
-### Insertion and deletion
+<!-- dsa-anchor: insertion-and-deletion -->
+
+### Operations and expected complexity
 
 Once we have recorded each predecessor, insertion is a series of linked-list operations. For each level that the new node occupies, make its forward link point to the old successor and then make the predecessor point to the new node.
 
@@ -556,7 +568,7 @@ FUNCTION erase(x)
 
 Deleting a node requires bypassing it on every level it occupies. We must not release a node in C++ while higher levels still reference it.
 
-### Why searching is efficient in expectation
+<!-- dsa-anchor: why-searching-is-efficient-in-expectation -->
 
 At level i, the expected number of nodes is $n/2^i$. Around level $\log_2 n$, we expect only a constant number of nodes. To understand the work at each level, consider tracing the search path backwards. A horizontal step towards a predecessor has a probability of about one-half of finding a node that was promoted to the next level. Under independent promotions, this gives an expected constant number of horizontal steps per level below the top.
 

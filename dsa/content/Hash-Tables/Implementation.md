@@ -19,7 +19,7 @@ Both implementations store integer keys and integer values and provide the same 
 
 A missing key returns `std::nullopt` in C++ and `None` in Python. We cannot use zero to represent a missing value because zero is itself a valid stored value. We use the modulo hash function. This makes the implementations easier to follow, although certain patterns of keys can produce many collisions.
 
-### Checking behaviour before writing code
+<!-- dsa-anchor: checking-behaviour-before-writing-code -->
 
 Consider how the map should behave when keys collide, an existing value changes, or a key is removed.
 

@@ -228,7 +228,7 @@ Ordinary Kahn's algorithm uses a FIFO queue and takes $O(n+m)$ time.
 
 The additional heap operations cost more, but they allow us to satisfy a stronger scheduling requirement.
 
-### Standard library containers
+<!-- dsa-anchor: standard-library-containers -->
 
 We can implement the scheduler using containers already provided by C++ and Python.
 

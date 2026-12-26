@@ -82,11 +82,13 @@ FUNCTION bfs(adj, start)
 
 The `dist` array also acts as our visited array, so we do not need a separate boolean array here.
 
-### Why BFS finds shortest paths
+<!-- dsa-anchor: why-bfs-finds-shortest-paths -->
+
+### Shortest paths and path reconstruction
 
 Every vertex discovered at distance $d$ can discover neighbours at distance $d+1$. Because BFS processes vertices in FIFO order, it processes all vertices at distance $d$ before processing vertices at distance $d+1$. If a shorter path to a newly discovered vertex existed, BFS would have encountered it through an earlier layer. The first distance assigned to a vertex is therefore the minimum number of edges from the start. This works for unweighted graphs and graphs in which every edge has the same positive cost. When edges have different weights, the path with the fewest edges might not have the lowest total cost.
 
-### Reconstructing the path
+<!-- dsa-anchor: reconstructing-the-path -->
 
 Knowing the distance to a vertex is useful, but sometimes we also want the path itself. When we first discover a vertex `v` from `u`, we store `parent[v] = u`.
 
@@ -150,7 +152,7 @@ Before the first call, initialise `visited` with $V$ false entries and `order` a
 
 The arrows show the edges used to discover new vertices. The dashed edge is present in the graph but does not lead to a new discovery. DFS finds reachable vertices, but it does not necessarily find shortest paths. In this example, it discovers $C$ through $B$ even though we could have reached $C$ directly from $A$.
 
-### Using an explicit stack
+<!-- dsa-anchor: using-an-explicit-stack -->
 
 As shown in the call stack lesson, we can replace recursive calls with an explicit stack. We can use that idea here to explore the reachable vertices without recursive function calls.
 

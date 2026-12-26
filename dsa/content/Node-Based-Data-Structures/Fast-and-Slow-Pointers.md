@@ -146,7 +146,7 @@ $$
 
 Consequently, $a+b$ is a multiple of the cycle length.
 
-### Using the relationship
+<!-- dsa-anchor: using-the-relationship -->
 
 Keep one reference at the meeting point and return the other to the head. This time, move both references one connection per iteration. After $a$ steps, the reference starting at the head reaches the cycle entry. The other reference began $b$ connections beyond the entry and has now moved another $a$ connections. Since $a+b$ is a multiple of $L$, it must also be at the cycle entry.
 

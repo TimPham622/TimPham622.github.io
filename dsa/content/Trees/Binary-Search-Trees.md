@@ -8,7 +8,9 @@ If we arrange the keys according to an ordering rule, we can search for a partic
 
 ## A. Finding a key
 
-### The binary search tree rule
+<!-- dsa-anchor: the-binary-search-tree-rule -->
+
+### BST ordering and search
 
 A binary tree restricts the number and positions of a node's children. A binary search tree introduces an additional restriction on the keys stored in those nodes.
 
@@ -58,7 +60,7 @@ Consider the following tree.
 
 Although 9 is greater than its parent 4, it belongs to the left subtree of 8. Every key in that subtree must be smaller than 8. This is therefore not a valid binary search tree.
 
-### Searching for a key
+<!-- dsa-anchor: searching-for-a-key -->
 
 Suppose we want to find the key 6 in the original tree. At each node, the ordering rule tells us which subtree could contain the required key.
 
@@ -121,7 +123,7 @@ This is a property of binary search trees rather than binary trees in general.
 
 To insert a new key, we first need to find a position where it satisfies the binary search tree rule. We begin in the same way as searching for a key. If the key does not already exist, the search eventually reaches a missing child. We can insert a new leaf at that position.
 
-### Finding the insertion position
+<!-- dsa-anchor: finding-the-insertion-position -->
 
 Suppose we insert 5 into our example tree.
 
@@ -154,7 +156,7 @@ The left child of 6 is missing, so we insert the new node there.
 
 Every comparison along the search path places a restriction on where the new key can belong. In this example, the new key must be greater than 4 and smaller than 6. These conditions also place it correctly within the left subtree of 8.
 
-### Recursive insertion
+<!-- dsa-anchor: recursive-insertion -->
 
 We can treat insertion into a subtree as a smaller version of insertion into the entire tree. If the subtree is empty, we create a new node and return it. Otherwise, we recursively insert the key into the appropriate subtree.
 
@@ -237,7 +239,9 @@ If a node has one child, we replace the node with its child. The child's entire 
 
 Every key in the child's subtree already satisfied the ordering restrictions imposed by the removed node's ancestors. Reconnecting that subtree therefore preserves the binary search tree rule. The same operation works when removing the root of a tree with one child. The child simply becomes the new root.
 
-### Case 3: Removing a node with two children
+<!-- dsa-anchor: case-3-removing-a-node-with-two-children -->
+
+### Removing a node with two children
 
 When a node has two children, we cannot replace it with just one child without losing the connection to the other subtree. Instead, we can replace its key with another key that preserves the ordering rule.
 
@@ -251,7 +255,7 @@ $$
 
 If we remove 8, the next larger key is 10. We call this key the inorder successor. The inorder successor of a node with two children is the smallest key in its right subtree.
 
-### Finding the inorder successor
+<!-- dsa-anchor: finding-the-inorder-successor -->
 
 To find the smallest key in a subtree, we repeatedly follow left child references until there is no left child.
 
@@ -301,7 +305,7 @@ Why does this preserve the ordering rule?
 
 We must remove the original occurrence of 10 to avoid storing a duplicate. The successor cannot have a left child. If it did, that child would contain a smaller key, contradicting our choice of successor. The successor therefore has either zero children or one right child. Removing it reduces to one of the simpler cases we have already examined.
 
-### Combining the deletion cases
+<!-- dsa-anchor: combining-the-deletion-cases -->
 
 | Number of children | Action |
 | --- | --- |
@@ -352,7 +356,9 @@ We could also use the inorder predecessor, which is the largest key in the left 
 
 ## D. Efficiency
 
-### The effect of tree height
+<!-- dsa-anchor: the-effect-of-tree-height -->
+
+### Height and complexity
 
 A binary search tree's shape depends on the order in which its keys are inserted.
 
@@ -386,7 +392,7 @@ Inserting the keys in the order `2, 4, 6, 8` produces the tree on the left. Each
 
 Inserting the same keys in the order `6, 4, 8, 2` produces the shorter tree on the right. Both trees satisfy the binary search tree rule. However, they have different heights and therefore different search costs.
 
-### Time complexity
+<!-- dsa-anchor: time-complexity -->
 
 Let $n$ be the number of nodes and $h$ be the height of a nonempty tree.
 
@@ -409,7 +415,7 @@ If the tree has logarithmic height, searching, insertion and deletion take at mo
 
 An ordinary binary search tree does not guarantee logarithmic height.
 
-### Space complexity
+<!-- dsa-anchor: space-complexity -->
 
 Each node stores a key and two child references. A tree containing $n$ nodes therefore requires $\Theta(n)$ storage. Our iterative search and minimum functions use constant auxiliary space. Recursive insertion and deletion use the call stack to remember the nodes along the current path.
 

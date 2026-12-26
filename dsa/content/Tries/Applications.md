@@ -63,7 +63,7 @@ The path for `app` exists, but its endpoint is not terminal. Inserting `app` req
 | `search("app")` | false | true |
 | `startsWith("app")` | true | true |
 
-### Implementation
+<!-- dsa-anchor: implementation -->
 
 We can reuse the insertion and path-following algorithms from the main lesson. The problem restricts characters to lowercase English letters, so the C++ implementation can use an array of 26 child positions.
 
@@ -202,7 +202,9 @@ Insertion works exactly as before. Searching changes because a pattern may not s
 | Ordinary letter | Follow the corresponding child |
 | Dot | Try each existing child |
 
-### Searching with a wildcard
+<!-- dsa-anchor: searching-with-a-wildcard -->
+
+### Wildcard search
 
 The trie contains `bad`, `bat` and `dad`.
 
@@ -261,7 +263,7 @@ We only need to determine whether a match exists. As soon as one branch succeeds
 
 A dot matches exactly one character. The entire pattern must end at a terminal node.
 
-### Recursive search
+<!-- dsa-anchor: recursive-search -->
 
 The recursive function needs two pieces of information:
 
@@ -462,7 +464,7 @@ The word `cattle` has two matching dictionary roots. However, we encounter the t
 
 If a required child is missing before we reach a terminal node, no dictionary root matches the word. We then retain the original word.
 
-### The algorithm
+<!-- dsa-anchor: the-algorithm -->
 
 ~~~pseudocode
 FUNCTION shortest_root(word)

@@ -130,7 +130,9 @@ There are several ways to implement red-black balancing. Here we use a left-lean
 \end{tikzpicture}
 ~~~
 
-### Left rotation
+<!-- dsa-anchor: left-rotation -->
+
+### Rotations
 
 When a node has a red right child and no red left child, we can rotate left to make the red link lean left.
 
@@ -149,7 +151,7 @@ When a node has a red right child and no red left child, we can rotate left to m
 
 The promoted node takes the original parent's colour, and the original parent becomes red. This is important: if we changed the links without transferring the colours, we could change the black count of a path through the subtree.
 
-### Right rotation
+<!-- dsa-anchor: right-rotation -->
 
 Two consecutive red links on the left violate the rule against a red node having a red child. A right rotation at the top node changes the two links into red children of the same parent.
 
@@ -235,7 +237,7 @@ We insert a new key using the ordinary BST insertion algorithm. The difference i
 
 Why red? Inserting a black node would increase the black count along just one path. A red leaf keeps the black count unchanged, although it may introduce a red right link or consecutive red links. We can repair these violations with the operations from the previous section.
 
-### Inserting 4, 8 and 12
+<!-- dsa-anchor: inserting-4-8-and-12 -->
 
 Suppose we start with an empty tree and insert the key 4. The new node is initially red, then becomes black because it is the root.
 
@@ -341,7 +343,9 @@ Removing a black leaf is different. If we remove it directly, the path through t
 
 In a left-leaning red-black tree, think of a black node with no red children as a group containing only one key. Before descending into such a group, the deletion algorithm tries to provide an extra red link. It can do this by combining groups through a colour flip or by borrowing from a neighbouring group through rotations.
 
-### Combining groups
+<!-- dsa-anchor: combining-groups -->
+
+### Combining and borrowing
 
 Consider the tree from the end of the insertion example: black 8 with black children 4 and 12. We want to delete 4.
 
@@ -407,7 +411,7 @@ Deleting 4 leaves a red right link. We fix it with a left rotation when returnin
 
 The final tree has a black root and a red left child. Its black count has decreased uniformly, rather than changing on just the path of the removed node.
 
-### Borrowing from a neighbouring group
+<!-- dsa-anchor: borrowing-from-a-neighbouring-group -->
 
 A colour flip alone is not always enough. Start with black root 8, black left child 4 and black right child 12. This time, 12 also has a red left child containing 10. We again want to remove 4. Both children of the root are black, so we first make the root red.
 
@@ -486,7 +490,9 @@ Flipping the colours at 10 gives us black 8 and 12, while 4 remains a red leaf. 
 
 The intermediate states temporarily violate the red-link rules. The complete sequence prepares the left branch while keeping the black counts equal.
 
-### Preparing the branch
+<!-- dsa-anchor: preparing-the-branch -->
+
+### Preparing the branch and removing the key
 
 The previous examples are both cases of `move_red_left`. It performs a colour flip and, if the right sibling has a red left child, borrows a key through the two rotations and another flip. The `move_red_right` helper has a similar purpose when descending right. Because red links lean left, its sequence of rotations is different.
 
@@ -509,7 +515,7 @@ FUNCTION move_red_right(node)
 
 These functions are used only when their required children exist. The deletion algorithm prepares a branch when both the child and its left child are black.
 
-### Removing the key
+<!-- dsa-anchor: removing-the-key -->
 
 The underlying BST deletion rule has not changed. If the key is at an internal node and there is a right subtree, we replace the key with its inorder successor, then delete that successor from the right subtree. The balancing helpers are needed while descending to the key and while returning from the recursive calls.
 

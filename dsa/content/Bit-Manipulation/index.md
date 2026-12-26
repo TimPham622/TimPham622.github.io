@@ -10,7 +10,9 @@ One property we have not yet considered is how individual values are represented
 
 ## A. Binary representation
 
-### Place values
+<!-- dsa-anchor: place-values -->
+
+### Binary place values and counting
 
 Consider how we interpret the decimal number 507. Each digit contributes a value according to its position.
 
@@ -51,7 +53,7 @@ $$
 
 where each $b_i$ is either zero or one.
 
-### Counting in binary
+<!-- dsa-anchor: counting-in-binary -->
 
 Each additional bit introduces another position that can independently contain zero or one.
 
@@ -111,7 +113,9 @@ For example, `1011` and `00001011` both represent 11, but the second representat
 
 Bitwise operations apply Boolean operations independently to the corresponding bits of integers.
 
-### AND, OR and XOR
+<!-- dsa-anchor: and-or-and-xor -->
+
+### Bitwise operators
 
 | $a$ | $b$ | AND | OR | XOR |
 | --- | --- | --- | --- | --- |
@@ -150,7 +154,7 @@ AND produces one when both input bits are one. OR produces one when at least one
 
 Unlike ordinary addition, these operations do not carry information between bit positions. Each output bit depends only on the corresponding input bits.
 
-### NOT
+<!-- dsa-anchor: not -->
 
 NOT operates on a single bit pattern and reverses each bit.
 
@@ -177,7 +181,7 @@ The result depends on the width of the representation.
 
 Although the original numerical value is the same, the complemented values differ because different numbers of bits are reversed.
 
-### Programming language operators
+<!-- dsa-anchor: programming-language-operators -->
 
 C++ and Python use the same symbols for these bitwise operations.
 
@@ -199,7 +203,7 @@ xor_result ← x XOR y
 
 The prefix `0b` allows us to write an integer directly in binary notation. Both C++17 and Python support this notation.
 
-### Bitwise versus logical operations
+<!-- dsa-anchor: bitwise-versus-logical-operations -->
 
 Bitwise operations produce integer bit patterns. Logical operations instead interpret their operands according to their truth values.
 
@@ -221,7 +225,9 @@ Python's `and` and `or` operators return one of their operands rather than neces
 We will now use these operations to select and modify individual bits.
 ## C. Shifts and masks
 
-### Left shifts
+<!-- dsa-anchor: left-shifts -->
+
+### Shifts
 
 A left shift moves every bit towards a higher bit position.
 
@@ -256,7 +262,7 @@ $$
 x\ll k=x\times2^k.
 $$
 
-### Right shifts
+<!-- dsa-anchor: right-shifts -->
 
 A right shift moves bits towards lower bit positions.
 
@@ -291,7 +297,9 @@ $$
 
 For fixed-width unsigned integers, bits shifted beyond the available width are discarded. In C++, shift counts must be nonnegative and smaller than the width of the promoted left operand. We will use unsigned operands and valid shift counts throughout this lesson.
 
-### Creating a mask
+<!-- dsa-anchor: creating-a-mask -->
+
+### Mask operations
 
 ::: definition Bit mask
 A bit mask is a bit pattern used to select or modify particular positions in another bit pattern.
@@ -323,7 +331,7 @@ $$
 
 For bit 2, this produces `0100`.
 
-### Testing a bit
+<!-- dsa-anchor: testing-a-bit -->
 
 AND produces one only when both input bits are one.
 
@@ -366,7 +374,7 @@ mask ← 1 << 2
 is_set ← (x AND mask) ≠ 0
 ~~~
 
-### Setting a bit
+<!-- dsa-anchor: setting-a-bit -->
 
 OR preserves a bit when combined with zero and sets it when combined with one.
 
@@ -398,7 +406,7 @@ We can therefore set one bit without changing the remaining bits.
 
 The expression is `x | mask`.
 
-### Clearing a bit
+<!-- dsa-anchor: clearing-a-bit -->
 
 To clear a bit, we want to preserve every other position. We complement the mask so that the selected position contains zero and every other position contains one.
 
@@ -422,7 +430,7 @@ For example, the four-bit mask for bit 1 is `0010`. Its complement is `1101`.
 
 The expression is `x & ~mask`.
 
-### Toggling a bit
+<!-- dsa-anchor: toggling-a-bit -->
 
 XOR preserves a bit when combined with zero and reverses it when combined with one.
 
@@ -436,7 +444,7 @@ $$
 
 We can therefore toggle a selected bit using `x ^ mask`. Applying the same toggle twice restores the original value.
 
-### Summary of mask operations
+<!-- dsa-anchor: summary-of-mask-operations -->
 
 Let `mask = 1 << i`.
 
@@ -529,7 +537,7 @@ Here $\oplus$ denotes bitwise XOR. The self-cancellation property follows direct
 
 Because XOR is associative and commutative, we can regroup equal values regardless of their original positions.
 
-### Finding an unpaired value
+<!-- dsa-anchor: finding-an-unpaired-value -->
 
 ::: example Single Number
 
@@ -583,7 +591,7 @@ FUNCTION single_number(A)
 The final result is `100`, which represents 4. Every element is processed once, and we maintain only one accumulated value. For fixed-width integers, the time complexity is $\Theta(n)$ and the auxiliary space complexity is $O(1)$.
 :::
 
-### When cancellation works
+<!-- dsa-anchor: when-cancellation-works -->
 
 The algorithm depends on the occurrence condition. More generally, values occurring an even number of times cancel completely. Values occurring an odd number of times contribute one copy to the final XOR.
 
@@ -599,7 +607,9 @@ The number of set bits in an integer is also called its population count or Hamm
 
 For example, the binary representation of 12 is `1100`, which contains two set bits.
 
-### Examining every bit
+<!-- dsa-anchor: examining-every-bit -->
+
+### Counting set bits
 
 We can count set bits by repeatedly examining the lowest bit and shifting the integer right. The mask `1` selects bit zero.
 
@@ -627,7 +637,7 @@ For the value 12, the algorithm processes the following patterns.
 
 The algorithm performs at most $w$ iterations for a $w$-bit integer. However, we can avoid examining zero bits individually.
 
-### Subtracting one
+<!-- dsa-anchor: subtracting-one -->
 
 Consider the binary number `101100`. Its lowest set bit is followed by two zeroes. When we subtract one, binary borrowing changes that lowest set bit to zero and changes the trailing zeroes to ones.
 
@@ -659,7 +669,7 @@ Consider the binary number `101100`. Its lowest set bit is followed by two zeroe
 
 All bits above the lowest set bit remain unchanged.
 
-### Clearing the lowest set bit
+<!-- dsa-anchor: clearing-the-lowest-set-bit -->
 
 Now combine the original value with the result of subtracting one.
 
@@ -698,7 +708,7 @@ $$
 
 clears exactly its lowest set bit.
 
-### Counting only the set bits
+<!-- dsa-anchor: counting-only-the-set-bits -->
 
 Instead of shifting through every position, we can repeatedly clear one set bit.
 
@@ -767,7 +777,9 @@ When counting iterations, we can treat the bit width $w$ as a variable. When wor
 
 ## F. Bitsets and subsets
 
-### Representing a set using bits
+<!-- dsa-anchor: representing-a-set-using-bits -->
+
+### Representing and combining sets
 
 Suppose we have a fixed collection of possible elements.
 
@@ -802,7 +814,7 @@ A subset can then be represented by setting the bits corresponding to its member
 
 The mask `0101` represents the set $\{A,C\}$. This representation is called a bitset. Each bit independently records whether its corresponding element belongs to the set.
 
-### Set operations
+<!-- dsa-anchor: set-operations -->
 
 Consider two sets.
 
@@ -873,7 +885,7 @@ As shown in Section A, $n$ bits have $2^n$ possible patterns. Each pattern can r
 
 Every possible subset corresponds to exactly one mask. We can therefore enumerate all subsets simply by counting from zero to $2^n-1$.
 
-### Why every subset appears
+<!-- dsa-anchor: why-every-subset-appears -->
 
 For each element, there are two independent choices. We either include it or exclude it.
 
@@ -905,7 +917,7 @@ For each element, there are two independent choices. We either include it or exc
 
 Each complete sequence of choices corresponds to one binary pattern. Enumerating binary masks visits the same possibilities without explicitly constructing the decision tree.
 
-### The enumeration algorithm
+<!-- dsa-anchor: the-enumeration-algorithm -->
 
 ~~~pseudocode
 PROCEDURE enumerate_subsets(A)
@@ -923,7 +935,9 @@ PROCEDURE enumerate_subsets(A)
 
 The outer loop selects a particular subset. The inner loop determines which elements belong to it.
 
-### Counting the work
+<!-- dsa-anchor: counting-the-work -->
+
+### Complexity
 
 The outer loop performs $2^n$ iterations. For each mask, the inner loop examines $n$ bit positions.
 
@@ -935,7 +949,7 @@ $$
 
 If we only enumerate the masks themselves, without constructing lists of their elements, the cost is $\Theta(2^n)$ under the fixed-word operation model. The difference is the work required to decode each mask into its corresponding subset.
 
-### Space requirements
+<!-- dsa-anchor: space-requirements -->
 
 If we process one subset at a time, we only need storage for the current subset and mask. The auxiliary space is $O(n)$. If we store all the generated subsets, the output requires $\Theta(n2^n)$ space for positive $n$. Each of the $n$ elements belongs to exactly half of the possible subsets.
 
@@ -947,7 +961,7 @@ $$
 
 This is proportional to $n2^n$.
 
-### Recognising the exponential cost
+<!-- dsa-anchor: recognising-the-exponential-cost -->
 
 | Number of elements | Number of subsets |
 | ---: | ---: |
