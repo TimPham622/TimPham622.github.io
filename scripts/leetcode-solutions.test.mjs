@@ -51,6 +51,16 @@ async function discoverSolutions() {
             pending,
           );
           assert.doesNotMatch(pair.python, /^assert\b|^if __name__\s*==/m, pending);
+          assert.doesNotMatch(
+            pair.cpp,
+            /^#include <bits\/stdc\+\+\.h>$|^using namespace std;$/m,
+            pending,
+          );
+          assert.doesNotMatch(
+            pair.python,
+            /^(?:from typing import List|from collections import deque|from math import isqrt|import (?:heapq|random|sys))$/m,
+            pending,
+          );
           solutions.set(pending, pair);
           pending = undefined;
         }

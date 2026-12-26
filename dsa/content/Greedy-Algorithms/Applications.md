@@ -30,9 +30,6 @@ $O(n \log n + m \log m)$ time for sorting; constant scan storage.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Give the smallest sufficient cookie to the least demanding child.
 class Solution {
 public:
@@ -88,9 +85,6 @@ $O(n \log n)$ time and constant scan storage, apart from sorting.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Keep the compatible interval that finishes earliest.
 class Solution {
     static bool earlierFinish(const vector<int>& a, const vector<int>& b) {
@@ -154,9 +148,6 @@ $O(n)$ time and $O(1)$ auxiliary space.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Track the farthest position reachable so far.
 class Solution {
 public:

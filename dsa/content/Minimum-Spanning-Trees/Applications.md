@@ -28,9 +28,6 @@ $O(V^2 \alpha (V))$ time as written, $O(V)$ extra space; scanning the matrix dom
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Join connected cities and count remaining components.
 class Solution {
     // Compress the path to the component representative.
@@ -125,9 +122,6 @@ $O(n \alpha (n))$ amortised time and $O(n)$ working storage.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // The first edge within one component closes a cycle.
 class Solution {
     // Compress the path to the component representative.
@@ -213,9 +207,6 @@ $O(V^2)$ time and $O(V)$ auxiliary space. For a dense complete graph this avoids
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Repeatedly connect the cheapest remaining point.
 class Solution {
 public:

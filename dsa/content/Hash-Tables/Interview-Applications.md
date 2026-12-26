@@ -60,9 +60,6 @@ Complexity: Expected $O(n)$ total time and $O(n)$ auxiliary space in the worst c
 C++
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Remember values already encountered to detect repeats.
 class Solution {
 public:
@@ -82,9 +79,6 @@ public:
 Python
 
 ~~~python
-from typing import List
-
-
 # Remember values already encountered to detect repeats.
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
@@ -146,9 +140,6 @@ Complexity: For equal-length strings of length $n$, expected $O(n)$ time and $O(
 C++
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Count characters, then consume the matching occurrences.
 class Solution {
 public:
@@ -249,9 +240,6 @@ Complexity: Expected $O(n)$ time and $O(n)$ auxiliary space. The worst-case time
 C++
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Look up the complement before storing the current index.
 class Solution {
 public:
@@ -273,9 +261,6 @@ public:
 Python
 
 ~~~python
-from typing import List
-
-
 # Look up the complement before storing the current index.
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
@@ -361,9 +346,6 @@ After shrinking, every character in the window occurs at most once. We can there
 C++
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
@@ -502,9 +484,6 @@ Before each iteration, the map records the frequencies of all earlier prefix sum
 C++
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
@@ -535,8 +514,6 @@ public:
 Python
 
 ~~~python
-from typing import List
-
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
         freq = {0: 1}

@@ -29,9 +29,6 @@ $O((V+E) \log(E+2))$ time and $O(V+E)$ storage, including adjacency and the lazy
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Relax shorter paths in increasing distance order.
 class Solution {
 public:
@@ -71,9 +68,6 @@ public:
 Python
 
 ~~~python
-import heapq
-
-
 # Relax shorter paths in increasing distance order.
 class Solution:
     def networkDelayTime(self, times, n, k):
@@ -124,9 +118,6 @@ $O((k+1)(V+E))$ time, $O(V)$ auxiliary space. The copy preserves the number-of-f
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Use separate distance layers to enforce the flight limit.
 class Solution {
 public:
@@ -198,9 +189,6 @@ There are $O(RC)$ grid vertices and edges. Time $O(RC \log(RC+1))$, working spac
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Minimise the largest edge effort along the path.
 class Solution {
 public:
@@ -243,9 +231,6 @@ public:
 Python
 
 ~~~python
-import heapq
-
-
 # Minimise the largest edge effort along the path.
 class Solution:
     def minimumEffortPath(self, h):

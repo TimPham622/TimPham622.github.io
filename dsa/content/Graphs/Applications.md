@@ -33,9 +33,6 @@ $O(V+E)$ time and $O(V+E)$ storage including the newly built adjacency list.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Explore reachable vertices without visiting any twice.
 class Solution {
 public:
@@ -72,9 +69,6 @@ public:
 Python
 
 ~~~python
-from collections import deque
-
-
 # Explore reachable vertices without visiting any twice.
 class Solution:
     def validPath(self, n, edges, s, t):
@@ -124,9 +118,6 @@ $O(RC)$ time for $R$ rows and $C$ columns. The stack can hold $O(RC)$ cells; the
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Erase each visited land cell to avoid recounting islands.
 class Solution {
 public:
@@ -220,9 +211,6 @@ $O(V+E)$ time and $O(V+E)$ storage including adjacency.
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Process courses whose remaining prerequisite count is zero.
 class Solution {
 public:
@@ -260,9 +248,6 @@ public:
 Python
 
 ~~~python
-from collections import deque
-
-
 # Process courses whose remaining prerequisite count is zero.
 class Solution:
     def canFinish(self, n, p):

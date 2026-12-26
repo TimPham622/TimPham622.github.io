@@ -32,9 +32,6 @@ $O(n 2^n)$ time including output copies, $O(n)$ working space excluding the outp
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
     // Explore both choices for each element.
     void visit(const vector<int>& a, int index, vector<int>& chosen, vector<vector<int>>& result) {
@@ -107,9 +104,6 @@ There are $n!$ results of length $n$, so $O(n\cdot n!)$ time including output. $
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
     // Choose unused elements and undo each choice.
     void visit(const vector<int>& a, vector<bool>& used, vector<int>& chosen,
@@ -196,9 +190,6 @@ Worst-case exponential in the number of blanks $e$, with a coarse $O(9^e)$ searc
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Try valid digits, undoing choices that fail.
 class Solution {
     // Reject conflicts in the row, column or box.

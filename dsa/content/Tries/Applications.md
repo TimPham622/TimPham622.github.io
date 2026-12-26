@@ -70,9 +70,6 @@ We can reuse the insertion and path-following algorithms from the main lesson. T
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Trie {
     struct Node {
         array<int, 26> children;
@@ -295,9 +292,6 @@ Every recursive call consumes one character. The search ends when the pattern is
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class WordDictionary {
     struct Node {
         array<int, 26> children;
@@ -501,9 +495,6 @@ FUNCTION replace_words(dictionary, sentence)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 class Solution {
     struct Node {
         array<int, 26> children;

@@ -556,9 +556,6 @@ Time and working space are $O(\log(n+1)+1)$ for original number $n$. An iterativ
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Reduce even numbers by half and odd numbers by one.
 class Solution {
 public:
@@ -614,9 +611,6 @@ The interval contains the boundary between valid and invalid candidates. When it
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Narrow the range to the greatest feasible integer root.
 class Solution {
     int solve(int x, long long lower_limit, long long upper_limit) {
@@ -679,9 +673,6 @@ For $n=5$, the results stored for arguments 2, 3, 4 and 5 are 1, 2, 3 and 5. Eac
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Memoise Fibonacci values to avoid repeated recursive work.
 class Solution {
     int solve(int n, std::vector<int>& memo) {

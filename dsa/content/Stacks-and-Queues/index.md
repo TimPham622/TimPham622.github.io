@@ -447,9 +447,6 @@ Each character is read at most once and causes at most one push or pop. For $n$ 
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Match each closing bracket with the latest unmatched opening.
 class Solution {
 public:
@@ -534,9 +531,6 @@ Each operation requires constant amortised work for the array operations. Summin
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Keep previous scores to evaluate or undo operations.
 class Solution {
 public:
@@ -619,9 +613,6 @@ One call can remove several old timestamps, so its individual cost need not be c
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Discard requests outside the inclusive time window.
 class RecentCounter {
     std::queue<int> q;
@@ -642,9 +633,6 @@ public:
 Python
 
 ~~~python
-from collections import deque
-
-
 # Discard requests outside the inclusive time window.
 class RecentCounter:
     def __init__(self):

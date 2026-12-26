@@ -399,9 +399,6 @@ FUNCTION inorder(root)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Wait to visit each node until its left subtree finishes.
 class Solution {
 public:
@@ -520,9 +517,6 @@ FUNCTION max_depth(node)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Combine the depths of both subtrees.
 class Solution {
 public:
@@ -542,8 +536,6 @@ public:
 ### Python
 
 ~~~python
-import sys
-
 # Allow deep trees in the bounded problem inputs.
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
 
@@ -661,9 +653,6 @@ FUNCTION is_balanced(root)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Return a failure signal when a subtree is unbalanced.
 class Solution {
     int checkedHeight(TreeNode* node) {
@@ -700,8 +689,6 @@ public:
 ### Python
 
 ~~~python
-import sys
-
 # Allow deep trees in the bounded problem inputs.
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
 
@@ -781,9 +768,6 @@ FUNCTION search(node, target)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Discard the subtree that cannot contain the target.
 class Solution {
 public:
@@ -897,9 +881,6 @@ FUNCTION range_sum(node, low, high)
 ### C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Skip subtrees outside the requested range.
 class Solution {
 public:
@@ -930,8 +911,6 @@ public:
 ### Python
 
 ~~~python
-import sys
-
 # Allow deep trees in the bounded problem inputs.
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 30000))
 

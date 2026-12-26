@@ -559,9 +559,6 @@ FUNCTION last_stone_weight(stones)
 The first removal must happen before we read the second stone. Otherwise we would read the same maximum twice. Each round removes two stones and adds back at most one, so it always makes progress.
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Remove the two heaviest stones; reinsert their difference.
 class Solution {
 public:
@@ -582,10 +579,6 @@ public:
 ~~~
 
 ~~~python
-import heapq
-from typing import List
-
-
 # Remove the two heaviest stones; reinsert their difference.
 class Solution:
     def lastStoneWeight(self, stones: List[int]) -> int:
@@ -644,9 +637,6 @@ FUNCTION pick_gifts(gifts, k)
 For example, replacing 16 with 4 decreases the total by 12. There is no need to add every pile again after each change. Unlike the stone problem, one pile is always put back, so the number of piles stays the same.
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Replace the largest pile and adjust the running total.
 class Solution {
 public:
@@ -676,11 +666,6 @@ public:
 ~~~
 
 ~~~python
-import heapq
-from math import isqrt
-from typing import List
-
-
 # Replace the largest pile and adjust the running total.
 class Solution:
     def pickGifts(self, gifts: List[int], k: int) -> int:
@@ -746,9 +731,6 @@ FUNCTION ADD(value)
 Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the $k$th largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Keep only the k largest values in a min-heap.
 class KthLargest {
     int k;
@@ -777,10 +759,6 @@ public:
 ~~~
 
 ~~~python
-import heapq
-from typing import List
-
-
 # Keep only the k largest values in a min-heap.
 class KthLargest:
     def __init__(self, k: int, nums: List[int]):

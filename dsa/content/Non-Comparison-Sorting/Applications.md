@@ -29,9 +29,6 @@ Time $O(m+n)$, auxiliary space $O(1)$. The first array has already allocated the
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Merge backwards to avoid overwriting unread values.
 class Solution {
 public:
@@ -98,9 +95,6 @@ Expected $O(n)$ time with random pivots, worst $O(n^2)$, constant auxiliary work
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Partition around a pivot and keep the target region.
 class Solution {
 public:
@@ -142,9 +136,6 @@ public:
 Python
 
 ~~~python
-import random
-
-
 # Partition around a pivot and keep the target region.
 class Solution:
     def findKthLargest(self, a, k):
@@ -198,9 +189,6 @@ The unexamined region shrinks every iteration: $O(n)$ time and $O(1)$ auxiliary 
 C++17
 
 ~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
 // Maintain regions for zeros, ones and twos.
 class Solution {
 public:
