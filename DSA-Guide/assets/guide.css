@@ -1094,3 +1094,35 @@ figure.tikz-figure {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.sort-player {
+  margin: 1rem auto;
+  text-align: center;
+  break-inside: avoid;
+}
+.sort-player [hidden] {
+  display: none;
+}
+.sort-player figure {
+  margin: 0;
+}
+.sort-player figcaption {
+  min-height: 2.8em;
+}
+.sort-controls button {
+  font: inherit;
+  font-size: 0.85rem;
+  background: #f8f9fa;
+  border: 1px solid #a2a9b1;
+  color: #254b66;
+  min-width: 5em;
+  padding: 0.35em 0.55em;
+  cursor: pointer;
+}
+.sort-controls button:hover {
+  background: #e2edf2;
+}
+@media print {
+  .sort-controls {
+    display: none;
+  }
+}
