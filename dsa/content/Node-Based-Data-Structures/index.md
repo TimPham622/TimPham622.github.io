@@ -137,5 +137,6 @@ As shown in the [Stacks, queues and ADTs chapter](/DSA-Guide/Stacks-and-Queues/)
 | [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Organise and modify a sequence using forward connections. |
 | [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Examine how connections in both directions affect operations. |
 | [Fast and slow pointers](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) | Use multiple references to reason about the structure of a list. |
+| [Fast and slow pointer worked problems](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Applications/) | Detect cycles and find their entry points. |
 
 Nodes do not have to form a linear sequence. By allowing nodes to have several connections, we can also represent trees and graphs. The principles of references and traversal will remain useful when we study these structures.

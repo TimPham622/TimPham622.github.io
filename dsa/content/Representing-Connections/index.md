@@ -1,7 +1,7 @@
 ---
 title: Representing connections
 group: Algorithms
-order: 17
+order: 18
 description: Represent graphs using edge lists, adjacency matrices and adjacency lists, and compare their time and storage requirements.
 ---
 

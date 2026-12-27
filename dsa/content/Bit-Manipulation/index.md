@@ -1287,3 +1287,5 @@ Programming languages also provide built-in operations for common bit-manipulati
 | Fixed-size bitset | `std::bitset<N>` | Integer mask |
 
 For example, in Python, `x = 0b101100` gives `x.bit_count() = 3` and `x.bit_length() = 6`.
+
+Continue to [Bit manipulation worked problems](/DSA-Guide/Bit-Manipulation/Applications/).

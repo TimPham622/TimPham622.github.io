@@ -468,4 +468,4 @@ p = prefix2([[1, 2, 3], [4, 5, 6]])
 assert rectangle(p, 0, 1, 2, 3) == 16 and rectangle(p, 1, 1, 1, 3) == 0
 ~~~
 
-
+[Array worked problems](/DSA-Guide/Arrays/Applications/) applies these patterns to three interview problems.

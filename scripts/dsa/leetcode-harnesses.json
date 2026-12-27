@@ -17,6 +17,12 @@
     "cpp": "\n#include <cassert>\nint main(){ Solution s; std::vector<std::string> a{\"4\",\"3\",\"+\",\"C\",\"D\"}; assert(s.calPoints(a)==13); std::vector<std::string> b{\"-3\",\"D\",\"+\"}; assert(s.calPoints(b)==-18); std::vector<std::string> c{\"4\",\"C\"}; assert(s.calPoints(c)==0); }\n",
     "python": "\ns = Solution()\nassert s.calPoints([\"4\",\"3\",\"+\",\"C\",\"D\"]) == 13\nassert s.calPoints([\"-3\",\"D\",\"+\"]) == -18\nassert s.calPoints([\"4\",\"C\"]) == 0\n"
   },
+  "binary-search": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{1,4,7,9}, b{-2};\n    assert(s.search(a,7)==2);\n    assert(s.search(a,1)==0);\n    assert(s.search(a,9)==3);\n    assert(s.search(a,5)==-1);\n    assert(s.search(b,-2)==0);\n}\n",
+    "python": "s = Solution()\nassert s.search([1,4,7,9],7) == 2\nassert s.search([1,4,7,9],1) == 0\nassert s.search([1,4,7,9],9) == 3\nassert s.search([1,4,7,9],5) == -1\nassert s.search([-2],-2) == 0\n"
+  },
   "binary-tree-inorder-traversal": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
     "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
@@ -35,11 +41,23 @@
     "python": "assert Solution().climbStairs(4)==5\n",
     "optimise": true
   },
+  "container-with-most-water": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{1,3,2,4}, b{1,1}, c{4,3,2,1,4}, d{1,8,6,2,5,4,8,3,7};\n    assert(s.maxArea(a)==6);\n    assert(s.maxArea(b)==1);\n    assert(s.maxArea(c)==16);\n    assert(s.maxArea(d)==49);\n}\n",
+    "python": "s = Solution()\nassert s.maxArea([1,3,2,4]) == 6\nassert s.maxArea([1,1]) == 1\nassert s.maxArea([4,3,2,1,4]) == 16\nassert s.maxArea([1,8,6,2,5,4,8,3,7]) == 49\n"
+  },
   "contains-duplicate": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){Solution s; std::vector<int> a{6,2,8,2}, b{1,2,3}, c; assert(s.containsDuplicate(a)); assert(!s.containsDuplicate(b)); assert(!s.containsDuplicate(c));}",
     "python": "s=Solution()\nassert s.containsDuplicate([6,2,8,2])\nassert not s.containsDuplicate([1,2,3])\nassert not s.containsDuplicate([])",
     "pythonPrefix": "from typing import List\n"
+  },
+  "counting-bits": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    assert((s.countBits(0)==vector<int>{0}));\n    assert((s.countBits(5)==vector<int>{0,1,1,2,1,2}));\n    auto result = s.countBits(64);\n    for (int i=0; i<=64; i++) {\n        assert(result[i]==__builtin_popcount(static_cast<unsigned>(i)));\n    }\n}\n",
+    "python": "s = Solution()\nassert s.countBits(0) == [0]\nassert s.countBits(5) == [0,1,1,2,1,2]\nassert s.countBits(64) == [bin(i).count(\"1\") for i in range(65)]\n"
   },
   "course-schedule": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
@@ -47,6 +65,12 @@
     "python": "assert Solution().canFinish(2,[[1,0]])\nassert not Solution().canFinish(2,[[1,0],[0,1]])\n",
     "optimise": true,
     "pythonPrefix": "from collections import deque\n"
+  },
+  "daily-temperatures": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{20,18,21}, b{20,20,22}, c{50,40,30};\n    assert((s.dailyTemperatures(a)==vector<int>{2,1,0}));\n    assert((s.dailyTemperatures(b)==vector<int>{2,1,0}));\n    assert((s.dailyTemperatures(c)==vector<int>{0,0,0}));\n}\n",
+    "python": "s = Solution()\nassert s.dailyTemperatures([20,18,21]) == [2,1,0]\nassert s.dailyTemperatures([20,20,22]) == [2,1,0]\nassert s.dailyTemperatures([50,40,30]) == [0,0,0]\n"
   },
   "design-add-and-search-words-data-structure": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
@@ -60,12 +84,24 @@
     "cpp": "int main(){Solution s;assert(s.fib(0)==0);assert(s.fib(1)==1);assert(s.fib(5)==5);assert(s.fib(10)==55);assert(s.fib(30)==832040);}",
     "python": "s=Solution()\nassert s.fib(0)==0 and s.fib(1)==1 and s.fib(5)==5 and s.fib(10)==55 and s.fib(30)==832040"
   },
+  "find-first-and-last-position-of-element-in-sorted-array": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{1,3,3,3,6}, b{}, c{4,4,4};\n    assert((s.searchRange(a,3)==vector<int>{1,3}));\n    assert((s.searchRange(a,5)==vector<int>{-1,-1}));\n    assert((s.searchRange(a,7)==vector<int>{-1,-1}));\n    assert((s.searchRange(b,0)==vector<int>{-1,-1}));\n    assert((s.searchRange(c,4)==vector<int>{0,2}));\n}\n",
+    "python": "s = Solution()\nassert s.searchRange([1,3,3,3,6],3) == [1,3]\nassert s.searchRange([1,3,3,3,6],5) == [-1,-1]\nassert s.searchRange([1,3,3,3,6],7) == [-1,-1]\nassert s.searchRange([],0) == [-1,-1]\nassert s.searchRange([4,4,4],4) == [0,2]\n"
+  },
   "find-if-path-exists-in-graph": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){vector<vector<int>>e{{0,1},{1,2}};assert(Solution().validPath(4,e,0,2));assert(!Solution().validPath(4,e,0,3));}\n",
     "python": "assert Solution().validPath(4,[[0,1],[1,2]],0,2)\nassert not Solution().validPath(4,[[0,1],[1,2]],0,3)\n",
     "optimise": true,
     "pythonPrefix": "from collections import deque\n"
+  },
+  "find-the-duplicate-number": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{1,3,4,2,2}, b{3,1,3,4,2}, c{2,2,2,2}, d{1,1};\n    auto original = a;\n    assert(s.findDuplicate(a)==2);\n    assert(a==original);\n    assert(s.findDuplicate(b)==3);\n    assert(s.findDuplicate(c)==2);\n    assert(s.findDuplicate(d)==1);\n}\n",
+    "python": "s = Solution()\na = [1,3,4,2,2]\noriginal = a[:]\nassert s.findDuplicate(a) == 2\nassert a == original\nassert s.findDuplicate([3,1,3,4,2]) == 3\nassert s.findDuplicate([2,2,2,2]) == 2\nassert s.findDuplicate([1,1]) == 1\n"
   },
   "house-robber": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
@@ -85,6 +121,12 @@
     "python": "assert Solution().canJump([2,3,1,1,4])\nassert not Solution().canJump([3,2,1,0,4])\n",
     "optimise": true
   },
+  "koko-eating-bananas": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{2,5,9}, b{3,6,7,11}, c{1,1}, d{1000000000,1000000000,1000000000};\n    assert(s.minEatingSpeed(a,5)==5);\n    assert(s.minEatingSpeed(b,8)==4);\n    assert(s.minEatingSpeed(c,2)==1);\n    assert(s.minEatingSpeed(d,3)==1000000000);\n}\n",
+    "python": "s = Solution()\nassert s.minEatingSpeed([2,5,9],5) == 5\nassert s.minEatingSpeed([3,6,7,11],8) == 4\nassert s.minEatingSpeed([1,1],2) == 1\nassert s.minEatingSpeed([1000000000]*3,3) == 1000000000\n"
+  },
   "kth-largest-element-in-a-stream": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){std::vector<int> a{2,5,8}; KthLargest q(3,a); assert(q.add(4)==4); assert(q.add(10)==5); assert(q.add(1)==5); assert(q.add(5)==5); std::vector<int> b; KthLargest one(1,b); assert(one.add(-2)==-2); assert(one.add(-3)==-2);}",
@@ -98,11 +140,29 @@
     "optimise": true,
     "pythonPrefix": "import random\n"
   },
+  "largest-rectangle-in-histogram": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{2,1,4,4,2}, b{2,1,5,6,2,3}, c{4,4,4}, d{0,0,0}, e{3,2,1};\n    assert(s.largestRectangleArea(a)==8);\n    assert(s.largestRectangleArea(b)==10);\n    assert(s.largestRectangleArea(c)==12);\n    assert(s.largestRectangleArea(d)==0);\n    assert(s.largestRectangleArea(e)==4);\n}\n",
+    "python": "s = Solution()\nassert s.largestRectangleArea([2,1,4,4,2]) == 8\nassert s.largestRectangleArea([2,1,5,6,2,3]) == 10\nassert s.largestRectangleArea([4,4,4]) == 12\nassert s.largestRectangleArea([0,0,0]) == 0\nassert s.largestRectangleArea([3,2,1]) == 4\n"
+  },
   "last-stone-weight": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){Solution s; std::vector<int> a{9,6,4,3}, b{2,2}, c{7}; assert(s.lastStoneWeight(a)==2); assert(s.lastStoneWeight(b)==0); assert(s.lastStoneWeight(c)==7);}",
     "python": "s=Solution()\nassert s.lastStoneWeight([9,6,4,3])==2\nassert s.lastStoneWeight([2,2])==0\nassert s.lastStoneWeight([7])==7",
     "pythonPrefix": "import heapq\nfrom typing import List\n"
+  },
+  "linked-list-cycle": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\nstruct ListNode {\n    int val;\n    ListNode* next = nullptr;\n};\n",
+    "pythonPrefix": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n",
+    "cpp": "int main() {\n    Solution s;\n    ListNode a{1}, b{1}, c{2};\n    assert(!s.hasCycle(nullptr));\n    assert(!s.hasCycle(&a));\n    a.next=&b; b.next=&c;\n    assert(!s.hasCycle(&a));\n    c.next=&b;\n    assert(s.hasCycle(&a));\n    a.next=&a;\n    assert(s.hasCycle(&a));\n}\n",
+    "python": "s = Solution()\na, b, c = ListNode(1), ListNode(1), ListNode(2)\nassert not s.hasCycle(None)\nassert not s.hasCycle(a)\na.next = b\nb.next = c\nassert not s.hasCycle(a)\nc.next = b\nassert s.hasCycle(a)\na.next = a\nassert s.hasCycle(a)\n"
+  },
+  "linked-list-cycle-ii": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\nstruct ListNode {\n    int val;\n    ListNode* next = nullptr;\n};\n",
+    "pythonPrefix": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n",
+    "cpp": "int main() {\n    Solution s;\n    ListNode a{1}, b{1}, c{2}, d{3};\n    assert(s.detectCycle(nullptr)==nullptr);\n    assert(s.detectCycle(&a)==nullptr);\n    a.next=&b; b.next=&c; c.next=&d;\n    assert(s.detectCycle(&a)==nullptr);\n    d.next=&b;\n    assert(s.detectCycle(&a)==&b);\n    d.next=&a;\n    assert(s.detectCycle(&a)==&a);\n    a.next=&a;\n    assert(s.detectCycle(&a)==&a);\n}\n",
+    "python": "s = Solution()\na, b, c, d = ListNode(1), ListNode(1), ListNode(2), ListNode(3)\nassert s.detectCycle(None) is None\nassert s.detectCycle(a) is None\na.next = b\nb.next = c\nc.next = d\nassert s.detectCycle(a) is None\nd.next = b\nassert s.detectCycle(a) is b\nd.next = a\nassert s.detectCycle(a) is a\na.next = a\nassert s.detectCycle(a) is a\n"
   },
   "longest-substring-without-repeating-characters": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
@@ -139,6 +199,12 @@
     "python": "assert Solution().minCostConnectPoints([[0,0],[2,2],[3,1]])==6\n",
     "optimise": true
   },
+  "minimum-size-subarray-sum": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{3,1,5,2,1}, b{8}, c{1,2,3}, d{1,1,1,1};\n    assert(s.minSubArrayLen(7,a)==2);\n    assert(s.minSubArrayLen(7,b)==1);\n    assert(s.minSubArrayLen(10,c)==0);\n    assert(s.minSubArrayLen(4,d)==4);\n}\n",
+    "python": "s = Solution()\nassert s.minSubArrayLen(7, [3,1,5,2,1]) == 2\nassert s.minSubArrayLen(7, [8]) == 1\nassert s.minSubArrayLen(10, [1,2,3]) == 0\nassert s.minSubArrayLen(4, [1,1,1,1]) == 4\n"
+  },
   "network-delay-time": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){vector<vector<int>>e{{1,2,2},{2,3,1},{1,3,5}};assert(Solution().networkDelayTime(e,3,1)==3);assert(Solution().networkDelayTime(e,4,1)==-1);}\n",
@@ -151,6 +217,12 @@
     "cpp": "int main(){vector<vector<int>>a{{1,2},{2,3},{3,4},{1,3}};assert(Solution().eraseOverlapIntervals(a)==1);}\n",
     "python": "assert Solution().eraseOverlapIntervals([[1,2],[2,3],[3,4],[1,3]])==1\n",
     "optimise": true
+  },
+  "number-of-1-bits": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    assert(s.hammingWeight(44)==3);\n    assert(s.hammingWeight(1)==1);\n    assert(s.hammingWeight(128)==1);\n    assert(s.hammingWeight(2147483647)==31);\n    assert(s.hammingWeight(0)==0);\n}\n",
+    "python": "s = Solution()\nassert s.hammingWeight(44) == 3\nassert s.hammingWeight(1) == 1\nassert s.hammingWeight(128) == 1\nassert s.hammingWeight(2147483647) == 31\nassert s.hammingWeight(0) == 0\n"
   },
   "number-of-islands": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
@@ -176,6 +248,12 @@
     "cpp": "int main(){Solution s;assert(s.numberOfSteps(0)==0);assert(s.numberOfSteps(1)==1);assert(s.numberOfSteps(14)==6);assert(s.numberOfSteps(8)==4);}",
     "python": "s=Solution()\nassert s.numberOfSteps(0)==0 and s.numberOfSteps(1)==1 and s.numberOfSteps(14)==6 and s.numberOfSteps(8)==4"
   },
+  "online-stock-span": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    StockSpanner s;\n    assert(s.next(8)==1);\n    assert(s.next(5)==1);\n    assert(s.next(6)==2);\n    assert(s.next(9)==4);\n    assert(s.next(9)==5);\n    StockSpanner t;\n    assert(t.next(10)==1);\n    assert(t.next(9)==1);\n}\n",
+    "python": "s = StockSpanner()\nassert [s.next(x) for x in [8,5,6,9,9]] == [1,1,2,4,5]\nt = StockSpanner()\nassert [t.next(x) for x in [10,9]] == [1,1]\n"
+  },
   "partition-equal-subset-sum": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
     "cpp": "int main(){vector<int>a{1,5,11,5},b{1,2,3,5};assert(Solution().canPartition(a));assert(!Solution().canPartition(b));}\n",
@@ -194,6 +272,12 @@
     "cpp": "int main(){vector<int>a{1,2,3};assert(Solution().permute(a).size()==6);}\n",
     "python": "assert len(Solution().permute([1,2,3]))==6\n",
     "optimise": true
+  },
+  "product-of-array-except-self": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{2,3,4}, b{-1,2,0,3}, c{0,5,0};\n    assert((s.productExceptSelf(a)==vector<int>{12,8,6}));\n    assert((s.productExceptSelf(b)==vector<int>{0,0,-6,0}));\n    assert((s.productExceptSelf(c)==vector<int>{0,0,0}));\n}\n",
+    "python": "s = Solution()\nassert s.productExceptSelf([2,3,4]) == [12,8,6]\nassert s.productExceptSelf([-1,2,0,3]) == [0,0,-6,0]\nassert s.productExceptSelf([0,5,0]) == [0,0,0]\n"
   },
   "range-sum-of-bst": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\nstruct TreeNode {int val; TreeNode* left=nullptr; TreeNode* right=nullptr;};\n",
@@ -224,6 +308,12 @@
     "pythonPrefix": "class TreeNode:\n    def __init__(self,val,left=None,right=None):\n        self.val,self.left,self.right=val,left,right\n",
     "cpp": "int main(){TreeNode a{4},b{12},p{8,&a,&b};Solution s;assert(s.searchBST(&p,12)==&b);assert(!s.searchBST(&p,5));}",
     "python": "p=TreeNode(8,TreeNode(4),TreeNode(12))\ns=Solution()\nassert s.searchBST(p,12) is p.right and s.searchBST(p,5) is None"
+  },
+  "single-number": {
+    "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",
+    "pythonPrefix": "",
+    "cpp": "int main() {\n    Solution s;\n    vector<int> a{4,2,4}, b{-7,5,5}, c{0}, d{1,2,1,3,3};\n    assert(s.singleNumber(a)==2);\n    assert(s.singleNumber(b)==-7);\n    assert(s.singleNumber(c)==0);\n    assert(s.singleNumber(d)==2);\n}\n",
+    "python": "s = Solution()\nassert s.singleNumber([4,2,4]) == 2\nassert s.singleNumber([-7,5,5]) == -7\nassert s.singleNumber([0]) == 0\nassert s.singleNumber([1,2,1,3,3]) == 2\n"
   },
   "sort-colors": {
     "cppPrefix": "#include <bits/stdc++.h>\nusing namespace std;\n#include <cassert>\n",

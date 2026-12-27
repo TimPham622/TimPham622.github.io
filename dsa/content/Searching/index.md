@@ -1365,4 +1365,4 @@ The common idea behind binary search is the elimination of candidates using know
 
 The next chapter examines how to establish such an ordering when the input is initially unsorted.
 
-Continue to [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).
+Continue to [Searching worked problems](/DSA-Guide/Searching/Applications/) before [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).

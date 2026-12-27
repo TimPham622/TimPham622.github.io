@@ -141,13 +141,45 @@ test('builds static routes and discovers a new Markdown lesson without routing c
       path.join(source, 'Heaps/Insertion.md'),
       '---\ntitle: Insertion\norder: 2\n---\n## A. Insert\n',
     );
+    await writeFile(
+      path.join(source, 'Heaps/Former-Construction.md'),
+      '---\ntitle: Former construction\nredirect: Heaps/Construction\n---\n[Construction](/DSA-Guide/Heaps/Construction/)\n',
+    );
     const generated = await buildGuide({ source, site });
     for (const route of generated) {
       const html = await readFile(path.join(site, 'DSA-Guide', route.key, 'index.html'), 'utf8');
       assertSharedHeader(html, route.key);
       assert.ok(html.includes(guideHeader));
     }
-    assert.equal(generated.length, 4);
+    assert.equal(generated.length, 5);
+    const alias = await readFile(
+      path.join(site, 'DSA-Guide/Heaps/Former-Construction/index.html'),
+      'utf8',
+    );
+    assert.match(
+      alias,
+      /location\.replace\("\/DSA-Guide\/Heaps\/Construction\/" \+ location\.search \+ location\.hash\)/,
+    );
+    assert.match(
+      alias,
+      /rel="canonical" href="https:\/\/timpham622\.github\.io\/DSA-Guide\/Heaps\/Construction\/"/,
+    );
+    const script = alias.match(/<script>(location\.replace[\s\S]*?)<\/script>/)[1];
+    let destination;
+    runInNewContext(script, {
+      location: {
+        search: '?example=1',
+        hash: '#old-step',
+        replace: (url) => {
+          destination = url;
+        },
+      },
+    });
+    assert.equal(destination, '/DSA-Guide/Heaps/Construction/?example=1#old-step');
+    assert.match(alias, /name="robots" content="noindex"/);
+    assert.doesNotMatch(alias, /rel="(?:prev|next)"/);
+    const sitemap = await readFile(path.join(site, 'DSA-Guide/sitemap.xml'), 'utf8');
+    assert.doesNotMatch(sitemap, /Former-Construction/);
     const page = await readFile(path.join(site, 'DSA-Guide/Heaps/Construction/index.html'), 'utf8');
     const chapter = await readFile(path.join(site, 'DSA-Guide/Heaps/index.html'), 'utf8');
     assert.match(page, /id="a-build"/);
@@ -159,6 +191,7 @@ test('builds static routes and discovers a new Markdown lesson without routing c
     assert.ok(page.indexOf('<details class="toc"') < page.indexOf('<h2 id="a-build"'));
     assert.equal((page.match(/A short introduction\./g) || []).length, 1);
     assert.doesNotMatch(chapter, /<details class="toc"/);
+    assert.doesNotMatch(chapter, /Former-Construction/);
     const header = page.match(/<header class="guide-header">[\s\S]*?<\/header>/)[0];
     assert.match(header, /class="guide-brand" href="\/DSA-Guide\/">DSA Guide/);
     assert.match(header, /href="\/DSA-Guide\/">Contents/);
@@ -272,7 +305,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       const next =
         i + 1 < arrayPages.length
           ? '/DSA-Guide/Arrays/' + arrayRoutes[i + 1] + '/'
-          : '/DSA-Guide/Stacks-and-Queues/';
+          : '/DSA-Guide/Arrays/Applications/';
       assert.ok(arrayPages[i].includes('rel="next" href="' + next + '"'));
       assert.doesNotMatch(arrayPages[i], /leetcode\.com/);
       assert.match(arrayPages[i], /class="tikz-figure"/);
@@ -311,7 +344,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       }
     }
     const sq = await readFile(path.join(temp, 'DSA-Guide/Stacks-and-Queues/index.html'), 'utf8');
-    assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Advanced-Patterns\/"/);
+    assert.match(sq, /rel="prev" href="\/DSA-Guide\/Arrays\/Applications\/"/);
     assert.match(sq, /rel="next" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Structures\/"/);
     const recRoutes = ['', 'Understanding-Recursion', 'Call-Stack', 'Recursive-Algorithms'];
     const recPages = await Promise.all(
@@ -337,14 +370,17 @@ test('builds the actual guide including foundational analysis and all lesson dia
     }
     assert.match(
       recPages[0],
-      /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Structures\/"/,
+      /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Applications\/"/,
     );
     const mono = await readFile(
       path.join(temp, 'DSA-Guide/Stacks-and-Queues/Monotonic-Structures/index.html'),
       'utf8',
     );
     assertSharedHeader(mono, '/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/');
-    assert.match(mono, /rel="next" href="\/DSA-Guide\/Recursion\/"/);
+    assert.match(
+      mono,
+      /rel="next" href="\/DSA-Guide\/Stacks-and-Queues\/Monotonic-Applications\/"/,
+    );
     assert.match(mono, /rel="prev" href="\/DSA-Guide\/Stacks-and-Queues\/"/);
     assert.match(mono, /class="tikz-figure"/);
     assert.doesNotMatch(mono, /data-dsa-visualiser=|assets\/visualisers\.js/);
@@ -366,7 +402,9 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assertSharedHeader(nodePages[i], nodeBase + nodeRoutes[i]);
       assert.match(nodePages[i], /class="tikz-figure"/);
       const next =
-        i + 1 < nodePages.length ? nodeBase + nodeRoutes[i + 1] : '/DSA-Guide/Hash-Tables/';
+        i + 1 < nodePages.length
+          ? nodeBase + nodeRoutes[i + 1]
+          : nodeBase + 'Fast-and-Slow-Applications/';
       assert.ok(nodePages[i].includes('rel="next" href="' + next + '"'));
     }
     assert.match(nodePages[1], /data-dsa-visualiser="singly-linked"/);
@@ -546,10 +584,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
     );
     assertSharedHeader(connections, '/DSA-Guide/Representing-Connections/');
     assert.match(pq, /rel="next" href="\/DSA-Guide\/Tries\/"/);
-    assert.match(
-      connections,
-      /rel="prev" href="\/DSA-Guide\/Non-Comparison-Sorting\/Applications\/"/,
-    );
+    assert.match(connections, /rel="prev" href="\/DSA-Guide\/Sorting-Worked-Problems\/"/);
     assert.match(connections, /rel="next" href="\/DSA-Guide\/Graphs\/"/);
     assert.ok(home.includes('href="/DSA-Guide/Representing-Connections/"'));
     for (const section of [
@@ -586,11 +621,13 @@ test('builds the actual guide including foundational analysis and all lesson dia
       'Tries/Applications',
       'Introduction-to-Algorithms',
       'Bit-Manipulation',
+      'Bit-Manipulation/Applications',
       'Searching',
+      'Searching/Applications',
       'Sorting-Fundamentals',
       'Efficient-Sorting',
       'Non-Comparison-Sorting',
-      'Non-Comparison-Sorting/Applications',
+      'Sorting-Worked-Problems',
       'Representing-Connections',
       'Graphs',
       'Graphs/Applications',
@@ -622,7 +659,7 @@ test('builds the actual guide including foundational analysis and all lesson dia
       assert.match(article, /data-code-default="closed"><summary class="code-label">C\+\+/);
       assert.match(article, /data-code-default="closed"><summary class="code-label">Python/);
       assert.doesNotMatch(article, /data-dsa-visualiser=|assets\/visualisers\.js/);
-      if (route.endsWith('/Applications')) {
+      if (route.endsWith('/Applications') || route === 'Sorting-Worked-Problems') {
         assert.equal((article.match(/<details class="worked-solution">/g) || []).length, 3, route);
         assert.equal(
           (article.match(/href="https:\/\/leetcode\.com\/problems\//g) || []).length,
@@ -651,6 +688,36 @@ test('builds the actual guide including foundational analysis and all lesson dia
         );
       }
     }
+    for (const [route, previous, next] of [
+      ['Arrays/Applications', 'Arrays/Advanced-Patterns', 'Stacks-and-Queues'],
+      [
+        'Stacks-and-Queues/Monotonic-Applications',
+        'Stacks-and-Queues/Monotonic-Structures',
+        'Recursion',
+      ],
+      [
+        'Node-Based-Data-Structures/Fast-and-Slow-Applications',
+        'Node-Based-Data-Structures/Fast-and-Slow-Pointers',
+        'Hash-Tables',
+      ],
+    ]) {
+      const article = await readFile(path.join(temp, 'DSA-Guide', route, 'index.html'), 'utf8');
+      assertSharedHeader(article, route);
+      assert.equal((article.match(/<details class="worked-solution">/g) || []).length, 3);
+      assert.equal((article.match(/href="https:\/\/leetcode\.com\/problems\//g) || []).length, 3);
+      assert.ok(article.includes('rel="prev" href="/DSA-Guide/' + previous + '/"'));
+      assert.ok(article.includes('rel="next" href="/DSA-Guide/' + next + '/"'));
+    }
+    const oldSorting = await readFile(
+      path.join(temp, 'DSA-Guide/Non-Comparison-Sorting/Applications/index.html'),
+      'utf8',
+    );
+    assert.match(
+      oldSorting,
+      /location\.replace\("\/DSA-Guide\/Sorting-Worked-Problems\/" \+ location\.search \+ location\.hash\)/,
+    );
+    assert.doesNotMatch(oldSorting, /<details class="worked-solution">/);
+    assert.doesNotMatch(home, /href="\/DSA-Guide\/Non-Comparison-Sorting\/Applications\/"/);
     // Contextual images remain local, unmodified and attributable.
     const reviewedMedia = JSON.parse(
       await readFile(new URL('../dsa/media/manifest.json', import.meta.url), 'utf8'),

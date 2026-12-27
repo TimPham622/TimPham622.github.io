@@ -19,5 +19,6 @@ I'll use array for the general idea of an indexed sequence here. In practice, we
 | [Array patterns](/DSA-Guide/Arrays/Patterns/) | Two pointers, sliding windows and prefix sums |
 | [Two-dimensional arrays](/DSA-Guide/Arrays/Two-Dimensional/) | Rows, columns and nested collections |
 | [Advanced array patterns](/DSA-Guide/Arrays/Advanced-Patterns/) | Read/write pointers, variable windows, prefix frequencies, difference arrays and rectangle sums |
+| [Array worked problems](/DSA-Guide/Arrays/Applications/) | Apply array patterns to interview problems |
 
 The [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/) explains the complexity notation. This chapter focuses on using arrays, not managing memory manually. The next lesson, [Stacks, queues and abstract data types](/DSA-Guide/Stacks-and-Queues/), builds on these operations. Hash Tables and Heaps use indexed storage too.

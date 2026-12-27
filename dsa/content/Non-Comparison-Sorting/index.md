@@ -1111,3 +1111,5 @@ Using `[[]] * n` instead would create multiple references to the same list. The 
 ---
 
 Across the sorting chapters, we have seen how different information can reduce the work required to establish an ordering. Elementary sorting algorithms maintain sorted regions through repeated comparisons and movements. Efficient comparison sorts use partitioning, recursion, merging or heaps to reduce the worst-case work. Non-comparison sorts use information about key ranges, digit representations and distributions to reduce the work further under suitable assumptions. The choice of algorithm depends on what we know about the input and what properties the output must satisfy.
+
+[Sorting worked problems](/DSA-Guide/Sorting-Worked-Problems/) draws on all three sorting chapters.

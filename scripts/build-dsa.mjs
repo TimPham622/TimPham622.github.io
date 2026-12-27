@@ -396,7 +396,7 @@ function parsePage(content, key, sourcePath) {
   const meta = {};
   for (const line of match[1].split(/\r?\n/)) {
     if (!line.trim()) continue;
-    const pair = /^(title|group|order|description):\s*(.*?)\s*$/.exec(line);
+    const pair = /^(title|group|order|description|redirect):\s*(.*?)\s*$/.exec(line);
     if (!pair || Object.hasOwn(meta, pair[1]))
       throw new Error('Invalid or repeated front matter: ' + sourcePath + ': ' + line);
     meta[pair[1]] = pair[2];
@@ -627,7 +627,8 @@ function pager(page, pages, position = 'bottom') {
 }
 function htmlPage(page, pages) {
   const title = page.key ? page.title + ' | DSA Guide' : 'DSA Guide';
-  const canonical = origin + urlFor(page.key);
+  const redirect = page.redirect ? urlFor(page.redirect) : null;
+  const canonical = origin + urlFor(page.redirect || page.key);
   const source =
     'https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/' + page.sourcePath;
   return (
@@ -637,6 +638,13 @@ function htmlPage(page, pages) {
     '</title><link rel="canonical" href="' +
     canonical +
     '">' +
+    (redirect
+      ? '<meta name="robots" content="noindex"><script>location.replace(' +
+        JSON.stringify(redirect) +
+        ' + location.search + location.hash);</script><noscript><meta http-equiv="refresh" content="0;url=' +
+        redirect +
+        '"></noscript>'
+      : '') +
     '<meta name="description" content="' +
     escape(page.description || page.title) +
     '">' +
@@ -654,9 +662,9 @@ function htmlPage(page, pages) {
     '<body><a class="skip" href="#main-content">Skip to content</a>' +
     guideHeader +
     '<div class="shell">' +
-    sidebar(pages, page.key) +
+    sidebar(pages, page.redirect || page.key) +
     '<main class="paper" id="main-content"><article>' +
-    pager(page, pages, 'top') +
+    (redirect ? '' : pager(page, pages, 'top')) +
     breadcrumbs(page, pages) +
     '<h1>' +
     escape(page.title) +
@@ -670,7 +678,7 @@ function htmlPage(page, pages) {
     toc(page.headings) +
     page.sectionHtml +
     directory(page, pages) +
-    pager(page, pages) +
+    (redirect ? '' : pager(page, pages)) +
     '<footer class="source"><a href="' +
     source +
     '">View Markdown source</a></footer></article></main></div></body></html>\n'
@@ -688,6 +696,15 @@ async function discoverGuide(source) {
   if (!keys.has('')) throw new Error('The guide requires content/index.md');
   for (const page of pages) {
     if (page.key && !keys.has(page.parent)) throw new Error('Missing parent index for ' + page.key);
+    if (page.key && pages.find((p) => p.key === page.parent)?.redirect)
+      throw new Error('Redirect cannot be a parent: ' + page.parent);
+    if (Object.hasOwn(page, 'redirect')) {
+      const target = pages.find((p) => p.key === page.redirect);
+      if (!page.key || !page.redirect || !target || Object.hasOwn(target, 'redirect'))
+        throw new Error('Invalid redirect for ' + page.key + ': ' + page.redirect);
+      if (page.headings.length || page.diagrams.size || page.photos.size)
+        throw new Error('Redirect must contain only fallback prose: ' + page.key);
+    }
   }
   return pages;
 }
@@ -710,6 +727,7 @@ export async function buildGuide({
   cacheOnly = false,
 } = {}) {
   const pages = await discoverGuide(source);
+  const canonicalPages = pages.filter((page) => !page.redirect);
   const output = path.resolve(site, 'DSA-Guide');
   const assets = path.join(output, 'assets');
   await rm(output, { recursive: true, force: true });
@@ -735,11 +753,11 @@ export async function buildGuide({
   for (const page of pages) {
     const directory = path.join(output, page.key);
     await mkdir(directory, { recursive: true });
-    const html = sizeDiagramImages(htmlPage(page, pages), widths);
+    const html = sizeDiagramImages(htmlPage(page, canonicalPages), widths);
     assertSharedHeader(html, urlFor(page.key));
     await writeFile(path.join(directory, 'index.html'), html);
   }
-  const urls = pages.map((page) => origin + urlFor(page.key));
+  const urls = canonicalPages.map((page) => origin + urlFor(page.key));
   await writeFile(
     path.join(output, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
