@@ -22,11 +22,12 @@
   <url><loc>https://timpham622.github.io/DSA-Guide/Graphs/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Greedy-Algorithms/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Greedy-Algorithms/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/Collisions-and-Efficiency/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/Implementation/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/</loc></url>
-  <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/Interview-Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Hash-Tables/Understanding-Hash-Tables/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/Construction/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Heaps/Priority-Queues/</loc></url>
@@ -35,13 +36,14 @@
   <url><loc>https://timpham622.github.io/DSA-Guide/Introduction-to-Data-Structures/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Minimum-Spanning-Trees/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Minimum-Spanning-Trees/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/</loc></url>
-  <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Non-Comparison-Sorting/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Probabilistic-Data-Structures/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Recursion/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Recursion/Call-Stack/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Recursion/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Recursion/Recursive-Algorithms/</loc></url>
@@ -53,8 +55,8 @@
   <url><loc>https://timpham622.github.io/DSA-Guide/Shortest-Paths/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Sorting-Fundamentals/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Sorting-Worked-Problems/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Stacks-and-Queues/Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Stacks-and-Queues/</loc></url>
-  <url><loc>https://timpham622.github.io/DSA-Guide/Stacks-and-Queues/Monotonic-Applications/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Systems-in-Practice/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Systems-in-Practice/LRU-Cache/</loc></url>
@@ -64,6 +66,7 @@
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/AVL-Trees/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/Binary-Search-Trees/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/</loc></url>
+  <url><loc>https://timpham622.github.io/DSA-Guide/Trees/Ordered-Collections/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/Red-Black-Trees/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/Structure/</loc></url>
   <url><loc>https://timpham622.github.io/DSA-Guide/Trees/Traversal/</loc></url>
