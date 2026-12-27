@@ -2020,3 +2020,71 @@ test('guide implementations display no assertions while hidden tests are retaine
   await audit(root);
   assert.ok(hidden > 0);
 });
+
+test('sort animation traces preserve the input and finish in numeric order', async () => {
+  const { sortTrace } = await import('./dsa/sort-trace.mjs');
+  for (const algorithm of ['selection', 'bubble', 'insertion', 'heap', 'radix']) {
+    for (const values of [
+      [5, 2, 4, 1],
+      [10, 0, 10, 2],
+      [1, 1],
+      [999, 300, 2, 50],
+    ]) {
+      const expected = [...values];
+      const frames = sortTrace({ algorithm, values });
+      assert.deepEqual(values, expected);
+      assert.deepEqual(frames[0].values, expected);
+      assert.deepEqual(
+        frames.at(-1).values,
+        expected.sort((a, b) => a - b),
+      );
+      assert.ok(
+        frames.every((f) => f.caption && f.highlight.every((i) => i >= 0 && i < values.length)),
+      );
+    }
+  }
+  assert.deepEqual(
+    sortTrace({ algorithm: 'radix', values: [170, 45, 75, 90, 2, 802] })[1].values,
+    [170, 90, 2, 802, 45, 75],
+  );
+  assert.throws(() => sortTrace({ algorithm: 'bubble', values: [0, -1] }));
+  assert.throws(() => sortTrace({ algorithm: 'unknown', values: [1, 2] }));
+});
+test('sort animation loops, pauses, steps and respects reduced motion', async () => {
+  const { html, diagrams } = renderMarkdown(
+    '~~~sort-animation\n{"algorithm":"bubble","values":[2,1]}\n~~~',
+  );
+  assert.ok(diagrams.size > 1);
+  const code = await readFile(new URL('../dsa/sort-player.js', import.meta.url), 'utf8');
+  for (const reduced of [true, false]) {
+    const dom = new JSDOM(html, { pretendToBeVisual: true, runScripts: 'outside-only' });
+    const w = dom.window;
+    w.matchMedia = () => ({ matches: reduced, addEventListener() {} });
+    let tick = null;
+    w.setTimeout = (fn) => {
+      tick = fn;
+      return 1;
+    };
+    w.clearTimeout = () => {
+      tick = null;
+    };
+    w.eval(code);
+    const frames = [...w.document.querySelectorAll('[data-sort-frame]')];
+    const [back, play, next] = w.document.querySelectorAll('button');
+    assert.equal(tick === null, reduced);
+    if (reduced) play.click();
+    for (let i = 0; i < frames.length; i++) {
+      assert.equal(frames[i].hidden, false);
+      tick();
+    }
+    assert.equal(frames[0].hidden, false);
+    play.click();
+    assert.equal(tick, null);
+    back.click();
+    assert.equal(frames.at(-1).hidden, false);
+    next.click();
+    assert.equal(frames[0].hidden, false);
+    assert.equal(tick, null);
+    w.close();
+  }
+});

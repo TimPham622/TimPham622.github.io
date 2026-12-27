@@ -226,3 +226,15 @@ Main workflow runs share a concurrency group; the publish job keeps credentials 
 Executable checks in ordinary full CI reuse successful per-program records from main when source, harness, flags and toolchain match. Manual and weekly scheduled CI execute every example. Local verification remains uncached by default. Mapped existing executable changes use focused tests; unknown mappings, ambiguous fence changes and added/deleted lessons use full CI. Weekly and manual verification remain uncached for executable checks.
 
 The executable archive namespace is independent of TeX, Playwright, scheduling and unrelated test edits. Generated harness changes affect only the corresponding program fingerprints; helper changes invalidate the archive. Actual runner image, Node, compiler and Python versions remain part of each program fingerprint. Bump `DSA_EXECUTABLE_TOOLCHAIN` for changes to execution settings outside the helper. The initial v2 cache needs a successful main run to seed it.
+
+### Sorting animations
+
+Use a short example where the order of operations matters.
+
+```markdown
+~~~sort-animation
+{"algorithm":"bubble","values":[5,2,4,1]}
+~~~
+```
+
+Choose `selection`, `bubble`, `insertion`, `heap` or `radix` and supply 2–8 integers from 0 to 999. The build records the operations and reuses cached TikZ array diagrams. Captions describe each step. Playback loops while visible and starts paused for readers who prefer reduced motion. Without JavaScript the initial array remains visible.

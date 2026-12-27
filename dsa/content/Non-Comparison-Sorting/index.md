@@ -366,22 +366,8 @@ Treat shorter numbers as having leading zeros.
 \end{tikzpicture}
 ~~~
 
-Begin by sorting stably according to the units digit.
-
-~~~array
-{"values":[170,90,2,802,45,75],"caption":"After sorting by units."}
-~~~
-
-Next, sort stably according to the tens digit.
-
-~~~array
-{"values":[2,802,45,170,75,90],"caption":"After sorting by tens."}
-~~~
-
-Finally, sort stably according to the hundreds digit.
-
-~~~array
-{"values":[2,45,75,90,170,802],"caption":"After sorting by hundreds."}
+~~~sort-animation
+{"algorithm":"radix","values":[170, 45, 75, 90, 2, 802]}
 ~~~
 
 The entire array is now sorted. This is called least significant digit radix sort, or LSD radix sort.

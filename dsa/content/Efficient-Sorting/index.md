@@ -588,25 +588,13 @@ First, construct a max-heap within the original array using bottom-up heap const
 
 The heap is stored in array form.
 
-~~~array
-{"values":[9,6,7,2,4],"highlight":[0]}
-~~~
-
 <!-- dsa-anchor: moving-the-maximum-into-place -->
 
-Swap the root with the last entry in the heap.
+Swap the root with the last entry in the heap. Exclude the final position from the heap. The remaining prefix may no longer satisfy the heap property, so apply sift-down to its root. Repeat the process using the shortened heap.
 
-~~~array
-{"values":[4,6,7,2,9],"highlight":[4],"caption":"9 is now in its final position."}
+~~~sort-animation
+{"algorithm":"heap","values":[9, 6, 7, 2, 4]}
 ~~~
-
-Exclude the final position from the heap. The remaining prefix may no longer satisfy the heap property, so apply sift-down to its root.
-
-~~~array
-{"values":[7,6,4,2,9],"highlight":[0],"caption":"The heap property has been restored in the first four positions."}
-~~~
-
-Repeat the process using the shortened heap.
 
 | Operation completed | Heap prefix | Sorted suffix |
 | --- | --- | --- |

@@ -106,28 +106,8 @@ An in-place sorting algorithm rearranges entries within the original collection 
 
 Selection sort repeatedly finds the smallest remaining value and moves it into its final position.
 
-Consider the following array.
-
-~~~array
-{"values":[5,2,4,1]}
-~~~
-
-Scan the entire array to find its smallest value.
-
-~~~array
-{"values":[5,2,4,1],"highlight":[3],"caption":"The smallest value is 1."}
-~~~
-
-Swap that value with the first entry.
-
-~~~array
-{"values":[1,2,4,5],"highlight":[0],"caption":"The first position is now final."}
-~~~
-
-Repeat the process on the remaining entries.
-
-~~~array
-{"values":[1,2,4,5],"highlight":[0,1],"caption":"The two smallest values are now in their final positions."}
+~~~sort-animation
+{"algorithm":"selection","values":[5, 2, 4, 1]}
 ~~~
 
 At each stage, the array consists of a sorted prefix and a remaining unsorted portion.
@@ -207,28 +187,10 @@ Swapping distant entries can reverse the relative order of equal keys. Selection
 
 ## C. Bubble sort
 
-Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order. Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array. Start with the same starting array.
+Bubble sort repeatedly compares neighbouring entries and swaps them when they are out of order. Unlike selection sort, it does not first search for the smallest remaining value. Instead, larger values gradually move towards the end of the array.
 
-~~~array
-{"values":[5,2,4,1],"highlight":[0,1],"caption":"Compare the first neighbouring pair."}
-~~~
-
-Since 5 is greater than 2, swap them.
-
-~~~array
-{"values":[2,5,4,1],"highlight":[1,2],"caption":"Compare the next neighbouring pair."}
-~~~
-
-Swap 5 and 4.
-
-~~~array
-{"values":[2,4,5,1],"highlight":[2,3],"caption":"Compare the final neighbouring pair."}
-~~~
-
-Swap 5 and 1.
-
-~~~array
-{"values":[2,4,1,5],"highlight":[3],"caption":"The largest value has reached its final position."}
+~~~sort-animation
+{"algorithm":"bubble","values":[5, 2, 4, 1]}
 ~~~
 
 After a complete left-to-right pass, the largest remaining value must be at the end of the examined portion. We can exclude that position from subsequent passes.
@@ -289,20 +251,8 @@ Bubble sort is stable because it swaps neighbouring entries only when the left k
 
 Insertion sort builds a sorted prefix by inserting one additional entry at a time. A single entry is already sorted, so we begin with the first position.
 
-~~~array
-{"values":[5,2,4,1],"highlight":[0],"caption":"The initial sorted prefix contains one entry."}
-~~~
-
-Insert 2 into the sorted prefix.
-
-~~~array
-{"values":[2,5,4,1],"highlight":[0,1],"caption":"The first two entries are now sorted."}
-~~~
-
-Insert 4 into the sorted prefix.
-
-~~~array
-{"values":[2,4,5,1],"highlight":[0,1,2],"caption":"The first three entries are now sorted."}
+~~~sort-animation
+{"algorithm":"insertion","values":[5, 2, 4, 1]}
 ~~~
 
 The final entry is 1. To insert it, we must make room before every larger value.

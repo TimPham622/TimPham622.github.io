@@ -6,6 +6,7 @@ import { Marked } from 'marked';
 import { prepareExampleMarkdown } from './dsa/example-tests.mjs';
 import katex from 'katex';
 import { contextMarkup, publishPhotos } from './dsa/context.mjs';
+import { sortTrace } from './dsa/sort-trace.mjs';
 import { heapTikz, rawTikz, diagramId } from './dsa/tikz.mjs';
 import { diagramDisplayWidth, sizeDiagramImages } from './dsa/diagram-sizing.mjs';
 import {
@@ -264,6 +265,26 @@ export function renderMarkdown(source) {
           return diagramMarkup(
             heapTikz(language === 'array' ? { ...spec, arrayOnly: true } : spec),
             diagrams,
+          );
+        }
+        if (language === 'sort-animation') {
+          const spec = JSON.parse(text);
+          const frames = sortTrace(spec);
+          return (
+            '<section class="sort-player" data-sort-player aria-label="' +
+            escape(spec.algorithm) +
+            ' sort animation">' +
+            frames
+              .map(
+                (frame, i) =>
+                  '<div data-sort-frame' +
+                  (i ? ' hidden' : '') +
+                  '>' +
+                  diagramMarkup(heapTikz({ ...frame, arrayOnly: true }), diagrams) +
+                  '</div>',
+              )
+              .join('') +
+            '<div class="sort-controls" hidden><button type="button">Previous</button> <button type="button">Pause</button> <button type="button">Next</button></div></section>'
           );
         }
         if (language === 'visualiser') return visualiserMarkup(text);
@@ -655,6 +676,9 @@ function htmlPage(page, pages) {
     'assets/guide.css"><script defer src="' +
     prefix +
     'assets/navigation.js"></script>' +
+    (page.html.includes('data-sort-player')
+      ? '<script defer src="' + prefix + 'assets/sort-player.js"></script>'
+      : '') +
     (page.html.includes('data-dsa-visualiser=')
       ? '<script defer src="' + prefix + 'assets/visualisers.js"></script>'
       : '') +
@@ -735,6 +759,7 @@ export async function buildGuide({
   await copyFile(path.join(root, 'dsa/guide.css'), path.join(assets, 'guide.css'));
   await copyFile(path.join(root, 'dsa/navigation.js'), path.join(assets, 'navigation.js'));
   await copyFile(path.join(root, 'dsa/visualisers.js'), path.join(assets, 'visualisers.js'));
+  await copyFile(path.join(root, 'dsa/sort-player.js'), path.join(assets, 'sort-player.js'));
   const katexDist = path.join(root, 'node_modules/katex/dist');
   await copyFile(path.join(katexDist, 'katex.min.css'), path.join(assets, 'katex.min.css'));
   await cp(path.join(katexDist, 'fonts'), path.join(assets, 'fonts'), { recursive: true });
