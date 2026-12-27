@@ -259,5 +259,4 @@ assert window_max([4, 4, 1, 2], 2) == [4, 4, 2]
 assert window_max([], 1) == []
 ~~~
 
-Continue to [Monotonic structures worked problems](/DSA-Guide/Stacks-and-Queues/Monotonic-Applications/) before [Recursion](/DSA-Guide/Recursion/).
-
+Continue to [Stack and queue worked problems](/DSA-Guide/Stacks-and-Queues/Applications/) before [Recursion](/DSA-Guide/Recursion/).

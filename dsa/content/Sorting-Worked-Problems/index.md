@@ -4,7 +4,7 @@ group: Algorithms
 order: 17
 ---
 
-Some ordering problems need only a merge, a particular rank or a grouping. Think about the kind of ordering each task actually requires. Combining two ordered lists is like merging two ranked result sheets. Finding a particular rank is like locating a quantile; the full order is unnecessary. Grouping three categories is like a frequency table, where every observation belongs to one of a small number of known classes. These are different questions even though all involve ordering.
+These problems apply merging, rank selection and grouping by value.
 
 ## A. 88. Merge Sorted Array
 
@@ -13,6 +13,9 @@ Some ordering problems need only a merge, a particular rank or a grouping. Think
 Merge two sorted arrays into the first array, which has enough unused positions at the end.
 
 ::: solution Solution
+
+Combining two ordered lists is like merging two ranked result sheets.
+
 Filling the front would overwrite entries we still need. Fill from the back instead. For `[1,4,7,0,0,0]` and `[2,3,6]`, compare 7 with 6 and place 7 at the final position. Then place 6, 4, 3 and 2. Any first-array values left over are already in place. This is the merge idea in [Efficient sorting](/DSA-Guide/Efficient-Sorting/#d-merge-sort).
 
 ~~~pseudocode
@@ -76,6 +79,9 @@ class Solution:
 Find the $k$th largest value, counting equal occurrences separately.
 
 ::: solution Solution
+
+Finding a particular rank is like locating a quantile; the full order is unnecessary.
+
 The $k$th largest is the element at zero-based position $n-k$ in ascending order. Partition around a pivot and discard the region that cannot contain that position. For `[4,1,4,7,2]` and $k=2$ the answer is 4, even though 4 occurs twice. The equal region is useful because it can contain several ranks at once. See [Quickselect](/DSA-Guide/Efficient-Sorting/#c-quickselect).
 
 ~~~pseudocode
@@ -172,6 +178,9 @@ class Solution:
 Rearrange an array containing only 0, 1 and 2 in ascending order, in place.
 
 ::: solution Solution
+
+Grouping three categories is like a frequency table, where every observation belongs to one of a small number of known classes.
+
 This is three-way partitioning with pivot 1. Keep all zeros to the left, twos to the right and ones in the middle. In `[2,0,1,2,0]`, swapping the first 2 to the right brings an unchecked 0 into the current position. Recheck it rather than advancing the scan. See [Partitioning](/DSA-Guide/Efficient-Sorting/#a-partitioning).
 
 ~~~pseudocode

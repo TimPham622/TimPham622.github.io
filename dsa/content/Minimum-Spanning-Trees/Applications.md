@@ -3,7 +3,7 @@ title: Connectivity and spanning-tree worked problems
 order: 90
 ---
 
-These problems use connectivity and minimum-cost connections. These problems use the mathematical idea of connected groups in different ways. Counting provinces asks how many separate groups remain. A redundant connection joins vertices already linked by another route, creating a cycle. Connecting points adds an objective function: minimise the sum of selected edge lengths. Once we distinguish membership in a connected component from the cost of connecting components, the reason for choosing union-find or Prim becomes clearer.
+These problems use connectivity and minimum-cost connections.
 
 ## A. 547. Number of Provinces
 
@@ -12,6 +12,9 @@ These problems use connectivity and minimum-cost connections. These problems use
 Count the connected components described by a symmetric adjacency matrix.
 
 ::: solution Solution
+
+Counting connected groups is different from minimising the costs of connecting them.
+
 Initially every city is its own province. For each connection above the diagonal, join the two groups. A successful union reduces the group count by one; an edge within an existing group does not. We do not need to join the reverse edge again. For three cities where only the first two connect, the answer is two.
 
 ~~~pseudocode
@@ -105,9 +108,12 @@ class Solution:
 
 [LeetCode 684 — Medium](https://leetcode.com/problems/redundant-connection/)
 
-A tree received one extra undirected edge. Find the edge that can be removed, choosing the last such edge in input order.
+Find the last edge in input order that can be removed from a tree with one extra undirected edge to restore a tree.
 
 ::: solution Solution
+
+A redundant connection joins vertices already linked by another route, creating a cycle.
+
 Scan edges in input order using union-find. An edge whose endpoints already share a representative closes a cycle. In a tree plus one edge there is only one cycle, and the first failed union is the last edge of that cycle in input order. For `[1,2]`, `[1,3]`, `[2,3]`, the third edge closes the cycle.
 
 ~~~pseudocode
@@ -188,6 +194,9 @@ class Solution:
 Connect all points at minimum total cost, where any pair may be joined at its Manhattan distance.
 
 ::: solution Solution
+
+This problem attaches a cost to connecting components; the objective is the minimum total selected edge length.
+
 This is a complete weighted graph: every pair of points has a possible edge. Building every edge explicitly costs quadratic storage. Instead use dense Prim. For each unchosen point keep the cheapest single edge from the chosen set. Select the smallest such value, add it to the total, then update every other point with the distance from the newly chosen point. This avoids materialising the edge list.
 
 ~~~pseudocode

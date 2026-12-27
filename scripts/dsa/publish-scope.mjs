@@ -45,6 +45,7 @@ register('tree traversal, BST and AVL implementations execute in C++17 and Pytho
   'Trees/Traversal.md',
   'Trees/Binary-Search-Trees.md',
   'Trees/AVL-Trees.md',
+  'Trees/Ordered-Collections.md',
 ]);
 register('recursion examples execute in C++17 and Python', [
   'Recursion/Understanding-Recursion.md',

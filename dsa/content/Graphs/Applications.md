@@ -3,7 +3,7 @@ title: Graph traversal worked problems
 order: 90
 ---
 
-Graph traversal solves reachability, connected-component and dependency problems. Treat each of these problems as a network first. A route exists when two locations belong to the same connected group. A grid of land cells is a network even if no edges were supplied explicitly. A prerequisite pair is a directed constraint, much like the dependencies in critical path analysis. Once the vertices and edges have been identified, the same traversal ideas can be applied to seemingly different problems.
+These problems apply graph traversal to reachability, connected components and dependencies.
 
 ## A. 1971. Find if Path Exists in Graph
 
@@ -12,6 +12,9 @@ Graph traversal solves reachability, connected-component and dependency problems
 Determine whether an undirected graph contains a path from a given source to a destination.
 
 ::: solution Solution
+
+A route exists when two locations belong to the same connected group.
+
 Build both directions of each connection. BFS discovers all vertices reachable from the source. Stop if the destination is discovered; if the queue becomes empty, there is no route. When source equals destination the zero-edge path is valid.
 
 ~~~pseudocode
@@ -97,6 +100,9 @@ class Solution:
 Count connected groups of land cells, using horizontal and vertical connections only.
 
 ::: solution Solution
+
+A grid of land cells is a network even if no edges were supplied explicitly.
+
 The grid is an implicit graph: each land cell is a vertex and neighbours are adjacent land cells. Scan the grid. Each unvisited land cell starts a new component. Explore it using a stack, marking a cell when pushed. A visited cell cannot start another island. Diagonal contact does not connect islands.
 
 ~~~pseudocode
@@ -190,6 +196,9 @@ class Solution:
 Decide whether all courses can be completed given their prerequisite pairs.
 
 ::: solution Solution
+
+A prerequisite pair is a directed constraint, much like the dependencies in critical path analysis.
+
 A pair [course, prerequisite] creates an edge from the prerequisite to the course. Count incoming edges and repeatedly take courses with no remaining prerequisites. If there is a cycle, none of the courses on that cycle can become the first completed course. A complete topological order exists exactly when all courses can be removed.
 
 ~~~pseudocode

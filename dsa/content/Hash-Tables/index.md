@@ -20,6 +20,6 @@ Under suitable hashing and load assumptions, hash tables support expected consta
 | Understanding hash tables | Develop hashing from direct addressing and introduce maps and sets |
 | Collisions and efficiency | Resolve collisions and analyse operation costs |
 | Implementing hash tables | Implement collision resolution and use standard library maps and sets |
-| Interview applications | Apply hash tables to common problem-solving patterns |
+| [Hash table worked problems](/DSA-Guide/Hash-Tables/Applications/) | Apply hash tables to common problem-solving patterns |
 
 As with [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/), we distinguish between the operations an abstract data type provides and the structure used to implement them. Hash tables build on indexed storage from [Arrays](/DSA-Guide/Arrays/) and can use linked structures from [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) to handle collisions.

@@ -1,7 +1,7 @@
 ---
 title: Doubly linked lists
 order: 20
-description: Link nodes in both directions, implement stacks and queues, and practise common linked-list techniques.
+description: Link nodes in both directions and implement stacks and queues.
 ---
 
 A doubly linked list extends the singly linked list by storing a reference to the preceding node as well as the following node.
@@ -528,208 +528,20 @@ assert s.pop_back() == 6
 
 The methods demonstrate alternative implementations of the same ADTs. In real applications, a restricted stack or queue interface can wrap these methods so callers cannot arbitrarily insert in the middle.
 
-## G. Worked problems
+<!-- dsa-anchor: g-worked-problems -->
 
-LeetCode supplies a ListNode type with a val field and a next reference. Unlike our owning C++ classes, these solutions operate on nodes supplied by the problem's caller. They rearrange references without deleting the supplied nodes.
+Continue to [Linked list worked problems](/DSA-Guide/Node-Based-Data-Structures/Applications/).
 
-### 206. Reverse Linked List
+<!-- dsa-anchor: 206-reverse-linked-list -->
 
-[LeetCode 206 — Easy](https://leetcode.com/problems/reverse-linked-list/)
+[Reverse Linked List](/DSA-Guide/Node-Based-Data-Structures/Applications/#a-206-reverse-linked-list)
 
-Given the head of a singly linked list, reverse its order and return the new head.
+<!-- dsa-anchor: 21-merge-two-sorted-lists -->
 
-::: solution Solution
-For $3 \to  8 \to  5$, keep a reference to the reversed portion and one to the current node. Save the next reference before turning the current arrow around.
+[Merge Two Sorted Lists](/DSA-Guide/Node-Based-Data-Structures/Applications/#b-21-merge-two-sorted-lists)
 
-| Current | Reversed portion after step |
-| --- | --- |
-| 3 | 3 → `NONE` |
-| 8 | $8 \to  3$ → `NONE` |
-| 5 | $5 \to  8 \to  3$ → `NONE` |
+<!-- dsa-anchor: 876-middle-of-the-linked-list -->
 
-~~~pseudocode
-FUNCTION reverse(head)
-    previous ← NONE
-    current ← head
-    WHILE current ≠ NONE
-        following ← current.next
-        current.next ← previous
-        previous ← current
-        current ← following
-    RETURN previous
-~~~
-
-An empty list returns `NONE`. Each of $n$ nodes is visited once: time $O(n)$, auxiliary space $O(1)$.
-
-C++17
-
-~~~cpp
-// Reverse each next link while preserving the unprocessed suffix.
-class Solution {
-public:
-    ListNode* reverseList(ListNode* head) {
-        ListNode* prev = nullptr;
-        while (head) {
-            ListNode* next = head->next;
-            head->next = prev;
-            prev = head;
-            head = next;
-        }
-        return prev;
-    }
-};
-~~~
-
-Python
-
-~~~python
-# Reverse each next link while preserving the unprocessed suffix.
-class Solution:
-    def reverseList(self, head):
-        prev = None
-        while head is not None:
-            following = head.next
-            head.next = prev
-            prev, head = head, following
-        return prev
-~~~
-:::
-
-### 21. Merge Two Sorted Lists
-
-[LeetCode 21 — Easy](https://leetcode.com/problems/merge-two-sorted-lists/)
-
-Combine two ascending singly linked lists into one ascending list by reusing their nodes.
-
-::: solution Solution
-For $2 \to  6$ and $1 \to  4 \to  8$, compare the two first remaining values. Choose 1, then 2, then 4, then 6. The first list is now empty, so connect the remaining 8. A temporary dummy node gives us a starting point without a special case for the first selected node.
-
-~~~pseudocode
-FUNCTION merge(a,b)
-    dummy ← NEW NODE(0)
-    tail ← dummy
-    WHILE a ≠ NONE AND b ≠ NONE
-        IF a.value ≤ b.value
-            tail.next ← a
-            a ← a.next
-        ELSE
-            tail.next ← b
-            b ← b.next
-        tail ← tail.next
-    IF a ≠ NONE
-        tail.next ← a
-    ELSE
-        tail.next ← b
-    RETURN dummy.next
-~~~
-
-The smallest remaining value is always one of the two heads because both inputs are sorted. If one list is empty, the other is already sorted. Each comparison consumes one node, so for lengths $m$ and $n$ the time is $O(m+n)$ and auxiliary space is $O(1)$.
-
-C++17
-
-~~~cpp
-// Merge sorted chains by repeatedly taking the smaller head.
-class Solution {
-public:
-    ListNode* mergeTwoLists(ListNode* a, ListNode* b) {
-        ListNode dummy(0);
-        ListNode* tail = &dummy;
-        while (a && b) {
-            if (a->val <= b->val) {
-                tail->next = a;
-                a = a->next;
-            } else {
-                tail->next = b;
-                b = b->next;
-            }
-            tail = tail->next;
-        }
-        tail->next = a ? a : b;
-        return dummy.next;
-    }
-};
-~~~
-
-Python
-
-~~~python
-# Merge sorted chains by repeatedly taking the smaller head.
-class Solution:
-    def mergeTwoLists(self, a, b):
-        dummy = tail = ListNode(0)
-        while a is not None and b is not None:
-            if a.val <= b.val:
-                tail.next, a = a, a.next
-            else:
-                tail.next, b = b, b.next
-            tail = tail.next
-        tail.next = a if a is not None else b
-        return dummy.next
-~~~
-:::
-
-### 876. Middle of the Linked List
-
-[LeetCode 876 — Easy](https://leetcode.com/problems/middle-of-the-linked-list/)
-
-Return the middle node. If there are two middle nodes, return the second.
-
-::: solution Solution
-We could count the nodes, then start again to reach the middle. Instead use two references, slow and fast. Move slow one node and fast two nodes in each round.
-
-For six nodes with indices 0 through 5:
-
-| Round | Slow index | Fast index |
-| --- | --- | --- |
-| Start | 0 | 0 |
-| 1 | 1 | 2 |
-| 2 | 2 | 4 |
-| 3 | 3 | `NONE` |
-
-The slow reference reaches index 3, the second middle. For an odd length, fast stops on the last node and slow reaches the single middle. The test for both fast and `fast.next` prevents following a missing reference.
-
-~~~pseudocode
-FUNCTION middle(head)
-    slow ← head
-    fast ← head
-    WHILE fast ≠ NONE AND fast.next ≠ NONE
-        slow ← slow.next
-        fast ← fast.next.next
-    RETURN slow
-~~~
-
-After $k$ rounds slow has moved $k$ positions and fast has moved $2k$. For $n$ nodes, there are $\operatorname{floor}(n/2)$ rounds. Time is $O(n)$ and auxiliary space is $O(1)$.
-
-C++17
-
-~~~cpp
-// Advance one pointer twice as fast to locate the middle.
-class Solution {
-public:
-    ListNode* middleNode(ListNode* head) {
-        ListNode* slow = head;
-        ListNode* fast = head;
-        while (fast && fast->next) {
-            slow = slow->next;
-            fast = fast->next->next;
-        }
-        return slow;
-    }
-};
-~~~
-
-Python
-
-~~~python
-# Advance one pointer twice as fast to locate the middle.
-class Solution:
-    def middleNode(self, head):
-        slow = fast = head
-        while fast is not None and fast.next is not None:
-            slow = slow.next
-            fast = fast.next.next
-        return slow
-~~~
-:::
+[Middle of the Linked List](/DSA-Guide/Node-Based-Data-Structures/Applications/#c-876-middle-of-the-linked-list)
 
 The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) now combines indexed storage with collections of entries. Separate chaining can use linked lists as buckets, although our teaching implementation uses resizable arrays inside each bucket.

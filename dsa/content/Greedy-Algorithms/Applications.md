@@ -5,8 +5,6 @@ order: 90
 
 These problems use greedy choices to maximise an attainable result.
 
-An optimisation question in mathematics often begins by identifying what must be maximised and what constraints must remain true. The same habit helps with these problems. Look for a choice that cannot reduce the best attainable result. For cookies it is an allocation choice; for intervals it is the earliest finishing time; for jumps it is a reachable boundary. The explanation of why a choice is safe is more useful than the label greedy on its own.
-
 ## A. 455. Assign Cookies
 
 [LeetCode 455 — Easy](https://leetcode.com/problems/assign-cookies/)
@@ -14,6 +12,9 @@ An optimisation question in mathematics often begins by identifying what must be
 Give at most one cookie to each child, maximising the number satisfied by cookies of sufficient size.
 
 ::: solution Solution
+
+Identify the quantity to maximise and the constraints that must remain true before choosing a greedy rule.
+
 Sort children by required size and cookies by size. Use the smallest cookie that can satisfy the least demanding remaining child. Smaller cookies cannot satisfy any remaining child, so discard them. Giving a larger cookie when a smaller one would work can only reduce later options. For requirements `[1,2,3]` and cookies `[1,2]`, satisfy two.
 
 ~~~pseudocode
@@ -69,6 +70,7 @@ class Solution:
 Remove as few intervals as possible so the remaining ones do not overlap.
 
 ::: solution Solution
+
 Removing the fewest is equivalent to keeping the most. Apply earliest-finish scheduling. In [`[1,2]`,`[2,3]`,`[3,4]`,`[1,3]`], the first three can be kept, so one removal is enough. Finishing earlier leaves at least as many choices for later intervals.
 
 ~~~pseudocode
@@ -133,6 +135,7 @@ class Solution:
 Decide whether the last position can be reached when each value gives the maximum forward jump length.
 
 ::: solution Solution
+
 We need not commit to a particular jump. Track the farthest reachable index. All positions up to it are reachable because any shorter jump is allowed. Scan left to right; if the next index exceeds the frontier, no earlier reachable position can extend the frontier to it. For `[2,3,1,1,4]`, position zero reaches up to 2, then position one extends the frontier to 4.
 
 ~~~pseudocode

@@ -322,4 +322,4 @@ a.next = a
 assert cycle_entry(a) is a and cycle_length(a) == 1
 ~~~
 
-Continue to [Fast and slow pointer worked problems](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Applications/).
+Continue to [Linked list worked problems](/DSA-Guide/Node-Based-Data-Structures/Applications/).

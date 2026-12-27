@@ -1,19 +1,10 @@
 ---
-title: Prefix search worked problems
+title: Trie worked problems
 order: 90
 description: Apply tries to exact membership, wildcard matching and shortest-prefix searches.
 ---
 
-A trie represents strings as character paths. Different problems require different ways of following these paths.
-
-| Query | Search behaviour |
-| --- | --- |
-| Exact membership | Follow the entire word and check the terminal flag |
-| Prefix membership | Check whether the path exists |
-| Wildcard matching | Explore multiple possible character paths |
-| Shortest matching prefix | Stop at the first terminal node |
-
-The following problems develop these techniques using the same underlying trie structure.
+These problems apply character paths to exact membership, wildcard matching and shortest-prefix searches.
 
 ## A. 208. Implement Trie (Prefix Tree)
 
@@ -22,6 +13,13 @@ The following problems develop these techniques using the same underlying trie s
 Support inserting words, exact membership and prefix membership.
 
 ::: solution Solution
+
+| Query | Search behaviour |
+| --- | --- |
+| Exact membership | Follow the entire word and check the terminal flag |
+| Prefix membership | Check whether the path exists |
+| Wildcard matching | Explore multiple possible character paths |
+| Shortest matching prefix | Stop at the first terminal node |
 
 A trie stores character paths separately from the information about which paths represent complete words. Insert `apple`.
 
@@ -67,8 +65,34 @@ The path for `app` exists, but its endpoint is not terminal. Inserting `app` req
 
 We can reuse the insertion and path-following algorithms from the main lesson. The problem restricts characters to lowercase English letters, so the C++ implementation can use an array of 26 child positions.
 
-### C++17
+~~~pseudocode
+FUNCTION FOLLOW(text)
+    node ← root
+    FOR EACH character IN text
+        IF character NOT IN node.children
+            RETURN null
+        node ← node.children[character]
+    RETURN node
 
+PROCEDURE INSERT(word)
+    node ← root
+    FOR EACH character IN word
+        IF character NOT IN node.children
+            node.children[character] ← NEW_NODE()
+        node ← node.children[character]
+    node.terminal ← true
+
+FUNCTION SEARCH(word)
+    node ← FOLLOW(word)
+    RETURN node ≠ null AND node.terminal
+
+FUNCTION STARTS_WITH(prefix)
+    RETURN FOLLOW(prefix) ≠ null
+~~~
+
+<!-- dsa-anchor: c-17 -->
+
+C++17
 ~~~cpp
 class Trie {
     struct Node {
@@ -127,8 +151,9 @@ public:
 };
 ~~~
 
-### Python
+<!-- dsa-anchor: python -->
 
+Python
 ~~~python
 class Node:
     def __init__(self):
@@ -170,8 +195,9 @@ class Trie:
         return self.follow(prefix) is not None
 ~~~
 
-### Complexity
+<!-- dsa-anchor: complexity -->
 
+Complexity
 Let $L$ be the length of the word or prefix.
 
 | Operation | Time |
@@ -181,7 +207,6 @@ Let $L$ be the length of the word or prefix.
 | Prefix membership | $O(L)$ |
 
 The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize. If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root. With a fixed alphabet, total storage is $O(N+1)$.
-
 :::
 
 ## B. 211. Design Add and Search Words Data Structure
@@ -201,8 +226,9 @@ Insertion works exactly as before. Searching changes because a pattern may not s
 
 <!-- dsa-anchor: searching-with-a-wildcard -->
 
-### Wildcard search
+<!-- dsa-anchor: wildcard-search -->
 
+Wildcard search
 The trie contains `bad`, `bat` and `dad`.
 
 ~~~tikz Trie containing bad, bat and dad
@@ -289,8 +315,9 @@ FUNCTION match(node, pattern, i)
 
 Every recursive call consumes one character. The search ends when the pattern is exhausted or no matching branch remains.
 
-### C++17
+<!-- dsa-anchor: c-17-2 -->
 
+C++17
 ~~~cpp
 class WordDictionary {
     struct Node {
@@ -355,8 +382,9 @@ public:
 };
 ~~~
 
-### Python
+<!-- dsa-anchor: python-2 -->
 
+Python
 ~~~python
 class Node:
     def __init__(self):
@@ -401,8 +429,9 @@ class WordDictionary:
         return self.match(self.root, word, 0)
 ~~~
 
-### Complexity
+<!-- dsa-anchor: complexity-2 -->
 
+Complexity
 Let $L$ be the pattern length and $d$ be the number of dots. Without wildcards, the search follows a single path and takes $O(L)$ time. With wildcards, each dot can introduce up to 26 possible branches.
 
 A general upper bound is
@@ -412,7 +441,6 @@ O(L\cdot 26^d).
 $$
 
 However, the algorithm only explores branches that actually exist. If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet. The actual cost depends on the stored words, the pattern and whether a match is found early. The recursive call stack requires $O(L)$ auxiliary space. Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
-
 :::
 
 ## C. 648. Replace Words
@@ -425,8 +453,9 @@ Replace each word in a sentence with the shortest dictionary root that is its pr
 
 Insert all dictionary roots into a trie. For each sentence word, follow its character path from the root. Unlike exact membership, we do not need to consume the entire word. We stop as soon as we reach a terminal node.
 
-### Finding the shortest matching prefix
+<!-- dsa-anchor: finding-the-shortest-matching-prefix -->
 
+Finding the shortest matching prefix
 Suppose the dictionary contains `cat` and `cattle`.
 
 ~~~tikz Trie containing two possible roots for cattle
@@ -492,8 +521,9 @@ FUNCTION replace_words(dictionary, sentence)
     RETURN result joined with spaces
 ~~~
 
-### C++17
+<!-- dsa-anchor: c-17-3 -->
 
+C++17
 ~~~cpp
 class Solution {
     struct Node {
@@ -570,8 +600,9 @@ public:
 };
 ~~~
 
-### Python
+<!-- dsa-anchor: python-3 -->
 
+Python
 ~~~python
 class Node:
     def __init__(self):
@@ -624,8 +655,9 @@ class Solution:
         return " ".join(result)
 ~~~
 
-### Complexity
+<!-- dsa-anchor: complexity-3 -->
 
+Complexity
 Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence. Constructing the trie takes $O(D)$ time. Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
 
 The total time is
@@ -635,5 +667,4 @@ O(D+S).
 $$
 
 The trie requires $O(D+1)$ space for a fixed alphabet. Constructing the result requires up to $O(S)$ additional space. The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
-
 :::

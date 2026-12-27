@@ -3,9 +3,7 @@ title: Shortest-path worked problems
 order: 90
 ---
 
-Shortest-path problems differ in how they measure or constrain route costs.
-
-Each problem changes what a route's cost means. In an ordinary network it is the sum of travel times. A flight limit adds a constraint on the number of edges, so a new state must retain that count. A maximum-effort path instead measures the largest single step. Before choosing Dijkstra or Bellman–Ford, write down how the cost of an extended route is calculated. That is the network version of choosing the correct objective function in an optimisation problem.
+These problems apply shortest-path algorithms to different route costs and constraints.
 
 ## A. 743. Network Delay Time
 
@@ -14,6 +12,9 @@ Each problem changes what a route's cost means. In an ordinary network it is the
 Find how long a signal takes to reach every node in a directed network, or return `-1` if any node cannot be reached.
 
 ::: solution Solution
+
+In an ordinary weighted network, a route cost is the sum of its edge travel times.
+
 Each edge has a nonnegative delay. Find the earliest arrival time at every vertex using Dijkstra, then take the maximum of these times. The maximum matters because the last receiver determines when everyone has received the signal. If a vertex still has infinite distance, it is unreachable. With links $1\to 2$ cost 2, $2\to 3$ cost 1, and $1\to 3$ cost 5, node 3 receives the signal after 3 rather than 5.
 
 ~~~pseudocode
@@ -101,6 +102,9 @@ class Solution:
 Find the minimum cost from a source to a destination with at most $k$ intermediate stops.
 
 ::: solution Solution
+
+The flight limit adds a constraint on the number of edges, so the state must retain that count.
+
 At most $k$ stops means at most $k+1$ flights. Adapt Bellman–Ford: each pass must read only distances from the preceding pass. If we update in place, a single pass could use several flights and break the limit. For flights $A\to B$ cost 1, $B\to C$ cost 1 and $A\to C$ cost 5, zero stops allows only the direct cost 5. One stop allows the cost 2 route.
 
 ~~~pseudocode
@@ -168,6 +172,9 @@ class Solution:
 Find a grid path minimising the largest absolute height difference along any step.
 
 ::: solution Solution
+
+Here path cost is the largest single step rather than a sum of edge weights.
+
 The cost of a route is now its largest individual step, rather than the sum. Extending a route cannot reduce that largest value. Dijkstra's minimum-first reasoning still works with candidate=`max(current effort, edge difference)`. A route with step differences 2,3,1 has effort 3. A direct step of difference 5 is worse even though it uses fewer moves.
 
 ~~~pseudocode

@@ -675,4 +675,20 @@ assert not seen
 
 We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
 
-When solving problems, we normally use the standard library implementations. In the [next lesson](/DSA-Guide/Hash-Tables/Interview-Applications/), we will focus on recognising when a map or set is useful and deciding what information to store in it.
+When solving problems, we normally use the standard library implementations.
+
+## E. Choosing what to remember
+
+When processing a sequence, we often need information about the values we have already encountered, as instead of repeatedly searching through those values, we can store the information needed to answer each lookup.
+
+| Question | Structure | Key | Value |
+| --- | --- | --- | --- |
+| Have I seen this item? | Set | Item | — |
+| How often has this item appeared? | Map | Item | Count |
+| Where did this item appear? | Map | Item | Index |
+
+The question determines what we store. If we only need to check membership, a set is sufficient. If we need additional information about each key, we use a map.
+
+First examine these lookup patterns individually, then combine them with the sliding-window and prefix-sum techniques from the [Arrays chapter](/DSA-Guide/Arrays/).
+
+Continue to [Hash table worked problems](/DSA-Guide/Hash-Tables/Applications/).

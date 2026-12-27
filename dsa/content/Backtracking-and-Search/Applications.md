@@ -3,9 +3,7 @@ title: Backtracking worked problems
 order: 90
 ---
 
-Backtracking enumerates valid choices without exploring impossible continuations.
-
-A tree diagram for counting possibilities helps distinguish these tasks. For subsets each decision includes or excludes one item; for permutations each level chooses one of the unused items. Sudoku restricts which branches are legal. We can use the multiplication principle to understand why the number of leaves grows quickly, then use constraints to avoid generating impossible leaves.
+These problems apply backtracking to subsets, permutations and constrained searches.
 
 ## A. 78. Subsets
 
@@ -14,6 +12,9 @@ A tree diagram for counting possibilities helps distinguish these tasks. For sub
 Return every subset of an array of distinct integers.
 
 ::: solution Solution
+
+For subsets, each decision includes or excludes one item. The multiplication principle explains why the number of possible leaves grows quickly.
+
 Each position offers two choices: include or exclude it. After making decisions for every position, save a copy of the current subset. Then return and undo the last inclusion. For `[1,2]` the four leaves are [],`[2]`,`[1]`,`[1,2]`.
 
 ~~~pseudocode
@@ -86,6 +87,9 @@ class Solution:
 Return every possible ordering of distinct input values.
 
 ::: solution Solution
+
+At each level, choose an unused item. The number of available choices falls by one at each level.
+
 For a subset each position is a yes/no decision. Here each output position chooses any unused input value. Keep a `used` array so no item is chosen twice. For `[1,2,3]`, after choosing 2 first, the remaining choices are 1 then 3, or 3 then 1. Undo both the output append and the used flag after returning.
 
 ~~~pseudocode
@@ -168,9 +172,12 @@ class Solution:
 
 [LeetCode 37 — Hard](https://leetcode.com/problems/sudoku-solver/)
 
-Complete a valid partially filled Sudoku grid. The problem guarantees a solution.
+Complete a valid partially filled Sudoku grid with a guaranteed solution.
 
 ::: solution Solution
+
+Constraints let us avoid exploring branches that cannot lead to a valid grid.
+
 Use the algorithm from section $B$. A digit is allowed only when it is absent from the row, column and box. Rather than try all digits in all empty cells independently, reject contradictions immediately. The implementation leaves the solved board in place; when a trial fails, restore the dot before trying the next digit.
 
 ~~~pseudocode

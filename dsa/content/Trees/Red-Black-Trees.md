@@ -1155,4 +1155,4 @@ for x in range(199, -1, -1):
 assert root is None
 ~~~
 
-Continue to [Tree applications](/DSA-Guide/Trees/Applications/) for ordered collections and range queries.
+Continue to [Ordered collections](/DSA-Guide/Trees/Ordered-Collections/) for ordered collections and range queries.

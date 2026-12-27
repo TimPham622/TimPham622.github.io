@@ -51,6 +51,7 @@ The [Stacks and Queues lesson](/DSA-Guide/Stacks-and-Queues/) established the la
 | --- | --- |
 | [Understanding recursion](/DSA-Guide/Recursion/Understanding-Recursion/) | Base cases, smaller problems, returning values and termination |
 | [The call stack](/DSA-Guide/Recursion/Call-Stack/) | Call frames, suspended execution, unwinding and iterative alternatives |
-| [Recursive algorithms](/DSA-Guide/Recursion/Recursive-Algorithms/) | Recurrences, branching, divide and conquer, memoisation and three worked problems |
+| [Recursive algorithms](/DSA-Guide/Recursion/Recursive-Algorithms/) | Recurrences, branching, divide and conquer and memoisation |
+| [Recursion worked problems](/DSA-Guide/Recursion/Applications/) | Apply recursive algorithms to interview problems |
 
 Recursion is an algorithmic technique, introduced here alongside the data structures it helps us use. The later linked-list, tree and graph lessons build on it. Dynamic programming will extend the idea of reusing answers to smaller problems.

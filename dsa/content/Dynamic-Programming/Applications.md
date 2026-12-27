@@ -3,9 +3,7 @@ title: Dynamic programming worked problems
 order: 90
 ---
 
-Dynamic programming can count solutions, maximise values or test feasibility.
-
-Think of a recurrence table with an exact meaning for every entry. For stairs the entry is a count of ways. For nonadjacent selection it is a maximum value. For equal-sum partition it is a yes/no answer. The arithmetic changes, but the reasoning is the same: split the possibilities into cases, express each using previously solved states, and combine them using addition, maximum or logical OR as appropriate.
+These problems use dynamic programming to count solutions, maximise values or test feasibility.
 
 ## A. 70. Climbing Stairs
 
@@ -14,6 +12,9 @@ Think of a recurrence table with an exact meaning for every entry. For stairs th
 Count the ways to climb $n$ stairs by taking one or two steps.
 
 ::: solution Solution
+
+Each recurrence-table entry counts the ways to reach a particular step.
+
 Start with four stairs remaining. We can take one step (three remain) or two steps (two remain). A brute-force recursive solution counts both choices until there are zero stairs left. If there is one stair left, only a one-step move is possible.
 
 ~~~tikz Recursive counts for four remaining stairs; repeated two-stair subproblems are marked.
@@ -93,6 +94,9 @@ class Solution:
 Maximise the sum of selected values without selecting neighbouring positions.
 
 ::: solution Solution
+
+Each recurrence-table entry represents a maximum attainable value, rather than a count.
+
 At the first house we have two choices: rob it and skip the next house, or skip it and consider the next house. A brute-force recursive search explores both choices. Different sequences of decisions can reach the same remaining suffix, so memoising the best result for each suffix avoids recalculating it.
 
 For tabulation, work with prefixes instead. Let $D[i]$ be the greatest amount obtainable from the first $i$ houses. If we skip house $i$, we retain $D[i-1]$. If we take it, its neighbour cannot be selected, so add its value to $D[i-2]$. We choose whichever result is larger. The empty prefix has value zero; for a single house the best is its value.
@@ -163,6 +167,9 @@ class Solution:
 Decide whether positive integers can be split into two subsets with equal sums.
 
 ::: solution Solution
+
+Each state records whether a particular sum is attainable, so transitions combine possibilities with logical OR.
+
 If the total is odd, equal halves are impossible. Otherwise the target $W$ is half the total. A brute-force search considers taking or skipping each number. The same question (can the remaining items reach a particular sum?) occurs along many decision paths. Memoisation stores an answer for each pair of item index and remaining sum.
 
 For tabulation, let $D[i][c]$ mean that some subset of the first $i$ numbers has sum $c$. Start with $D[0][0]$ true and all other entries false. For a new value $x$, either leave it out (keep the previous row's answer at $c$) or take it (use the previous row's answer at $c-x$, if $c\geq x$). For [1,5,11,5], the target is 11. Instead of printing every false entry, list the sums that are true in each row.
