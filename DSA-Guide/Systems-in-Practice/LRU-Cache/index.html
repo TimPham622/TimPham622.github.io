@@ -63,7 +63,7 @@
 </tbody></table>
 <p>Reading key 1 changes its position without changing its value. When key 3 is inserted, key 2 is evicted because it was the least recently used entry. Updating key 1 changes its value and recency without creating another entry.</p>
 </div></section><p>The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every <code>GET</code> returns <code>MISSING</code>. We represent a missing value using <code>std::nullopt</code> in C++ and <code>None</code> in Python.</p>
-<h2 id="b-choosing-data-structures" class="section-heading"><span class="letter">B</span><span>Choosing data structures</span></h2><p>To implement the behaviour described above, we need to perform several internal operations.</p>
+<aside class="context-box" aria-label="Recency in operating systems"><p class="context-title">Recency in operating systems</p><p>The Linux kernel’s multi-generation LRU groups memory pages with similar access recency into generations. It uses these groups to help decide which pages to reclaim under memory pressure. This is a larger-scale relative of the cache eviction policy, rather than an implementation of the small linked-list cache in this lesson.</p><p class="context-reference"><a href="https://docs.kernel.org/next/mm/multigen_lru.html">Linux kernel documentation: Multi-Gen LRU</a></p></aside><h2 id="b-choosing-data-structures" class="section-heading"><span class="letter">B</span><span>Choosing data structures</span></h2><p>To implement the behaviour described above, we need to perform several internal operations.</p>
 <table>
 <thead>
 <tr>
