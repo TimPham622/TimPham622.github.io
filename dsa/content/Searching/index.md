@@ -9,27 +9,13 @@ Properties of entire collections can reduce the work an algorithm performs. A se
 
 ## A. Linear search
 
-For finding the value 5 in an unsorted array.
-
-~~~array
-{"values":[8,2,5,3]}
-~~~
-
-Examining the first value tells us that it is not the target, but gives us no information about the remaining positions. We must continue examining candidates.
-
-~~~array
-{"values":[8,2,5,3],"highlight":[0],"caption":"8 is not the target."}
-~~~
-
-~~~array
-{"values":[8,2,5,3],"highlight":[1],"caption":"2 is not the target."}
-~~~
+To find 5 in an unsorted array, we examine entries until the target is found. Examining 8 and 2 tells us that neither is the target, but gives us no information about the remaining positions.
 
 ~~~array
 {"values":[8,2,5,3],"highlight":[2],"caption":"5 is found at index 2."}
 ~~~
 
-This approach is called linear search. It examines entries one at a time until a match is found or there are no entries remaining.
+This approach is called linear search.
 
 ~~~pseudocode
 FUNCTION linear_search(a,x)
@@ -44,39 +30,15 @@ Returning `-1` indicates that the target is absent. If several entries equal the
 
 <!-- dsa-anchor: counting-the-work -->
 
-Let $n$ be the number of entries.
-
-| Situation | Number of comparisons |
-| --- | --- |
-| Target is the first entry | 1 |
-| Target is at index $i$ | $i+1$ |
-| Target is the last entry | $n$ |
-| Target is absent | $n$ |
-
-The best-case time complexity is $\Theta(1)$, worst-case time complexity is $\Theta(n)$, and the algorithm uses $O(1)$ auxiliary space because it only maintains the current index.
+Let $n$ be the number of entries. The search makes $i+1$ comparisons if the first match is at index $i$, and $n$ comparisons if the target is absent. The best-case time complexity is $\Theta(1)$, worst-case time complexity is $\Theta(n)$, and the algorithm uses $O(1)$ auxiliary space.
 
 <!-- dsa-anchor: using-additional-information -->
 
-Linear search makes no assumptions about the ordering of the array, where without additional information, examining one entry cannot tell us whether another entry contains the target. Fortunately, we have already studied data structures that provide useful guarantees.
-
-| Available structure | Information available |
-| --- | --- |
-| Unsorted array | No ordering guarantee |
-| Sorted array | Values occur in nondecreasing order |
-| Binary search tree | Subtrees satisfy an ordering rule |
-| Hash table | Keys determine where to look for entries |
-
-A sorted array provides enough information to eliminate entire ranges of candidates, this leads to binary search.
+Linear search makes no assumptions about the ordering of the array. A sorted array provides enough information to eliminate entire ranges of candidates, which leads to binary search.
 
 ## B. Binary search
 
-Now when the entries of an array are sorted in nondecreasing order, and we want to find the value 12:
-
-~~~array
-{"values":[1,3,5,7,9,12,15]}
-~~~
-
-Instead of beginning at the first entry, we examine the middle entry.
+The entries of an array are sorted in nondecreasing order, and we want to find the value 12. Instead of beginning at the first entry, we examine the middle entry.
 
 ~~~array
 {"values":[1,3,5,7,9,12,15],"highlight":[3],"caption":"The middle value is 7."}
@@ -109,23 +71,13 @@ We repeat the same reasoning within the remaining range.
 {"values":[1,3,5,7,9,12,15],"highlight":[5],"caption":"The new middle entry is 12, so the search succeeds."}
 ~~~
 
-This is binary search, where at each step, ordering allows us to eliminate approximately half of the remaining candidates.
+This is binary search: at each step, ordering allows us to eliminate approximately half of the remaining candidates.
 
 <!-- dsa-anchor: representing-the-search-interval -->
 
 ### The binary search algorithm
 
-We use two indices, `lo` and `hi`, to describe the remaining candidate positions. The interval is half-open:
-
-$$
-[lo,hi).
-$$
-
-The index `lo` is included, but `hi` is excluded. Initially, every array position is a candidate.
-
-$$
-lo=0,\qquad hi=n.
-$$
+We use two indices, `lo` and `hi`, to describe the remaining candidate positions. The interval is half-open, $[lo,hi)$: the index `lo` is included, but `hi` is excluded. Initially, $lo=0$ and $hi=n$.
 
 ~~~tikz A half-open search interval
 \begin{tikzpicture}
@@ -147,13 +99,7 @@ $$
 \end{tikzpicture}
 ~~~
 
-The number of remaining candidates is
-
-$$
-hi-lo.
-$$
-
-When `lo` equals `hi`, the interval is empty.
+The number of remaining candidates is $hi-lo$. When `lo` equals `hi`, the interval is empty.
 
 <!-- dsa-anchor: choosing-the-middle-position -->
 
@@ -163,49 +109,15 @@ $$
 mid=lo+\left\lfloor\frac{hi-lo}{2}\right\rfloor.
 $$
 
-This is mathematically equivalent to taking the floor of $(lo+hi)/2$. The difference-based expression avoids unnecessarily adding two potentially large indices in fixed-width integer arithmetic.
+This is equivalent to taking the floor of $(lo+hi)/2$ but avoids adding two potentially large indices in fixed-width integer arithmetic.
 
 <!-- dsa-anchor: eliminating-candidates -->
-
-There are three possible comparison results.
 
 | Comparison | Meaning | Action |
 | --- | --- | --- |
 | $a[mid]=x$ | The target has been found | Return `mid` |
 | $a[mid]<x$ | The target cannot occur at or before `mid` | `lo ← mid + 1` |
 | $a[mid]>x$ | The target cannot occur at or after `mid` | `hi ← mid` |
-
-~~~tikz The two possible interval reductions
-\begin{tikzpicture}
-  \begin{scope}
-    \foreach \i in {0,...,6}{
-      \ifnum\i>3
-        \node[dsa cell,dsa highlight] at (\i,0) {};
-      \else
-        \node[dsa cell,fill=gray!15] at (\i,0) {};
-      \fi
-    }
-
-    \node[above,font=\small] at (3,.6) {$a[mid]<x$};
-    \node[dsa index] at (3,-.65) {$mid$};
-    \node[dsa index] at (4,-1.2) {New $lo$};
-  \end{scope}
-
-  \begin{scope}[yshift=-3cm]
-    \foreach \i in {0,...,6}{
-      \ifnum\i<3
-        \node[dsa cell,dsa highlight] at (\i,0) {};
-      \else
-        \node[dsa cell,fill=gray!15] at (\i,0) {};
-      \fi
-    }
-
-    \node[above,font=\small] at (3,.6) {$a[mid]>x$};
-    \node[dsa index] at (3,-.65) {$mid$};
-    \node[dsa index] at (3,-1.2) {New $hi$};
-  \end{scope}
-\end{tikzpicture}
-~~~
 
 The middle position has already been examined, so it does not need to remain a candidate.
 
@@ -230,7 +142,7 @@ FUNCTION binary_search(a,x)
     RETURN -1
 ~~~
 
-Unlike linear search, this implementation does not necessarily return the first occurrence when duplicate values exist. It returns any matching position.
+Unlike linear search, this implementation does not necessarily return the first occurrence when duplicate values exist.
 
 <!-- dsa-anchor: why-binary-search-works -->
 
@@ -240,45 +152,23 @@ Unlike linear search, this implementation does not necessarily return the first 
 A loop invariant is a statement that is true before the first iteration of a loop and remains true after every iteration.
 :::
 
-For binary search, we maintain the following invariant: If the target exists in the array, at least one matching position remains within $[lo,hi)$. Initially, the interval contains every array position, so the invariant is true.
-
-Each comparison eliminates only positions that cannot contain the target. The invariant therefore remains true after every unsuccessful iteration. If we find the target, we return its position. If the interval becomes empty, the invariant tells us that the target cannot exist in the array.
+For binary search, we maintain the following invariant: if the target exists, at least one matching position remains within $[lo,hi)$. Initially, the interval contains every position. Each unsuccessful comparison eliminates only positions that cannot contain the target, so the invariant is preserved. If the interval becomes empty, the target cannot exist in the array.
 
 <!-- dsa-anchor: why-the-algorithm-terminates -->
 
-Every unsuccessful iteration reduces the number of remaining candidates, where both possible updates strictly decrease $hi-lo$. Since the interval length is a nonnegative integer, it cannot decrease indefinitely and eventually, the algorithm either finds the target or reaches an empty interval.
+Both possible updates strictly decrease the nonnegative integer $hi-lo$, so the algorithm must terminate.
 
 <!-- dsa-anchor: counting-the-work-2 -->
 
-Initially, there are $n$ candidate positions and unsuccessful comparison leaves at most half as many candidates as before.
-
-| Unsuccessful comparisons | Maximum remaining candidates |
-| ---: | --- |
-| 0 | $n$ |
-| 1 | $n/2$ |
-| 2 | $n/4$ |
-| 3 | $n/8$ |
-| $k$ | $n/2^k$ |
-
-For a positive $n$, reducing the search to at most one candidate requires
+Initially, there are $n$ candidate positions. After $k$ unsuccessful comparisons, at most $n/2^k$ remain. For positive $n$, we are guaranteed at most one remaining candidate once
 
 $$
-\frac{n}{2^k}\le 1.
-$$
-
-Rearranging,
-
-$$
-2^k\ge n.
-$$
-
-Taking logarithms gives
-
-$$
+\frac{n}{2^k}\le 1
+\quad\Longrightarrow\quad
 k\ge\log_2 n.
 $$
 
-At most one further comparison is needed. The worst-case time complexity is therefore $\Theta(\log n)$ for growing positive $n$, and the iterative implementation uses $O(1)$ auxiliary space.
+At most one further comparison is needed.
 
 | Algorithm | Best-case time | Worst-case time | Auxiliary space |
 | --- | --- | --- | --- |
@@ -293,15 +183,7 @@ Sorting an unsorted array solely to perform one binary search may require more w
 
 ## C. Searching for a boundary
 
-Finding any occurrence of a value is not always sufficient.
-
-Start with the sorted array
-
-~~~array
-{"values":[1,4,4,4,7]}
-~~~
-
-We want to determine how many times 4 occurs. An ordinary binary search may return any of the three matching positions. Instead, we need to identify where the matching values begin and where they end.
+For the sorted array `[1,4,4,4,7]`, an ordinary binary search may return any of the three occurrences of 4. To count them, we need to identify where the matching values begin and where they end.
 
 <!-- dsa-anchor: lower-and-upper-bounds -->
 
@@ -339,31 +221,11 @@ If no such index exists, the corresponding bound is $n$, one position beyond the
 \end{tikzpicture}
 ~~~
 
-The lower bound is 1 and the upper bound is 4.
-
-Every occurrence of 4 lies within the half-open interval
-
-$$
-[1,4).
-$$
-
-The number of occurrences is therefore
-
-$$
-4-1=3.
-$$
+The lower bound is 1 and the upper bound is 4. Every occurrence of 4 lies within $[1,4)$, giving $4-1=3$ occurrences.
 
 <!-- dsa-anchor: monotonic-predicates -->
 
-A predicate is a condition that evaluates to either true or false.
-
-Consider the predicate
-
-$$
-P(i)=(a[i]\ge x).
-$$
-
-For a sorted array and target 4, the predicate produces the following results.
+A predicate is a condition that evaluates to either true or false. For a sorted array, the predicate $P(i)=(a[i]\ge x)$ becomes true at the lower bound and remains true at every later position.
 
 ~~~tikz The predicate a[i] is greater than or equal to 4
 \begin{tikzpicture}
@@ -386,13 +248,9 @@ For a sorted array and target 4, the predicate produces the following results.
 \end{tikzpicture}
 ~~~
 
-Because the array is sorted, once the predicate becomes true, it remains true at every later position.
-
 ::: definition Monotonic predicate
 A predicate over an ordered search space is monotonic if its truth values can change at most once, either from false to true or from true to false.
 :::
-
-For a false-to-true predicate, the search space has the form
 
 ~~~tikz Finding the first true position
 \begin{tikzpicture}
@@ -410,8 +268,6 @@ For a false-to-true predicate, the search space has the form
 \end{tikzpicture}
 ~~~
 
-We can locate the boundary without evaluating every predicate value.
-
 <!-- dsa-anchor: finding-the-first-true-position -->
 
 Evaluate the predicate at `mid`. If it is false, the first true position must be strictly after `mid`. If it is true, the first true position may be `mid` itself or an earlier position.
@@ -421,22 +277,11 @@ Evaluate the predicate at `mid`. If it is false, the first true position must be
 | False | `lo ← mid + 1` |
 | True | `hi ← mid` |
 
-Notice the difference from exact binary search. A true result does not necessarily mean we have found the first true position. We must continue searching.
+Unlike exact binary search, a true result does not necessarily mean we have found the required boundary.
 
 <!-- dsa-anchor: the-boundary-invariant -->
 
-For boundary search, `lo` and `hi` describe possible boundary positions.
-
-We maintain the following facts:
-
-- Every array index before `lo` is known to be false.
-- Every array index at or after `hi` is known to be true.
-
-The boundary itself must therefore lie within the inclusive range $[lo,hi]$.
-
-Although we only examine array indices in $[lo,hi)$, the boundary is allowed to equal `hi`.
-
-This is why the update `hi ← mid` preserves `mid` as a possible answer.
+Every valid array index before `lo` is known to be false, and every valid index at or after `hi` is known to be true. The boundary itself must lie within the inclusive range $[lo,hi]$, even though we only evaluate indices in $[lo,hi)$.
 
 ~~~pseudocode
 FUNCTION first_true(n,P)
@@ -454,41 +299,15 @@ FUNCTION first_true(n,P)
     RETURN lo
 ~~~
 
-The predicate is evaluated only at valid indices from 0 through $n-1$.
-
-If every position is false, the algorithm returns $n$.
-
-If every position is true, it returns 0.
+If every position is false, the algorithm returns $n$. If every position is true, it returns 0.
 
 <!-- dsa-anchor: implementing-lower-bound -->
 
 ### Lower and upper bound algorithms
 
-For lower bound, the predicate is
-
-$$
-P(i)=(a[i]\ge x).
-$$
-
-~~~pseudocode
-FUNCTION lower_bound(a,x)
-    lo ← 0
-    hi ← LENGTH(a)
-
-    WHILE lo < hi
-        mid ← lo + FLOOR((hi-lo)/2)
-
-        IF a[mid] < x
-            lo ← mid + 1
-        ELSE
-            hi ← mid
-
-    RETURN lo
-~~~
+Both bounds use the same first-true algorithm. Lower bound uses $P(i)=(a[i]\ge x)$, so we move `lo` right when $a[mid]<x$.
 
 ::: example Finding the lower bound of 4
-
-For the array `[1,4,4,4,7]`, the search proceeds as follows.
 
 | `lo` | `hi` | `mid` | `a[mid]` | Update |
 | ---: | ---: | ---: | ---: | --- |
@@ -501,33 +320,9 @@ The search terminates when `lo = hi = 1`. The lower bound is index 1.
 
 <!-- dsa-anchor: implementing-upper-bound -->
 
-For upper bound, the predicate is
-
-$$
-P(i)=(a[i]>x).
-$$
-
-The algorithm differs only in its comparison.
-
-~~~pseudocode
-FUNCTION upper_bound(a,x)
-    lo ← 0
-    hi ← LENGTH(a)
-
-    WHILE lo < hi
-        mid ← lo + FLOOR((hi-lo)/2)
-
-        IF a[mid] ≤ x
-            lo ← mid + 1
-        ELSE
-            hi ← mid
-
-    RETURN lo
-~~~
+Upper bound differs only in its comparison: $P(i)=(a[i]>x)$, so we move `lo` right when $a[mid]\le x$.
 
 <!-- dsa-anchor: using-the-boundaries -->
-
-Once we know both bounds, we can answer several questions.
 
 | Question | Answer |
 | --- | --- |
@@ -553,38 +348,22 @@ The bounds check is necessary because lower bound may return $n$.
 
 ### Standard library support
 
-Both C++ and Python provide boundary-search operations.
-
 | Operation | C++ | Python |
 | --- | --- | --- |
 | Lower bound | `std::lower_bound` | `bisect_left` |
 | Upper bound | `std::upper_bound` | `bisect_right` |
 
-C++ returns an iterator into the searched range. Python returns an integer index. For arrays, vectors and Python lists, these searches take logarithmic time. Finding an insertion position takes logarithmic time, but inserting into the middle of an array-based collection may still require linear time to move existing entries.
+C++ returns an iterator into the searched range. Python returns an integer index. For arrays, vectors and Python lists, these searches take logarithmic time. Inserting at the returned position may still take linear time to move existing entries.
 
-The important idea is that binary search can find the boundary of any monotonic predicate, even when the predicate values have not been stored in an array.
+Binary search can find the boundary of any monotonic predicate, even when the predicate values have not been stored in an array.
 
 ## D. Searching a rotated sorted array
 
-Binary search normally relies on the entire search range being sorted. However, some arrays retain enough ordering to eliminate candidates even when they are no longer completely sorted.
-
 <!-- dsa-anchor: rotating-a-sorted-array -->
 
-### The rotated-array search
+<!-- dsa-anchor: the-rotated-array-search -->
 
-Consider the sorted array
-
-~~~array
-{"values":[1,2,4,6,8,9]}
-~~~
-
-Move the first three entries to the end, preserving their order.
-
-~~~array
-{"values":[6,8,9,1,2,4]}
-~~~
-
-The resulting array is called a rotated sorted array. It consists of two increasing sections separated by a rotation point.
+A rotated sorted array consists of two increasing sections separated by a rotation point. For example, moving the first three entries of `[1,2,4,6,8,9]` to the end produces the following array.
 
 ~~~tikz The two sorted sections of a rotated array
 \begin{tikzpicture}
@@ -607,73 +386,18 @@ An ordinary binary search cannot determine which half to discard using only a co
 
 <!-- dsa-anchor: identifying-the-sorted-half -->
 
-Assume that all values are distinct. We maintain the half-open candidate interval $[lo,hi)$ and calculate its middle index.
-
-If
-
-$$
-a[lo]\le a[mid],
-$$
-
-then the section from `lo` through `mid` is sorted.
-
-Otherwise, that section contains the rotation point, so the section from `mid` through `hi-1` must be sorted.
-
-~~~tikz Identifying which half remains sorted
-\begin{tikzpicture}
-  \begin{scope}
-    \foreach \i/\v in {0/6,1/8,2/9,3/10,4/1,5/2,6/4}{
-      \ifnum\i<4
-        \node[dsa cell,dsa highlight] at (\i,0) {\v};
-      \else
-        \node[dsa cell] at (\i,0) {\v};
-      \fi
-    }
-
-    \node[dsa index] at (0,-.65) {$lo$};
-    \node[dsa index] at (3,-.65) {$mid$};
-    \node[dsa index] at (6,-.65) {$hi-1$};
-
-    \node[above,font=\small] at (3,.6) {Left section is sorted};
-  \end{scope}
-
-  \begin{scope}[yshift=-2.5cm]
-    \foreach \i/\v in {0/8,1/9,2/1,3/2,4/4,5/6,6/7}{
-      \ifnum\i>2
-        \node[dsa cell,dsa highlight] at (\i,0) {\v};
-      \else
-        \node[dsa cell] at (\i,0) {\v};
-      \fi
-    }
-
-    \node[dsa index] at (0,-.65) {$lo$};
-    \node[dsa index] at (3,-.65) {$mid$};
-    \node[dsa index] at (6,-.65) {$hi-1$};
-
-    \node[above,font=\small] at (3,.6) {Right section is sorted};
-  \end{scope}
-\end{tikzpicture}
-~~~
-
-Once we identify a sorted section, we can use its endpoints to determine whether the target could belong to it.
+Assume that all values are distinct. In the half-open candidate interval $[lo,hi)$, if $a[lo]\le a[mid]$, the left section through `mid` is sorted. Otherwise, the right section from `mid` through `hi-1` must be sorted.
 
 <!-- dsa-anchor: choosing-which-half-to-search -->
 
-First, check whether the middle value equals the target. If it does not, determine which section is sorted.
+Once we identify a sorted section, we can use its endpoints to determine whether the target could belong to it.
 
-When the left section is sorted, the target can belong to it only if
+| Sorted section | Target belongs to it when |
+| --- | --- |
+| Left | $a[lo]\le x<a[mid]$ |
+| Right | $a[mid]<x\le a[hi-1]$ |
 
-$$
-a[lo]\le x<a[mid].
-$$
-
-When the right section is sorted, the target can belong to it only if
-
-$$
-a[mid]<x\le a[hi-1].
-$$
-
-If the target does not belong to the sorted section, we search the other section.
+First check whether the middle value equals the target. Otherwise, search the sorted section if the target lies within its range, or search the other section if it does not.
 
 <!-- dsa-anchor: the-algorithm-2 -->
 
@@ -704,19 +428,13 @@ FUNCTION rotated_search(a,x)
 
 ::: example Searching for 2
 
-Consider the array
+For the array `[6,8,9,1,2,4]`:
 
-~~~array
-{"values":[6,8,9,1,2,4]}
-~~~
-
-Initially, the candidate interval is $[0,6)$. The middle index is 3, containing 1. Since $6>1$, the right section must be sorted. The target 2 lies between 1 and 4, so we search the positions after the middle.
-
-~~~array
-{"values":[6,8,9,1,2,4],"highlight":[4,5],"caption":"The remaining candidate interval is [4,6)."}
-~~~
-
-The next middle index is 5, containing 4. The left section is sorted, and the target lies within its value range. We reduce the interval to $[4,5)$.
+| `lo` | `hi` | `mid` | Middle value | Decision |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 6 | 3 | 1 | Right section is sorted; `lo = 4` |
+| 4 | 6 | 5 | 4 | Left section is sorted; `hi = 5` |
+| 4 | 5 | 4 | 2 | Target found |
 
 ~~~array
 {"values":[6,8,9,1,2,4],"highlight":[4],"caption":"The target is found at index 4."}
@@ -725,47 +443,33 @@ The next middle index is 5, containing 4. The left section is sorted, and the ta
 
 <!-- dsa-anchor: complexity -->
 
-### Complexity and duplicates
+<!-- dsa-anchor: complexity-and-duplicates -->
 
-Identifying the sorted section requires only a constant number of comparisons. Every unsuccessful iteration still eliminates approximately half of the remaining candidates. The worst-case time complexity is $O(\log n)$ for growing positive $n$, and the auxiliary space complexity is $O(1)$.
+Every unsuccessful iteration eliminates approximately half of the remaining candidates, giving $O(\log n)$ worst-case time and $O(1)$ auxiliary space.
 
 <!-- dsa-anchor: what-changes-when-duplicates-are-allowed -->
 
-Distinct values are important because equal endpoints can hide the rotation point.
-
-For example, consider
-
-~~~array
-{"values":[1,1,1,3,1],"highlight":[0,2,4]}
-~~~
-
-The first, middle and last values are equal, but the array contains a rotation point. In this situation, endpoint comparisons may not provide enough information to eliminate half of the candidates. An algorithm can remove ambiguous equal endpoints and continue searching, but its worst-case time complexity may become $O(n)$. This illustrates an important principle: binary search depends on having enough information to eliminate candidates safely.
+Distinct values are important because equal endpoints can hide the rotation point, as in `[1,1,1,3,1]`. Removing ambiguous equal endpoints can be necessary, and the worst-case time may become $O(n)$.
 
 ## E. Binary search on the answer
 
-Binary search is not limited to array indices. It requires only an ordered search space and enough information to eliminate candidates. The possible answers do not need to be stored in an array. Our goal is to find the smallest integer satisfying a condition.
-
-If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers. This technique is called binary search on the answer.
+Binary search is not limited to array indices. If we can test whether a proposed answer works, and the test is monotonic, we can search for the boundary between unsuccessful and successful answers. This technique is called binary search on the answer.
 
 <!-- dsa-anchor: from-optimisation-to-feasibility -->
 
-### Feasibility and monotonicity
+<!-- dsa-anchor: feasibility-and-monotonicity -->
 
-A delivery service must transport packages in a fixed order.
+### Minimum feasible answer
+
+A delivery service must transport packages in a fixed order. The vehicle can make at most two trips. Packages cannot be split or reordered, and each trip must carry a consecutive group of packages. We want to determine the smallest vehicle capacity that allows every package to be delivered.
 
 ~~~array
 {"values":[3,2,2,4],"caption":"Package weights in delivery order."}
 ~~~
 
-The vehicle can make at most two trips. Packages cannot be split or reordered, and each trip must carry a consecutive group of packages. We want to determine the smallest vehicle capacity that allows every package to be delivered. This is an optimisation problem: we want to minimise the required capacity. Instead of trying to determine the optimal capacity directly, consider a simpler question.
-
-Given a particular capacity, can we deliver every package in at most two trips?
-
-This is a feasibility problem.
-
 <!-- dsa-anchor: testing-a-proposed-capacity -->
 
-Suppose the vehicle has capacity 5. We load packages in order until adding another package would exceed the capacity.
+For any proposed capacity, load packages in order until adding another would exceed the capacity. Capacity 5 requires three trips.
 
 ~~~tikz Delivering packages with capacity 5
 \begin{tikzpicture}
@@ -787,9 +491,7 @@ Suppose the vehicle has capacity 5. We load packages in order until adding anoth
 \end{tikzpicture}
 ~~~
 
-Three trips are required, so capacity 5 is insufficient.
-
-Now test capacity 6.
+Capacity 6 requires just two trips.
 
 ~~~tikz Delivering packages with capacity 6
 \begin{tikzpicture}
@@ -807,17 +509,9 @@ Now test capacity 6.
 \end{tikzpicture}
 ~~~
 
-Two trips are sufficient. Capacity 6 is feasible.
-
 <!-- dsa-anchor: why-the-predicate-is-monotonic -->
 
-Define the predicate
-
-$$
-P(c)=\text{capacity }c\text{ permits delivery within the trip limit}.
-$$
-
-If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule. The same groups of packages would still fit. Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
+Define the predicate $P(c)$ to be true if capacity $c$ permits delivery within the trip limit. If a particular capacity is sufficient, increasing the capacity cannot invalidate the existing delivery schedule. Therefore, once $P(c)$ becomes true, it remains true for every larger capacity.
 
 ~~~tikz The boundary between infeasible and feasible capacities
 \begin{tikzpicture}
@@ -836,35 +530,13 @@ If a particular capacity is sufficient, increasing the capacity cannot invalidat
 \end{tikzpicture}
 ~~~
 
-This is the same false-to-true pattern encountered in lower-bound searching. The difference is that evaluating the predicate now requires an algorithm rather than a single array comparison.
-
 <!-- dsa-anchor: choosing-the-initial-bounds -->
 
-### The minimum feasible answer algorithm
+<!-- dsa-anchor: the-minimum-feasible-answer-algorithm -->
 
-We need an interval guaranteed to contain the optimal capacity. The capacity must be at least the weight of the heaviest package. Otherwise, that package could never be transported.
-
-$$
-lo=\max(a).
-$$
-
-A capacity equal to the total weight is always sufficient because every package can be transported in one trip.
-
-$$
-hi=\sum_{i=0}^{n-1}a[i].
-$$
-
-For the example, the initial candidate interval is
-
-$$
-[4,11].
-$$
-
-Both endpoints are possible answer values, so we use an inclusive interval.
+The smallest possible capacity is the weight of the heaviest package, and the total weight is always sufficient. For the example, this gives the inclusive answer interval $[4,11]$.
 
 <!-- dsa-anchor: implementing-the-feasibility-test -->
-
-For a given capacity, load as many consecutive packages as possible into each trip. When the next package would exceed the capacity, begin a new trip.
 
 ~~~pseudocode
 FUNCTION can_ship(a,trip_limit,capacity)
@@ -884,13 +556,11 @@ FUNCTION can_ship(a,trip_limit,capacity)
     RETURN trips ≤ trip_limit
 ~~~
 
-This strategy minimises the number of trips for a fixed capacity. The first trip carries the longest possible prefix of the remaining packages. No valid schedule can transport more packages in its first trip. Applying the same reasoning to subsequent trips shows that this strategy progresses through the package sequence at least as far as any other valid schedule using the same number of trips.
-
-We will examine this type of reasoning more generally in Greedy algorithms.
+This strategy minimises the number of trips for a fixed capacity. Each trip carries the longest possible prefix of the remaining packages, so no other valid schedule using the same number of trips can progress further through the package sequence.
 
 <!-- dsa-anchor: finding-the-minimum-feasible-answer -->
 
-The predicate is false for insufficient capacities and true for sufficient capacities. We want the first true answer. If the middle capacity works, the optimal capacity is at most `mid`. Otherwise, the optimal capacity must be greater than `mid`.
+We want the first true answer. If the middle capacity works, the optimal capacity is at most `mid`. Otherwise, the optimal capacity must be greater than `mid`.
 
 ~~~pseudocode
 FUNCTION minimum_capacity(a,trip_limit)
@@ -923,62 +593,19 @@ The interval converges to capacity 6. This is the smallest feasible capacity.
 
 <!-- dsa-anchor: counting-the-work-3 -->
 
-Let $n$ be the number of packages and let
+Let $n$ be the number of packages, and $R=hi-lo+1$ the size of the initial candidate interval. Each feasibility test takes $O(n)$ time. Including the initial calculation of the bounds, the total time is $O(n(1+\log R))$, with $O(1)$ auxiliary space. For positive integer weights with total $S$, this is also $O(n\log(S+1))$.
 
-$$
-R=hi-lo+1
-$$
-
-be the size of the initial candidate interval.
-
-Each feasibility test examines at most $n$ packages, requiring $O(n)$ time. Binary search performs $O(\log R)$ feasibility tests when $R>1$.
-
-Including the initial calculation of the bounds, the total time complexity is
-
-$$
-O(n(1+\log R)).
-$$
-
-The auxiliary space complexity is $O(1)$. If $S$ is the total weight of the packages, then $R\le S$ for positive integer weights.
-
-We can also express the time complexity as
-
-$$
-O(n\log(S+1)).
-$$
-
-::: note
-The logarithmic factor depends on the range of possible answers, not directly on the number of array entries. The array contains package weights, while the search space contains possible vehicle capacities.
-:::
-
-## F. Maximum feasible answer
-
-Some optimisation problems ask for the largest feasible value rather than the smallest. In these problems, the predicate may be true for small values and false for larger values. We need to find the last true answer.
+<!-- dsa-anchor: f-maximum-feasible-answer -->
 
 <!-- dsa-anchor: maximising-the-minimum-distance -->
 
-### Distance feasibility and monotonicity
+<!-- dsa-anchor: distance-feasibility-and-monotonicity -->
 
-The baskets are at the following positions.
+### Maximum feasible answer
 
-~~~tikz Available basket positions
-\begin{tikzpicture}
-  \draw[dsa arrow] (.5,0)--(9.7,0);
+Some optimisation problems ask for the largest feasible value rather than the smallest. We want the last true answer.
 
-  \foreach \x in {1,...,9}{
-    \draw[dsa edge] (\x,-.1)--(\x,.1);
-    \node[dsa index] at (\x,-.45) {\x};
-  }
-
-  \foreach \x in {1,2,4,8,9}{
-    \node[dsa cell,minimum width=.6cm] at (\x,.6) {};
-  }
-\end{tikzpicture}
-~~~
-
-We want to place three balls into different baskets. Our objective is to maximise the smallest distance between any two placed balls.
-
-For example, placing balls at positions 1, 4 and 8 gives consecutive distances of 3 and 4.
+The baskets are at positions `[1,2,4,8,9]`. We want to place three balls into different baskets and maximise the smallest distance between any two placed balls. Placing balls at positions 1, 4 and 8 gives consecutive distances of 3 and 4.
 
 ~~~tikz A placement with minimum distance 3
 \begin{tikzpicture}
@@ -1005,13 +632,9 @@ For example, placing balls at positions 1, 4 and 8 gives consecutive distances o
 \end{tikzpicture}
 ~~~
 
-The minimum distance for this placement is 3.
-
-Can we achieve a larger minimum distance?
-
 <!-- dsa-anchor: testing-a-proposed-distance -->
 
-Suppose we require every pair of balls to be at least distance $d$ apart. Place the first ball at the earliest available basket. For each subsequent ball, choose the earliest basket that is at least distance $d$ from the previously placed ball. Choosing the earliest valid position leaves at least as much space for the remaining balls as choosing any later position. We can therefore determine feasibility by scanning the sorted positions once.
+For a required minimum distance $d$, place the first ball at the earliest available basket. Choose each subsequent basket as early as possible, at least distance $d$ from the previously placed ball. This leaves at least as much space for later balls as choosing any later position. Checking consecutive placed balls is sufficient because all other pairwise distances are at least as large.
 
 ~~~pseudocode
 FUNCTION can_place(positions,balls,distance)
@@ -1026,17 +649,9 @@ FUNCTION can_place(positions,balls,distance)
     RETURN count ≥ balls
 ~~~
 
-If the positions are sorted, checking the distances between consecutive placed balls is sufficient. Every nonconsecutive pair is separated by at least as much distance as the consecutive gaps between them.
-
 <!-- dsa-anchor: why-the-predicate-is-monotonic-2 -->
 
-Define
-
-$$
-P(d)=\text{at least the required number of balls can be placed}.
-$$
-
-If a placement satisfies a minimum distance of $d$, it also satisfies every smaller minimum distance. The same placement remains valid. Therefore, feasibility changes from true to false as the required distance increases.
+If a placement satisfies a minimum distance of $d$, it satisfies every smaller minimum distance. Feasibility therefore changes from true to false as the required distance increases.
 
 ~~~tikz The last feasible minimum distance
 \begin{tikzpicture}
@@ -1055,65 +670,19 @@ If a placement satisfies a minimum distance of $d$, it also satisfies every smal
 \end{tikzpicture}
 ~~~
 
-We want the last true answer.
-
 <!-- dsa-anchor: choosing-the-initial-bounds-2 -->
 
-### The maximum feasible answer algorithm
+<!-- dsa-anchor: the-maximum-feasible-answer-algorithm -->
 
-A minimum distance of zero is always feasible when there are enough baskets. No pair of baskets can be separated by more than the distance between the first and last positions.
-
-We can therefore begin with
-
-$$
-lo=0
-$$
-
-and
-
-$$
-hi=positions[n-1]-positions[0].
-$$
-
-For the example, the initial candidate interval is $[0,8]$.
+Zero is always feasible when there are enough baskets. The largest possible distance is bounded by the difference between the first and last sorted positions. The initial candidate interval in our example is $[0,8]$.
 
 <!-- dsa-anchor: updating-the-interval -->
 
-If the middle distance is feasible, it may be the optimal answer, or a larger distance may work.
-
-We update
-
-$$
-lo\gets mid.
-$$
-
-If the middle distance is infeasible, it cannot be the answer, and neither can any larger distance.
-
-We update
-
-$$
-hi\gets mid-1.
-$$
+If the middle distance is feasible, move `lo` to `mid`. Otherwise, set `hi ← mid - 1`.
 
 <!-- dsa-anchor: why-we-need-an-upper-midpoint -->
 
-Consider an interval containing only two possible answers.
-
-$$
-lo=3,\qquad hi=4.
-$$
-
-Using the lower midpoint gives
-
-$$
-mid=3.
-$$
-
-If 3 is feasible, the update `lo ← mid` leaves the interval unchanged. The next iteration would repeat exactly the same calculation. To guarantee progress, we instead round the midpoint upwards.
-
-$$
-mid=lo+\left\lceil\frac{hi-lo}{2}\right\rceil.
-$$
+Consider an interval containing only two possible answers, $lo=3$ and $hi=4$. Using the lower midpoint gives $mid=3$. If 3 is feasible, the update `lo ← mid` leaves the interval unchanged. To guarantee progress, round the midpoint upwards.
 
 ~~~tikz Lower and upper midpoints when two candidates remain
 \begin{tikzpicture}
@@ -1135,7 +704,7 @@ $$
 \end{tikzpicture}
 ~~~
 
-For integer arithmetic, the upper midpoint can be calculated as
+For integer arithmetic, the upper midpoint is
 
 $$
 mid=lo+\left\lfloor\frac{hi-lo+1}{2}\right\rfloor.
@@ -1171,22 +740,14 @@ For basket positions `[1,2,4,8,9]` and three balls:
 | 0 | 3 | 2 | Yes | `lo = 2` |
 | 2 | 3 | 3 | Yes | `lo = 3` |
 
-The maximum feasible minimum distance is 3. A placement at positions 1, 4 and 8 achieves this distance. A minimum distance of 4 is impossible because the earliest valid placements would be at positions 1 and 8, leaving no valid position for the third ball.
+The maximum feasible minimum distance is 3. A minimum distance of 4 is impossible because the earliest valid placements would be at positions 1 and 8, leaving no valid position for the third ball.
 :::
 
 <!-- dsa-anchor: complexity-2 -->
 
 ### Complexity and comparison
 
-Let $n$ be the number of baskets and let $D$ be the distance between the first and last basket positions. Each feasibility test requires $O(n)$ time. The candidate interval contains $D+1$ possible integer distances. Binary search therefore requires $O(\log(D+1))$ feasibility tests.
-
-If the positions must first be sorted, the total time complexity is
-
-$$
-O(n\log n+n\log(D+1)).
-$$
-
-If the positions are already sorted, the sorting term is unnecessary. The feasibility test and binary search themselves use $O(1)$ auxiliary space. Any additional storage required by sorting or copying the positions must be considered separately.
+Let $n$ be the number of baskets and $D$ the distance between the first and last positions. Each feasibility test takes $O(n)$ time, and the candidate interval contains $D+1$ integer distances. Including sorting, the time complexity is $O(n\log n+n(1+\log(D+1)))$. The sorting term is unnecessary if the input is already sorted. The feasibility test and binary search themselves use $O(1)$ auxiliary space, excluding any sorting or copying.
 
 <!-- dsa-anchor: comparing-the-two-boundary-searches -->
 
@@ -1198,23 +759,14 @@ If the positions are already sorted, the sorting term is unnecessary. The feasib
 | True result | `hi ← mid` | `lo ← mid` |
 | False result | `lo ← mid + 1` | `hi ← mid - 1` |
 
-Both algorithms maintain an interval containing the optimal answer. Both eliminate approximately half of the candidate values at each iteration. The direction of the predicate determines which endpoint moves.
-
 ::: rule Binary search on the answer
 
-Before applying binary search to an optimisation problem:
-
-1. Define the ordered range of possible answers.
-2. Develop a feasibility test for one proposed answer.
-3. Establish why the predicate is monotonic.
-4. Decide whether to find the first true or last true answer.
-5. Choose initial bounds that contain the optimal answer.
-6. Ensure every iteration strictly reduces the search interval.
-
-A predicate that changes from false to true and then back to false cannot be searched using these templates.
+Define the ordered range of possible answers, develop a feasibility test, and establish why the predicate is monotonic. Decide which boundary to find and choose initial bounds containing the optimum. Every iteration must strictly reduce the interval. A predicate that changes from false to true and then back to false cannot be searched using these templates.
 :::
 
-## G. Implementations
+<!-- dsa-anchor: g-implementations -->
+
+## F. Implementations
 
 The following implementations correspond to the algorithms developed throughout this lesson.
 
