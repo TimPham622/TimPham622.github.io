@@ -39,6 +39,19 @@ Equal black counts alone would not be enough to keep the tree balanced. We could
 
 Missing children are conceptual black leaves. We can represent them with the usual null pointers or references rather than allocating additional nodes. In the example above, all paths from 8 to a missing child have the same black count. The same must also be true when starting at any other node, such as 4.
 
+~~~context
+{
+  "title": "Two colours and balanced trees",
+  "paragraphs": [
+    "In 1978, Leo Guibas and Robert Sedgewick published a framework that described balanced search trees using two colours. It related several balancing techniques and developed update algorithms that could rebalance trees while descending toward a leaf."
+  ],
+  "reference": {
+    "label": "Guibas and Sedgewick: A dichromatic framework for balanced trees (1978)",
+    "url": "https://sedgewick.io/wp-content/themes/sedgewick/papers/1978Dichromatic.pdf"
+  }
+}
+~~~
+
 ## B. Height and the black-node count
 
 We can now use the colour rules to see why the height of a red-black tree is logarithmic.

@@ -235,6 +235,21 @@ Choosing $A$ creates three possible branches. Choosing $B$ creates only one. A u
 
 If there are $e$ empty cells, each recursive level has at most nine possible choices. A crude upper bound on the search time is $O(9^e)$. For a standard nine-by-nine board, finding an empty cell and checking a candidate both require bounded work. The recursive stack contains at most $e+1$ calls, giving $O(e)$ auxiliary stack space. Constraint checking and better choice ordering can reduce the number of explored states considerably.
 
+~~~context
+{
+  "title": "Sudoku as a constraint puzzle",
+  "image": "sudoku",
+  "caption": "GNOME Sudoku, a desktop implementation of the number-placement puzzle.",
+  "paragraphs": [
+    "A completed Sudoku must satisfy three sets of restrictions at once: rows, columns and the smaller boxes must contain distinct digits. The same rules that constrain a player’s choices define which candidate moves a backtracking solver can reject immediately."
+  ],
+  "reference": {
+    "label": "GNOME Sudoku: game rules",
+    "url": "https://teams.pages.gitlab.gnome.org/Websites/help.gnome.org/gnome-sudoku/rules.html"
+  }
+}
+~~~
+
 ## C. Best-first search
 
 In graph searching, we maintained a collection of discovered vertices waiting to be explored. The data structure used for this collection determined the exploration order.

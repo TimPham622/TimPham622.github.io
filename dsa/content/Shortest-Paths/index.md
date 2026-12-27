@@ -153,6 +153,21 @@ Relaxation tells us how to improve a distance estimate. It does not tell us whic
 | Dijkstra | Explore vertices in increasing tentative distance. |
 | Bellman–Ford | Repeatedly relax every edge. |
 
+~~~context
+{
+  "title": "Planning journeys with several transport modes",
+  "image": "route-planner",
+  "caption": "OpenTripPlanner displaying a proposed journey on a map.",
+  "paragraphs": [
+    "OpenTripPlanner builds a transport network from street data and public-transport timetables. A journey may involve walking to a stop, boarding a scheduled vehicle and changing routes. The choice of route therefore depends on departure times and transfers as well as the distance between locations."
+  ],
+  "reference": {
+    "label": "OpenTripPlanner documentation",
+    "url": "https://docs.opentripplanner.org/en/latest/"
+  }
+}
+~~~
+
 ## B. Dijkstra's algorithm
 
 BFS uses a queue to process vertices in increasing distance from the starting vertex. This works because traversing any edge increases the distance by exactly one. When edges have different weights, vertices discovered earlier may have greater distances than vertices discovered later. We therefore need a different rule for selecting the next vertex. Dijkstra's algorithm repeatedly selects the vertex with the smallest tentative distance.

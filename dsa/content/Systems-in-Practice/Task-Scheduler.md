@@ -96,6 +96,19 @@ When a task is completed, we decrease the remaining in-degree of every task that
 
 Kahn's algorithm already gives us the dependency behaviour we need. The only part we need to change is how we choose between multiple ready tasks.
 
+~~~context
+{
+  "title": "Data-processing workflows",
+  "paragraphs": [
+    "Apache Airflow represents workflows as directed acyclic graphs of tasks. Dependencies determine when a task can run, and worker processes perform the work. A workflow can also specify retries and other execution conditions, so its dependency graph separates what the tasks do from how those tasks are coordinated."
+  ],
+  "reference": {
+    "label": "Apache Airflow documentation: DAGs",
+    "url": "https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html"
+  }
+}
+~~~
+
 ## C. Choosing the next task
 
 In Kahn's algorithm, we used a FIFO queue to store vertices with no remaining incoming edges. This is sufficient when we only need to find a valid topological ordering.

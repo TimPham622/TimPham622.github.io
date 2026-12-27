@@ -151,6 +151,19 @@ Each of these operations takes constant time because it reads only the current n
 The AVL rule compares subtree heights, not the number of nodes in each subtree. An AVL tree does not have to be complete or perfect, and its two subtrees do not have to contain equal numbers of nodes.
 :::
 
+~~~context
+{
+  "title": "The name AVL",
+  "paragraphs": [
+    "AVL trees take their name from Georgy Adelson-Velsky and Evgenii Landis, whose 1962 paper described a method of organising information in a balanced search tree. The method maintains balance as keys are added, rather than rebuilding the whole collection after each insertion."
+  ],
+  "reference": {
+    "label": "Adelson-Velsky and Landis: An algorithm for organising information (1962)",
+    "url": "https://www.mathnet.ru/php/archive.phtml?jrnid=dan&option_lang=eng&paperid=26964&wshow=paper"
+  }
+}
+~~~
+
 ## B. Rotations
 
 A rotation changes the connections between nodes without changing the sorted order of their keys. We can use rotations to shorten a heavy branch while preserving the binary search tree rule.

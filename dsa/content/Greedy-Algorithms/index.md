@@ -439,6 +439,19 @@ An optimal allocation must use available higher-density material before lower-de
 
 Sorting takes $O(n\log n)$ time. Examining the sorted items takes $O(n)$ time. The scan requires only the remaining capacity and accumulated value, so it uses $O(1)$ auxiliary space apart from sorting. We assume positive item weights, nonnegative values and nonnegative capacity.
 
+~~~context
+{
+  "title": "Greedy choices in data compression",
+  "paragraphs": [
+    "David Huffman’s 1952 coding method builds a binary code by repeatedly joining the two least frequent symbols or groups. Under the usual prefix-code model, the resulting assignment minimises the average code length for the given frequencies. This is a greedy algorithm whose correctness depends on the structure of the coding problem."
+  ],
+  "reference": {
+    "label": "Huffman: A method for the construction of minimum-redundancy codes (1952)",
+    "url": "https://doi.org/10.1109/JRPROC.1952.273898"
+  }
+}
+~~~
+
 ## D. When greedy fails
 
 The correctness of a greedy algorithm depends on the choices permitted by the problem. A rule that works under one set of constraints may fail when those constraints change.

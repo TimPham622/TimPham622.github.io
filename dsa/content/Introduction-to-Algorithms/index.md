@@ -7,6 +7,21 @@ description: Understand why the steps we choose matter when solving a problem.
 
 An algorithm is a precise procedure for solving a problem or completing a task. In the preceding chapters, we studied data structures and the operations they support. Arrays provide indexed access, hash tables support key-based lookup, and trees allow us to organise information through branching relationships. The focus here is on solving problems with these structures. The choice of data structure and the choice of algorithm are closely related. Organising information in a particular way can make some algorithms possible and others more efficient.
 
+~~~context
+{
+  "title": "Mechanical instructions",
+  "image": "jacquard-cards",
+  "caption": "Punched cards on a Jacquard loom at the Museum of Science and Industry, Manchester.",
+  "paragraphs": [
+    "Long before electronic computers, the Jacquard loom used a sequence of punched cards to control which threads were lifted on each pass. Changing the cards changed the woven pattern without changing the machine itself."
+  ],
+  "reference": {
+    "label": "Science Museum Group: Jacquard hand loom",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8405056/jacquard-hand-loom"
+  }
+}
+~~~
+
 ## A. Why the steps matter
 
 Different algorithms can solve the same problem while performing very different amounts of work.

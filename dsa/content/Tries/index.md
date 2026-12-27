@@ -62,6 +62,19 @@ NODE
 
 The [Trees chapter](/DSA-Guide/Trees/) provides the branching structure, while the [Hash Tables chapter](/DSA-Guide/Hash-Tables/) provides a way to associate characters with child nodes. For a small fixed alphabet, we can also store children in an array indexed by character.
 
+~~~context
+{
+  "title": "Why it is called a trie",
+  "paragraphs": [
+    "Edward Fredkin introduced the name in a 1960 paper. He intended the word to sound like the ending of retrieval, so the original pronunciation is the same as tree. Many programmers instead say try to distinguish this structure from other trees."
+  ],
+  "reference": {
+    "label": "NIST Dictionary of Algorithms and Data Structures: trie",
+    "url": "https://xlinux.nist.gov/dads/HTML/trie.html"
+  }
+}
+~~~
+
 ## B. Inserting and searching
 
 I'd insert a word by starting at the root and following one child per character, creating the child whenever it doesn't already exist. Once we've processed the last character, mark that node terminal. If the word was already present, our set of words hasn't changed.

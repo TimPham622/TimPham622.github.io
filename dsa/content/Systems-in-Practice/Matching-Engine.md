@@ -106,6 +106,21 @@ Each trade records:
 
 If the incoming order cannot be completely filled, its remaining quantity is added to the order book. Order IDs must be unique. Prices and quantities must be positive integers, and the side must be either buy or sell. The engine retains previously accepted IDs, even after their orders have been completely filled.
 
+~~~context
+{
+  "title": "Price and arrival time at an exchange",
+  "image": "frankfurt-exchange",
+  "caption": "Inside the Frankfurt Stock Exchange, Germany.",
+  "paragraphs": [
+    "The Xetra market model specifies price–time priority during ordinary continuous trading. Incoming orders are checked against the opposite side of the order book and may execute in full or in part. The published matching rule specifies behaviour; it does not prescribe the internal data structures used by the exchange."
+  ],
+  "reference": {
+    "label": "Deutsche Börse: Xetra market model, continuous trading",
+    "url": "https://www.xetra.com/resource/blob/4209810/f7de0c70add5281e323d151e8a53fb5e/data/T7_Release_13.1_-_Market_Model%20_Xetra.pdf#page=19"
+  }
+}
+~~~
+
 ## B. Representing the order book
 
 Before choosing data structures, consider the operations our matching engine needs to perform.

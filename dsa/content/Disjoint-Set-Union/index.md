@@ -472,6 +472,19 @@ The parent and size arrays require $\Theta(n)$ storage. The recursive find opera
 
 Try [VisuAlgo union-find](https://visualgo.net/en/ufds).
 
+~~~context
+{
+  "title": "An almost constant operation",
+  "paragraphs": [
+    "Robert Tarjan’s 1975 analysis of set union established bounds involving a function related to the inverse Ackermann function. It grows so slowly that the distinction from constant amortised time is rarely visible at practical input sizes, but the precise mathematical bound still matters."
+  ],
+  "reference": {
+    "label": "Tarjan: Efficiency of a good but not linear set union algorithm (1975)",
+    "url": "https://collaborate.princeton.edu/en/publications/efficiency-of-a-good-but-not-linear-set-union-algorithm/"
+  }
+}
+~~~
+
 ## D. Maintaining connectivity
 
 Start with an undirected graph containing six vertices and no edges. We add edges one at a time. Whenever an edge connects vertices in different components, those components merge. Whenever an edge connects vertices already in the same component, the component partition remains unchanged. We can represent each edge addition using a union operation.

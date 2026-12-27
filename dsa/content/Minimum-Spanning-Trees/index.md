@@ -90,6 +90,21 @@ These are different optimisation problems.
 
 A minimum spanning tree need not preserve the shortest path between any particular pair of vertices. If the graph is disconnected, no spanning tree exists. We can instead find a minimum spanning forest, containing a minimum spanning tree for each connected component.
 
+~~~context
+{
+  "title": "An early spanning-tree problem",
+  "image": "boruvka",
+  "caption": "Otakar Borůvka (1899–1995), photographed in 1981.",
+  "paragraphs": [
+    "In 1926, Otakar Borůvka published an early solution to the minimum spanning tree problem, motivated in part by economical construction of electrical networks. His algorithm predates both Kruskal’s and Prim’s best-known spanning-tree algorithms."
+  ],
+  "reference": {
+    "label": "Nešetřil, Milková and Nešetřilová: Otakar Borůvka on minimum spanning tree problem",
+    "url": "https://www.cs.mun.ca/~kol/courses/6901-f16/boruvka-nmn.pdf"
+  }
+}
+~~~
+
 ## B. The cut property
 
 In [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/), we established that a greedy choice is safe when it can be included in an optimal solution without undoing earlier choices. For minimum spanning trees, we use the boundaries between groups of vertices to identify safe edges.

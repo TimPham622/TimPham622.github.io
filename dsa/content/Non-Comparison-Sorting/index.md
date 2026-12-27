@@ -477,6 +477,21 @@ The intermediate arrays can be discarded after each pass, so the peak additional
 Radix sort does not have linear running time independently of the key representation. If the number of digits grows, the number of passes grows with it. The implementation in this chapter assumes nonnegative integer keys.
 :::
 
+~~~context
+{
+  "title": "Sorting without comparing cards",
+  "image": "punch-card-sorter",
+  "caption": "An IBM 080 punched-card sorter, with numbered receiving compartments for the cards.",
+  "paragraphs": [
+    "An electromechanical punched-card sorter read a selected position on each card and directed it to the corresponding receiving compartment. By gathering the cards in compartment order and repeating the process from the least significant digit towards the most significant digit, operators could sort numeric keys without pairwise comparisons."
+  ],
+  "reference": {
+    "label": "IBM: An introduction to punched-card data processing",
+    "url": "https://bitsavers.computerhistory.org/pdf/ibm/punchedCard/Training/F20-0074_An_Introduction_to_IBM_Punched_Card_Data_Processing.pdf#page=14"
+  }
+}
+~~~
+
 ## C. Bucket sort
 
 Counting sort assigns each possible integer key its own counter. Bucket sort instead divides a range of values into smaller intervals. Each interval contains a collection of entries that can be sorted independently.

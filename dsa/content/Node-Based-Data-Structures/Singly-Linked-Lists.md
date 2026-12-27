@@ -44,6 +44,22 @@ As we insert and remove nodes, certain properties must remain true:
 - Following `next` references from `head` visits exactly $n$ distinct nodes before reaching `NONE`.
 
 These properties are called **representation invariants**. They describe the conditions that must hold for our representation to describe a valid singly linked list. When we implement an operation, we must ensure that these properties still hold after the operation finishes. Before examining how to modify a list, we first look at how to read its entries using the connections between nodes.
+
+~~~context
+{
+  "title": "Lists in Lisp",
+  "image": "mccarthy",
+  "caption": "John McCarthy, the creator of Lisp, after a lecture at the University at Buffalo in 2006.",
+  "paragraphs": [
+    "Lisp makes linked structures part of its basic representation of expressions. A cons cell has two components: its first value and a second reference, which can lead to the rest of a list. The language’s cons operation can add a value at the beginning by creating a new cell without copying the remaining list."
+  ],
+  "reference": {
+    "label": "Common Lisp HyperSpec: CONS",
+    "url": "https://www.lispworks.com/documentation/HyperSpec/Body/f_cons.htm"
+  }
+}
+~~~
+
 ## B. Reading and searching
 
 As shown in the [Arrays chapter](/DSA-Guide/Arrays/), we can access an array entry directly when we know its index. In a linked list, an index describes a node's position in the sequence, but does not tell us where that node is stored.

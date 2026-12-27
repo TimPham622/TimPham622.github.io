@@ -224,6 +224,22 @@ Python's `and` and `or` operators return one of their operands rather than neces
 :::
 
 These operations let us select and modify individual bits.
+
+~~~context
+{
+  "title": "Boolean algebra and switching circuits",
+  "image": "shannon",
+  "caption": "Claude Shannon, who connected Boolean algebra with the design of switching circuits.",
+  "paragraphs": [
+    "Claude Shannon showed how Boolean algebra could describe networks of electrical switches and relays. Logical operations could therefore be designed and simplified mathematically instead of working through every possible physical arrangement of switches."
+  ],
+  "reference": {
+    "label": "MIT archive: A symbolic analysis of relay and switching circuits",
+    "url": "https://dspace.mit.edu/entities/publication/2dffdeb7-2862-4575-8a8e-b29fb59319e5"
+  }
+}
+~~~
+
 ## C. Shifts and masks
 
 <!-- dsa-anchor: left-shifts -->

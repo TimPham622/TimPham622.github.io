@@ -205,6 +205,21 @@ This gives $\Theta(n^2)$ directly. A fixed multiplier or a lower-order term does
 Big O is not a synonym for worst case, and Big Omega is not a synonym for best case. We can describe any best-case, worst-case or average-case operation count using any of these bounds. Section I develops that distinction.
 :::
 
+~~~context
+{
+  "title": "Standardising asymptotic notation",
+  "image": "knuth",
+  "caption": "Donald Knuth, whose 1976 article advocated consistent asymptotic notation for algorithm analysis.",
+  "paragraphs": [
+    "In a 1976 article, Donald Knuth argued for separate notation for upper bounds, lower bounds and bounds that agree up to constant factors. His concern was that using Big O to express a lower bound could make the meaning of a complexity statement ambiguous."
+  ],
+  "reference": {
+    "label": "Knuth, Big Omicron and big Omega and big Theta (1976)",
+    "url": "https://danluu.com/knuth-big-o.pdf"
+  }
+}
+~~~
+
 ## C. Constant and linear time
 
 Constant work stays fixed; linear work grows proportionally with input size.

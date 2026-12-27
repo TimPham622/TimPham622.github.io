@@ -182,6 +182,19 @@ Binary search requires a sorted array with efficient indexed access. The recursi
 Sorting an unsorted array solely to perform one binary search may require more work than a linear search. Binary search is particularly useful when the array is already sorted or when we need to perform many searches.
 :::
 
+~~~context
+{
+  "title": "Card catalogues",
+  "paragraphs": [
+    "Before searchable digital catalogues, libraries used organised drawers of index cards. The US Copyright Office maintained cards recording information such as authors, titles and registration numbers; its virtual catalogue now provides scans of records from 1870 to 1977. An organised collection makes it possible to narrow a search rather than examine every record."
+  ],
+  "reference": {
+    "label": "US Copyright Office: Virtual Card Catalog",
+    "url": "https://www.copyright.gov/vcc/"
+  }
+}
+~~~
+
 ## C. Searching for a boundary
 
 For the sorted array `[1,4,4,4,7]`, an ordinary binary search may return any of the three occurrences of 4. To count them, we need to identify where the matching values begin and where they end.

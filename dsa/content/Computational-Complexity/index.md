@@ -259,6 +259,21 @@ $$
 
 This is why NP-complete problems are studied together. Finding a polynomial-time algorithm for any one of them would resolve the P versus NP question.
 
+~~~context
+{
+  "title": "The birth of NP-completeness",
+  "image": "cook",
+  "caption": "Stephen Cook, recipient of the 1982 ACM Turing Award.",
+  "paragraphs": [
+    "Stephen Cook’s 1971 paper established the result now known as the Cook–Levin theorem, linking Boolean satisfiability to the class NP through polynomial-time reductions. Cook received the ACM Turing Award in 1982 for contributions to computational complexity."
+  ],
+  "reference": {
+    "label": "ACM Turing Award oral history: Stephen Cook",
+    "url": "https://amturing.acm.org/pdf/CookTuringTranscript.pdf"
+  }
+}
+~~~
+
 ## D. Boolean satisfiability
 
 The Boolean satisfiability problem, usually called SAT, asks whether a Boolean formula can be made true. We can use the logical operations introduced in [Bit manipulation](/DSA-Guide/Bit-Manipulation/). A Boolean variable can take one of two values: true or false. A literal is either a variable or its negation.

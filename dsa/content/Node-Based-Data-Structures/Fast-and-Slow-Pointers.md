@@ -175,6 +175,19 @@ For our example, the references move through the following positions:
 Both references meet at $C$, the cycle entry. Since detecting the cycle takes linear time and locating its entry requires at most one additional linear traversal, the overall time complexity remains $O(n)$, where $n$ is the number of distinct reachable nodes. The algorithm maintains only a fixed number of references, so its auxiliary space complexity is $\Theta(1)$.
 
 
+~~~context
+{
+  "title": "Cycles in number theory",
+  "paragraphs": [
+    "Cycle detection is not limited to explicitly stored linked lists. Pollard’s rho method for integer factorisation generates a sequence of residues by repeatedly applying a function. Detecting collisions in related modular sequences helps the method discover factors, so a cycle can be useful information rather than an error."
+  ],
+  "reference": {
+    "label": "Wolfram MathWorld: Pollard rho factorisation method",
+    "url": "https://mathworld.wolfram.com/PollardRhoFactorizationMethod.html"
+  }
+}
+~~~
+
 ## D. Implementations
 
 The examples use non-owning connections between separately stored nodes. This avoids a recursive destructor following a cycle forever. These functions do not change the connections.

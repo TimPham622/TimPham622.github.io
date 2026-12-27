@@ -33,6 +33,21 @@ If we replace that entry with 20 in the last instruction, the length would not c
 An empty array has no valid positions. The last position of a nonempty array is `LENGTH(A) - 1`. Python also permits negative indices such as `-1` for the last item; our shared pseudocode uses nonnegative indices.
 :::
 
+~~~context
+{
+  "title": "Random-access memory before silicon",
+  "image": "core-memory",
+  "caption": "A magnetic-core memory plane from an IBM mainframe, with ferrite rings arranged in a grid.",
+  "paragraphs": [
+    "Early computers stored bits in grids of tiny magnetic rings. Each ring could represent one bit through its magnetic state, and a particular bit could be selected without reading every preceding bit. Magnetic-core memory made random access practical before semiconductor memory became widespread."
+  ],
+  "reference": {
+    "label": "Computer History Museum: the introduction of core memory",
+    "url": "https://www.computerhistory.org/storageengine/whirlwind-computer-debuts-core-memory/"
+  }
+}
+~~~
+
 ## B. Reading every value
 
 To add all readings, visit every value. This is called traversal. 

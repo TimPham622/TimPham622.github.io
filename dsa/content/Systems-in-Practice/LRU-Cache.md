@@ -44,6 +44,19 @@ Reading key 1 changes its position without changing its value. When key 3 is ins
 The capacity is a nonnegative integer. A cache with capacity zero stores no entries, so every `GET` returns `MISSING`. We represent a missing value using `std::nullopt` in C++ and `None` in Python.
 
 
+~~~context
+{
+  "title": "Recency in operating systems",
+  "paragraphs": [
+    "The Linux kernel’s multi-generation LRU groups memory pages with similar access recency into generations. It uses these groups to help decide which pages to reclaim under memory pressure. This is a larger-scale relative of the cache eviction policy, rather than an implementation of the small linked-list cache in this lesson."
+  ],
+  "reference": {
+    "label": "Linux kernel documentation: Multi-Gen LRU",
+    "url": "https://docs.kernel.org/next/mm/multigen_lru.html"
+  }
+}
+~~~
+
 ## B. Choosing data structures
 
 To implement the behaviour described above, we need to perform several internal operations.

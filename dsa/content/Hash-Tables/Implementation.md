@@ -72,6 +72,19 @@ Python keys must be hashable; for example, integers, strings and tuples of hasha
 
 For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant. Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
 
+~~~context
+{
+  "title": "Why a string hash can change",
+  "paragraphs": [
+    "By default, Python adds an unpredictable salt to the hashes of strings and bytes. The hash of a given string is stable during one interpreter process but need not match its hash in a different process. This makes deliberately constructing many colliding keys more difficult; it is also a reason not to use Python’s ordinary hash values as permanent identifiers."
+  ],
+  "reference": {
+    "label": "Python data model: __hash__",
+    "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__"
+  }
+}
+~~~
+
 <!-- dsa-anchor: c-c-implementations -->
 
 ## C. Standard library examples

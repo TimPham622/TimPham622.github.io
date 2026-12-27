@@ -346,6 +346,19 @@ Time remains $\Theta(n)$, but auxiliary storage becomes $\Theta(1)$ under fixed-
 
 Memoisation discovers the required states through recursive calls. Tabulation requires us to determine a suitable evaluation order ourselves. Both approaches solve the same recurrence.
 
+~~~context
+{
+  "title": "The origin of dynamic programming",
+  "paragraphs": [
+    "Richard Bellman introduced the term while studying decisions made in stages at RAND in the early 1950s. His work included problems where the state of a system and the choice made at one stage determine the options at the next. The same idea of relating adjacent stages appears in the recurrences used here."
+  ],
+  "reference": {
+    "label": "SIAM: Dynamic programming",
+    "url": "https://epubs.siam.org/doi/10.1137/1.9781611977370.ch11"
+  }
+}
+~~~
+
 ## D. Designing states and transitions
 
 In the staircase problem, the recurrence was relatively easy to identify. For other problems, determining the state and its dependencies requires more thought. Before writing an implementation, establish the following.
