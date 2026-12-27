@@ -1,6 +1,7 @@
 ---
 title: Array worked problems
 order: 90
+description: Apply array patterns to interview problems.
 ---
 
 These problems apply two pointers, sliding windows and cumulative information to arrays.

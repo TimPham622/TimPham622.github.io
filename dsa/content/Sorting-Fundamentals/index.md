@@ -1,7 +1,7 @@
 ---
 title: Sorting fundamentals
 group: Algorithms
-order: 14
+order: 140
 description: Understand sorting, stability and the elementary selection, bubble and insertion sort algorithms.
 ---
 
@@ -661,5 +661,3 @@ The elementary algorithms remain useful for understanding comparisons, swaps, sh
 Selection, bubble and insertion sort establish an ordering through repeated passes over an array. Their worst-case running times are quadratic.
 
 In the next chapter, we will examine how dividing a collection into smaller problems, partitioning values and using heaps can reduce the amount of work required.
-
-Continue to [Efficient sorting](/DSA-Guide/Efficient-Sorting/).

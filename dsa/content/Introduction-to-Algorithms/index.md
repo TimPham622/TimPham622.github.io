@@ -1,7 +1,7 @@
 ---
 title: Algorithms
 group: Algorithms
-order: 12
+order: 110
 description: Understand why the steps we choose matter when solving a problem.
 ---
 

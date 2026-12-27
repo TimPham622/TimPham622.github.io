@@ -1,6 +1,7 @@
 ---
 title: Tree worked problems
 order: 90
+description: Apply traversal, height, balance and ordered searches to tree problems.
 ---
 
 These problems apply tree traversal, height, balance and ordered searches.
@@ -88,6 +89,11 @@ FUNCTION inorder(root)
     RETURN result
 ~~~
 
+<!-- dsa-anchor: complexity -->
+
+Complexity
+Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h+1)$, excluding the output array.
+
 <!-- dsa-anchor: c-17 -->
 
 C++17
@@ -139,10 +145,6 @@ class Solution:
         return result
 ~~~
 
-<!-- dsa-anchor: complexity -->
-
-Complexity
-Every node is pushed and popped once. Time is $O(n)$ and auxiliary space is $O(h+1)$, excluding the output array.
 :::
 
 <!-- dsa-anchor: e-maximum-depth-of-binary-tree -->
@@ -212,6 +214,11 @@ FUNCTION max_depth(node)
     RETURN 1 + MAX(left_depth, right_depth)
 ~~~
 
+<!-- dsa-anchor: complexity-2 -->
+
+Complexity
+Every node is visited once. The time is $\Theta(n)$ for a non-empty tree. The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
+
 <!-- dsa-anchor: c-17-2 -->
 
 C++17
@@ -250,10 +257,6 @@ class Solution:
         return 1 + max(left_depth, right_depth)
 ~~~
 
-<!-- dsa-anchor: complexity-2 -->
-
-Complexity
-Every node is visited once. The time is $\Theta(n)$ for a non-empty tree. The deepest sequence of recursive calls follows a root-to-leaf path, so auxiliary space is $O(h+1)$.
 :::
 
 <!-- dsa-anchor: f-balanced-binary-tree -->
@@ -348,6 +351,13 @@ FUNCTION is_balanced(root)
     RETURN checked_height(root) ≠ -1
 ~~~
 
+<!-- dsa-anchor: complexity-3 -->
+
+Complexity
+Each visited node is processed once. The worst-case time is $O(n)$.
+
+The recursive calls require $O(h+1)$ auxiliary space. The algorithm may terminate earlier if it discovers an unbalanced subtree. This is a postorder computation: information from both child subtrees is used to determine the result for their parent.
+
 <!-- dsa-anchor: c-17-3 -->
 
 C++17
@@ -416,12 +426,6 @@ class Solution:
         return self.checked_height(root) != -1
 ~~~
 
-<!-- dsa-anchor: complexity-3 -->
-
-Complexity
-Each visited node is processed once. The worst-case time is $O(n)$.
-
-The recursive calls require $O(h+1)$ auxiliary space. The algorithm may terminate earlier if it discovers an unbalanced subtree. This is a postorder computation: information from both child subtrees is used to determine the result for their parent.
 :::
 
 <!-- dsa-anchor: g-search-in-a-binary-search-tree -->
@@ -468,6 +472,11 @@ FUNCTION search(node, target)
     RETURN NONE
 ~~~
 
+<!-- dsa-anchor: complexity-4 -->
+
+Complexity
+The search follows a single path. Time is $O(h+1)$ and auxiliary space is $O(1)$. A balanced tree guarantees logarithmic search time. However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is $O(n)$.
+
 <!-- dsa-anchor: c-17-4 -->
 
 C++17
@@ -511,10 +520,6 @@ class Solution:
         return None
 ~~~
 
-<!-- dsa-anchor: complexity-4 -->
-
-Complexity
-The search follows a single path. Time is $O(h+1)$ and auxiliary space is $O(1)$. A balanced tree guarantees logarithmic search time. However, the problem does not guarantee that the supplied tree is balanced, so its worst-case search time is $O(n)$.
 :::
 
 <!-- dsa-anchor: h-range-sum-of-bst -->
@@ -585,6 +590,25 @@ FUNCTION range_sum(node, low, high)
     RETURN total
 ~~~
 
+<!-- dsa-anchor: complexity-5 -->
+
+Complexity
+The algorithm visits the matching nodes and nodes along the boundary search paths.
+
+For $k$ matching keys, time is
+
+$$
+O(h+1+k).
+$$
+
+If the tree is balanced, this becomes
+
+$$
+O(\log(n+1)+k).
+$$
+
+The worst-case time is $O(n)$ because every key may belong to the range. The recursive calls require $O(h+1)$ auxiliary space. Unlike range reporting, we do not need to allocate an array containing the matching keys.
+
 <!-- dsa-anchor: c-17-5 -->
 
 C++17
@@ -642,22 +666,4 @@ class Solution:
         return total
 ~~~
 
-<!-- dsa-anchor: complexity-5 -->
-
-Complexity
-The algorithm visits the matching nodes and nodes along the boundary search paths.
-
-For $k$ matching keys, time is
-
-$$
-O(h+1+k).
-$$
-
-If the tree is balanced, this becomes
-
-$$
-O(\log(n+1)+k).
-$$
-
-The worst-case time is $O(n)$ because every key may belong to the range. The recursive calls require $O(h+1)$ auxiliary space. Unlike range reporting, we do not need to allocate an array containing the matching keys.
 :::

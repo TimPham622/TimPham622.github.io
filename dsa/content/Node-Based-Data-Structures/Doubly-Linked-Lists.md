@@ -530,18 +530,13 @@ The methods demonstrate alternative implementations of the same ADTs. In real ap
 
 <!-- dsa-anchor: g-worked-problems -->
 
-Continue to [Linked list worked problems](/DSA-Guide/Node-Based-Data-Structures/Applications/).
-
 <!-- dsa-anchor: 206-reverse-linked-list -->
-
-[Reverse Linked List](/DSA-Guide/Node-Based-Data-Structures/Applications/#a-206-reverse-linked-list)
 
 <!-- dsa-anchor: 21-merge-two-sorted-lists -->
 
-[Merge Two Sorted Lists](/DSA-Guide/Node-Based-Data-Structures/Applications/#b-21-merge-two-sorted-lists)
-
 <!-- dsa-anchor: 876-middle-of-the-linked-list -->
 
-[Middle of the Linked List](/DSA-Guide/Node-Based-Data-Structures/Applications/#c-876-middle-of-the-linked-list)
+Continue to [Linked list worked problems](/DSA-Guide/Node-Based-Data-Structures/Applications/).
+
 
 The [Hash Tables chapter](/DSA-Guide/Hash-Tables/) now combines indexed storage with collections of entries. Separate chaining can use linked lists as buckets, although our teaching implementation uses resizable arrays inside each bucket.

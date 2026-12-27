@@ -1,7 +1,8 @@
 ---
 title: Sorting worked problems
 group: Algorithms
-order: 17
+order: 170
+description: Apply comparison and non-comparison sorting and selection techniques.
 ---
 
 These problems apply merging, rank selection and grouping by value.

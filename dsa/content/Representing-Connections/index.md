@@ -1,7 +1,7 @@
 ---
 title: Representing connections
 group: Algorithms
-order: 18
+order: 180
 description: Represent graphs using edge lists, adjacency matrices and adjacency lists, and compare their time and storage requirements.
 ---
 
@@ -254,7 +254,8 @@ For example:
 
 <!-- dsa-anchor: properties-of-the-matrix -->
 
-### Representation, operations and complexity
+<!-- dsa-anchor: representation-operations-and-complexity -->
+
 
 Since the graph is undirected, every connection appears in both directions.
 
@@ -421,7 +422,8 @@ The outer array contains one position for each vertex. Each inner array contains
 
 <!-- dsa-anchor: constructing-the-adjacency-list -->
 
-### Adjacency list operations and storage
+<!-- dsa-anchor: adjacency-list-operations-and-storage -->
+
 
 Begin with an independent empty list for each vertex. For every undirected edge $(u,v)$, append $v$ to the neighbours of $u$ and append $u$ to the neighbours of $v$.
 
@@ -828,7 +830,9 @@ All three representations describe the same graph. Their differences arise from 
 
 <!-- dsa-anchor: sparse-and-dense-graphs -->
 
-### Graph density and storage
+<!-- dsa-anchor: graph-density-and-storage -->
+
+### Comparing storage and operation costs
 
 How many edges can a graph contain?
 
@@ -917,7 +921,8 @@ These are counts of stored entries rather than exact byte measurements. The actu
 
 <!-- dsa-anchor: comparing-operations -->
 
-### Operation costs and choosing a representation
+<!-- dsa-anchor: operation-costs-and-choosing-a-representation -->
+
 
 | Operation | Edge list | Adjacency matrix | Adjacency list |
 | --- | --- | --- | --- |

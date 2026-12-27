@@ -1,7 +1,8 @@
 ---
 title: Graphs and graph searching
 group: Algorithms
-order: 23
+order: 190
+description: Traverse graphs with BFS and DFS, find components, detect cycles and order acyclic graphs.
 ---
 
 [Representing connections](/DSA-Guide/Representing-Connections/) explains how graphs store relationships between objects. Graph algorithms explore those relationships.

@@ -90,6 +90,19 @@ FUNCTION STARTS_WITH(prefix)
     RETURN FOLLOW(prefix) ≠ null
 ~~~
 
+<!-- dsa-anchor: complexity -->
+
+Complexity
+Let $L$ be the length of the word or prefix.
+
+| Operation | Time |
+| --- | --- |
+| Insertion | $O(L)$ |
+| Exact membership | $O(L)$ |
+| Prefix membership | $O(L)$ |
+
+The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize. If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root. With a fixed alphabet, total storage is $O(N+1)$.
+
 <!-- dsa-anchor: c-17 -->
 
 C++17
@@ -195,18 +208,6 @@ class Trie:
         return self.follow(prefix) is not None
 ~~~
 
-<!-- dsa-anchor: complexity -->
-
-Complexity
-Let $L$ be the length of the word or prefix.
-
-| Operation | Time |
-| --- | --- |
-| Insertion | $O(L)$ |
-| Exact membership | $O(L)$ |
-| Prefix membership | $O(L)$ |
-
-The Python bounds assume expected constant-time dictionary operations. The C++ insertion bound is amortised because the node array may occasionally resize. If $N$ is the number of distinct non-empty prefixes stored, the trie contains $N+1$ nodes, including the root. With a fixed alphabet, total storage is $O(N+1)$.
 :::
 
 ## B. 211. Design Add and Search Words Data Structure
@@ -314,6 +315,19 @@ FUNCTION match(node, pattern, i)
 ~~~
 
 Every recursive call consumes one character. The search ends when the pattern is exhausted or no matching branch remains.
+
+<!-- dsa-anchor: complexity-2 -->
+
+Complexity
+Let $L$ be the pattern length and $d$ be the number of dots. Without wildcards, the search follows a single path and takes $O(L)$ time. With wildcards, each dot can introduce up to 26 possible branches.
+
+A general upper bound is
+
+$$
+O(L\cdot 26^d).
+$$
+
+However, the algorithm only explores branches that actually exist. If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet. The actual cost depends on the stored words, the pattern and whether a match is found early. The recursive call stack requires $O(L)$ auxiliary space. Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
 
 <!-- dsa-anchor: c-17-2 -->
 
@@ -429,18 +443,6 @@ class WordDictionary:
         return self.match(self.root, word, 0)
 ~~~
 
-<!-- dsa-anchor: complexity-2 -->
-
-Complexity
-Let $L$ be the pattern length and $d$ be the number of dots. Without wildcards, the search follows a single path and takes $O(L)$ time. With wildcards, each dot can introduce up to 26 possible branches.
-
-A general upper bound is
-
-$$
-O(L\cdot 26^d).
-$$
-
-However, the algorithm only explores branches that actually exist. If the trie contains $N$ nodes, the search visits at most $N$ nodes, giving another upper bound of $O(N)$ for a fixed alphabet. The actual cost depends on the stored words, the pattern and whether a match is found early. The recursive call stack requires $O(L)$ auxiliary space. Insertion retains the $O(L)$ bound from the previous problem, subject to the same lookup and resizing assumptions.
 :::
 
 ## C. 648. Replace Words
@@ -520,6 +522,19 @@ FUNCTION replace_words(dictionary, sentence)
 
     RETURN result joined with spaces
 ~~~
+
+<!-- dsa-anchor: complexity-3 -->
+
+Complexity
+Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence. Constructing the trie takes $O(D)$ time. Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
+
+The total time is
+
+$$
+O(D+S).
+$$
+
+The trie requires $O(D+1)$ space for a fixed alphabet. Constructing the result requires up to $O(S)$ additional space. The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
 
 <!-- dsa-anchor: c-17-3 -->
 
@@ -655,16 +670,4 @@ class Solution:
         return " ".join(result)
 ~~~
 
-<!-- dsa-anchor: complexity-3 -->
-
-Complexity
-Let $D$ be the total number of characters in the dictionary and $S$ be the length of the sentence. Constructing the trie takes $O(D)$ time. Processing the sentence takes $O(S)$ time because each word is examined at most once along its character path.
-
-The total time is
-
-$$
-O(D+S).
-$$
-
-The trie requires $O(D+1)$ space for a fixed alphabet. Constructing the result requires up to $O(S)$ additional space. The Python bounds assume expected constant-time dictionary operations. The C++ construction bound accounts for node-array growth amortised over all insertions.
 :::

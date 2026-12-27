@@ -1,6 +1,7 @@
 ---
 title: Dynamic programming worked problems
 order: 90
+description: Apply recurrences, memoisation and tabulation to worked problems.
 ---
 
 These problems use dynamic programming to count solutions, maximise values or test feasibility.

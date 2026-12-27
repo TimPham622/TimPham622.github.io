@@ -1,7 +1,7 @@
 ---
 title: Implementing hash tables
 order: 30
-description: Implement integer-key maps with separate chaining and linear probing, then learn the concise standard library API.
+description: Use the standard library API, then implement integer-key maps with separate chaining and linear probing.
 ---
 
 Separate chaining and linear probing are two ways of resolving collisions in a hash map. Both implementations provide the same operations, despite organising their entries differently. The lesson also covers the standard library maps and sets that we normally use when solving problems.
@@ -72,9 +72,138 @@ Python keys must be hashable; for example, integers, strings and tuples of hasha
 
 For example, a C++ `map` may list numeric keys in increasing order. An `unordered_map` does not promise that order. A Python `dict` remembers the order in which keys were added, but that is not the same as sorting them. If a problem asks only whether a key exists, the order is often irrelevant. Reference: [C++ unordered_map](https://en.cppreference.com/w/cpp/container/unordered_map), [C++ unordered_set](https://en.cppreference.com/w/cpp/container/unordered_set), [Python dictionary and set documentation](https://docs.python.org/3/library/stdtypes.html).
 
-## C. C++ implementations
+<!-- dsa-anchor: c-c-implementations -->
 
-### Separate chaining
+## C. Standard library examples
+
+<!-- dsa-anchor: using-the-standard-library -->
+
+C++17
+
+Standard library containers let us use hash maps without managing buckets, probe sequences or resizing ourselves.
+
+The following example demonstrates the common operations available in `unordered_map` and `unordered_set`.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    unordered_map<int, string> lockers;
+
+    // Insert and update a key.
+    lockers[12] = "A31";
+    lockers[12] = "A50";
+
+    // Check whether a key exists.
+    auto it = lockers.find(12);
+~~~
+
+~~~cpp-test
+    assert(it != lockers.end());
+    assert(it->second == "A50");
+    assert(lockers.find(19) == lockers.end());
+    assert(lockers.size() == 1);
+~~~
+
+~~~cpp-continue
+    // Visit each key-value pair.
+    for (const auto& [key, value] : lockers) {
+        cout << key << ": " << value << '\n';
+    }
+
+    lockers.erase(12);
+
+    unordered_set<int> seen;
+
+    // Adding an existing element does not create a duplicate.
+    seen.insert(12);
+    seen.insert(12);
+~~~
+
+~~~cpp-test
+    assert(lockers.empty());
+    assert(seen.size() == 1);
+    assert(seen.count(12) != 0);
+~~~
+
+~~~cpp-continue
+    seen.erase(12);
+~~~
+
+~~~cpp-test
+    assert(seen.empty());
+~~~
+
+~~~cpp-continue
+}
+~~~
+
+The standard library containers provide the map and set operations directly. When solving a problem, we can concentrate on what information needs to be stored rather than how the hash table manages that information.
+
+<!-- dsa-anchor: using-the-standard-library-2 -->
+
+Python
+
+Python provides dictionaries and sets, so we do not normally need to implement the underlying hash table ourselves.
+
+The following example performs the same operations as our C++ standard library example.
+
+~~~python
+lockers = {}
+
+# Insert and update a key.
+lockers[12] = "A31"
+lockers[12] = "A50"
+~~~
+
+~~~python-test
+assert lockers.get(12) == "A50"
+assert 19 not in lockers
+assert lockers.get(19, "missing") == "missing"
+assert len(lockers) == 1
+~~~
+
+~~~python-continue
+# Visit each key-value pair.
+for key, value in lockers.items():
+    print(key, value)
+
+lockers.pop(12, None)
+
+seen = set()
+
+# Adding an existing element does not create a duplicate.
+seen.add(12)
+seen.add(12)
+~~~
+
+~~~python-test
+assert not lockers
+assert len(seen) == 1
+assert 12 in seen
+~~~
+
+~~~python-continue
+seen.discard(12)
+~~~
+
+~~~python-test
+assert not seen
+~~~
+
+
+We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
+
+When solving problems, we normally use the standard library implementations.
+
+<!-- dsa-anchor: d-python-implementations -->
+
+## D. Implementations
+
+### C++17
+
+#### Separate chaining
 
 Separate chaining stores entries with the same home index in a shared bucket. We can represent each bucket using a `vector` of key-value pairs, and the table itself using a `vector` of these buckets.
 | Field or method | Purpose |
@@ -165,7 +294,7 @@ public:
 };
 ~~~
 
-### Linear probing
+#### Linear probing
 
 Unlike separate chaining, linear probing stores at most one entry in each array position. Each slot therefore needs to record whether it is `EMPTY`, `LIVE` or `DELETED`. We distinguish the number of live entries from the number of positions that have been used. We need both counts to determine when the table should be rebuilt.
 
@@ -307,75 +436,11 @@ public:
 };
 ~~~
 
-
-### Using the standard library
-
-Standard library containers let us use hash maps without managing buckets, probe sequences or resizing ourselves.
-
-The following example demonstrates the common operations available in `unordered_map` and `unordered_set`.
-
-~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    unordered_map<int, string> lockers;
-
-    // Insert and update a key.
-    lockers[12] = "A31";
-    lockers[12] = "A50";
-
-    // Check whether a key exists.
-    auto it = lockers.find(12);
-~~~
-
-~~~cpp-test
-    assert(it != lockers.end());
-    assert(it->second == "A50");
-    assert(lockers.find(19) == lockers.end());
-    assert(lockers.size() == 1);
-~~~
-
-~~~cpp-continue
-    // Visit each key-value pair.
-    for (const auto& [key, value] : lockers) {
-        cout << key << ": " << value << '\n';
-    }
-
-    lockers.erase(12);
-
-    unordered_set<int> seen;
-
-    // Adding an existing element does not create a duplicate.
-    seen.insert(12);
-    seen.insert(12);
-~~~
-
-~~~cpp-test
-    assert(lockers.empty());
-    assert(seen.size() == 1);
-    assert(seen.count(12) != 0);
-~~~
-
-~~~cpp-continue
-    seen.erase(12);
-~~~
-
-~~~cpp-test
-    assert(seen.empty());
-~~~
-
-~~~cpp-continue
-}
-~~~
-
-The standard library containers provide the map and set operations directly. When solving a problem, we can concentrate on what information needs to be stored rather than how the hash table manages that information.
-
-## D. Python implementations
+### Python
 
 The Python implementations follow the same designs as the C++ implementations, using lists and tuples to represent the underlying storage.
 
-### Separate chaining
+#### Separate chaining
 
 We represent each entry as a tuple containing a key and its associated value. Each bucket is a list of these tuples, and the hash table itself is a list of buckets.
 
@@ -534,7 +599,7 @@ assert m.get(4) is None
 `put` calculates the home index again before appending a new entry. If `_grow` has changed the capacity, the key may belong to a different bucket. During `_grow`, we append existing entries directly to their new buckets rather than calling `put`. These keys are already distinct, and redistributing them does not change the number of stored entries.
 
 The tests check that collisions do not prevent us from retrieving individual keys, updating an existing value does not increase the size, and entries remain accessible after deletion and resizing.
-### Linear probing
+#### Linear probing
 
 Two unique objects distinguish the empty and deleted states from a live tuple. Python's modulo with a positive divisor already returns a nonnegative remainder.
 
@@ -622,60 +687,6 @@ class ProbingMap:
         self.n -= 1
         return True
 ~~~
-
-### Using the standard library
-
-Python provides dictionaries and sets, so we do not normally need to implement the underlying hash table ourselves.
-
-The following example performs the same operations as our C++ standard library example.
-
-~~~python
-lockers = {}
-
-# Insert and update a key.
-lockers[12] = "A31"
-lockers[12] = "A50"
-~~~
-
-~~~python-test
-assert lockers.get(12) == "A50"
-assert 19 not in lockers
-assert lockers.get(19, "missing") == "missing"
-assert len(lockers) == 1
-~~~
-
-~~~python-continue
-# Visit each key-value pair.
-for key, value in lockers.items():
-    print(key, value)
-
-lockers.pop(12, None)
-
-seen = set()
-
-# Adding an existing element does not create a duplicate.
-seen.add(12)
-seen.add(12)
-~~~
-
-~~~python-test
-assert not lockers
-assert len(seen) == 1
-assert 12 in seen
-~~~
-
-~~~python-continue
-seen.discard(12)
-~~~
-
-~~~python-test
-assert not seen
-~~~
-
-
-We have now seen how the same map ADT can be implemented using different collision resolution strategies. Although their underlying storage differs, both implementations provide the same behaviour to the rest of the program.
-
-When solving problems, we normally use the standard library implementations.
 
 ## E. Choosing what to remember
 

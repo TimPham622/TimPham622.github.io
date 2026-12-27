@@ -1,7 +1,8 @@
 ---
 title: Probabilistic data structures
 group: Advanced topics
-order: 30
+order: 260
+description: Study Bloom filters, HyperLogLog and skip lists, including their accuracy and costs.
 ---
 
 In the [Hash tables chapter](/DSA-Guide/Hash-Tables/), we obtained expected constant-time operations by assuming that keys were distributed sufficiently well and that the load factor remained bounded. Regardless of the number of collisions, our maps and sets retained the original keys and returned exact answers. We will now examine how randomly choosing a hash function can justify some of those performance assumptions, and how hashing allows us to retain less information when exact answers are unnecessary.

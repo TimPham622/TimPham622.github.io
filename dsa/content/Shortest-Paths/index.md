@@ -1,7 +1,8 @@
 ---
 title: Shortest paths
 group: Algorithms
-order: 25
+order: 210
+description: Find weighted shortest paths with relaxation, Dijkstra’s algorithm and Bellman–Ford.
 ---
 
 Breadth-first search finds paths containing the fewest edges, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/). When edges have different weights, the path containing the fewest edges may no longer be the cheapest. We must instead compare the total weights of different routes. In this chapter, we develop two algorithms for finding shortest paths from a starting vertex: Dijkstra's algorithm and Bellman–Ford. Dijkstra's algorithm applies the permanent-choice reasoning introduced in [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/). Bellman–Ford allows distance estimates to improve repeatedly.
@@ -37,7 +38,8 @@ The cheapest path contains more edges than either of the other paths. Breadth-fi
 
 <!-- dsa-anchor: path-costs -->
 
-### Path costs and tentative distances
+<!-- dsa-anchor: path-costs-and-tentative-distances -->
+
 
 For a path
 
@@ -157,7 +159,8 @@ BFS uses a queue to process vertices in increasing distance from the starting ve
 
 <!-- dsa-anchor: from-a-queue-to-a-priority-queue -->
 
-### How Dijkstra works
+<!-- dsa-anchor: how-dijkstra-works -->
+
 
 A queue processes vertices in their order of discovery. A minimum-priority queue processes entries according to their priorities. For Dijkstra's algorithm, the priority of a vertex is its tentative distance.
 
@@ -414,7 +417,9 @@ Dijkstra can also be implemented without a heap by scanning all unsettled vertic
 
 Dijkstra's algorithm relies on being able to finalise a vertex's distance permanently. Negative edge weights remove that guarantee. Bellman–Ford instead allows every distance estimate to improve repeatedly. Rather than selecting the next vertex using a priority queue, it repeatedly examines the entire edge list.
 
-### Repeated relaxation
+<!-- dsa-anchor: repeated-relaxation -->
+
+### Relaxation and negative cycles
 
 Relaxing an edge from $u$ to $v$ attempts the update
 
@@ -510,7 +515,8 @@ Repeating the same relaxations cannot produce a different result. The algorithm 
 
 <!-- dsa-anchor: negative-cycles -->
 
-### Negative cycles and the algorithm
+<!-- dsa-anchor: negative-cycles-and-the-algorithm -->
+
 
 ::: definition Negative cycle
 A negative cycle is a directed cycle whose total edge weight is negative.
@@ -603,7 +609,8 @@ The algorithm uses an edge list because each pass examines every edge rather tha
 
 The most appropriate shortest-path algorithm depends on the properties of the graph. Different assumptions allow us to process vertices and edges in different orders.
 
-### Shortest paths in a DAG
+<!-- dsa-anchor: shortest-paths-in-a-dag -->
+
 
 A directed acyclic graph has a topological ordering. Every edge points from an earlier vertex in the ordering to a later vertex.
 

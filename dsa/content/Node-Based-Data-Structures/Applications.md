@@ -1,6 +1,7 @@
 ---
 title: Linked list worked problems
 order: 90
+description: Apply linked-list operations and detect cycles with fast and slow pointers.
 ---
 
 These problems apply linked-list traversal, reference changes and fast and slow pointers.

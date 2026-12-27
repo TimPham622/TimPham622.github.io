@@ -1,7 +1,7 @@
 ---
 title: Node-based data structures
 group: Data structures
-order: 6
+order: 60
 description: Understand linked storage, references and singly and doubly linked lists.
 ---
 
@@ -131,12 +131,5 @@ The process of systematically visiting the entries of a data structure is called
 ~~~
 
 As shown in the [Stacks, queues and ADTs chapter](/DSA-Guide/Stacks-and-Queues/), an abstract data type describes behaviour independently of implementation. Linked storage gives us another way to implement these familiar structures.
-
-| Lesson | Purpose |
-|---|---|
-| [Singly linked lists](/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/) | Organise and modify a sequence using forward connections. |
-| [Doubly linked lists](/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/) | Examine how connections in both directions affect operations. |
-| [Fast and slow pointers](/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/) | Use multiple references to reason about the structure of a list. |
-| [Linked list worked problems](/DSA-Guide/Node-Based-Data-Structures/Applications/) | Apply linked-list operations and detect cycles. |
 
 Nodes do not have to form a linear sequence. By allowing nodes to have several connections, we can also represent trees and graphs. The principles of references and traversal will remain useful when we study these structures.

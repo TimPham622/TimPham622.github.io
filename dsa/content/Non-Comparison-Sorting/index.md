@@ -1,7 +1,7 @@
 ---
 title: Non-comparison sorting
 group: Algorithms
-order: 16
+order: 160
 description: Understand how counting sort, radix sort and bucket sort use information about keys to reduce sorting work.
 ---
 

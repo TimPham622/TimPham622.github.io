@@ -1,6 +1,7 @@
 ---
 title: Searching worked problems
 order: 90
+description: Apply boundary searches and binary search on feasible answers.
 ---
 
 These problems distinguish searching for a value, searching for a boundary and searching for a feasible answer.

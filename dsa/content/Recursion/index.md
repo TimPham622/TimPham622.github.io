@@ -1,7 +1,7 @@
 ---
 title: Recursion
 group: Data structures
-order: 5
+order: 50
 description: Solve smaller versions of a problem, understand call frames and analyse recursive algorithms.
 ---
 
@@ -46,12 +46,5 @@ Every chain of recursive calls must eventually reach a stopping condition for th
 ~~~
 
 The [Stacks and Queues lesson](/DSA-Guide/Stacks-and-Queues/) established the last-in, first-out ordering of stacks. This chapter explains how that ordering applies to unfinished function calls. The [Algorithm Analysis chapter](/DSA-Guide/Algorithm-Analysis/) introduced the cost of recursive examples; here we derive and implement the technique itself.
-
-| Lesson | Purpose |
-| --- | --- |
-| [Understanding recursion](/DSA-Guide/Recursion/Understanding-Recursion/) | Base cases, smaller problems, returning values and termination |
-| [The call stack](/DSA-Guide/Recursion/Call-Stack/) | Call frames, suspended execution, unwinding and iterative alternatives |
-| [Recursive algorithms](/DSA-Guide/Recursion/Recursive-Algorithms/) | Recurrences, branching, divide and conquer and memoisation |
-| [Recursion worked problems](/DSA-Guide/Recursion/Applications/) | Apply recursive algorithms to interview problems |
 
 Recursion is an algorithmic technique, introduced here alongside the data structures it helps us use. The later linked-list, tree and graph lessons build on it. Dynamic programming will extend the idea of reusing answers to smaller problems.

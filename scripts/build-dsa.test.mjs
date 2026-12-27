@@ -873,6 +873,49 @@ test('shared header invariant rejects missing, duplicated and misplaced headers'
   );
 });
 
+test('canonical guide pages follow the chapter structure conventions', async () => {
+  const content = new URL('../dsa/content/', import.meta.url);
+  const chapterOrders = [];
+  async function visit(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const file = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+      if (entry.isDirectory()) {
+        await visit(file);
+        continue;
+      }
+      if (!entry.name.endsWith('.md')) continue;
+      const route = file.pathname.slice(content.pathname.length);
+      const source = await readFile(file, 'utf8');
+      const [, metadata, body] = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source);
+      if (/^redirect:/m.test(metadata)) continue;
+      assert.match(metadata, /^description:\s*\S.*$/m, route);
+      if (/^[^/]+\/index\.md$/.test(route)) {
+        const order = /^order: (\d+)$/m.exec(metadata);
+        assert.ok(order, route);
+        chapterOrders.push(Number(order[1]));
+      }
+      const prose = body.replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, '');
+      assert.doesNotMatch(prose, /^\| Lesson\s*\|/m, route);
+      const sections = [...prose.matchAll(/^## (.+)$/gm)];
+      for (const [i, section] of sections.entries()) {
+        assert.ok(section[1].startsWith(String.fromCharCode(65 + i) + '. '), route);
+        if (/^[A-Z]\. Implementations$/.test(section[1])) {
+          const end = sections[i + 1]?.index ?? prose.length;
+          const implementation = prose.slice(section.index, end);
+          const cpp = implementation.search(/^### C\+\+17$/m);
+          const python = implementation.search(/^### Python$/m);
+          assert.ok(cpp >= 0 && python > cpp, route);
+        }
+      }
+    }
+  }
+  await visit(content);
+  assert.deepEqual(
+    chapterOrders.sort((a, b) => a - b),
+    chapterOrders.map((_, i) => (i + 1) * 10),
+  );
+});
+
 test('LeetCode worked problems use consistent dedicated pages and closed solutions', async () => {
   const content = new URL('../dsa/content/', import.meta.url);
   const harnesses = JSON.parse(
@@ -896,6 +939,16 @@ test('LeetCode worked problems use consistent dedicated pages and closed solutio
         route,
       );
       const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+      for (const [, solution] of body.matchAll(/^::: solution Solution\n([\s\S]*?)^:::$/gm)) {
+        const cpp = solution.search(/^~~~cpp\n/m);
+        const python = solution.search(/^~~~python\n/m);
+        assert.ok(cpp >= 0 && python > cpp, route);
+        const explanation = solution.slice(0, cpp).replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, '');
+        assert.match(explanation, /\$(?:[^$\n]*?)(?:O\(|\\Theta|\\Omega)/, route);
+        const endOfPython = /^~~~python\n[\s\S]*?^~~~[ \t]*$/m.exec(solution.slice(python));
+        assert.ok(endOfPython, route);
+        assert.equal(solution.slice(python + endOfPython[0].length).trim(), '', route);
+      }
       const rendered = renderMarkdown(body);
       const dom = new JSDOM(rendered.html);
       try {
@@ -998,26 +1051,32 @@ test('hash table implementation snippets handle collisions, updates, deletion, n
     ].map((m) => m[1]);
     assert.equal(cpp.length, 3);
     assert.equal(py.length, 3);
-    for (const [i, name] of ['ChainedMap', 'ProbingMap'].entries()) {
+    for (const name of ['ChainedMap', 'ProbingMap']) {
+      const cppImplementation = cpp.find((code) => code.includes('class ' + name));
+      const pyImplementation = py.find((code) => code.includes('class ' + name + ':'));
+      assert.ok(cppImplementation && pyImplementation, name);
       const check =
         '\n#include <unordered_map>\n#include <random>\n#include <limits>\nint main(){ ' +
         name +
         ' m; std::unordered_map<int,int> oracle; std::mt19937 rng(42); m.put(4,31); m.put(12,42); m.put(20,17); m.put(12,0); assert(m.size()==3 && m.get(12)==0); assert(m.remove(4) && m.get(20)==17 && !m.remove(4)); m.remove(12); m.remove(20); m.put(std::numeric_limits<int>::min(),0); assert(m.get(std::numeric_limits<int>::min())==0); m.remove(std::numeric_limits<int>::min()); for(int i=0;i<4000;++i){ int k=int(rng()%201)-100; int v=int(rng()%51)-25; switch(rng()%3){case 0: m.put(k,v); oracle[k]=v; break; case 1: assert(m.remove(k)==(oracle.erase(k)!=0)); break; default: {auto it=oracle.find(k); auto result=m.get(k); assert(result.has_value()==(it!=oracle.end())); if(result) assert(*result==it->second); break;}} assert(m.size()==oracle.size()); for(auto [k,v]:oracle) assert(m.contains(k) && m.get(k)==v); } }\n';
       const filename = path.join(temp, name + '.cpp');
-      await writeFile(filename, cpp[i] + check);
+      await writeFile(filename, cppImplementation + check);
       await verifyProgram('cpp', filename, ['-std=c++17', '-Wall', '-Wextra', '-pedantic']);
       const pyCheck =
         '\nimport random\nm = ' +
         name +
         '()\nm.put(4,31)\nm.put(12,42)\nm.put(20,17)\nm.put(12,0)\nassert m.size()==3 and m.get(12)==0\nassert m.remove(4) and m.get(20)==17 and not m.remove(4)\nm.remove(12)\nm.remove(20)\nref = {}\nrng = random.Random(42)\nfor _ in range(4000):\n    k = rng.randrange(-100,101)\n    v = rng.randrange(-25,26)\n    op = rng.randrange(3)\n    if op == 0:\n        m.put(k,v)\n        ref[k]=v\n    elif op == 1:\n        assert m.remove(k)==(k in ref)\n        ref.pop(k,None)\n    else:\n        assert m.get(k)==ref.get(k)\n    assert m.size()==len(ref)\n    assert all(m.contains(k) and m.get(k)==v for k,v in ref.items())\n';
       const pyFile = path.join(temp, name + '.py');
-      await writeFile(pyFile, py[i] + pyCheck);
+      await writeFile(pyFile, pyImplementation + pyCheck);
       await verifyProgram('python', pyFile);
     }
     const stdFile = path.join(temp, 'standard.cpp');
-    await writeFile(stdFile, cpp[2]);
+    const standardCpp = cpp.find((code) => !/class (ChainedMap|ProbingMap)/.test(code));
+    const standardPython = py.find((code) => !/class (ChainedMap|ProbingMap)/.test(code));
+    assert.ok(standardCpp && standardPython);
+    await writeFile(stdFile, standardCpp);
     await verifyProgram('cpp', stdFile, ['-std=c++17']);
-    await writeFile(path.join(temp, 'standard.py'), py[2]);
+    await writeFile(path.join(temp, 'standard.py'), standardPython);
     await verifyProgram('python', path.join(temp, 'standard.py'));
   } finally {
     await rm(temp, { recursive: true, force: true });

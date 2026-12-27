@@ -1,7 +1,7 @@
 ---
 title: Algorithm analysis
 group: Foundations
-order: 1
+order: 10
 description: Measure how the work and memory requirements of a program grow with the size of its input.
 ---
 

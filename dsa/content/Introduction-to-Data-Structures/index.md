@@ -1,7 +1,7 @@
 ---
 title: Introduction to data structures
 group: Data structures
-order: 2
+order: 20
 description: Understand why the way we store information matters.
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: Tries and prefix searching
 group: Data structures
-order: 11
+order: 100
+description: Represent strings by shared prefixes and implement exact and prefix searches.
 ---
 
 A hash table can efficiently determine whether a complete key exists. However, suppose we type `ca` into a search box and want to find every stored word beginning with those letters. A hash table does not organise keys according to their common beginnings. A trie is a tree structure that stores strings by sharing their common prefixes.

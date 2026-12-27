@@ -1,7 +1,7 @@
 ---
 title: Advanced array patterns
 order: 40
-description: Extend two pointers, variable windows and prefix sums to practical problems.
+description: Extend read/write pointers, variable windows and prefix frequencies to difference arrays and rectangle sums.
 ---
 
 These techniques extend array scans to changing ranges and repeated updates.

@@ -1,7 +1,8 @@
 ---
 title: Disjoint-set union
 group: Algorithms
-order: 26
+order: 220
+description: Maintain connected groups using union by size and path compression.
 ---
 
 BFS and DFS identify connected components, as shown in [Graphs and graph searching](/DSA-Guide/Graphs/).

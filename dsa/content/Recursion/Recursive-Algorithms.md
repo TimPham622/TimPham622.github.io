@@ -531,19 +531,14 @@ assert fib_memo(10, memo) == 55 and fib_memo(0, memo) == 0
 
 <!-- dsa-anchor: g-worked-problems -->
 
-Continue to [Recursion worked problems](/DSA-Guide/Recursion/Applications/).
-
 <!-- dsa-anchor: 1342-number-of-steps-to-reduce-a-number-to-zero -->
-
-[Number of Steps to Reduce a Number to Zero](/DSA-Guide/Recursion/Applications/#a-1342-number-of-steps-to-reduce-a-number-to-zero)
 
 <!-- dsa-anchor: 69-sqrt-x -->
 
-[Sqrt(x)](/DSA-Guide/Recursion/Applications/#b-69-sqrt-x)
-
 <!-- dsa-anchor: 509-fibonacci-number -->
 
-[Fibonacci Number](/DSA-Guide/Recursion/Applications/#c-509-fibonacci-number)
+Continue to [Recursion worked problems](/DSA-Guide/Recursion/Applications/).
+
 
 The [Node-based data structures chapter](/DSA-Guide/Node-Based-Data-Structures/) now extends our arrays and references to linked nodes. Later, the [Tree traversal lesson](/DSA-Guide/Trees/Traversal/) applies recursive calls to entire branches and shows how to replace them with an explicit stack.
 

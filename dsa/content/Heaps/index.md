@@ -1,7 +1,8 @@
 ---
 title: Heaps
 group: Data structures
-order: 10
+order: 90
+description: Represent binary heaps, construct them efficiently and maintain priority queues.
 ---
 
 Binary search trees from the [Trees chapter](/DSA-Guide/Trees/) maintain ordered collections of keys.
@@ -10,7 +11,9 @@ Repeatedly retrieving the smallest or largest value does not require maintaining
 
 Imagine a computer with several tasks waiting to run. Each task has a priority, and new tasks can arrive at any time. The computer needs to select the task with the highest priority, remove it and then select the next highest-priority task. Maintaining a completely sorted collection would provide more information than we need. A heap maintains just enough ordering to make an extreme value immediately accessible.
 
-## Binary heaps
+<!-- dsa-anchor: binary-heaps -->
+
+## A. Binary heaps
 
 A binary heap combines two properties:
 
@@ -32,7 +35,9 @@ There are two common types of binary heap.
 
 Unlike a binary search tree, a heap does not separate smaller and larger keys into different subtrees. The pictured max-heap contains 7 in its right subtree and 9 in its left subtree. This is allowed because the heap property does not require siblings or separate subtrees to be ordered relative to one another. This weaker ordering is sufficient when we only need to access an extreme value.
 
-## What a heap supports
+<!-- dsa-anchor: what-a-heap-supports -->
+
+## B. What a heap supports
 
 | Operation | Binary heap time |
 | --- | --- |

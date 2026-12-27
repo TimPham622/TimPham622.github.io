@@ -95,9 +95,15 @@ Use `cpp-test` for C++ (including its test-only main function). To preserve a ch
 
 ## Collapsible worked solutions
 
-Use one `Applications.md` lesson per chapter for linked LeetCode worked problems; Sorting worked problems remains the separate shared sorting chapter. Use lettered level-two headings with the official problem number and title, a problem link with difficulty, and a one-sentence statement. Put all explanations, diagrams, pseudocode, complexity analysis and language solutions inside the `::: solution Solution` block. Keep C++17 and Python labels plain, and close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.
+Use one `Applications.md` lesson per chapter for linked LeetCode worked problems; Sorting worked problems remains the separate shared sorting chapter. Use lettered level-two headings with the official problem number and title, a problem link with difficulty, and a one-sentence statement. Put all explanations, diagrams, pseudocode, complexity analysis and language solutions inside the `::: solution Solution` block. Place complexity analysis before both language listings. Keep C++17 and Python labels plain, and close with `:::` on its own line. The native details element is closed by default and works without JavaScript. Use this for explicitly requested external worked problems, not as a generic exercise section.
 
 For every linked LeetCode problem, show the exact C++ and Python submission code: the expected class or API, any implementation helpers and any imports or headers that LeetCode does not supply. Do not include `main()`, assertions, sample invocations, test data or printing, or duplicate LeetCode-provided node types. Keep genuine algorithmic checks. Keep submission and test-harness housekeeping in authoring documentation rather than repeating it in reader-facing worked problems. The official problem slug links the displayed code to a separate entry in `scripts/dsa/leetcode-harnesses.json`. The test runner `scripts/leetcode-solutions.test.mjs` discovers each linked solution and executes both displayed snippets with the matching harness; add or update its checks with any new problem. Run `node --test scripts/leetcode-solutions.test.mjs` for focused verification and full `npm run verify` before publication. Standalone teaching implementations and systems examples retain their runnable tests.
+
+## Chapter structure
+
+Each canonical page has a short frontmatter description. The generated lesson directory replaces manual lesson overview tables. Chapter index orders use increments of ten; lesson orders remain local to their chapter. Use consecutive lettered sections and keep only subheadings that aid navigation. Preserve previous fragment IDs with retired anchor comments when merging headings.
+
+Group complete implementations under a lettered Implementations section and separate C++17 and Python headings. Introduce standard library APIs before from-scratch data-structure implementations and after algorithm implementations. Use one link to the chapter applications lesson instead of repeating the individual problem list.
 
 ## Pseudocode-first lessons
 

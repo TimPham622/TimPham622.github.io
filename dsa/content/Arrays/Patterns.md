@@ -267,7 +267,9 @@ Choose a method according to what information we need.
 
 These methods work when the problem has the corresponding structure. They are not universal replacements for ordinary traversal.
 
-## E. C++ and Python
+<!-- dsa-anchor: e-c-and-python -->
+
+## E. Implementations
 
 The examples assume array lengths fit ordinary signed indices and sums fit the numeric type. C++ uses `long long` for sums.
 

@@ -1,7 +1,7 @@
 ---
 title: Stacks, queues and abstract data types
 group: Data structures
-order: 4
+order: 40
 description: Introduce abstract data types, stacks, queues and deques through practical examples and standard library operations.
 ---
 
@@ -404,18 +404,13 @@ Further reference: [Python collections.deque](https://docs.python.org/3/library/
 
 <!-- dsa-anchor: g-worked-problems -->
 
-Continue to [Stack and queue worked problems](/DSA-Guide/Stacks-and-Queues/Applications/).
-
 <!-- dsa-anchor: 20-valid-parentheses -->
-
-[Valid Parentheses](/DSA-Guide/Stacks-and-Queues/Applications/#a-20-valid-parentheses)
 
 <!-- dsa-anchor: 682-baseball-game -->
 
-[Baseball Game](/DSA-Guide/Stacks-and-Queues/Applications/#b-682-baseball-game)
-
 <!-- dsa-anchor: 933-number-of-recent-calls -->
 
-[Number of Recent Calls](/DSA-Guide/Stacks-and-Queues/Applications/#c-933-number-of-recent-calls)
+Continue to [Stack and queue worked problems](/DSA-Guide/Stacks-and-Queues/Applications/).
+
 
 Stacks and queues select an item by its arrival order. The next lesson, [Monotonic stacks and queues](/DSA-Guide/Stacks-and-Queues/Monotonic-Structures/), develops ordered candidate structures for next-greater queries and moving maxima. Then [Recursion](/DSA-Guide/Recursion/) explores how stacks help us understand function calls. After that, [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) shows an alternative way to implement those same operations using linked nodes. In [Hash Tables](/DSA-Guide/Hash-Tables/) we introduce maps and sets, whose operations select entries by their keys. Later, [priority queues](/DSA-Guide/Heaps/Priority-Queues/) select an item by its priority.

@@ -1,6 +1,7 @@
 ---
 title: Stack and queue worked problems
 order: 90
+description: Apply stacks, queues and monotonic structures to interview problems.
 ---
 
 These problems apply ordinary stacks and queues, followed by monotonic stacks.

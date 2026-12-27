@@ -52,7 +52,8 @@ A binary heap has two independent requirements: a shape requirement and an order
 
 <!-- dsa-anchor: the-shape-requirement -->
 
-### Shape and ordering requirements
+<!-- dsa-anchor: shape-and-ordering-requirements -->
+
 
 A binary heap must be a complete binary tree. Every level of a complete binary tree is full except possibly the last, which fills from left to right.
 
@@ -72,7 +73,8 @@ The ordering requirement does not require the left child to be smaller than the 
 
 <!-- dsa-anchor: why-the-root-is-a-maximum -->
 
-### Why the root matters
+<!-- dsa-anchor: why-the-root-matters -->
+
 
 ~~~heap
 {"values":[10,5,8,4,1,3,2],"highlight":[0,2,5],"caption":"Every step away from the root preserves or decreases the value."}
@@ -247,7 +249,8 @@ Sift down can repair a subtree when both of its child subtrees are already heaps
 
 <!-- dsa-anchor: starting-with-the-smallest-subtrees -->
 
-### Starting at the last parent
+<!-- dsa-anchor: starting-at-the-last-parent -->
+
 
 Every leaf is already a valid heap because it has no children. We can repair the internal nodes from the bottom upwards, ensuring that both child subtrees are heaps before repairing their parent.
 
@@ -263,7 +266,8 @@ We can therefore begin at the last parent and work backwards through the array.
 
 <!-- dsa-anchor: constructing-a-heap-step-by-step -->
 
-### Constructing a heap
+<!-- dsa-anchor: constructing-a-heap -->
+
 
 ::: example Bottom-up construction
 
@@ -308,7 +312,8 @@ PROCEDURE build_max_heap(A)
 
 The algorithm modifies the given array in place. For an empty array or an array containing one element, the loop performs no iterations.
 
-### Why the algorithm works
+<!-- dsa-anchor: why-the-algorithm-works -->
+
 
 Before processing index $i$, every subtree rooted at a greater index is already a valid heap. Both children of index $i$ have greater indices, so calling sift down satisfies its precondition and repairs the subtree at index $i$. When index 0 has been processed, the entire tree is a heap. This method is known as bottom-up heap construction, or Floyd's heap construction algorithm.
 
@@ -366,7 +371,8 @@ Only the root can move down a second level. The total number of possible downwar
 
 <!-- dsa-anchor: generalising-the-count -->
 
-### Generalising and summing the work
+<!-- dsa-anchor: generalising-and-summing-the-work -->
+
 
 In a complete binary tree with $n$ nodes, the number of nodes whose height is at least $k$ is $\lfloor n/2^k\rfloor$. To see why, following the left child $k$ times from index $i$ reaches index $2^k(i+1)-1$, since each step replaces $i$ by $2i+1$. This descendant exists precisely when $2^k(i+1)\le n$. Because the tree is complete, no other descendant at that distance can exist if the leftmost one does not exist.
 
@@ -398,7 +404,8 @@ time.
 
 <!-- dsa-anchor: auxiliary-space -->
 
-### Space and construction costs
+<!-- dsa-anchor: space-and-construction-costs -->
+
 
 The algorithm rearranges the original array and uses only a fixed number of variables, so its auxiliary space complexity is $O(1)$.
 
@@ -414,6 +421,80 @@ Another way to construct a heap is to begin with an empty heap and insert the el
 Bottom-up construction is preferable when all the initial values are already available. Repeated insertion is useful when values arrive over time and the heap property must be maintained after each arrival.
 
 ## G. Implementations
+
+### Standard library construction
+
+We do not normally need to implement heap construction ourselves. Both C++ and Python provide library functions for rearranging an existing array into a heap.
+
+| Operation | C++ | Python |
+| --- | --- | --- |
+| Build a max-heap | `std::make_heap` | `heapq.heapify_max` (3.14+) |
+| Build a min-heap | `std::make_heap` with `greater<int>()` | `heapq.heapify` |
+
+<!-- dsa-anchor: c-17-2 -->
+
+C++17
+
+The default ordering of `std::make_heap` constructs a max-heap.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    vector<int> a{4, 10, 3, 5, 1, 8, 2};
+
+    make_heap(a.begin(), a.end());
+}
+~~~
+
+To construct a min-heap, supply a different comparison function.
+
+~~~cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    vector<int> a{4, 10, 3, 5, 1, 8, 2};
+
+    make_heap(a.begin(), a.end(), greater<int>());
+
+}
+~~~
+
+<!-- dsa-anchor: python-2 -->
+
+Python
+
+Python's `heapq.heapify` constructs a min-heap.
+
+~~~python
+import heapq
+
+a = [4, 10, 3, 5, 1, 8, 2]
+heapq.heapify(a)
+~~~
+
+~~~python-test
+assert a[0] == 1
+~~~
+
+Python 3.14 and later also provide a max-heap construction function.
+
+~~~python
+import heapq
+
+a = [4, 10, 3, 5, 1, 8, 2]
+heapq.heapify_max(a)
+~~~
+
+All these construction functions rearrange the existing array in place and take linear time.
+
+::: note
+A heap is not a unique arrangement of its values. Different correct construction algorithms may produce different arrays containing the same elements. We should generally test whether the heap property holds rather than expect a particular arrangement.
+:::
+
+For further reference, see [C++ make_heap](https://en.cppreference.com/w/cpp/algorithm/make_heap) and [Python heapq](https://docs.python.org/3/library/heapq.html).
 
 The construction algorithm requires two functions:
 
@@ -552,79 +633,6 @@ assert negative[0] == -1
 
 Python's `range(start, stop, step)` excludes the stopping value. Using a stopping value of `-1` and a step of `-1` allows the loop to process index 0 before terminating. The list is mutable, so both functions modify the original list.
 
-### Standard library construction
-
-We do not normally need to implement heap construction ourselves. Both C++ and Python provide library functions for rearranging an existing array into a heap.
-
-| Operation | C++ | Python |
-| --- | --- | --- |
-| Build a max-heap | `std::make_heap` | `heapq.heapify_max` (3.14+) |
-| Build a min-heap | `std::make_heap` with `greater<int>()` | `heapq.heapify` |
-
-#### C++17
-
-The default ordering of `std::make_heap` constructs a max-heap.
-
-~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    vector<int> a{4, 10, 3, 5, 1, 8, 2};
-
-    make_heap(a.begin(), a.end());
-}
-~~~
-
-To construct a min-heap, supply a different comparison function.
-
-~~~cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    vector<int> a{4, 10, 3, 5, 1, 8, 2};
-
-    make_heap(a.begin(), a.end(), greater<int>());
-
-}
-~~~
-
-#### Python
-
-Python's `heapq.heapify` constructs a min-heap.
-
-~~~python
-import heapq
-
-a = [4, 10, 3, 5, 1, 8, 2]
-heapq.heapify(a)
-~~~
-
-~~~python-test
-assert a[0] == 1
-~~~
-
-Python 3.14 and later also provide a max-heap construction function.
-
-~~~python
-import heapq
-
-a = [4, 10, 3, 5, 1, 8, 2]
-heapq.heapify_max(a)
-~~~
-
-All these construction functions rearrange the existing array in place and take linear time.
-
-::: note
-A heap is not a unique arrangement of its values. Different correct construction algorithms may produce different arrays containing the same elements. We should generally test whether the heap property holds rather than expect a particular arrangement.
-:::
-
-For further reference, see [C++ make_heap](https://en.cppreference.com/w/cpp/algorithm/make_heap) and [Python heapq](https://docs.python.org/3/library/heapq.html).
-
-
 We can now convert an arbitrary array into a valid binary heap in linear time. However, rebuilding the entire heap whenever a value arrives or leaves would require linear work after every update. The complete tree shape and the heap property allow us to do better.
 
 In the next lesson, we use sift down and a complementary operation called sift up to maintain an existing heap in logarithmic time. These operations allow a heap to implement a priority queue.
-
-Continue to [Priority queues](/DSA-Guide/Heaps/Priority-Queues/).

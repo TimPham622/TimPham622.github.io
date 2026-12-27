@@ -1,6 +1,7 @@
 ---
 title: Hash table worked problems
 order: 90
+description: Use maps and sets to count, locate and track values.
 ---
 
 These problems apply membership, frequency counting and complement lookup with maps and sets.

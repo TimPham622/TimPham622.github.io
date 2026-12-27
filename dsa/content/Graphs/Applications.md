@@ -1,6 +1,7 @@
 ---
 title: Graph traversal worked problems
 order: 90
+description: Apply graph traversal, connectivity and topological ordering.
 ---
 
 These problems apply graph traversal to reachability, connected components and dependencies.

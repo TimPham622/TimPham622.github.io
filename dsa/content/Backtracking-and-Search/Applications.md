@@ -1,6 +1,7 @@
 ---
 title: Backtracking worked problems
 order: 90
+description: Apply backtracking to combinatorial and constraint-based problems.
 ---
 
 These problems apply backtracking to subsets, permutations and constrained searches.

@@ -1,7 +1,7 @@
 ---
 title: Trees and binary search trees
 group: Data structures
-order: 8
+order: 80
 description: Learn tree structure, traversal, binary search trees and AVL balancing.
 ---
 

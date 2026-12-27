@@ -1,6 +1,7 @@
 ---
 title: Shortest-path worked problems
 order: 90
+description: Apply shortest-path algorithms to weighted graphs.
 ---
 
 These problems apply shortest-path algorithms to different route costs and constraints.

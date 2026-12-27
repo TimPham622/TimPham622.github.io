@@ -1,7 +1,7 @@
 ---
 title: Bit manipulation
 group: Algorithms
-order: 12
+order: 120
 description: Work with binary digits, masks, flags, XOR and set bits.
 ---
 In the Algorithms introduction, we saw that an algorithm can use properties of its input to avoid unnecessary work.
@@ -115,7 +115,8 @@ Bitwise operations apply Boolean operations independently to the corresponding b
 
 <!-- dsa-anchor: and-or-and-xor -->
 
-### Bitwise operators
+<!-- dsa-anchor: bitwise-operators -->
+
 
 | $a$ | $b$ | AND | OR | XOR |
 | --- | --- | --- | --- | --- |
@@ -227,7 +228,8 @@ These operations let us select and modify individual bits.
 
 <!-- dsa-anchor: left-shifts -->
 
-### Shifts
+<!-- dsa-anchor: shifts -->
+
 
 A left shift moves every bit towards a higher bit position.
 
@@ -609,7 +611,8 @@ For example, the binary representation of 12 is `1100`, which contains two set b
 
 <!-- dsa-anchor: examining-every-bit -->
 
-### Counting set bits
+<!-- dsa-anchor: counting-set-bits -->
+
 
 We can count set bits by repeatedly examining the lowest bit and shifting the integer right. The mask `1` selects bit zero.
 
@@ -745,7 +748,8 @@ This method is commonly known as Brian Kernighan's bit-counting algorithm. If th
 
 For a $w$-bit integer, both algorithms perform at most $w$ iterations. The second algorithm performs less work when relatively few bits are set.
 
-### Recognising powers of two
+<!-- dsa-anchor: recognising-powers-of-two -->
+
 
 Compare the binary representations of positive powers of two.
 
@@ -937,7 +941,8 @@ The outer loop selects a particular subset. The inner loop determines which elem
 
 <!-- dsa-anchor: counting-the-work -->
 
-### Complexity
+<!-- dsa-anchor: complexity -->
+
 
 The outer loop performs $2^n$ iterations. For each mask, the inner loop examines $n$ bit positions.
 

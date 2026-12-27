@@ -1,7 +1,7 @@
 ---
 title: Task scheduler
 order: 3
-description: Combine a dependency graph and a priority queue to choose the next runnable task.
+description: Use a dependency graph, hash maps and a priority queue to select the highest-priority runnable task.
 ---
 
 In the previous systems, we combined data structures to support operations that would be inefficient using a single structure. Here, we combine a graph with a priority queue to determine the order in which tasks should be completed.

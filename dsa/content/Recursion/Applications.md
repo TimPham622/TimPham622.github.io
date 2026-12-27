@@ -1,6 +1,7 @@
 ---
 title: Recursion worked problems
 order: 90
+description: Apply recursive reasoning and repeated subproblem techniques to interview problems.
 ---
 
 These problems apply base cases, halving and memoisation to recursive algorithms.

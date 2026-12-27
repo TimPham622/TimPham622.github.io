@@ -1,6 +1,7 @@
 ---
 title: Greedy worked problems
 order: 90
+description: Apply greedy decisions to problems involving intervals and ordered choices.
 ---
 
 These problems use greedy choices to maximise an attainable result.

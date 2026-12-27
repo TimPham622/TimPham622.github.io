@@ -1,7 +1,7 @@
 ---
 title: Matching engine
 order: 2
-description: Combine ordered price levels and FIFO queues to match buy and sell orders.
+description: Combine ordered price levels, FIFO queues and a hash set to match orders by price and arrival time.
 ---
 
 An LRU cache combines a hash map and a doubly linked list to maintain recency order. A matching engine needs to order records according to two different criteria.
@@ -35,7 +35,8 @@ For example, if one tick represents one cent, a price of 101 represents $1.01.
 
 <!-- dsa-anchor: bids-and-asks -->
 
-### Order and matching rules
+<!-- dsa-anchor: order-and-matching-rules -->
+
 
 Buy orders are called bids. Sell orders are called asks. An order that is already waiting in the book is called a resting order. A newly submitted order is called an incoming order. A trade is possible when the buyer's limit price is at least the seller's limit price.
 
@@ -202,7 +203,8 @@ An incoming buy has a limit price of 100. If the lowest resting ask is 101, no s
 
 <!-- dsa-anchor: matching-one-resting-order -->
 
-### Matching and submitting orders
+<!-- dsa-anchor: matching-and-submitting-orders -->
+
 
 Once we have selected a compatible price level, take the first order from its queue. Calculate the traded quantity and reduce both remaining quantities.
 
@@ -290,7 +292,9 @@ In the following sequence, each submission is processed completely before the ne
 
 <!-- dsa-anchor: orders-at-the-same-price -->
 
-### Tracing the order book
+<!-- dsa-anchor: tracing-the-order-book -->
+
+### Following the order book
 
 The first two orders are both sells. There are no resting buyers, so both orders join the sell side at price 101.
 
@@ -358,7 +362,8 @@ Order 6 requests two units at a maximum price of 101. The engine first selects t
 
 Only order 2 remains in the book, with one unit at 101. Notice that order 5 traded before order 2 even though it arrived later. Price priority takes precedence over time priority.
 
-### Order-book invariants
+<!-- dsa-anchor: order-book-invariants -->
+
 
 As with the LRU cache, we need conditions that describe a valid internal state.
 
@@ -848,4 +853,4 @@ This illustrates how adding a new system operation can change which data structu
 
 The matching engine illustrates how a system can maintain several forms of ordering simultaneously. Ordered price levels determine which orders have price priority. FIFO queues determine which orders have time priority. The matching loop updates quantities and removes completed orders while preserving the order-book invariants. The choice of data structures follows directly from the operations required by the matching policy.
 
-In the next lesson, we build a task scheduler. Instead of selecting an order according to price and arrival time, we select tasks according to priority and whether their dependencies have been satisfied.
+A task scheduler selects tasks according to priority and whether their dependencies have been satisfied, rather than price and arrival time.

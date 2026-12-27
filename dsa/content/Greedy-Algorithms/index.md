@@ -1,7 +1,8 @@
 ---
 title: Greedy algorithms
 group: Algorithms
-order: 24
+order: 200
+description: Derive greedy choices, prove their correctness and identify when they fail.
 ---
 
 A greedy algorithm constructs a solution by making local choices without reconsidering earlier decisions. We have already encountered this idea in [Searching algorithms](/DSA-Guide/Searching/), where placing an object at the earliest available position helped us determine whether a minimum separation was possible. Greedy algorithms use similar reasoning to solve optimisation problems directly. The difficulty is determining which choices can be made permanently without excluding a better solution.

@@ -1,7 +1,7 @@
 ---
 title: Hash tables
 group: Data structures
-order: 7
+order: 70
 description: Use maps and sets to find information quickly, understand collisions, and solve introductory interview problems.
 ---
 
@@ -14,12 +14,5 @@ Consider a school register that stores students' locker numbers. Searching one r
 A hash table uses a hash function to determine where to look for a key in an array. We can use this to associate keys with values in a map, or to keep track of which keys are present in a set.
 
 Under suitable hashing and load assumptions, hash tables support expected constant-time lookup and deletion, and expected amortised constant-time insertion. This makes them useful when we repeatedly need to find values, count occurrences or test membership.
-
-| Lesson | Purpose |
-| --- | --- |
-| Understanding hash tables | Develop hashing from direct addressing and introduce maps and sets |
-| Collisions and efficiency | Resolve collisions and analyse operation costs |
-| Implementing hash tables | Implement collision resolution and use standard library maps and sets |
-| [Hash table worked problems](/DSA-Guide/Hash-Tables/Applications/) | Apply hash tables to common problem-solving patterns |
 
 As with [Stacks and Queues](/DSA-Guide/Stacks-and-Queues/), we distinguish between the operations an abstract data type provides and the structure used to implement them. Hash tables build on indexed storage from [Arrays](/DSA-Guide/Arrays/) and can use linked structures from [Node-based data structures](/DSA-Guide/Node-Based-Data-Structures/) to handle collisions.

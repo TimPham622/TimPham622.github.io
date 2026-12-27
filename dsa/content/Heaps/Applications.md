@@ -1,6 +1,7 @@
 ---
 title: Heap worked problems
 order: 90
+description: Apply priority queues to repeated extreme-value selection and streaming ranks.
 ---
 
 These problems apply priority queues to repeated extreme-value selection and streaming ranks.
@@ -46,6 +47,8 @@ FUNCTION last_stone_weight(stones)
 
 The first removal must happen before we read the second stone. Otherwise we would read the same maximum twice. Each round removes two stones and adds back at most one, so it always makes progress.
 
+Complexity: $O(n\log(n+1))$ time, including linear heap construction, and $O(n)$ extra storage.
+
 C++17
 
 ~~~cpp
@@ -88,7 +91,6 @@ class Solution:
         return -q[0]
 ~~~
 
-Complexity: $O(n\log(n+1))$ time, including linear heap construction, and $O(n)$ extra storage.
 :::
 
 <!-- dsa-anchor: 2558-take-gifts-from-the-richest-pile -->
@@ -130,6 +132,8 @@ FUNCTION pick_gifts(gifts, k)
 ~~~
 
 For example, replacing 16 with 4 decreases the total by 12. There is no need to add every pile again after each change. Unlike the stone problem, one pile is always put back, so the number of piles stays the same.
+
+The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root. Complexity: $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
 
 C++17
 
@@ -182,7 +186,6 @@ class Solution:
         return total
 ~~~
 
-The running total may exceed the range of a C++ `int`, so use `long long`. Python's isqrt returns the exact integer square root. Complexity: $O(n+k\log(n+1))$ time and $O(n)$ extra storage for $n$ piles. The heap size stays constant.
 :::
 
 <!-- dsa-anchor: 703-kth-largest-element-in-a-stream -->
@@ -233,6 +236,8 @@ FUNCTION ADD(value)
 ~~~
 
 Start with an empty min-heap and call `INSERT_SCORE` for every initial score. Once it contains $k$ scores, the smallest kept score is the $k$th largest overall. If a new score is too small, it is the one removed; otherwise the previous smallest kept score is removed. This works even when scores are equal, because duplicate occurrences count separately.
+
+Complexity: For $n$ initial scores, construction takes $O(n\log(k+1))$ time. Each add takes $O(\log(k+1))$ time, and the queue stores $O(k)$ scores. We use $\log(k+1)$ to include the constant-time case $k=1$.
 
 C++17
 
@@ -286,5 +291,4 @@ class KthLargest:
         return self.q[0]
 ~~~
 
-Complexity: For $n$ initial scores, construction takes $O(n\log(k+1))$ time. Each add takes $O(\log(k+1))$ time, and the queue stores $O(k)$ scores. We use $\log(k+1)$ to include the constant-time case $k=1$.
 :::

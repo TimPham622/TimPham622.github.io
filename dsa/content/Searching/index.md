@@ -1,7 +1,7 @@
 ---
 title: Searching algorithms
 group: Algorithms
-order: 13
+order: 130
 description: Use ordering and monotonic conditions to search for values, boundaries and optimal feasible answers.
 ---
 
@@ -75,7 +75,8 @@ This is binary search: at each step, ordering allows us to eliminate approximate
 
 <!-- dsa-anchor: representing-the-search-interval -->
 
-### The binary search algorithm
+<!-- dsa-anchor: the-binary-search-algorithm -->
+
 
 We use two indices, `lo` and `hi`, to describe the remaining candidate positions. The interval is half-open, $[lo,hi)$: the index `lo` is included, but `hi` is excluded. Initially, $lo=0$ and $hi=n$.
 
@@ -346,15 +347,6 @@ FUNCTION first_occurrence(a,x)
 
 The bounds check is necessary because lower bound may return $n$.
 
-### Standard library support
-
-| Operation | C++ | Python |
-| --- | --- | --- |
-| Lower bound | `std::lower_bound` | `bisect_left` |
-| Upper bound | `std::upper_bound` | `bisect_right` |
-
-C++ returns an iterator into the searched range. Python returns an integer index. For arrays, vectors and Python lists, these searches take logarithmic time. Inserting at the returned position may still take linear time to move existing entries.
-
 Binary search can find the boundary of any monotonic predicate, even when the predicate values have not been stored in an array.
 
 ## D. Searching a rotated sorted array
@@ -459,7 +451,9 @@ Binary search is not limited to array indices. If we can test whether a proposed
 
 <!-- dsa-anchor: feasibility-and-monotonicity -->
 
-### Minimum feasible answer
+<!-- dsa-anchor: minimum-feasible-answer -->
+
+### Feasible answer searches
 
 A delivery service must transport packages in a fixed order. The vehicle can make at most two trips. Packages cannot be split or reordered, and each trip must carry a consecutive group of packages. We want to determine the smallest vehicle capacity that allows every package to be delivered.
 
@@ -601,7 +595,8 @@ Let $n$ be the number of packages, and $R=hi-lo+1$ the size of the initial candi
 
 <!-- dsa-anchor: distance-feasibility-and-monotonicity -->
 
-### Maximum feasible answer
+<!-- dsa-anchor: maximum-feasible-answer -->
+
 
 Some optimisation problems ask for the largest feasible value rather than the smallest. We want the last true answer.
 
@@ -1297,6 +1292,15 @@ Python's integers can grow as required, so the implementations do not need a sep
 
 ### Using standard library searches
 
+<!-- dsa-anchor: standard-library-support -->
+
+| Operation | C++ | Python |
+| --- | --- | --- |
+| Lower bound | `std::lower_bound` | `bisect_left` |
+| Upper bound | `std::upper_bound` | `bisect_right` |
+
+C++ returns an iterator into the searched range. Python returns an integer index. For arrays, vectors and Python lists, these searches take logarithmic time. Inserting at the returned position may still take linear time to move existing entries.
+
 In practice, we often use the standard library when searching an already sorted collection.
 
 C++17
@@ -1363,6 +1367,4 @@ The standard library is appropriate when we need an ordinary array boundary. For
 
 The common idea behind binary search is the elimination of candidates using known properties of the search space. In a sorted array, ordering provides those properties. In binary search on the answer, they come from the monotonicity of a feasibility test. Throughout this chapter, we have assumed that certain collections are already sorted. We have seen how useful that ordering can be.
 
-The next chapter examines how to establish such an ordering when the input is initially unsorted.
-
-Continue to [Searching worked problems](/DSA-Guide/Searching/Applications/) before [Sorting fundamentals](/DSA-Guide/Sorting-Fundamentals/).
+Continue to [Searching worked problems](/DSA-Guide/Searching/Applications/).

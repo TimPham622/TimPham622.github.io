@@ -1,7 +1,8 @@
 ---
 title: P, NP and computational complexity
 group: Advanced topics
-order: 31
+order: 270
+description: Understand decision problems, polynomial time, reductions and NP-completeness.
 ---
 
 Throughout this guide, we have analysed algorithms by examining how their running time and memory requirements grow with the input size. We have also seen how different algorithms can solve the same problem with different amounts of work. Binary search improves upon linear search when the input is sorted. Dynamic programming can avoid the repeated calculations of a recursive search.

@@ -248,11 +248,15 @@ The arrival number is unique, so the name never needs to break a tie. The priori
 }
 ~~~
 
-## H. Implementations in C++ and Python
+<!-- dsa-anchor: h-implementations-in-c-and-python -->
+
+## H. Implementations
 
 The following code implements the same ideas from Sections $B$ to $G$. Read the section for the language you use; there is no need to read both to understand the data structure.
 
-### C++ implementation
+<!-- dsa-anchor: c-implementation -->
+
+### C++17
 
 From scratch. The parent index is calculated with integer division. The condition that the left child exists is equivalent to $i$ being less than half the array length, rounded down. Check whether the right child exists before reading it.
 
@@ -399,7 +403,9 @@ int main() {
 }
 ~~~
 
-### Python implementation
+<!-- dsa-anchor: python-implementation -->
+
+### Python
 
 From scratch. The double slash operator performs floor division for the indices.
 
@@ -520,18 +526,13 @@ The arrival number is unique in both implementations, so the job name is never n
 
 <!-- dsa-anchor: i-three-introductory-leetcode-problems -->
 
-Continue to [Heap worked problems](/DSA-Guide/Heaps/Applications/).
-
 <!-- dsa-anchor: 1046-last-stone-weight -->
-
-[Last Stone Weight](/DSA-Guide/Heaps/Applications/#a-1046-last-stone-weight)
 
 <!-- dsa-anchor: 2558-take-gifts-from-the-richest-pile -->
 
-[Take Gifts From the Richest Pile](/DSA-Guide/Heaps/Applications/#b-2558-take-gifts-from-the-richest-pile)
-
 <!-- dsa-anchor: 703-kth-largest-element-in-a-stream -->
 
-[Kth Largest Element in a Stream](/DSA-Guide/Heaps/Applications/#c-703-kth-largest-element-in-a-stream)
+Continue to [Heap worked problems](/DSA-Guide/Heaps/Applications/).
+
 
 Next, [Tries](/DSA-Guide/Tries/) introduces shared prefixes. In the Algorithms group, [Efficient sorting](/DSA-Guide/Efficient-Sorting/#e-heapsort) uses heaps to sort arrays, and [Shortest paths](/DSA-Guide/Shortest-Paths/) uses priority queues to explore weighted networks.

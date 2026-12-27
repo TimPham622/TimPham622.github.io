@@ -1,7 +1,7 @@
 ---
 title: Efficient sorting and selection
 group: Algorithms
-order: 15
+order: 150
 description: Understand partitioning, quicksort, quickselect, merge sort and heapsort.
 ---
 
@@ -49,7 +49,8 @@ One possible partition is
 
 The smaller and larger regions do not need to be internally sorted. However, we already know that every value in the smaller region belongs before every value in the larger region. The equal region is therefore in its final position relative to the range being partitioned.
 
-### Three-way partitioning
+<!-- dsa-anchor: three-way-partitioning -->
+
 
 We partition a half-open range $[lo,hi)$ using three indices: `lt`, `i` and `gt`. These divide the range into four regions.
 
@@ -199,7 +200,8 @@ The equal region requires no further work. A range containing zero or one entry 
 
 <!-- dsa-anchor: the-algorithm-2 -->
 
-### Quicksort and its partitions
+<!-- dsa-anchor: quicksort-and-its-partitions -->
+
 
 ~~~pseudocode
 PROCEDURE quicksort(a,lo,hi)
@@ -330,7 +332,8 @@ For example, rank 0 corresponds to the smallest value.
 
 <!-- dsa-anchor: selecting-a-partition -->
 
-### The quickselect algorithm
+<!-- dsa-anchor: the-quickselect-algorithm -->
+
 
 Consider the array
 
@@ -574,7 +577,8 @@ Selection sort repeatedly scans the remaining array to find its smallest value. 
 
 <!-- dsa-anchor: building-the-heap -->
 
-### Heapsort's algorithm
+<!-- dsa-anchor: heapsort-s-algorithm -->
+
 
 First, construct a max-heap within the original array using bottom-up heap construction.
 
@@ -1190,5 +1194,3 @@ Try [VisuAlgo sorting](https://visualgo.net/en/sorting) to compare the operation
 
 
 Comparison sorting uses comparisons to discover the ordering of entries. However, comparisons are not the only source of information available to an algorithm. If the keys have a known structure, we may be able to establish their ordering without comparing every pair of candidates.
-
-Continue to [Non-comparison sorting](/DSA-Guide/Non-Comparison-Sorting/).

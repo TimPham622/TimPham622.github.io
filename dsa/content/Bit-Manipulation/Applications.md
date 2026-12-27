@@ -1,6 +1,7 @@
 ---
 title: Bit manipulation worked problems
 order: 90
+description: Use bitwise operations, masks and XOR cancellation to solve problems.
 ---
 
 These problems use XOR, set-bit removal and the relationship between an integer and its binary prefix.

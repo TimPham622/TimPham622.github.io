@@ -1,7 +1,8 @@
 ---
 title: Dynamic programming
 group: Algorithms
-order: 28
+order: 240
+description: Derive states and recurrences, remove repeated work and analyse dynamic programming tables.
 ---
 
 [Greedy algorithms](/DSA-Guide/Greedy-Algorithms/) make permanent choices when those choices can be proved to preserve an optimal solution. Some problems do not allow such choices. We may need to compare several alternatives before deciding which produces the best answer. Recursion gives us a way to express these alternatives in terms of smaller problems. However, different alternatives may depend on the same smaller problem.
@@ -73,7 +74,8 @@ FUNCTION ways(n)
     RETURN ways(n-1) + ways(n-2)
 ~~~
 
-### Repeated subproblems
+<!-- dsa-anchor: repeated-subproblems -->
+
 
 Trace the calls required to calculate `ways(4)`.
 
@@ -138,7 +140,8 @@ FUNCTION ways(k)
 
 <!-- dsa-anchor: following-the-computation -->
 
-### Following and analysing the computation
+<!-- dsa-anchor: following-and-analysing-the-computation -->
+
 
 Trace the call `ways(4)`. The recursive calls first calculate `ways(2)`.
 
@@ -582,7 +585,9 @@ $$
 dp[i][0]=0.
 $$
 
-### Filling the table
+<!-- dsa-anchor: filling-the-table-2 -->
+
+### Tabulation and space optimisation in knapsack
 
 Consider a smaller example.
 
@@ -678,7 +683,8 @@ The table contains $(n+1)(W+1)$ entries. Each entry requires a constant amount o
 
 <!-- dsa-anchor: reducing-the-table-to-one-row -->
 
-### Space optimisation
+<!-- dsa-anchor: space-optimisation -->
+
 
 Each row depends only on the previous row. We could therefore keep two rows instead of the entire table. However, it is also possible to reuse a single row. Let `dp[c]` store the best value obtainable with capacity $c$ using the items processed so far.
 

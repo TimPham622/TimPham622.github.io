@@ -1,6 +1,7 @@
 ---
 title: Connectivity and spanning-tree worked problems
 order: 90
+description: Apply connectivity and minimum spanning tree algorithms to worked problems.
 ---
 
 These problems use connectivity and minimum-cost connections.
