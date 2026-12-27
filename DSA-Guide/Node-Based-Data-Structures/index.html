@@ -28,29 +28,5 @@ a.next ← b</code></pre></div></details><p>The first two instructions create se
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/244a4f8b34d7eb5aa4e3008a.svg" width="508" alt="Reaching the third node requires following two connections from the head" loading="lazy"><figcaption>Reaching the third node requires following two connections from the head</figcaption></figure><p>To reach the third node, we first follow the connection from the first node to the second, and then from the second to the third. We cannot calculate the location of the third node from its index alone.</p>
 <p>The process of systematically visiting the entries of a data structure is called <strong>traversal</strong>. This gives us an important trade-off. Arrays allow direct access by index, whereas linked structures may require us to follow several connections to locate an entry. Once we have the necessary references, however, we can modify connections without shifting the other entries.</p>
 <aside class="context-box" aria-label="Operating system lists"><p class="context-title">Operating system lists</p><p>An operating system maintains many changing collections of records as applications run and hardware is connected or removed. Linked lists allow records to be connected and disconnected without moving all the other records.</p><p>The Linux kernel provides a doubly linked list API, with links embedded in records. A record can contain several sets of links if it belongs to several different lists.</p><p class="context-reference"><a href="https://docs.kernel.org/core-api/list.html">Linux kernel: linked lists</a></p></aside><p>As shown in the <a href="/DSA-Guide/Stacks-and-Queues/">Stacks, queues and ADTs chapter</a>, an abstract data type describes behaviour independently of implementation. Linked storage gives us another way to implement these familiar structures.</p>
-<table>
-<thead>
-<tr>
-<th>Lesson</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a></td>
-<td>Organise and modify a sequence using forward connections.</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a></td>
-<td>Examine how connections in both directions affect operations.</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a></td>
-<td>Use multiple references to reason about the structure of a list.</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Node-Based-Data-Structures/Applications/">Linked list worked problems</a></td>
-<td>Apply linked-list operations and detect cycles.</td>
-</tr>
-</tbody></table>
 <p>Nodes do not have to form a linear sequence. By allowing nodes to have several connections, we can also represent trees and graphs. The principles of references and traversal will remain useful when we study these structures.</p>
-<section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a><p>Derive linked-list traversal, insertion, deletion, reversal and implementations.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a><p>Link nodes in both directions and implement stacks and queues.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a><p>Find the middle, detect cycles and locate their entry without storing visited nodes.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Applications/">Linked list worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/Applications/">« Recursion worked problems</a></span><span><a rel="next" href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/index.md">View Markdown source</a></footer></article></main></div></body></html>
+<section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists</a><p>Derive linked-list traversal, insertion, deletion, reversal and implementations.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Doubly-Linked-Lists/">Doubly linked lists</a><p>Link nodes in both directions and implement stacks and queues.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Fast-and-Slow-Pointers/">Fast and slow pointers</a><p>Find the middle, detect cycles and locate their entry without storing visited nodes.</p></li><li><a href="/DSA-Guide/Node-Based-Data-Structures/Applications/">Linked list worked problems</a><p>Apply linked-list operations and detect cycles with fast and slow pointers.</p></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Recursion/Applications/">« Recursion worked problems</a></span><span><a rel="next" href="/DSA-Guide/Node-Based-Data-Structures/Singly-Linked-Lists/">Singly linked lists »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Node-Based-Data-Structures/index.md">View Markdown source</a></footer></article></main></div></body></html>

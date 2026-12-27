@@ -5,29 +5,5 @@
 <p>Recursion is a technique in which a function calls itself to solve smaller instances of the same problem. Instead of solving the entire problem directly, we express its solution in terms of smaller problems. However, just as our savings account example eventually reaches the known initial balance, a recursive function needs a condition under which it stops calling itself. We refer to this as the <strong>base case</strong>.</p>
 <p>Every chain of recursive calls must eventually reach a stopping condition for the algorithm to terminate. As we work through this chapter, we will explore how to express problems recursively and how the call stack keeps track of unfinished function calls.</p>
 <figure class="tikz-figure"><img src="/DSA-Guide/assets/diagrams/65568d76bf169f4b887e9746.svg" width="293" alt="Searching a folder leads to smaller folder searches" loading="lazy"><figcaption>Searching a folder leads to smaller folder searches</figcaption></figure><aside class="context-box" aria-label="Searching a folder hierarchy"><figure class="context-thumb"><a href="/DSA-Guide/assets/photos/file-manager-tree.png"><img src="/DSA-Guide/assets/photos/file-manager-tree.png" alt="Konqueror file manager showing folders and nested subfolders" width="217" height="376" loading="lazy" decoding="async"></a><figcaption>Konqueror file manager displaying a directory hierarchy.<small class="photo-credit">Screenshot: Che (Czech Wikipedia); KDE contributors · <a href="https://commons.wikimedia.org/wiki/File:Directory_tree.png">Wikimedia Commons</a> · <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</a> · Original file, unmodified.</small></figcaption></figure><p class="context-title">Searching a folder hierarchy</p><p>A file search that includes subfolders must visit the contents of each folder and continue into its children. Python provides os.walk for visiting every directory in a directory hierarchy and obtaining the names of its files and subdirectories.</p><p>Recursion provides a natural way to describe this task: process the current folder, then solve the same task for each subfolder. Later, tree traversal applies this idea to nodes connected in branches.</p><p class="context-reference"><a href="https://docs.python.org/3/library/os.html#os.walk">Python documentation: os.walk</a></p></aside><p>The <a href="/DSA-Guide/Stacks-and-Queues/">Stacks and Queues lesson</a> established the last-in, first-out ordering of stacks. This chapter explains how that ordering applies to unfinished function calls. The <a href="/DSA-Guide/Algorithm-Analysis/">Algorithm Analysis chapter</a> introduced the cost of recursive examples; here we derive and implement the technique itself.</p>
-<table>
-<thead>
-<tr>
-<th>Lesson</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a></td>
-<td>Base cases, smaller problems, returning values and termination</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a></td>
-<td>Call frames, suspended execution, unwinding and iterative alternatives</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a></td>
-<td>Recurrences, branching, divide and conquer and memoisation</td>
-</tr>
-<tr>
-<td><a href="/DSA-Guide/Recursion/Applications/">Recursion worked problems</a></td>
-<td>Apply recursive algorithms to interview problems</td>
-</tr>
-</tbody></table>
 <p>Recursion is an algorithmic technique, introduced here alongside the data structures it helps us use. The later linked-list, tree and graph lessons build on it. Dynamic programming will extend the idea of reusing answers to smaller problems.</p>
-<section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a><p>Derive base cases, recursive cases and correct termination.</p></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a><p>Follow call frames, suspended work, returning values and iterative alternatives.</p></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a><p>Analyse recursive work using recurrences, call trees and a preview of memoisation.</p></li><li><a href="/DSA-Guide/Recursion/Applications/">Recursion worked problems</a></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Stacks-and-Queues/Applications/">« Stack and queue worked problems</a></span><span><a rel="next" href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Recursion/index.md">View Markdown source</a></footer></article></main></div></body></html>
+<section class="directory"><h2>Lessons</h2><ul><li><a href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion</a><p>Derive base cases, recursive cases and correct termination.</p></li><li><a href="/DSA-Guide/Recursion/Call-Stack/">The call stack</a><p>Follow call frames, suspended work, returning values and iterative alternatives.</p></li><li><a href="/DSA-Guide/Recursion/Recursive-Algorithms/">Recursive algorithms</a><p>Analyse recursive work using recurrences, call trees and a preview of memoisation.</p></li><li><a href="/DSA-Guide/Recursion/Applications/">Recursion worked problems</a><p>Apply recursive reasoning and repeated subproblem techniques to interview problems.</p></li></ul></section><nav class="pager pager-bottom" aria-label="Bottom page navigation"><span><a rel="prev" href="/DSA-Guide/Stacks-and-Queues/Applications/">« Stack and queue worked problems</a></span><span><a rel="next" href="/DSA-Guide/Recursion/Understanding-Recursion/">Understanding recursion »</a></span></nav><footer class="source"><a href="https://github.com/TimPham622/TimPham622.github.io/blob/main/dsa/content/Recursion/index.md">View Markdown source</a></footer></article></main></div></body></html>
