@@ -4,13 +4,13 @@ order: 20
 description: Derive total and auxiliary memory requirements, including temporary arrays and recursion stacks.
 ---
 
-Space complexity describes how memory requirements grow with input size.
+In the [previous lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/), we counted how the amount of work grows with the input size. We can analyse memory requirements in a similar way.
+
+Space complexity describes how much memory an algorithm needs as its input grows.
 
 ## A. Counting stored values
 
-The easiest way to understand space complexity is to distinguish how many times we use memory from how much memory we need at any one time.
-
-Suppose we want to add all the marks in a class:
+Recall the program that finds the total marks of a class.
 
 ~~~pseudocode
 total ← 0
@@ -18,7 +18,8 @@ FOR EACH mark IN marks
     total ← total + mark
 END FOR
 ~~~
-Think of `total` as a single box that stores a number. Every time we add a mark, we replace the number inside the box rather than create another box. Whether there are 10 students or 10,000 students, we still only need one variable to store the running total.
+
+Each time we add a mark, we replace the value of `total`. Whether the array contains 10 marks or 10,000 marks, we still only need one variable to store the running total.
 
 ~~~tikz Four input values and a separate running total occupy a fixed number of extra storage cells.
 \begin{tikzpicture}
@@ -32,37 +33,35 @@ Think of `total` as a single box that stores a number. Every time we add a mark,
 \end{tikzpicture}
 ~~~
 
-If the input doubles in length, the input array doubles in size, but the extra storage for the loop does not.
+The input array grows as the number of marks increases, but the extra memory needed by the algorithm stays the same.
 
 ::: definition Total and auxiliary space
-Total space measures the peak amount of storage in use, including the input and any output retained in memory.
+Total space measures the peak storage in use, including the input, working storage and any output retained in memory.
 
-Auxiliary space measures the peak additional working storage needed by the algorithm, excluding the input and required output.
+Auxiliary space measures the peak additional working storage needed by the algorithm. In this guide, we exclude the input and required output.
 :::
 
-Some references count newly allocated output as auxiliary space. In this chapter we separate required output from working storage and state its size explicitly. When a problem uses a different convention, follow that convention. Under our fixed-size-value model, an array of $n$ numbers uses $\Theta(n)$ space. The summation program has $\Theta(n)$ total space and $\Theta(1)$ auxiliary space. Its scalar result also occupies $\Theta(1)$ space. The word scalar means a single value, such as a number, rather than an array of values.
+Some references include newly allocated output in auxiliary space. We state output space separately so that the distinction is clear.
+
+Assuming each number occupies a fixed amount of memory, an array of $n$ marks uses $\Theta(n)$ space. The summation algorithm uses $\Theta(1)$ auxiliary space and produces a single value of $\Theta(1)$ output space. Including the input, the total space is $\Theta(n)$.
 
 ::: example Input, working and output space
-Suppose the input contains 100 marks and the program keeps a running total. For illustration, count one storage cell per mark and one for the total, ignoring a few fixed-size loop variables.
 
-Solution
+Suppose the array contains 100 marks. Count one storage cell per mark and one for the running total, ignoring fixed-size loop variables.
 
-| Kind of storage | Number of cells |
-| --- | --- |
+| Kind of storage | Cells |
+| --- | ---: |
 | Input | 100 |
-| Working storage and result | 1 |
+| Running total and result | 1 |
 | Total | 101 |
 
-The running total is also the final answer, so it is not necessary to count it twice. If the input has 1,000 marks instead, the total becomes 1,001 cells, but the additional storage is still fixed. In general, total space grows as $\Theta(n)$ and working space is bounded by $O(1)$.
+The running total becomes the final answer, so we only count it once. If the array grows to 1,000 marks, the total increases to 1,001 cells, but the additional storage remains constant.
+
 :::
 
 ## B. Why we count the peak
 
-Peak storage is the greatest amount of memory needed at one time.
-
-Suppose you are solving a long problem on a calculator and have one sheet of working paper. You can erase and reuse the space once a calculation is finished. The amount of paper required depends on the greatest amount of working that must be visible at one time, not the total number of symbols you wrote throughout the afternoon.
-
-A program can reuse memory in the same way. A time-series graph can record the amount of occupied space at each step. The highest point is the capacity we need. If two temporary lists are needed simultaneously, their sizes must be added at that moment; if they are used one after another, the same space can be reused. A variable declared inside a loop may be created many times during execution, but if only one instance exists at any moment, its peak space is constant.
+Consider a variable that is created inside a loop and discarded at the end of each iteration.
 
 ~~~pseudocode
 FOR EACH mark IN marks
@@ -71,15 +70,16 @@ FOR EACH mark IN marks
 END FOR
 ~~~
 
-The loop performs linear work. It does not retain all the adjusted marks.
+Although the loop runs $n$ times, only the current adjusted mark needs to be stored at any one time. The time complexity is $\Theta(n)$, but the auxiliary space remains $\Theta(1)$.
 
-Now suppose we actually want to retain all the adjusted values for later processing, without changing the original array.
+Now suppose we need to keep all the adjusted marks in a separate array. We already know how many values the result will contain, so we can allocate enough space for them in advance.
 
 ~~~pseudocode
-adjusted ← EMPTY ARRAY
+n ← LENGTH(marks)
+adjusted ← NEW ARRAY[n]
 
-FOR EACH mark IN marks
-    APPEND mark + 1 TO adjusted
+FOR i ← 0 TO n - 1
+    adjusted[i] ← marks[i] + 1
 END FOR
 ~~~
 
@@ -95,23 +95,26 @@ END FOR
 \end{tikzpicture}
 ~~~
 
-The newly allocated array grows to $n$ elements. If the array is the required output, it needs $\Theta(n)$ output space and the algorithm uses $\Theta(1)$ auxiliary space (excluding that output). If it is merely a temporary array used to compute a scalar answer, it requires $\Theta(n)$ auxiliary space. The time is $\Theta(n)$ under the usual amortised constant-time append model. The total space is $\Theta(n)$ in either case.
+The new array needs $\Theta(n)$ storage. How we classify that storage depends on its purpose.
 
-An append adds an item at the end of an array that can grow. Occasionally the array needs a larger allocation and the old values must be copied. When capacity grows by a fixed factor, these occasional costs spread over many appends, giving constant average cost per append over the sequence. We call this amortised constant time. It is different from averaging over random inputs. The hash table lesson will explain this idea using a concrete doubling example.
+| Purpose of the new array | Auxiliary space | Output space |
+| --- | --- | --- |
+| The adjusted array is the required output | $\Theta(1)$ | $\Theta(n)$ |
+| It is a temporary array used to calculate a single value | $\Theta(n)$ | $\Theta(1)$ |
+
+In both cases, the total space is $\Theta(n)$.
 
 ::: rule Counting storage
-Count values that are simultaneously retained. Do not add the storage used by every iteration unless those values all remain in memory.
+Count the maximum amount of memory needed at the same time. Memory that is discarded and reused in later iterations does not accumulate.
 :::
 
-We count storage cells rather than exact bytes. An implementation may store a number directly, or store a reference that tells it where to find the number. A growing array may also reserve extra positions for future additions. These details affect the number of bytes, but a fixed-size value still contributes a fixed amount of storage in our model. These details matter for exact memory measurements, but the growth model is sufficient when each element needs a bounded amount of space.
+We usually count fixed-size stored values rather than exact bytes. Implementation details such as references and reserved array capacity can affect the actual memory usage. We will explore some of these details in the [Arrays chapter](/DSA-Guide/Arrays/).
 
 ## C. Constant, linear and quadratic storage
 
-Storage can remain fixed, grow linearly or grow quadratically.
+In the previous lesson, we counted pairs of students who received identical marks. Suppose we now want to store the result of every comparison instead of just returning the number of matching pairs.
 
-A running total uses constant extra storage, and a copy of the input uses linear storage. Storing information about every pair can require quadratic storage.
-
-Suppose we want to record whether every pair of students has matching marks. Instead of returning one count as in the time lesson, we retain a square table in which row $i$ and column $j$ refer to students $i$ and $j$.
+We can use a square table where entry $(i,j)$ is 1 if students $i$ and $j$ received the same mark, and 0 otherwise.
 
 ~~~pseudocode
 n ← LENGTH(marks)
@@ -127,6 +130,8 @@ FOR i ← 0 TO n - 1
     END FOR
 END FOR
 ~~~
+
+The following example has four distinct marks, so the only matching entries are on the diagonal.
 
 ~~~tikz A four-by-four table retains one value for every ordered pair of students.
 \begin{tikzpicture}[x=.8cm,y=.8cm]
@@ -146,43 +151,40 @@ END FOR
 \end{tikzpicture}
 ~~~
 
-There are $n$ rows, each with $n$ entries, so there are $n^2$ entries. The output table requires $\Theta(n^2)$ storage. The construction needs $\Theta(n^2)$ time because it fills every cell.
-
-If we only want a count of matching pairs, keeping the entire table is unnecessary. The count can be updated in a single variable. The same nested-loop pattern can require quadratic time and constant auxiliary space.
-
-::: example Time and space
-One program compares every ordered pair of marks and counts equal pairs. Another stores the result of every comparison in a table. Compare the time and space requirements.
-
-Solution
-
-Both make $n^2$ comparisons and take $\Theta(n^2)$ time.
-
-The first retains a scalar count, so its auxiliary space is $\Theta(1)$ and total space is $\Theta(n)$ including the input. The second retains an $n$ by $n$ table. Its output and total space are $\Theta(n^2)$, while its additional working storage outside the table is constant.
-:::
-
-The diagram above assumes four distinct marks, so only comparisons of a student with themselves produce 1. If two students share a mark, the corresponding off-diagonal cells are also 1. The number of cells does not change.
+The table contains $n$ rows of $n$ entries each, giving $n^2$ stored values. Filling the table takes $\Theta(n^2)$ time and the result requires $\Theta(n^2)$ output space.
 
 ::: example Comparison table
-For marks `[7, 4, 7]`, construct the comparison table.
 
-Solution
+For marks `[7, 4, 7]`, we obtain the following table.
 
 | Row / column | 0 | 1 | 2 |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | 0 | 1 | 0 | 1 |
 | 1 | 0 | 1 | 0 |
 | 2 | 1 | 0 | 1 |
 
-For example, row 0 column 2 is 1 because the marks at positions 0 and 2 are both 7. Even though only five cells contain 1, all nine cells are stored. The space depends on the number of positions, not the number of matches.
+There are five entries containing 1, but all nine entries must be stored. The amount of space depends on the size of the table.
+
 :::
+
+::: example Time and space
+
+Compare two programs that examine every ordered pair of marks.
+
+| Operation | Time | Auxiliary space | Output space |
+| --- | --- | --- | --- |
+| Count matching pairs | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(1)$ |
+| Store every comparison in a table | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(n^2)$ |
+
+The first program has $\Theta(n)$ total space including the input. The second has $\Theta(n^2)$ total space because it retains the table.
+
+:::
+
+Nested loops can therefore take quadratic time while using constant auxiliary space.
 
 ## D. Reusing storage and modifying an input
 
-Reusing memory can reduce extra space requirements.
-
-A recurrence relation for a reducing-balance account uses the previous balance to find the next one. If we only need the final balance, we can replace the old balance once the new one has been calculated. If we need a statement of every balance, we must retain the history. The calculation is the same, but the requested output changes the memory requirement. This distinction will return in dynamic programming.
-
-If the caller permits changing the original marks, there may be no need to allocate a second array at all.
+In Section B, we allocated a new array because we wanted to preserve the original marks. If we are allowed to modify the input, we can instead update each mark directly.
 
 ~~~pseudocode
 FOR i ← 0 TO LENGTH(marks) - 1
@@ -190,9 +192,9 @@ FOR i ← 0 TO LENGTH(marks) - 1
 END FOR
 ~~~
 
-The assignment by index replaces each element in the existing array rather than creating a separate copy. The original array is updated in place. The algorithm takes $\Theta(n)$ time and uses $\Theta(1)$ auxiliary space. This solution is not appropriate if the caller needs the original marks unchanged.
+We have updated the marks **in place**, using $\Theta(n)$ time and $\Theta(1)$ auxiliary space. This approach requires permission to modify the input.
 
-Temporary storage can also be reused. If we create a temporary array, finish using it, discard it, and then create another of the same size, their peak combined requirement is not the sum of both allocations, provided the first is no longer live. Actual runtimes may retain released memory internally; the model counts live storage.
+When we finish using temporary storage, we can reuse that memory. Our analysis counts live storage, even if a runtime retains released memory internally.
 
 ~~~context
 {
@@ -210,11 +212,11 @@ Temporary storage can also be reused. If we create a temporary array, finish usi
 
 ## E. Function calls and the call stack
 
-Active function calls occupy space on the call stack. We use the following examples to introduce peak storage. The [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/) develops the execution model, return values and iterative alternatives after the stack ADT is introduced.
+Function calls also require memory. When one function calls another, the original call must retain enough information to resume after the new call returns. We refer to the information associated with each call, such as its local variables and where to resume execution, as a **call frame**.
 
-A function call needs enough information to continue after the function returns. This generally includes local variables, arguments and the place to resume execution. We represent this information as a stack frame. A call stack records the function calls that have started but not yet finished. When one function calls another, the second frame is added. When it returns, its frame can be removed. The last frame added is the first one removed.
+These frames are stored on the call stack. A new function call adds a frame, and a returning function removes its frame. We will explore this in more detail in the [Recursion chapter](/DSA-Guide/Recursion/Call-Stack/).
 
-Imagine placing a note for each unfinished function call on a pile. To start a new call, place its note on top. When the call returns, remove that note and continue the work written on the note beneath it. This is why the structure is called a stack. Trace a recursive countdown. The function returns the number of positive integers from $n$ down to 1.
+Consider the following function, which calls itself to count down from a nonnegative integer $n$.
 
 ~~~pseudocode
 FUNCTION count_down(n)
@@ -226,9 +228,7 @@ FUNCTION count_down(n)
 END FUNCTION
 ~~~
 
-Assume $n$ is nonnegative and that sufficient storage is available for the recursive calls. The call with $n=3$ cannot finish until the call with $n=2$ returns, and so on.
-
-Follow the calls in order:
+When we call `count_down(3)`, the call cannot return until `count_down(2)` returns. The same applies to each subsequent call until we reach zero.
 
 | Event | Unfinished calls, oldest first |
 | --- | --- |
@@ -239,9 +239,9 @@ Follow the calls in order:
 | Return 0 | 3, 2, 1 |
 | Return 1 | 3, 2 |
 | Return 2 | 3 |
-| Return 3 | `None` |
+| Return 3 | None |
 
-Each waiting call needs to remember that it must add one to the result of the next call. The maximum storage occurs just before the first return.
+The maximum memory is needed when `count_down(0)` is reached, because all four calls still have active frames.
 
 ~~~tikz At the deepest point of count_down(3), four active call frames are retained.
 \begin{tikzpicture}
@@ -255,19 +255,17 @@ Each waiting call needs to remember that it must add one to the result of the ne
 \end{tikzpicture}
 ~~~
 
-There are $n+1$ active frames at the deepest point, each containing a fixed amount of information. In an ordinary call-stack model without optimisations, both time and auxiliary space are $\Theta(n)$.
+For an initial argument $n$, there are $n+1$ frames at the deepest point. If each frame uses constant space, the auxiliary space is $\Theta(n)$ as $n$ grows. The time complexity is also $\Theta(n)$ because the work per call outside the recursive call is constant.
 
-The same result can be computed with an iterative loop using constant extra storage, or simply returned directly as $n$. The purpose of the recursive code is to see why unfinished calls occupy memory.
+The same count could be calculated with a loop using constant auxiliary space, or obtained directly from $n$. Here, we are using recursion to observe how unfinished calls occupy memory.
 
 ::: note Recursion assumptions
-Some implementations may eliminate or change function calls through optimisation. Others impose limits on recursion depth. We are analysing the call structure expressed in pseudocode, assuming each unfinished call has a frame. We are not predicting the exact memory usage of a particular implementation.
+We assume each active call has its own frame. Some language implementations can optimise function calls, and available stack memory may limit the number of calls that a program can make.
 :::
 
 ## F. Logarithmic and branching recursion
 
-Recursive space depends on the maximum number of simultaneously active calls.
-
-Consider a recursive function that halves its argument on each call.
+Suppose a recursive function halves its argument on every call.
 
 ~~~pseudocode
 FUNCTION levels(n)
@@ -279,9 +277,9 @@ FUNCTION levels(n)
 END FUNCTION
 ~~~
 
-For $n=16$, the arguments are 16, 8, 4, 2 and 1. There are five active frames at the deepest point. In general, for $n\geq1$ the peak number of frames is $\lfloor\log_2 n\rfloor+1$. Both the time and auxiliary space therefore grow as $\Theta(\log n)$ for large $n$.
+Starting with $n=16$, the arguments are 16, 8, 4, 2 and 1, giving five active frames. Since the argument halves on every call, there are $\lfloor\log_2 n\rfloor+1$ frames at the deepest point for $n\geq1$. The time and auxiliary space both grow as $\Theta(\log n)$.
 
-Now return to the two-branch counting function from the time lesson.
+Now recall the exponential-time function from the [time complexity lesson](/DSA-Guide/Algorithm-Analysis/Time-Complexity/#g-exponential-time).
 
 ~~~pseudocode
 FUNCTION count_plans(n)
@@ -293,7 +291,7 @@ FUNCTION count_plans(n)
 END FUNCTION
 ~~~
 
-It makes $2^{n+1}-1$ calls, but it does not keep all these calls active at the same time. The first recursive call finishes before the second starts. Each completed branch releases its frames.
+Although this function makes $2^{n+1}-1$ calls, the two recursive branches are evaluated one after another. Once the first branch finishes, its frames can be removed before the second branch begins.
 
 ~~~tikz A binary call tree of depth three has many calls in total, but only one root-to-leaf path is active at a time.
 \begin{tikzpicture}[level distance=1.15cm,
@@ -313,42 +311,44 @@ It makes $2^{n+1}-1$ calls, but it does not keep all these calls active at the s
 \end{tikzpicture}
 ~~~
 
-There are at most $n+1$ active calls on any path. Under the fixed-size arithmetic and sequential execution model, the auxiliary space is $\Theta(n)$ even though the time is $\Theta(2^n)$.
+For $n=3$, there are 15 calls in total, but at most four are active at the same time. The highlighted path represents these four frames.
 
-For $n=3$, the call tree contains $1+2+4+8=15$ calls. At the deepest moment, only 4 calls are waiting or running. When the left branch finishes, those calls are removed before the right branch begins. This is the difference between counting all visits in a tree and counting the longest chain of unfinished calls. The deepest chain has $n$ edges and $n+1$ nodes. Each node represents a call with fixed-size information in our model, so the maximum memory grows with $n$, not with the total number of branches.
+In general, the deepest path contains $n+1$ calls. Assuming sequential execution, fixed-size values and constant work and storage per call outside its recursive calls, the time complexity is $\Theta(2^n)$ and the auxiliary space is $\Theta(n)$.
 
-If the program instead stored all $2^n$ plans, it would have exponential output space. Storing each plan explicitly as a length-$n$ sequence of choices would require $\Theta(n2^n)$ output cells.
+If we instead stored all $2^n$ plans as sequences of $n$ choices, the required output space would become $\Theta(n2^n)$.
 
 ::: rule Recursive space
-For sequential recursion, count the maximum number of simultaneously active calls and the storage retained by each. The total number of calls measures work, not necessarily peak memory.
+Count the maximum number of simultaneously active calls and the storage retained by each. With constant-size frames, the stack space is proportional to the maximum call depth.
 :::
 
 ## G. Combining time and space analysis
 
-Time and space measure different resource requirements.
+The following table compares the costs of the operations we have studied. Except for the recursive functions, assume the input is an already stored array of $n$ fixed-size values. Reading the first value requires a nonempty array.
 
-For the following examples, the input is an already stored array of $n$ fixed-size values unless otherwise stated. Required output is reported separately.
-
-| Operation | Time | Auxiliary space | Required output space |
+| Operation | Time | Auxiliary space | Output space |
 | --- | --- | --- | --- |
 | Read first value | $\Theta(1)$ | $\Theta(1)$ | $\Theta(1)$ |
 | Sum all values | $\Theta(n)$ | $\Theta(1)$ | $\Theta(1)$ |
 | Produce an adjusted copy | $\Theta(n)$ | $\Theta(1)$ | $\Theta(n)$ |
 | Count equal pairs | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(1)$ |
-| Produce a square comparison table | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(n^2)$ |
-| Count levels recursively (scalar argument) | $\Theta(\log n)$ | $\Theta(\log n)$ | $\Theta(1)$ |
-| Count two-choice plans recursively (scalar argument) | $\Theta(2^n)$ | $\Theta(n)$ | $\Theta(1)$ |
+| Produce a comparison table | $\Theta(n^2)$ | $\Theta(1)$ | $\Theta(n^2)$ |
+| Count levels recursively | $\Theta(\log n)$ | $\Theta(\log n)$ | $\Theta(1)$ |
+| Count two-choice plans recursively | $\Theta(2^n)$ | $\Theta(n)$ | $\Theta(1)$ |
 
-For the two scalar recursion examples, the input itself occupies a constant number of machine words under our model. If we measure input size in bits or allow integers to grow without limit, the model must be adjusted.
+For the recursive examples, $n$ is the value of the initial argument. We continue to assume fixed-size arithmetic and storage, ignoring the extra cost of arbitrarily large integers.
 
 ### A final worked example
 
 ::: example Temporary arrays
-Suppose a program builds a temporary array of $n$ values for each of $n$ passes, using it and discarding it before the next pass. Compare this with keeping every array until all passes finish.
 
-Solution
+Suppose an algorithm performs $n$ passes and creates a temporary array of length $n$ on each pass.
 
-Both programs construct $n$ arrays of length $n$, so the construction work is $\Theta(n^2)$. In the first program, only one temporary array is retained at a time. Peak extra storage is $\Theta(n)$. In the second, all $n$ arrays remain in memory. Peak extra storage becomes $\Theta(n^2)$. The same number of allocations over the whole run does not imply the same space complexity.
+If the array is discarded after each pass, only $n$ temporary values are needed at one time, giving $\Theta(n)$ auxiliary space. If all arrays are retained until the end, the algorithm stores $n^2$ values and needs $\Theta(n^2)$ auxiliary space.
+
+Both versions take $\Theta(n^2)$ time to construct the arrays.
+
 :::
 
-When analysing a new program, first decide what $n$ measures and what operations you are counting. Derive the time bound from their repetitions. Then identify what remains in memory at the same moment, including temporary storage and call frames. State whether the bound is total or auxiliary space, and whether it includes the output. These ideas will let us compare implementations of data structures and algorithms. The [Arrays chapter](/DSA-Guide/Arrays/) begins with indexed sequences and uses these costs to compare practical operations.
+To analyse an algorithm, identify the input size and count its operations for the time complexity. For the space complexity, count the storage that must remain in memory at the same moment, and state whether the bound includes the input and output.
+
+We will use these ideas in the [Arrays chapter](/DSA-Guide/Arrays/) to compare the costs of working with indexed sequences.
