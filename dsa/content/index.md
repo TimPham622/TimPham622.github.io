@@ -1,3 +1,8 @@
+---
+title: DSA Guide
+description: Study data structures and algorithms through mathematical explanations, diagrams and C++17 and Python implementations.
+---
+
 Data structures organise information; algorithms process it.
 
 This guide connects mathematical ideas and everyday problems to computational methods. Each topic begins with intuition and worked examples before introducing formal rules, pseudocode and implementations.
